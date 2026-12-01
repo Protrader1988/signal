@@ -3,10 +3,11 @@ $WBA: No data found, symbol may be delisted
 
 1 Failed download:
 ['WBA']: No data found, symbol may be delisted
-panel 104 tickers x 1004 sessions, through 2026-11-27
-lab: 13 books, 33 live days, allocator sharpe -14.48 vs equal-weight -14.49 vs SPY -1.71
-  mom_12_1         w=0.08 live_sharpe=-6.47 hindsight_sharpe=0.99 status=live
-  lowvol           w=0.08 live_sharpe=0.8 hindsight_sharpe=0.16 status=live
-  near_high        w=0.08 live_sharpe=-1.61 hindsight_sharpe=0.24 status=live
-  invvol_mom       w=0.08 live_sharpe=-4.53 hindsight_sharpe=0.96 status=live
-  rev_5d           w=0.08 live_sharpe=-4.65 hindsight_sharpe=0.35 status=live
+panel 104 tickers x 1002 sessions, through 2026-11-30
+purged 2 phantom day-records across all books
+lab: 13 books, 34 live days, allocator sharpe -14.99 vs equal-weight -15.0 vs SPY -1.5
+  mom_12_1         w=0.08 live_sharpe=-5.7 hindsight_sharpe=1.02 status=live
+  lowvol           w=0.08 live_sharpe=0.34 hindsight_sharpe=0.12 status=live
+  near_high        w=0.08 live_sharpe=-1.96 hindsight_sharpe=0.19 status=live
+  invvol_mom       w=0.08 live_sharpe=-4.07 hindsight_sharpe=0.98 status=live
+  rev_5d           w=0.08 live_sharpe=-4.19 hindsight_sharpe=0.33 status=live

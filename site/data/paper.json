@@ -1281,5 +1281,11 @@
       "equity": 89589.41
     }
   ],
-  "note": "Real fills in an Alpaca PAPER account (simulated money). The account mirrors the ledger's open position book; orders are placed after the close and fill at the next open."
+  "note": "Real fills in an Alpaca PAPER account (simulated money). The account mirrors the ledger's open position book; orders are placed after the close and fill at the next open.",
+  "last_error": {
+    "at": "2026-12-01T10:17:23.488815+00:00",
+    "errors": [
+      "Alpaca did not accept the keys. Check that they are PAPER keys."
+    ]
+  }
 }
