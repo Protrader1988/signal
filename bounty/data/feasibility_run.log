@@ -4,7 +4,16 @@ str-225-lordship ok
 gemini-3.6-flash: HTTP 429
 str-382-ferry ok
 gemini-3.6-flash: HTTP 429
-ffd-467-tunxis ok
+gemini-flash-latest: HTTP 429
+gemini-flash-latest: HTTP 429
+memo failed str-382-ferry HTTP Error 429: Too Many Requests
+str-382-ferry facts only
+gemini-3.6-flash: HTTP 429
+gemini-3.6-flash: HTTP 429
+gemini-flash-latest: HTTP 503
+gemini-flash-latest: HTTP 429
+memo failed ffd-467-tunxis HTTP Error 429: Too Many Requests
+ffd-467-tunxis facts only
 dbr-56-town-hill ok
 bx-3848-bailey ok
 bx-1901-harrison ok
@@ -16,12 +25,7 @@ hunt-1716-barnes-ave-bronx ok
 hunt-1831-paulding-ave-bronx ok
 hunt-2468-st-raymonds-ave-bronx ok
 hunt-129-e-233rd-st-bronx ok
-gemini-3.6-flash: HTTP 429
-gemini-3.6-flash: HTTP 429
-gemini-flash-latest: HTTP 429
-gemini-flash-latest: HTTP 429
-memo failed hunt-524-n-terrace-ave-mount-vernon HTTP Error 429: Too Many Requests
-hunt-524-n-terrace-ave-mount-vernon facts only
+hunt-524-n-terrace-ave-mount-vernon ok
 hunt-652654-noble-ave-bridgeport ok
 hunt-111-calhoun-pl-bridgeport ok
 hunt-203205-lenox-ave-bridgeport ok
@@ -87,6 +91,7 @@ yon-4.-4652-56 facts only
 yon-4.-4651-86 ok
 nyc-4004110018 ok
 nyc-2023490080 ok
+gemini-3.6-flash: HTTP 429
 nyc-4003810005 ok
 nyc-2023200066 ok
 nyc-2030550047 ok
