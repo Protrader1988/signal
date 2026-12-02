@@ -14,6 +14,7 @@ hunt-1716-barnes-ave-bronx ok
 hunt-1831-paulding-ave-bronx ok
 hunt-2468-st-raymonds-ave-bronx ok
 hunt-129-e-233rd-st-bronx ok
+gemini-3.6-flash: HTTP 503
 gemini-3.6-flash: The read operation timed out
 gemini-flash-latest: HTTP 503
 gemini-flash-latest: HTTP 503
@@ -22,10 +23,8 @@ hunt-524-n-terrace-ave-mount-vernon facts only
 hunt-652654-noble-ave-bridgeport ok
 hunt-111-calhoun-pl-bridgeport ok
 hunt-203205-lenox-ave-bridgeport ok
-gemini-3.6-flash: HTTP 503
 hunt-556-westside-ave-jersey-city ok
 hunt-145-beverly-rd-white-plains ok
-gemini-3.6-flash: HTTP 503
 hunt-89-neptune-ave-jersey-city ok
 hunt-753-den-rd-stamford ok
 hunt-3729-paulding-ave-bronx ok
@@ -65,21 +64,11 @@ hunt-2819-roebling-ave-bronx ok
 hunt-127-park-ave-yonkers ok
 hunt-526-n-terrace-ave-mount-vernon ok
 hunt-32-terrace-ave-ossining ok
-gemini-3.6-flash: HTTP 503
-gemini-3.6-flash: The read operation timed out
-gemini-flash-latest: HTTP 503
-gemini-flash-latest: HTTP 503
-memo failed hunt-187-old-mamaroneck-rd-white-plains HTTP Error 503: Service Unavailable
-hunt-187-old-mamaroneck-rd-white-plains facts only
+hunt-187-old-mamaroneck-rd-white-plains ok
 hunt-13471351-intervale-ave-3lot-package-1347-1349-1351-bronx ok
 hunt-1720-boone-ave-bronx ok
-gemini-3.6-flash: HTTP 503
 hunt-4638-white-plains-rd-bronx ok
-gemini-3.6-flash: The read operation timed out
-gemini-flash-latest: HTTP 503
-gemini-flash-latest: HTTP 503
-memo failed hunt-675-east-223rd-st-bronx HTTP Error 503: Service Unavailable
-hunt-675-east-223rd-st-bronx facts only
+hunt-675-east-223rd-st-bronx ok
 hunt-2769-reservoir-ave-bronx ok
 hunt-742-east-214th-st-bronx ok
 gemini-3.6-flash: The read operation timed out
@@ -91,11 +80,22 @@ hunt-4352-wilder-ave-bronx ok
 yon-1.-445-10 ok
 yon-1.-176-29 ok
 yon-1.-211-66 ok
-yon-4.-4652-56 ok
-yon-4.-4651-86 ok
+gemini-3.6-flash: HTTP 503
+gemini-3.6-flash: HTTP 429
+gemini-flash-latest: HTTP 503
+gemini-flash-latest: HTTP 503
+memo failed yon-4.-4652-56 HTTP Error 503: Service Unavailable
+yon-4.-4652-56 facts only
+gemini-3.6-flash: HTTP 503
+gemini-3.6-flash: HTTP 429
+gemini-flash-latest: HTTP 503
+gemini-flash-latest: HTTP 503
+memo failed yon-4.-4651-86 HTTP Error 503: Service Unavailable
+yon-4.-4651-86 facts only
 nyc-4004110018 ok
 nyc-2023490080 ok
-gemini-3.6-flash: The read operation timed out
+gemini-3.6-flash: HTTP 429
+gemini-3.6-flash: HTTP 429
 gemini-flash-latest: HTTP 503
 gemini-flash-latest: HTTP 503
 memo failed nyc-4003810005 HTTP Error 503: Service Unavailable
