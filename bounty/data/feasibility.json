@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T15:07:00.289130+00:00",
+ "generated_utc": "2026-12-02T16:49:26.593180+00:00",
  "memos": [
   {
    "id": "pch-15-n-main",
@@ -161,7 +161,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:25.491427+00:00"
+   "checked_utc": "2026-12-02T16:37:15.630404+00:00"
   },
   {
    "id": "bpt-439-e-main",
@@ -315,7 +315,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:25.492988+00:00"
+   "checked_utc": "2026-12-02T16:37:15.632645+00:00"
   },
   {
    "id": "str-225-lordship",
@@ -353,6 +353,58 @@
     },
     "ask_per_unit": {
      "approved": "$25,000"
+    },
+    "local_context": {
+     "district_rules_verified": [
+      {
+       "town": "Stratford",
+       "state": "CT",
+       "district": "LB",
+       "district_name": "Limited Business (Civic Center) District",
+       "multifamily": "special permit",
+       "far": "",
+       "density_rule": "Minimum lot area per family dwelling unit 3,750 sf (Sec. 3.4.1); multifamily (3+) by special permit under Sec. 5.1 at maximum density 1 unit per 3,500 sf of lot area, minimum lot area 30,000 sf (Sec. 5.1.4)",
+       "max_height_ft": "30 ft",
+       "max_stories": "",
+       "lot_coverage": "25% building coverage; 70% impervious coverage; 30% minimum open space",
+       "min_lot_area": "9,000 sf",
+       "min_lot_width": "75 ft (lot depth 100 ft)",
+       "front_setback": "None required (50% of the area between the prevailing building front and the street line shall be landscaped)",
+       "side_setback": "12 ft",
+       "rear_setback": "30 ft",
+       "parking_per_unit": "Single-family: 1 per unit; two and three family: 1 per unit; multifamily (3+): Efficiency or 1-BR 1 per unit, 2-BR 1.5 per unit, 3+ BR 2 per unit, plus guest parking additional 10% of total required spaces (Sec. 6.8.4; Sec. 5.1.5.E); no affordable-unit reduction stated",
+       "affordable_rule": "Sec. 5.1.5.C: multifamily (3+) developments with a net increase of 8 or more units must designate a minimum of 10% of units as Protected Affordable Units for households at no more than 80% AMI (Bridgeport CT HUD Metro HMFA), protected per CGS Sec. 8-30g; workforce housing encouraged at 20% of units for households at 60-120% AMI per Build for CT where located in TOD or within half mile of it, in a Commercial District, or within half mile of a major local employer",
+       "bonuses": "Rezoning / map-amendment path: Sec. 7.3.1 - Zoning Commission may amend regulations or district boundaries on its own motion or on petition after public hearing (protest by owners of 20% or more of affected lots requires 4 or more Commission votes); TOD Overlay (Sec. 3.7.1) and Waterfront Redevelopment Overlay (Sec. 3.7.2) provide alternative development standards; no general FAR transfer or density bonus stated",
+       "code_section": "Sec. 3.4.1; Sec. 5.1; Sec. 6.8.4",
+       "code_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3632/Stratford/39c2b0ad-426e-43a0-9f65-67eeeea5f497/Final_Adopted_Zoning_Regulations_2025.pdf?disposition=inline",
+       "map_url": "",
+       "date_checked": "2026-12-02"
+      },
+      {
+       "town": "Stratford",
+       "state": "CT",
+       "district": "LBHZ",
+       "district_name": "Lordship Boulevard Housing Zone (site-specific affordable housing district)",
+       "multifamily": "",
+       "far": "",
+       "density_rule": "",
+       "max_height_ft": "",
+       "max_stories": "",
+       "lot_coverage": "",
+       "min_lot_area": "",
+       "min_lot_width": "",
+       "front_setback": "",
+       "side_setback": "",
+       "rear_setback": "",
+       "parking_per_unit": "",
+       "affordable_rule": "Site-specific affordable housing development approved under CGS Sec. 8-30g (Sec. 3.3.4); the regulation text is not stated in the Zoning Regulations - a copy is available for review in the Planning and Zoning Office, Stratford Town Hall",
+       "bonuses": "",
+       "code_section": "Sec. 3.3.4",
+       "code_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3632/Stratford/39c2b0ad-426e-43a0-9f65-67eeeea5f497/Final_Adopted_Zoning_Regulations_2025.pdf?disposition=inline",
+       "map_url": "",
+       "date_checked": "2026-12-02"
+      }
+     ]
     },
     "underwriting_muse": {
      "date": "2026-11-22",
@@ -404,36 +456,9 @@
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "242a981ae903",
-   "memo": {
-    "verdict": "A 100-unit mixed-use 8-30g project is approved per broker, but it is not worth pursuing at the $2,500,000 ask because the analyst pro forma shows a low 3.84% yield on cost and negative land value.",
-    "as_of_right": "Former CA zoning allows 1 unit per 3,500 sf of lot area, yielding 59 units on the 206,316 sf lot. Published zoning code states no FAR, coverage, or height rules for LBHZ because Section 3.3.4 incorporates site-specific text kept only at Town Hall.",
-    "approval_path": "Existing approval under a site-specific LBHZ 8-30g overlay. The rezoning and map change were approved, but approval dates and expiration terms are not public, creating timing risk.",
-    "legal_issues": [
-     "Approval date and expiration timeline are not public records.",
-     "Mandatory CGS 8-30g affordability covenant requires 30% of units (30 total: 15 at 60% AMI and 15 at 80% AMI) deed-restricted for 40 years.",
-     "Location in FEMA Flood Zone AE triggers mandatory flood mitigation and bars lot subdivision under town rules.",
-     "LBHZ text rules are held only at Town Hall and are not published online."
-    ],
-    "test_fit": "The approved concept features 4 stories of residential over ground-floor parking, totaling 100 units (34 studio, 32 1-BR, 34 2-BR) across 71,570 to 79,050 net sf. Floor plates run ~17,893 to 19,763 sf (~9% coverage on 206,316 sf lot) with an implied net FAR of 0.35 to 0.38. The site-specific 8-30g approval limits density first. Parking includes 120 spaces for residential use and 254 spaces site-wide.",
-    "value": "At the $2,500,000 ask, land cost is $25,000 per unit for the 100-unit approved plan. The underwriting analyst estimates maximum supportable land value is negative (-$16,305,288) under conventional underwriting.",
-    "diligence": [
-     "Resolve lot size conflict between the unconfirmed 60,113 sf figure and the 206,316 sf deed/ARB record.",
-     "Obtain unpublished LBHZ text regulations from the Stratford Planning and Zoning Office to confirm dimensional limits.",
-     "Verify exact approval date, expiration date, and approval conditions from official Zoning Commission records.",
-     "Review the 2021-11-01 Affordability Plan and draft deed restrictions for CGS 8-30g compliance.",
-     "Confirm flood mitigation requirements for Zone AE and Coastal Management Area compliance."
-    ],
-    "enablers": [
-     "Adopted site-specific Lordship Boulevard Housing Zone (LBHZ) overlay under CGS 8-30g",
-     "Coastal Management Area overlay",
-     "CT DOH / CHFA affordable housing programs (LIHTC 9%/4%, HTCC)"
-    ],
-    "highest_and_best_use": "Not enough data. FACTS lack local market rents, sale prices, and land comps, relying only on proxy Bridgeport rent estimates.",
-    "letter_angle": "",
-    "_model": "gemini-3.6-flash"
-   },
-   "checked_utc": "2026-12-02T14:49:25.494482+00:00"
+   "facts_hash": "859684f11f8c",
+   "memo": null,
+   "checked_utc": "2026-12-02T16:40:38.020429+00:00"
   },
   {
    "id": "str-382-ferry",
@@ -473,6 +498,34 @@
     },
     "ask_per_unit": {
      "approved": "$29,412"
+    },
+    "local_context": {
+     "district_rules_verified": [
+      {
+       "town": "Stratford",
+       "state": "CT",
+       "district": "OP",
+       "district_name": "Office Park District",
+       "multifamily": "special permit",
+       "far": "0.25 maximum (Floor Area Ratio, Sec. 3.4.3)",
+       "density_rule": "Multifamily (3+) by special permit under Sec. 5.1 at maximum density 1 unit per 3,500 sf of lot area, minimum lot area 30,000 sf (Sec. 5.1.4)",
+       "max_height_ft": "60 ft",
+       "max_stories": "",
+       "lot_coverage": "25% building coverage; 50% impervious coverage; 50% minimum open space",
+       "min_lot_area": "25 acres",
+       "min_lot_width": "150 ft frontage (300 ft lot width; 300 ft lot depth)",
+       "front_setback": "50 ft (no building within 100 ft of any RS property)",
+       "side_setback": "",
+       "rear_setback": "",
+       "parking_per_unit": "Single-family: 1 per unit; two and three family: 1 per unit; multifamily (3+): Efficiency or 1-BR 1 per unit, 2-BR 1.5 per unit, 3+ BR 2 per unit, plus guest parking additional 10% of total required spaces (Sec. 6.8.4; Sec. 5.1.5.E); no affordable-unit reduction stated",
+       "affordable_rule": "Sec. 5.1.5.C: multifamily (3+) developments in the OP District must designate a minimum of 12% of units as Protected Affordable Units for households at no more than 80% AMI (Bridgeport CT HUD Metro HMFA), protected per CGS Sec. 8-30g; other multifamily (3+) developments with a net increase of 8 or more units: minimum 10% Protected Affordable Units; workforce housing encouraged at 20% of units for households at 60-120% AMI per Build for CT in TOD/commercial/major-employer locations",
+       "bonuses": "Rezoning / map-amendment path: Sec. 7.3.1 - Zoning Commission may amend regulations or district boundaries on its own motion or on petition after public hearing (protest by owners of 20% or more of affected lots requires 4 or more Commission votes); TOD Overlay (Sec. 3.7.1) and Waterfront Redevelopment Overlay (Sec. 3.7.2) provide alternative development standards; no general FAR transfer or density bonus stated",
+       "code_section": "Sec. 3.4.3; Sec. 5.1; Sec. 6.8.4",
+       "code_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3632/Stratford/39c2b0ad-426e-43a0-9f65-67eeeea5f497/Final_Adopted_Zoning_Regulations_2025.pdf?disposition=inline",
+       "map_url": "",
+       "date_checked": "2026-12-02"
+      }
+     ]
     },
     "underwriting_muse": {
      "date": "2026-11-22",
@@ -528,32 +581,32 @@
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "434300b8ac9d",
+   "facts_hash": "c927877e5f12",
    "memo": {
-    "verdict": "The site has an approved 119-unit TOD plan, but at the $3,500,000 asking price, a second analyst's pro forma projects a 2.97% yield on cost, making the project unviable without significant price reduction.",
-    "as_of_right": "Multifamily development requires a special permit under the TOD overlay. Single-family subdivision is capped at 4 lots based on 242.18 ft of frontage divided by the 60 ft minimum lot width. Density math allows 50 bedrooms per 40,000 sf of lot area, yielding a theoretical max of ~140 bedrooms on the 111,949 sf parcel.",
-    "approval_path": "Existing 2018 Special Case approval under the TOD overlay for 119 units. Using this path requires securing building permits and verifying approval validity, which minimizes entitlement risk but introduces timing risk if completion deadlines have lapsed.",
+    "verdict": "A 119-unit TOD multifamily project is approved for the site, but it is not worth pursuing at the $3,500,000 asking price because a second analyst's pro forma estimates a negative land value and an unviable yield on cost.",
+    "as_of_right": "As-of-right single-family subdivision is capped at 4 lots due to 242.18 feet of frontage against a 60-foot minimum width, despite 111,949 square feet allowing 14 lots by area (7,500 sf minimum). TOD density rules allow 50 bedrooms per 40,000 square feet (~140 theoretical bedrooms across 179,118 gross square feet), but multifamily development requires a special permit.",
+    "approval_path": "Existing approval. The site holds a 2018 Zoning Commission Special Case approval for 119 units and 1,254 square feet of retail under the TOD overlay. This path reduces zoning risk, but buyer must verify if approvals and permits remain valid under CT state completion deadlines. Approval condition 8 bars using 8-30g.",
     "legal_issues": [
-     "Expiration and validity status of the 2018 Special Case zoning approval.",
-     "Approval condition 8 barring future 8-30g affordable housing filings for the property.",
-     "Required Coastal Area Management (CAM) review near the Housatonic River.",
-     "Prohibition of building construction within the RS-4 portion of the site except for parking."
+     "Expiration risk of the 2018 Zoning Commission Special Case approval under CT statutory deadlines.",
+     "Condition 8 of the 2018 approval settlement bars filing a future 8-30g affordable housing application.",
+     "Coastal Area Management (CAM) review requirements due to proximity to the Housatonic River.",
+     "No-build restriction on the 37 percent RS-4 portion of the parcel, limiting it to parking and open space."
     ],
-    "test_fit": "Max footprint coverage is 40% (44,780 sf) with a standard height limit of 4 stories or 45 ft, though Building A is approved for 5 stories. Approved envelope contains 119 units (115 1BR, 4 studio) and 1,254 sf retail. Parking is required at 1.0 space per unit. Density is constrained first by approval terms and the RS-4 no-build zone.",
-    "value": "Land cost at the ask is $29,412 per approved unit across 119 units. A second analyst's pro forma estimates a total development cost of $61,359,375 and a maximum supportable land value of -$33,348,606.",
+    "test_fit": "Maximum footprint is 44,780 square feet (40 percent lot coverage), creating 179,118 gross square feet across 4 stories. TOD setbacks require 10 feet in front, 10 feet on sides, 25 feet in rear, and 15 percent open space. Density is limited first by the approved 119-unit program (115 one-bedrooms, 4 studios) and the RS-4 no-build zone. Parking requires 1.0 space per efficiency or one-bedroom unit.",
+    "value": "Land cost at the $3,500,000 ask is $29,412 per approved unit across 119 units, or $875,000 per lot for a 4-lot subdivision. A second analyst's pro forma estimates supportable land value at negative $33,348,606 based on a $375 per square foot hard cost and a 2.97 percent yield on cost.",
     "diligence": [
-     "Obtain written confirmation of 2018 Special Case approval validity and expiration status.",
-     "Check building permit status with the town building department.",
-     "Review court settlement documentation and condition 8 constraints.",
-     "Confirm Coastal Area Management (CAM) review compliance.",
-     "Verify utility connections and capacity for the approved 119-unit program."
+     "Verify current status and validity of the 2018 zoning approval and building permits with the Stratford Zoning Commission.",
+     "Inspect the site to clarify assessor records indicating two 4-story buildings constructed in 2026.",
+     "Review title records to verify settlement terms and condition 8 restrictions.",
+     "Obtain full Coastal Area Management (CAM) and flood plain compliance documentation.",
+     "Commission a local market rent and sales comp study, as FACTS lack verified rent and comp data."
     ],
-    "enablers": "TOD Overlay District permits multifamily via Special Case approval, reduced parking at 1.0 space per unit, and building height up to 60 ft.",
-    "highest_and_best_use": "Not enough data due to a lack of market rents, sale prices, and land comps in the FACTS.",
+    "enablers": "TOD Overlay District special permit, which grants reduced parking (1.0 space per unit) and increased density.",
+    "highest_and_best_use": "Not enough data. FACTS lack local rent comps, sales prices, and land comps required to determine highest and best use.",
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:25.495859+00:00"
+   "checked_utc": "2026-12-02T16:40:50.991689+00:00"
   },
   {
    "id": "ffd-467-tunxis",
@@ -672,7 +725,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:25.497241+00:00"
+   "checked_utc": "2026-12-02T16:40:50.994438+00:00"
   },
   {
    "id": "dbr-56-town-hill",
@@ -787,7 +840,7 @@
     "letter_angle": "Approach the owner with an inquiry on co-development or acquisition options given ongoing site clearing and approved plans for the 24-unit building.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:25.498624+00:00"
+   "checked_utc": "2026-12-02T16:40:50.996591+00:00"
   },
   {
    "id": "bx-3848-bailey",
@@ -1098,7 +1151,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:26.751951+00:00"
+   "checked_utc": "2026-12-02T16:40:52.092495+00:00"
   },
   {
    "id": "bx-1901-harrison",
@@ -1405,7 +1458,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-02T14:49:27.494287+00:00"
+   "checked_utc": "2026-12-02T16:40:52.929808+00:00"
   },
   {
    "id": "bx-927-home",
@@ -1712,7 +1765,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:28.739467+00:00"
+   "checked_utc": "2026-12-02T16:40:54.123959+00:00"
   },
   {
    "id": "bx-1185-grant",
@@ -2020,7 +2073,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:29.496493+00:00"
+   "checked_utc": "2026-12-02T16:40:54.864817+00:00"
   },
   {
    "id": "bx-2411-poplar",
@@ -2328,7 +2381,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:30.126676+00:00"
+   "checked_utc": "2026-12-02T16:40:56.179336+00:00"
   },
   {
    "id": "hunt-1815-schieffelin-ave-bronx",
@@ -2641,7 +2694,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-02T14:49:30.782885+00:00"
+   "checked_utc": "2026-12-02T16:40:56.906404+00:00"
   },
   {
    "id": "hunt-1716-barnes-ave-bronx",
@@ -2955,7 +3008,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:32.292296+00:00"
+   "checked_utc": "2026-12-02T16:40:58.366241+00:00"
   },
   {
    "id": "hunt-1831-paulding-ave-bronx",
@@ -3236,7 +3289,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:33.014970+00:00"
+   "checked_utc": "2026-12-02T16:40:59.392330+00:00"
   },
   {
    "id": "hunt-2468-st-raymonds-ave-bronx",
@@ -3518,7 +3571,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:34.167746+00:00"
+   "checked_utc": "2026-12-02T16:41:00.116626+00:00"
   },
   {
    "id": "hunt-129-e-233rd-st-bronx",
@@ -3799,7 +3852,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:49:35.687674+00:00"
+   "checked_utc": "2026-12-02T16:41:00.847772+00:00"
   },
   {
    "id": "hunt-524-n-terrace-ave-mount-vernon",
@@ -3909,7 +3962,7 @@
    },
    "facts_hash": "e88b286cc98c",
    "memo": null,
-   "checked_utc": "2026-12-02T14:53:43.520139+00:00"
+   "checked_utc": "2026-12-02T16:42:33.503344+00:00"
   },
   {
    "id": "hunt-652654-noble-ave-bridgeport",
@@ -4050,7 +4103,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:43.521824+00:00"
+   "checked_utc": "2026-12-02T16:42:33.505713+00:00"
   },
   {
    "id": "hunt-111-calhoun-pl-bridgeport",
@@ -4192,7 +4245,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:43.523275+00:00"
+   "checked_utc": "2026-12-02T16:42:33.508005+00:00"
   },
   {
    "id": "hunt-203205-lenox-ave-bridgeport",
@@ -4334,7 +4387,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:43.524711+00:00"
+   "checked_utc": "2026-12-02T16:42:33.510184+00:00"
   },
   {
    "id": "hunt-556-westside-ave-jersey-city",
@@ -4566,7 +4619,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:43.526152+00:00"
+   "checked_utc": "2026-12-02T16:42:33.512388+00:00"
   },
   {
    "id": "hunt-145-beverly-rd-white-plains",
@@ -4757,7 +4810,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:43.527555+00:00"
+   "checked_utc": "2026-12-02T16:42:33.514553+00:00"
   },
   {
    "id": "hunt-89-neptune-ave-jersey-city",
@@ -4970,7 +5023,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:43.528966+00:00"
+   "checked_utc": "2026-12-02T16:42:33.516781+00:00"
   },
   {
    "id": "hunt-753-den-rd-stamford",
@@ -5149,7 +5202,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:43.530355+00:00"
+   "checked_utc": "2026-12-02T16:42:33.518952+00:00"
   },
   {
    "id": "hunt-3729-paulding-ave-bronx",
@@ -5435,7 +5488,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:44.262728+00:00"
+   "checked_utc": "2026-12-02T16:42:34.436120+00:00"
   },
   {
    "id": "hunt-182184-lincoln-ave-yonkers",
@@ -5616,7 +5669,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:44.264172+00:00"
+   "checked_utc": "2026-12-02T16:42:34.438389+00:00"
   },
   {
    "id": "hunt-1001-summit-ave-bronx",
@@ -5906,7 +5959,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:45.115349+00:00"
+   "checked_utc": "2026-12-02T16:42:35.405909+00:00"
   },
   {
    "id": "hunt-1730-hunt-ave-bronx",
@@ -6195,7 +6248,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:46.034807+00:00"
+   "checked_utc": "2026-12-02T16:42:36.170716+00:00"
   },
   {
    "id": "hunt-1074-university-ave-bronx",
@@ -6485,7 +6538,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:46.743750+00:00"
+   "checked_utc": "2026-12-02T16:42:36.967075+00:00"
   },
   {
    "id": "hunt-4165-laconia-ave-bronx",
@@ -6772,7 +6825,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:47.500407+00:00"
+   "checked_utc": "2026-12-02T16:42:37.561421+00:00"
   },
   {
    "id": "hunt-1148-e-211th-st-bronx",
@@ -7027,7 +7080,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-02T14:53:48.345880+00:00"
+   "checked_utc": "2026-12-02T16:42:38.232239+00:00"
   },
   {
    "id": "hunt-113-old-bay-st-peekskill",
@@ -7147,7 +7200,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.347324+00:00"
+   "checked_utc": "2026-12-02T16:42:38.234396+00:00"
   },
   {
    "id": "hunt-120-smith-st-peekskill",
@@ -7268,7 +7321,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.348741+00:00"
+   "checked_utc": "2026-12-02T16:42:38.236509+00:00"
   },
   {
    "id": "hunt-931-2nd-st-peekskill",
@@ -7388,7 +7441,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.350109+00:00"
+   "checked_utc": "2026-12-02T16:42:38.238623+00:00"
   },
   {
    "id": "hunt-298-bleloch-ave-peekskill",
@@ -7509,7 +7562,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.351511+00:00"
+   "checked_utc": "2026-12-02T16:42:38.240782+00:00"
   },
   {
    "id": "hunt-806-bay-st-peekskill",
@@ -7629,7 +7682,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.352927+00:00"
+   "checked_utc": "2026-12-02T16:42:38.242946+00:00"
   },
   {
    "id": "hunt-527-union-ave-peekskill",
@@ -7749,7 +7802,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.354332+00:00"
+   "checked_utc": "2026-12-02T16:42:38.245071+00:00"
   },
   {
    "id": "hunt-26-pratt-st-new-rochelle",
@@ -7882,7 +7935,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.355745+00:00"
+   "checked_utc": "2026-12-02T16:42:38.247229+00:00"
   },
   {
    "id": "hunt-83-horton-ave-new-rochelle",
@@ -8015,7 +8068,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-02T14:53:48.358074+00:00"
+   "checked_utc": "2026-12-02T16:42:38.249384+00:00"
   },
   {
    "id": "hunt-1-bayview-ave-new-rochelle",
@@ -8148,7 +8201,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.359591+00:00"
+   "checked_utc": "2026-12-02T16:42:38.251556+00:00"
   },
   {
    "id": "hunt-17-3rd-st-new-rochelle",
@@ -8282,7 +8335,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.361053+00:00"
+   "checked_utc": "2026-12-02T16:42:38.253734+00:00"
   },
   {
    "id": "hunt-59-crescent-ave-new-rochelle",
@@ -8416,7 +8469,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.362492+00:00"
+   "checked_utc": "2026-12-02T16:42:38.255917+00:00"
   },
   {
    "id": "hunt-1-lemke-pl-new-rochelle",
@@ -8548,7 +8601,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.363903+00:00"
+   "checked_utc": "2026-12-02T16:42:38.258075+00:00"
   },
   {
    "id": "hunt-292-5th-ave-new-rochelle",
@@ -8681,7 +8734,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.365282+00:00"
+   "checked_utc": "2026-12-02T16:42:38.260206+00:00"
   },
   {
    "id": "hunt-27-high-st-crotononhudson",
@@ -8756,7 +8809,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.366641+00:00"
+   "checked_utc": "2026-12-02T16:42:38.262300+00:00"
   },
   {
    "id": "hunt-73-melrose-ave-crotononhudson",
@@ -8823,7 +8876,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:48.367994+00:00"
+   "checked_utc": "2026-12-02T16:42:38.264415+00:00"
   },
   {
    "id": "hunt-6029-huxley-ave-bronx",
@@ -9094,7 +9147,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:49.187584+00:00"
+   "checked_utc": "2026-12-02T16:42:38.958574+00:00"
   },
   {
    "id": "hunt-2808-palisade-ave-weehawken",
@@ -9158,7 +9211,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:49.189059+00:00"
+   "checked_utc": "2026-12-02T16:42:38.960823+00:00"
   },
   {
    "id": "hunt-528-undercliff-ave-edgewater",
@@ -9232,7 +9285,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:49.190470+00:00"
+   "checked_utc": "2026-12-02T16:42:38.962911+00:00"
   },
   {
    "id": "hunt-107-old-palisade-rd-fort-lee",
@@ -9297,7 +9350,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:49.191827+00:00"
+   "checked_utc": "2026-12-02T16:42:38.964994+00:00"
   },
   {
    "id": "hunt-13311343-intervale-ave-bronx",
@@ -9551,7 +9604,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:49.937591+00:00"
+   "checked_utc": "2026-12-02T16:42:39.605418+00:00"
   },
   {
    "id": "hunt-408-e-154th-st-bronx",
@@ -9807,7 +9860,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:50.585341+00:00"
+   "checked_utc": "2026-12-02T16:42:40.369494+00:00"
   },
   {
    "id": "hunt-757-warburton-ave-yonkers",
@@ -9998,7 +10051,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:50.586774+00:00"
+   "checked_utc": "2026-12-02T16:42:40.371716+00:00"
   },
   {
    "id": "hunt-143-oliver-ave-yonkers",
@@ -10179,7 +10232,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:50.588210+00:00"
+   "checked_utc": "2026-12-02T16:42:40.373904+00:00"
   },
   {
    "id": "hunt-127-downing-st-yonkers",
@@ -10359,7 +10412,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:50.589612+00:00"
+   "checked_utc": "2026-12-02T16:42:40.376076+00:00"
   },
   {
    "id": "hunt-2889-zulette-ave-bronx",
@@ -10649,7 +10702,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-02T14:53:51.508948+00:00"
+   "checked_utc": "2026-12-02T16:42:41.102109+00:00"
   },
   {
    "id": "hunt-1865-barnes-ave-bronx",
@@ -10936,7 +10989,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:52.110878+00:00"
+   "checked_utc": "2026-12-02T16:42:42.261150+00:00"
   },
   {
    "id": "hunt-2819-roebling-ave-bronx",
@@ -11227,7 +11280,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:52.705105+00:00"
+   "checked_utc": "2026-12-02T16:42:43.285819+00:00"
   },
   {
    "id": "hunt-127-park-ave-yonkers",
@@ -11406,7 +11459,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:52.706532+00:00"
+   "checked_utc": "2026-12-02T16:42:43.287969+00:00"
   },
   {
    "id": "hunt-526-n-terrace-ave-mount-vernon",
@@ -11510,7 +11563,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:52.707924+00:00"
+   "checked_utc": "2026-12-02T16:42:43.290064+00:00"
   },
   {
    "id": "hunt-32-terrace-ave-ossining",
@@ -11579,7 +11632,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:53:52.709285+00:00"
+   "checked_utc": "2026-12-02T16:42:43.292131+00:00"
   },
   {
    "id": "hunt-187-old-mamaroneck-rd-white-plains",
@@ -11769,7 +11822,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:54:12.302471+00:00"
+   "checked_utc": "2026-12-02T16:42:43.294242+00:00"
   },
   {
    "id": "hunt-13471351-intervale-ave-3lot-package-1347-1349-1351-bronx",
@@ -12042,7 +12095,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:54:12.970188+00:00"
+   "checked_utc": "2026-12-02T16:42:44.086619+00:00"
   },
   {
    "id": "hunt-1720-boone-ave-bronx",
@@ -12369,7 +12422,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:54:13.564088+00:00"
+   "checked_utc": "2026-12-02T16:42:44.859775+00:00"
   },
   {
    "id": "hunt-4638-white-plains-rd-bronx",
@@ -12626,7 +12679,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:54:14.135348+00:00"
+   "checked_utc": "2026-12-02T16:42:45.532354+00:00"
   },
   {
    "id": "hunt-675-east-223rd-st-bronx",
@@ -12882,7 +12935,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:54:33.828576+00:00"
+   "checked_utc": "2026-12-02T16:42:46.235848+00:00"
   },
   {
    "id": "hunt-2769-reservoir-ave-bronx",
@@ -13196,7 +13249,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:54:34.737956+00:00"
+   "checked_utc": "2026-12-02T16:42:46.824119+00:00"
   },
   {
    "id": "hunt-742-east-214th-st-bronx",
@@ -13453,7 +13506,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:54:35.429578+00:00"
+   "checked_utc": "2026-12-02T16:42:47.429134+00:00"
   },
   {
    "id": "hunt-east-tremont-bronx-development-site-25x145-lot-r71-east-trem",
@@ -13685,7 +13738,7 @@
    },
    "facts_hash": "4cf19d794268",
    "memo": null,
-   "checked_utc": "2026-12-02T14:57:55.991712+00:00"
+   "checked_utc": "2026-12-02T16:44:19.499560+00:00"
   },
   {
    "id": "hunt-4352-wilder-ave-bronx",
@@ -13942,7 +13995,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:57:56.657971+00:00"
+   "checked_utc": "2026-12-02T16:44:20.265224+00:00"
   },
   {
    "id": "yon-1.-445-10",
@@ -14176,7 +14229,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:58:05.556856+00:00"
+   "checked_utc": "2026-12-02T16:44:23.353507+00:00"
   },
   {
    "id": "yon-1.-176-29",
@@ -14410,7 +14463,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T14:58:14.268335+00:00"
+   "checked_utc": "2026-12-02T16:44:26.020910+00:00"
   },
   {
    "id": "yon-1.-211-66",
@@ -14644,7 +14697,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-02T14:58:25.360701+00:00"
+   "checked_utc": "2026-12-02T16:44:29.037604+00:00"
   },
   {
    "id": "yon-4.-4652-56",
@@ -14666,10 +14719,24 @@
      "1 lot only: ~85 ft frontage on Cresthill Rd; two S-75 lots need 150 ft."
     ],
     "parcel": {
-     "error": "<urlopen error timed out>"
+     "source": "Westchester County tax parcels; Yonkers Code Ch. 43, Table 43-3 (thru Ord. 4-2025); parking Table 43-4",
+     "printkey": "4.-4652-56",
+     "zoning": "S-75",
+     "lot_sf": 22018,
+     "street_frontage_ft": 83,
+     "property_class": "210",
+     "owner": "Rego, Michael",
+     "rule": "S-75: 7,500 sf and 75 ft of width at the street line per lot; every lot must front a mapped street",
+     "lots_by_area": 2,
+     "lots_by_frontage": 1,
+     "lots_allowed": 1
     },
-    "scenarios_units": {},
-    "ask_per_unit": {},
+    "scenarios_units": {
+     "lots allowed": "1"
+    },
+    "ask_per_unit": {
+     "lots allowed": "$745,000"
+    },
     "local_context": {
      "board_precedents": [
       {
@@ -14837,11 +14904,13 @@
      "sources": "https://ecode360.com/print/YO0144?guid=15113784 https://img1.wsimg.com/blobby/go/3024eaf7-0344-48d2-937e-d8196330dfa4/downloads/A-3d_Dimensional%20Requirements%20for%20Certain%20Zoni.pdf?ver=1668115373995 https://ecode360.com/15115892 https://ecode360.com/attachment/339639/YO0144-043d%20Table%2043-4.pdf https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/ArcGIS/rest/services/Westchester_County_Parcels/FeatureServer https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "low"
     },
-    "conflicts_with_independent_check": []
+    "conflicts_with_independent_check": [
+     "Units: BOUNTY up to 1 vs Muse 2"
+    ]
    },
-   "facts_hash": "3bf6e262e576",
+   "facts_hash": "450cc3693426",
    "memo": null,
-   "checked_utc": "2026-12-02T15:02:01.604955+00:00"
+   "checked_utc": "2026-12-02T16:46:09.065748+00:00"
   },
   {
    "id": "yon-4.-4651-86",
@@ -14863,10 +14932,24 @@
      "2 lots: ~168 ft frontage, 17,096 sf. ~50 ft grade change."
     ],
     "parcel": {
-     "error": "<urlopen error timed out>"
+     "source": "Westchester County tax parcels; Yonkers Code Ch. 43, Table 43-3 (thru Ord. 4-2025); parking Table 43-4",
+     "printkey": "4.-4651-86",
+     "zoning": "S-75",
+     "lot_sf": 17096,
+     "street_frontage_ft": 167,
+     "property_class": "210",
+     "owner": "Rodrigues, Jose",
+     "rule": "S-75: 7,500 sf and 75 ft of width at the street line per lot; every lot must front a mapped street",
+     "lots_by_area": 2,
+     "lots_by_frontage": 2,
+     "lots_allowed": 2
     },
-    "scenarios_units": {},
-    "ask_per_unit": {},
+    "scenarios_units": {
+     "lots allowed": "2"
+    },
+    "ask_per_unit": {
+     "lots allowed": "$595,000"
+    },
     "local_context": {
      "board_precedents": [
       {
@@ -15036,9 +15119,9 @@
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "d9dcfa1a7580",
+   "facts_hash": "5f323ad22862",
    "memo": null,
-   "checked_utc": "2026-12-02T15:05:23.890485+00:00"
+   "checked_utc": "2026-12-02T16:47:52.907603+00:00"
   },
   {
    "id": "nyc-4004110018",
@@ -15162,7 +15245,7 @@
     "letter_angle": "Approach the off-market owner directly to assess interest in a potential sale or joint-venture development.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T15:05:24.050561+00:00"
+   "checked_utc": "2026-12-02T16:47:53.111574+00:00"
   },
   {
    "id": "nyc-2023490080",
@@ -15461,7 +15544,7 @@
     "letter_angle": "Approach Public Storage with an inquiry regarding surplus or non-core development rights on their Gerard Avenue parcel for a potential residential joint venture or outright acquisition.",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-02T15:05:24.168027+00:00"
+   "checked_utc": "2026-12-02T16:47:53.269056+00:00"
   },
   {
    "id": "nyc-4003810005",
@@ -15564,7 +15647,7 @@
    },
    "facts_hash": "fe4f39184f8f",
    "memo": null,
-   "checked_utc": "2026-12-02T15:06:59.944457+00:00"
+   "checked_utc": "2026-12-02T16:49:26.134704+00:00"
   },
   {
    "id": "nyc-2023200066",
@@ -15862,7 +15945,7 @@
     "letter_angle": "Directly approach owner Mott Haven Holdings, LLC with an off-market inquiry focusing on a joint venture or favorable terms.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T15:07:00.106240+00:00"
+   "checked_utc": "2026-12-02T16:49:26.260282+00:00"
   },
   {
    "id": "nyc-2030550047",
@@ -16163,7 +16246,7 @@
     "letter_angle": "Approach BAKTIDY ASSOCIATES off-market to gauge sale interest, offering a fast as-of-right closing structure.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T15:07:00.171607+00:00"
+   "checked_utc": "2026-12-02T16:49:26.432639+00:00"
   },
   {
    "id": "nyc-3025650060",
@@ -16288,7 +16371,7 @@
     "letter_angle": "Approach owner Seventy West Realty LLC directly to explore an off-market acquisition or partnership around the MX-8 zoning potential.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-02T15:07:00.288458+00:00"
+   "checked_utc": "2026-12-02T16:49:26.592419+00:00"
   }
  ],
  "method": "BOUNTY feasibility memos: land-use attorney + architect review for every listed site\nand the strongest off-market targets.\n\nTwo layers, kept separate on purpose:\n  1. FACTS AND MATH (deterministic): parcel data from the official GIS (NYC MapPLUTO,\n     Westchester County parcels), street frontage measured edge by edge, the zoning\n     district's floor area (NYC ZR 23-22 standard and UAP), verified municipal rules\n     (Yonkers Table 43-3 / 43-4: FAR, lot area per unit, coverage, parking), approvals\n     with their public sources (bounty/data/feasibility_sites.json).\n  2. MEMO (Gemini, free tier, no web access): writes the attorney/architect memo from\n     those facts only. It may not add approvals, dates, numbers or programs that are not\n     in the facts; anything missing is listed as a diligence item.\n\nOutput: bounty/data/feasibility.json"
