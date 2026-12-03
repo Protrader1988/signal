@@ -191,6 +191,11 @@
       "date": "2026-12-02",
       "value": 81059.29,
       "spy": 96000.72
+    },
+    {
+      "date": "2026-12-03",
+      "value": 80681.23,
+      "spy": 96042.3
     }
   ],
   "trades": [
@@ -245,57 +250,57 @@
   ],
   "spy_start": 769.6400146484375,
   "start_value": 100000.0,
-  "updated": "2026-12-02",
-  "value": 81059.29,
-  "return_pct": -18.94,
-  "spy_return_pct": -4.0,
+  "updated": "2026-12-03",
+  "value": 80681.23,
+  "return_pct": -19.32,
+  "spy_return_pct": -3.96,
   "max_drawdown_pct": -22.76,
-  "days_tracked": 36,
+  "days_tracked": 37,
   "holdings": [
     {
       "ticker": "VLO",
       "shares": 26.5108,
-      "price": 356.72,
-      "value": 9456.92,
-      "weight_pct": 11.7
-    },
-    {
-      "ticker": "PSX",
-      "shares": 37.4102,
-      "price": 252.79,
-      "value": 9456.92,
-      "weight_pct": 11.7
-    },
-    {
-      "ticker": "TGT",
-      "shares": 53.6532,
-      "price": 176.26,
-      "value": 9456.92,
-      "weight_pct": 11.7
-    },
-    {
-      "ticker": "AMGN",
-      "shares": 19.6039,
-      "price": 482.4,
-      "value": 9456.92,
-      "weight_pct": 11.7
-    },
-    {
-      "ticker": "COP",
-      "shares": 67.2229,
-      "price": 140.68,
-      "value": 9456.92,
+      "price": 356.86,
+      "value": 9460.63,
       "weight_pct": 11.7
     },
     {
       "ticker": "MRK",
       "shares": 66.262,
-      "price": 142.72,
-      "value": 9456.92,
+      "price": 142.75,
+      "value": 9458.9,
       "weight_pct": 11.7
+    },
+    {
+      "ticker": "TGT",
+      "shares": 53.6532,
+      "price": 175.95,
+      "value": 9440.28,
+      "weight_pct": 11.7
+    },
+    {
+      "ticker": "PSX",
+      "shares": 37.4102,
+      "price": 251.23,
+      "value": 9398.56,
+      "weight_pct": 11.6
+    },
+    {
+      "ticker": "AMGN",
+      "shares": 19.6039,
+      "price": 477.52,
+      "value": 9361.25,
+      "weight_pct": 11.6
+    },
+    {
+      "ticker": "COP",
+      "shares": 67.2229,
+      "price": 137.51,
+      "value": 9243.82,
+      "weight_pct": 11.5
     }
   ],
-  "cash_pct": 30.0,
+  "cash_pct": 30.1,
   "label": "TRACKED, NOT TRADED. A calculation on real closing prices with trading costs charged; no orders are placed.",
   "rule": "70% in the top 10% of momentum stocks, 30% in Bitcoin while it is above its 150-day average (cash otherwise). Rebalanced monthly.",
   "backtest": "2018 to 2026 backtest: 41% a year, worst drop -31%, more than two years underwater at one point; lost 14% in 2018. Treat as an upper bound: the stock list was picked with hindsight."
