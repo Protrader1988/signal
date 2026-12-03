@@ -1,13 +1,8 @@
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WBA"}}}
-$WBA: No data found, symbol may be delisted
-
-1 Failed download:
-['WBA']: No data found, symbol may be delisted
-panel 104 tickers x 1002 sessions, through 2026-11-30
-purged 2 phantom day-records across all books
-lab: 13 books, 34 live days, allocator sharpe -14.99 vs equal-weight -15.0 vs SPY -1.5
-  mom_12_1         w=0.08 live_sharpe=-5.7 hindsight_sharpe=1.02 status=live
-  lowvol           w=0.08 live_sharpe=0.34 hindsight_sharpe=0.12 status=live
-  near_high        w=0.08 live_sharpe=-1.96 hindsight_sharpe=0.19 status=live
-  invvol_mom       w=0.08 live_sharpe=-4.07 hindsight_sharpe=0.98 status=live
-  rev_5d           w=0.08 live_sharpe=-4.19 hindsight_sharpe=0.33 status=live
+panel 104 tickers x 1002 sessions, through 2026-12-02
+purged 1 phantom day-records across all books
+lab: 13 books, 35 live days, allocator sharpe -12.73 vs equal-weight -12.73 vs SPY -1.24
+  mom_12_1         w=0.08 live_sharpe=-4.62 hindsight_sharpe=1.09 status=live
+  lowvol           w=0.08 live_sharpe=-0.1 hindsight_sharpe=0.11 status=live
+  near_high        w=0.08 live_sharpe=-1.9 hindsight_sharpe=0.27 status=live
+  invvol_mom       w=0.08 live_sharpe=-3.51 hindsight_sharpe=1.05 status=live
+  flow_rotation    w=0.08 live_sharpe=-3.61 hindsight_sharpe=0.56 status=live

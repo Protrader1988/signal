@@ -1,17 +1,16 @@
 {
   "started": "2026-10-02",
-  "cash": 23362.07,
+  "cash": 24317.79,
   "shares": {
-    "MU": 10.184349607084808,
-    "AMD": 18.185186207418923,
-    "VLO": 22.25547227139564,
-    "PSX": 30.86668120535896,
-    "MRK": 57.22278395490221,
-    "TGT": 53.602550831822846,
-    "TMO": 12.436200042272237
+    "VLO": 26.510755246356158,
+    "PSX": 37.41017008192113,
+    "TGT": 53.65322216366664,
+    "AMGN": 19.6038904715891,
+    "COP": 67.22289690216898,
+    "MRK": 66.26202748707726
   },
   "btc_qty": 0.0,
-  "month": "2026-11",
+  "month": "2026-12",
   "history": [
     {
       "date": "2026-10-02",
@@ -187,6 +186,11 @@
       "date": "2026-11-30",
       "value": 79178.17,
       "spy": 95228.93
+    },
+    {
+      "date": "2026-12-02",
+      "value": 81059.29,
+      "spy": 96000.72
     }
   ],
   "trades": [
@@ -222,68 +226,76 @@
       "date": "2026-11-11",
       "type": "Bitcoin rule OFF - sold",
       "cost": 58.55
+    },
+    {
+      "date": "2026-12-02",
+      "type": "monthly rebalance",
+      "added": [
+        "AMGN",
+        "COP"
+      ],
+      "dropped": [
+        "AMD",
+        "MU",
+        "TMO"
+      ],
+      "bitcoin": "cash",
+      "cost": 47.81
     }
   ],
   "spy_start": 769.6400146484375,
   "start_value": 100000.0,
-  "updated": "2026-11-30",
-  "value": 79178.17,
-  "return_pct": -20.82,
-  "spy_return_pct": -4.77,
+  "updated": "2026-12-02",
+  "value": 81059.29,
+  "return_pct": -18.94,
+  "spy_return_pct": -4.0,
   "max_drawdown_pct": -22.76,
-  "days_tracked": 35,
+  "days_tracked": 36,
   "holdings": [
     {
-      "ticker": "TGT",
-      "shares": 53.6026,
-      "price": 170.99,
-      "value": 9165.5,
-      "weight_pct": 11.6
-    },
-    {
-      "ticker": "TMO",
-      "shares": 12.4362,
-      "price": 687.9,
-      "value": 8554.86,
-      "weight_pct": 10.8
-    },
-    {
-      "ticker": "MRK",
-      "shares": 57.2228,
-      "price": 142.16,
-      "value": 8134.79,
-      "weight_pct": 10.3
-    },
-    {
-      "ticker": "AMD",
-      "shares": 18.1852,
-      "price": 427.78,
-      "value": 7779.26,
-      "weight_pct": 9.8
+      "ticker": "VLO",
+      "shares": 26.5108,
+      "price": 356.72,
+      "value": 9456.92,
+      "weight_pct": 11.7
     },
     {
       "ticker": "PSX",
-      "shares": 30.8667,
-      "price": 245.92,
-      "value": 7590.73,
-      "weight_pct": 9.6
+      "shares": 37.4102,
+      "price": 252.79,
+      "value": 9456.92,
+      "weight_pct": 11.7
     },
     {
-      "ticker": "VLO",
-      "shares": 22.2555,
-      "price": 339.65,
-      "value": 7559.07,
-      "weight_pct": 9.5
+      "ticker": "TGT",
+      "shares": 53.6532,
+      "price": 176.26,
+      "value": 9456.92,
+      "weight_pct": 11.7
     },
     {
-      "ticker": "MU",
-      "shares": 10.1843,
-      "price": 690.46,
-      "value": 7031.89,
-      "weight_pct": 8.9
+      "ticker": "AMGN",
+      "shares": 19.6039,
+      "price": 482.4,
+      "value": 9456.92,
+      "weight_pct": 11.7
+    },
+    {
+      "ticker": "COP",
+      "shares": 67.2229,
+      "price": 140.68,
+      "value": 9456.92,
+      "weight_pct": 11.7
+    },
+    {
+      "ticker": "MRK",
+      "shares": 66.262,
+      "price": 142.72,
+      "value": 9456.92,
+      "weight_pct": 11.7
     }
   ],
-  "cash_pct": 29.5,
+  "cash_pct": 30.0,
   "label": "TRACKED, NOT TRADED. A calculation on real closing prices with trading costs charged; no orders are placed.",
   "rule": "70% in the top 10% of momentum stocks, 30% in Bitcoin while it is above its 150-day average (cash otherwise). Rebalanced monthly.",
   "backtest": "2018 to 2026 backtest: 41% a year, worst drop -31%, more than two years underwater at one point; lost 14% in 2018. Treat as an upper bound: the stock list was picked with hindsight."
