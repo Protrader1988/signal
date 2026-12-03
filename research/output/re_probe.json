@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-10-05T03:25:40.078596+00:00",
+  "generated_utc": "2026-12-03T03:14:41.448078+00:00",
   "results": [
     {
       "name": "NYC PLUTO (Socrata 64uk-42ks)",
@@ -80,23 +80,9 @@
     },
     {
       "name": "NYS tax parcels (data.ny.gov 7vem-aaz7) Westchester",
-      "ok": true,
+      "ok": false,
       "note": "NYS parcel/assessment",
-      "rows": 1,
-      "sample_fields": [
-        "roll_year",
-        "county_name",
-        "municipality_code",
-        "municipality_name",
-        "school_district_code",
-        "school_district_name",
-        "swis_code",
-        "roll_section",
-        "property_class",
-        "property_class_description",
-        "print_key_code",
-        "parcel_address_number"
-      ],
+      "error": "TimeoutError: The read operation timed out",
       "url": "https://data.ny.gov/resource/7vem-aaz7.json?$limit=1&county_name=Westchester"
     },
     {
@@ -122,23 +108,9 @@
     },
     {
       "name": "NYS tax parcels Dutchess",
-      "ok": true,
+      "ok": false,
       "note": "Dutchess coverage",
-      "rows": 1,
-      "sample_fields": [
-        "roll_year",
-        "county_name",
-        "municipality_code",
-        "municipality_name",
-        "school_district_code",
-        "school_district_name",
-        "swis_code",
-        "tax_class",
-        "roll_section",
-        "property_class",
-        "property_class_description",
-        "print_key_code"
-      ],
+      "error": "TimeoutError: The read operation timed out",
       "url": "https://data.ny.gov/resource/7vem-aaz7.json?$limit=1&county_name=Dutchess"
     },
     {
@@ -225,6 +197,6 @@
       "url": "https://www.zoningatlas.org/api"
     }
   ],
-  "ok_count": 12,
+  "ok_count": 10,
   "total": 16
 }

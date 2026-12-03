@@ -1,19 +1,19 @@
 # Backtest results
 
-_Generated 2026-10-05T03:23:32.706377+00:00_
+_Generated 2026-12-03T03:12:01.747929+00:00_
 
 ## US equities/ETFs
-Universe: 65 names · 2017-01-03 → 2026-10-02
-- **position_strategy** (full): CAGR 26.7%, Sharpe 1.04, maxDD -33.5%
-    out-of-sample (since 2023-09-08): CAGR 28.5%, Sharpe 1.2, maxDD -27.8%
-- **swing_strategy** (full): CAGR 0.4%, Sharpe 0.12, maxDD -55.5%
-    out-of-sample (since 2023-09-08): CAGR 2.7%, Sharpe 0.24, maxDD -30.1%
-- benchmark: CAGR 15.3%, Sharpe 0.87, maxDD -33.7%
+Universe: 65 names · 2017-01-03 → 2026-12-02
+- **position_strategy** (full): CAGR 24.3%, Sharpe 0.97, maxDD -33.5%
+    out-of-sample (since 2023-10-17): CAGR 23.8%, Sharpe 1.02, maxDD -27.8%
+- **swing_strategy** (full): CAGR -0.5%, Sharpe 0.08, maxDD -55.5%
+    out-of-sample (since 2023-10-17): CAGR 0.8%, Sharpe 0.13, maxDD -30.1%
+- benchmark: CAGR 14.5%, Sharpe 0.84, maxDD -33.7%
 
 ## Major crypto
-Universe: 11 names · 2017-01-01 → 2026-10-05
-- **position_strategy** (full): CAGR 23.0%, Sharpe 0.64, maxDD -80.4%
-    out-of-sample (since 2023-08-02): CAGR -12.8%, Sharpe 0.05, maxDD -69.8%
-- **swing_strategy** (full): CAGR 37.5%, Sharpe 0.7, maxDD -82.9%
-    out-of-sample (since 2023-08-02): CAGR 10.0%, Sharpe 0.45, maxDD -75.0%
-- benchmark: CAGR 110.8%, Sharpe 1.31, maxDD -87.1%
+Universe: 11 names · 2017-01-01 → 2026-12-03
+- **position_strategy** (full): CAGR 15.8%, Sharpe 0.56, maxDD -84.7%
+    out-of-sample (since 2023-09-10): CAGR -19.8%, Sharpe -0.1, maxDD -77.9%
+- **swing_strategy** (full): CAGR 32.9%, Sharpe 0.66, maxDD -82.9%
+    out-of-sample (since 2023-09-10): CAGR 7.9%, Sharpe 0.41, maxDD -75.0%
+- benchmark: CAGR 98.1%, Sharpe 1.24, maxDD -87.1%
