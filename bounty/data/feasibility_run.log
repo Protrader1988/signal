@@ -12,8 +12,8 @@ dbr-56-town-hill facts only
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
 gemini-flash-latest: HTTP 429
-gemini-flash-latest: HTTP 429
-memo failed bx-3848-bailey HTTP Error 429: Too Many Requests
+gemini-flash-latest: HTTP 503
+memo failed bx-3848-bailey HTTP Error 503: Service Unavailable
 bx-3848-bailey facts only
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
@@ -41,7 +41,7 @@ memo failed bx-2411-poplar HTTP Error 429: Too Many Requests
 bx-2411-poplar facts only
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
-gemini-flash-latest: HTTP 429
+gemini-flash-latest: HTTP 503
 gemini-flash-latest: HTTP 429
 memo failed hunt-1815-schieffelin-ave-bronx HTTP Error 429: Too Many Requests
 hunt-1815-schieffelin-ave-bronx facts only
@@ -114,8 +114,8 @@ hunt-1730-hunt-ave-bronx facts only
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
 gemini-flash-latest: HTTP 429
-gemini-flash-latest: HTTP 503
-memo failed hunt-1074-university-ave-bronx HTTP Error 503: Service Unavailable
+gemini-flash-latest: HTTP 429
+memo failed hunt-1074-university-ave-bronx HTTP Error 429: Too Many Requests
 hunt-1074-university-ave-bronx facts only
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
