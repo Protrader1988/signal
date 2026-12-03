@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T04:44:42.029171+00:00",
+ "generated_utc": "2026-12-03T14:39:25.177019+00:00",
  "memos": [
   {
    "id": "pch-15-n-main",
@@ -161,7 +161,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T03:41:54.495061+00:00"
+   "checked_utc": "2026-12-03T13:21:50.375816+00:00"
   },
   {
    "id": "bpt-439-e-main",
@@ -315,7 +315,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T03:41:54.497786+00:00"
+   "checked_utc": "2026-12-03T13:21:50.378616+00:00"
   },
   {
    "id": "str-225-lordship",
@@ -481,7 +481,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T03:41:54.500415+00:00"
+   "checked_utc": "2026-12-03T13:21:50.380734+00:00"
   },
   {
    "id": "str-382-ferry",
@@ -628,7 +628,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T03:41:54.502968+00:00"
+   "checked_utc": "2026-12-03T13:21:50.382765+00:00"
   },
   {
    "id": "ffd-467-tunxis",
@@ -800,7 +800,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T03:41:54.505536+00:00"
+   "checked_utc": "2026-12-03T13:21:50.384816+00:00"
   },
   {
    "id": "dbr-56-town-hill",
@@ -910,7 +910,7 @@
    },
    "facts_hash": "12ba50983e76",
    "memo": null,
-   "checked_utc": "2026-12-03T03:43:25.070623+00:00"
+   "checked_utc": "2026-12-03T13:23:32.681252+00:00"
   },
   {
    "id": "bx-3848-bailey",
@@ -1209,7 +1209,7 @@
    },
    "facts_hash": "e6f6636d8799",
    "memo": null,
-   "checked_utc": "2026-12-03T03:44:57.375029+00:00"
+   "checked_utc": "2026-12-03T13:25:06.686637+00:00"
   },
   {
    "id": "bx-1901-harrison",
@@ -1504,8 +1504,30 @@
     "conflicts_with_independent_check": []
    },
    "facts_hash": "2a2d07293694",
-   "memo": null,
-   "checked_utc": "2026-12-03T03:46:28.345614+00:00"
+   "memo": {
+    "verdict": "An 11 to 16 unit residential building is permitted as of right, but the project is unfeasible at the $999,000 ask price.",
+    "as_of_right": "R7-1 zoning allows multifamily development as of right. On a 2,800 square foot lot, standard FAR 3.44 permits 9,632 gross square feet (~11 units). The building footprint is capped at 1,900 square feet due to a 30-foot rear yard requirement (ZR 23-342). Parking is 0 spaces per ZR 25-232.",
+    "approval_path": "As-of-right for market-rate or UAP developments using standard DOB permits. A qualifying 100% affordable project requires an HPD/HDC regulatory agreement. As-of-right execution carries low discretionary entitlement risk.",
+    "legal_issues": [
+     "Verification of vacant status and title clearance for the existing 1920 single-family building.",
+     "Review of the broker-provided survey to confirm boundary lines on the irregular lot.",
+     "Execution of an HPD/HDC regulatory agreement if pursuing the qualifying affordable tier."
+    ],
+    "test_fit": "The building footprint is limited to 1,900 square feet by rear yard envelope rules. Max height is 75 feet (~7 floors) for standard tier and 105 feet (~10 floors) for UAP or qualifying affordable tiers. Unit count yields ~11 standard units, ~13 UAP units, and ~16 qualifying affordable units. Density is limited by FAR, not height, coverage, or parking.",
+    "value": "At the $999,000 ask, land cost is $71,357 to $99,900 per unit standard, and $49,950 to $66,600 per unit under UAP. Local land comps range from $83 to $130 per buildable square foot. A second analyst's pro forma estimates maximum supportable land value at -$1,252,000 for conventional units, recommending an offer price of $0.",
+    "diligence": [
+     "Obtain and review the broker-offered property survey.",
+     "Verify MIH status confirmation for lot 2028680164.",
+     "Perform a title search and verify vacant status of the existing structure.",
+     "Confirm wide-street footnote applicability for standard FAR with architect per ZR 23-22.",
+     "Order a Phase I Environmental Site Assessment."
+    ],
+    "enablers": "Universal Affordability Preference (UAP) under ZR Ch 27 allows FAR 4.13 (~13 units). Qualifying affordable housing under ZR 23-22 with an HPD/HDC agreement allows FAR 5.01 (~16 units). Zero parking required.",
+    "highest_and_best_use": "Market-rate rental is the baseline standard product based on area rents ($2,580 studio, $2,895 1BR, $3,300 2BR at The Bronx Vibe). However, financial feasibility fails across all tiers at the current asking price according to a second analyst's estimates.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-03T13:28:27.895595+00:00"
   },
   {
    "id": "bx-927-home",
@@ -1800,7 +1822,7 @@
    },
    "facts_hash": "6cc9f9b4f53f",
    "memo": null,
-   "checked_utc": "2026-12-03T03:47:59.228946+00:00"
+   "checked_utc": "2026-12-03T13:32:03.092455+00:00"
   },
   {
    "id": "bx-1185-grant",
@@ -2097,7 +2119,7 @@
    },
    "facts_hash": "a9bff35b7171",
    "memo": null,
-   "checked_utc": "2026-12-03T03:49:30.224113+00:00"
+   "checked_utc": "2026-12-03T13:35:28.950805+00:00"
   },
   {
    "id": "bx-2411-poplar",
@@ -2394,7 +2416,7 @@
    },
    "facts_hash": "84d6936b0ac0",
    "memo": null,
-   "checked_utc": "2026-12-03T03:51:01.211878+00:00"
+   "checked_utc": "2026-12-03T13:37:49.981863+00:00"
   },
   {
    "id": "hunt-1815-schieffelin-ave-bronx",
@@ -2696,7 +2718,7 @@
    },
    "facts_hash": "792063c1242b",
    "memo": null,
-   "checked_utc": "2026-12-03T03:52:34.962420+00:00"
+   "checked_utc": "2026-12-03T13:39:24.857809+00:00"
   },
   {
    "id": "hunt-1716-barnes-ave-bronx",
@@ -2998,7 +3020,7 @@
    },
    "facts_hash": "0ded32605ed4",
    "memo": null,
-   "checked_utc": "2026-12-03T03:54:05.940730+00:00"
+   "checked_utc": "2026-12-03T13:40:58.894902+00:00"
   },
   {
    "id": "hunt-1831-paulding-ave-bronx",
@@ -3268,7 +3290,7 @@
    },
    "facts_hash": "c6b257dcb47c",
    "memo": null,
-   "checked_utc": "2026-12-03T03:55:37.005391+00:00"
+   "checked_utc": "2026-12-03T13:42:32.746543+00:00"
   },
   {
    "id": "hunt-2468-st-raymonds-ave-bronx",
@@ -3539,7 +3561,7 @@
    },
    "facts_hash": "fa220fc4a0e6",
    "memo": null,
-   "checked_utc": "2026-12-03T03:57:07.969993+00:00"
+   "checked_utc": "2026-12-03T13:45:51.559251+00:00"
   },
   {
    "id": "hunt-129-e-233rd-st-bronx",
@@ -3808,8 +3830,30 @@
     "conflicts_with_independent_check": []
    },
    "facts_hash": "9b56cb3cd07e",
-   "memo": null,
-   "checked_utc": "2026-12-03T03:58:39.040565+00:00"
+   "memo": {
+    "verdict": "A 4-unit market-rate rental building is realistically buildable as-of-right, but the site is not worth pursuing at the $399,000 asking price.",
+    "as_of_right": "R5 zoning allows a standard residential FAR of 1.50 (ZR 23-21) on the 1,791 sf lot, yielding 2,687 buildable sf. Under ZR 23-52, dividing 2,687 sf by the 680 dwelling unit factor yields 3.95, which rounds up to 4 units. The lot meets the 1,700 sf minimum area and 18 ft minimum width for multiple dwellings under ZR 23-11.",
+    "approval_path": "As-of-right multifamily development. This requires standard Department of Buildings plan approval without discretionary board reviews, minimizing time and legal risk.",
+    "legal_issues": [
+     "Seller disclaimers explicitly state no representations that the lot is buildable.",
+     "Parcel search returned an error in MapPLUTO, requiring verification of tax lot status and title boundaries.",
+     "Qualifying residential site FAR of 2.00 is unavailable because lot size and location fail ZR 12-10 tests."
+    ],
+    "test_fit": "The building footprint is approximately 1,036 sf based on a 25.17 ft width and 41.17 ft depth, after providing a 10 ft front yard (ZR 23-321) and 20 ft rear yard (ZR 23-342). Up to 4 stories fit within the 45 ft maximum height cap (ZR 23-422). Density is limited first by the 1.50 FAR cap to ~4 units. Parking requires 2 spaces under ZR 25-232, which are fully waived because the requirement is 5 spaces or fewer.",
+    "value": "At the $399,000 ask, land cost is $99,750 per buildable unit ($148.49 per buildable sf). A second analyst's pro forma estimates the maximum supportable land value at $173,637 ($43,409 per unit), indicating the ask is overvalued compared to Bronx land comps ranging from $83 to $130 per buildable sf.",
+    "diligence": [
+     "Obtain a certified boundary survey and title report to confirm lot lines and unencumbered title.",
+     "Verify tax lot existence and buildability with the NYC Department of Buildings and Finance.",
+     "Confirm utility line locations and sewer connection capacity along East 233rd Street.",
+     "Order a Phase I Environmental Site Assessment.",
+     "Review standard DOB plan examination requirements for attached or multiple dwelling infill."
+    ],
+    "enablers": "None. No MIH overlay, TOD designation, or qualifying site rules apply to increase density on this lot.",
+    "highest_and_best_use": "A 4-unit market-rate rental building totaling 2,687 sf maximizes site utilization. Local new-construction rents at The Bronx Vibe range from $2,580 for studios to $3,300 for 2BRs, but achieving feasibility depends on negotiating a land price cut of over 50 percent.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-03T13:46:11.327908+00:00"
   },
   {
    "id": "hunt-524-n-terrace-ave-mount-vernon",
@@ -3918,8 +3962,30 @@
     "conflicts_with_independent_check": []
    },
    "facts_hash": "e88b286cc98c",
-   "memo": null,
-   "checked_utc": "2026-12-03T04:00:09.500435+00:00"
+   "memo": {
+    "verdict": "A 4-unit residential building is achievable subject to variance or nonconforming lot approvals, but the project is not worth pursuing at the $269,000 asking price due to negative projected yields.",
+    "as_of_right": "The site sits in the RMF-10 district. The density rule of 1,200 sq ft of lot area per dwelling unit caps the 4,991 sq ft lot at 4 units (4,991 divided by 1,200 equals 4.15). Maximum height is 42 feet and 3 stories. Maximum building coverage is 40% (1,996 sq ft) and maximum total impervious coverage is 70% (3,494 sq ft). Required off-street parking is 2 spaces per unit, totaling 8 spaces for 4 units.",
+    "approval_path": "Development requires site plan approval along with pre-existing lot eligibility under Section 267-13D or Zoning Board of Appeals area variances. The lot is dimensionally nonconforming with 4,991 sq ft of lot area versus the 10,000 sq ft minimum, and 50 feet of width versus the 75 feet minimum. This path adds entitlement time and risk.",
+    "legal_issues": [
+     "Dimensional nonconformity in lot area and width requires Section 267-13D pre-existing lot proof or ZBA area variances.",
+     "Potential area variances required for setbacks or coverage, matching precedent ZBA Case ZB-23-8 at 420 North Terrace Avenue.",
+     "Sellers make no representations that the parcel is buildable and are selling the property as-is."
+    ],
+    "test_fit": "Setback constraints create a 1,942 sq ft footprint envelope (front yard 20 ft, side yards 15 ft total, rear yard 25 ft). A 3-story building yields 5,827 gross sq ft. Parking for 8 vehicles requires about 1,300 sq ft, placing total site impervious coverage at 3,240 sq ft, which is below the 70% limit of 3,494 sq ft. Density is limited first by the lot area per unit rule (4 units), not bulk or parking.",
+    "value": "At the $269,000 asking price, land cost is $67,250 per buildable unit for a 4-unit plan. A second analyst's estimate indicates a 2.97% yield on cost and a maximum land value of negative $892,750, indicating the property fails financial underwriting at the ask.",
+    "diligence": [
+     "Verify recorded deed history to confirm Section 267-13D pre-existing nonconforming lot eligibility.",
+     "Obtain a certified boundary and topographic survey to confirm lot dimensions and setbacks.",
+     "Review ZBA precedent files for Case ZB-23-8 at 420 North Terrace Avenue regarding variance likelihood.",
+     "Confirm water and sewer utility capacity along North Terrace Avenue.",
+     "Verify official zoning map status directly with the Mount Vernon Building Department."
+    ],
+    "enablers": "Section 267-13D pre-existing lot provisions or ZBA area variances.",
+    "highest_and_best_use": "A 4-unit market-rate rental building represents the maximum permitted density. Local rental comps at 516 Locust Street reach $2,495 for 1BR units and $3,195 for 2BR units. Feasibility depends on securing zoning relief and lowering total acquisition and construction costs.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-03T13:46:36.757321+00:00"
   },
   {
    "id": "hunt-652654-noble-ave-bridgeport",
@@ -4060,7 +4126,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:00:09.504068+00:00"
+   "checked_utc": "2026-12-03T13:46:36.759770+00:00"
   },
   {
    "id": "hunt-111-calhoun-pl-bridgeport",
@@ -4202,7 +4268,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:00:09.507410+00:00"
+   "checked_utc": "2026-12-03T13:46:36.761809+00:00"
   },
   {
    "id": "hunt-203205-lenox-ave-bridgeport",
@@ -4344,7 +4410,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:00:09.510737+00:00"
+   "checked_utc": "2026-12-03T13:46:36.763849+00:00"
   },
   {
    "id": "hunt-556-westside-ave-jersey-city",
@@ -4568,8 +4634,31 @@
     "conflicts_with_independent_check": []
    },
    "facts_hash": "baee800b4437",
-   "memo": null,
-   "checked_utc": "2026-12-03T04:01:39.966411+00:00"
+   "memo": {
+    "verdict": "A 5-story mixed-use building with 1 commercial space and 5 residential units is achievable as-of-right, but the site is not worth pursuing at the $699,000 ask.",
+    "as_of_right": "In the NC-1 zone, Sec 345-46E permits 5 stories and 55 feet for mixed-use buildings with residential above the ground floor. The 2,379 SF lot requires a 15% rear yard (approx 357 SF) with 0 ft front and side setbacks, yielding a 2,022 SF footprint. Across 4 residential floors above ground commercial, gross residential area is 8,088 SF, allowing approx 5 units at 1,400 SF each. No parking is required for lots under 5,000 SF per Sec 345-46F.6.",
+    "approval_path": "site plan",
+    "legal_issues": [
+     "Complete text for NC-1 lot coverage in Sec 345-46 is unreadable online due to a Cloudflare block and requires direct verification.",
+     "West Side Avenue Redevelopment Plan applicability must be re-confirmed against Boundary Map #2.",
+     "Lack of prior Planning Board or Board of Adjustment approvals on file for Block 19301 Lot 68.",
+     "Exemption from Jersey City Ch 187 inclusionary zoning mandates must be confirmed since project is under 15 units."
+    ],
+    "test_fit": "The site envelope on a 25 ft by 94.2 ft lot allows a 2,022 SF footprint after subtracting the 15% rear yard setback. The 5-story/55 ft height limit yields 1 ground commercial space and 4 upper residential floors total grossing 10,110 SF. The envelope supports 5 residential units. Zero parking spaces are required because the lot is under 5,000 SF. Lot size and height limits restrict density first.",
+    "value": "At the $699,000 ask, land cost is $139,800 per buildable unit for a 5-unit scheme. This is significantly higher than the nearby land comp at 414-432 Hoboken Ave, which sold at $49,618 per unit. A second analyst's estimate projects a maximum supportable land value of -$3,154,014 and a yield on cost of 2.37% at this price.",
+    "diligence": [
+     "Obtain full unblocked text of Jersey City Land Development Ordinance Sec 345-46 to verify NC-1 lot coverage rules.",
+     "Check Boundary Map #2 of the West Side Avenue Redevelopment Plan to confirm Block 19301 is excluded.",
+     "Order a tax map survey to confirm 25 ft frontage and 2,379 SF lot size as an existing conforming lot of record.",
+     "Verify FEMA MSC flood map data directly before closing despite Zone X point query result.",
+     "Confirm status of listing conceptual plans with the broker."
+    ],
+    "enablers": "No zoning enablers or overlays are available to increase density beyond 5 units on this lot.",
+    "highest_and_best_use": "A 5-story mixed-use building with 1 ground-floor commercial space and 5 rental units above. Local market rents at the nearby Tetris building ($2,350 for 1BR, $2,600 for 2BR) support residential rental product. However, execution depends on securing a severe reduction in land price, as a second analyst's pro forma estimates a 2.37% yield on cost at the current ask.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-03T13:47:47.153607+00:00"
   },
   {
    "id": "hunt-145-beverly-rd-white-plains",
@@ -4760,7 +4849,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:01:39.969371+00:00"
+   "checked_utc": "2026-12-03T13:47:47.156092+00:00"
   },
   {
    "id": "hunt-89-neptune-ave-jersey-city",
@@ -4965,7 +5054,7 @@
    },
    "facts_hash": "fb2f27dc36d9",
    "memo": null,
-   "checked_utc": "2026-12-03T04:03:10.424100+00:00"
+   "checked_utc": "2026-12-03T13:49:18.216579+00:00"
   },
   {
    "id": "hunt-753-den-rd-stamford",
@@ -5144,7 +5233,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:03:10.426785+00:00"
+   "checked_utc": "2026-12-03T13:49:18.218892+00:00"
   },
   {
    "id": "hunt-3729-paulding-ave-bronx",
@@ -5418,7 +5507,7 @@
    },
    "facts_hash": "56437ef5b60c",
    "memo": null,
-   "checked_utc": "2026-12-03T04:04:41.345799+00:00"
+   "checked_utc": "2026-12-03T13:50:50.161684+00:00"
   },
   {
    "id": "hunt-182184-lincoln-ave-yonkers",
@@ -5599,7 +5688,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:04:41.348514+00:00"
+   "checked_utc": "2026-12-03T13:50:50.163905+00:00"
   },
   {
    "id": "hunt-1001-summit-ave-bronx",
@@ -5876,7 +5965,7 @@
    },
    "facts_hash": "f505d4593cd9",
    "memo": null,
-   "checked_utc": "2026-12-03T04:06:12.576106+00:00"
+   "checked_utc": "2026-12-03T13:52:21.533512+00:00"
   },
   {
    "id": "hunt-1730-hunt-ave-bronx",
@@ -6152,7 +6241,7 @@
    },
    "facts_hash": "9dd157ecaf80",
    "memo": null,
-   "checked_utc": "2026-12-03T04:07:43.619303+00:00"
+   "checked_utc": "2026-12-03T13:53:52.616339+00:00"
   },
   {
    "id": "hunt-1074-university-ave-bronx",
@@ -6430,7 +6519,7 @@
    },
    "facts_hash": "33f734a457e8",
    "memo": null,
-   "checked_utc": "2026-12-03T04:09:14.633393+00:00"
+   "checked_utc": "2026-12-03T13:55:25.048919+00:00"
   },
   {
    "id": "hunt-4165-laconia-ave-bronx",
@@ -6706,7 +6795,7 @@
    },
    "facts_hash": "76fc5fcfe2a3",
    "memo": null,
-   "checked_utc": "2026-12-03T04:10:45.680565+00:00"
+   "checked_utc": "2026-12-03T13:57:36.217344+00:00"
   },
   {
    "id": "hunt-1148-e-211th-st-bronx",
@@ -6948,7 +7037,7 @@
    },
    "facts_hash": "2c9161f68b5b",
    "memo": null,
-   "checked_utc": "2026-12-03T04:12:17.185942+00:00"
+   "checked_utc": "2026-12-03T13:59:07.346341+00:00"
   },
   {
    "id": "hunt-113-old-bay-st-peekskill",
@@ -7068,7 +7157,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.188690+00:00"
+   "checked_utc": "2026-12-03T13:59:07.348658+00:00"
   },
   {
    "id": "hunt-120-smith-st-peekskill",
@@ -7189,7 +7278,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.191282+00:00"
+   "checked_utc": "2026-12-03T13:59:07.350685+00:00"
   },
   {
    "id": "hunt-931-2nd-st-peekskill",
@@ -7309,7 +7398,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.193799+00:00"
+   "checked_utc": "2026-12-03T13:59:07.352657+00:00"
   },
   {
    "id": "hunt-298-bleloch-ave-peekskill",
@@ -7430,7 +7519,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.196341+00:00"
+   "checked_utc": "2026-12-03T13:59:07.354703+00:00"
   },
   {
    "id": "hunt-806-bay-st-peekskill",
@@ -7550,7 +7639,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.198913+00:00"
+   "checked_utc": "2026-12-03T13:59:07.356748+00:00"
   },
   {
    "id": "hunt-527-union-ave-peekskill",
@@ -7670,7 +7759,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.201440+00:00"
+   "checked_utc": "2026-12-03T13:59:07.358786+00:00"
   },
   {
    "id": "hunt-26-pratt-st-new-rochelle",
@@ -7803,7 +7892,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.203971+00:00"
+   "checked_utc": "2026-12-03T13:59:07.360829+00:00"
   },
   {
    "id": "hunt-83-horton-ave-new-rochelle",
@@ -7936,7 +8025,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-03T04:12:17.206555+00:00"
+   "checked_utc": "2026-12-03T13:59:07.362884+00:00"
   },
   {
    "id": "hunt-1-bayview-ave-new-rochelle",
@@ -8069,7 +8158,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.209137+00:00"
+   "checked_utc": "2026-12-03T13:59:07.364903+00:00"
   },
   {
    "id": "hunt-17-3rd-st-new-rochelle",
@@ -8203,7 +8292,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.211685+00:00"
+   "checked_utc": "2026-12-03T13:59:07.366927+00:00"
   },
   {
    "id": "hunt-59-crescent-ave-new-rochelle",
@@ -8337,7 +8426,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.214270+00:00"
+   "checked_utc": "2026-12-03T13:59:07.368987+00:00"
   },
   {
    "id": "hunt-1-lemke-pl-new-rochelle",
@@ -8469,7 +8558,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.216882+00:00"
+   "checked_utc": "2026-12-03T13:59:07.371027+00:00"
   },
   {
    "id": "hunt-292-5th-ave-new-rochelle",
@@ -8602,7 +8691,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.219380+00:00"
+   "checked_utc": "2026-12-03T13:59:07.373029+00:00"
   },
   {
    "id": "hunt-27-high-st-crotononhudson",
@@ -8677,7 +8766,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.221880+00:00"
+   "checked_utc": "2026-12-03T13:59:07.375106+00:00"
   },
   {
    "id": "hunt-73-melrose-ave-crotononhudson",
@@ -8744,7 +8833,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:12:17.224474+00:00"
+   "checked_utc": "2026-12-03T13:59:07.377142+00:00"
   },
   {
    "id": "hunt-6029-huxley-ave-bronx",
@@ -9003,7 +9092,7 @@
    },
    "facts_hash": "5b658156b138",
    "memo": null,
-   "checked_utc": "2026-12-03T04:13:48.197434+00:00"
+   "checked_utc": "2026-12-03T14:02:23.302079+00:00"
   },
   {
    "id": "hunt-2808-palisade-ave-weehawken",
@@ -9067,7 +9156,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:13:48.200150+00:00"
+   "checked_utc": "2026-12-03T14:02:23.304353+00:00"
   },
   {
    "id": "hunt-528-undercliff-ave-edgewater",
@@ -9141,7 +9230,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:13:48.202673+00:00"
+   "checked_utc": "2026-12-03T14:02:23.306345+00:00"
   },
   {
    "id": "hunt-107-old-palisade-rd-fort-lee",
@@ -9206,7 +9295,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:13:48.205181+00:00"
+   "checked_utc": "2026-12-03T14:02:23.308318+00:00"
   },
   {
    "id": "hunt-13311343-intervale-ave-bronx",
@@ -9448,7 +9537,7 @@
    },
    "facts_hash": "24b71719237b",
    "memo": null,
-   "checked_utc": "2026-12-03T04:15:19.357518+00:00"
+   "checked_utc": "2026-12-03T14:03:54.916170+00:00"
   },
   {
    "id": "hunt-408-e-154th-st-bronx",
@@ -9691,7 +9780,7 @@
    },
    "facts_hash": "e13beffcdcb8",
    "memo": null,
-   "checked_utc": "2026-12-03T04:16:50.292642+00:00"
+   "checked_utc": "2026-12-03T14:06:28.196597+00:00"
   },
   {
    "id": "hunt-757-warburton-ave-yonkers",
@@ -9882,7 +9971,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:16:50.295409+00:00"
+   "checked_utc": "2026-12-03T14:06:28.198966+00:00"
   },
   {
    "id": "hunt-143-oliver-ave-yonkers",
@@ -10063,7 +10152,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:16:50.297978+00:00"
+   "checked_utc": "2026-12-03T14:06:28.201037+00:00"
   },
   {
    "id": "hunt-127-downing-st-yonkers",
@@ -10243,7 +10332,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:16:50.300490+00:00"
+   "checked_utc": "2026-12-03T14:06:28.203093+00:00"
   },
   {
    "id": "hunt-2889-zulette-ave-bronx",
@@ -10520,7 +10609,7 @@
    },
    "facts_hash": "0019157a5dbe",
    "memo": null,
-   "checked_utc": "2026-12-03T04:18:21.280283+00:00"
+   "checked_utc": "2026-12-03T14:09:44.113217+00:00"
   },
   {
    "id": "hunt-1865-barnes-ave-bronx",
@@ -10794,7 +10883,7 @@
    },
    "facts_hash": "35ec933db2ff",
    "memo": null,
-   "checked_utc": "2026-12-03T04:19:52.230776+00:00"
+   "checked_utc": "2026-12-03T14:11:15.833887+00:00"
   },
   {
    "id": "hunt-2819-roebling-ave-bronx",
@@ -11071,8 +11160,32 @@
     ]
    },
    "facts_hash": "ff5b32b6f40a",
-   "memo": null,
-   "checked_utc": "2026-12-03T04:21:23.197239+00:00"
+   "memo": {
+    "verdict": "The property is legally restricted to a two-family detached home under R4A zoning, making the $899,999 asking price high relative to Bronx land comps.",
+    "as_of_right": "Under R4A rules (ZR 22-13), only detached single-family or two-family homes are permitted. Standard FAR is 1.00 (ZR 23-21), allowing 2,945 square feet of floor area on the 2,945-square-foot lot. Interior lot coverage is capped at 60 percent (ZR 23-361), yielding a 1,767-square-foot footprint. Required yards are 10 feet in front (ZR 23-321), 20 feet in rear (ZR 23-342), and two side yards (ZR 23-33). Maximum height is a 25-foot perimeter wall and a 35-foot ridge (ZR 23-421). Parking requires 1 space for a two-family home under ZR 25-222. Lot subdivision is not permitted because the 31-foot frontage and 2,945-square-foot area fall below the required 50 feet and 4,750 square feet for two lots.",
+    "approval_path": "An as-of-right renovation or replacement with a two-family home requires standard Department of Buildings permits, which offers a fast timeline and low entitlement risk. Any multifamily scheme above 2 units would require a discretionary variance from the Board of Standards and Appeals or a zoning map amendment, carrying extensive review timelines and high approval risk.",
+    "legal_issues": [
+     "Conflict between listing description of four existing apartments and the legal two-family status on municipal records.",
+     "R4A zoning restrictions prohibiting multifamily use under ZR 22-13.",
+     "Irregular lot code in PLUTO affecting actual zoning envelope and buildable footprint.",
+     "Existing tenant occupancy and vacating requirements for an as-is sale."
+    ],
+    "test_fit": "The building envelope permits a maximum footprint of 1,767 square feet with a 25-foot perimeter wall and 35-foot ridge. The as-of-right layout yields a 2-unit detached home averaging about 1,473 gross square feet per unit. Alternative analyst scenarios suggest 3 to 4 standard units or 4 to 6 units with affordable bonuses. Parking requires 1 off-street space. Density is restricted first by R4A use limits rather than floor area, height, or parking.",
+    "value": "At the $899,999 ask, land cost is $449,999 per unit for an as-of-right 2-unit detached home, or $306 per buildable square foot. The analyst scenarios estimate $225,000 to $300,000 per unit for 3 to 4 units, and $150,000 to $225,000 per unit for 4 to 6 units. Nearby Bronx development land comps trade lower, ranging from $83 to $130 per buildable square foot, with one comp trading at $60,417 per unit.",
+    "diligence": [
+     "Resolve the conflict between the analyst scenario of up to 6 units and the independent check finding that density is capped at 2 units.",
+     "Resolve the conflict between the analyst modeling multifamily development and the independent check finding that multifamily is not permitted in an R4A district.",
+     "Commission a boundary survey to verify irregular lot lines, frontage, and side yard setbacks.",
+     "Examine Department of Buildings records and Certificate of Occupancy to verify legal unit count versus existing layout.",
+     "Verify MIH status, street width classification on ZoLa, and eligibility for UAP bonuses on lots under 5,000 square feet.",
+     "Inspect the physical property to determine current occupancy, active leases, and tenant status."
+    ],
+    "enablers": "A C1-2 commercial overlay allows ground-floor local retail space. The parcel record notes a potential UAP affordable FAR of 1.50, but the independent check notes this bonus requires a 5,000-square-foot lot under ZR 12-10.",
+    "highest_and_best_use": "Not enough data to confirm whether a gut renovation or replacement with a two-family home maximizes value, as end-product sale comps for single- and two-family homes are not provided in the facts.",
+    "letter_angle": "",
+    "_model": "gemini-flash-latest"
+   },
+   "checked_utc": "2026-12-03T14:12:50.260872+00:00"
   },
   {
    "id": "hunt-127-park-ave-yonkers",
@@ -11251,7 +11364,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:21:23.200004+00:00"
+   "checked_utc": "2026-12-03T14:12:50.272000+00:00"
   },
   {
    "id": "hunt-526-n-terrace-ave-mount-vernon",
@@ -11355,7 +11468,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:21:23.202516+00:00"
+   "checked_utc": "2026-12-03T14:12:50.274361+00:00"
   },
   {
    "id": "hunt-32-terrace-ave-ossining",
@@ -11424,7 +11537,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:21:23.204989+00:00"
+   "checked_utc": "2026-12-03T14:12:50.276691+00:00"
   },
   {
    "id": "hunt-187-old-mamaroneck-rd-white-plains",
@@ -11614,7 +11727,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:21:23.207485+00:00"
+   "checked_utc": "2026-12-03T14:12:50.278937+00:00"
   },
   {
    "id": "hunt-13471351-intervale-ave-3lot-package-1347-1349-1351-bronx",
@@ -11874,7 +11987,7 @@
    },
    "facts_hash": "9f2b77f25a00",
    "memo": null,
-   "checked_utc": "2026-12-03T04:22:54.287600+00:00"
+   "checked_utc": "2026-12-03T14:14:21.434244+00:00"
   },
   {
    "id": "hunt-1720-boone-ave-bronx",
@@ -12188,7 +12301,7 @@
    },
    "facts_hash": "c2bf3445ac13",
    "memo": null,
-   "checked_utc": "2026-12-03T04:24:25.232732+00:00"
+   "checked_utc": "2026-12-03T14:15:52.527024+00:00"
   },
   {
    "id": "hunt-4638-white-plains-rd-bronx",
@@ -12433,7 +12546,7 @@
    },
    "facts_hash": "4958e1751e3f",
    "memo": null,
-   "checked_utc": "2026-12-03T04:25:57.310347+00:00"
+   "checked_utc": "2026-12-03T14:19:11.105120+00:00"
   },
   {
    "id": "hunt-675-east-223rd-st-bronx",
@@ -12678,7 +12791,7 @@
    },
    "facts_hash": "2b510b83333f",
    "memo": null,
-   "checked_utc": "2026-12-03T04:27:28.315129+00:00"
+   "checked_utc": "2026-12-03T14:20:43.076506+00:00"
   },
   {
    "id": "hunt-2769-reservoir-ave-bronx",
@@ -12980,7 +13093,7 @@
    },
    "facts_hash": "f12c0ea75152",
    "memo": null,
-   "checked_utc": "2026-12-03T04:28:59.396870+00:00"
+   "checked_utc": "2026-12-03T14:24:44.164498+00:00"
   },
   {
    "id": "hunt-742-east-214th-st-bronx",
@@ -13225,7 +13338,7 @@
    },
    "facts_hash": "d3f5eca30d36",
    "memo": null,
-   "checked_utc": "2026-12-03T04:30:30.411339+00:00"
+   "checked_utc": "2026-12-03T14:26:16.177487+00:00"
   },
   {
    "id": "hunt-east-tremont-bronx-development-site-25x145-lot-r71-east-trem",
@@ -13467,7 +13580,7 @@
    },
    "facts_hash": "066c7ef3f9fb",
    "memo": null,
-   "checked_utc": "2026-12-03T04:32:01.324011+00:00"
+   "checked_utc": "2026-12-03T14:27:47.922689+00:00"
   },
   {
    "id": "hunt-4352-wilder-ave-bronx",
@@ -13712,7 +13825,225 @@
    },
    "facts_hash": "9f7ee2f6388d",
    "memo": null,
-   "checked_utc": "2026-12-03T04:33:32.367821+00:00"
+   "checked_utc": "2026-12-03T14:29:19.207146+00:00"
+  },
+  {
+   "id": "hunt-860-868-870-east-147th-st-bronx",
+   "address": "860, 868 & 870 East 147th Street",
+   "muni": "Bronx",
+   "state": "NY",
+   "status": "Listed (LoopNet, 2026-12-03); via Muse, verify",
+   "ask": 7250000.0,
+   "facts": {
+    "address": "860, 868 & 870 East 147th Street",
+    "muni": "Bronx",
+    "state": "NY",
+    "jurisdiction": "NYC",
+    "ask": 7250000.0,
+    "status": "Listed (LoopNet, 2026-12-03); via Muse, verify",
+    "listing_url": "https://www.loopnet.com/Listing/860-868-870-East-147th-Street/39722009/",
+    "headline": "existing: 2,325 SF industrial building (1931) at 868 plus vacant land at 860 and 870, three-lot assemblage offered together by Ariel Property Advisors, listing updated Dec 2 2026, COMPUTED: lot 12,270 SF per MapPLUTO (7270+2500+2500) x R7X residfar 5.0 = 61,350 lawful BSF, ~77 units at 795 SF avg, $7,250,000 / 61,350 = $118.17 per buildable SF as-of-right standard tier - PASSES under $120; MIH tier labeled separately: FAR 6.0 = 73,620 BSF, ~93 units, $98.47/BSF, ASSEMBLAGE CANDIDATE",
+    "listing_lot_sf": 12270.0,
+    "listing_zoning": "R7X",
+    "listing_buildable_sf": null,
+    "found_by": "Muse",
+    "issues": [
+     "Listing details come from the listing page; confirm lot, zoning and status with the broker"
+    ],
+    "borough": "BX",
+    "parcel": {
+     "error": "lot not found in MapPLUTO"
+    },
+    "scenarios_units": {},
+    "ask_per_unit": {},
+    "local_context": {
+     "land_comps": [
+      {
+       "date": "2026-10-09",
+       "town": "Bronx",
+       "state": "NY",
+       "address": "4057 White Plains Road",
+       "type": "development site",
+       "price": "2200000",
+       "lot_sf": "",
+       "buildable_sf": "16875",
+       "units": "",
+       "price_per_buildable_sf": "130",
+       "price_per_unit": "",
+       "source": "IPRG",
+       "source_url": "https://www.iprg.com/deal-story-4057-white-plains-road/"
+      },
+      {
+       "date": "2026-10-06",
+       "town": "Bronx",
+       "state": "NY",
+       "address": "1925 Grand Concourse",
+       "type": "redevelopment",
+       "price": "8200000",
+       "lot_sf": "",
+       "buildable_sf": "",
+       "units": "",
+       "price_per_buildable_sf": "",
+       "price_per_unit": "",
+       "source": "Traded",
+       "source_url": "https://traded.co/deals/new-york/special-purpose/sale/1925-grand-concourse-3/"
+      },
+      {
+       "date": "2026-10-30",
+       "town": "Bronx",
+       "state": "NY",
+       "address": "721 Saint Ouen Street",
+       "type": "development site",
+       "price": "1175000",
+       "lot_sf": "",
+       "buildable_sf": "9820",
+       "units": "",
+       "price_per_buildable_sf": "120",
+       "price_per_unit": "",
+       "source": "Traded",
+       "source_url": "https://traded.co/deals/new-york/development-site/sale/deal-399438/"
+      },
+      {
+       "date": "2026-11-18",
+       "town": "Bronx",
+       "state": "NY",
+       "address": "3022 Cruger Avenue",
+       "type": "development site",
+       "price": "1250000",
+       "lot_sf": "",
+       "buildable_sf": "11000",
+       "units": "",
+       "price_per_buildable_sf": "114",
+       "price_per_unit": "",
+       "source": "Traded",
+       "source_url": "https://traded.co/deals/new-york/development-site/sale/3022-cruger-avenue/"
+      },
+      {
+       "date": "2026-11-23",
+       "town": "Bronx",
+       "state": "NY",
+       "address": "2449 Grand Avenue",
+       "type": "development site",
+       "price": "3625000",
+       "lot_sf": "5635",
+       "buildable_sf": "40864",
+       "units": "60",
+       "price_per_buildable_sf": "89",
+       "price_per_unit": "60417",
+       "source": "Traded",
+       "source_url": "https://traded.co/deals/new-york/development-site/sale/deal-400825/"
+      },
+      {
+       "date": "2026-11-23",
+       "town": "Bronx",
+       "state": "NY",
+       "address": "2923 Bruckner Boulevard",
+       "type": "land",
+       "price": "9700000",
+       "lot_sf": "",
+       "buildable_sf": "84459",
+       "units": "",
+       "price_per_buildable_sf": "115",
+       "price_per_unit": "",
+       "source": "Traded",
+       "source_url": "https://traded.co/deals/new-york/land/sale/2923-bruckner-boulevard/"
+      },
+      {
+       "date": "2026-11-17",
+       "town": "Bronx",
+       "state": "NY",
+       "address": "2795 Morris Avenue",
+       "type": "development site",
+       "price": "7820000",
+       "lot_sf": "9618",
+       "buildable_sf": "",
+       "units": "",
+       "price_per_buildable_sf": "",
+       "price_per_unit": "",
+       "source": "Traded",
+       "source_url": "https://traded.co/deals/new-york/multifamily/sale/2795-morris-avenue/"
+      },
+      {
+       "date": "2026-11-25",
+       "town": "Bronx",
+       "state": "NY",
+       "address": "457 Willis Avenue",
+       "type": "development site",
+       "price": "6000000",
+       "lot_sf": "11089",
+       "buildable_sf": "71863",
+       "units": "",
+       "price_per_buildable_sf": "83",
+       "price_per_unit": "",
+       "source": "Traded",
+       "source_url": "https://traded.co/deals/new-york/development-site/sale/deal-401794/"
+      }
+     ],
+     "market_rents_and_prices": [
+      {
+       "date": "2026-11-22",
+       "town": "Bronx",
+       "state": "NY",
+       "building": "The Bronx Vibe",
+       "year_built": "2024",
+       "unit_type": "studio",
+       "sf": "",
+       "rent_or_price": "2580",
+       "tenure": "rental",
+       "source_url": "https://streeteasy.com/building/the-bronx-vibe"
+      },
+      {
+       "date": "2026-11-22",
+       "town": "Bronx",
+       "state": "NY",
+       "building": "The Bronx Vibe",
+       "year_built": "2024",
+       "unit_type": "1BR",
+       "sf": "",
+       "rent_or_price": "2895",
+       "tenure": "rental",
+       "source_url": "https://streeteasy.com/building/the-bronx-vibe"
+      },
+      {
+       "date": "2026-11-22",
+       "town": "Bronx",
+       "state": "NY",
+       "building": "The Bronx Vibe",
+       "year_built": "2024",
+       "unit_type": "2BR",
+       "sf": "",
+       "rent_or_price": "3300",
+       "tenure": "rental",
+       "source_url": "https://streeteasy.com/building/the-bronx-vibe"
+      }
+     ],
+     "rezonings_and_incentives": [
+      {
+       "date": "2024-08-15",
+       "town": "Bronx",
+       "state": "NY",
+       "item": "Bronx Metro-North Station Area Plan",
+       "type": "rezoning",
+       "status": "adopted",
+       "effect": "Allows about 7,000 homes around four new Metro-North stations in Parkchester/Van Nest, Morris Park, Hunts Point and Co-op City",
+       "source_url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=6771686&GUID=5C24CC07-0C00-4212-86C2-B4597B0D8944&G=2FD004F1-D85B-4588-A648-0A736C77D6E3&Options=&Search="
+      },
+      {
+       "date": "2026-10-08",
+       "town": "Bronx",
+       "state": "NY",
+       "item": "Sojourner Truth - Mapes Rezoning",
+       "type": "rezoning",
+       "status": "adopted",
+       "effect": "Changes zoning from R7-1 to R8, eliminates a C1-4 district and establishes a C2-4 district within the proposed R8 district",
+       "source_url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=8198632&GUID=41FCEA58-BE31-42D7-A0BB-5845266488DE&Options=&Search="
+      }
+     ]
+    }
+   },
+   "facts_hash": "1cc4808f80ef",
+   "memo": null,
+   "checked_utc": "2026-12-03T14:31:03.268862+00:00"
   },
   {
    "id": "yon-1.-445-10",
@@ -13946,7 +14277,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:33:41.743367+00:00"
+   "checked_utc": "2026-12-03T14:31:10.604269+00:00"
   },
   {
    "id": "yon-1.-176-29",
@@ -14180,7 +14511,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:33:51.216980+00:00"
+   "checked_utc": "2026-12-03T14:31:16.564655+00:00"
   },
   {
    "id": "yon-1.-211-66",
@@ -14414,7 +14745,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-03T04:34:02.948465+00:00"
+   "checked_utc": "2026-12-03T14:31:23.680066+00:00"
   },
   {
    "id": "yon-4.-4652-56",
@@ -14436,10 +14767,24 @@
      "1 lot only: ~85 ft frontage on Cresthill Rd; two S-75 lots need 150 ft."
     ],
     "parcel": {
-     "error": "<urlopen error timed out>"
+     "source": "Westchester County tax parcels; Yonkers Code Ch. 43, Table 43-3 (thru Ord. 4-2025); parking Table 43-4",
+     "printkey": "4.-4652-56",
+     "zoning": "S-75",
+     "lot_sf": 22018,
+     "street_frontage_ft": 83,
+     "property_class": "210",
+     "owner": "Rego, Michael",
+     "rule": "S-75: 7,500 sf and 75 ft of width at the street line per lot; every lot must front a mapped street",
+     "lots_by_area": 2,
+     "lots_by_frontage": 1,
+     "lots_allowed": 1
     },
-    "scenarios_units": {},
-    "ask_per_unit": {},
+    "scenarios_units": {
+     "lots allowed": "1"
+    },
+    "ask_per_unit": {
+     "lots allowed": "$745,000"
+    },
     "local_context": {
      "board_precedents": [
       {
@@ -14607,11 +14952,13 @@
      "sources": "https://ecode360.com/print/YO0144?guid=15113784 https://img1.wsimg.com/blobby/go/3024eaf7-0344-48d2-937e-d8196330dfa4/downloads/A-3d_Dimensional%20Requirements%20for%20Certain%20Zoni.pdf?ver=1668115373995 https://ecode360.com/15115892 https://ecode360.com/attachment/339639/YO0144-043d%20Table%2043-4.pdf https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/ArcGIS/rest/services/Westchester_County_Parcels/FeatureServer https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "low"
     },
-    "conflicts_with_independent_check": []
+    "conflicts_with_independent_check": [
+     "Units: BOUNTY up to 1 vs Muse 2"
+    ]
    },
-   "facts_hash": "3bf6e262e576",
+   "facts_hash": "450cc3693426",
    "memo": null,
-   "checked_utc": "2026-12-03T04:37:09.944786+00:00"
+   "checked_utc": "2026-12-03T14:33:14.731881+00:00"
   },
   {
    "id": "yon-4.-4651-86",
@@ -14633,10 +14980,24 @@
      "2 lots: ~168 ft frontage, 17,096 sf. ~50 ft grade change."
     ],
     "parcel": {
-     "error": "<urlopen error timed out>"
+     "source": "Westchester County tax parcels; Yonkers Code Ch. 43, Table 43-3 (thru Ord. 4-2025); parking Table 43-4",
+     "printkey": "4.-4651-86",
+     "zoning": "S-75",
+     "lot_sf": 17096,
+     "street_frontage_ft": 167,
+     "property_class": "210",
+     "owner": "Rodrigues, Jose",
+     "rule": "S-75: 7,500 sf and 75 ft of width at the street line per lot; every lot must front a mapped street",
+     "lots_by_area": 2,
+     "lots_by_frontage": 2,
+     "lots_allowed": 2
     },
-    "scenarios_units": {},
-    "ask_per_unit": {},
+    "scenarios_units": {
+     "lots allowed": "2"
+    },
+    "ask_per_unit": {
+     "lots allowed": "$595,000"
+    },
     "local_context": {
      "board_precedents": [
       {
@@ -14806,9 +15167,9 @@
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "d9dcfa1a7580",
+   "facts_hash": "5f323ad22862",
    "memo": null,
-   "checked_utc": "2026-12-03T04:40:09.772781+00:00"
+   "checked_utc": "2026-12-03T14:34:52.657892+00:00"
   },
   {
    "id": "nyc-4004110018",
@@ -14932,7 +15293,7 @@
     "letter_angle": "Approach the off-market owner directly to assess interest in a potential sale or joint-venture development.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:40:09.939111+00:00"
+   "checked_utc": "2026-12-03T14:34:52.806810+00:00"
   },
   {
    "id": "nyc-2023490080",
@@ -15219,7 +15580,7 @@
    },
    "facts_hash": "fec38441e074",
    "memo": null,
-   "checked_utc": "2026-12-03T04:41:40.498534+00:00"
+   "checked_utc": "2026-12-03T14:36:23.545442+00:00"
   },
   {
    "id": "nyc-4003810005",
@@ -15350,7 +15711,7 @@
     "letter_angle": "Approach the off-market owner to inquire about acquiring the vacant parcel for as-of-right residential redevelopment subject to environmental diligence.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:41:40.600749+00:00"
+   "checked_utc": "2026-12-03T14:36:23.727859+00:00"
   },
   {
    "id": "nyc-2023200066",
@@ -15637,7 +15998,7 @@
    },
    "facts_hash": "304b9decf7f2",
    "memo": null,
-   "checked_utc": "2026-12-03T04:43:11.194210+00:00"
+   "checked_utc": "2026-12-03T14:37:54.329400+00:00"
   },
   {
    "id": "nyc-2030550047",
@@ -15924,7 +16285,7 @@
    },
    "facts_hash": "196ff94e1421",
    "memo": null,
-   "checked_utc": "2026-12-03T04:44:41.840158+00:00"
+   "checked_utc": "2026-12-03T14:39:25.007269+00:00"
   },
   {
    "id": "nyc-3025650060",
@@ -16049,7 +16410,7 @@
     "letter_angle": "Approach owner Seventy West Realty LLC directly to explore an off-market acquisition or partnership around the MX-8 zoning potential.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-03T04:44:42.028493+00:00"
+   "checked_utc": "2026-12-03T14:39:25.176282+00:00"
   }
  ],
  "method": "BOUNTY feasibility memos: land-use attorney + architect review for every listed site\nand the strongest off-market targets.\n\nTwo layers, kept separate on purpose:\n  1. FACTS AND MATH (deterministic): parcel data from the official GIS (NYC MapPLUTO,\n     Westchester County parcels), street frontage measured edge by edge, the zoning\n     district's floor area (NYC ZR 23-22 standard and UAP), verified municipal rules\n     (Yonkers Table 43-3 / 43-4: FAR, lot area per unit, coverage, parking), approvals\n     with their public sources (bounty/data/feasibility_sites.json).\n  2. MEMO (Gemini, free tier, no web access): writes the attorney/architect memo from\n     those facts only. It may not add approvals, dates, numbers or programs that are not\n     in the facts; anything missing is listed as a diligence item.\n\nOutput: bounty/data/feasibility.json"
