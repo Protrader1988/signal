@@ -1,16 +1,10 @@
 rolling-sales fields: ['borough', 'neighborhood', 'building_class_category', 'tax_class_at_present', 'block', 'lot', 'building_class_at_present', 'address', 'zip_code', 'residential_units', 'commercial_units', 'total_units', 'land_square_feet', 'gross_square_feet', 'year_built', 'tax_class_at_time_of_sale', 'building_class_at_time_of', 'sale_price', 'sale_date']
-comps class-filter failed: HTTP Error 503: Service Unavailable
-land comps $/SF: {'BX': None, 'BK': None, 'QN': None} (0 usable sales of 0 fetched)
+land comps $/SF: {'BX': 318.0, 'BK': 467.0, 'QN': 295.0} (348 usable sales of 1205 fetched)
 zoning radar: 5625 lots inside rezonings, 136 blocks with upzonings
 PLUTO 1322 parcels fetched
-excluded 512 non-acquirable owners; underwrote 700
-  ACRIS legals boro 2 chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS parties chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS: 75 motivated (82 free-and-clear), 166 with tenure
-  streets: 294 resolved · wide 42 · 24 re-underwritten at wide-street FAR
-  ECB chunk failed: HTTP Error 503: Service Unavailable
-  ECB chunk failed: HTTP Error 503: Service Unavailable
-  diligence: DOB 151 lots w/ violations · ECB 94 · lien sale 19 · DEC sites 39709
-  diligence: 49 lots with red flags, 24 flipped to pass, 19 on the lien sale list
-qualified 700 | actionable 367 (offer 358 / negotiate 9) | program 155 | pass 31 | rfp 147 | mailing 114 | new 0 | emitted 340
+excluded 512 non-acquirable owners; underwrote 741
+  ACRIS: 168 motivated (178 free-and-clear), 277 with tenure
+  streets: 333 resolved · wide 51 · 33 re-underwritten at wide-street FAR
+  diligence: DOB 133 lots w/ violations · ECB 120 · lien sale 21 · DEC sites 39793
+  diligence: 58 lots with red flags, 23 flipped to pass, 21 on the lien sale list
+qualified 741 | actionable 276 (offer 224 / negotiate 52) | program 252 | pass 64 | rfp 149 | mailing 143 | new 0 | emitted 340
