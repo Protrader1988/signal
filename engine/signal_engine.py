@@ -68,7 +68,7 @@ EQUITY_UNIVERSE=[
     "UNH","JNJ","LLY","MRK","PFE","ABBV","BMY","AMGN","GILD","CVS","MDT","TMO",
     "XOM","CVX","COP","SLB","OXY","EOG","PSX","VLO",
     "CAT","DE","HON","GE","BA","LMT","RTX","UPS","FDX","MMM","EMR",
-    "WMT","COST","HD","LOW","TGT","MCD","SBUX","NKE","PG","KO","PEP","CL","MO","WBA",
+    "WMT","COST","HD","LOW","TGT","MCD","SBUX","NKE","PG","KO","PEP","CL","MO",
     "DIS","CMCSA","T","VZ","PARA","WBD","F","GM","UBER","ABNB",
     "XLK","XLF","XLE","XLV","XLI","XLY","XLP","XLU","XLB","XLC","XLRE",
     "SPY","QQQ","IWM","MDY","DIA","GLD","EFA","EEM",

@@ -37,4 +37,4 @@ jobs:
           git pull --rebase origin main || true
           git add bounty/data || true
           if git diff --cached --quiet; then echo "no changes"; else
-            git commit -m "bounty: listings check [skip ci]"; git push; fi
+            git commit -m "bounty: listings check [skip ci]"; for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done; exit 1; fi

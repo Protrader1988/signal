@@ -12,7 +12,7 @@ UNIV=[
  "AAPL","MSFT","NVDA","AMZN","GOOGL","META","TSLA","AVGO","AMD","NFLX","ADBE","CRM","ORCL","INTC","QCOM","TXN","CSCO","IBM","MU","PYPL",
  "JPM","BAC","WFC","GS","MS","C","V","MA","AXP","BLK","SCHW","COF","UNH","JNJ","LLY","MRK","PFE","ABBV","BMY","AMGN","GILD","CVS","MDT","TMO",
  "XOM","CVX","COP","SLB","OXY","EOG","PSX","VLO","CAT","DE","HON","GE","BA","LMT","RTX","UPS","FDX","MMM","EMR",
- "WMT","COST","HD","LOW","TGT","MCD","SBUX","NKE","PG","KO","PEP","CL","MO","WBA","DIS","CMCSA","T","VZ","PARA","WBD","F","GM","UBER","ABNB",
+ "WMT","COST","HD","LOW","TGT","MCD","SBUX","NKE","PG","KO","PEP","CL","MO","DIS","CMCSA","T","VZ","PARA","WBD","F","GM","UBER","ABNB",
  "XLK","XLF","XLE","XLV","XLI","XLY","XLP","XLU","XLB","XLC","XLRE","SPY","QQQ","IWM","MDY","DIA","GLD","EFA","EEM"]
 
 def z(s):
