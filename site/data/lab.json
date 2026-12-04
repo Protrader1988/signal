@@ -177,11 +177,11 @@
           "ret": 0.010866,
           "spread": 0.011697,
           "ic": 0.103,
-          "cost": 0.0001
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
-      "turnover": 0.2,
+      "turnover": 0.0,
       "stats": {
         "days": 23,
         "cum_pct": -16.57,
@@ -435,11 +435,11 @@
           "ret": 0.007717,
           "spread": 0.008548,
           "ic": 0.0691,
-          "cost": 0.0001
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
-      "turnover": 0.2,
+      "turnover": 0.0,
       "stats": {
         "days": 30,
         "cum_pct": -20.55,
@@ -489,7 +489,7 @@
         "GILD": 0.1,
         "AAPL": 0.1,
         "KO": 0.1,
-        "HD": 0.1
+        "CL": 0.1
       },
       "as_of": "2026-12-03",
       "live": [
@@ -726,7 +726,7 @@
         },
         {
           "date": "2026-12-03",
-          "ret": -0.008351,
+          "ret": -0.008451,
           "spread": -0.00752,
           "ic": -0.1235,
           "cost": 0.0001
@@ -736,9 +736,9 @@
       "turnover": 0.2,
       "stats": {
         "days": 36,
-        "cum_pct": -14.1,
-        "ann_pct": -65.5,
-        "vol_pct": 21.78,
+        "cum_pct": -14.11,
+        "ann_pct": -65.52,
+        "vol_pct": 21.79,
         "sharpe": -4.77,
         "max_dd_pct": -14.13,
         "hit_pct": 22.2,
@@ -1167,11 +1167,11 @@
           "ret": 0.010866,
           "spread": 0.011697,
           "ic": 0.103,
-          "cost": 0.0001
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
-      "turnover": 0.2,
+      "turnover": 0.0,
       "stats": {
         "days": 19,
         "cum_pct": -13.7,
@@ -1371,11 +1371,11 @@
           "ret": 0.010866,
           "spread": 0.011697,
           "ic": 0.103,
-          "cost": 0.0001
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
-      "turnover": 0.2,
+      "turnover": 0.0,
       "stats": {
         "days": 23,
         "cum_pct": -16.57,
@@ -1537,11 +1537,11 @@
           "ret": 0.010866,
           "spread": 0.011697,
           "ic": 0.103,
-          "cost": 0.0001
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
-      "turnover": 0.2,
+      "turnover": 0.0,
       "stats": {
         "days": 17,
         "cum_pct": -11.24,
@@ -1813,11 +1813,11 @@
           "ret": 0.006922,
           "spread": 0.008053,
           "ic": 0.0559,
-          "cost": 0.0004
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
-      "turnover": 0.8,
+      "turnover": 0.0,
       "stats": {
         "days": 35,
         "cum_pct": -13.86,
@@ -2095,11 +2095,11 @@
           "ret": -0.002747,
           "spread": -0.001915,
           "ic": 0.0677,
-          "cost": 0.0001
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
-      "turnover": 0.2,
+      "turnover": 0.0,
       "stats": {
         "days": 34,
         "cum_pct": -4.16,
@@ -2389,11 +2389,11 @@
           "ret": 0.001377,
           "spread": 0.002256,
           "ic": 0.0838,
-          "cost": 0.000147
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
-      "turnover": 0.293,
+      "turnover": 0.0,
       "stats": {
         "days": 36,
         "cum_pct": -13.13,
@@ -2611,11 +2611,11 @@
           "ret": 0.010866,
           "spread": 0.011697,
           "ic": 0.103,
-          "cost": 0.0001
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
-      "turnover": 0.2,
+      "turnover": 0.0,
       "stats": {
         "days": 24,
         "cum_pct": -18.14,
@@ -2830,17 +2830,11 @@
       "status": "warming up",
       "positions": {},
       "as_of": "2026-12-03",
-      "live": [
-        {
-          "date": "2026-12-03",
-          "ret": 0.0,
-          "cost": 0.0
-        }
-      ],
+      "live": [],
       "retired_reason": null,
       "turnover": 0,
       "stats": {
-        "days": 1
+        "days": 0
       },
       "signal": {
         "days": 0,
@@ -2964,6 +2958,6 @@
   },
   "phantom_purge": {
     "removed": 1,
-    "on": "2026-12-03"
+    "on": "2026-12-04"
   }
 }

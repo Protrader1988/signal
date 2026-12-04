@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-03T21:19:54+00:00",
+  "generated_utc": "2026-12-04T10:58:18+00:00",
   "blended": {
     "LLY": 0.0607,
     "TGT": 0.0601,
@@ -39,7 +39,7 @@
     "TMO": 0.0083,
     "V": 0.0083,
     "GILD": 0.0083,
-    "HD": 0.0083
+    "CL": 0.0083
   },
   "blended_invested_pct": 100.0,
   "as_of": "2026-12-03",
@@ -48,7 +48,7 @@
   "live_days": 36,
   "phantom_purge": {
     "removed": 1,
-    "on": "2026-12-03"
+    "on": "2026-12-04"
   },
   "rules": {
     "cost_bps": 5.0,
@@ -80,7 +80,7 @@
         "LLY": 0.1,
         "XOM": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0837,
       "live": {
         "days": 23,
@@ -270,7 +270,7 @@
         "DIS": 0.1,
         "MMM": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 34,
@@ -449,7 +449,7 @@
         "LLY": 0.1284,
         "XOM": 0.1466
       },
-      "turnover": 0.293,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 36,
@@ -554,7 +554,7 @@
         "LLY": 0.1,
         "XOM": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 23,
@@ -646,7 +646,7 @@
         "PFE": 0.1,
         "AAPL": 0.1
       },
-      "turnover": 0.8,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 35,
@@ -750,7 +750,7 @@
         "LLY": 0.1,
         "XOM": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 24,
@@ -843,7 +843,7 @@
         "V": 0.1,
         "MA": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 30,
@@ -940,15 +940,15 @@
         "GILD": 0.1,
         "AAPL": 0.1,
         "KO": 0.1,
-        "HD": 0.1
+        "CL": 0.1
       },
       "turnover": 0.2,
       "weight": 0.0833,
       "live": {
         "days": 36,
-        "cum_pct": -14.1,
-        "ann_pct": -65.5,
-        "vol_pct": 21.78,
+        "cum_pct": -14.11,
+        "ann_pct": -65.52,
+        "vol_pct": 21.79,
         "sharpe": -4.77,
         "max_dd_pct": -14.13,
         "hit_pct": 22.2,
@@ -1027,7 +1027,7 @@
         0.020172,
         0.00973,
         -0.014467,
-        -0.008351
+        -0.008451
       ]
     },
     {
@@ -1047,7 +1047,7 @@
         "LLY": 0.1,
         "XOM": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 19,
@@ -1123,7 +1123,7 @@
         "LLY": 0.1,
         "XOM": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 17,
@@ -1189,7 +1189,7 @@
       "turnover": 0,
       "weight": 0.0,
       "live": {
-        "days": 1
+        "days": 0
       },
       "hindsight": {
         "days": 503,
@@ -1209,9 +1209,7 @@
         "kind": "rank IC"
       },
       "retired_reason": null,
-      "curve": [
-        0.0
-      ]
+      "curve": []
     }
   ],
   "allocator": {
@@ -1257,8 +1255,8 @@
     },
     "benchmark": {
       "days": 40,
-      "cum_pct": -4.88,
-      "ann_pct": -27.05,
+      "cum_pct": -4.89,
+      "ann_pct": -27.1,
       "vol_pct": 23.76,
       "sharpe": -1.21,
       "max_dd_pct": -11.4,

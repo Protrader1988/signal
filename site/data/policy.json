@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-03T21:19:11.000955+00:00",
+  "generated_utc": "2026-12-04T10:57:33.380345+00:00",
   "method": "Market model event study. Alpha and beta are fitted by OLS on the 250 sessions ending 21 before each announcement; abnormal return is the stock's return minus what that fitted market sensitivity predicts. Window figures are buy-and-hold abnormal returns \u2014 compounded, the way a holder experiences them \u2014 while the event-time chart shows the cumulative daily path. Day 0 is the announcement session, which is mostly gapped and therefore mostly unbuyable; every other window starts at the day-0 close, the first price a retail account could actually pay. Deals with under 60 estimation observations fall back to a plain market adjustment and are labelled.",
   "limits": "Read the sample sizes before the medians. 34 events across 8 structures, with 6 of those structures large enough to report a median at all, is a small sample: the bootstrap intervals and sign-test p-values are printed so that stays visible rather than hidden, and a median whose interval straddles zero is not evidence. Nothing here is a backtest, none of it is advice, and the forward ledger below is the only part that will ever be genuinely out of sample.",
   "coverage": {
@@ -2227,7 +2227,7 @@
         "43": 19.68,
         "44": 20.37,
         "45": 19.25,
-        "46": 17.1,
+        "46": 17.11,
         "47": 14.4,
         "48": 16.32,
         "49": 16.16,
@@ -3465,7 +3465,7 @@
         "6": -7.07,
         "7": -7.44,
         "8": -7.68,
-        "9": -7.74,
+        "9": -7.75,
         "10": -9.64,
         "11": -8.34,
         "12": -8.41,
@@ -4739,7 +4739,7 @@
         27.4,
         27.53,
         25.93,
-        26.31,
+        26.32,
         27.54,
         27.41,
         25.1,
@@ -6068,7 +6068,7 @@
       "thesis": null,
       "recipient": "LOCKHEED MARTIN",
       "federal": {
-        "total": 48663228836.0,
+        "total": 48658989021.0,
         "count": 300,
         "last_action": "2026-12-01",
         "top_agency": "Department of Defense",
@@ -6085,7 +6085,7 @@
       "thesis": null,
       "recipient": "RTX",
       "federal": {
-        "total": 16811948091.0,
+        "total": 16811609629.0,
         "count": 300,
         "last_action": "2026-11-13",
         "top_agency": "Department of Defense",
@@ -6102,7 +6102,7 @@
       "thesis": null,
       "recipient": "GENERAL DYNAMICS",
       "federal": {
-        "total": 9718823444.0,
+        "total": 9716807428.0,
         "count": 300,
         "last_action": "2026-12-01",
         "top_agency": "Department of Defense",
@@ -6119,7 +6119,7 @@
       "thesis": null,
       "recipient": "HUNTINGTON INGALLS",
       "federal": {
-        "total": 8293849182.0,
+        "total": 8295737420.0,
         "count": 300,
         "last_action": "2026-11-30",
         "top_agency": "Department of Defense",
@@ -6155,7 +6155,7 @@
       "federal": {
         "total": 2845826254.0,
         "count": 300,
-        "last_action": "2026-12-01",
+        "last_action": "2026-12-02",
         "top_agency": "Department of Defense",
         "truncated": false,
         "basis": "aggregated by recipient",
@@ -6170,9 +6170,9 @@
       "thesis": null,
       "recipient": "INTERNATIONAL BUSINESS MACHINES",
       "federal": {
-        "total": 1642459675.0,
+        "total": 1643989486.0,
         "count": 300,
-        "last_action": "2026-12-01",
+        "last_action": "2026-12-02",
         "top_agency": "Department of Defense",
         "truncated": false,
         "basis": "aggregated by recipient",
@@ -6204,7 +6204,7 @@
       "thesis": null,
       "recipient": "KRATOS",
       "federal": {
-        "total": 279168653.0,
+        "total": 276847151.0,
         "count": 169,
         "last_action": "2026-12-01",
         "top_agency": "Department of Defense",
@@ -6240,7 +6240,7 @@
       "federal": {
         "total": 143212065.0,
         "count": 300,
-        "last_action": "2026-12-01",
+        "last_action": "2026-12-02",
         "top_agency": "Department of Defense",
         "truncated": false,
         "basis": "aggregated by recipient",
@@ -6257,7 +6257,7 @@
       "federal": {
         "total": 48012759.0,
         "count": 14,
-        "last_action": "2026-10-30",
+        "last_action": "2026-12-02",
         "top_agency": "Department of State",
         "truncated": false,
         "basis": "aggregated by recipient",
@@ -6289,7 +6289,7 @@
       "thesis": "Antimony and gold at Stibnite. Antimony is on every stockpile list and has no US production.",
       "recipient": "PERPETUA",
       "federal": {
-        "total": 5181868.0,
+        "total": 4913261.0,
         "count": 7,
         "last_action": "2026-09-03",
         "top_agency": "Department of Defense",
@@ -6717,10 +6717,10 @@
         },
         {
           "period": "FY2027 Q1",
-          "amount": 53759191.32
+          "amount": 54235626.09
         }
       ],
-      "last4": 4761864966.179999,
+      "last4": 4762341400.95,
       "prior4": 5886323364.25,
       "yoy_pct": -19.1,
       "link": "https://www.usaspending.gov/search?keywords=shipbuilding"
@@ -6767,10 +6767,10 @@
         },
         {
           "period": "FY2027 Q1",
-          "amount": 4744926.46
+          "amount": 4793096.46
         }
       ],
-      "last4": 3581656016.65,
+      "last4": 3581704186.65,
       "prior4": 2861502128.58,
       "yoy_pct": 25.2,
       "link": "https://www.usaspending.gov/search?keywords=unmanned%20aircraft"
@@ -6805,7 +6805,7 @@
         },
         {
           "period": "FY2026 Q2",
-          "amount": 1054012602.52
+          "amount": 1054010280.52
         },
         {
           "period": "FY2026 Q3",
@@ -6817,10 +6817,10 @@
         },
         {
           "period": "FY2027 Q1",
-          "amount": 1835767.41
+          "amount": 1852743.81
         }
       ],
-      "last4": 1841046766.34,
+      "last4": 1841061420.7399998,
       "prior4": 2385424841.84,
       "yoy_pct": -22.8,
       "link": "https://www.usaspending.gov/search?keywords=nuclear%20reactor"
@@ -6867,10 +6867,10 @@
         },
         {
           "period": "FY2027 Q1",
-          "amount": 748131.74
+          "amount": 745845.08
         }
       ],
-      "last4": 1132385952.0900002,
+      "last4": 1132383665.43,
       "prior4": 1374853744.2,
       "yoy_pct": -17.6,
       "link": "https://www.usaspending.gov/search?keywords=semiconductor"
@@ -6919,10 +6919,10 @@
         },
         {
           "period": "FY2027 Q1",
-          "amount": 4146097.26
+          "amount": 4146395.03
         }
       ],
-      "last4": 249172705.62,
+      "last4": 249173003.39000002,
       "prior4": 114247990.63,
       "yoy_pct": 118.1,
       "link": "https://www.usaspending.gov/search?keywords=rare%20earth"
@@ -7229,22 +7229,6 @@
       "status": "unverified"
     },
     {
-      "company": "AMERICAN CENTRIFUGE OPERATING, LLC",
-      "amount": 900000000.0,
-      "date": "2026-11-25",
-      "agency": "Department of Energy",
-      "desc": "THE PURPOSE OF THIS TASK ORDER (TO) IS TO ESTABLISH NEW ANNUAL DOMESTIC COMMERCIAL HIGH-ASSAY LOW-ENRICHED URANIUM (HALEU) CAPACITY AND BEGIN PRODUCTION OF HALE",
-      "source": "USAspending",
-      "matched": "award >= $50M",
-      "form": "award",
-      "link": "https://www.usaspending.gov/award/CONT_AWD_89243226FNE400212_8900_89243225DNE000022_8900",
-      "ticker": null,
-      "quality": "award record",
-      "named": [],
-      "candidates": [],
-      "status": "unverified"
-    },
-    {
       "company": "UCHICAGO ARGONNE, LLC",
       "amount": 17752289339.85,
       "date": "2026-11-24",
@@ -7453,20 +7437,14 @@
   ],
   "documents": [
     {
-      "title": "Duke Energy Carolinas, LLC; Catawba Nuclear Station, Unit 2; Exemption",
-      "link": "https://www.federalregister.gov/documents/2026/12/03/2026-24481/duke-energy-carolinas-llc-catawba-nuclear-station-unit-2-exemption",
+      "title": "Contracts for Dec. 3, 2026",
+      "company": "Contracts for Dec. 3, 2026",
+      "link": "https://www.war.gov/News/Contracts/Contract/Article/4668394/contracts-for-dec-3-2026/",
       "date": "2026-12-03",
-      "source": "Nuclear Regulatory Commission",
-      "kind": "Notice",
-      "matched": "nuclear"
-    },
-    {
-      "title": "Blue Energy Global, Inc.; Blue Energy Center-Port of Victoria Nuclear Unit 1; Phased Construction Permit Application-Limited Work Authorization",
-      "link": "https://www.federalregister.gov/documents/2026/12/02/2026-24422/blue-energy-global-inc-blue-energy-center-port-of-victoria-nuclear-unit-1-phased-construction-permit",
-      "date": "2026-12-02",
-      "source": "Nuclear Regulatory Commission",
-      "kind": "Notice",
-      "matched": "nuclear"
+      "source": "DoW contracts",
+      "kind": "contracts digest",
+      "matched": "daily contracts",
+      "form": "contract"
     },
     {
       "title": "Contracts for Dec. 2, 2026",
@@ -7519,16 +7497,6 @@
       "form": "contract"
     },
     {
-      "title": "Contracts for Nov. 24, 2026",
-      "company": "Contracts for Nov. 24, 2026",
-      "link": "https://www.war.gov/News/Contracts/Contract/Article/4659308/contracts-for-nov-24-2026/",
-      "date": "2026-11-24",
-      "source": "DoW contracts",
-      "kind": "contracts digest",
-      "matched": "daily contracts",
-      "form": "contract"
-    },
-    {
       "title": "Notice of Modification of Section 301 Action: China's Targeting of the Maritime, Logistics, and Shipbuilding Sectors for Dominance",
       "link": "https://www.federalregister.gov/documents/2026/11/10/2026-22867/notice-of-modification-of-section-301-action-chinas-targeting-of-the-maritime-logistics-and",
       "date": "2026-11-10",
@@ -7554,7 +7522,7 @@
         "backfilled": false,
         "return_since_seen_pct": -14.7,
         "last_price": 19.61,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "TMQ:2026-09-11",
@@ -7566,7 +7534,7 @@
         "backfilled": true,
         "return_since_seen_pct": -48.8,
         "last_price": 1.67,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "RGTI:2026-09-08",
@@ -7578,7 +7546,7 @@
         "backfilled": true,
         "return_since_seen_pct": -23.7,
         "last_price": 12.03,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "QBTS:2026-09-08",
@@ -7590,7 +7558,7 @@
         "backfilled": true,
         "return_since_seen_pct": -37.8,
         "last_price": 10.64,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "AA:2026-08-31",
@@ -7602,7 +7570,7 @@
         "backfilled": true,
         "return_since_seen_pct": -16.9,
         "last_price": 36.92,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "KTOS:2026-08-14",
@@ -7614,7 +7582,7 @@
         "backfilled": true,
         "return_since_seen_pct": -32.3,
         "last_price": 32.15,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "AVAV:2026-08-14",
@@ -7626,7 +7594,7 @@
         "backfilled": true,
         "return_since_seen_pct": -32.1,
         "last_price": 108.66,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "RCAT:2026-08-14",
@@ -7638,7 +7606,7 @@
         "backfilled": true,
         "return_since_seen_pct": -62.1,
         "last_price": 2.56,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "ONDS:2026-08-14",
@@ -7650,7 +7618,7 @@
         "backfilled": true,
         "return_since_seen_pct": -39.8,
         "last_price": 4.45,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "GFS:2026-07-29",
@@ -7662,7 +7630,7 @@
         "backfilled": true,
         "return_since_seen_pct": -14.0,
         "last_price": 41.12,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "IBM:2026-06-22",
@@ -7674,7 +7642,7 @@
         "backfilled": true,
         "return_since_seen_pct": 19.7,
         "last_price": 274.67,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       },
       {
         "key": "QBTS:2026-06-22",
@@ -7686,7 +7654,7 @@
         "backfilled": true,
         "return_since_seen_pct": -37.8,
         "last_price": 10.64,
-        "last_update": "2026-12-03"
+        "last_update": "2026-12-04"
       }
     ]
   },
@@ -7694,70 +7662,70 @@
     "sector_flow": {
       "ok": true,
       "note": "8 of 8 sectors returned quarterly data",
-      "checked_utc": "2026-12-03T21:16:02+00:00"
+      "checked_utc": "2026-12-04T10:52:34+00:00"
     },
     "sec_tickers": {
       "ok": false,
       "note": "HTTP Error 403: Forbidden",
-      "checked_utc": "2026-12-03T21:16:11+00:00"
+      "checked_utc": "2026-12-04T10:52:43+00:00"
     },
     "whitehouse": {
       "ok": true,
       "note": "2 of 30 posts cleared the evidence bar (24 bodies read)",
-      "checked_utc": "2026-12-03T21:16:38+00:00"
+      "checked_utc": "2026-12-04T10:53:07+00:00"
     },
     "dow_rss": {
       "ok": true,
       "note": "14 releases",
-      "checked_utc": "2026-12-03T21:16:38+00:00"
+      "checked_utc": "2026-12-04T10:53:07+00:00"
     },
     "sec_edgar": {
       "ok": false,
       "note": "HTTP Error 403: Forbidden \u2014 detection continues on the award and news feeds",
-      "checked_utc": "2026-12-03T21:17:12+00:00"
+      "checked_utc": "2026-12-04T10:53:40+00:00"
     },
     "usaspending_recent": {
       "ok": true,
-      "note": "15 of 80 awards over $50M kept (14 facility operators dropped)",
-      "checked_utc": "2026-12-03T21:17:13+00:00"
+      "note": "14 of 80 awards over $50M kept (14 facility operators dropped)",
+      "checked_utc": "2026-12-04T10:53:41+00:00"
     },
     "news_detect": {
       "ok": true,
       "note": "15 headlines",
-      "checked_utc": "2026-12-03T21:17:15+00:00"
+      "checked_utc": "2026-12-04T10:53:43+00:00"
     },
     "federal_register": {
       "ok": true,
-      "note": "3 documents",
-      "checked_utc": "2026-12-03T21:17:19+00:00"
+      "note": "1 documents",
+      "checked_utc": "2026-12-04T10:53:46+00:00"
     },
     "dow_contracts": {
       "ok": true,
       "note": "6 daily digests",
-      "checked_utc": "2026-12-03T21:17:19+00:00"
+      "checked_utc": "2026-12-04T10:53:47+00:00"
     },
     "reading": {
       "ok": false,
       "note": "extraction failed: gemini-2.5-flash: HTTP 404 {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash ",
-      "checked_utc": "2026-12-03T21:17:19+00:00"
+      "checked_utc": "2026-12-04T10:55:51+00:00"
     },
     "usaspending_agg": {
       "ok": true,
       "note": "matched UNUSUAL MACHINES INC",
-      "checked_utc": "2026-12-03T21:19:10+00:00"
+      "checked_utc": "2026-12-04T10:57:33+00:00"
     },
     "usaspending": {
       "ok": true,
       "note": "queried [Action Date,Award Amount,Awarding Agency,End Date,Last Modified Date,R]",
-      "checked_utc": "2026-12-03T21:19:11+00:00"
+      "checked_utc": "2026-12-04T10:57:33+00:00"
     }
   },
   "counts": {
     "events": 34,
     "testable": 34,
     "radar": 9,
-    "detection": 21,
-    "documents": 9,
+    "detection": 20,
+    "documents": 7,
     "pipeline": 0,
     "flow": 8
   }
