@@ -1,4 +1,40 @@
 {
-  "available": false,
-  "note": "AI digest temporarily unavailable (RuntimeError). The real headlines below are unaffected."
+  "available": true,
+  "generated_utc": "2026-12-05T03:18:22.943276+00:00",
+  "model": "gemini-3.6-flash",
+  "market": {
+    "lean": "bearish",
+    "confidence": "medium",
+    "summary": "Markets are pulling back sharply as a surprise drop in U.S. payrolls combines with renewed selling in megacap tech and hawkish Fed signals. November saw 6,000 jobs lost while inflation continued to outpace wage gains, creating a difficult macro backdrop alongside an anticipated Fed rate hike.",
+    "bull": "Defensive sectors and select energy names are holding up, highlighted by Amgen reaching an all-time high and midstream operators like Phillips 66 benefiting from tight supply.",
+    "bear": "A contracting labor market alongside sticky inflation, potential Fed rate hikes, and severe weakness in semiconductors like Nvidia and AMD present significant downside pressure.",
+    "watch": "The upcoming Federal Reserve policy meeting next week for clarification on interest rate hikes and inflation expectations."
+  },
+  "takes": [
+    {
+      "topic": "Big Tech & Semiconductors (NVDA, AMD)",
+      "lean": "bearish",
+      "confidence": "high",
+      "note": "Nvidia led a broader tech sell-off while AMD dropped 8% on rumors of GPU discontinuations, with OpenAI rumors adding to renewed AI market anxiety."
+    },
+    {
+      "topic": "U.S. Economy & Labor Market",
+      "lean": "bearish",
+      "confidence": "high",
+      "note": "November payrolls unexpectedly shrank by 6,000 jobs, signaling labor market weakness while inflation continues to erode wage growth."
+    },
+    {
+      "topic": "Federal Reserve & Rate Policy",
+      "lean": "leaning bearish",
+      "confidence": "medium",
+      "note": "Expectations are solidifying for a Fed rate hike next week, with hawkish commentary raising the prospect of aggressive future policy tightening."
+    },
+    {
+      "topic": "Amgen (AMGN) & Midstream Energy (PSX)",
+      "lean": "bullish",
+      "confidence": "medium",
+      "note": "Amgen reached an all-time high on solid core performance, while Phillips 66 shows strength due to solid midstream fundamentals and tight market supply."
+    }
+  ],
+  "disclaimer": "AI interpretation of real public headlines. Not a forecast, not investment advice \u2014 markets can move against any read. Confidence levels reflect genuine uncertainty."
 }
