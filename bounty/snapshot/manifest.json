@@ -46,7 +46,7 @@
       "status": "OK"
     },
     "context": {
-      "bytes": 1243222,
+      "bytes": 1261679,
       "dataset": "Per-lot context (derived): split portions, street widths, MIH, transit zone, flood zone/panel, (E), church flag",
       "extracted_utc": "2026-12-06T16:07:22Z",
       "file": "bounty/snapshot/bx/lot_context.csv.gz",
@@ -59,10 +59,11 @@
         "zoning_districts": "service data last edited 2022-12-14"
       },
       "lots_without_geometry": 1,
+      "note": "mih labels normalized 2026-12-06 (Option N)",
       "publisher": "BOUNTY (derived from the snapshot files listed in inputs)",
       "publisher_release": "derived",
       "rows": 89169,
-      "sha256": "8bf6e6ccbfd8d2f24e1825cdd230f9feeef13faed2e55001340194da5c78a96e",
+      "sha256": "e14bfe6f6abc5532c1664fa6917311cd9693fda9af5b945de9cd0061c94a9316",
       "source": "bounty/snapshot/build.py ds_context",
       "status": "OK"
     },

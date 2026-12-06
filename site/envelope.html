@@ -127,6 +127,10 @@
       </div>
     </div>
 
+    <div class="card"><div class="card-head"><span class="code">L2</span><span class="t">Test fit: typical floor plate (schematic)</span>
+      <span class="muted" style="font-size:12px;margin-left:auto">rear yard override (ft, existing condition or proposal)</span><input id="ryo" style="width:90px" placeholder="—"></div>
+      <div class="grid2" style="margin-top:0"><div id="plateSvg" class="body"></div><div id="plate" class="body"></div></div></div>
+
     <div class="card"><div class="card-head"><span class="code">BLOCK</span><span class="t">Same-block lots (assemblage candidates)</span><span class="muted" style="font-size:12px">tick lots to add, then Re-run</span></div><div id="nbrs" style="max-height:300px;overflow:auto"></div></div>
 
     <div class="card"><div class="card-head"><span class="code">CITE</span><span class="t">Citations and assumptions</span></div><div class="body"><div class="cites" id="cites"></div></div></div>
@@ -140,6 +144,7 @@ import * as D from "./envelope/data_nyc.js";
 import { MassingView } from "./envelope/massing.js";
 import * as R from "./envelope/rules_nyc.js";
 import * as BX from "./envelope/bx_client.js";
+import { testFit } from "./envelope/testfit.js";
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n, d = 0) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -324,9 +329,45 @@ function render(site) {
   $("csv").textContent = `fittable_sf,fit_ratio,fit_verdict,plate_units\n${cf.fittable_sf},${cf.fit_ratio},${cf.fit_verdict},${cf.plate_units}` +
     (r.upside.length ? `\n# upside: ${r.upside.map((x) => `${x.tier} +${x.delta}`).join("; ")}` : "");
 
+  renderPlate(site);
   if (!VIEW) VIEW = new MassingView($("view"));
   VIEW.draw(site, $("tierSel").value);
 }
+
+function renderPlate(site) {
+  const ryo = $("ryo").value.trim() === "" ? undefined : +$("ryo").value;
+  const tf = testFit(site, { rearYardOverride: ryo });
+  if (tf.error) { $("plate").innerHTML = `<div class="muted">${esc(tf.error)}</div>`; $("plateSvg").innerHTML = ""; return; }
+  const ty = tf.typical;
+  $("plate").innerHTML = `<table><tbody>
+    <tr><td>Total units (plate count)</td><td class="n"><b>${fmt(tf.totalUnits)}</b></td></tr>
+    <tr><td>Typical floor ${ty.floor}: units</td><td class="n">${ty.units} <span class="muted">(${Object.entries(ty.mix).map(([k, v]) => `${v} ${k}`).join(", ")})</span></td></tr>
+    <tr><td>Typical floor gross / rentable</td><td class="n">${fmt(ty.gross)} / ${fmt(ty.rentable)} SF</td></tr>
+    <tr><td>Efficiency (rentable ÷ gross), building</td><td class="n">${(tf.efficiency * 100).toFixed(0)}%</td></tr>
+    <tr><td>Unit mix (building)</td><td class="n">${Object.entries(tf.mix).map(([k, v]) => `${v} ${k} (${tf.unitSizes[k]} SF)`).join(" · ")}</td></tr>
+    <tr><td>Light and air</td><td class="n">${tf.clean ? '<span class="em">all floors compliant</span>' : `<span class="down">${tf.flags.filter((f) => f.code === "light-and-air").length} floors flagged</span>`}</td></tr>
+  </tbody></table>` + (tf.flags.length ? tf.flags.map((f) => `<div class="flag"><b>${esc(f.code.toUpperCase())}</b>${esc(f.text)}</div>`).join("") : "") +
+  `<div class="hint">${tf.assumptions.map(esc).join(" · ")}</div>` +
+  `<table style="margin-top:8px"><thead><tr><th>Floor</th><th class="n">Gross</th><th class="n">Units</th><th class="n">Eff.</th><th>Use / light</th></tr></thead><tbody>` +
+  tf.floors.slice().reverse().map((f) => `<tr><td class="mono">${f.floor}${f.partial ? "*" : ""}</td><td class="n">${fmt(f.gross)}</td><td class="n">${f.units}</td><td class="n">${Math.round(f.efficiency * 100)}%</td><td style="font-size:11px">${esc(f.use)} · ${esc(f.light)}</td></tr>`).join("") + `</tbody></table>`;
+  // schematic plan of the typical floor
+  const W = ty.plateW, D = ty.plateD, sc = 300 / Math.max(W, D), w = W * sc, d = D * sc;
+  const bars = ty.bars || 1, court = 30 * sc, barD = (d - court * (bars - 1)) / bars;
+  let svg = `<svg viewBox="-30 -30 ${w + 60} ${d + 60}" style="width:100%;max-width:420px;background:#070b0e;border-radius:8px">`;
+  svg += `<text x="${w / 2}" y="-12" fill="#9bb0aa" font-size="11" text-anchor="middle">STREET · ${fmt(W, 1)} ft</text>`;
+  for (let i = 0; i < bars; i++) {
+    const y0 = i * (barD + court), sd = (barD - TF_C * sc) / 2;
+    svg += `<rect x="0" y="${y0}" width="${w}" height="${sd}" fill="rgba(47,211,154,.35)" stroke="#2fd39a"/>`;
+    svg += `<rect x="0" y="${y0 + sd}" width="${w}" height="${TF_C * sc}" fill="#122029"/>`;
+    svg += `<rect x="0" y="${y0 + sd + TF_C * sc}" width="${w}" height="${sd}" fill="rgba(90,162,255,.3)" stroke="#5aa2ff"/>`;
+    if (i < bars - 1) svg += `<text x="${w / 2}" y="${y0 + barD + court / 2 + 4}" fill="#e6c976" font-size="10" text-anchor="middle">COURT 30 ft</text>`;
+  }
+  svg += `<rect x="${w - 16 * sc}" y="${d - (barD - TF_C * sc) / 2}" width="${16 * sc}" height="${(barD - TF_C * sc) / 2}" fill="#3b4c48" stroke="#9bb0aa"/><text x="${w - 8 * sc}" y="${d - 6}" fill="#eef4f2" font-size="9" text-anchor="middle">CORE</text>`;
+  svg += `<text x="${w / 2}" y="${d + 18}" fill="#9bb0aa" font-size="11" text-anchor="middle">REAR YARD ${ty.rearYard} ft</text></svg>`;
+  $("plateSvg").innerHTML = svg + `<div class="hint">Typical floor ${ty.floor}: green units face the street${bars > 1 ? " or a court" : ""}, blue face ${bars > 1 ? "a court or " : ""}the rear yard.</div>`;
+}
+const TF_C = 5;
+$("ryo")?.addEventListener("change", () => STATE?.site && renderPlate(STATE.site));
 
 function readEdits() {
   document.querySelectorAll("#lots [data-k]").forEach((el) => {

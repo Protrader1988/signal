@@ -464,8 +464,8 @@ def ds_context(m):
             pan = [pp[i] for i in pt.query(ip) if pg[i].contains(ip)]
             row["firm_panel"] = pan[0].get("FIRM_PAN") if pan else ""
             row["firm_panel_effective"] = pan[0].get("EFF_DATE") if pan else ""
-        mih = [str(r.get(f"MIHOption{k}") or "").strip() for k in (1, 2, 3, 4)]
-        row["mih"] = ";".join(x for x in mih if x and x.lower() not in ("none", "null", "0", "n"))
+        row["mih"] = ", ".join(f"Option {k}" for k in (1, 2, 3, 4)
+                               if str(r.get(f"MIHOption{k}") or "").strip().lower() not in ("", "none", "null", "0", "n", "0.0"))
         row["transit_zone"] = r.get("TrnstZone") or ""
         row["special_district"] = ";".join(x for x in (r.get("SPDist1"), r.get("SPDist2"), r.get("SPDist3")) if x)
         row["e_designation"] = ";".join(sorted(set(edes.get(b, [])))) or (r.get("EDesigNum") or "")

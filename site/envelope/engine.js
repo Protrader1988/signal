@@ -39,6 +39,13 @@ function heightRow(d, wide, tier, inMIH) {
   return row[tier];
 }
 
+/** Special Jerome Corridor District (J), ZR §141-22 / §141-25: R8A (or a C district with an R8A equivalent) within
+ *  100 ft of a wide street and OUTSIDE Mandatory Inclusionary Housing areas takes the R8 wide-street floor area and
+ *  height-and-setback rules. Everywhere else in J the underlying R8A rules apply. */
+export function jeromeR8A(district, lot, inMIH) {
+  return (lot?.special || []).includes("J") && district === "R8A" && !!lot?.wide && inMIH === false;
+}
+
 /** FAR for one district portion of a lot, blending the wide-street row over the first 100 ft of depth. */
 export function portionFAR(district, opts) {
   const { wide, depth, tier, inMIH } = opts;
@@ -132,8 +139,10 @@ export function analyze(lots, opts = {}) {
         row.note = rd.district ? `${rd.district}: no FAR row in table, verify` : "contributes zero residential floor area";
       } else {
         districtsSeen.add(rd.district);
+        const jx = jeromeR8A(rd.district, lot, opts.inMIH);
+        if (jx) { row.special = "ZR §141-22: R8 wide-street floor area (Special Jerome Corridor, outside MIH)"; site.cites.add("ZR §141-22"); }
         for (const t of tiers) {
-          const f = portionFAR(rd.district, { wide: lot.wide, depth, tier: t, inMIH: opts.inMIH });
+          const f = jx ? portionFAR("R8", { wide: true, depth, tier: t, inMIH: false }) : portionFAR(rd.district, { wide: lot.wide, depth, tier: t, inMIH: opts.inMIH });
           row.far[t] = round(f.far, 4); row.zfa[t] = area * f.far; row.farCite = f.cite;
           if (f.wideShare) row.wideShare = round(f.wideShare, 4);
           site.cites.add(f.cite);
@@ -169,12 +178,14 @@ export function analyze(lots, opts = {}) {
     const z = round(zfa[t]);
     const tier = { zfa: z, unitsDUF: Math.floor(z / R.DUF), unitsPlanning: Math.floor(z / R.PLANNING_SF_PER_UNIT), cite: R.SRC.far };
     if (gov && !R.LOW_DENSITY.test(gov.district) && R.HEIGHT[gov.district]) {
-      const h = heightRow(gov.district, wide, t, opts.inMIH);
+      const jxH = lots.some((l) => jeromeR8A(gov.district, l, opts.inMIH));
+      const h = jxH ? { ...heightRow("R8", true, t, false), note: "ZR §141-25: R8 wide-street height and setback" } : heightRow(gov.district, wide, t, opts.inMIH);
+      if (jxH) site.cites.add("ZR §141-25");
       // geometry only over the residential part of a split lot (an M portion holds no residential floor area)
       const geoArea = resArea;
       const geoFront = lotArea > 0 ? frontage * (geoArea / lotArea) : frontage;
       const g = envelopeGeometry({ width: geoFront, depth, lotArea: geoArea, lotType, frontWide: wide, sideWide, heights: h });
-      tier.heights = { ...h, district: gov.district, row: R.HEIGHT[gov.district].std ? "single" : (wide ? "wide" : "narrow") };
+      tier.heights = { ...h, district: jxH ? "R8 (via §141-25)" : gov.district, row: jxH ? "wide (§141-25)" : R.HEIGHT[gov.district].std ? "single" : (wide ? "wide" : "narrow") };
       tier.geometry = g;
       tier.fittable = round(g.fittable);
       tier.fitRatio = z > 0 ? round(g.fittable / z, 3) : null;
@@ -193,6 +204,7 @@ export function analyze(lots, opts = {}) {
 
   // --- verdict (standard tier governs) ---
   const s = result.tiers.std;
+  if (lots.some((l) => (l.special || []).length)) site.flags.push({ code: "special", text: `special purpose district ${[...new Set(lots.flatMap((l) => l.special || []))].join(", ")}: modelled where the engine has the rule (J: §141-22 / §141-25); read the chapter for the rest` });
   const unknownRes = site.lots.some((l) => l.portions.some((p) => p.district && !R.FAR[p.district]));
   if (s.fitRatio == null) result.verdict = s.zfa > 0 ? "FITS" : unknownRes ? "VERIFY" : "NO RESIDENTIAL";
   else result.verdict = s.fitRatio >= 1 ? "FITS" : "ENVELOPE-LIMITED";

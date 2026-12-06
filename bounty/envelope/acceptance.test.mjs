@@ -2,6 +2,7 @@
 // Lot records are the MapPLUTO 26v3 values already verified in the pipeline (bounty/inbox/offmarket.csv,
 // listings.csv, zoning.csv). Tests 1-4 and 6 are Phase 1; test 5 (Level 2 rear-yard plate) is Phase 2.
 import { analyze } from "../../site/envelope/engine.js";
+import { testFit } from "../../site/envelope/testfit.js";
 
 let fail = 0;
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
@@ -50,5 +51,35 @@ for (const [area, front] of [[5000, 50], [4278, 31], [2500, 25]]) {
         s.lots.map((l) => `${l.address} ${l.zfa.std}`).join(", "));
   console.log(`      fittable ${t.fittable} SF, ratio ${t.fitRatio}, verdict ${s.result.verdict}; upside ${JSON.stringify(s.result.upside)}`);
 }
-console.log(fail ? `\n${fail} FAILED` : "\nALL PHASE 1 ACCEPTANCE TESTS PASS (1, 2, 3, 4, 6)");
+// 5. Rear-yard flag case (Level 2): a lot whose compliant rear yard cannot be met gets flagged floors, not a clean plate.
+//    Interior 50 x 100 ft R7A lot; an existing condition / proposal leaves a 5 ft rear yard. ZR §23-372 needs legally
+//    required windows 20 ft from the rear lot line (the 15 N Main failure mode).
+{
+  const lot = { bbl: "test-5", address: "rear-yard flag fixture", lotArea: 5000, frontage: 50, depth: 100, lotType: "interior", zonedist: "R7A", wide: false };
+  const site = analyze([lot]);
+  const ok = testFit(site);
+  check("5. compliant rear yard: clean plate", ok.clean && ok.totalUnits > 0, `${ok.totalUnits} units, typical floor ${ok.typical.units} units, efficiency ${(ok.efficiency * 100).toFixed(0)}%`);
+  const bad = testFit(site, { rearYardOverride: 5 });
+  const flagged = bad.flags.filter((f) => f.code === "light-and-air");
+  check("5. 5 ft rear yard: affected floors flagged, no clean plate", !bad.clean && flagged.length === bad.floors.length && bad.totalUnits < ok.totalUnits,
+        `${flagged.length} floors flagged; units ${ok.totalUnits} -> ${bad.totalUnits}; e.g. ${flagged[0]?.text}`);
+  const shallow = testFit(analyze([{ ...lot, depth: 60, lotArea: 3000 }]));
+  check("5. shallow lot (60 ft): window distance follows the shallow rear yard (min 10 ft), still clean", shallow.clean, `rear yard ${shallow.floors[1]?.rearYard} ft`);
+}
+// 7. Jerome Corridor height question (Job 7), settled from the ZR text:
+//    §141-22 / §141-25 swap in R8 wide-street FAR and height ONLY for R8A within 100 ft of a wide street outside MIH areas.
+//    1337 Inwood Ave fronts Inwood Ave (60 ft mapped, narrow) and is inside an MIH area (Options 1 and 3), so the underlying
+//    R8A row of §23-432 governs: 95 ft base / 125 ft max standard, 105 / 145 qualifying affordable. 165 ft appears in
+//    §141-24(b)(3) only as a maximum street-wall WIDTH above the transition height (R9A, Subdistrict A), not a height.
+{
+  const inwood = { bbl: "2028640021", lotArea: 12696, frontage: 72, depth: 177.56, lotType: "interior", zonedist: "R8A", wide: false, special: ["J"] };
+  const s = analyze([inwood], { inMIH: true });
+  check("7. Inwood (J, narrow, MIH): 125 ft standard / 145 ft affordable", s.result.tiers.std.heights.height === 125 && s.result.tiers.uap.heights.height === 145,
+        `${s.result.tiers.std.heights.base}/${s.result.tiers.std.heights.height} std, ${s.result.tiers.uap.heights.base}/${s.result.tiers.uap.heights.height} aff (ZR §23-432 R8A)`);
+  const w = analyze([{ ...inwood, wide: true }], { inMIH: false });
+  const share = 100 / 177.56, blend = Math.round((share * 7.2 + (1 - share) * 6.02) * 1e4) / 1e4;   // 7.20 on the first 100 ft (§141-22 -> §23-22 fn 1)
+  check("7. J R8A on a wide street outside MIH: R8 wide-street rules (§141-22 / §141-25)", w.lots[0].portions[0].far.std === blend && w.result.tiers.std.heights.height === 135 && w.cites.includes("ZR §141-25"),
+        `FAR ${w.lots[0].portions[0].far.std} / ${w.lots[0].portions[0].far.uap}, height ${w.result.tiers.std.heights.height} std, ${w.result.tiers.uap.heights.height} aff`);
+}
+console.log(fail ? `\n${fail} FAILED` : "\nALL ACCEPTANCE TESTS PASS (spec 1-6, plus 7: Jerome height regression)");
 process.exit(fail ? 1 : 0);

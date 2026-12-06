@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyze, csvFields } from "../../site/envelope/engine.js";
 import { loadSnapshotNode } from "../../site/envelope/snapshot_nyc.js";
+import { testFit } from "../../site/envelope/testfit.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FILE = process.env.ZONING_CSV || path.join(HERE, "..", "inbox", "zoning.csv");
@@ -81,9 +82,12 @@ for (const r of rows.slice(1)) {
     const inMIH = lots.some((l) => l.mih?.inMIH);
     const site = analyze(lots, { inMIH });
     const f = csvFields(site);
+    const fit2 = testFit(site);
+    if (!fit2.error) f.plate_units = String(fit2.totalUnits);
     const s = site.result.tiers.std;
     const note = [
       `governing ${s.governing} SF std (${s.governingUnitsPlanning} u @795 / ${s.governingUnitsDUF} @680)`,
+      !fit2.error ? `Level 2 plate ${fit2.totalUnits} u (typical floor ${fit2.typical.units}, efficiency ${Math.round(fit2.efficiency * 100)}%${fit2.flags.length ? "; " + fit2.flags.map((x) => x.code).join(", ") : ""})` : "",
       site.result.upside.length ? "upside: " + site.result.upside.map((u) => `${u.tier} +${u.delta}`).join("; ") : "",
       s.note || "", ...lots.map((l) => [l.splitNote, l.streetNote].filter(Boolean).join(", ")),
       `snapshot MapPLUTO ${snapDate}`,
