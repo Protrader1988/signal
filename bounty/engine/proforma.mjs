@@ -1,22 +1,29 @@
-// BOUNTY solo pro forma (Job 8 amendment): Muse's Dec 4 planning-band conventions, per unit and deal-specific.
-// All functions are pure; inputs: bsf (governing standard buildable SF), units, rent (per unit per month), price, hard ($/SF).
+// BOUNTY solo pro forma (Job 8, completed 2026-12-06): Muse's planning-band conventions, per unit and deal-specific.
+// Pure functions. Deal input d = { bsf, units, mkt, aff, price }:
+//   mkt = sum over all units of the monthly market-leg rent (briefs: the named voucher payment standard by bedroom)
+//   aff = sum over all units of the monthly affordable-leg rent (briefs: the named program's AMI-band limit by bedroom)
+// Calibration deals pass mkt = units x CD market rent and aff = units x $1,600 (calibration only, never a brief).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 export const CFG = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "brief_config.json"), "utf8"));
-const C = CFG.construction_loan, F = CFG.refi;
-const finFactor = C.origination + C.rate * (C.build_months / 12) * C.avg_drawn;          // origination + interest reserve, per $ of loan
-const k = (() => { const r = F.perm_rate / 12, n = F.amort_years * 12; return 12 * r / (1 - Math.pow(1 + r, -n)); })();   // perm annual constant
+const C = CFG.construction_loan, F = CFG.refi, ST = CFG.stacked;
+export const finFactor = C.origination + C.rate * (C.build_months / 12) * C.avg_drawn;   // origination + interest reserve, per $ of loan
+export const k = (() => { const r = F.perm_rate / 12, n = F.amort_years * 12; return 12 * r / (1 - Math.pow(1 + r, -n)); })();
 
-export function noi(units, rent) {
-  const egi = rent * 12 * units * (1 - CFG.vacancy);
-  const base = egi - units * (CFG.opex_per_unit + CFG.taxes_per_unit_base);
-  const stacked = egi - units * (CFG.opex_per_unit + CFG.taxes_per_unit_stacked);
-  return { egi, base, stacked, valueBase: base / CFG.exit_cap, valueStacked: stacked / CFG.exit_cap };
+export function noi({ units, mkt, aff }) {
+  const v = 1 - CFG.vacancy;
+  const baseIncome = mkt * 12;
+  const stackRent = (ST.affordable_share * aff + (1 - ST.affordable_share) * mkt) * 12;
+  const rubs = ST.rubs_per_unit_year * units, fheps = ST.cityfheps_bump_month * 12 * ST.cityfheps_share * units;
+  const egiBase = baseIncome * v, egiStacked = (stackRent + rubs + fheps) * v;
+  const base = egiBase - units * (CFG.opex_per_unit + CFG.taxes_per_unit_base);
+  const stacked = egiStacked - units * (CFG.opex_per_unit + CFG.taxes_per_unit_stacked);
+  return { egiBase, egiStacked, rubs, fheps, base, stacked, valueBase: base / CFG.exit_cap, valueStacked: stacked / CFG.exit_cap };
 }
 
-export function proforma({ bsf, units, rent, price, hard }) {
-  const N = noi(units, rent);
+export function proforma(d) {
+  const { bsf, price, hard } = d, N = noi(d);
   const hardCost = hard * bsf, soft = CFG.soft_pct_of_hard * hardCost, carry = CFG.carry_pct_of_hard * hardCost, closing = CFG.closing_pct_of_price * price;
   const S = price + closing + hardCost + soft + carry;                                       // uses before financing
   const ltvCap = C.max_ltv_of_base_value * N.valueBase;
@@ -26,26 +33,29 @@ export function proforma({ bsf, units, rent, price, hard }) {
   const refi = F.ltv_of_stacked_value * N.valueStacked;
   const cashIn = uses - loan, cashOutAtRefi = refi - loan, trapped = uses - refi;          // recycle clears when trapped <= 0
   const dscrLoan = N.stacked / F.dscr / k, perm = Math.min(refi, dscrLoan);
-  const equityLeft = uses - perm, cf = N.stacked - perm * k;
+  const cf = N.stacked - perm * k;
   return { ...N, hard, hardCost, soft, carry, closing, financing, uses, loan, binding, refi, cashIn, cashOutAtRefi, trapped,
-    yieldOnCost: N.stacked / uses, perm, permBinding: perm === refi ? "70% of stacked value" : "1.20x DSCR", equityLeft,
-    cashOnCash: equityLeft > 0 ? cf / equityLeft : Infinity, verdict: trapped <= 0 ? "full recycle" : cashOutAtRefi > 0 ? "partial" : "trapped" };
+    yieldOnCost: N.stacked / uses, perm, permBinding: perm === refi ? "70% of stacked value" : "1.20x DSCR", cashFlow: cf,
+    cashOnCash: trapped > 0 ? cf / trapped : Infinity, verdict: trapped <= 0 ? "full recycle" : cashOutAtRefi > 0 ? "partial" : "trapped" };
 }
 
 const bisect = (f, lo, hi, it = 80) => { let a = lo, b = hi, fa = f(a); if (fa * f(b) > 0) return null; for (let i = 0; i < it; i++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } return (a + b) / 2; };
-/** hard $/SF at which trapped cash = 0 (null if it never recycles in 0..1000). */
+/** hard $/SF at which trapped cash = 0 (null if it traps even at $0). */
 export const recycleBreakeven = (d) => { const f = (h) => proforma({ ...d, hard: h }).trapped; return f(0) > 0 ? null : bisect(f, 0, 1000) ?? Infinity; };
 /** hard $/SF at which yield on cost (stacked NOI / total uses) falls to the exit cap. */
 export const valueBreakeven = (d) => bisect((h) => proforma({ ...d, hard: h }).yieldOnCost - CFG.exit_cap, 0, 2000);
 /** price at which the recycle break-even equals `hard` (0 if no price does). */
 export const priceAtRecycle = (d, hard) => { const f = (p) => proforma({ ...d, price: p, hard }).trapped; if (f(0) > 0) return 0; return bisect(f, 0, 1e9) ?? 1e9; };
 
-/** Route 2 (financing) max viable price at a hard cost: the perm loan retires the construction loan, equity in <= 30% of uses,
- *  cash-on-cash on equity left >= 3%. Searched downward in $5,000 steps from the first failing price. */
+/** Route 2 (financing) max viable price, Muse's exact definition: highest price in $5,000 steps from $0 to the $120/BSF ceiling at which
+ *  (a) perm (lesser of 70% stacked value, 1.20x DSCR size) >= construction loan, (b) equity in <= 30% of total uses,
+ *  (c) cash-on-cash on trapped cash (total uses - refi) >= 3% (passes when nothing is trapped). Returns { price, binds } (price null = none). */
 export function route2Max(d, hard) {
-  const ok = (p) => { const r = proforma({ ...d, price: p, hard }); return r.perm >= r.loan && r.cashIn <= CFG.route2.max_equity_pct_of_uses * r.uses && r.cashOnCash >= CFG.route2.min_cash_on_cash; };
-  if (!ok(0)) return 0;
-  let lo = 0, hi = 1e6; while (ok(hi) && hi < 1e9) { lo = hi; hi *= 2; }
-  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; }
-  return Math.floor(lo / CFG.route2.price_step) * CFG.route2.price_step;
+  const ceil = CFG.screen_line_psf * d.bsf, step = CFG.route2.price_step;
+  const tests = (p) => { const r = proforma({ ...d, price: p, hard });
+    return { a: r.perm >= r.loan, b: r.cashIn <= CFG.route2.max_equity_pct_of_uses * r.uses, c: r.cashOnCash >= CFG.route2.min_cash_on_cash }; };
+  let best = null, firstFail = null;
+  for (let p = 0; p <= ceil + 1e-6; p += step) { const t = tests(p); if (t.a && t.b && t.c) best = p; else if (best != null && !firstFail) firstFail = t; }
+  const binds = best == null ? "no price passes" : best + step > ceil ? "the $120/BSF ceiling" : firstFail ? [!firstFail.a && "(a) perm retires the loan", !firstFail.b && "(b) equity in <= 30%", !firstFail.c && "(c) cash-on-cash >= 3%"].filter(Boolean).join(", ") : "";
+  return { price: best, binds };
 }

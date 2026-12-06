@@ -1,14 +1,14 @@
 {
- "generated_utc": "2026-12-06T22:19:23Z",
+ "generated_utc": "2026-12-06T22:36:18Z",
  "verdict": "CONFLICTS",
- "count": 22,
+ "count": 17,
  "acris_good_through": "2026-10-31",
  "by_check": {
   "duplicate": 2,
-  "status": 2,
+  "status": 3,
   "sale-price": 8,
   "church": 1,
-  "board": 9
+  "board": 3
  },
  "conflicts": [
   {
@@ -31,21 +31,30 @@
   },
   {
    "check": "status",
-   "file": "board_export.csv",
-   "row": 168,
-   "bbl": "2028080021",
-   "address": "1925 Grand Concourse",
-   "detail": "ledger says SOLD (2026-10-21) but board_export.csv line 168 still carries it as CLOSED. NY ATTORNEY GENERAL APPROVAL DATED APRIL 22, 2026 (OAG NO. NYC-2026-911) AUTHORIZED NEW COVENANT FAITH AND MIRACLE ARENA, INC. TO SELL BLOCK 2808 LOT 21 TO 1925 GRAND CONCOURSE NY LLC FOR $8,250,000, AND REALTY.COM NOW READS THE PROPERTY CLOSED, NO LONGER ON THE MARKET. IT HAD BEEN CARRIED AS PENDING SINCE JAN 2026 AT A $7,500,000 LIST.",
-   "fix": "mark SOLD in board_export.csv (or remove from targets)"
-  },
-  {
-   "check": "status",
    "file": "status.csv",
    "row": 5,
    "bbl": "2053090050",
    "address": "2917 Bruckner Boulevard",
    "detail": "CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted",
    "fix": "Muse to settle at deed level"
+  },
+  {
+   "check": "status",
+   "file": "offmarket.csv",
+   "row": 27,
+   "bbl": "2030960051",
+   "address": "2116 Crotona Avenue",
+   "detail": "ledger says KILLED (2026-12-06) but offmarket.csv line 27 still carries it",
+   "fix": "mark KILLED in offmarket.csv (or remove from targets)"
+  },
+  {
+   "check": "status",
+   "file": "offmarket.csv",
+   "row": 24,
+   "bbl": "2030960056",
+   "address": "716-722 East 181 Street",
+   "detail": "ledger says KILLED (2026-12-06) but offmarket.csv line 24 still carries it",
+   "fix": "mark KILLED in offmarket.csv (or remove from targets)"
   },
   {
    "check": "sale-price",
@@ -132,82 +141,28 @@
    "check": "board",
    "file": "board_export.csv",
    "row": 10,
-   "bbl": "",
+   "bbl": "2050870055",
    "address": "4638 White Plains Rd",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
+   "detail": "matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed",
+   "fix": "confirm the BBL on the next verification pass"
   },
   {
    "check": "board",
    "file": "board_export.csv",
    "row": 11,
-   "bbl": "",
+   "bbl": "2050870055",
    "address": "4638 White Plains Rd (Rank 2, Bronx B1)",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 75,
-   "bbl": "",
-   "address": "2210 + 2212 Aqueduct Ave East (pair)",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 76,
-   "bbl": "",
-   "address": "1505 / 1507 / 1515 Morris Ave (lots and trio)",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
+   "detail": "matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed",
+   "fix": "confirm the BBL on the next verification pass"
   },
   {
    "check": "board",
    "file": "board_export.csv",
    "row": 130,
-   "bbl": "",
+   "bbl": "2050870055",
    "address": "4638 White Plains Rd: both file gaps closed in the deal's favor",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 132,
-   "bbl": "",
-   "address": "28 parcels: wide street upside the file had not counted",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 164,
-   "bbl": "2030960051",
-   "address": "2116 Crotona Ave: envelope dead as computed",
-   "detail": "board reads KILLED; status.csv has no row for this BBL",
-   "fix": "add the status to status.csv with its evidence"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 165,
-   "bbl": "2030960056",
-   "address": "716-722 E 181 St: envelope dead as computed",
-   "detail": "board reads KILLED; status.csv has no row for this BBL",
-   "fix": "add the status to status.csv with its evidence"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 168,
-   "bbl": "2028080021",
-   "address": "1925 Grand Concourse",
-   "detail": "board reads KILLED, status.csv reads SOLD",
-   "fix": "reconcile in the Space"
+   "detail": "matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed",
+   "fix": "confirm the BBL on the next verification pass"
   }
  ]
 }

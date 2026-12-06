@@ -5,8 +5,13 @@ PASS  2. E 169th 30,240 SF / 38 units on the standard wide-street tier  — stan
 PASS  2. E 169th ceiling $3,628,800  — $3,628,800
 PASS  2. E 169th $1,365,336 letter on the corrected basis (1,365,336 / 30,240 = $45.15 exactly; brief text said $45.14)  — letter E169-01 (cash): $1,365,336 = $45.15/BSF → PASS (letters_log.csv 2026-12-05)
 PASS  3. 742 E 214th NOT SOLD / live candidate, owner Stalin Abreu, $98.00/BSF at $980,000, ~12 units  — NOT SOLD · ABREU, STALIN · $98/BSF · 12 units
-FAIL  4. calibration: Poplar / Belmont / Morris benchmarks  — PENDING: deal_inputs.csv has no rent for 2411 Poplar (BBL 2040620023); benchmarks cannot run until Muse supplies the Dec 4 memo inputs
-      diagnostic, back-solved rent $2,010.70/unit/mo (NOT an input): trapped -6286 / 201648 / 405086 vs benchmark -13,434 / 201,600 / 405,037; break-even $175.73; Route 2 max $700,000 @200 / $500,000 @225 vs $680,000 / $480,000
+PASS  4. Poplar traps $201,600 at $200 and $405,037 at $225  — $201,600 / $405,037
+FAIL  4. Poplar recycle +$13,434 at $175 (solver check only)  — clears by $5,302 (record +$13,434; gap $8,132)
+PASS  4. Poplar break-even inside $173-180  — $175.61
+PASS  4. Poplar Route 2 max $680,000 @200 / $480,000 @225  — $680,000 (binds (b) equity in <= 30%) / $480,000 (binds (b) equity in <= 30%)
+PASS  4. Belmont Route 2 max $900,000 / $665,000 / $430,000 @175/200/225  — $900,000 / $665,000 / $430,000
+PASS  4. Belmont recycle traps $435,909 @200  — $435,909
+PASS  4. Morris Route 2 max $645,000 per lot @175  — $645,000 (binds (b) equity in <= 30%)
 PASS  5. cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker  — NO RECOMMENDATION · break-even MISSING (rent input)
 PASS  6. church-held short-circuit 2032710079  — buildability not verified; availability not verified (status UNDER CONTRACT: not available)
 PASS  6. church-held short-circuit 2026400024+2026400027  — buildability not verified (landmark / historic district: Morris High School Historic District); availability not verified

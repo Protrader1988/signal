@@ -1,8 +1,8 @@
 {
- "run_utc": "2026-12-06T21:43:20.463Z",
+ "run_utc": "2026-12-06T22:31:39.142Z",
  "pass": false,
  "failed": [
-  "4. calibration: Poplar / Belmont / Morris benchmarks"
+  "4. Poplar recycle +$13,434 at $175 (solver check only)"
  ],
  "results": [
   {
@@ -49,9 +49,45 @@
   },
   {
    "id": 4,
-   "name": "calibration: Poplar / Belmont / Morris benchmarks",
+   "name": "Poplar traps $201,600 at $200 and $405,037 at $225",
+   "ok": true,
+   "detail": "$201,600 / $405,037"
+  },
+  {
+   "id": 4,
+   "name": "Poplar recycle +$13,434 at $175 (solver check only)",
    "ok": false,
-   "detail": "PENDING: deal_inputs.csv has no rent for 2411 Poplar (BBL 2040620023); benchmarks cannot run until Muse supplies the Dec 4 memo inputs"
+   "detail": "clears by $5,302 (record +$13,434; gap $8,132)"
+  },
+  {
+   "id": 4,
+   "name": "Poplar break-even inside $173-180",
+   "ok": true,
+   "detail": "$175.61"
+  },
+  {
+   "id": 4,
+   "name": "Poplar Route 2 max $680,000 @200 / $480,000 @225",
+   "ok": true,
+   "detail": "$680,000 (binds (b) equity in <= 30%) / $480,000 (binds (b) equity in <= 30%)"
+  },
+  {
+   "id": 4,
+   "name": "Belmont Route 2 max $900,000 / $665,000 / $430,000 @175/200/225",
+   "ok": true,
+   "detail": "$900,000 / $665,000 / $430,000"
+  },
+  {
+   "id": 4,
+   "name": "Belmont recycle traps $435,909 @200",
+   "ok": true,
+   "detail": "$435,909"
+  },
+  {
+   "id": 4,
+   "name": "Morris Route 2 max $645,000 per lot @175",
+   "ok": true,
+   "detail": "$645,000 (binds (b) equity in <= 30%)"
   },
   {
    "id": 5,

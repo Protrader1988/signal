@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { brief } from "../engine/brief.mjs";
-import { proforma, recycleBreakeven, route2Max } from "../engine/proforma.mjs";
+import { proforma, recycleBreakeven, route2Max, CFG } from "../engine/proforma.mjs";
 import { parseCSV } from "../../site/envelope/snapshot_nyc.js";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const results = []; let fail = 0;
@@ -28,35 +28,25 @@ const has = (b, re) => re.test(b.md);
   check(3, "742 E 214th NOT SOLD / live candidate, owner Stalin Abreu, $98.00/BSF at $980,000, ~12 units",
     r.status === "NOT SOLD" && has(b, /live candidate/) && /ABREU, STALIN/.test(r.deed_owner) && r.price === 980000 && r.price_per_bsf === 98 && r.units_795 === 12,
     `${r.status} · ${r.deed_owner} · $${r.price_per_bsf}/BSF · ${r.units_795} units`); }
-// 4. Calibration (Job 8 amendment): the Dec 4 planning-band benchmarks, matched as a set (±$8,100; Poplar break-even $173-180).
-//    Needs each benchmark deal's own rent and unit program in bounty/inbox/deal_inputs.csv (from Muse's Dec 4 memo).
-{ const di = new Map(parseCSV(fs.readFileSync(path.join(HERE, "..", "inbox", "deal_inputs.csv"), "utf8")).filter((r) => r.bbl).map((r) => [r.bbl, r]));
-  const TOL = 8100;
-  const near = (a, b) => Math.abs(a - b) <= TOL;
-  const P = di.get("2040620023");
-  if (!P || !+P.rent_per_unit_month) {
-    check(4, "calibration: Poplar / Belmont / Morris benchmarks", false, "PENDING: deal_inputs.csv has no rent for 2411 Poplar (BBL 2040620023); benchmarks cannot run until Muse supplies the Dec 4 memo inputs");
-    // diagnostic only (not acceptance): rent back-solved from Poplar's $225 trapped-cash benchmark
-    const d = { bsf: 7500, units: 11, rent: 2010.70, price: 405000 };
-    const t = [175, 200, 225].map((h) => Math.round(proforma({ ...d, hard: h }).trapped));
-    console.log(`      diagnostic, back-solved rent $2,010.70/unit/mo (NOT an input): trapped ${t.join(" / ")} vs benchmark -13,434 / 201,600 / 405,037; ` +
-      `break-even $${recycleBreakeven(d).toFixed(2)}; Route 2 max $${route2Max(d, 200).toLocaleString()} @200 / $${route2Max(d, 225).toLocaleString()} @225 vs $680,000 / $480,000`);
-  } else {
-    const d = { bsf: 7500, units: +P.units || 11, rent: +P.rent_per_unit_month, price: 405000 };
-    const t = [175, 200, 225].map((h) => proforma({ ...d, hard: h }).trapped);
-    const be = recycleBreakeven(d), r200 = route2Max(d, 200), r225 = route2Max(d, 225);
-    check(4, "Poplar trapped cash -13,434 / 201,600 / 405,037 (±$8,100)", near(t[0], -13434) && near(t[1], 201600) && near(t[2], 405037), t.map((x) => Math.round(x).toLocaleString()).join(" / "));
-    check(4, "Poplar recycle break-even inside $173-180", be >= 173 && be <= 180, `$${be?.toFixed(2)}`);
-    check(4, "Poplar Route 2 max $680,000 @200 / $480,000 @225 (±$8,100)", near(r200, 680000) && near(r225, 480000), `$${r200.toLocaleString()} / $${r225.toLocaleString()}`);
-    const B = [...di.values()].find((r) => /2304 BELMONT/i.test(r.address));
-    if (!B) check(4, "Belmont benchmarks", false, "PENDING: no 2304 Belmont Ave row in deal_inputs.csv");
-    else { const db = { bsf: +B.bsf || 0, units: +B.units, rent: +B.rent_per_unit_month, price: 479844 };
-      const rs = [175, 200, 225].map((h) => route2Max(db, h)), tr = proforma({ ...db, hard: 200 }).trapped;
-      check(4, "Belmont Route 2 max $900,000 / $665,000 / $430,000; traps $435,909 @200 (±$8,100)", near(rs[0], 900000) && near(rs[1], 665000) && near(rs[2], 430000) && near(tr, 435909), `${rs.map((x) => "$" + x.toLocaleString()).join(" / ")}; traps $${Math.round(tr).toLocaleString()}`); }
-    const Mo = [...di.values()].find((r) => /MORRIS/i.test(r.address));
-    if (!Mo) check(4, "Morris Ave benchmark", false, "PENDING: no Morris Ave row in deal_inputs.csv");
-    else { const dm = { bsf: +Mo.bsf || 0, units: +Mo.units, rent: +Mo.rent_per_unit_month, price: 0 };
-      const r = route2Max(dm, 175); check(4, "Morris Ave Route 2 max $645,000 @175 (±$8,100)", near(r, 645000), `$${r.toLocaleString()}`); }
+// 4. Calibration (Job 8 completion package §3): the three calibration deals in bounty/inbox/deal_inputs.csv (case = calibration),
+//    CD market rents and the $1,600 affordable figure; these validate mechanics only and never feed a brief. Tolerance ±$8,100.
+{ const cal = parseCSV(fs.readFileSync(path.join(HERE, "..", "inbox", "deal_inputs.csv"), "utf8")).filter((r) => r.case === "calibration");
+  const TOL = 8100, near = (a, b) => a != null && Math.abs(a - b) <= TOL, f$ = (x) => x == null ? "none" : "$" + Math.round(x).toLocaleString();
+  const D = (r) => ({ bsf: +r.bsf, units: +r.units, mkt: +r.market_rent_calibration * +r.units, aff: CFG.stacked.affordable_rent_calibration * +r.units, price: +r.price });
+  const get = (re) => cal.find((r) => re.test(r.address));
+  const P = get(/2411 POPLAR/i), B = get(/2304 BELMONT/i), Mo = get(/1505 MORRIS/i);
+  if (!P || !B || !Mo) check(4, "calibration rows present (Poplar, Belmont, Morris)", false, "deal_inputs.csv is missing a calibration row");
+  else {
+    const p = D(P), b = D(B), m = D(Mo);
+    const t = [175, 200, 225].map((h) => proforma({ ...p, hard: h }).trapped), be = recycleBreakeven(p);
+    const pr = [200, 225].map((h) => route2Max(p, h)), br = [175, 200, 225].map((h) => route2Max(b, h)), bt = proforma({ ...b, hard: 200 }).trapped, mr = route2Max(m, 175);
+    check(4, "Poplar traps $201,600 at $200 and $405,037 at $225", near(t[1], 201600) && near(t[2], 405037), `${f$(t[1])} / ${f$(t[2])}`);
+    check(4, "Poplar recycle +$13,434 at $175 (solver check only)", near(-t[0], 13434), `clears by ${f$(-t[0])} (record +$13,434; gap ${f$(13434 + t[0])})`);
+    check(4, "Poplar break-even inside $173-180", be >= 173 && be <= 180, `$${be.toFixed(2)}`);
+    check(4, "Poplar Route 2 max $680,000 @200 / $480,000 @225", near(pr[0].price, 680000) && near(pr[1].price, 480000), pr.map((x) => `${f$(x.price)} (binds ${x.binds})`).join(" / "));
+    check(4, "Belmont Route 2 max $900,000 / $665,000 / $430,000 @175/200/225", near(br[0].price, 900000) && near(br[1].price, 665000) && near(br[2].price, 430000), br.map((x) => f$(x.price)).join(" / "));
+    check(4, "Belmont recycle traps $435,909 @200", near(bt, 435909), f$(bt));
+    check(4, "Morris Route 2 max $645,000 per lot @175", near(mr.price, 645000), `${f$(mr.price)} (binds ${mr.binds})`);
   } }
 // 5. Cold finder candidate
 { const cand = parseCSV(fs.readFileSync(path.join(HERE, "..", "data", "finder_candidates.csv"), "utf8"));

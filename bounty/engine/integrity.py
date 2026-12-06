@@ -28,6 +28,7 @@ SOLDISH = {"SOLD", "KILLED", "UNDER CONTRACT", "OFF MARKET", "WITHDRAWN"}
 BX_TOWNS = {"bronx", "the bronx", "bronx, ny"}
 conflicts = []
 
+accepted = []   # named, accepted exceptions: reported, not counted as conflicts
 def add(check, file, detail, row=None, bbl="", address="", fix=""):
     conflicts.append({"check": check, "file": file, "row": row, "bbl": bbl, "address": address, "detail": detail, "fix": fix})
 
@@ -150,6 +151,7 @@ def main():
                     if fn in ("comps.csv", "precedents.csv"): continue
                     st2 = (r2.get("status") or "").upper()
                     if st2 == st: continue
+                    if fn == "board_export.csv" and (r2.get("section") or "") == "killed": continue   # board's killed section is consistent with SOLD / KILLED
                     add("status", fn, f"ledger says {st} ({sd or 'date ?'}) but {fn} line {l2} still carries it{(' as ' + st2) if st2 else ''}",
                         row=l2, bbl=b, address=r2.get("address", ""), fix=f"mark {st} in {fn} (or remove from targets)")
 
@@ -204,19 +206,40 @@ def main():
             if "not sold" in t or "live candidate" in t: return "NOT SOLD"
             if "under contract" in t: return "UNDER CONTRACT"
             if re.search(r"\bkilled\b|self-develop", t): return "KILLED"
-            if re.search(r"\bsold\b", t): return "SOLD"
+            if re.search(r"(?<!not )\bsold\b(?! subject| as is| at auction| by the)", t) and not re.search(r"\b(reo|listed)\b", t): return "SOLD"
             return ""
         n_bx = n_res = 0
+        aliases = {}
+        apath = os.path.join(INBOX, "address_aliases.csv")
+        if os.path.exists(apath):
+            for _, a, _ in read_rows(apath)[1]:
+                aliases[re.sub(r"\s+", " ", (a.get("alias") or "").strip().upper())] = a
+        exempt = []
         for ln, r, _ in read_rows(bpath)[1]:
             if "bronx" not in (r.get("town") or "").lower(): continue
             n_bx += 1
             addr = r.get("address") or ""
             parts = []
-            for x in re.split(r";|,| and | \+ | & ", addr):
-                m = re.match(r"\s*(\d[\d-]*\s+(?:[EWNS]\.?\s+)?[A-Za-z0-9. ]+?\b(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Pl|Place|Pkwy|Parkway|Ter|Terrace|Concourse|Expy|Ct))\b", x)
-                if m: parts.append(m.group(1))
+            for seg in re.split(r";|,| and (?=\d)", re.sub(r"\(.*?\)|:.*$", "", addr)):
+                m = re.match(r"\s*((?:\d+[A-Za-z]?\s*(?:-|\+|/|&)\s*)*\d+[A-Za-z]?)\s+([A-Za-z].*?)\s*$", seg)
+                if not m: continue
+                nums = re.findall(r"\d+", m.group(1))
+                st = re.match(r"(.+?\s(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Pl|Place|Pkwy|Parkway|Ter|Terrace|Concourse|Expy|Ct|Court|Dr|Drive|Ln|Lane|Sq|Square)\b\.?(?:\s+(?:East|West|North|South)\b)?)", m.group(2), re.I)
+                if not st: continue
+                street = st.group(1)
+                if re.search(r"\d+\s*-\s*\d+", m.group(1)) and len(nums) == 2 and int(nums[1]) - int(nums[0]) <= 12 and "/" not in m.group(1) and "+" not in m.group(1):
+                    nums = [nums[0]]                   # a hyphenated house range is one address (the resolver reads the range)
+                parts += [f"{n} {street}" for n in nums]
             hits = [R.resolve(x) for x in parts]
             bbls = [h["bbl"] for h in hits if h and h["method"] in ("exact", "dof-range")]
+            for x in parts:
+                al = aliases.get(re.sub(r"\s+", " ", x.strip().upper()))
+                if al and not bbls:
+                    bbls = [al["bbl"]]
+                    if (al.get("confirmed") or "").upper() != "Y":
+                        add("board", "board_export.csv", f"matched by alias only ({al.get('match_basis','')}); BBL not confirmed", row=ln, bbl=al["bbl"], address=addr, fix="confirm the BBL on the next verification pass")
+            if not bbls and (r.get("section") or "") == "verdicts":
+                exempt.append(f"line {ln}: {addr}"); continue     # group / verdict rows: named, accepted exception (Muse 2026-12-06 §6.5)
             if not bbls and not re.match(r"\s*\d", addr): continue          # findings, scripts and channel rows carry no lot
             if not bbls:
                 add("board", "board_export.csv", "board row does not resolve to a Bronx BBL (exact or DOF-range address match)", row=ln, address=addr, fix="add the BBL to the board row")
@@ -225,13 +248,15 @@ def main():
             bst = board_state(" ".join([r.get("kind", ""), r.get("status", ""), r.get("verdict", "")]))
             for b in bbls:
                 lst = (ledger.get(b, {}).get("status") or "").upper()
-                if bst and lst and bst != lst and not (bst == "NOT SOLD" and lst in ("NOT SOLD", "ACTIVE")):
+                dead = ("KILLED", "SOLD")
+                if bst and lst and bst != lst and not (bst == "NOT SOLD" and lst in ("NOT SOLD", "ACTIVE")) and not (bst in dead and lst in dead):
                     add("board", "board_export.csv", f"board reads {bst}, status.csv reads {lst}", row=ln, bbl=b, address=addr, fix="reconcile in the Space")
                 elif bst in ("SOLD", "KILLED", "UNDER CONTRACT", "CONFLICTED") and not lst:
                     add("board", "board_export.csv", f"board reads {bst}; status.csv has no row for this BBL", row=ln, bbl=b, address=addr, fix="add the status to status.csv with its evidence")
                 elif lst in ("SOLD", "KILLED", "UNDER CONTRACT", "CONFLICTED") and not bst:
                     add("board", "board_export.csv", f"status.csv reads {lst}; the board row does not say so", row=ln, bbl=b, address=addr, fix="update the board row")
-        print(f"board export: {n_bx} Bronx rows, {n_res} resolved to BBLs")
+        print(f"board export: {n_bx} Bronx rows, {n_res} resolved to BBLs; {len(exempt)} verdict/group rows exempt")
+        accepted.extend(f"board_export.csv {e}: verdict/group row, exempt from the BBL check (Muse 2026-12-06 §6.5)" for e in exempt)
     else:
         add("board", "board_export.csv", "board export not in the repo, so the board-vs-files diff cannot run", fix="commit bounty/inbox/board_export.csv")
 
@@ -256,6 +281,9 @@ def main():
         for c in [c for c in conflicts if c["check"] == chk]:
             md.append(f"- **{c['file']}**{(' line ' + str(c['row'])) if c['row'] else ''}{(' · ' + c['address']) if c['address'] else ''}{(' · BBL ' + c['bbl']) if c['bbl'] else ''}: {c['detail']}{(' → ' + c['fix']) if c['fix'] else ''}")
         md.append("")
+    if accepted:
+        md.append(f"## accepted exceptions ({len(accepted)}, not conflicts)")
+        md.extend(f"- {a}" for a in accepted); md.append("")
     open(os.path.join(DATA, "integrity.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 

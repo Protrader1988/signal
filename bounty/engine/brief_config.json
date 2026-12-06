@@ -1,5 +1,5 @@
 {
-  "_about": "BOUNTY decision brief (Job 8, amended 2026-12-06). Underwriting conventions from Muse's Dec 4 planning-band re-run memo, as restated in the Job 8 amendment. Per-unit and deal-specific: rents and unit counts come from bounty/inbox/deal_inputs.csv, never a uniform $/BSF NOI.",
+  "_about": "BOUNTY decision brief (Job 8, completed 2026-12-06 per Muse's completion package). Per-unit, deal-specific underwriting. Brief rents come only from bounty/inbox/rent_schedule.csv; units, bedroom mix and the rent case come from bounty/inbox/deal_inputs.csv. Calibration rows in deal_inputs.csv carry CD market rents and never feed a brief.",
   "screen_line_psf": 120,
   "screen_line_with_approvals_psf": 125,
   "vacancy": 0.05,
@@ -11,21 +11,64 @@
   "soft_pct_of_hard": 0.08,
   "closing_pct_of_price": 0.03,
   "carry_pct_of_hard": 0.005,
-  "construction_loan": { "max_ltv_of_base_value": 0.70, "max_ltc_of_total_uses": 0.85, "rate": 0.0875, "origination": 0.0125, "build_months": 14, "avg_drawn": 0.55, "interest_reserve": "inside the loan" },
-  "refi": { "ltv_of_stacked_value": 0.70, "perm_rate": 0.0675, "amort_years": 30, "dscr": 1.20 },
-  "route2": { "max_equity_pct_of_uses": 0.30, "min_cash_on_cash": 0.03, "price_step": 5000 },
-  "hard_cost_run_psf": [200, 225],
-  "ladder_psf": [175, 200, 225, 250, 300],
+  "construction_loan": {
+    "max_ltv_of_base_value": 0.7,
+    "max_ltc_of_total_uses": 0.85,
+    "rate": 0.0875,
+    "origination": 0.0125,
+    "build_months": 14,
+    "avg_drawn": 0.55,
+    "interest_reserve": "inside the loan"
+  },
+  "refi": {
+    "ltv_of_stacked_value": 0.7,
+    "perm_rate": 0.0675,
+    "amort_years": 30,
+    "dscr": 1.2
+  },
+  "route2": {
+    "max_equity_pct_of_uses": 0.3,
+    "min_cash_on_cash": 0.03,
+    "price_step": 5000,
+    "scan": "highest price in $5,000 steps from $0 to the $120/BSF ceiling; (a) perm = lesser of 70% of stacked value and the 1.20x DSCR size retires the construction loan, (b) equity in <= 30% of total uses, (c) cash-on-cash on trapped cash (total uses - refi) >= 3%"
+  },
+  "hard_cost_run_psf": [
+    200,
+    225
+  ],
+  "ladder_psf": [
+    200,
+    225,
+    250,
+    300
+  ],
   "working_recycle_breakeven_psf": 200,
   "strong_recycle_breakeven_psf": 225,
   "cash_terms_max_price": 2000000,
   "lanes": {
-    "rule": "route and geography first, then size (proposed by Muse 2026-12-06, pending Nikko's sign-off)",
+    "rule": "route and geography first, then size (signed off by Nikko 2026-12-06)",
     "MICHAEL": "deep-subsidy (B2) in the Bronx at 40-100 units",
     "JOHN": "B2 outside the Bronx, any deal at 100+ units, or an oversized market-rate loan",
     "SOLO": "everything else (including Bronx light-affordable B1 holds above 40 units)",
     "oversized_loan_flag": 20000000
   },
-  "offer_ladder": "settle = price at which the recycle break-even is $225/SF; walk = price at which it is $200/SF (never above it); open = 85% of settle; the whole ladder is capped at the $120/BSF screen ceiling",
-  "gsf_basis": "hard, soft and carry are on the standard governing buildable SF"
+  "offer_ladder": "settle = price at which the recycle break-even is $225/SF; walk = price at which it is $200/SF (never above it); open = 85% of settle; the whole ladder is capped at the $120/BSF screen ceiling, the lower figure governing (signed off by Nikko 2026-12-06)",
+  "gsf_basis": "hard, soft and carry are on the standard governing buildable SF",
+  "vacancy_note": "5% vacancy applies to all income (rent, RUBS, CityFHEPS bump); this reproduces the Dec 4 Route 2 and $200/$225 benchmarks to the dollar",
+  "stacked": {
+    "affordable_share": 0.25,
+    "affordable_rent_calibration": 1600,
+    "rubs_per_unit_year": 600,
+    "cityfheps_bump_month": 300,
+    "cityfheps_share": 0.2,
+    "note": "stacked case, complete (Muse 2026-12-06): 25% of units at the affordable rent, the rest at market (briefs: at the named voucher payment standard); RUBS $600/unit/yr; CityFHEPS +$300/month on 20% of units; taxes $500/unit (485-x); value at 6.25% cap; refi 70% of stacked value"
+  },
+  "base_note": "base case: every unit at the market leg (briefs: the named voucher payment standard), 5% vacancy, opex $6,500/unit, taxes $2,400/unit; sizes the construction loan cap (70% of base value)",
+  "build_floor_psf": 200,
+  "brief_rent_case": {
+    "administrator": "",
+    "affordable_table": "",
+    "affordable_ami_band": "",
+    "note": "Default rent case for briefs when deal_inputs.csv does not name one. Blank = not set: the economics read MISSING until Muse names the administrator (CityFHEPS / NYCHA / HPD) and the program table and AMI band for the stacked affordable leg."
+  }
 }

@@ -1,18 +1,12 @@
-# BOUNTY integrity — 2026-12-06T22:19:23Z
+# BOUNTY integrity — 2026-12-06T22:36:18Z
 
-**CONFLICTS**: 22 named conflicts
+**CONFLICTS**: 17 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17:30:46Z.
 
-## board (9)
-- **board_export.csv** line 10 · 4638 White Plains Rd: board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 11 · 4638 White Plains Rd (Rank 2, Bronx B1): board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 75 · 2210 + 2212 Aqueduct Ave East (pair): board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 76 · 1505 / 1507 / 1515 Morris Ave (lots and trio): board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 130 · 4638 White Plains Rd: both file gaps closed in the deal's favor: board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 132 · 28 parcels: wide street upside the file had not counted: board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 164 · 2116 Crotona Ave: envelope dead as computed · BBL 2030960051: board reads KILLED; status.csv has no row for this BBL → add the status to status.csv with its evidence
-- **board_export.csv** line 165 · 716-722 E 181 St: envelope dead as computed · BBL 2030960056: board reads KILLED; status.csv has no row for this BBL → add the status to status.csv with its evidence
-- **board_export.csv** line 168 · 1925 Grand Concourse · BBL 2028080021: board reads KILLED, status.csv reads SOLD → reconcile in the Space
+## board (3)
+- **board_export.csv** line 10 · 4638 White Plains Rd · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
+- **board_export.csv** line 11 · 4638 White Plains Rd (Rank 2, Bronx B1) · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
+- **board_export.csv** line 130 · 4638 White Plains Rd: both file gaps closed in the deal's favor · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
 
 ## church (1)
 - **zoning.csv** line 46 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
@@ -31,7 +25,14 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17
 - **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## status (2)
-- **board_export.csv** line 168 · 1925 Grand Concourse · BBL 2028080021: ledger says SOLD (2026-10-21) but board_export.csv line 168 still carries it as CLOSED. NY ATTORNEY GENERAL APPROVAL DATED APRIL 22, 2026 (OAG NO. NYC-2026-911) AUTHORIZED NEW COVENANT FAITH AND MIRACLE ARENA, INC. TO SELL BLOCK 2808 LOT 21 TO 1925 GRAND CONCOURSE NY LLC FOR $8,250,000, AND REALTY.COM NOW READS THE PROPERTY CLOSED, NO LONGER ON THE MARKET. IT HAD BEEN CARRIED AS PENDING SINCE JAN 2026 AT A $7,500,000 LIST. → mark SOLD in board_export.csv (or remove from targets)
+## status (3)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
+- **offmarket.csv** line 27 · 2116 Crotona Avenue · BBL 2030960051: ledger says KILLED (2026-12-06) but offmarket.csv line 27 still carries it → mark KILLED in offmarket.csv (or remove from targets)
+- **offmarket.csv** line 24 · 716-722 East 181 Street · BBL 2030960056: ledger says KILLED (2026-12-06) but offmarket.csv line 24 still carries it → mark KILLED in offmarket.csv (or remove from targets)
+
+## accepted exceptions (4, not conflicts)
+- board_export.csv line 129: Holland Ave Lot 78: the title cloud does not exist: verdict/group row, exempt from the BBL check (Muse 2026-12-06 §6.5)
+- board_export.csv line 131: All 28 R6 parcels: envelopes restated (2.43 was wrong): verdict/group row, exempt from the BBL check (Muse 2026-12-06 §6.5)
+- board_export.csv line 132: 28 parcels: wide street upside the file had not counted: verdict/group row, exempt from the BBL check (Muse 2026-12-06 §6.5)
+- board_export.csv line 133: Bronx flagged addresses: 6 of 8 closed owner direct: verdict/group row, exempt from the BBL check (Muse 2026-12-06 §6.5)
 
