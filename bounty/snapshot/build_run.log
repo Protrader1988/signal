@@ -1,11 +1,12 @@
-MapPLUTO live version 26v3; snapshot 26v3
-datasets this run: []
+datasets this run: ['acris']
+acris: 414 board BBLs, 8042 legals, 7542 documents, 19356 parties, good through 2026-10-31
+  acris: 580s
 
 SNAPSHOT STATUS
   acris              OK      extracted 2026-12-06 (0d)  rows -  release: -
-  acris_legals       OK      extracted 2026-12-06 (0d)  rows 7848  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
-  acris_master       OK      extracted 2026-12-06 (0d)  rows 7352  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
-  acris_parties      OK      extracted 2026-12-06 (0d)  rows 18879  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris_legals       OK      extracted 2026-12-06 (0d)  rows 8042  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris_master       OK      extracted 2026-12-06 (0d)  rows 7542  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris_parties      OK      extracted 2026-12-06 (0d)  rows 19356  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
   context            OK      extracted 2026-12-06 (0d)  rows 89169  release: derived
   dcm_streets        OK      extracted 2026-12-06 (0d)  rows 4803  release: service data last edited 2025-12-01
   dcp_layers         OK      extracted 2026-12-06 (0d)  rows -  release: -

@@ -2,46 +2,46 @@
   "about": "BOUNTY Bronx snapshot manifest. Staleness = days since extracted_utc; publisher_release is the source's own date.",
   "datasets": {
     "acris": {
-      "extracted_utc": "2026-12-06T16:07:22Z",
+      "extracted_utc": "2026-12-06T17:07:21Z",
       "note": "see acris_legals / acris_master / acris_parties",
       "status": "OK"
     },
     "acris_legals": {
-      "board_bbls": 400,
-      "bytes": 86915,
+      "board_bbls": 414,
+      "bytes": 89725,
       "dataset": "ACRIS Real Property Legals (board BBLs)",
-      "extracted_utc": "2026-12-06T16:07:22Z",
+      "extracted_utc": "2026-12-06T17:07:21Z",
       "file": "bounty/snapshot/bx/acris_legals.csv.gz",
       "publisher": "NYC Department of Finance (ACRIS)",
       "publisher_release": "ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)",
-      "rows": 7848,
-      "sha256": "5659c08a489a7b5290a09e313fbfb1c10980d15a8913b535625ab0137f26cadb",
+      "rows": 8042,
+      "sha256": "15b1e0ef281153135ff6aa90501e220803dafeca347ce496bdb47962ac7a800c",
       "source": "https://data.cityofnewyork.us/resource/8h5j-fqxa",
       "status": "OK"
     },
     "acris_master": {
-      "board_bbls": 400,
-      "bytes": 124175,
+      "board_bbls": 414,
+      "bytes": 127383,
       "dataset": "ACRIS Real Property Master (board BBLs)",
-      "extracted_utc": "2026-12-06T16:07:22Z",
+      "extracted_utc": "2026-12-06T17:07:21Z",
       "file": "bounty/snapshot/bx/acris_master.csv.gz",
       "publisher": "NYC Department of Finance (ACRIS)",
       "publisher_release": "ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)",
-      "rows": 7352,
-      "sha256": "3e92abfd45ac55c629d72e2b73339304a6d3ad972a76196fee1ef64956713a21",
+      "rows": 7542,
+      "sha256": "fb52b360321b0e2e59ea6db881a1a73524edd9622076cdd85c910efb0ca81f4a",
       "source": "https://data.cityofnewyork.us/resource/bnx9-e6tj",
       "status": "OK"
     },
     "acris_parties": {
-      "board_bbls": 400,
-      "bytes": 277282,
+      "board_bbls": 414,
+      "bytes": 285416,
       "dataset": "ACRIS Real Property Parties (board BBLs)",
-      "extracted_utc": "2026-12-06T16:07:22Z",
+      "extracted_utc": "2026-12-06T17:07:21Z",
       "file": "bounty/snapshot/bx/acris_parties.csv.gz",
       "publisher": "NYC Department of Finance (ACRIS)",
       "publisher_release": "ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)",
-      "rows": 18879,
-      "sha256": "48c627f2101cf206e2cad9677952c106ad5235e6dd849c886eb4325731954682",
+      "rows": 19356,
+      "sha256": "245b5c47ef12d8d9503dd6e8cda129dfa80ac718ba18a815b2e18350d9749606",
       "source": "https://data.cityofnewyork.us/resource/636b-3b5g",
       "status": "OK"
     },
@@ -223,5 +223,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-06T16:07:22Z"
+  "updated_utc": "2026-12-06T17:07:21Z"
 }
