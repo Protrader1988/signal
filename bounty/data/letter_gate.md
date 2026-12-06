@@ -1,4 +1,4 @@
-# Letter gate — run 2026-12-06T19:33:55Z (valid until 2026-12-08T19:33:55Z; after that every result reads STALE)
+# Letter gate — run 2026-12-06T20:06:06Z (valid until 2026-12-08T20:06:06Z; after that every result reads STALE)
 
 Sources (live NYC Open Data): ACRIS live; ACRIS Open Data good through 2026-10-31 · DOF live; roll 2027 · DOB live · MapPLUTO 26v3
 
@@ -39,6 +39,8 @@ Sources (live NYC Open Data): ACRIS live; ACRIS Open Data good through 2026-10-3
 - **GO** · Y7 1446 Cromwell Ave; 1448 Cromwell Ave (BBL 2028570021) · MAILED letter 2026-12-05 to Masajuar Realty LLC
   - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y7 1446 Cromwell Ave; 1448 Cromwell Ave (BBL 2028570022) · MAILED letter 2026-12-05 to Masajuar Realty LLC
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
+- **GO** · Y8 4572 Manhattan College Pkwy (BBL 2057760609) · DO_NOT_SEND letter 2026-12-04 to Roya 329 LLC
   - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y12 1505 Morris Ave; 1507 Morris Ave; 1515 Morris Ave (BBL 2028200061) · MAILED letter 2026-12-05 to Morris Avenue Associates II LLC
   - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
@@ -81,9 +83,9 @@ Sources (live NYC Open Data): ACRIS live; ACRIS Open Data good through 2026-10-3
 - **GO** · E169-01 121 E 169th St (BBL 2028390081) · BUILT letter 2026-12-05 to Cussilliah Shiwcharan
   - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 
-36 GO · 2 CHANGED
+37 GO · 2 CHANGED
 
-NOT GATED (30): outside the Bronx snapshot or no exact address match. These need a BBL in letters_log.csv or are out of the Bronx-only scope:
+NOT GATED (29): outside the Bronx snapshot or no exact address match. These need a BBL in letters_log.csv or are out of the Bronx-only scope:
 - 95-38 Sutphin Blvd (NY; no exact or DOF-range match in the Bronx snapshot)
 - 138-17 Hillside Ave (NY; no exact or DOF-range match in the Bronx snapshot)
 - 92-30 Union Hall St (NY; no exact or DOF-range match in the Bronx snapshot)
@@ -109,7 +111,6 @@ NOT GATED (30): outside the Bronx snapshot or no exact address match. These need
 - 796-800 Clinton Ave (NJ; no exact or DOF-range match in the Bronx snapshot)
 - 529-533 Clinton Ave (NJ; no exact or DOF-range match in the Bronx snapshot)
 - 14-16 Padanaram Rd (CT; no exact or DOF-range match in the Bronx snapshot)
-- 4572 Manhattan College Pkwy (NY; no exact or DOF-range match in the Bronx snapshot)
 - 125 Orchard St (NY; no exact or DOF-range match in the Bronx snapshot)
 - 55 Ashburton Ave (NY; no exact or DOF-range match in the Bronx snapshot)
 - 98 Saratoga Ave (NY; no exact or DOF-range match in the Bronx snapshot)
