@@ -1,19 +1,16 @@
-comps failed entirely (HTTP Error 503: Service Unavailable); degrading to assessed-only anchor (labeled)
-zoning radar: 0 lots inside rezonings, 0 blocks with upzonings
+rolling-sales fields: ['borough', 'neighborhood', 'building_class_category', 'tax_class_at_present', 'block', 'lot', 'building_class_at_present', 'address', 'zip_code', 'residential_units', 'commercial_units', 'total_units', 'land_square_feet', 'gross_square_feet', 'year_built', 'tax_class_at_time_of_sale', 'building_class_at_time_of', 'sale_price', 'sale_date']
+comps class-filter failed: HTTP Error 503: Service Unavailable
+land comps $/SF: {'BX': None, 'BK': None, 'QN': None} (0 usable sales of 0 fetched)
+zoning radar: 821 lots inside rezonings, 86 blocks with upzonings
 PLUTO 1322 parcels fetched
 excluded 512 non-acquirable owners; underwrote 700
-  ACRIS legals boro 3 chunk failed: The read operation timed out
-  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS parties chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS: 105 motivated (109 free-and-clear), 191 with tenure
-  streets: 260 resolved · wide 35 · 20 re-underwritten at wide-street FAR
+  ACRIS legals boro 3 chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS legals boro 4 chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS legals boro 2 chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS: 14 motivated (25 free-and-clear), 58 with tenure
+  streets: 240 resolved · wide 43 · 28 re-underwritten at wide-street FAR
   DOB violations chunk failed: HTTP Error 503: Service Unavailable
-  DOB violations chunk failed: HTTP Error 503: Service Unavailable
-  ECB chunk failed: HTTP Error 503: Service Unavailable
-  lien sale chunk failed: HTTP Error 503: Service Unavailable
-  lien sale chunk failed: HTTP Error 503: Service Unavailable
-  diligence: DOB 111 lots w/ violations · ECB 97 · lien sale 5 · DEC sites 39828
-  diligence: 40 lots with red flags, 24 flipped to pass, 5 on the lien sale list
-qualified 700 | actionable 368 (offer 358 / negotiate 10) | program 154 | pass 31 | rfp 147 | mailing 101 | new 0 | emitted 340
+  lien sale chunk failed: HTTP Error 500: Server Error
+  diligence: DOB 145 lots w/ violations · ECB 131 · lien sale 17 · DEC sites 39828
+  diligence: 49 lots with red flags, 24 flipped to pass, 17 on the lien sale list
+qualified 700 | actionable 366 (offer 357 / negotiate 9) | program 156 | pass 31 | rfp 147 | mailing 55 | new 0 | emitted 340
