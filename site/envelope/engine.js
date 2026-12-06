@@ -193,7 +193,8 @@ export function analyze(lots, opts = {}) {
 
   // --- verdict (standard tier governs) ---
   const s = result.tiers.std;
-  if (s.fitRatio == null) result.verdict = s.zfa > 0 ? "FITS" : "NO RESIDENTIAL";
+  const unknownRes = site.lots.some((l) => l.portions.some((p) => p.district && !R.FAR[p.district]));
+  if (s.fitRatio == null) result.verdict = s.zfa > 0 ? "FITS" : unknownRes ? "VERIFY" : "NO RESIDENTIAL";
   else result.verdict = s.fitRatio >= 1 ? "FITS" : "ENVELOPE-LIMITED";
   if (s.fitRatio == null && s.zfa > 0) result.verdictNote = "FAR only; envelope not modelled for this district";
 
