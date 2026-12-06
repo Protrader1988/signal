@@ -63,7 +63,8 @@ def load_sources(bbls, live):
         for i in range(0, len(ids), 150):
             inl = ",".join(f"'{d}'" for d in ids[i:i + 150])
             master += get("bnx9-e6tj", f"document_id in({inl})"); parties += get("636b-3b5g", f"document_id in({inl})")
-        cov["acris"] = "live; ACRIS Open Data good through " + max([m.get("good_through_date", "")[:10] for m in master] or ["?"])
+        gt = get("bnx9-e6tj", "1=1", select="max(good_through_date) as g")      # dataset-wide publication date, not per-document
+        cov["acris"] = "live; ACRIS Open Data good through " + str((gt[0] if gt else {}).get("g", "?"))[:10]
         dof = []
         for i in range(0, len(bbls), 30):
             ors = " OR ".join(f"(block={int(b[1:6])} AND lot={int(b[6:])})" for b in bbls[i:i + 30])
