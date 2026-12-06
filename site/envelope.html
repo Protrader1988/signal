@@ -82,7 +82,7 @@
     <div class="body">
       <form id="f">
         <div><label>BBL(s) or address</label><input id="q" placeholder="2028640021  ·  2030960007, 2030960008, 2030960009  ·  1337 Inwood Ave" autocomplete="off"></div>
-        <div><label>Borough (address search)</label><select id="boro"><option value="">any</option><option>BX</option><option>BK</option><option>QN</option><option>MN</option><option>SI</option></select></div>
+        <div><label>Borough (address search)</label><select id="boro"><option>BX</option><option value="">any (live)</option><option>BK</option><option>QN</option><option>MN</option><option>SI</option></select></div>
         <div><label>Ask price ($, optional)</label><input id="price" inputmode="numeric" placeholder="9,000,000"></div>
         <div><label>MIH area</label><select id="mih"><option value="auto">auto (DCP)</option><option value="in">in MIH</option><option value="out">outside MIH</option></select></div>
         <div><label>Parking geography</label><select id="pz"><option value="">show all zones</option><option value="ITZ">Inner Transit Zone</option><option value="OTZ">Outer Transit Zone</option><option value="BGTZ">Beyond GTZ</option></select></div>
@@ -139,6 +139,7 @@ import { analyze, csvFields } from "./envelope/engine.js";
 import * as D from "./envelope/data_nyc.js";
 import { MassingView } from "./envelope/massing.js";
 import * as R from "./envelope/rules_nyc.js";
+import * as BX from "./envelope/bx_client.js";
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n, d = 0) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -149,12 +150,25 @@ let VIEW = null, STATE = null;
 async function resolveInput(q, boro) {
   const bbls = (q.match(/[1-5]\d{9}/g) || []).map(D.parseBBL).filter(Boolean);
   if (bbls.length) return [...new Set(bbls)];
+  if (!boro || boro === "BX") {                       // Bronx: snapshot address index (exact, DOF range, fuzzy with confirmation)
+    const hit = await BX.resolve(q);
+    if (hit) { if (hit.method !== "exact") status(`matched ${hit.matched} (${hit.method})${hit.confirm ? " — confirm this is the lot you meant" : ""}`); return [hit.bbl]; }
+    if (boro === "BX") throw new Error("No Bronx lot matches that address. Try the BBL.");
+  }
   const rows = await D.plutoByAddress(q, boro || undefined);
   if (!rows.length) throw new Error("No MapPLUTO lot matches that address. Try the BBL (ZoLa shows it).");
   return [D.parseBBL(rows[0].bbl)];
 }
 
 async function loadLot(bbl, log) {
+  if (bbl[0] === "2") {                               // Bronx: dated snapshot, no live city calls
+    const lot = await BX.lot(bbl);
+    if (!lot) throw new Error(`BBL ${bbl} not in the Bronx snapshot`);
+    const s = (await BX.index()).snapshot;
+    lot.sources = [`snapshot MapPLUTO ${s.pluto?.release} (extracted ${s.pluto?.extracted})`];
+    log(`✓ ${bbl} ${lot.address} · ${lot.zonedist}${lot.split ? " (split)" : ""} · ${fmt(lot.lotArea)} SF · snapshot ${s.pluto?.release}, extracted ${s.pluto?.extracted}`);
+    return lot;
+  }
   const p = await D.plutoByBBL(bbl);
   const lot = D.lotFromPluto(p);
   lot.sources = ["MapPLUTO (64uk-42ks)"];
@@ -174,7 +188,7 @@ async function loadLot(bbl, log) {
     }
   }
   try { lot.mih = await D.inMIH(lot); } catch { lot.mih = undefined; }
-  log(`✓ ${bbl} ${lot.address} · ${lot.zonedist}${lot.split ? " (split)" : ""} · ${fmt(lot.lotArea)} SF`);
+  log(`✓ ${bbl} ${lot.address} · ${lot.zonedist}${lot.split ? " (split)" : ""} · ${fmt(lot.lotArea)} SF · LIVE city data (outside the Bronx snapshot)`);
   return lot;
 }
 

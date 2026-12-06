@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>BOUNTY · Bronx Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root{--bg:#05080a;--bg2:#070b0e;--surface:#0a1014;--surface3:#122029;--line:#16232b;--line2:#1f313c;--em:#2fd39a;--em2:#7ce8c3;--emline:rgba(47,211,154,.16);
+    --gold2:#e6c976;--text:#eef4f2;--text2:#9bb0aa;--muted:#5f7570;--down:#ff5d5d;--warn:#f2b23e;--info:#5aa2ff;--purple:#b39bff;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Inter',-apple-system,Segoe UI,Roboto,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13.5px;line-height:1.5}
+  header{height:54px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--emline);background:rgba(5,8,10,.95)}
+  .wm{font-family:'Playfair Display',serif;font-weight:800;font-size:20px;letter-spacing:4px;background:linear-gradient(180deg,#e9fff6,#2fd39a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:10px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}
+  #search{flex:1;max-width:460px;display:flex;gap:6px}
+  input,select{background:var(--bg2);border:1px solid var(--line2);border-radius:7px;color:var(--text);padding:7px 10px;font-family:var(--mono);font-size:12.5px;width:100%}
+  input:focus{outline:none;border-color:var(--em)}
+  button{background:#0d2a1e;border:1px solid #1d5a41;color:var(--em2);border-radius:7px;padding:7px 12px;font-family:var(--mono);font-size:11.5px;cursor:pointer;white-space:nowrap}
+  button:hover{border-color:var(--em)} button.ghost{background:transparent;border-color:var(--line2);color:var(--text2)}
+  a{color:var(--em2);text-decoration:none}
+  #snap{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.35}
+  main{display:grid;grid-template-columns:1fr 430px;height:calc(100% - 54px)}
+  @media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:55% 45%}}
+  #map{height:100%;background:#070b0e}
+  aside{border-left:1px solid var(--line);overflow:auto;background:var(--surface)}
+  .sec{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .sec h3{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:7px;display:flex;gap:8px;align-items:center}
+  .title{font-size:15px;font-weight:600}
+  .kv{display:grid;grid-template-columns:132px 1fr;gap:3px 10px;font-size:12.5px}
+  .kv div:nth-child(odd){color:var(--muted)} .kv div:nth-child(even){font-family:var(--mono);font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px} td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+  th{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:1px} td.n,th.n{text-align:right;font-family:var(--mono)}
+  .v{display:inline-block;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:1.2px;border-radius:6px;padding:3px 8px}
+  .v-FITS{background:var(--em);color:#05080a}.v-UPSIDE{background:var(--gold2);color:#05080a}.v-LIMITED{background:var(--down);color:#fff}.v-X{background:var(--surface3);color:var(--text2)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10.5px;border:1px solid var(--line2);border-radius:20px;padding:1px 8px;margin:2px 3px 0 0;color:var(--text2)}
+  .warn{color:var(--warn)} .down{color:var(--down)} .em{color:var(--em2)} .muted{color:var(--muted)}
+  .legend{position:absolute;z-index:500;left:10px;bottom:10px;background:rgba(5,8,10,.88);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-size:11px;font-family:var(--mono)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .hint{color:var(--muted);font-size:11.5px}
+  #msg{font-family:var(--mono);font-size:11.5px;color:var(--warn);padding:6px 16px}
+  .leaflet-container{font-family:var(--sans)}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="wm">BOUNTY</div><div class="sub">Bronx map · zoning · envelope · pipeline</div></div>
+  <form id="search"><input id="q" placeholder="address or BBL — 1337 Inwood Ave · 2028640021" autocomplete="off"><button>Find</button></form>
+  <a href="bounty.html" class="hint">← Terminal</a>
+  <div id="snap">loading snapshot…</div>
+</header>
+<main>
+  <div style="position:relative"><div id="map"></div>
+    <div class="legend">
+      <div><i style="background:#e6c976"></i>on market</div><div><i style="background:#2fd39a"></i>off-market target / letter-ready</div>
+      <div><i style="background:#5aa2ff"></i>letter built · mailed · replied</div><div><i style="background:#9bb0aa"></i>reviewed / watched</div>
+      <div><i style="background:#ff5d5d"></i>sold · killed · under contract</div><div><i style="background:#b39bff"></i>church-owned (never a target)</div>
+      <div style="margin-top:4px" class="muted">zoom in to see every lot · shift-click to assemble</div>
+    </div>
+  </div>
+  <aside id="side">
+    <div id="msg"></div>
+    <div class="sec" id="welcome"><div class="title">Bronx, every tax lot</div>
+      <p class="hint" style="margin-top:6px">Click a lot for its zoning, flood zone, Level 1 envelope fit and pipeline state. Shift-click adjacent lots to assemble them. Lot data come from the dated snapshot shown top right; pipeline states are read from the CSVs each time the page loads.</p>
+      <div id="pipeStats" class="hint" style="margin-top:8px"></div></div>
+    <div id="panel"></div>
+    <div id="asm"></div>
+  </aside>
+</main>
+
+<script type="module">
+import * as BX from "./envelope/bx_client.js";
+import { analyze } from "./envelope/engine.js";
+import { lotFromSnapshot } from "./envelope/snapshot_nyc.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (n, d = 0) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+const LINE = 120, LINE_APPROVALS = 125;
+const COL = { listing: "#e6c976", target: "#2fd39a", letter: "#5aa2ff", reviewed: "#9bb0aa", watched: "#9bb0aa", closed: "#ff5d5d", church: "#b39bff" };
+
+const map = L.map("map", { preferCanvas: true, zoomControl: true }).setView([40.845, -73.88], 13);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 20, attribution: "© OpenStreetMap © CARTO · lots: DCP MapPLUTO" }).addTo(map);
+const renderer = L.canvas({ padding: 0.3 });
+const lotLayer = L.layerGroup().addTo(map), pipeLayer = L.layerGroup().addTo(map), selLayer = L.layerGroup().addTo(map);
+let PIPE = { byBBL: new Map() }, ASM = [], drawn = new Set(), CUR = null;
+
+// ---------------------------------------------------------------- snapshot stamp (staleness printed, never silent)
+const idx = await BX.index();
+const days = (d) => d ? Math.floor((Date.now() - Date.parse(d)) / 864e5) : null;
+const s = idx.snapshot;
+$("snap").innerHTML = `MapPLUTO ${esc(s.pluto?.release)} · extracted ${esc(s.pluto?.extracted)} (${days(s.pluto?.extracted)}d)<br>` +
+  `${esc((s.acris_master?.release || "").replace(/ \(.*$/, ""))} · DOB ${esc(s.dob?.extracted)} · flood FEMA NFHL`;
+const failedSnap = Object.entries(s).filter(([, v]) => v.status !== "OK").map(([k]) => k);
+if (failedSnap.length) $("msg").textContent = `Snapshot datasets FAILED: ${failedSnap.join(", ")} (last good copy in use)`;
+
+// ---------------------------------------------------------------- pipeline layer
+async function loadPipeline() {
+  PIPE = await BX.pipeline();
+  const pts = await BX.points();
+  pipeLayer.clearLayers();
+  const counts = {};
+  for (const [b, e] of PIPE.byBBL) {
+    const st = BX.stateOf(e); const p = pts[b]; if (!p) continue;
+    counts[st.label] = (counts[st.label] || 0) + 1;
+    L.circleMarker([p[1] / 1e5, p[0] / 1e5], { renderer, radius: 6, weight: 1.5, color: "#05080a", fillColor: COL[st.key], fillOpacity: .95 })
+      .bindTooltip(`${esc(e.listing?.address || e.offmarket?.address || e.status?.address || e.zoning?.address || b)} · ${st.label}`)
+      .on("click", (ev) => openLot(b, ev.originalEvent.shiftKey)).addTo(pipeLayer);
+  }
+  $("pipeStats").innerHTML = `Pipeline from CSVs: ${PIPE.byBBL.size} Bronx lots — ` + Object.entries(counts).map(([k, v]) => `<span class="pill">${esc(k)} ${v}</span>`).join("") +
+    (PIPE.unresolved.length ? `<div class="warn" style="margin-top:6px">${PIPE.unresolved.length} CSV rows did not resolve to a BBL: ${esc(PIPE.unresolved.slice(0, 6).join("; "))}${PIPE.unresolved.length > 6 ? "…" : ""}</div>` : "") +
+    (PIPE.lettersLogPresent ? "" : `<div class="muted" style="margin-top:6px">Letter states: none recorded yet (bounty/inbox/letters_log.csv is empty).</div>`);
+}
+
+// ---------------------------------------------------------------- lot layer (zoom >= 16)
+async function drawLots() {
+  if (map.getZoom() < 16) { lotLayer.clearLayers(); drawn.clear(); return; }
+  const b = map.getBounds();
+  const cells = await BX.cellsInBounds(b.getWest(), b.getSouth(), b.getEast(), b.getNorth());
+  for (const c of cells) {
+    if (drawn.has(c)) continue; drawn.add(c);
+    for (const r of await BX.cell(c)) {
+      if (!r.rings.length) continue;
+      const bbl = String(r.p.BBL), e = PIPE.byBBL.get(bbl), st = e && BX.stateOf(e);
+      const church = r.c.church === "Y";
+      const color = church ? COL.church : st ? COL[st.key] : "#3b5a55";
+      L.polygon(r.rings.map((ring) => ring.map(([x, y]) => [y, x])), { renderer, weight: st || church ? 1.6 : .6, color, fillColor: color, fillOpacity: st ? .35 : church ? .25 : .04 })
+        .on("click", (ev) => openLot(bbl, ev.originalEvent.shiftKey)).addTo(lotLayer);
+    }
+  }
+}
+map.on("moveend", drawLots);
+
+// ---------------------------------------------------------------- lot panel
+function verdict(v) { const c = v === "FITS" ? "v-FITS" : v === "UPSIDE FOUND" ? "v-UPSIDE" : v === "ENVELOPE-LIMITED" ? "v-LIMITED" : "v-X"; return `<span class="v ${c}">${esc(v)}</span>`; }
+const priceOf = (e) => +String(e?.listing?.price || "").replace(/[^\d.]/g, "") || 0;
+
+function screenLine(site, price) {
+  const t = site.result.tiers.std, gov = t.governing;
+  if (!price || !gov) return "";
+  const psf = price / gov, ok = psf <= LINE ? "PASS" : psf <= LINE_APPROVALS ? "PASS WITH APPROVALS IN HAND" : "FAIL";
+  return `<div style="margin-top:6px"><b class="${ok === "FAIL" ? "down" : "em"}">${ok}</b> · $${fmt(psf, 2)} per ${t.fitRatio != null && t.fitRatio < 1 ? "fittable" : "lawful"} BSF (standard tier) vs the $${LINE} line` +
+    (ok === "FAIL" ? ` · passes at ≤ $${fmt(LINE * gov)}` : "") + `</div>`;
+}
+
+async function openLot(bbl, shift) {
+  const rec = await BX.record(bbl);
+  if (!rec) { $("msg").textContent = `BBL ${bbl} is not in the Bronx snapshot.`; return; }
+  const lot = lotFromSnapshot(rec.p, rec.c);
+  if (shift) { toggleAsm(bbl, rec); return; }
+  CUR = { bbl, rec, lot };
+  selLayer.clearLayers();
+  if (rec.rings.length) { const pg = L.polygon(rec.rings.map((r) => r.map(([x, y]) => [y, x])), { color: "#fff", weight: 2.5, fill: false }).addTo(selLayer); if (!map.getBounds().contains(pg.getBounds())) map.fitBounds(pg.getBounds(), { maxZoom: 18 }); }
+  const site = analyze([lot], { inMIH: lot.mih.inMIH, parkingZone: lot.parkingZone });
+  const r = site.result, t = r.tiers.std, u = r.tiers.uap, e = PIPE.byBBL.get(bbl), st = e && BX.stateOf(e);
+  const c = rec.c, p = rec.p;
+  const portions = site.lots[0].portions.map((x) => `${esc(x.raw)}${x.district && x.district !== x.raw ? ` (→${esc(x.district)})` : ""} ${fmt(x.area)} SF`).join(" + ");
+  const affL = lot.mih.inMIH ? "MIH / UAP" : "UAP";
+  const price = priceOf(e);
+  $("welcome").style.display = "none";
+  $("panel").innerHTML = `
+  <div class="sec"><div class="title">${esc(p.Address)}</div><div class="hint mono">BBL ${bbl} · ${esc(p.BldgClass)} · built ${p.YearBuilt || "—"} · ${fmt(p.BldgArea)} SF existing (judged as if vacant)</div>
+    ${lot.church ? `<div class="warn" style="margin-top:6px">CHURCH-OWNED / RELIGIOUS USE (${esc(p.OwnerName)}): never a target.</div>` : ""}
+    ${st ? `<div style="margin-top:6px"><span class="pill" style="border-color:${COL[st.key]};color:${COL[st.key]}">${esc(st.label)}</span></div>` : ""}</div>
+  <div class="sec"><h3>Zoning</h3><div class="kv">
+    <div>District(s)</div><div>${portions}${lot.portionSource ? `<br><span class="muted">${esc(lot.portionSource)}</span>` : ""}</div>
+    <div>Overlay</div><div>${esc(lot.overlays.join(", ") || "none")}</div>
+    <div>Special district</div><div>${esc(lot.special.join(", ") || "none")}</div>
+    <div>MIH</div><div>${esc(c.mih || "not in an MIH area")}</div>
+    <div>(E) designation</div><div>${esc(c.e_designation || "none")}</div>
+    <div>Landmark / historic</div><div>${esc([p.Landmark, p.HistDist].filter(Boolean).join(" · ") || "none")}</div>
+    <div>Flood zone</div><div>${esc(c.flood_zone || "outside mapped zones")}${c.flood_sfha_on_lot === "Y" ? ' <span class="warn">· SFHA touches lot</span>' : ""}<br><span class="muted">FIRM panel ${esc(c.firm_panel || "—")} eff. ${esc(c.firm_panel_effective || "—")}${c.pfirm15 === "Y" ? " · in 2015 preliminary FIRM floodplain" : ""}</span></div>
+    <div>Street</div><div>${esc(lot.wideSource)}${c.cross_street ? `<br><span class="muted">cross: ${esc(c.cross_street)} ${esc(c.cross_width_ft)} ft</span>` : ""}</div>
+    <div>Parking geography</div><div>${esc(c.transit_zone || "—")}</div>
+    <div>Lot</div><div>${fmt(lot.lotArea)} SF · ${fmt(lot.frontage, 1)} × ${fmt(lot.depth, 1)} ft · ${lot.lotType}${lot.irregular ? " · irregular" : ""}</div>
+  </div></div>
+  <div class="sec"><h3>Envelope · Level 1 ${verdict(r.verdict)} <a href="envelope.html?bbl=${bbl}" target="_blank" style="margin-left:auto">3D massing ↗</a></h3>
+    <table><tr><th></th><th class="n">Standard</th><th class="n">${affL}</th></tr>
+      <tr><td>ZFA (§23-22)</td><td class="n">${fmt(t.zfa)}</td><td class="n">${fmt(u.zfa)}</td></tr>
+      <tr><td>Fittable SF</td><td class="n">${t.fittable == null ? "n/a" : fmt(t.fittable)}</td><td class="n">${u.fittable == null ? "n/a" : fmt(u.fittable)}</td></tr>
+      <tr><td>Fit ratio</td><td class="n">${t.fitRatio?.toFixed(2) ?? "—"}</td><td class="n">${u.fitRatio?.toFixed(2) ?? "—"}</td></tr>
+      <tr><td>Base / max height</td><td class="n">${t.heights ? `${t.heights.base}' / ${t.heights.height}'` : "—"}</td><td class="n">${u.heights ? `${u.heights.base}' / ${u.heights.height}'` : "—"}</td></tr>
+      <tr><td>Units @680 legal max</td><td class="n">${fmt(t.governingUnitsDUF)}</td><td class="n">${fmt(u.governingUnitsDUF)}</td></tr>
+      <tr><td>Units @795 planning</td><td class="n">${fmt(t.governingUnitsPlanning)}</td><td class="n">${fmt(u.governingUnitsPlanning)}</td></tr>
+      <tr><td><b>Ceiling @ $${LINE}/BSF</b></td><td class="n"><b>$${fmt(t.governing * LINE)}</b></td><td class="n">$${fmt(u.governing * LINE)}</td></tr></table>
+    ${r.upside.length ? `<div class="hint" style="margin-top:6px">${r.upside.map((x) => `${x.site ? "UPSIDE" : "tier"}: ${esc(x.tier)} +${fmt(x.delta)} SF`).join(" · ")}</div>` : ""}
+    ${t.note ? `<div class="warn hint">${esc(t.note)}</div>` : ""}
+  </div>
+  <div class="sec"><h3>Price screen</h3>
+    <div style="display:flex;gap:6px"><input id="price" inputmode="numeric" placeholder="enter any price" value="${price || ""}"><button id="pgo">Screen</button></div>
+    <div id="pres">${screenLine(site, price)}${price ? `<div class="hint">price from listings.csv</div>` : ""}</div></div>
+  <div class="sec"><h3>Pipeline (from the CSVs)</h3>${pipeHtml(e, p)}</div>
+  <div class="sec"><button id="addAsm">+ add to assemblage</button> <span class="hint">or shift-click lots on the map</span></div>`;
+  $("pgo").onclick = () => { const v = +$("price").value.replace(/[^\d.]/g, ""); $("pres").innerHTML = screenLine(site, v); };
+  $("addAsm").onclick = () => toggleAsm(bbl, rec);
+}
+
+function pipeHtml(e, p) {
+  const owner = `<div class="kv"><div>Owner (MapPLUTO)</div><div>${esc(p.OwnerName || "—")}</div>`;
+  if (!e) return owner + `<div>State</div><div class="muted">not in any pipeline CSV</div></div>`;
+  const l = e.listing, o = e.offmarket, z = e.zoning, sc = e.screen, s = e.status;
+  return owner +
+    (s ? `<div>Status ledger</div><div>${esc(s.status)} ${esc(s.status_date)}<br><span class="muted">${esc((s.evidence || "").slice(0, 220))}</span></div>` : "") +
+    (l ? `<div>Listing</div><div>$${fmt(+String(l.price).replace(/[^\d.]/g, ""))} · ${esc(l.date)} · ${esc(l.source)}${l.url ? ` · <a href="${esc(l.url)}" target="_blank">link</a>` : ""}</div>` : "") +
+    (o ? `<div>Off-market</div><div>${esc(o.date)} · ${fmt(o.computed_bsf)} BSF in record${o.status ? ` · <b>${esc(o.status)}</b>` : ""}<br><span class="muted">${esc((o.notes || "").slice(0, 200))}</span></div>` : "") +
+    (z ? `<div>Zoning review</div><div>${esc(z.date)} · ${esc(z.confidence || "")}${z.fit_verdict ? ` · ${esc(z.fit_verdict)}` : ""}</div>` : "") +
+    (sc ? `<div>Screen</div><div>${esc(sc.date)} · score ${esc(sc.score)} · ${esc(sc.potential_units)} units</div>` : "") +
+    `<div>Letters</div><div>${e.letters.length ? e.letters.map((x) => `${esc(x.state)} ${esc(x.date)}`).join("<br>") : '<span class="muted">none recorded in letters_log.csv</span>'}</div>` +
+    `<div>Sources</div><div class="muted">${esc(e.sources.join(" · "))}</div></div>`;
+}
+
+// ---------------------------------------------------------------- assemblage
+function toggleAsm(bbl, rec) {
+  const i = ASM.findIndex((a) => a.bbl === bbl);
+  if (i >= 0) ASM.splice(i, 1); else ASM.push({ bbl, rec });
+  renderAsm();
+}
+function touching(a, b) {
+  const bb = (r) => { const pts = r.rings.flat(); return [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))]; };
+  const A = bb(a), B = bb(b), tol = 0.00003;
+  return A[0] <= B[2] + tol && B[0] <= A[2] + tol && A[1] <= B[3] + tol && B[1] <= A[3] + tol;
+}
+function renderAsm() {
+  selLayer.eachLayer((l) => l.options.asm && selLayer.removeLayer(l));
+  for (const a of ASM) if (a.rec.rings.length) L.polygon(a.rec.rings.map((r) => r.map(([x, y]) => [y, x])), { asm: true, color: "#e6c976", weight: 3, fillOpacity: .15 }).addTo(selLayer);
+  if (!ASM.length) { $("asm").innerHTML = ""; return; }
+  const lots = ASM.map((a) => lotFromSnapshot(a.rec.p, a.rec.c));
+  const site = analyze(lots, { inMIH: lots.some((l) => l.mih.inMIH) });
+  const t = site.result.tiers.std, u = site.result.tiers.uap;
+  const gaps = ASM.filter((a, i) => !ASM.some((b, j) => j !== i && touching(a.rec, b.rec)));
+  const streets = new Set(lots.map((l) => l.streetInfo.street));
+  const church = lots.filter((l) => l.church);
+  $("asm").innerHTML = `<div class="sec" style="background:#0e1512"><h3>Assemblage · ${ASM.length} lots ${verdict(site.result.verdict)}<button class="ghost" id="asmClear" style="margin-left:auto">clear</button></h3>
+    ${ASM.length > 1 && gaps.length ? `<div class="warn hint">Not contiguous: ${gaps.map((g) => g.bbl).join(", ")} touch no other selected lot.</div>` : ""}
+    ${streets.size > 1 ? `<div class="warn hint">Lots front different streets (${esc([...streets].join(", "))}); the merged envelope sums frontages along one street.</div>` : ""}
+    ${church.length ? `<div class="warn hint">Includes church-owned lots (${church.map((l) => l.bbl).join(", ")}): never a target.</div>` : ""}
+    <table><tr><th>BBL</th><th>Address</th><th class="n">Lot SF</th><th class="n">ZFA std</th></tr>
+      ${site.lots.map((l) => `<tr><td class="mono">${l.bbl}</td><td>${esc(l.address)}</td><td class="n">${fmt(l.lotArea)}</td><td class="n">${fmt(l.zfa.std)}</td></tr>`).join("")}
+      <tr><td colspan="2"><b>Merged</b> ${fmt(site.summary.frontage, 1)} × ${fmt(site.summary.depth, 1)} ft</td><td class="n"><b>${fmt(site.summary.lotArea)}</b></td><td class="n"><b>${fmt(t.zfa)}</b></td></tr></table>
+    <div class="kv" style="margin-top:8px"><div>Fittable / ratio</div><div>${t.fittable == null ? "n/a" : fmt(t.fittable)} / ${t.fitRatio?.toFixed(2) ?? "—"}</div>
+      <div>Governing BSF</div><div>${fmt(t.governing)} std · ${fmt(u.governing)} aff</div>
+      <div>Units @795 / @680</div><div>${fmt(t.governingUnitsPlanning)} / ${fmt(t.governingUnitsDUF)}</div>
+      <div><b>Combined ceiling</b></div><div><b>$${fmt(t.governing * LINE)}</b> at $${LINE}/BSF</div></div>
+    <div style="display:flex;gap:6px;margin-top:8px"><input id="aprice" placeholder="combined price"><button id="ago">Screen</button></div><div id="ares"></div>
+    <div class="hint" style="margin-top:6px"><a href="envelope.html?bbl=${ASM.map((a) => a.bbl).join(",")}" target="_blank">3D massing of the merged envelope ↗</a></div></div>`;
+  $("asmClear").onclick = () => { ASM = []; renderAsm(); };
+  $("ago").onclick = () => { $("ares").innerHTML = screenLine(site, +$("aprice").value.replace(/[^\d.]/g, "")); };
+}
+
+// ---------------------------------------------------------------- search
+$("search").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); $("msg").textContent = "";
+  const hit = await BX.resolve($("q").value);
+  if (!hit) { $("msg").textContent = `No Bronx lot matches "${$("q").value}". Try the BBL.`; return; }
+  if (hit.confirm) $("msg").textContent = `Closest match: ${hit.matched} (BBL ${hit.bbl}). Confirm this is the lot you meant.`;
+  else if (hit.method === "dof-range") $("msg").textContent = `Matched by DOF address range: ${hit.matched}`;
+  const pts = await BX.points(); const p = pts[hit.bbl];
+  if (p) map.setView([p[1] / 1e5, p[0] / 1e5], 18);
+  openLot(hit.bbl, false);
+});
+
+await loadPipeline();
+const qp = new URLSearchParams(location.search);
+if (qp.get("q")) { $("q").value = qp.get("q"); $("search").requestSubmit(); }
+if (qp.get("bbl")) { const bs = qp.get("bbl").split(","); const pts = await BX.points(); const p = pts[bs[0]]; if (p) map.setView([p[1] / 1e5, p[0] / 1e5], 18);
+  if (bs.length > 1) { for (const b of bs) { const rec = await BX.record(b); if (rec) ASM.push({ bbl: b, rec }); } renderAsm(); } else openLot(bs[0], false); }
+window.__bx = { BX, get PIPE() { return PIPE; }, get ASM() { return ASM; }, openLot };
+</script>
+</body>
+</html>

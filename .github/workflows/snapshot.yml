@@ -38,11 +38,13 @@ jobs:
         id: build
         continue-on-error: true
         run: python bounty/snapshot/build.py ${{ github.event.inputs.datasets }} 2>&1 | tee bounty/snapshot/build_run.log; exit ${PIPESTATUS[0]}
+      - name: Map tiles (site/bx) from the snapshot
+        run: python bounty/snapshot/tiles.py
       - name: Commit and verify against the live files
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
-          git add bounty/snapshot
+          git add bounty/snapshot site/bx
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -q -m "bounty: Bronx snapshot $(date -u +%F) [skip ci]"
             ok=0; for i in 1 2 3; do if git pull -q --rebase origin main && git push -q; then ok=1; break; fi; git rebase --abort 2>/dev/null; sleep 5; done

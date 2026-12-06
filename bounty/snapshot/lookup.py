@@ -20,12 +20,12 @@ def norm_street(s):
 def split_address(a):
     """'1347-1351 Intervale Ave (3-lot package)' -> ([1347, 1351], 'INTERVALE AVE')"""
     a = re.sub(r"\(.*?\)", " ", str(a or "")).upper()
-    a = a.split(",")[0]
-    m = re.match(r"^\s*(\d+)(?:\s*[-–&]\s*(\d+))?(?:\s*(?:,|&|AND)\s*\d+)*[A-Z]?\s+(.*)$", a)
-    if not m: return [], norm_street(a)
-    nums = [int(m.group(1))] + ([int(m.group(2))] if m.group(2) else [])
-    street = re.sub(r"\b(BRONX|NY|NEW YORK)\b.*$", "", m.group(3)).strip()
-    return nums, norm_street(street)
+    m = re.match(r"^\s*((?:\d+[A-Z]?\s*(?:-|–|&|,|AND)\s*)*\d+)[A-Z]?\s+([^,]*)", a)
+    if not m: return [], norm_street(a.split(",")[0])
+    nums = [int(x) for x in re.findall(r"\d+", m.group(1))]
+    street = norm_street(re.sub(r"\b(BRONX|NY|NEW YORK)\b.*$", "", m.group(2)).strip())
+    street = re.sub(r"\b([A-Z]{3,})S\b(?= (AVE|ST|PL|RD)$)", r"\1", street)      # "ST RAYMONDS AVE" -> "ST RAYMOND AVE"
+    return nums, street
 
 def _csv(name):
     with gzip.open(os.path.join(BX, name), "rt", newline="") as f: return list(csv.DictReader(f))
