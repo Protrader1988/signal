@@ -8,7 +8,7 @@ import csv, gzip, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BX = os.path.join(HERE, "bx")
-ABBR = {"AVENUE": "AVE", "AV": "AVE", "STREET": "ST", "BOULEVARD": "BLVD", "BLV": "BLVD", "PLACE": "PL", "ROAD": "RD", "PARKWAY": "PKWY",
+ABBR = {"AVENUE": "AVE", "AV": "AVE", "STREET": "ST", "BOULEVARD": "BLVD", "BLV": "BLVD", "PLACE": "PL", "ROAD": "RD", "PARKWAY": "PKWY", "PY": "PKWY", "PKY": "PKWY",
         "TERRACE": "TER", "COURT": "CT", "DRIVE": "DR", "LANE": "LN", "EXPRESSWAY": "EXPY", "SQUARE": "SQ", "EAST": "E", "WEST": "W",
         "NORTH": "N", "SOUTH": "S", "SAINT": "ST", "CONCOURSE": "CONC", "CONCOURS": "CONC", "HIGHWAY": "HWY"}
 

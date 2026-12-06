@@ -206,7 +206,7 @@ function expandRange(s) {
 function splitAddr(a) {
   a = String(a || "").replace(/\(.*?\)/g, " ").toUpperCase();
   const m = a.match(/^\s*((?:\d+[A-Z]?\s*(?:-|–|&|,|AND)\s*)*\d+)[A-Z]?\s+([^,]*)/); if (!m) return null;
-  const AB = { AVENUE: "AVE", AV: "AVE", STREET: "ST", BOULEVARD: "BLVD", BLV: "BLVD", PLACE: "PL", ROAD: "RD", PARKWAY: "PKWY", TERRACE: "TER", COURT: "CT", DRIVE: "DR",
+  const AB = { AVENUE: "AVE", AV: "AVE", STREET: "ST", BOULEVARD: "BLVD", BLV: "BLVD", PLACE: "PL", ROAD: "RD", PARKWAY: "PKWY", PY: "PKWY", PKY: "PKWY", TERRACE: "TER", COURT: "CT", DRIVE: "DR",
     LANE: "LN", EXPRESSWAY: "EXPY", SQUARE: "SQ", EAST: "E", WEST: "W", NORTH: "N", SOUTH: "S", SAINT: "ST", CONCOURSE: "CONC", CONCOURS: "CONC", HIGHWAY: "HWY" };
   const street = m[2].replace(/\b(BRONX|NY|NEW YORK)\b.*$/, "").replace(/[^A-Z0-9 ]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").split(/\s+/).filter(Boolean).map((t) => AB[t] || t).join(" ")
     .replace(/\b([A-Z]{3,})S\b(?= (AVE|ST|PL|RD)$)/, "$1");

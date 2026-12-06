@@ -34,7 +34,7 @@ export async function record(bbl) {
 export async function lot(bbl) { const r = await record(bbl); return r ? Object.assign(lotFromSnapshot(r.p, r.c), { rings: r.rings }) : null; }
 
 // ---------------------------------------------------------------- address search
-const ABBR = { AVENUE: "AVE", AV: "AVE", STREET: "ST", BOULEVARD: "BLVD", BLV: "BLVD", PLACE: "PL", ROAD: "RD", PARKWAY: "PKWY", TERRACE: "TER", COURT: "CT",
+const ABBR = { AVENUE: "AVE", AV: "AVE", STREET: "ST", BOULEVARD: "BLVD", BLV: "BLVD", PLACE: "PL", ROAD: "RD", PARKWAY: "PKWY", PY: "PKWY", PKY: "PKWY", TERRACE: "TER", COURT: "CT",
   DRIVE: "DR", LANE: "LN", EXPRESSWAY: "EXPY", SQUARE: "SQ", EAST: "E", WEST: "W", NORTH: "N", SOUTH: "S", SAINT: "ST", CONCOURSE: "CONC", CONCOURS: "CONC", HIGHWAY: "HWY" };
 export function normStreet(s) {
   // note: callers compare normalized names; "ST RAYMONDS AVE" and "SAINT RAYMOND AVENUE" both reduce to "ST RAYMOND AVE" via splitAddress

@@ -10,6 +10,8 @@ on:
       - "bounty/inbox/listings.csv"
       - "bounty/engine/finder.mjs"
       - "bounty/engine/listing_intake.mjs"
+      - "bounty/engine/brief.mjs"
+      - "bounty/engine/brief_config.json"
       - "site/envelope/**"
       - "bounty/engine/envelope_batch.mjs"
       - "bounty/envelope/**"
@@ -48,6 +50,12 @@ jobs:
         run: |
           node bounty/engine/finder.mjs
           python bounty/envelope/finder_test.py | tee bounty/data/finder_test.log
+      - name: Decision briefs (Job 8) - tests first; briefs carry a NOT DECISION-GRADE banner while any test fails
+        continue-on-error: true
+        shell: bash
+        run: |
+          node bounty/envelope/brief_test.mjs | tee bounty/data/briefs_test.log || true
+          node bounty/engine/brief.mjs --top 20
       - name: Discard finder output that failed its test
         if: steps.finder.outcome == 'failure'
         run: git checkout -- bounty/data/finder_candidates.csv bounty/data/finder.md 2>/dev/null || true; echo "::error::finder test failed; previous candidates kept"
@@ -55,7 +63,7 @@ jobs:
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
-          git add bounty/inbox/zoning.csv bounty/inbox/listings.csv bounty/data/envelope_run.log bounty/data/intake_run.log bounty/data/finder_candidates.csv bounty/data/finder.md bounty/data/finder_test.log 2>/dev/null || true
+          git add bounty/inbox/zoning.csv bounty/inbox/listings.csv bounty/data/envelope_run.log bounty/data/intake_run.log bounty/data/finder_candidates.csv bounty/data/finder.md bounty/data/finder_test.log bounty/data/briefs bounty/data/briefs_test.log 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "bounty: envelope write-back, listing intake, finder [skip ci]"
           ok=0

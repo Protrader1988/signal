@@ -37,7 +37,7 @@ function parseCSV(text) {
 const enc = (v) => (/[",\r\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 
 const zoningRows = (() => { const t = parseCSV(fs.readFileSync(path.join(ROOT, "inbox", "zoning.csv"), "utf8")); const h = t[0].map((c) => c.v); return t.slice(1).map((r) => Object.fromEntries(h.map((k, i) => [k, r[i]?.v ?? ""]))); })();
-const AB = { AVENUE: "AVE", AV: "AVE", STREET: "ST", BOULEVARD: "BLVD", BLV: "BLVD", PLACE: "PL", ROAD: "RD", PARKWAY: "PKWY", TERRACE: "TER", COURT: "CT", DRIVE: "DR",
+const AB = { AVENUE: "AVE", AV: "AVE", STREET: "ST", BOULEVARD: "BLVD", BLV: "BLVD", PLACE: "PL", ROAD: "RD", PARKWAY: "PKWY", PY: "PKWY", PKY: "PKWY", TERRACE: "TER", COURT: "CT", DRIVE: "DR",
   LANE: "LN", EXPRESSWAY: "EXPY", SQUARE: "SQ", EAST: "E", WEST: "W", NORTH: "N", SOUTH: "S", SAINT: "ST", CONCOURSE: "CONC", CONCOURS: "CONC", HIGHWAY: "HWY" };
 function resolve(rec) {
   const m = `${rec.url} ${rec.notes}`.match(/(?<!\d)2\d{9}(?!\d)/g);

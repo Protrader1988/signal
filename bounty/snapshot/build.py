@@ -368,7 +368,7 @@ def ds_dcp_layers(m):
 
 
 # ---------------------------------------------------------------- per-lot context (derived; depends on the files above)
-ABBR = {"AVENUE": "AVE", "STREET": "ST", "BOULEVARD": "BLVD", "PLACE": "PL", "ROAD": "RD", "PARKWAY": "PKWY", "TERRACE": "TER",
+ABBR = {"AVENUE": "AVE", "STREET": "ST", "BOULEVARD": "BLVD", "PLACE": "PL", "ROAD": "RD", "PARKWAY": "PKWY", "PY": "PKWY", "PKY": "PKWY", "TERRACE": "TER",
         "COURT": "CT", "DRIVE": "DR", "LANE": "LN", "EXPRESSWAY": "EXPY", "SQUARE": "SQ", "EAST": "E", "WEST": "W", "NORTH": "N",
         "SOUTH": "S", "SAINT": "ST", "AV": "AVE", "CONCOURSE": "CONC", "HIGHWAY": "HWY"}
 def norm_street(s):

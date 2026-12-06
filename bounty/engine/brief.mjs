@@ -1,0 +1,314 @@
+// BOUNTY decision brief engine (Job 8). One brief per site (one BBL or an assemblage), two forms from the same run:
+//   bounty/data/briefs/<key>.md      stacked blocks, phone-readable, forwardable (no wide tables)
+//   bounty/data/briefs/index.json    one machine-readable row per brief (+ briefs.csv) for ranking and the board check
+// Usage:
+//   node bounty/engine/brief.mjs 2028640021                 one lot
+//   node bounty/engine/brief.mjs 2030960009+2030960008      an assemblage
+//   node bounty/engine/brief.mjs --top 20                   the finder's top candidates
+// Bronx snapshot + inbox CSVs only; no network. A missing input prints MISSING with its blocker, never a guess or a zero.
+// The system never contacts anyone and never sends a letter.
+import fs from "node:fs";
+import path from "node:path";
+import zlib from "node:zlib";
+import { fileURLToPath } from "node:url";
+import { analyze } from "../../site/envelope/engine.js";
+import { loadSnapshotNode, parseCSV } from "../../site/envelope/snapshot_nyc.js";
+import { churchState } from "../../site/envelope/church.js";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(HERE, "..");
+const OUT = path.join(ROOT, "data", "briefs");
+export const CFG = JSON.parse(fs.readFileSync(path.join(HERE, "brief_config.json"), "utf8"));
+const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
+const gz = (f) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", f))).toString("utf8"));
+const inbox = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
+const num = (x) => { const v = +String(x ?? "").replace(/[^\d.-]/g, ""); return isFinite(v) ? v : 0; };
+const $ = (n, d = 0) => n == null || !isFinite(n) ? "MISSING" : (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const sf = (n) => n == null ? "MISSING" : Math.round(n).toLocaleString("en-US") + " SF";
+const MISSING = (what, blocker) => `MISSING: ${what} (${blocker})`;
+
+// ---------------------------------------------------------------- reference data (loaded once)
+const M = S.manifest.datasets;
+const vint = (k) => `${M[k]?.publisher_release || "?"}${M[k]?.layer_vintage ? ` (layer vintage ${M[k].layer_vintage})` : ""}, extracted ${String(M[k]?.extracted_utc || "?").slice(0, 10)}`;
+const SNAP_LINE = [`MapPLUTO ${vint("pluto")}`, `DCP zoning districts ${vint("zoning_districts")}`, `DCM street widths ${vint("dcm_streets")}`,
+  `ACRIS ${vint("acris_master")}`, `DOB ${vint("dob")}`, `DOF ${vint("dof")}`, `FEMA NFHL ${vint("fema_zones")}`, `(E) ${vint("e_designations")}`];
+const legals = gz("acris_legals.csv.gz"), master = new Map(gz("acris_master.csv.gz").map((m) => [m.document_id, m]));
+const parties = new Map(); for (const p of gz("acris_parties.csv.gz")) { if (!parties.has(p.document_id)) parties.set(p.document_id, []); parties.get(p.document_id).push(p); }
+const docsByBBL = new Map(); for (const l of legals) { if (!docsByBBL.has(l.bbl)) docsByBBL.set(l.bbl, []); const m = master.get(l.document_id); if (m) docsByBBL.get(l.bbl).push(m); }
+const dobByBBL = new Map(); for (const r of gz("dob_filings.csv.gz")) { if (!dobByBBL.has(r.bbl)) dobByBBL.set(r.bbl, []); dobByBBL.get(r.bbl).push(r); }
+const ADDR = JSON.parse(fs.readFileSync(path.join(ROOT, "..", "site", "bx", "addr.json"), "utf8"));
+const status = new Map(inbox("status.csv").map((r) => [r.bbl, r]));
+const cleared = new Map(inbox("church_cleared.csv").map((r) => [r.bbl, r]));
+const listings = inbox("listings.csv"), offmarket = inbox("offmarket.csv"), zoning = inbox("zoning.csv"), letters = inbox("letters_log.csv");
+let watchHist = []; try { watchHist = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "watch_flags.json"), "utf8")); } catch {}
+
+const AB = { AVENUE: "AVE", AV: "AVE", STREET: "ST", BOULEVARD: "BLVD", BLV: "BLVD", PLACE: "PL", ROAD: "RD", PARKWAY: "PKWY", PY: "PKWY", PKY: "PKWY", TERRACE: "TER",
+  COURT: "CT", DRIVE: "DR", LANE: "LN", EXPRESSWAY: "EXPY", SQUARE: "SQ", EAST: "E", WEST: "W", NORTH: "N", SOUTH: "S", SAINT: "ST", CONCOURSE: "CONC", CONCOURS: "CONC", HIGHWAY: "HWY" };
+function resolveAddr(a) {
+  a = String(a || "").replace(/\(.*?\)/g, " ").toUpperCase();
+  const m = a.match(/^\s*((?:\d+[A-Z]?\s*(?:-|–|&|,|AND)\s*)*\d+)[A-Z]?\s+([^,]*)/); if (!m) return null;
+  const street = m[2].replace(/\b(BRONX|NY|NEW YORK)\b.*$/, "").replace(/[^A-Z0-9 ]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").split(/\s+/).filter(Boolean)
+    .map((t) => AB[t] || t).join(" ").replace(/\b([A-Z]{3,})S\b(?= (AVE|ST|PL|RD)$)/, "$1");
+  const nums = (m[1].match(/\d+/g) || []).map(Number);
+  for (const n of nums) { const b = ADDR.exact[`${n}|${street}`]; if (b) return b; }
+  for (const n of nums) for (const [lo, hi, b] of ADDR.ranges[street] || []) if (lo <= n && n <= hi) return b;
+  return null;
+}
+const rowBBLs = (r, cols) => [...new Set(cols.flatMap((c) => String(r[c] || "").match(/(?<!\d)2\d{9}(?!\d)/g) || []))];
+function rowsFor(bbl, rows, cols, addrCol = "address", bronxOnly = true) {
+  return rows.filter((r) => {
+    const b = rowBBLs(r, cols); if (b.length) return b.includes(bbl);
+    if (bronxOnly && r.town && !/bronx/i.test(r.town)) return false;
+    return String(r[addrCol] || "").split(";").some((a) => resolveAddr(a) === bbl);
+  });
+}
+
+// ---------------------------------------------------------------- pro forma (solo, uniform assumptions)
+export function proforma(bsf, land, hard) {
+  const noi = CFG.noi_per_bsf * bsf, value = noi / CFG.exit_cap;
+  const uses = land + hard * bsf + CFG.soft_and_financing_per_bsf * bsf;
+  const loan = Math.min(CFG.construction_loan.max_ltv_of_stabilized_value * value, CFG.construction_loan.max_ltc_of_total_uses * uses);
+  const cashIn = uses - loan, refi = CFG.refi.ltv_of_value * value, cashOut = refi - loan;
+  const r = CFG.refi.perm_rate / 12, n = CFG.refi.amort_years * 12, ds = refi * r / (1 - Math.pow(1 + r, -n)) * 12;
+  const left = cashIn - cashOut;
+  return { hard, noi, value, uses, loan, loanBinding: loan === CFG.construction_loan.max_ltc_of_total_uses * uses ? "85% of total uses" : "70% of stabilized value",
+    cashIn, refi, cashOut, cashLeft: left, yieldOnCost: noi / uses, dscr: noi / ds,
+    verdict: cashOut >= cashIn ? "full recycle" : cashOut > 0 ? "partial" : "trapped" };
+}
+// solved backwards (closed form: soft and financing are a fixed $/BSF, so refi = uses is linear in hard cost)
+export const recycleBreakeven = (bsf, land) => (CFG.refi.ltv_of_value * (CFG.noi_per_bsf * bsf / CFG.exit_cap) - land - CFG.soft_and_financing_per_bsf * bsf) / bsf;
+export const valueBreakeven = (bsf, land) => (CFG.noi_per_bsf * bsf / CFG.exit_cap - land - CFG.soft_and_financing_per_bsf * bsf) / bsf;
+const landAtRecycle = (bsf, hard) => CFG.refi.ltv_of_value * (CFG.noi_per_bsf * bsf / CFG.exit_cap) - (hard + CFG.soft_and_financing_per_bsf) * bsf;
+
+// ---------------------------------------------------------------- one brief
+export function brief(bbls) {
+  bbls = [...new Set(bbls.map(String))];
+  const lots = bbls.map((b) => S.lot(b));
+  const missingLot = bbls.filter((b, i) => !lots[i]);
+  const key = bbls.join("+");
+  if (missingLot.length) return finish({ key, bbls, kind: "error", blocks: [["Site", [MISSING(`lot record for ${missingLot.join(", ")}`, "not in the Bronx MapPLUTO snapshot")]]], row: { key, state: "MISSING LOT" } });
+
+  const site = analyze(lots, { inMIH: lots.some((l) => l.mih.inMIH) });
+  const T = site.result.tiers, std = T.std, aff = T.uap;
+  const ctxs = bbls.map((b) => S.context.get(b) || {});
+  const P = bbls.map((b) => S.pluto.get(b));
+  const st = bbls.map((b) => status.get(b)).filter(Boolean);
+  const cls = st.map((s) => s.class).filter(Boolean);
+  const stateWord = st.length ? [...new Set(st.map((s) => s.status))].join(" / ") : "";
+  const blocks = [], row = { key, bbls: key, address: lots.map((l) => l.address).join(" + "), snapshot: `MapPLUTO ${M.pluto?.publisher_release} extracted ${String(M.pluto?.extracted_utc).slice(0, 10)}` };
+
+  // 1. Site -------------------------------------------------------------------
+  const siteLines = [
+    `${lots.map((l) => l.address).join(" + ")} · BBL ${bbls.join(", ")}`,
+    `Lot ${sf(site.summary.lotArea)} · ${site.summary.frontage} x ${site.summary.depth} ft · ${site.summary.lotType}${lots.some((l) => l.irregular) ? " · irregular (survey)" : ""}` + (bbls.length > 1 ? ` · ${bbls.length}-lot assemblage` : ""),
+    `District: ${site.lots.map((l) => l.portions.map((p) => `${p.raw}${p.district && p.district !== p.raw ? ` (=${p.district})` : ""} ${sf(p.area)}`).join(" + ")).join("; ")}`,
+    `Overlay: ${[...new Set(lots.flatMap((l) => l.overlays))].join(", ") || "none"} · Special district: ${[...new Set(lots.flatMap((l) => l.special))].join(", ") || "none"}`,
+    `MIH: ${lots.some((l) => l.mih.inMIH) ? `in an MIH area (${[...new Set(lots.map((l) => l.mih.options).filter(Boolean))].join("; ")})` : "not in an MIH area (UAP applies to the affordable tier)"}`,
+    `Street: ${lots.map((l) => l.wideSource).filter((v, i, a) => a.indexOf(v) === i).join("; ")}${std.basis.includes("wide-street") ? " · moves FAR (wide-street row)" : ""}`,
+    `Existing: ${P.map((p) => `${p.BldgClass || "?"} ${num(p.BldgArea).toLocaleString()} SF, ${num(p.UnitsRes)} units, built ${p.YearBuilt || "?"}`).join("; ")} (judged as if vacant)`,
+  ];
+  blocks.push(["1. Site", siteLines]);
+
+  // church / dead-lot short-circuits ---------------------------------------------
+  const church = lots.map((l) => churchState(l.bbl, l.church || cls.some((c) => /CHURCH/i.test(c)), cleared)).find((c) => c.state !== "none");
+  const dead = st.find((s) => /^(SOLD|KILLED)$/i.test(s.status));
+  if (church && !church.target) {
+    const s0 = st[0] || {};
+    const c = cleared.get(bbls[0]);
+    const avail = c ? /^y/i.test(c.availability_verified) : false, build = c ? /^y/i.test(c.buildability_verified) : false;
+    const histLM = P.some((p) => p.HistDist || p.Landmark);
+    const limbs = [];
+    if (!build) limbs.push(`buildability not verified${histLM ? ` (landmark / historic district: ${[...new Set(P.map((p) => [p.HistDist, p.Landmark].filter(Boolean).join(" ")))].join("; ")})` : /buildability/i.test(s0.evidence || "") ? " (" + (s0.evidence.match(/[^.]*buildability[^.]*/i) || [""])[0].trim() + ")" : ""}`);
+    if (!avail) limbs.push(`availability not verified${/UNDER CONTRACT|SOLD/i.test(s0.status || "") ? ` (status ${s0.status}: not available)` : ""}`);
+    blocks.push(["Status", [`${stateWord || "no ledger status"} · class CHURCH-HELD`, `Owner of record: ${[...new Set(P.map((p) => p.OwnerName))].join("; ")}`, `Failing limb(s): ${limbs.join("; ")}`,
+      "Church rule (2026-12-06): out of targets unless buildability AND availability are both verified in church_cleared.csv.", "No recommendation and no price ladder for a held lot."]]);
+    return finish({ key, bbls, kind: "church-held", blocks, row: { ...row, state: "CHURCH-HELD", status: stateWord, failing_limbs: limbs.join("; "), recommendation: "" } });
+  }
+  if (dead) {
+    blocks.push(["Status", [`${dead.status}${dead.status_date ? " " + dead.status_date : ""} (status.csv)`, `Evidence: ${dead.evidence}`, "Dead lot: no recommendation."]]);
+    return finish({ key, bbls, kind: "dead", blocks, row: { ...row, state: dead.status, status: stateWord, recommendation: "" } });
+  }
+
+  // 2. Envelope ------------------------------------------------------------------
+  const u795 = (t) => Math.floor(t.governing / 795), u680 = (t) => Math.floor(t.governing / 680);
+  const upside = site.result.upside.filter((x) => x.site);
+  if (site.summary.lotType === "corner") upside.push({ tier: "corner lot (100% coverage, no rear yard)", delta: null });
+  if (site.summary.lotType === "through") upside.push({ tier: "through lot (rear-yard equivalent instead of a rear yard)", delta: null });
+  if (site.lots.some((l) => l.portions.some((p) => p.special))) upside.push({ tier: "special-district provision", delta: null });
+  blocks.push(["2. Envelope (verified)", [
+    `Standard tier · ${std.basis}: ${sf(std.zfa)} zoning floor area; governing ${sf(std.governing)} → ${u680(std)} units legal max @680 · ${u795(std)} planning @795`,
+    `Affordable tier · ${aff.basis}: ${sf(aff.governing)} → ${u680(aff)} @680 · ${u795(aff)} @795 (program tier: shown, never counted as upside)`,
+    `Fit: ${site.result.verdict} · fit ratio ${std.fitRatio ?? "n/a"} (fittable ${std.fittable == null ? "n/a" : sf(std.fittable)}) · height ${std.heights ? `${std.heights.base}' base / ${std.heights.height}' max` : "n/a"}`,
+    `Site-driven upside: ${upside.length ? upside.map((x) => `${x.tier}${x.delta ? " +" + sf(x.delta) : ""}`).join("; ") : "none"}`,
+  ]]);
+  Object.assign(row, { zfa_std: std.zfa, bsf_std: std.governing, bsf_aff: aff.governing, units_795: u795(std), units_680: u680(std), tier_basis: std.basis, fit_verdict: site.result.verdict });
+
+  // 3. Ownership and status ----------------------------------------------------------
+  const deeds = bbls.map((b) => (docsByBBL.get(b) || []).filter((m) => String(m.doc_type).startsWith("DEED")).sort((a, b2) => (a.recorded_datetime || "").localeCompare(b2.recorded_datetime || "")).pop());
+  const owners = bbls.map((b, i) => {
+    const d = deeds[i];
+    if (!docsByBBL.has(b)) return { line: `${b}: deed owner ${MISSING("ACRIS deed", "BBL not in the ACRIS watch yet; MapPLUTO lists " + (P[i].OwnerName || "?"))}`, mail: null };
+    if (!d) return { line: `${b}: no deed in the ACRIS extract (MapPLUTO lists ${P[i].OwnerName})`, mail: null };
+    const g = (parties.get(d.document_id) || []).filter((p) => p.party_type === "2");
+    const mail = g.find((p) => p.address_1) ? [g.find((p) => p.address_1)].map((p) => [p.address_1, p.address_2, p.city, p.state, p.zip].filter(Boolean).join(", "))[0] : null;
+    return { line: `${b}: ${g.map((p) => p.name).join("; ") || "?"} · deed ${String(d.document_date || d.recorded_datetime).slice(0, 10)} (recorded ${String(d.recorded_datetime).slice(0, 10)}, doc ${d.document_id}, $${num(d.document_amt).toLocaleString()})`,
+      mail: mail ? `${mail} (ACRIS deed ${d.document_id})` : null, name: g.map((p) => p.name).join("; ") };
+  });
+  const ledgerMail = st.map((s) => (s.evidence || "").match(/Mailing address is ([^.]*)\./i)).filter(Boolean).map((m) => m[1]);
+  const lettersHere = bbls.flatMap((b) => rowsFor(b, letters, ["bbl"], "address", false));
+  const ltr = lettersHere.map((l) => {
+    const n = l.notes || "";
+    const stateL = (n.match(/STATUS\s+([a-z_]+)/i) || [, ""])[1];
+    const price = (n.match(/\$([\d,]+)\s+(cash|financed)/i) || []);
+    return { ref: (n.match(/LETTER\s+([\w-]+)/) || [, ""])[1], date: l.date, state: stateL, price: price[1] ? num(price[1]) : null, terms: price[2] || "",
+      diligence: (n.match(/diligence\s+(\d+)\s+days/i) || [, null])[1], owner: l.owner_on_letter, raw: n };
+  });
+  const watch = watchHist.flatMap((h) => (h.flags || []).filter((f) => bbls.includes(f.bbl)).map((f) => `${f.date} ${f.kind} ${f.type}: ${f.what}`));
+  blocks.push(["3. Ownership and status", [
+    ...owners.map((o) => `Deed owner of record: ${o.line}`),
+    `Owner mailing: ${owners.map((o) => o.mail).filter(Boolean).join(" | ") || (ledgerMail.length ? `${ledgerMail.join(" | ")} (status.csv, per DOF tax bill)` : MISSING("mailing address", "no public record in the snapshot states one"))}`,
+    `Ledger: ${stateWord ? `${stateWord}${cls.length ? " · " + cls.join(", ") : ""} (status.csv)` : "no status.csv row (not sold, killed or conflicted on record)"}${stateWord === "NOT SOLD" ? " · live candidate" : ""}`,
+    `Watcher since baseline: ${watch.length ? watch.join("; ") : "no new recordings or filings flagged"} (ACRIS ${M.acris_master?.publisher_release})`,
+    ...(ltr.length ? ltr.map((l) => `Letter ${l.ref || "?"} ${l.date}: ${l.state || "state ?"} · ${l.price ? $(l.price) + " " + l.terms : "price not stated"}${l.diligence ? ` · diligence ${l.diligence} days` : ""} · to ${l.owner}`) : ["Letter: none in letters_log.csv"]),
+  ]]);
+  Object.assign(row, { status: stateWord, deed_owner: owners.map((o) => o.name || "").join("; "), letter_state: ltr.map((l) => l.state).join("; "), letter_price: ltr.map((l) => l.price || "").join("; ") });
+
+  // 4. Price basis -----------------------------------------------------------------
+  const lst = bbls.flatMap((b) => rowsFor(b, listings, ["bbl_resolved", "url", "notes"]));
+  const prices = [];
+  for (const l of lst) if (num(l.price)) prices.push({ kind: "ask", v: num(l.price), src: `listings.csv ${l.date} (${l.source})`, checked: l.date });
+  for (const l of ltr) if (l.price) prices.push({ kind: `letter ${l.ref} (${l.terms})`, v: l.price, src: `letters_log.csv ${l.date}` });
+  const ceiling = std.governing * CFG.screen_line_psf;
+  const claims = lst.map((l) => (l.notes || "").match(/broker states ([^,;]+)/i)).filter(Boolean).map((m) => m[1]);
+  const basis = prices.find((p) => p.kind === "ask") || prices[0] || { kind: "off-market ceiling", v: ceiling, src: `governing BSF x $${CFG.screen_line_psf}` };
+  const distinct = [...new Set(prices.map((p) => p.v))];
+  const psf = (v) => std.governing ? v / std.governing : null;
+  const screen = (v) => { const x = psf(v); return x == null ? "n/a" : x <= CFG.screen_line_psf ? "PASS" : x <= CFG.screen_line_with_approvals_psf ? "PASS WITH APPROVALS IN HAND" : "FAIL"; };
+  blocks.push(["4. Price basis", [
+    ...prices.map((p) => `${p.kind}: ${$(p.v)} = ${$(psf(p.v), 2)}/BSF → ${screen(p.v)} (${p.src})`),
+    `Off-market ceiling at $${CFG.screen_line_psf}/BSF: ${$(ceiling)}`,
+    ...(distinct.length > 1 ? [`CONFLICT: the record carries ${distinct.length} prices (${distinct.map((v) => $(v)).join(" vs ")}); no pick made`] : []),
+    ...(claims.length ? claims.map((c) => `Broker claim (not an input): ${c}`) : []),
+    `Basis used for the economics: ${basis.kind} ${$(basis.v)}`,
+  ]]);
+  Object.assign(row, { price_basis: basis.kind, price: basis.v, price_per_bsf: psf(basis.v) == null ? "" : +psf(basis.v).toFixed(2), screen: screen(basis.v), ceiling_120: Math.round(ceiling), price_conflict: distinct.length > 1 ? "Y" : "" });
+
+  // 5-6. Economics + ladder -----------------------------------------------------------
+  const bsf = std.governing, land = basis.v;
+  if (!bsf) {
+    blocks.push(["5. Economics", [MISSING("economics", "no residential buildable floor area")]]);
+    return finish({ key, bbls, kind: "no-residential", blocks, row: { ...row, state: "NO RESIDENTIAL" } });
+  }
+  const runs = CFG.hard_cost_run_psf.map((h) => proforma(bsf, land, h));
+  const rbe = recycleBreakeven(bsf, land), vbe = valueBreakeven(bsf, land);
+  const steps = [...new Set([...CFG.ladder_psf, ...(rbe > CFG.ladder_psf[0] && rbe < CFG.ladder_psf.at(-1) ? [Math.round(rbe * 100) / 100] : [])])].sort((a, b) => a - b);
+  const pf = (r) => `cash in ${$(r.cashIn)} · out at refi ${$(r.cashOut)} · ${r.cashLeft > 0 ? `left in ${$(r.cashLeft)}` : `out ${$(-r.cashLeft)} beyond cash in`} · yield on cost ${(r.yieldOnCost * 100).toFixed(2)}% · ${r.verdict}`;
+  const headline = rbe >= CFG.strong_recycle_breakeven_psf ? "STRONG" : rbe >= CFG.working_recycle_breakeven_psf ? "WORKING" : "TARGET-DEPENDENT";
+  blocks.push(["5. Economics at the planning band", [
+    `Basis: ${sf(bsf)} standard governing · NOI ${$(CFG.noi_per_bsf, 2)}/BSF = ${$(runs[0].noi)} · value at ${(CFG.exit_cap * 100).toFixed(2)}% cap ${$(runs[0].value)} · soft and financing ${$(CFG.soft_and_financing_per_bsf)}/BSF`,
+    ...runs.map((r) => `At ${$(r.hard)}/SF hard: total uses ${$(r.uses)} · construction loan ${$(r.loan)} (${r.loanBinding}) · ${pf(r)} · perm DSCR ${r.dscr.toFixed(2)}x`),
+  ]]);
+  blocks.push(["6. Cost ladder and break-evens", [
+    `RECYCLE BREAK-EVEN: this deal works up to ${$(rbe, 2)} per SF hard cost (cash out at refi = cash in).`,
+    `Value break-even: ${$(vbe, 2)} per SF (yield on cost = ${(CFG.exit_cap * 100).toFixed(2)}% exit cap).`,
+    `Verdict: ${headline}${headline === "TARGET-DEPENDENT" ? ` (recycle break-even ${$(rbe, 2)} is below $${CFG.working_recycle_breakeven_psf}/SF)` : ""}. The $${CFG.screen_line_psf}/BSF screen (${screen(basis.v)}) is separate.`,
+    ...steps.map((h) => { const r = proforma(bsf, land, h); return `${$(h, h % 1 ? 2 : 0)}/SF${Math.abs(h - rbe) < 0.01 ? " (break-even)" : ""}: ${pf(r)}`; }),
+  ]]);
+  Object.assign(row, { recycle_breakeven_psf: +rbe.toFixed(2), value_breakeven_psf: +vbe.toFixed(2), ladder_verdict: headline });
+
+  // 7. Routes ---------------------------------------------------------------------------
+  const r200 = runs[0];
+  const routes = [
+    `SUBSIDY: affordable tier ${sf(aff.governing)} (${aff.basis}); ${MISSING("program economics", "no HPD / HDC term-sheet model in the engine yet")}`,
+    `FINANCING: at $200/SF the construction loan sizes to ${$(r200.loan)} (${r200.loanBinding}), equity ${$(r200.cashIn)} = ${(r200.cashIn / r200.uses * 100).toFixed(1)}% of cost → ${r200.loanBinding === "85% of total uses" ? "carries (loan sized on cost)" : "value-capped: equity gap above 15% of cost"}`,
+    `RECYCLE: break-even ${$(rbe, 2)}/SF → ${headline === "TARGET-DEPENDENT" ? "does not carry at the $200 planning cost" : "carries"} (no unit-count floor when the recycle test passes)`,
+  ];
+  blocks.push(["7. Routes", routes]);
+
+  // 8. Lane -----------------------------------------------------------------------------
+  const u = u795(std);
+  const lane = u >= 100 || r200.loan > CFG.lanes.oversized_construction_loan ? ["JOHN", u >= 100 ? `${u} planning units (100+)` : `construction loan ${$(r200.loan)} is oversized`]
+    : u >= 40 ? ["MICHAEL", `${u} planning units, Bronx (40-100 deep-affordable lane)`] : ["SOLO", `${u} planning units; bank / private construction loan ${$(r200.loan)}`];
+  blocks.push(["8. Lane", [`${lane[0]}: ${lane[1]}`]]);
+  Object.assign(row, { lane: lane[0] });
+
+  // 9. Blockers and unknowns ----------------------------------------------------------------
+  const dil = ltr.find((l) => l.diligence)?.diligence;
+  const bl = [];
+  for (let i = 0; i < lots.length; i++) {
+    const l = lots[i], c = ctxs[i], p = P[i];
+    bl.push(`Flood ${l.bbl}: zone ${c.flood_zone || "outside mapped zones"}${c.flood_sfha_on_lot === "Y" ? " (SFHA touches the lot)" : ""} · FIRM panel ${c.firm_panel || MISSING("panel", "no panel polygon")} eff. ${c.firm_panel_effective || "?"}${c.pfirm15 === "Y" ? " · inside the 2015 preliminary FIRM floodplain" : ""}`);
+    if (l.edesig) bl.push(`(E) designation ${l.edesig}: hazmat / noise / air testing before permits${dil ? ` (covered by the ${dil}-day diligence period in the letter terms)` : ""}`);
+    if (p.Landmark || p.HistDist) bl.push(`Landmark / historic: ${[p.Landmark, p.HistDist].filter(Boolean).join(" · ")} (LPC review)`);
+    if (num(p.UnitsRes) > 0) bl.push(`Tenancy ${l.bbl}: ${num(p.UnitsRes)} existing residential unit(s); occupancy, rent regulation and buyout cost ${MISSING("tenancy facts", "not in public data; confirm in diligence")}`);
+    const devDob = (dobByBBL.get(l.bbl) || []).filter((r) => /NB|New Building|Foundation|Full Demolition|DM/.test(r.job_type || r.work_type || "") && (r.filing_date || r.pre__filing_date || "") >= "2024");
+    if (devDob.length) bl.push(`Seller self-developing? ${devDob.length} recent DOB development filing(s): ${devDob.slice(0, 2).map((r) => `${(r.filing_date || r.pre__filing_date || "").slice(0, 10)} ${r.job_type || r.work_type}`).join("; ")}`);
+    if (l.special.length) bl.push(`Special district ${l.special.join(", ")}: read the chapter; the engine models §141-22 / §141-25 (J) only`);
+  }
+  if (/do_not_send/i.test(ltr.map((l) => l.state).join(" "))) bl.push(`Letter marked DO NOT SEND: ${ltr.find((l) => /do_not_send/i.test(l.state)).raw.split(";").slice(-1)[0].trim()}`);
+  if (church) bl.push(`Church class ${church.state}: ${church.note}`);
+  if (st.some((s) => s.status === "CONFLICTED")) bl.push(`STATUS CONFLICTED: ${st.find((s) => s.status === "CONFLICTED").evidence}`);
+  const availability = lst.length ? `Availability: listed (${lst.map((l) => `${l.source} ${l.date}`).join("; ")}); availability unconfirmed — broker confirmation queued for Nikko's approval`
+    : `Availability: not listed; off-market (owner-letter route); availability unconfirmed`;
+  bl.push(availability);
+  blocks.push(["9. Blockers and unknowns", bl]);
+
+  // 10. Recommendation -----------------------------------------------------------------------
+  const conflicted = st.some((s) => s.status === "CONFLICTED") || distinct.length > 1;
+  const sold = st.some((s) => /UNDER CONTRACT/i.test(s.status));
+  const walk = Math.min(ceiling, Math.max(0, landAtRecycle(bsf, CFG.working_recycle_breakeven_psf)));
+  const settle = Math.min(walk, Math.max(0, landAtRecycle(bsf, CFG.strong_recycle_breakeven_psf)));
+  const open = 0.85 * settle;
+  const terms = (v) => v <= CFG.cash_terms_max_price ? "cash" : "financed";
+  let rec, recWord;
+  if (sold) { recWord = "PASS"; rec = `Under contract per the ledger: not available.`; }
+  else if (conflicted) { recWord = "HOLD"; rec = `The record conflicts (${st.some((s) => s.status === "CONFLICTED") ? "status" : "price"}); settle it at deed / broker level before deciding.`; }
+  else if (screen(basis.v) === "FAIL") { recWord = headline === "TARGET-DEPENDENT" ? "PASS" : "HOLD"; rec = `${basis.kind} ${$(basis.v)} is ${$(psf(basis.v), 2)}/BSF, over the $${CFG.screen_line_psf} line; the deal recycles only up to ${$(rbe, 2)}/SF hard. ${recWord === "HOLD" ? "Hold for a price at or under the walk number." : "Pass unless the price comes down to the walk number."}`; }
+  else if (headline === "TARGET-DEPENDENT") { recWord = "HOLD"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF, but it recycles only up to ${$(rbe, 2)}/SF hard (below $${CFG.working_recycle_breakeven_psf}): target-dependent. Pursue only at or under the walk number, or with a cost target below the break-even.`; }
+  else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.`; }
+  const ladderLine = walk > 0 ? `Offer ladder (${terms(settle)} terms at or under ${$(CFG.cash_terms_max_price)}, financed above): open ${$(open)} · settle ${$(settle)} · walk ${$(walk)}` : `Offer ladder: no land price recycles at $${CFG.working_recycle_breakeven_psf}/SF hard (walk number is zero or below).`;
+  blocks.push(["10. Recommendation", [`${recWord}: ${rec}`, ladderLine, "Nothing here feeds a letter until Muse verifies it against its test."]]);
+  Object.assign(row, { state: stateWord || "candidate", recommendation: recWord, open: Math.round(open), settle: Math.round(settle), walk: Math.round(walk) });
+  return finish({ key, bbls, kind: "full", blocks, row });
+}
+
+function acceptanceBanner() {
+  try {
+    const a = JSON.parse(fs.readFileSync(path.join(OUT, "acceptance.json"), "utf8"));
+    return a.pass ? "" : `> NOT DECISION-GRADE: Job 8 acceptance failing (${a.failed.join("; ")}). Read the numbers, do not decide on them.\n\n`;
+  } catch { return "> NOT DECISION-GRADE: Job 8 acceptance has not run.\n\n"; }
+}
+
+function finish(b) {
+  const head = [`# BOUNTY decision brief — ${b.row.address || b.key}`, "", acceptanceBanner().trim(), "",
+    `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC · data snapshot: ${SNAP_LINE.join(" · ")}`, ""];
+  b.md = head.join("\n") + b.blocks.map(([h, lines]) => `## ${h}\n\n` + lines.map((l) => `- ${l}`).join("\n")).join("\n\n") +
+    `\n\n## Assumptions\n\n- ${CFG.areas}\n- NOI ${CFG.noi_per_bsf}/BSF, exit cap ${CFG.exit_cap * 100}%, soft and financing $${CFG.soft_and_financing_per_bsf}/BSF (construction interest reserve and points inside it), construction loan lesser of ${CFG.construction_loan.max_ltv_of_stabilized_value * 100}% of value and ${CFG.construction_loan.max_ltc_of_total_uses * 100}% of uses at ${CFG.construction_loan.rate * 100}% + ${CFG.construction_loan.points * 100} pts, refi ${CFG.refi.ltv_of_value * 100}% of value, perm ${CFG.refi.perm_rate * 100}% / ${CFG.refi.amort_years} yr\n- ${CFG.offer_ladder}\n`;
+  b.row.generated_utc = new Date().toISOString();
+  return b;
+}
+
+export function writeBriefs(list) {
+  fs.mkdirSync(OUT, { recursive: true });
+  const idxP = path.join(OUT, "index.json");
+  let idx = {}; try { idx = JSON.parse(fs.readFileSync(idxP, "utf8")); } catch {}
+  for (const b of list) { fs.writeFileSync(path.join(OUT, `${b.key.replace(/\+/g, "_")}.md`), b.md); idx[b.key] = b.row; }
+  fs.writeFileSync(idxP, JSON.stringify(idx, null, 1));
+  const cols = [...new Set(Object.values(idx).flatMap((r) => Object.keys(r)))];
+  const enc = (v) => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+  fs.writeFileSync(path.join(OUT, "briefs.csv"), [cols.join(","), ...Object.values(idx).map((r) => cols.map((c) => enc(r[c])).join(","))].join("\n") + "\n");
+}
+
+// ---------------------------------------------------------------- CLI
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const a = process.argv.slice(2);
+  let sites = [];
+  if (a[0] === "--top") {
+    const n = +a[1] || 20;
+    const cand = parseCSV(fs.readFileSync(path.join(ROOT, "data", "finder_candidates.csv"), "utf8"));
+    sites = cand.slice(0, n).map((c) => c.bbls.split("+"));
+  } else sites = a.map((x) => x.split("+"));
+  const out = sites.map((s) => brief(s));
+  writeBriefs(out);
+  for (const b of out) console.log(`${b.key}: ${b.row.state || ""} ${b.row.recommendation || ""} ${b.row.recycle_breakeven_psf ?? ""}`);
+}

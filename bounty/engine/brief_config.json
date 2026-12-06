@@ -1,0 +1,24 @@
+{
+  "_about": "Uniform assumptions for the BOUNTY decision brief (Job 8). Every brief prints these. Change them here, never inside a brief.",
+  "screen_line_psf": 120,
+  "screen_line_with_approvals_psf": 125,
+  "noi_per_bsf": 19.75,
+  "exit_cap": 0.0625,
+  "soft_and_financing_per_bsf": 26,
+  "soft_includes_construction_financing": true,
+  "construction_loan": { "max_ltv_of_stabilized_value": 0.70, "max_ltc_of_total_uses": 0.85, "rate": 0.0875, "points": 0.0125, "interest_reserve": "inside the loan (and inside the $26/BSF soft-and-financing budget)" },
+  "refi": { "ltv_of_value": 0.70, "perm_rate": 0.0675, "amort_years": 30 },
+  "hard_cost_run_psf": [200, 225],
+  "ladder_psf": [175, 200, 225, 250, 300],
+  "working_recycle_breakeven_psf": 200,
+  "strong_recycle_breakeven_psf": 225,
+  "cash_terms_max_price": 2000000,
+  "lanes": {
+    "SOLO": "bank / private loan only: under 40 planning units and a construction loan under the oversized threshold",
+    "MICHAEL": "Bronx deep-affordable, 40-100 planning units",
+    "JOHN": "100+ planning units, non-Bronx agency deals, or an oversized market-rate construction loan",
+    "oversized_construction_loan": 20000000
+  },
+  "offer_ladder": "walk = the lower of the $120/BSF screen ceiling and the land price at which the recycle break-even is $200/SF; settle = land price at which the recycle break-even is $225/SF (capped at walk); open = 85% of settle",
+  "areas": "economics run on the governing standard-tier buildable SF (the planning band); units at 795 SF gross planning and 680 SF legal maximum"
+}

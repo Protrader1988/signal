@@ -1,0 +1,87 @@
+{
+ "run_utc": "2026-12-06T20:05:17.429Z",
+ "pass": false,
+ "failed": [
+  "4. Poplar recycle break-even just above $175 (±$3)"
+ ],
+ "results": [
+  {
+   "id": 1,
+   "name": "Inwood 76,430 SF std / 91,411 MIH-UAP / 96 units @795",
+   "ok": true,
+   "detail": "76430 / 91411 / 96"
+  },
+  {
+   "id": 1,
+   "name": "Inwood letter: built, not mailed, $4,127,220 financed",
+   "ok": true,
+   "detail": "Letter INW-01 2026-12-05: built_not_mailed · $4,127,220 financed · diligence 45 days · to 1343 Partners LLC"
+  },
+  {
+   "id": 1,
+   "name": "Inwood E-442 named as a blocker covered by the 45-day diligence",
+   "ok": true,
+   "detail": "(E) designation E-442: hazmat / noise / air testing before permits (covered by the 45-day diligence period in the letter terms)"
+  },
+  {
+   "id": 2,
+   "name": "E 169th 30,240 SF / 38 units on the standard wide-street tier",
+   "ok": true,
+   "detail": "standard · wide-street row (ZR §23-22 fn"
+  },
+  {
+   "id": 2,
+   "name": "E 169th ceiling $3,628,800",
+   "ok": true,
+   "detail": "$3,628,800"
+  },
+  {
+   "id": 2,
+   "name": "E 169th $1,365,336 letter on the corrected basis (1,365,336 / 30,240 = $45.15 exactly; brief text said $45.14)",
+   "ok": true,
+   "detail": "letter E169-01 (cash): $1,365,336 = $45.15/BSF → PASS (letters_log.csv 2026-12-05)"
+  },
+  {
+   "id": 3,
+   "name": "742 E 214th NOT SOLD / live candidate, owner Stalin Abreu, $98.00/BSF at $980,000, ~12 units",
+   "ok": true,
+   "detail": "NOT SOLD · ABREU, STALIN · $98/BSF · 12 units"
+  },
+  {
+   "id": 4,
+   "name": "Poplar recycle break-even just above $175 (±$3)",
+   "ok": false,
+   "detail": "engine $141.2/SF on 7500 BSF at $405,000 land; at $175: uses $1,912,500 vs refi $1,659,000 (-253,500); max possible under these inputs at zero land: $195.20/SF"
+  },
+  {
+   "id": 5,
+   "name": "cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker",
+   "ok": true,
+   "detail": "HOLD · break-even $148.76"
+  },
+  {
+   "id": 6,
+   "name": "church-held short-circuit 2032710079",
+   "ok": true,
+   "detail": "buildability not verified; availability not verified (status UNDER CONTRACT: not available)"
+  },
+  {
+   "id": 6,
+   "name": "church-held short-circuit 2026400024+2026400027",
+   "ok": true,
+   "detail": "buildability not verified (landmark / historic district: Morris High School Historic District); availability not verified"
+  },
+  {
+   "id": 7,
+   "name": "dead-lot short-circuit 2023440017 (KILLED)",
+   "ok": true,
+   "detail": "KILLED"
+  },
+  {
+   "id": 7,
+   "name": "dead-lot short-circuit 2031640031 (SOLD)",
+   "ok": true,
+   "detail": "SOLD"
+  }
+ ]
+}
