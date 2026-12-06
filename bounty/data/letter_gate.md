@@ -1,85 +1,85 @@
-# Letter gate — run 2026-12-06T19:28:26Z (valid until 2026-12-08T19:28:26Z; after that every result reads STALE)
+# Letter gate — run 2026-12-06T19:33:55Z (valid until 2026-12-08T19:33:55Z; after that every result reads STALE)
 
-Sources (live NYC Open Data): ACRIS live; ACRIS Open Data good through 2026-07-31 · DOF live; roll 2027 · DOB live · MapPLUTO 26v3
+Sources (live NYC Open Data): ACRIS live; ACRIS Open Data good through 2026-10-31 · DOF live; roll 2027 · DOB live · MapPLUTO 26v3
 
 - **GO** · P1-01 1695 Clay Ave (BBL 2027900052) · MAILED letter 2026-12-01 to Catherine Zamiska
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · P1-02 1693 Clay Ave (BBL 2027900053) · MAILED letter 2026-12-01 to Yenny M. Nunez-Fernandez Perez
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · P1-03 1691 Clay Ave (BBL 2027900054) · MAILED letter 2026-12-01 to W. Welch
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · P1-04 249 E 175th St (BBL 2028000047) · MAILED letter 2026-12-01 to Andrea Wilson
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · P1-05 247 E 175th St (BBL 2028000048) · MAILED letter 2026-12-01 to Kadiata Bokoum
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · P1-06 243 E 175th St (BBL 2028000049) · MAILED letter 2026-12-01 to Rosa Jimenez
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · P1-07 241 E 175th St (BBL 2028000050) · MAILED letter 2026-12-01 to Edward Fletcher
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · P1-08 747 E 180th St (BBL 2030960008) · MAILED letter 2026-12-01 to Julia Cosme
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · WEB-01 3333 Webster Ave (BBL 2033550136) · MAILED letter 2026-12-01 to Webster Square LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · P2-01 1603 Unionport Rd (BBL 2039520017) · MAILED letter 2026-12-01 to ZP Realty LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · P2-06 51 E 161st St (BBL 2024840005) · MAILED letter 2026-12-01 to Franchise Realty Interstate Corp
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y1 1339 University Ave (BBL 2025330118) · MAILED letter 2026-12-05 to Olnick Organization Inc.
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y2 3121 Kingsbridge Ave (BBL 2057080093) · MAILED letter 2026-12-05 to Stafford Holdings LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y3 2917 Bruckner Blvd (BBL 2053090050) · DO_NOT_SEND letter 2026-12-04 to Bruckner Blvd. Properties LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y4 632 Crescent Ave (BBL 2030870014) · MAILED letter 2026-12-05 to Turkey Lot LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y5 1288 Southern Blvd (BBL 2029800004) · DO_NOT_SEND letter 2026-12-04 to Kayum & Sons LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y6 2717 Reservoir Ave (BBL 2032480046) · MAILED letter 2026-12-05 to 2717 Reservoir LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y7 1446 Cromwell Ave; 1448 Cromwell Ave (BBL 2028570021) · MAILED letter 2026-12-05 to Masajuar Realty LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y7 1446 Cromwell Ave; 1448 Cromwell Ave (BBL 2028570022) · MAILED letter 2026-12-05 to Masajuar Realty LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y12 1505 Morris Ave; 1507 Morris Ave; 1515 Morris Ave (BBL 2028200061) · MAILED letter 2026-12-05 to Morris Avenue Associates II LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y12 1505 Morris Ave; 1507 Morris Ave; 1515 Morris Ave (BBL 2028200060) · MAILED letter 2026-12-05 to Morris Avenue Associates II LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · Y12 1505 Morris Ave; 1507 Morris Ave; 1515 Morris Ave (BBL 2028200056) · MAILED letter 2026-12-05 to Morris Avenue Associates II LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X1 940 Southern Blvd (BBL 2027420003) · DO_NOT_SEND letter 2026-12-03 to 940 Southern Bouleva
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **CHANGED** · X2 288 Walton Ave (BBL 2023440017) · DO_NOT_SEND letter 2026-12-03 to Walton Street GC Developments LLC
   - owner mismatch: letter addressed to 'Walton Street GC Developments LLC', latest ACRIS deed shows '310 WALTON, LLC'
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X3 3524 3 Ave; 1510 Jerome Ave (BBL 2026100001) · MAILED letter 2026-12-05 to Park Avenue Holding Corp.
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X3 3524 3 Ave; 1510 Jerome Ave (BBL 2028460006) · MAILED letter 2026-12-05 to Park Avenue Holding Corp.
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X4 102 Bruckner Blvd (BBL 2022770050) · MAILED letter 2026-12-05 to 132 Willis Associates LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X5 918 E Tremont Ave (BBL 2029850045) · MAILED letter 2026-12-05 to 900 East Tremont Avenue Associates L.P.
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X6 1275 Jerome Ave (BBL 2028550045) · MAILED letter 2026-12-05 to DMZ Holdings LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X7 1701 Story Ave (BBL 2036610001) · MAILED letter 2026-12-05 to 925 Fuertes Realty LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X8 85 Bruckner Blvd (BBL 2022960026) · DO_NOT_SEND letter 2026-12-03 to Franchise Realty Interstate Corp
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X9 62 E 161st St (BBL 2024830045) · MAILED letter 2026-12-05 to Gerard Management Inc.
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X10 771 E 182nd St (BBL 2031120018) · MAILED letter 2026-12-05 to Laprima 182nd St. Realty LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · X11 2262 Grand Concourse (BBL 2031580016) · MAILED letter 2026-12-05 to Jacob Alan Corp
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **CHANGED** · X12 2301 Grand Concourse (BBL 2031640031) · DO_NOT_SEND letter 2026-12-03 to Grand Concourse Group LLC
   - owner mismatch: letter addressed to 'Grand Concourse Group LLC', latest ACRIS deed shows '2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC'
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · POP-01 2411 Poplar St (BBL 2040620023) · MAILED letter 2026-12-05 to Popkey Realty LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · INW-01 1337 Inwood Ave (BBL 2028640021) · BUILT letter 2026-12-05 to 1343 Partners LLC
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 - **GO** · E169-01 121 E 169th St (BBL 2028390081) · BUILT letter 2026-12-05 to Cussilliah Shiwcharan
-  - note: ACRIS Open Data is good through 2026-07-31: recordings between then and now cannot be seen yet
+  - note: ACRIS Open Data is good through 2026-10-31: recordings between then and now cannot be seen yet
 
 36 GO · 2 CHANGED
 
