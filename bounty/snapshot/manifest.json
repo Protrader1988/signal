@@ -84,15 +84,16 @@
       "status": "OK"
     },
     "dob": {
-      "board_bbls": 400,
-      "bytes": 2210176,
+      "board_bbls": 414,
+      "bytes": 7007864,
       "dataset": "DOB job filings, Bronx (BIS NB/A1/DM all lots + full BIS history for board BBLs + all DOB NOW filings)",
-      "extracted_utc": "2026-12-06T16:07:22Z",
+      "extracted_utc": "2026-12-06T17:30:46Z",
       "file": "bounty/snapshot/bx/dob_filings.csv.gz",
+      "note": "DOB NOW job filings (w9ak-ipjd) publish no Bronx rows (boroughs present: ['Brooklyn', 'Manhattan', 'Queens']); DOB NOW approved permits (rbx6-tga4, updated 2026-12-04) used for the Bronx",
       "publisher": "NYC Department of Buildings",
       "publisher_release": "BIS updated 2026-12-06; DOB NOW updated 2026-12-05",
-      "rows": 48780,
-      "sha256": "a63a14fbfa6360553e0b392634a11c18f4c8b1060f416ce8c15f177a5ff92621",
+      "rows": 149860,
+      "sha256": "01cf3c3f55113226db1f155faeacb4d46adb74baf2d240d2aeaaef5dec8033e3",
       "source": "https://data.cityofnewyork.us/resource/ic3t-wcy2 ; https://data.cityofnewyork.us/resource/w9ak-ipjd",
       "status": "OK"
     },
@@ -223,5 +224,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-06T17:07:21Z"
+  "updated_utc": "2026-12-06T17:30:46Z"
 }
