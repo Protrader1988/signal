@@ -1,6 +1,11 @@
 import json, urllib.request, urllib.parse
 UA={"User-Agent":"Mozilla/5.0 (BountySnapshot/1.0)"}
-def get(u,p): return json.loads(urllib.request.urlopen(urllib.request.Request(u+"?"+urllib.parse.urlencode(p),headers=UA),timeout=120).read())
+import time
+def get(u,p):
+    for i in range(7):
+        try: return json.loads(urllib.request.urlopen(urllib.request.Request(u+"?"+urllib.parse.urlencode(p),headers=UA),timeout=120).read())
+        except Exception as e: last=e; time.sleep(5*2**i)
+    raise last
 S="https://data.cityofnewyork.us/resource/"
 L=get(S+"8h5j-fqxa.json",{"$where":"borough=2 AND block=2344","$limit":5000})
 ids=sorted({r["document_id"] for r in L})
