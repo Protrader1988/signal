@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-06T17:33:50.179945+00:00",
+ "generated_utc": "2026-12-06T18:39:45.967571+00:00",
  "memos": [
   {
    "id": "pch-15-n-main",
@@ -161,7 +161,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:33:53.968697+00:00"
+   "checked_utc": "2026-12-06T17:35:52.839353+00:00"
   },
   {
    "id": "bpt-439-e-main",
@@ -315,7 +315,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:33:53.970322+00:00"
+   "checked_utc": "2026-12-06T17:35:52.841547+00:00"
   },
   {
    "id": "str-225-lordship",
@@ -481,7 +481,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:33:53.971901+00:00"
+   "checked_utc": "2026-12-06T17:35:52.843716+00:00"
   },
   {
    "id": "str-382-ferry",
@@ -628,7 +628,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:33:53.973413+00:00"
+   "checked_utc": "2026-12-06T17:35:52.845777+00:00"
   },
   {
    "id": "ffd-467-tunxis",
@@ -800,7 +800,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:33:53.974919+00:00"
+   "checked_utc": "2026-12-06T17:35:52.847902+00:00"
   },
   {
    "id": "dbr-56-town-hill",
@@ -931,7 +931,7 @@
     "letter_angle": "If the site is off market, contact developer Joseph DaSilva to inquire whether he would entertain an assignment or recapitalization of the active 24-unit apartment project.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:33:53.976426+00:00"
+   "checked_utc": "2026-12-06T17:35:52.850078+00:00"
   },
   {
    "id": "bx-3848-bailey",
@@ -1228,13 +1228,35 @@
      "fittable_sf": "39176",
      "fit_ratio": "1.592",
      "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 24614 SF std (30 u @795 / 36 @680) | upside: wide-street FAR +3052; UAP affordable tier +6789 | Bailey Avenue 100 ft | engine 2026-12-06"
+     "envelope_note": "governing 24614 SF std (30 u @795 / 36 @680) | upside: wide-street FAR +3052; UAP affordable tier +6789 | Bailey Avenue: 100 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "63adf17574b8",
-   "memo": null,
-   "checked_utc": "2026-12-06T16:37:10.202777+00:00"
+   "facts_hash": "20301089fd2b",
+   "memo": {
+    "verdict": "An as-of-right multifamily rental of 24 to 35 units is physically viable, but it is not worth pursuing at the $1,150,000 ask based on a secondary analyst's estimate of negative land value.",
+    "as_of_right": "Multifamily residential is permitted as of right in R7-1 under ZR 23-22. On a 6,268 sf lot, the standard base FAR of 3.44 allows 21,562 sf of floor area (23 to 31 units, or about 24 units). Portions within 100 feet of a wide street allow 4.00 FAR. Under UAP, FAR is 4.13 for 25,874 sf (about 29 units). Qualifying affordable housing allows FAR 5.01 for 31,403 sf (34 to 46 units, or about 35 units). Maximum lot coverage is 80% (5,014 sf) under ZR 23-362. Height limits under ZR 23-432 are 65 feet base and 75 feet max standard, 75 feet base and 85 feet max on wide streets, and 85 feet base and 105 to 115 feet max under UAP or qualifying affordable tiers.",
+    "approval_path": "Multifamily development is as-of-right with standard Department of Buildings review and no discretionary BSA or CPC approvals. This path entails standard plan review timing and low entitlement risk, though qualifying FAR 5.01 requires an HPD or HDC regulatory agreement.",
+    "legal_issues": [
+     "Discrepancy between the listing size of 3,134 sf and the official tax lot size of 6,268 sf.",
+     "Requirement of an HPD or HDC regulatory agreement and affordability covenants for qualifying affordable FAR 5.01.",
+     "Permanent affordability covenants at average 60% AMI or below for floor area bonus under UAP."
+    ],
+    "test_fit": "The 6,268 sf lot allows an 80% lot coverage footprint of 5,014 sf with no front or side yards and a 20-foot rear yard. Density is limited first by FAR rather than height, coverage, or parking. Envelope accommodates roughly 7 stories standard (21,562 sf, 23 to 31 units) or 10 stories qualifying affordable (31,403 sf, 34 to 46 units). Zero parking spaces are required because the calculated parking under ZR 25-232 is 10 spaces or fewer, triggering a complete waiver.",
+    "value": "At the $1,150,000 ask, land cost is $37,097 to $50,000 per buildable unit standard ($53.33 per buildable sf) and $25,000 to $33,824 per unit with the UAP bonus ($36.62 per buildable sf). Bronx land comps trade between $83 and $130 per buildable sf. A second analyst estimates negative land value of -$3,798,779 for conventional development and -$7,146,884 for affordable development, modeling a 4.46% yield on cost at zero land value.",
+    "diligence": [
+     "Confirm whether the offering covers the entire 6,268 sf tax lot or a 3,134 sf portion.",
+     "Order a certified boundary and title survey to confirm lot area, lot lines, and any encumbrances.",
+     "Confirm wide-street FAR application for Bailey Avenue with an architect.",
+     "Verify regulatory agreement criteria and financing terms for HPD, HDC, 485-x, and LIHTC programs.",
+     "Review Department of Buildings filings and permits for the completed 32-unit development next door at 3846 Bailey Avenue."
+    ],
+    "enablers": "Universal Affordability Preference (ZR Chapter 27) adds 20% floor area to FAR 4.13. Qualifying affordable or senior housing under ZR 23-22 raises FAR to 5.01. Location on a 100-foot wide street allows standard FAR 4.00 and 85-foot building height. Parking is fully waived under ZR 25-232.",
+    "highest_and_best_use": "Multifamily rental is the highest and best use, supported by market rents at The Bronx Vibe of $2,580 for studios, $2,895 for 1BRs, and $3,300 for 2BRs. A standard conventional rental yields about 24 units, while an affordable project under UAP or qualifying FAR 5.01 yields 29 to 35 units. Feasibility depends on securing substantial price discounts or subsidy, as the second analyst projects negative residual land value.",
+    "letter_angle": "",
+    "_model": "gemini-flash-latest"
+   },
+   "checked_utc": "2026-12-06T17:39:23.716563+00:00"
   },
   {
    "id": "bx-1901-harrison",
@@ -1527,14 +1549,36 @@
      "confidence": "high",
      "fittable_sf": "13025",
      "fit_ratio": "1.352",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 9632 SF std (12 u @795 / 14 @680) | upside: UAP affordable tier +4396 | Harrison Avenue 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 9632 SF std (12 u @795 / 14 @680) | upside: UAP affordable tier +4396 | Harrison Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "1914c96b51ef",
-   "memo": null,
-   "checked_utc": "2026-12-06T16:38:41.158593+00:00"
+   "facts_hash": "ab5a7c8435af",
+   "memo": {
+    "verdict": "An 11 to 16 unit residential building can be developed as of right in R7-1, but the project is not worth pursuing at the $999,000 ask price because second-analyst underwriting shows a negative supportable land value.",
+    "as_of_right": "In an R7-1 zone on a 2,800 sf lot, standard residential FAR of 3.44 allows 9,632 sf of floor area for ~11 units (10 to 14 units). With the Universal Affordability Preference (UAP) under ZR Chapter 27, FAR increases to 4.13 (11,558 sf) for ~13 units. Under ZR 23-22, qualifying 100% affordable housing allows an FAR of 5.01 (14,028 sf) for ~16 units (15 to 20 units). Zero parking spaces are required per ZR 25-232.",
+    "approval_path": "The approval path is as-of-right for multifamily development in R7-1. Standard and UAP options carry low entitlement risk and standard DOB review times. Achieving FAR 5.01 requires an HPD/HDC regulatory agreement.",
+    "legal_issues": [
+     "Demolition requirements and title review for the existing 2,329 sf vacant single-family house built in 1920.",
+     "Execution of an HPD/HDC regulatory agreement and permanent affordability covenants if using UAP (ZR Ch 27) or FAR 5.01 affordable housing.",
+     "Boundary and lot line confirmation using the broker-offered survey."
+    ],
+    "test_fit": "The building footprint is capped at 1,900 sf due to a 30 ft rear yard requirement (ZR 23-342) on a 30 ft by 99.5 ft lot with no required front or side yards. Height limits allow 7 stories (75 ft) standard or 10 stories (105 ft) under UAP and affordable bonus tiers. Likely unit count ranges from 10-14 standard units (~11 units at 900 sf gross) up to 15-20 units under affordable bonuses (~16 units max). Zero parking spaces are required under ZR 25-232. Density is limited first by FAR caps, not height, coverage, or parking.",
+    "value": "At the $999,000 asking price, land cost is $71,357 to $99,900 per buildable unit under standard scenarios (10 to 14 units) and $49,950 to $66,600 per unit with the UAP affordable bonus (15 to 20 units). Land comps in the Bronx range from $83 to $130 per buildable sf, with 2449 Grand Ave selling at $60,417 per unit.",
+    "diligence": [
+     "Independent check and PLUTO data match; confirm lot dimensions of 30 ft by 99.5 ft (2,800 sf) with the broker-offered survey.",
+     "Obtain title report and confirm vacant status of the existing single-family building.",
+     "Verify regulatory requirements for UAP (ZR Ch 27) and qualifying affordable housing FAR 5.01 with HPD/HDC.",
+     "Perform a Phase I Environmental Site Assessment prior to offer.",
+     "Confirm 60 ft width of Harrison Avenue and standard DOB filing path."
+    ],
+    "enablers": "Universal Affordability Preference (UAP) under ZR Chapter 27 (boosting FAR to 4.13) and qualifying affordable/senior housing under ZR 23-22 (boosting FAR to 5.01 with an HPD/HDC regulatory agreement).",
+    "highest_and_best_use": "The highest and best use is a market-rate rental project of ~11 units at standard 3.44 FAR. Second-analyst underwriting estimates market-rate NOI at $231,660 ($2,900/mo blended rent), whereas affordable programs produce lower supportable land value (-$2,414,090 vs -$1,252,000). Feasibility depends on acquiring the site at a heavy discount, as the analyst's pro forma estimates maximum supportable land value at $0.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-06T17:43:01.103447+00:00"
   },
   {
    "id": "bx-927-home",
@@ -1826,14 +1870,35 @@
      "confidence": "high",
      "fittable_sf": "14193",
      "fit_ratio": "1.413",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 10045 SF std (12 u @795 / 14 @680) | upside: UAP affordable tier +4584 | Home Street 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 10045 SF std (12 u @795 / 14 @680) | upside: UAP affordable tier +4584 | Home Street: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "025f47a2bba7",
-   "memo": null,
-   "checked_utc": "2026-12-06T16:40:12.179485+00:00"
+   "facts_hash": "2ff023a7dce1",
+   "memo": {
+    "verdict": "An 11-to-16 unit multifamily building can be developed as-of-right, but the site is not worth pursuing at the $1,100,000 asking price because financial underwriting fails.",
+    "as_of_right": "In an R7-1 zone on a 2,920 sf lot, standard zoning allows an FAR of 3.44 (10,045 buildable sf) for approximately 11 units. Under UAP (ZR Ch 27), the FAR increases to 4.13 (12,054 buildable sf) for roughly 13 units. A qualifying 100% affordable housing project reaches an FAR of 5.01 (14,629 buildable sf) for up to 16 units.",
+    "approval_path": "As-of-right. Development requires standard DOB plan examination and building permits without discretionary board approvals, minimizing entitlement timeline and land-use risk.",
+    "legal_issues": [
+     "Requirement of an HPD/HDC regulatory agreement and permanent affordability covenants to utilize UAP or the 5.01 FAR qualifying affordable tier.",
+     "Verification of lot boundary lines on the 27.76 ft by 107.48 ft irregular parcel and title encumbrances on the existing 1991 structure.",
+     "Compliance with UAP affordability rules requiring a weighted average AMI <=60% and at least 20% of affordable area at <=40% AMI."
+    ],
+    "test_fit": "Building envelope allows standard max height of 75 ft (~7 floors) or 105 ft (~10 floors) for affordable tiers. Footprint is capped at ~2,151 sf due to the mandatory 30 ft rear yard (ZR 23-342). Density is limited first by FAR, not height, coverage, or parking (0 spaces required under ZR 25-232). Unit count ranges from 11 to 14 standard market-rate units, or 16 to 21 units with affordable bonuses.",
+    "value": "At the $1,100,000 asking price, land cost is $78,571 to $100,000 per buildable unit for a standard development (11 to 14 units) and $52,381 to $68,750 per unit under UAP (16 to 21 units). Area land comps range from $83 to $130 per buildable sf, but a second analyst's pro forma estimates zero supportable land value due to a 4.61% yield on cost and high development costs.",
+    "diligence": [
+     "Phase I Environmental Site Assessment and boundary survey to confirm lot depth of 107.48 ft.",
+     "Title search to confirm clean ownership by Adela Maldonado and check for unrecorded encumbrances.",
+     "DOB plan review and structural check for the demolition of the existing 1,188 sf single-family home.",
+     "Confirmation with HPD/HDC on regulatory agreement terms, 485-x tax exemption, and 4% LIHTC eligibility for affordable options."
+    ],
+    "enablers": "Universal Affordability Preference (UAP under ZR Ch 27), FRESH Zone overlay, Appendix I, and 100% qualifying affordable/senior housing FAR bonus (ZR 23-22).",
+    "highest_and_best_use": "Standard market-rate rental development of ~11 units offers the most straightforward path given area rents ($2,580 studio to $3,300 2BR at The Bronx Vibe), but feasibility depends on acquiring the site at a deep discount since a second analyst's estimate indicates negative land value at current construction costs.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-06T17:43:19.677430+00:00"
   },
   {
    "id": "bx-1185-grant",
@@ -2127,14 +2192,35 @@
      "confidence": "high",
      "fittable_sf": "11875",
      "fit_ratio": "1.381",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 8600 SF std (10 u @795 / 12 @680) | upside: UAP affordable tier +3925 | Grant Avenue 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 8600 SF std (10 u @795 / 12 @680) | upside: UAP affordable tier +3925 | Grant Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "3b24205c494e",
-   "memo": null,
-   "checked_utc": "2026-12-06T16:42:58.976370+00:00"
+   "facts_hash": "dde39be32a82",
+   "memo": {
+    "verdict": "A 10-unit to 14-unit residential building can realistically be built as-of-right, but the deal is not worth pursuing at the $1,000,000 ask because a second analyst estimates supportable land value is negative.",
+    "as_of_right": "Under R7-1 zoning on a 2,500 SF lot, standard FAR 3.44 allows 8,600 SF of gross floor area for 9 to 12 units (10 units standard). Universal Affordability Preference (ZR Ch 27) increases FAR to 4.13 for 10,320 SF (~11 units). Qualifying affordable housing under ZR 23-22 increases FAR to 5.01 for 12,525 SF (~14 units). ZR 25-232 waives all vehicle parking requirements.",
+    "approval_path": "As-of-right for market-rate and UAP options, requiring no discretionary land-use approvals. The 14-unit qualifying affordable option requires an HPD or HDC regulatory agreement.",
+    "legal_issues": [
+     "Occupied 3-family building requires tenant buyouts, relocation, and clearance of occupancy prior to demolition.",
+     "Qualifying affordable housing tier requires an HPD or HDC regulatory agreement and permanent affordability covenants for units at a weighted average <=60% AMI."
+    ],
+    "test_fit": "The 25 ft by 100 ft lot yields a maximum building footprint of 1,750 SF after setting back 30 ft for the rear yard. Building envelope allows ~7 floors (75 ft) under standard rules or ~10 floors (105 ft) under qualifying affordable rules. Total floor area (FAR) limits density first. Parking requirement is 0 spaces.",
+    "value": "At the $1,000,000 asking price, land cost is $83,333 to $111,111 per unit for standard development and $55,556 to $76,923 per unit under UAP. Local land comps sell for $83 to $130 per buildable SF. A second analyst estimates maximum supportable land value is -$1,060,000 for conventional rental and -$2,212,291 for affordable housing.",
+    "diligence": [
+     "Verify tenant lease terms, legal occupancy, and buyout costs for the existing 3-family building.",
+     "Confirm whether wide street proximity rules under ZR 23-22 allow standard FAR of 4.00 instead of 3.44.",
+     "Review title report for existing encumbrances, liens, or property restrictions.",
+     "Verify 485-x tax exemption feasibility and HPD/HDC regulatory agreement requirements.",
+     "Order a Phase I Environmental Site Assessment."
+    ],
+    "enablers": "Universal Affordability Preference (ZR Ch 27) provides a 20% floor area bonus up to 4.13 FAR. Qualifying affordable housing under ZR 23-22 increases FAR to 5.01. ZR 25-232 waives parking requirements entirely.",
+    "highest_and_best_use": "A 10-unit conventional market-rate rental building is the better track compared to full affordability, supported by local new-construction rents like The Bronx Vibe ($2,580 studio, $2,895 1BR, $3,300 2BR). Financial viability depends on securing a substantial price reduction on the land.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-06T17:43:47.740742+00:00"
   },
   {
    "id": "bx-2411-poplar",
@@ -2428,14 +2514,38 @@
      "confidence": "high",
      "fittable_sf": "11875",
      "fit_ratio": "1.583",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 7500 SF std (9 u @795 / 11 @680) | upside: MIH / UAP affordable tier +2250 | Poplar Street 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 7500 SF std (9 u @795 / 11 @680) | upside: MIH / UAP affordable tier +2250 | Poplar Street: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "6a8f4fdcb4f0",
-   "memo": null,
-   "checked_utc": "2026-12-06T16:44:30.027581+00:00"
+   "facts_hash": "1e955f930677",
+   "memo": {
+    "verdict": "An 11 to 14-unit residential building can be built as-of-right, but the project is not financial feasible at the $1,150,000 ask based on a second analyst's pro forma.",
+    "as_of_right": "In an R6-1 district on a 2,500 SF lot, standard FAR 3.00 permits up to 7,500 SF and 11 units (ZR 23-22, ZR 23-52). The qualifying affordable tier permits FAR 3.90, allowing up to 9,750 SF and 14 units.",
+    "approval_path": "As-of-right multifamily redevelopment. This requires standard DOB building plan review and permits without discretionary board approvals, keeping approval time and land-use risk low.",
+    "legal_issues": [
+     "The site contains an existing occupied 2-family residence built in 1910.",
+     "Mandatory Inclusionary Housing Option 2 applies to new multifamily development on this lot."
+    ],
+    "test_fit": "The maximum footprint is 1,750 SF (25 ft lot width by 70 ft building depth with a 30 ft rear yard). The envelope allows up to 7 stories (75 ft) standard or 9 stories (95 ft) under the affordable tier. Standard yield is 8 to 11 units, while the affordable bonus yields 10 to 14 units. Zero parking spaces are required under ZR 25-222 and ZR 25-232. Density is limited first by FAR through the dwelling unit factor.",
+    "value": "At the $1,150,000 asking price, land cost is $104,545 to $143,750 per unit under standard zoning (8 to 11 units) and $82,143 to $115,000 per unit under the affordable tier (10 to 14 units). Nearby land comps sell between $83 and $130 per buildable SF, with 2449 Grand Ave selling at $60,417 per unit.",
+    "diligence": [
+     "Obtain tenant leases, rent roll, and vacate timeline for the active 2-family building.",
+     "Order a Phase I Environmental Site Assessment.",
+     "Verify sewer and water connection capacity with DEP.",
+     "Confirm title report for existing liens or encumbrances.",
+     "Conduct a boundary and topographical survey."
+    ],
+    "enablers": [
+     "Mandatory Inclusionary Housing Option 2 overlay allowing FAR 3.90 for qualifying affordable housing under ZR 23-22.",
+     "FRESH Zone mapping."
+    ],
+    "highest_and_best_use": "Multifamily rental building. New local construction rents at The Bronx Vibe achieve $2,580 for studios, $2,895 for 1BRs, and $3,300 for 2BRs. However, a second analyst's pro forma estimates negative supportable land value for both market-rate and affordable tracks.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-06T17:44:46.037266+00:00"
   },
   {
    "id": "hunt-1815-schieffelin-ave-bronx",
@@ -2732,14 +2842,35 @@
      "max_units_estimate": "Path 1 multifamily: footprint = lower of coverage 2000 sf (80% x 2500 for multiple dwellings) and yard envelope 1500 sf (25 ft width x 60 ft depth after 10 ft front yard and 30 ft rear yard) = 1500 sf; floors ~3 (35 ft max height); gross = LOWER of FAR x lot and footprint x floors = LOWER of 2500 sf (1.00 x 2500) and 4500 sf (1500 x 3) = 2500 sf - FAR caps; units = 2500 / DU factor 680 = 3.68 = ~3 units. Path 2 subdivision: 0 additional lots - lot fails the detached minimums for even a split (2500/2850 area and 25/30 width both <1 split, and the existing lot is grandfathered only as a single lot); 1 detached one/two-family home = up to 2 units, below Path 1. Path 3 second home/added unit: a second detached building would require the min lot area to be multiplied by the number of buildings - not met; an ancillary dwelling unit accessory to a one-family home could add 1 unit (2 total with the main home), below Path 1. Headline lawful max without rezoning: ~3 units (standard market-rate multifamily)",
      "sources": "https://zola.planning.nyc.gov/l/lot/2/4902/75 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-21 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-11 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-52 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-361 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-321 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-342 https://zola.planning.nyc.gov https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-422 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-222 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-232 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2049020075 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "high",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 2500 SF std (3 u @795 / 3 @680) | upside: UAP affordable tier +1250 | R4: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Schieffelin Avenue 80 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 2500 SF std (3 u @795 / 3 @680) | upside: UAP affordable tier +1250 | R4: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Schieffelin Avenue: 80 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "2557467993cc",
-   "memo": null,
-   "checked_utc": "2026-12-06T16:46:01.047157+00:00"
+   "facts_hash": "06fce576064d",
+   "memo": {
+    "verdict": "Realistically, a 3-unit residential building can be developed as of right, but the deal is not worth pursuing at the $600,000 asking price.",
+    "as_of_right": "In an R4 zone, standard FAR is 1.00 (ZR 23-21). On a 2,500 SF lot, this permits 2,500 SF of residential floor area. Dividing 2,500 SF by the 680 dwelling unit factor (ZR 23-52) yields 3.68, which caps density at 3 units. Envelope rules require a 10 ft front yard (ZR 23-321), a 30 ft rear yard (ZR 23-342), and a 35 ft maximum building height (ZR 23-422). Parking is waived under ZR 25-232 and ZR 25-241 because the calculated requirement is 3 or fewer spaces.",
+    "approval_path": "As-of-right for a small multiple dwelling, which means short timeline and low entitlement risk with no discretionary board approvals needed.",
+    "legal_issues": [
+     "Lot area of 2,500 SF and width of 25 ft are below detached minimums of 2,850 SF and 30 ft (ZR 23-11), preventing lot subdivision.",
+     "The site fails qualifying residential site tests under ZR 12-10, blocking as-of-right UAP affordability FAR bonuses.",
+     "Listing details, lot status, and existing tenant occupancy must be verified with the listing broker."
+    ],
+    "test_fit": "The footprint is limited to 1,500 SF (25 ft width by 60 ft depth) after subtracting 10 ft front and 30 ft rear yards. Max height is 35 ft across up to 3 stories. FAR caps density first at 2,500 gross SF. Unit count range is 2 to 3 units. Required parking is 0 spaces due to parking waiver rules.",
+    "value": "At the $600,000 asking price, land cost is $200,000 to $300,000 per unit for 2 to 3 units. Nearby Bronx land comps range from $83 to $130 per buildable SF, and 2449 Grand Avenue sold at $60,417 per unit. Analyst underwriting muse estimates maximum land value at negative $66,702.",
+    "diligence": [
+     "Verify listing details, property status, and contract terms with the broker.",
+     "Order a title report to check for legal encumbrances, easements, or liens.",
+     "Inspect the existing two-family structure to assess renovation costs versus demolition.",
+     "Evaluate NYC HPD/HDC or NY HCR subsidy programs if considering non-bonus affordable units."
+    ],
+    "enablers": "No density enablers apply because the lot fails UAP qualifying site tests and lacks MIH or special overlay districts.",
+    "highest_and_best_use": "A 3-unit rental building represents the maximum allowed build, supported by local new-construction rents such as The Bronx Vibe ($2,580 to $3,300 per month). However, analyst underwriting muse estimates a yield on cost of 3.82% and negative land value, so feasibility depends entirely on a severe price reduction or public subsidies.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-06T17:45:02.771093+00:00"
   },
   {
    "id": "hunt-1716-barnes-ave-bronx",
@@ -3036,14 +3167,14 @@
      "max_units_estimate": "Path 1 multifamily: footprint = lower of coverage 3800 sf (80% x 4750 for multiple dwellings) and yard envelope 3250 sf (50 ft width x 65 ft depth after 10 ft front yard and 20 ft rear yard) = 3250 sf; floors ~4 (45 ft max height); gross = LOWER of FAR x lot and footprint x floors = LOWER of 7125 sf (1.50 x 4750) and 13000 sf (3250 x 4) = 7125 sf - FAR caps; units = 7125 / DU factor 680 = 10.48 = ~10 units. Path 2 subdivision: into other-residence zoning lots: 2 lots by both area (4750/1700 = 2) and width (50/18 = 2), but aggregate FAR is unchanged so the same ~10 units in total - no gain over Path 1; into detached lots: 1 only (4750/2850 area and 50/30 width both = 1) = 1 one/two-family home. Path 3 second home/added unit: an ancillary dwelling unit accessory to a one-family home could add 1 unit (2 total with the main home), below Path 1; added units otherwise come only via Path 1. Headline lawful max without rezoning: ~10 units (standard market-rate multifamily)",
      "sources": "https://zola.planning.nyc.gov/l/lot/2/4044/33 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-21 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-11 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-52 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-361 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-321 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-342 https://zola.planning.nyc.gov https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-422 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-222 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-232 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2040440033 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "high",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 7125 SF std (8 u @795 / 10 @680) | upside: UAP affordable tier +2375 | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Barnes Avenue 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 7125 SF std (8 u @795 / 10 @680) | upside: UAP affordable tier +2375 | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Barnes Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "a458d3cca9c1",
+   "facts_hash": "e4aeb54387f0",
    "memo": null,
-   "checked_utc": "2026-12-06T16:47:32.128297+00:00"
+   "checked_utc": "2026-12-06T17:46:33.804973+00:00"
   },
   {
    "id": "hunt-1831-paulding-ave-bronx",
@@ -3308,14 +3439,35 @@
      "max_units_estimate": "Path 1 multifamily/townhouse redevelopment: 0 - multifamily and townhouse (attached) forms are not permitted in R4A, which allows only detached single/two-family residences. Envelope for the permitted form: footprint = lower of coverage 1500 sf (60% x 2500) and yard envelope (25 ft width less required side yards, x 70 ft depth after 10 ft front yard and 20 ft rear yard); gross = LOWER of FAR x lot = 2500 sf (1.00 x 2500) and footprint x ~2-3 floors within the 25 ft perimeter / 35 ft ridge envelope - floor area is not the cap, the 2-unit use limit is. Path 2 subdivision: 1 lot only (2500/2375 area and 25/25 width both = 1) = 1 detached home, up to 2 units. Assemblage scenario (separate, not in headline): if the adjoining 25x100 lot mentioned in the listing were assembled, the combined 5000 sf / 50 ft could split into 2 conforming R4A lots (5000/2375 = 2; 50/25 = 2) = 2 detached homes, up to ~4 units total - still detached-only, still far below 12. Path 3 second home/added unit: a second detached building on the same zoning lot would require the min lot area to be multiplied by the number of buildings - not met; an ancillary dwelling unit accessory to a one-family home could add 1 unit (2 total with the main home), equal to the two-family cap, no gain. Headline lawful max without rezoning: ~2 units (one two-family detached home)",
      "sources": "https://zola.planning.nyc.gov/l/lot/2/4127/23 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-21 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-11 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-52 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-361 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-321 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-342 https://zola.planning.nyc.gov https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-421 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-222 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-232 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2041270023 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "high",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 2500 SF std (3 u @795 / 3 @680) | upside: UAP affordable tier +1250 | R4A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Paulding Avenue 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 2500 SF std (3 u @795 / 3 @680) | upside: UAP affordable tier +1250 | R4A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Paulding Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "56f893f24bf2",
-   "memo": null,
-   "checked_utc": "2026-12-06T16:49:03.212486+00:00"
+   "facts_hash": "4484b04e7819",
+   "memo": {
+    "verdict": "The site realistically accommodates only one detached two-family home under R4A zoning, and it is not worth pursuing at the $899,000 ask because the analyst pro forma indicates a negative land value.",
+    "as_of_right": "Under R4A zoning, the property is limited to detached single- or two-family residences with a maximum standard FAR of 1.00 (ZR 23-21) and a 2-unit cap (ZR 23-11). On this 2,500 square foot lot, as-of-right floor area is capped at 2,500 square feet. Lot coverage cannot exceed 60%, or 1,500 square feet (ZR 23-361). Required yards are a 10-foot front yard (ZR 23-321), a 20-foot rear yard (ZR 23-342), and two required side yards (ZR 23-33). Maximum height is restricted to a 25-foot perimeter wall and a 35-foot ridge line (ZR 23-421).",
+    "approval_path": "The approval path is as-of-right plan examination and building permits through the NYC Department of Buildings. This path entails standard DOB plan review timelines and carries low entitlement risk because no discretionary approvals or variances are needed.",
+    "legal_issues": [
+     "The listing references an adjoining 25x100 lot double-lot opportunity, but official records do not confirm that this second parcel is included in the $899,000 asking price.",
+     "R4A zoning strictly prohibits multifamily and attached townhouse construction, restricting development to single- or two-family detached homes.",
+     "The listing states the existing two-family residence can be delivered vacant, which must be legally verified against tenant leases and possession status."
+    ],
+    "test_fit": "The envelope allows a detached structure up to 2,500 square feet within a 25-foot perimeter wall and 35-foot ridge line. Footprint is constrained by the 1,500-square-foot maximum lot coverage and required front, rear, and side yards. Density is limited first by the R4A use restriction capping the property at 2 units. No off-street parking is required because the lot width is 25 feet (ZR 25-222 footnote).",
+    "value": "At the $899,000 asking price, land cost is $449,500 per unit for the 2-unit as-of-right scenario ($359.60 per buildable square foot). If an adjoining 25x100 parcel were included to yield 4 units across two lots, the basis would be $224,750 per unit. By comparison, Bronx land comps show sales between $83 and $130 per buildable square foot. A second analyst's pro forma estimates a negative land value of -$161,471 (-$80,736 per unit) and recommends an offer price of $0.",
+    "diligence": [
+     "Confirm with the listing broker and seller whether the adjoining 25x100 lot is included in the $899,000 asking price.",
+     "Order a title report and boundary survey to confirm dimensions for Block 4127, Lot 23 and identify any easements.",
+     "Inspect the existing two-family structure to verify occupancy and confirm the property can be delivered vacant.",
+     "Search Department of Buildings and HPD records for open violations, complaints, or existing certificates of occupancy."
+    ],
+    "enablers": "No zoning bonuses, inclusionary housing programs, transit bonuses, or rezonings apply to this lot. The 1.50 FAR qualifying residential bonus does not apply because the lot is under 5,000 square feet. Assembling the adjacent 25x100 lot would permit a subdivision into two conforming lots supporting up to 4 total units.",
+    "highest_and_best_use": "Not enough data to determine whether rental or for-sale development maximizes value because the FACTS include rental comps ($2,580 to $3,300 at The Bronx Vibe) but lack for-sale pricing comps for single- and two-family residences.",
+    "letter_angle": "",
+    "_model": "gemini-flash-latest"
+   },
+   "checked_utc": "2026-12-06T17:48:56.677730+00:00"
   },
   {
    "id": "hunt-2468-st-raymonds-ave-bronx",
@@ -3582,13 +3734,34 @@
      "sources": "https://zola.planning.nyc.gov/l/lot/2/3979/64 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-21 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-11 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-52 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-361 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-321 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-342 https://zola.planning.nyc.gov https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-421 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-222 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-232 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2039790064 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "high",
      "fit_verdict": "FITS",
-     "envelope_note": "governing 2940 SF std (3 u @795 / 4 @680) | R5A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | St. Raymond Avenue 60 ft | engine 2026-12-06"
+     "envelope_note": "governing 2940 SF std (3 u @795 / 4 @680) | R5A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | St. Raymond Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "8f5ce2d7ae34",
-   "memo": null,
-   "checked_utc": "2026-12-06T16:50:34.334479+00:00"
+   "facts_hash": "52599adaadba",
+   "memo": {
+    "verdict": "A two-family detached home can be built as of right, but the project fails standard financial underwriting despite the low $99,000 asking price.",
+    "as_of_right": "Under R5A zoning, development is restricted to a single- or two-family detached residence. Standard FAR is 1.50 under ZR 23-21, permitting up to 2,940 square feet on the 1,960 square foot lot. The lot area is below the 2,375 square foot minimum, but it remains buildable under ZR 23-11 because it existed prior to December 5, 2024. Lot coverage is capped at 60% under ZR 23-361. Parking is zero spaces because the lot is 25 feet wide or less under ZR 25-222 and ZR 25-232 footnotes.",
+    "approval_path": "As-of-right Department of Buildings permit path. This path requires standard plan examination and carries low entitlement risk because no discretionary approvals from the BSA or CPC are needed.",
+    "legal_issues": [
+     "Address and tax lot identification must be confirmed because ZoLa does not print house number 2468 on Block 3979 Lot 64.",
+     "The 1,960 square foot lot area is non-compliant with the 2,375 square foot R5A minimum, requiring chain of title proof that the lot existed before December 5, 2024.",
+     "R5A zoning strictly limits use to single- and two-family detached dwellings, legally barring multifamily, townhouse, or subdivision development."
+    ],
+    "test_fit": "The building envelope is restricted to a maximum 25-foot perimeter wall height and a 35-foot ridge height under ZR 23-421. The footprint cannot exceed 60% coverage (1,176 square feet), with a 10-foot front yard, required side yards on both sides, and a rear yard under ZR 23-342. Unit density is capped at 2 units by R5A use restrictions rather than floor area or parking.",
+    "value": "At the $99,000 ask, the land cost is $49,500 per unit for 2 units, or approximately $33.67 per buildable square foot across 2,940 square feet. Area land comps trade between $83 and $130 per buildable square foot. A second analyst estimates negative land value of -$340,221 and an offer price of $0 due to a total development cost of $1,293,375.",
+    "diligence": [
+     "Verify tax lot identity and street address assignment for Block 3979 Lot 64 with NYC Department of Finance and DOB records.",
+     "Obtain historic deeds to confirm the zoning lot existed on or before December 5, 2024 under ZR 23-11.",
+     "Commission a boundary survey to verify the 25-foot width and 81.14-foot depth.",
+     "Confirm utility connections and curb cut feasibility under Lower Density Growth Management Area rule ZR 25-621(a)."
+    ],
+    "enablers": "None. The lot is under 5,000 square feet, disqualifying it from transit-oriented bonuses, and sits in a Lower Density Growth Management Area with no MIH or R5A affordability bonuses.",
+    "highest_and_best_use": "A market-rate two-family detached residence is the only permitted density. Market rents at The Bronx Vibe support $2,580 for studios, $2,895 for 1-bedrooms, and $3,300 for 2-bedrooms. Feasibility depends entirely on managing construction costs, which a second analyst notes currently yields an unviable 4.29% return on cost.",
+    "letter_angle": "",
+    "_model": "gemini-flash-latest"
+   },
+   "checked_utc": "2026-12-06T17:51:15.518882+00:00"
   },
   {
    "id": "hunt-129-e-233rd-st-bronx",
@@ -3854,13 +4027,13 @@
      "sources": "https://zola.planning.nyc.gov/l/lot/2/3369/32 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-21 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-11 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-52 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-361 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-321 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-342 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-422 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-222 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-232 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2033690032 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "high",
      "fit_verdict": "FITS",
-     "envelope_note": "governing 2687 SF std (3 u @795 / 3 @680) | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | East 233 Street 80 ft | engine 2026-12-06"
+     "envelope_note": "governing 2687 SF std (3 u @795 / 3 @680) | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | East 233 Street: 80 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "c4104861757c",
+   "facts_hash": "6b2b4af30065",
    "memo": null,
-   "checked_utc": "2026-12-06T16:52:09.700553+00:00"
+   "checked_utc": "2026-12-06T17:52:46.682521+00:00"
   },
   {
    "id": "hunt-524-n-terrace-ave-mount-vernon",
@@ -3992,7 +4165,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:52:09.702343+00:00"
+   "checked_utc": "2026-12-06T17:52:46.684998+00:00"
   },
   {
    "id": "hunt-652654-noble-ave-bridgeport",
@@ -4133,7 +4306,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:52:09.703881+00:00"
+   "checked_utc": "2026-12-06T17:52:46.687176+00:00"
   },
   {
    "id": "hunt-111-calhoun-pl-bridgeport",
@@ -4275,7 +4448,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:52:09.705416+00:00"
+   "checked_utc": "2026-12-06T17:52:46.689286+00:00"
   },
   {
    "id": "hunt-203205-lenox-ave-bridgeport",
@@ -4417,7 +4590,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:52:09.706945+00:00"
+   "checked_utc": "2026-12-06T17:52:46.691427+00:00"
   },
   {
    "id": "hunt-556-westside-ave-jersey-city",
@@ -4665,7 +4838,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:52:09.708449+00:00"
+   "checked_utc": "2026-12-06T17:52:46.693571+00:00"
   },
   {
    "id": "hunt-145-beverly-rd-white-plains",
@@ -4856,7 +5029,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:52:09.709980+00:00"
+   "checked_utc": "2026-12-06T17:52:46.695682+00:00"
   },
   {
    "id": "hunt-89-neptune-ave-jersey-city",
@@ -5083,7 +5256,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:52:09.711492+00:00"
+   "checked_utc": "2026-12-06T17:52:46.697827+00:00"
   },
   {
    "id": "hunt-753-den-rd-stamford",
@@ -5262,7 +5435,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:52:09.712989+00:00"
+   "checked_utc": "2026-12-06T17:52:46.699953+00:00"
   },
   {
    "id": "hunt-3729-paulding-ave-bronx",
@@ -5531,36 +5704,14 @@
      "max_units_estimate": "Path 1 multifamily redevelopment: coverage cap 80% x 2039 = 1631 sf; yard envelope with shallow-lot rear-yard reduction (front 10 ft + rear 10 ft floor) = 54.67 x (37.59-10-10) = 54.67 x 17.59 = ~962 sf footprint; floors ~3 at 35 ft; gross = LOWER of FAR 1.00 x 2039 = 2039 sf and 962 x 3 = 2886 sf = 2039 sf - FAR caps; units = 2039 / 680 = 2.998, fraction >=0.75 counts = 3 units. Without shallow relief: footprint 54.67 x 7.59 = ~415 sf x 3 = 1245 sf = ~2 units. Path 2 subdivision: 2039 / 1700 min lot area (other residences) = 1 lot only; detached needs 2850 sf - 0 added lots. Path 3 second home/added: second detached building needs 2850 sf x buildings - not met; 1 ancillary dwelling unit up to 800 sf (ZR 12-10) accessory to a 1-family home = 2 total, below Path 1. Headline lawful max without rezoning: ~3 units (contingent on shallow-lot reduction)",
      "sources": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2046880072 https://zola.planning.nyc.gov/l/lot/2/4688/72 https://zr.planning.nyc.gov/entityprint/pdf/node/18011 https://zoningresolution.planning.nyc.gov/index.php/article-ii/chapter-5/25-241 https://www.nyc.gov/assets/hpd/downloads/pdfs/services/UAP-FACT-SHEET-2025.pdf https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "medium",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 2039 SF std (2 u @795 / 2 @680) | upside: UAP affordable tier +1020 | R4: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Paulding Avenue 80 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 2039 SF std (2 u @795 / 2 @680) | upside: UAP affordable tier +1020 | R4: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Paulding Avenue: 80 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "0e1540bf57bb",
-   "memo": {
-    "verdict": "A redevelopment of 2 to 3 market-rate residential units is realistically achievable, but the site is not worth pursuing at the $600,000 ask because the land basis is more than double local market comps.",
-    "as_of_right": "Under R4 zoning, standard FAR is 1.00 on a 2,039 square foot lot, allowing 2,039 buildable square feet. Under ZR 23-52, dividing 2,039 square feet by the dwelling unit factor of 680 yields 2.998, which rounds to 3 units. Parking is 50 percent per unit (1.5 spaces for 3 units) under ZR 25-232 and ZR 25-241, which is fully waived because it falls below the waiver threshold of 3 spaces.",
-    "approval_path": "As-of-right building permit through the NYC Department of Buildings, which carries low discretionary risk and standard administrative review timelines.",
-    "legal_issues": [
-     "Shallow lot rear-yard reduction under ZR 23-342(b) requires proof that the lot depth condition has existed unchanged since December 15, 1961.",
-     "UAP density bonuses do not apply because UAP is restricted to R6 through R12 districts, and the 1.50 FAR qualifying site tier requires a minimum lot area of 5,000 square feet under ZR 12-10.",
-     "Lot area discrepancy between the PLUTO record of 2,039 square feet and the listing brochure of 2,055 square feet.",
-     "Tenant occupancy and legal status of the existing tri-level residence and first-level bonus apartment must be confirmed."
-    ],
-    "test_fit": "The site measures 54.67 feet wide by 37.59 feet deep. With a 10-foot front yard and a shallow-lot rear yard reduction to 10 feet, the building footprint is approximately 962 square feet. A 3-story building at the 35-foot height limit could contain up to 2,886 gross square feet, but total size is capped at 2,039 square feet by the 1.00 FAR. This yields 3 units averaging roughly 680 square feet. If shallow-lot relief is denied, a standard 20-foot rear yard reduces the footprint to 415 square feet and caps the envelope at 2 units. Density is limited first by lot depth and rear yard zoning rules.",
-    "value": "At the $600,000 ask, land cost is $200,000 per unit across 3 units, or $300,000 per unit across 2 units, equating to roughly $294 per buildable square foot. This pricing is significantly above Bronx development site land comps, which range from $83 to $130 per buildable square foot (such as 4057 White Plains Road at $130 per buildable square foot and 2449 Grand Avenue at $89 per buildable square foot or $60,417 per unit).",
-    "diligence": [
-     "Historical chain of deeds and tax maps prior to December 15, 1961 to substantiate eligibility for the shallow-lot rear-yard reduction under ZR 23-342(b).",
-     "Current boundary and topographic survey to confirm exact lot area and lot depth.",
-     "Live browser review of the ZoLa property card to verify wide or narrow street designation and check FRESH status under ZR 63-021.",
-     "Lease audit and physical inspection to verify whether the single-family house and bonus apartment are occupied or subject to rent stabilization."
-    ],
-    "enablers": "None. R4 zoning excludes UAP, and the 1.50 FAR qualifying affordable site rule requires at least 5,000 square feet of lot area.",
-    "highest_and_best_use": "Market-rate rental multiple dwelling of 3 units. Local new-construction comps at The Bronx Vibe demonstrate rents of $2,580 for studios, $2,895 for 1-bedrooms, and $3,300 for 2-bedrooms. Feasibility depends entirely on qualifying for the shallow-lot rear yard reduction.",
-    "letter_angle": "",
-    "_model": "gemini-flash-latest"
-   },
-   "checked_utc": "2026-12-06T16:56:04.094221+00:00"
+   "facts_hash": "f27d14ea669c",
+   "memo": null,
+   "checked_utc": "2026-12-06T17:54:27.054454+00:00"
   },
   {
    "id": "hunt-182184-lincoln-ave-yonkers",
@@ -5741,7 +5892,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T16:56:04.096161+00:00"
+   "checked_utc": "2026-12-06T17:54:27.056841+00:00"
   },
   {
    "id": "hunt-1001-summit-ave-bronx",
@@ -6015,14 +6166,14 @@
      "confidence": "medium",
      "fittable_sf": "7464",
      "fit_ratio": "1.375",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 5429 SF std (6 u @795 / 7 @680) | upside: UAP affordable tier +2478 | split from DCP GIS, Summit Avenue 50 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 5429 SF std (6 u @795 / 7 @680) | upside: UAP affordable tier +2478 | DCP zoning districts x lot polygon (snapshot), Summit Avenue: 50 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "c6fee42fc2de",
+   "facts_hash": "431d312e40bf",
    "memo": null,
-   "checked_utc": "2026-12-06T16:57:35.231826+00:00"
+   "checked_utc": "2026-12-06T17:56:00.678456+00:00"
   },
   {
    "id": "hunt-1730-hunt-ave-bronx",
@@ -6294,13 +6445,13 @@
      "sources": "https://zola.planning.nyc.gov/l/lot/2/4034/39 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-21 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-11 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-52 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-361 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-321 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-342 https://zoningresolution.planning.nyc.gov/article-ii/chapter-3/23-422 https://zoningresolution.planning.nyc.gov/article-ii/chapter-5/25-222 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2040340039 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "high",
      "fit_verdict": "FITS",
-     "envelope_note": "governing 2874 SF std (3 u @795 / 4 @680) | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Hunt Avenue 60 ft | engine 2026-12-06"
+     "envelope_note": "governing 2874 SF std (3 u @795 / 4 @680) | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Hunt Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "3b827442db62",
+   "facts_hash": "8460278ecff6",
    "memo": null,
-   "checked_utc": "2026-12-06T16:59:06.155156+00:00"
+   "checked_utc": "2026-12-06T17:57:33.718775+00:00"
   },
   {
    "id": "hunt-1074-university-ave-bronx",
@@ -6575,14 +6726,36 @@
      "confidence": "high",
      "fittable_sf": "27250",
      "fit_ratio": "1.584",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 17200 SF std (21 u @795 / 25 @680) | upside: UAP affordable tier +7850 | street width not found, narrow assumed | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 17200 SF std (21 u @795 / 25 @680) | upside: UAP affordable tier +7850 | street width not in snapshot: narrow assumed (conservative) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "7d0103b366ad",
-   "memo": null,
-   "checked_utc": "2026-12-06T17:00:37.070856+00:00"
+   "facts_hash": "afec9db3306b",
+   "memo": {
+    "verdict": "A 19-unit market-rate or up to 28-unit affordable multifamily building is feasible as-of-right, making the site well worth pursuing at the $999,000 ask subject to confirming lot dimensions.",
+    "as_of_right": "Under R7-1 zoning on a 5,000 sf lot, standard residential FAR is 3.44 (ZR 23-22), permitting 17,200 zsf and approximately 19 units. Lot coverage is capped at 80% (ZR 23-362). Front yard is zero (ZR 23-322), side yards are not required (ZR 23-335), and rear yard is 30 ft (ZR 23-342), creating a 3,500 sf building footprint. Maximum building height is 75 ft with a 65 ft street wall base (ZR 23-432). Under ZR 25-232, parking in the Outer Transit Zone requires 30% for small lots, calculating to 6 spaces for 19 units, which is fully waived because it is 10 spaces or fewer.",
+    "approval_path": "As-of-right development path requires only standard DOB plan approvals and permits, carrying no discretionary land-use review, minimal entitlement risk, and standard permitting timelines.",
+    "legal_issues": [
+     "Discrepancy between listing lot size (2,500 sf, 25 ft frontage) and tax lot data (5,000 sf, 50 ft frontage).",
+     "Tenant occupancy rights, relocation obligations, and lease terms for the fully occupied existing two-family home.",
+     "HPD or HDC regulatory agreement requirements if utilizing UAP or qualifying affordable bonus floor area."
+    ],
+    "test_fit": "The building envelope permits a 3,500 sf footprint (50 ft width by 70 ft depth after a 30 ft rear yard) across 7 stories under the 75 ft narrow-street height cap. Standard density yields 19 to 25 units, expanding to 23 to 36 units under UAP or qualifying affordable tiers reaching 105 ft in height. Parking is waived to zero spaces. Density is limited first by FAR rather than height, lot coverage, or parking.",
+    "value": "At the $999,000 ask, land basis is $58 per buildable sf on standard floor area, which is well below Bronx land comps of $83 to $130 per buildable sf. Land cost is $52,579 per unit at 19 standard units and drops to $35,679 per unit at 28 affordable units, comparing favorably to the 2449 Grand Avenue comp at $60,417 per unit.",
+    "diligence": [
+     "Commission a boundary survey to verify whether actual lot area is 2,500 sf per listing or 5,000 sf per PLUTO.",
+     "Inspect existing tenant leases and rent records to determine legal tenancy status and vacancy costs.",
+     "Confirm University Avenue street width classification to establish if standard narrow FAR (3.44) or wide FAR (4.00) controls.",
+     "Perform a title search on BBL 2025260048 to identify easements, covenants, or liens.",
+     "Evaluate 485-x tax incentive rules and HPD/HDC financing requirements for UAP and qualifying affordable tiers."
+    ],
+    "enablers": "Universal Affordability Preference (UAP) increases FAR to 4.13 (~23 units), and qualifying affordable housing under an HPD/HDC regulatory agreement increases FAR to 5.01 (~28 units) with building height up to 105 ft.",
+    "highest_and_best_use": "Multifamily rental redevelopment is the highest and best use, supported by new-build rents of $2,580 for studios to $3,300 for two-bedrooms at The Bronx Vibe. The choice between standard market-rate (~19 units) and UAP/qualifying affordable rental (~23 to 28 units) depends on verifying the 5,000 sf lot size and evaluating 485-x or HPD subsidy economics against permanent affordability caps.",
+    "letter_angle": "",
+    "_model": "gemini-flash-latest"
+   },
+   "checked_utc": "2026-12-06T17:59:57.211983+00:00"
   },
   {
    "id": "hunt-4165-laconia-ave-bronx",
@@ -6854,13 +7027,13 @@
      "sources": "https://zola.planning.nyc.gov/l/lot/2/04878/0082 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2048780082 https://nyc.gov/assets/planning/downloads/pdf/zoning/zoning-districts-guide/residence-districts/r5d-regulations.pdf https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "medium",
      "fit_verdict": "FITS",
-     "envelope_note": "governing 2600 SF std (3 u @795 / 3 @680) | R5D: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Laconia Avenue 100 ft | engine 2026-12-06"
+     "envelope_note": "governing 2600 SF std (3 u @795 / 3 @680) | R5D: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Laconia Avenue: 100 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "e083a41736dd",
+   "facts_hash": "86c1c433eb5d",
    "memo": null,
-   "checked_utc": "2026-12-06T17:02:08.279995+00:00"
+   "checked_utc": "2026-12-06T18:01:28.587177+00:00"
   },
   {
    "id": "hunt-1148-e-211th-st-bronx",
@@ -7098,13 +7271,36 @@
      "sources": "https://zola.planning.nyc.gov/l/lot/2/04705/0060 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2047050060 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "low",
      "fit_verdict": "FITS",
-     "envelope_note": "governing 1738 SF std (2 u @795 / 2 @680) | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | split from DCP GIS, East 211 Street 60 ft | engine 2026-12-06"
+     "envelope_note": "governing 1730 SF std (2 u @795 / 2 @680) | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | DCP zoning districts x lot polygon (snapshot), East 211 Street: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "acdb48e89e79",
-   "memo": null,
-   "checked_utc": "2026-12-06T17:03:39.257624+00:00"
+   "facts_hash": "a4585eab6193",
+   "memo": {
+    "verdict": "A small 3-unit residential building is achievable as-of-right on the R5 portion of the lot, but the property is overvalued at the $899,000 ask given the small footprint and split-zone restrictions.",
+    "as_of_right": "Multifamily residential is permitted as-of-right on the R5 portion only, with no residences allowed in C8-1. Applying the R5 residential FAR of 1.5 to the verified 2,023 square foot base lot yields 3,035 gross buildable square feet, which translates to approximately 3 residential units.",
+    "approval_path": "Multifamily redevelopment on the R5 portion is as-of-right. This path requires standard New York City Department of Buildings plan examination, avoiding discretionary land-use approvals and minimizing entitlement schedule risk.",
+    "legal_issues": [
+     "The lot is split between R5 and C8-1 districts, and the exact boundary location is unmapped in the record, limiting residential use strictly to the R5 portion.",
+     "A major lot area conflict exists between official records citing 2,023 square feet and dimension or listing records indicating 4,045 square feet.",
+     "The full R5 bulk schedule, including lot coverage, yards, and dwelling unit factors, has not been verified against the Zoning Resolution text.",
+     "Existing 2-family residence tenancy and lease status must be verified to confirm vacant possession."
+    ],
+    "test_fit": "The basic R5 building envelope permits a maximum height of 45 feet across up to 4 floors. Gross floor area is capped by FAR at 3,035 square feet on a 2,023 square foot lot, allowing a likely unit count of 3 units at roughly 1,000 square feet each. Under transit-zone parking provisions in ZR Article II Chapter 5, parking does not cap development at this scale. Available residential FAR on the R5 portion limits density first.",
+    "value": "At the $899,000 ask, land cost is approximately $296 per buildable square foot ($299,667 per unit) for a 3-unit as-of-right scheme, or $222 per buildable square foot ($224,750 per unit) under a 4-unit affordable scenario. This is substantially above regional land comps, which traded between $83 and $130 per buildable square foot and around $60,417 per unit.",
+    "diligence": [
+     "Obtain an official NYC Department of Finance tax map and boundary survey for Block 4705, Lot 60 to resolve the lot size conflict between 2,023 square feet and 4,045 square feet.",
+     "Commission a zoning lot survey to plot the exact R5/C8-1 district boundary line across the parcel.",
+     "Verify R5 bulk controls for lot coverage, yards, and dwelling unit factors under the NYC Zoning Resolution.",
+     "Confirm parking requirements under ZR Article II Chapter 5 and Special 25-241 provisions.",
+     "Review tenant leases and rent roll for the existing 2-family residence."
+    ],
+    "enablers": "Universal Affordability Preference (UAP) increases allowable FAR on the R5 portion from 1.5 to 2.0 in exchange for affordable housing, expanding gross floor area to 4,046 square feet and supporting about 4 units. Potential subsidy programs include NYC HPD/HDC, NY HCR, and federal LIHTC. The property also intersects the FRESH Zone.",
+    "highest_and_best_use": "The highest and best use is a 3-unit market-rate rental building, or a 4-unit affordable rental development using UAP bonuses on the R5 footprint. New Bronx rental benchmarks achieve $2,580 for studios, $2,895 for 1-bedrooms, and $3,300 for 2-bedrooms. Feasibility strictly depends on confirming the true lot acreage and the exact land share within R5.",
+    "letter_angle": "",
+    "_model": "gemini-flash-latest"
+   },
+   "checked_utc": "2026-12-06T18:04:47.326595+00:00"
   },
   {
    "id": "hunt-113-old-bay-st-peekskill",
@@ -7224,7 +7420,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.259409+00:00"
+   "checked_utc": "2026-12-06T18:04:47.335260+00:00"
   },
   {
    "id": "hunt-120-smith-st-peekskill",
@@ -7345,7 +7541,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.260947+00:00"
+   "checked_utc": "2026-12-06T18:04:47.337404+00:00"
   },
   {
    "id": "hunt-931-2nd-st-peekskill",
@@ -7465,7 +7661,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.262482+00:00"
+   "checked_utc": "2026-12-06T18:04:47.339475+00:00"
   },
   {
    "id": "hunt-298-bleloch-ave-peekskill",
@@ -7586,7 +7782,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.264017+00:00"
+   "checked_utc": "2026-12-06T18:04:47.341562+00:00"
   },
   {
    "id": "hunt-806-bay-st-peekskill",
@@ -7706,7 +7902,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.265548+00:00"
+   "checked_utc": "2026-12-06T18:04:47.343713+00:00"
   },
   {
    "id": "hunt-527-union-ave-peekskill",
@@ -7826,7 +8022,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.267073+00:00"
+   "checked_utc": "2026-12-06T18:04:47.345783+00:00"
   },
   {
    "id": "hunt-26-pratt-st-new-rochelle",
@@ -7959,7 +8155,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.268590+00:00"
+   "checked_utc": "2026-12-06T18:04:47.347874+00:00"
   },
   {
    "id": "hunt-83-horton-ave-new-rochelle",
@@ -8092,7 +8288,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-06T17:03:39.270152+00:00"
+   "checked_utc": "2026-12-06T18:04:47.349975+00:00"
   },
   {
    "id": "hunt-1-bayview-ave-new-rochelle",
@@ -8225,7 +8421,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.271690+00:00"
+   "checked_utc": "2026-12-06T18:04:47.352037+00:00"
   },
   {
    "id": "hunt-17-3rd-st-new-rochelle",
@@ -8359,7 +8555,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.273224+00:00"
+   "checked_utc": "2026-12-06T18:04:47.354113+00:00"
   },
   {
    "id": "hunt-59-crescent-ave-new-rochelle",
@@ -8493,7 +8689,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.274786+00:00"
+   "checked_utc": "2026-12-06T18:04:47.356196+00:00"
   },
   {
    "id": "hunt-1-lemke-pl-new-rochelle",
@@ -8625,7 +8821,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.276302+00:00"
+   "checked_utc": "2026-12-06T18:04:47.358356+00:00"
   },
   {
    "id": "hunt-292-5th-ave-new-rochelle",
@@ -8758,7 +8954,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.277849+00:00"
+   "checked_utc": "2026-12-06T18:04:47.360495+00:00"
   },
   {
    "id": "hunt-27-high-st-crotononhudson",
@@ -8833,7 +9029,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.279311+00:00"
+   "checked_utc": "2026-12-06T18:04:47.362564+00:00"
   },
   {
    "id": "hunt-73-melrose-ave-crotononhudson",
@@ -8900,7 +9096,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:03:39.280789+00:00"
+   "checked_utc": "2026-12-06T18:04:47.364610+00:00"
   },
   {
    "id": "hunt-6029-huxley-ave-bronx",
@@ -9153,15 +9349,36 @@
      "sources": "https://zr.planning.nyc.gov/article-II/chapter-3 https://www.nyc.gov/assets/planning/downloads/pdf/zoning/zoning-districts-guide/residence-districts/r3a-regulations.pdf https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/ZoningDistricts/FeatureServer https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/MapPLUTO/FeatureServer https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "medium",
      "fit_verdict": "VERIFY",
-     "envelope_note": "governing 0 SF std (0 u @795 / 0 @680) | no residential portion | Huxley Avenue 60 ft | engine 2026-12-06"
+     "envelope_note": "governing 0 SF std (0 u @795 / 0 @680) | no residential portion | Huxley Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": [
      "Muse reports multifamily is not permitted in this district"
     ]
    },
-   "facts_hash": "cd12a1dd9dc0",
-   "memo": null,
-   "checked_utc": "2026-12-06T17:05:10.405843+00:00"
+   "facts_hash": "f8a78d847205",
+   "memo": {
+    "verdict": "A two-family house of up to 4,247 square feet can be built as-of-right, making the site worth pursuing at the $499,999 asking price if DOB plans and lot tax records are verified.",
+    "as_of_right": "Under ZR 21-12, R3A zoning permits only single-family and two-family detached residences. With a standard FAR of 0.75 per ZR 23-21, the 5,662 square foot lot allows 4,247 gross buildable square feet. Height is capped at 35 feet with a 25-foot perimeter wall per ZR 23-42x. Required setbacks include a 10-foot minimum front yard, a 20-foot rear yard, and minimum 8-foot total side yards.",
+    "approval_path": "As-of-right development for a two-family home, requiring standard DOB plan examination and site plan approval. The listing claims approved plans and a new building permit filed on June 24, 2026, which lowers entitlement risk and time if confirmed.",
+    "legal_issues": [
+     "Listing claims approved plans for a two-family home, but approvals are not verified in DOB records.",
+     "MapPLUTO lists 6031 Huxley Ave (16,438 square feet) rather than 6029 Huxley Ave (5,662 square feet), requiring title and tax map verification.",
+     "Multifamily residential development is prohibited in this R3A district."
+    ],
+    "test_fit": "The lot coverage is limited to 50 percent (2,831 square feet footprint), which is further restricted by front, rear, and side yard setbacks. Building height allows 2 to 3 stories up to the 4,247 gross square foot cap. Zoning caps density at 2 units regardless of floor area.",
+    "value": "At the $499,999 asking price, the land cost is $250,000 per unit for the 2-unit scheme, or approximately $118 per buildable square foot.",
+    "diligence": [
+     "Resolve the conflict where Muse notes multifamily is not permitted while independent checks confirm R3A allows only a two-family build.",
+     "Obtain NYC Digital Tax Map records and a certified land survey to confirm lot boundaries and lot area for 6029 Huxley Ave given the PLUTO discrepancy.",
+     "Obtain the DOB approval resolution and verified permit records for MLS 1061810.",
+     "Check ZoLa lot profile to determine transit zone status and verify off-street parking requirements."
+    ],
+    "enablers": "No special zoning enablers apply; density is capped at two detached units by R3A zoning.",
+    "highest_and_best_use": "A two-family detached home maximizing the 4,247 buildable square feet. Multifamily is prohibited. Final valuation depends on localized Riverdale two-family sale comps, as available dataset rents reflect broader Bronx market-rate apartments.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-06T18:06:12.371292+00:00"
   },
   {
    "id": "hunt-2808-palisade-ave-weehawken",
@@ -9225,7 +9442,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:05:10.407584+00:00"
+   "checked_utc": "2026-12-06T18:06:12.373855+00:00"
   },
   {
    "id": "hunt-528-undercliff-ave-edgewater",
@@ -9299,7 +9516,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:05:10.409093+00:00"
+   "checked_utc": "2026-12-06T18:06:12.375878+00:00"
   },
   {
    "id": "hunt-107-old-palisade-rd-fort-lee",
@@ -9364,7 +9581,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:05:10.410592+00:00"
+   "checked_utc": "2026-12-06T18:06:12.377870+00:00"
   },
   {
    "id": "hunt-13311343-intervale-ave-bronx",
@@ -9604,13 +9821,13 @@
      "fittable_sf": "82195",
      "fit_ratio": "1.565",
      "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 52516 SF std (66 u @795 / 77 @680) | upside: wide-street FAR +7050; UAP affordable tier +13701 | Intervale Avenue 100 ft | Intervale Avenue 100 ft | Intervale Avenue 100 ft | Intervale Avenue 100 ft | Intervale Avenue 100 ft | Intervale Avenue 100 ft | Intervale Avenue 100 ft | engine 2026-12-06"
+     "envelope_note": "governing 52516 SF std (66 u @795 / 77 @680) | upside: wide-street FAR +7050; UAP affordable tier +13701 | Intervale Avenue: 100 ft mapped (DCM snapshot) | Intervale Avenue: 100 ft mapped (DCM snapshot) | Intervale Avenue: 100 ft mapped (DCM snapshot) | Intervale Avenue: 100 ft mapped (DCM snapshot) | Intervale Avenue: 100 ft mapped (DCM snapshot) | Intervale Avenue: 100 ft mapped (DCM snapshot) | Intervale Avenue: 100 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "73eb77acbf6a",
+   "facts_hash": "316f80c39239",
    "memo": null,
-   "checked_utc": "2026-12-06T17:06:41.386173+00:00"
+   "checked_utc": "2026-12-06T18:07:43.519718+00:00"
   },
   {
    "id": "hunt-408-e-154th-st-bronx",
@@ -9876,14 +10093,37 @@
      "confidence": "medium",
      "fittable_sf": "19250",
      "fit_ratio": "1.750",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 11000 SF std (13 u @795 / 16 @680) | upside: UAP affordable tier +8500 | East 154 Street 50 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 11000 SF std (13 u @795 / 16 @680) | upside: UAP affordable tier +8500 | East 154 Street: 50 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "82df2a8e903c",
-   "memo": null,
-   "checked_utc": "2026-12-06T17:08:12.513810+00:00"
+   "facts_hash": "0109d70aa116",
+   "memo": {
+    "verdict": "A 13-unit to 23-unit residential building is achievable as-of-right, but the site is not worth pursuing at the ask because the underwriting analyst projects a negative residual land value and an unworkable 4.26 percent yield.",
+    "as_of_right": "Under ZR 23-22 for an R6 district, base residential FAR is 2.20 on a narrow street (11,000 buildable square feet, or ~13 units) or 3.00 within 100 feet of a wide street (15,000 buildable square feet, or ~17 units). Maximum interior lot coverage is 80 percent under ZR 23-362, allowing a 4,000 square foot footprint on the 5,000 square foot lot. Maximum building height is 75 feet under ZR 23-432. Parking requires 25 percent of units under ZR 25-222, but the resulting 5 to 6 spaces are fully waived under the 15-space waiver threshold.",
+    "approval_path": "The approval path is as-of-right Department of Buildings plan filing and permit issuance, which presents minimal discretionary land-use risk and standard administrative review timelines.",
+    "legal_issues": [
+     "Seller retention of the ground-floor commercial space requires complex condominium structuring or long-term leaseback agreements.",
+     "Mandatory affordability covenants and regulatory agreements apply if developing under the 3.90 UAP FAR tier.",
+     "Official street-width designation must be confirmed to legally establish whether base FAR is 2.20 or 3.00.",
+     "Confirmation that the existing two-family structure will be delivered fully vacant and free of tenancies at closing."
+    ],
+    "test_fit": "The 50 by 100 foot lot yields a 4,000 square foot building footprint after leaving a required 20-foot rear yard. The height envelope allows up to 75 feet (about 7 floors) standard, or 95 feet (about 9 floors) under UAP. Unit counts range from 13 units at 2.20 FAR to 17 units at 3.00 FAR, or 23 units at 3.90 FAR based on an 850 square foot average. Parking does not cap density because the 5 to 6 required spaces are waived. Density is capped first by the FAR limits.",
+    "value": "At the $1,500,000 ask, land cost is $115,385 per unit across 13 units ($136 per buildable square foot) or $88,235 per unit across 17 units ($100 per buildable square foot). At the $1,777,500 UAP ask across 23 units, land cost is $77,283 per unit ($91 per buildable square foot). In contrast, the underwriting analyst estimates negative maximum land values of -$1,599,692 for conventional and -$4,079,587 for affordable. Nearby land comps traded between $83 and $130 per buildable square foot.",
+    "diligence": [
+     "Verify ZoLa and DCP street-width data for East 154th Street to settle whether standard FAR is 2.20 or 3.00.",
+     "Confirm on ZoLa whether BBL 2023750009 has an active MIH designation, special district overlay, or landmark status.",
+     "Review legal terms and structure for the seller's retained commercial space.",
+     "Verify the C1-4 commercial overlay floor area and ground-floor use allowances.",
+     "Confirm vacant delivery and physical condition of the existing two-family home."
+    ],
+    "enablers": "Universal Affordability Preference (UAP) provides an as-of-right bonus to 3.90 FAR (19,500 buildable square feet and approximately 23 units) in exchange for qualifying affordable housing set-asides.",
+    "highest_and_best_use": "Multifamily rental is the highest and best use based on new-construction rental comps such as The Bronx Vibe ($2,580 studios, $2,895 1BRs, $3,300 2BRs). No condo or townhouse sales data are provided in FACTS. Feasibility depends entirely on lowering the land price, as the analyst's pro forma estimates that both market-rate and affordable rental options fail at the ask.",
+    "letter_angle": "",
+    "_model": "gemini-flash-latest"
+   },
+   "checked_utc": "2026-12-06T18:10:57.093912+00:00"
   },
   {
    "id": "hunt-757-warburton-ave-yonkers",
@@ -10101,7 +10341,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:08:12.515549+00:00"
+   "checked_utc": "2026-12-06T18:10:57.096517+00:00"
   },
   {
    "id": "hunt-143-oliver-ave-yonkers",
@@ -10282,7 +10522,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:08:12.517072+00:00"
+   "checked_utc": "2026-12-06T18:10:57.098624+00:00"
   },
   {
    "id": "hunt-127-downing-st-yonkers",
@@ -10462,7 +10702,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:08:12.518597+00:00"
+   "checked_utc": "2026-12-06T18:10:57.100746+00:00"
   },
   {
    "id": "hunt-2889-zulette-ave-bronx",
@@ -10757,17 +10997,39 @@
      "max_units_estimate": "Path 1 multifamily/townhouse: 0 - not permitted in R4A. Permitted-form envelope: footprint = lower of coverage 1425 sf (60% x 2375) and yard envelope approx 1625 sf reduced by side yards; gross = LOWER of FAR x lot 2375 sf (1.00 x 2375) and footprint x floors - FAR caps at 2375 sf. Path 2 subdivision: 0 extra lots - needs 2 x 2375 sf / 25 ft, lot is exactly one conforming lot. Path 3 second home/added: one detached two-family home = 2 units. Headline lawful max without rezoning: 2 units (avg gross 2375/2 = 1188 sf per unit arithmetic only)",
      "sources": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2053880038 https://zr.planning.nyc.gov/article-ii/chapter-3 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
      "confidence": "medium",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 2375 SF std (2 u @795 / 3 @680) | upside: UAP affordable tier +1188 | R4A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Zulette Avenue 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 2375 SF std (2 u @795 / 3 @680) | upside: UAP affordable tier +1188 | R4A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Zulette Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": [
      "Units: BOUNTY up to 5 vs Muse 2",
      "Muse reports multifamily is not permitted in this district"
     ]
    },
-   "facts_hash": "b72f80cf6d40",
-   "memo": null,
-   "checked_utc": "2026-12-06T17:09:43.652228+00:00"
+   "facts_hash": "a1c83aef7d69",
+   "memo": {
+    "verdict": "Rebuilding a two-family detached home is permitted as-of-right, but the project fails financially at the $748,000 asking price.",
+    "as_of_right": "Under R4A zoning (ZR 22-13), the 2,375 square foot lot allows only one detached single- or two-family home at 1.00 FAR (ZR 23-21), yielding up to 2,375 gross square feet and 2 units. Zero parking spaces are required for lots 25 feet wide or less existing on December 5, 2024 (ZR 25-222).",
+    "approval_path": "as-of-right",
+    "legal_issues": [
+     "R4A zoning prohibits multifamily buildings and restricts development to detached single- or two-family residences (ZR 22-13).",
+     "Qualifying for the 1.50 UAP affordable FAR requires site tests in ZR 12-10 that are not met for this 2,375 square foot lot.",
+     "Required side yards for detached structures (ZR 23-33) restrict the buildable width on a 25-foot wide lot."
+    ],
+    "test_fit": "The footprint is constrained by a 10 ft front yard (ZR 23-321), 20 ft rear yard (ZR 23-342), required side yards, and a 60% coverage cap (1,425 sq ft). Total floor area is capped at 2,375 gross sq ft, allowing 2 units averaging 1,188 sq ft. The R4A single/two-family use cap limits density first.",
+    "value": "At the $748,000 ask, land cost is $249,333 to $374,000 per unit for standard 2-to-3 unit scenarios. The underwriting muse analyst estimates maximum land value at -$110,690 (-$55,345 per unit), failing financially at ask. Nearby Bronx land comps range from $83 to $130 per buildable square foot.",
+    "diligence": [
+     "CONFLICT: Resolve unit count discrepancy where BOUNTY indicates up to 5 units while Muse and Independent Check confirm R4A permits a maximum of 2 detached units.",
+     "CONFLICT: Resolve zoning use conflict where Muse notes multifamily is not permitted while BOUNTY cites multi-unit scenarios.",
+     "Verify BBL 2053880038 zoning boundaries, MIH status, and street designation on ZoLa.",
+     "Confirm listing status, lot dimensions, and zoning details with the broker.",
+     "Check title and existing occupancy status with the owner Patrick Gerard McGillicuddy as Trustee."
+    ],
+    "enablers": "None verified as-of-right; qualifying UAP affordable FAR of 1.50 requires site tests that are not met for a 2,375 sq ft lot.",
+    "highest_and_best_use": "A two-family detached residential home maximizing the 2,375 gross square foot envelope, because R4A prohibits multifamily product and subdivision is impossible on a 25-foot wide lot. Feasibility depends entirely on negotiating a price well below asking.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-06T18:11:12.008054+00:00"
   },
   {
    "id": "hunt-1865-barnes-ave-bronx",
@@ -11036,14 +11298,14 @@
      "max_units_estimate": "Path 1 multifamily: footprint = lower of coverage 1900 sf (80% x 2375) and yard envelope 1625 sf (25 ft x 65 ft after 10 ft front + 20 ft rear yards) = 1625 sf; floors ~4 (45 ft max); gross = LOWER of FAR x lot 3563 sf (1.50 x 2375) and footprint x floors 6500 sf = 3563 sf; units = 3563 / ~680-850 sf gross per unit = ~4-5, headline ~5 (avg 713 sf at 5, arithmetic only); FAR caps. Path 2 subdivision: 0 - split lots would be ~1188 sf each, below 1700 sf other-residence minimum. Path 3 second home/added: subsumed by Path 1. Headline lawful max without rezoning: ~5 units",
      "sources": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2040530043 https://zr.planning.nyc.gov/article-ii/chapter-3 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
      "confidence": "medium",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 3563 SF std (4 u @795 / 5 @680) | upside: UAP affordable tier +1187 | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Barnes Avenue 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 3563 SF std (4 u @795 / 5 @680) | upside: UAP affordable tier +1187 | R5: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Barnes Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "596628b296ec",
+   "facts_hash": "1732711fd234",
    "memo": null,
-   "checked_utc": "2026-12-06T17:11:14.647179+00:00"
+   "checked_utc": "2026-12-06T18:12:43.108475+00:00"
   },
   {
    "id": "hunt-2819-roebling-ave-bronx",
@@ -11313,17 +11575,17 @@
      "max_units_estimate": "Path 1 multifamily/townhouse: 0 - not permitted in R4A. Permitted-form envelope: footprint = lower of coverage 1767 sf (60% x 2945) and yard envelope (31 ft width less side yards x 65 ft depth) - FAR caps gross at 2945 sf (1.00 x 2945). Path 2 subdivision: 0 extra - needs 2 x 2375 sf / 25 ft = 4750 sf / 50 ft, lot is 2945 sf / 31 ft. Path 3 second home/added: one detached two-family home = 2 units. Headline lawful max without rezoning: 2 units (avg gross 1473 sf per unit arithmetic only)",
      "sources": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2053860055 https://zr.planning.nyc.gov/article-ii/chapter-3 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
      "confidence": "medium",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 2945 SF std (3 u @795 / 4 @680) | upside: UAP affordable tier +1473 | R4A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Roebling Avenue 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 2945 SF std (3 u @795 / 4 @680) | upside: UAP affordable tier +1473 | R4A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Roebling Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": [
      "Units: BOUNTY up to 6 vs Muse 2",
      "Muse reports multifamily is not permitted in this district"
     ]
    },
-   "facts_hash": "61682a345619",
+   "facts_hash": "292fc38c4ee8",
    "memo": null,
-   "checked_utc": "2026-12-06T17:12:45.767798+00:00"
+   "checked_utc": "2026-12-06T18:14:14.897542+00:00"
   },
   {
    "id": "hunt-127-park-ave-yonkers",
@@ -11502,7 +11764,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:12:45.769597+00:00"
+   "checked_utc": "2026-12-06T18:14:14.899931+00:00"
   },
   {
    "id": "hunt-526-n-terrace-ave-mount-vernon",
@@ -11606,7 +11868,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:12:45.771139+00:00"
+   "checked_utc": "2026-12-06T18:14:14.902026+00:00"
   },
   {
    "id": "hunt-32-terrace-ave-ossining",
@@ -11675,7 +11937,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:12:45.772620+00:00"
+   "checked_utc": "2026-12-06T18:14:14.904046+00:00"
   },
   {
    "id": "hunt-187-old-mamaroneck-rd-white-plains",
@@ -11865,7 +12127,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:12:45.774165+00:00"
+   "checked_utc": "2026-12-06T18:14:14.906104+00:00"
   },
   {
    "id": "hunt-13471351-intervale-ave-3lot-package-1347-1349-1351-bronx",
@@ -12121,15 +12383,15 @@
      "fittable_sf": "40055",
      "fit_ratio": "1.605",
      "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 24962 SF std (31 u @795 / 36 @680) | upside: wide-street FAR +2960; UAP affordable tier +7082 | Intervale Avenue 100 ft | Intervale Avenue 100 ft | Intervale Avenue 100 ft | engine 2026-12-06"
+     "envelope_note": "governing 24962 SF std (31 u @795 / 36 @680) | upside: wide-street FAR +2960; UAP affordable tier +7082 | Intervale Avenue: 100 ft mapped (DCM snapshot) | Intervale Avenue: 100 ft mapped (DCM snapshot) | Intervale Avenue: 100 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": [
      "Units: BOUNTY up to 121 vs Muse 40"
     ]
    },
-   "facts_hash": "d3e14fda3190",
+   "facts_hash": "d95c89dbc931",
    "memo": null,
-   "checked_utc": "2026-12-06T17:14:16.864579+00:00"
+   "checked_utc": "2026-12-06T18:15:48.666201+00:00"
   },
   {
    "id": "hunt-1720-boone-ave-bronx",
@@ -12440,14 +12702,14 @@
      "confidence": "high",
      "fittable_sf": "102966",
      "fit_ratio": "1.949",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 52836 SF std (66 u @795 / 77 @680) | upside: UAP affordable tier +13341 | Boone Avenue 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 52836 SF std (66 u @795 / 77 @680) | upside: UAP affordable tier +13341 | Boone Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "db5a8c114176",
+   "facts_hash": "3fe5d2e52f1e",
    "memo": null,
-   "checked_utc": "2026-12-06T17:15:48.011461+00:00"
+   "checked_utc": "2026-12-06T18:17:19.853603+00:00"
   },
   {
    "id": "hunt-4638-white-plains-rd-bronx",
@@ -12689,14 +12951,14 @@
      "confidence": "medium",
      "fittable_sf": "32721",
      "fit_ratio": "1.600",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 20448 SF std (25 u @795 / 30 @680) | upside: MIH / UAP affordable tier +4125 | White Plains Road 100 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 20448 SF std (25 u @795 / 30 @680) | upside: MIH / UAP affordable tier +4125 | White Plains Road: 100 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "dcfbea71710a",
+   "facts_hash": "2bef9623578a",
    "memo": null,
-   "checked_utc": "2026-12-06T17:17:19.121811+00:00"
+   "checked_utc": "2026-12-06T18:20:35.835577+00:00"
   },
   {
    "id": "hunt-675-east-223rd-st-bronx",
@@ -12938,14 +13200,14 @@
      "confidence": "medium",
      "fittable_sf": "31383",
      "fit_ratio": "1.831",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 17139 SF std (21 u @795 / 25 @680) | upside: UAP affordable tier +5142 | East 223 Street 50 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 17139 SF std (21 u @795 / 25 @680) | upside: UAP affordable tier +5142 | East 223 Street: 50 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "b956239afb32",
+   "facts_hash": "8b0d9669f2c0",
    "memo": null,
-   "checked_utc": "2026-12-06T17:18:50.248313+00:00"
+   "checked_utc": "2026-12-06T18:22:07.016134+00:00"
   },
   {
    "id": "hunt-2769-reservoir-ave-bronx",
@@ -13245,13 +13507,13 @@
      "fittable_sf": "23126",
      "fit_ratio": "1.954",
      "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 11837 SF std (14 u @795 / 17 @680) | upside: wide-street FAR +2425; UAP affordable tier +4847 | Reservoir Avenue 100 ft | engine 2026-12-06"
+     "envelope_note": "governing 11837 SF std (14 u @795 / 17 @680) | upside: wide-street FAR +2425; UAP affordable tier +4847 | Reservoir Avenue: 100 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "484c44bf0344",
+   "facts_hash": "1e8a854a7a2a",
    "memo": null,
-   "checked_utc": "2026-12-06T17:20:21.290161+00:00"
+   "checked_utc": "2026-12-06T18:23:38.205807+00:00"
   },
   {
    "id": "hunt-742-east-214th-st-bronx",
@@ -13493,14 +13755,14 @@
      "confidence": "medium",
      "fittable_sf": "13625",
      "fit_ratio": "1.363",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 10000 SF std (12 u @795 / 14 @680) | upside: UAP affordable tier +2525 | East 214 Street 50 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 10000 SF std (12 u @795 / 14 @680) | upside: UAP affordable tier +2525 | East 214 Street: 50 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "3c09bc498159",
+   "facts_hash": "1c63aa670884",
    "memo": null,
-   "checked_utc": "2026-12-06T17:21:52.367394+00:00"
+   "checked_utc": "2026-12-06T18:25:09.388283+00:00"
   },
   {
    "id": "hunt-east-tremont-bronx-development-site-25x145-lot-r71-east-trem",
@@ -13764,7 +14026,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:21:53.018186+00:00"
+   "checked_utc": "2026-12-06T18:25:09.960324+00:00"
   },
   {
    "id": "hunt-4352-wilder-ave-bronx",
@@ -14004,14 +14266,14 @@
      "max_units_estimate": "Path 1 multifamily: not permitted in R4A - 0 units. Path 2 subdivision: two conforming detached lots need 2 x 2850 sf = 5700 sf and 2 x 30 ft = 60 ft frontage; the lot has 4952 sf and 50.83 ft - FAILS both, yields 1 lot. Path 3 second home/two-family: one detached two-family residence as of right = 2 units; FAR envelope = 4952 x 0.9 = 4457 sf, which supports the building size, but the use rule, not FAR, caps the count. Headline lawful max: 2 units",
      "sources": "https://zola.planning.nyc.gov/lot/2/05059/0025 https://nyc.gov/assets/planning/downloads/pdf/zoning/zoning-districts-guide/residence-districts/r4-regulations.pdf https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "medium",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 4952 SF std (6 u @795 / 7 @680) | upside: UAP affordable tier +2476 | R4A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Wilder Avenue 60 ft | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 4952 SF std (6 u @795 / 7 @680) | upside: UAP affordable tier +2476 | R4A: envelope geometry for R1-R5 (ZR \u00a723-42) not modelled in Phase 1 | Wilder Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "db750c68d33a",
+   "facts_hash": "9f89f59a73a0",
    "memo": null,
-   "checked_utc": "2026-12-06T17:23:24.051959+00:00"
+   "checked_utc": "2026-12-06T18:26:41.046027+00:00"
   },
   {
    "id": "hunt-860-868-870-east-147th-st-bronx",
@@ -14275,16 +14537,16 @@
      "max_units_estimate": "Multifamily redevelopment: footprint = 12270 x 100% corner coverage (ZR 23-362) = 12270 sf; floors from 125 ft height approx 11; gross = LOWER of FAR 5.0 x 12270 = 61350 sf and footprint x floors 12270 x 11 = 134970 sf, so FAR caps at 61350 sf = ~77 units (61350 / 77 = ~797 sf gross per unit as arithmetic only). With MIH (as of right in exchange for the mandatory MIH set-aside, FAR 6.0): 6.0 x 12270 = 73620 sf = ~92 units (~800 sf gross per unit arithmetic). Parking at 50% = ~46 spaces for 92 units; parking must be accommodated on site but does not cap the count on the code text retrieved. Subdivision: splitting the assemblage back into separate zoning lots yields less, not more - no added yield counted. Second-home/added-unit path: subsumed by the multifamily path. Headline lawful max: ~92 units with MIH (~77 at base FAR)",
      "sources": "https://zola.planning.nyc.gov/l/lot/2/02600/0096 https://zola.planning.nyc.gov/l/lot/2/02600/0099 https://zola.planning.nyc.gov/l/lot/2/02600/0100 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2026000096 https://www1.nyc.gov/assets/planning/download/pdf/zoning/districts-tools/r7x.pdf https://a860-gpp.nyc.gov/downloads/t148fh606?locale=en",
      "confidence": "medium",
-     "fittable_sf": "139374",
-     "fit_ratio": "2.272",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 61350 SF std (77 u @795 / 90 @680) | upside: MIH / UAP affordable tier +12270 | East 147 Street 50 ft | East 147 Street 50 ft | East 147 Street 50 ft | engine 2026-12-06"
+     "fittable_sf": "137946",
+     "fit_ratio": "2.249",
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 61350 SF std (77 u @795 / 90 @680) | upside: MIH / UAP affordable tier +12270 | East 147 Street: 50 ft mapped (DCM snapshot) | East 147 Street: 50 ft mapped (DCM snapshot) | East 147 Street: 50 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "46a69e3b56be",
+   "facts_hash": "43737651fac7",
    "memo": null,
-   "checked_utc": "2026-12-06T17:24:55.198513+00:00"
+   "checked_utc": "2026-12-06T18:28:12.350281+00:00"
   },
   {
    "id": "hunt-1611-mahan-ave-bronx",
@@ -14555,13 +14817,17 @@
      "enablers": "12+ units: yes - with qualifying affordable housing (~14 units); standard tier caps at ~10 because FAR 3.44 on a 2500 sf lot; winning path: multifamily redevelopment as of right in R7-1; market-rate: no affordability mandate applies on the standard path - conventional product is ~10 units at FAR 3.44; Bronx new-build market context (market.csv, labeled market data): The Bronx Vibe (2024) asking $2580 studio / $2895 1BR / $3300 2BR rental; affordable upside: UAP is as-of-right in R6-R10 outside MIH areas and adds 20% floor area (to ~11 units) with the extra floor area permanently affordable at avg <=60% AMI, and a qualifying affordable project under an HPD/HDC regulatory agreement reaches FAR 5.01 (~14 units) - program family NYC HPD/HDC, NY HCR, federal LIHTC, 485-x tax exemption; FRESH Zone applies; rezoning unlikely - no evidence found: R7-1 is already a medium-density district and City of Yes (adopted Dec 5, 2024) just raised R7-1 bulk citywide, and no pending site-specific rezoning was found; deal type: either - market-rate works at the standard tier, affordable-program candidate at the UAP/qualifying tiers",
      "max_units_estimate": "Path 1 multifamily: footprint = lower of coverage 2000 sf (80% x 2500) and setback envelope 1750 sf (25 ft width x 70 ft depth after 30 ft rear yard, no front/side yards) = 1750 sf; floors ~7 standard (75 ft) / ~10 qualifying (105 ft); gross = LOWER of FAR x lot and footprint x floors - FAR caps in every tier: standard 8600 sf (3.44 x 2500) / ~900 sf gross per unit arithmetic = ~10 units; with UAP: 10320 sf (4.13 x 2500) = ~11 units; with qualifying affordable housing: 12525 sf (5.01 x 2500) = ~14 units - FAR, not height, coverage or parking, is the binding cap. Path 2 subdivision: width and area cap subdivision at 1 zoning lot (2500/1700 and 25/18 both = 1) and 1 detached one/two-family home (2500/2375 and 25/25 both = 1) - no gain over Path 1. Path 3 second home/added unit: 0 standalone - added units come only via the Path 1 FAR envelope on an R7 multifamily zoning lot. Headline lawful max without rezoning: ~14 units (qualifying affordable tier); ~11 with UAP; ~10 standard market-rate",
      "sources": "https://zr.planning.nyc.gov/article-II/chapter-3 https://zr.planning.nyc.gov/index.php/article-ii/chapter-5/25-222 https://zola.planning.nyc.gov/lot/2/4172/23 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2041720023 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query https://a810-bisweb.nyc.gov/bisweb/PropertyProfileOverviewServlet?requestid=1&bin=2046159",
-     "confidence": "high"
+     "confidence": "high",
+     "fittable_sf": "11875",
+     "fit_ratio": "1.381",
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 8600 SF std (10 u @795 / 12 @680) | upside: UAP affordable tier +3925 | Mahan Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "83b32d5e6fa6",
+   "facts_hash": "ae500be292c5",
    "memo": null,
-   "checked_utc": "2026-12-06T17:26:26.640948+00:00"
+   "checked_utc": "2026-12-06T18:29:43.668500+00:00"
   },
   {
    "id": "yon-1.-445-10",
@@ -14795,7 +15061,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:26:35.587752+00:00"
+   "checked_utc": "2026-12-06T18:29:50.276603+00:00"
   },
   {
    "id": "yon-1.-176-29",
@@ -15029,7 +15295,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:26:45.772069+00:00"
+   "checked_utc": "2026-12-06T18:29:56.411050+00:00"
   },
   {
    "id": "yon-1.-211-66",
@@ -15263,7 +15529,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-06T17:26:58.368891+00:00"
+   "checked_utc": "2026-12-06T18:30:03.714589+00:00"
   },
   {
    "id": "yon-4.-4652-56",
@@ -15458,9 +15724,30 @@
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "450cc3693426",
-   "memo": null,
-   "checked_utc": "2026-12-06T17:29:04.357068+00:00"
+   "facts_hash": "3bf6e262e576",
+   "memo": {
+    "verdict": "The site realistically supports only one single-family home as-of-right, or two homes with lot-width variances, and it is not worth pursuing at the $745,000 ask because the underwriting analyst estimates a negative land value.",
+    "as_of_right": "Zoning district S-75 permits only single-family detached dwellings under Table 43-3. The 22,018 sf parcel exceeds the 7,500 sf minimum lot size to mathematically fit two lots (22,018 / 7,500 = 2.93). However, Table 43-3 mandates a minimum lot width of 75 ft per lot, requiring 150 ft total, while this parcel has only approximately 83 to 85 ft of frontage. Without variances, the as-of-right yield is exactly 1 single-family home. Standards include a 0.60 base FAR, 35% lot coverage, a 35 ft or 2.5-story height limit, and 2 parking spaces per unit under Table 43-4.",
+    "approval_path": "One single-family home on the existing lot is as-of-right via standard building permits with low risk and short timing. A two-lot subdivision requires Planning Board subdivision approval and Zoning Board of Appeals area variances for frontage and lot width, creating discretionary approval risk and a longer timeline.",
+    "legal_issues": [
+     "Frontage deficit: Table 43-3 requires 75 ft lot width per lot, so two lots require 150 ft, but the property has only about 83 to 85 ft of frontage.",
+     "Discretionary relief risk: Achieving a second building lot requires area variances from the Zoning Board of Appeals as well as Planning Board subdivision approval.",
+     "Use limitation: Multifamily and townhouse uses are strictly prohibited in the S-75 zoning district."
+    ],
+    "test_fit": "The building envelope permits 35% lot coverage, a 35 ft or 2.5-story height limit, and setbacks of 25 ft front, 25 ft rear, 11 ft one side, and 23 ft both sides. Likely unit count is 1 single-family home as-of-right, or 2 single-family homes if a subdivision is approved. Parking requires 2 spaces per dwelling unit. Density is limited first by the single-family use restriction and the 75 ft lot width rule.",
+    "value": "At the $745,000 ask, land cost is $745,000 for a 1-home scenario or $372,500 per buildable unit across a 2-lot scenario. The underwriting analyst estimates supportable land value at -$1,087,231 (-$543,615 per unit) with a 2.88% yield on cost at zero land value, showing the ask is severely overpriced.",
+    "diligence": [
+     "Obtain an official property survey to verify exact Cresthill Road frontage and lot width at the building line.",
+     "Inspect the City of Yonkers tax map for parcel 4.-4652-56 to check official frontage annotations.",
+     "Confirm with the Yonkers Planning Department and ZBA whether area variances for an 83-foot frontage two-lot split have any viable precedent.",
+     "Order a title search to ensure there are no private deed restrictions, covenants, or utility easements limiting subdivision."
+    ],
+    "enablers": "Area variances from the Zoning Board of Appeals for lot width and street frontage are the only path identified in FACTS to enable a two-lot subdivision.",
+    "highest_and_best_use": "not enough data",
+    "letter_angle": "",
+    "_model": "gemini-flash-latest"
+   },
+   "checked_utc": "2026-12-06T18:32:13.303816+00:00"
   },
   {
    "id": "yon-4.-4651-86",
@@ -15655,30 +15942,9 @@
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "5f323ad22862",
-   "memo": {
-    "verdict": "The site allows a 2-lot single-family subdivision as-of-right, but at an asking price of $1,190,000 ($595,000 per buildable lot) with a steep 50-foot grade change, it is not worth pursuing at the ask.",
-    "as_of_right": "Under Yonkers Code Table 43-3 for the S-75 Single-Family district, single-family detached homes require a minimum lot area of 7,500 sq ft and minimum street width of 75 ft. The 17,096 sq ft lot with 167 ft of frontage allows 2 conforming lots (17,096 / 7,500 = 2 lots; 167 / 75 = 2 lots). Development is subject to a 0.60 base FAR, 35% max lot coverage, 2.5 stories / 35 ft max height, and 2 parking spaces per unit per Table 43-4.",
-    "approval_path": "As-of-right subdivision subject to Planning Board subdivision approval to create 2 conforming single-family lots. This path carries standard processing time and low entitlement risk since single-family homes are permitted by right.",
-    "legal_issues": [
-     "Planning Board subdivision approval is required to divide the single parcel into two conforming lots.",
-     "Exact street frontage width must be confirmed via official tax map annotation or boundary survey.",
-     "A steep 50-foot grade change presents civil engineering, construction, and site plan challenges."
-    ],
-    "test_fit": "Each subdivided lot (~8,548 sq ft) supports a maximum footprint of 2,992 sq ft under 35% lot coverage and up to ~5,129 gross sq ft across 2.5 stories under the 0.60 base FAR. Required parking is 2 spaces per home (4 spaces total across both lots). Single-family use rules and minimum lot size/width limit density first, not parking or FAR.",
-    "value": "Land cost is $595,000 per buildable lot at the $1,190,000 ask across 2 allowable lots. The underwriting muse analyst estimates a maximum supportable land value of -$1,087,231 ($0 offer price) based on a 2-unit rental hold model yielding 2.88% on cost.",
-    "diligence": [
-     "Obtain an official property boundary survey to confirm exact frontage width and lot dimensions.",
-     "Perform a topographical survey and engineering evaluation to address the 50-foot grade change.",
-     "Gather single-family home sales comps in the S-75 district to evaluate for-sale exit pricing.",
-     "Verify municipal utility connections and driveway access for two separate single-family lots."
-    ],
-    "enablers": "Subdivision of 1 lot into 2 conforming lots under standard S-75 zoning rules.",
-    "highest_and_best_use": "Not enough data. FACTS include local multifamily rental market data but lack single-family home sale prices or land comps needed to underwrite a for-sale single-family exit.",
-    "letter_angle": "",
-    "_model": "gemini-3.6-flash"
-   },
-   "checked_utc": "2026-12-06T17:29:15.385573+00:00"
+   "facts_hash": "d9dcfa1a7580",
+   "memo": null,
+   "checked_utc": "2026-12-06T18:35:13.070108+00:00"
   },
   {
    "id": "nyc-4004110018",
@@ -15802,7 +16068,7 @@
     "letter_angle": "Approach the off-market owner directly to assess interest in a potential sale or joint-venture development.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:29:15.668499+00:00"
+   "checked_utc": "2026-12-06T18:35:13.286607+00:00"
   },
   {
    "id": "nyc-2023490080",
@@ -16084,16 +16350,16 @@
      "max_units_estimate": "Path 1 multifamily/mixed-use redevelopment: footprint = 9470 sf (80% x 11837; corner portions could reach 100%); floors approx 11 standard (125 ft) / approx 13 qualifying (145 ft); gross = LOWER of FAR x lot and footprint x floors - FAR caps: standard 71259 sf (6.02 x 11837) / ~900 sf gross per unit arithmetic = ~79 units; with qualifying affordable housing: 85226 sf (7.20 x 11837) = ~94 units - FAR, not height, coverage or parking, is the binding cap. Path 2 subdivision: min lot 1700 sf / 18 ft allows up to 6 zoning lots by area (11837/1700=6) and 11 by width (214.38/18=11), area caps at 6 - aggregate FAR unchanged, so no unit gain over Path 1. Path 3 second home/added unit: 0 standalone - ADU provisions do not add a separate dwelling on an R8 multifamily zoning lot; added units come only via Path 1. Headline lawful max without rezoning: ~94 units (qualifying affordable tier); ~79 standard market-rate",
      "sources": "https://zr.planning.nyc.gov/index.php/node/88 https://zr.planning.nyc.gov/node/18085 https://zr.planning.nyc.gov/index.php/node/22764 https://zr.planning.nyc.gov/sites/default/files/article/144/chapters/Chapter%203.pdf https://zoningresolution.planning.nyc.gov/print/pdf/node/17540 https://www.nyc.gov/assets/hpd/downloads/pdfs/services/UAP-FACT-SHEET-2025.pdf https://zola.planning.nyc.gov https://zola.planning.nyc.gov/l/lot/2/2349/80 https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=2023490080 https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
      "confidence": "high",
-     "fittable_sf": "131190",
-     "fit_ratio": "1.841",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 71259 SF std (89 u @795 / 104 @680) | upside: UAP affordable tier +13967 | Gerard Avenue 60 ft | engine 2026-12-06"
+     "fittable_sf": "130587",
+     "fit_ratio": "1.833",
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 71259 SF std (89 u @795 / 104 @680) | upside: UAP affordable tier +13967 | Gerard Avenue: 60 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "450132ee7846",
+   "facts_hash": "b6a65e3de54a",
    "memo": null,
-   "checked_utc": "2026-12-06T17:30:46.257911+00:00"
+   "checked_utc": "2026-12-06T18:36:44.020463+00:00"
   },
   {
    "id": "nyc-4003810005",
@@ -16224,7 +16490,7 @@
     "letter_angle": "Approach the off-market owner to inquire about acquiring the vacant parcel for as-of-right residential redevelopment subject to environmental diligence.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:30:46.566314+00:00"
+   "checked_utc": "2026-12-06T18:36:44.214165+00:00"
   },
   {
    "id": "nyc-2023200066",
@@ -16506,16 +16772,16 @@
      "max_units_estimate": "Path 1 multifamily/mixed-use redevelopment: footprint = 8250 sf (rear-yard envelope 150 ft x 55 ft after the 20 ft rear yard, ZR 23-342, below the 80% coverage footprint of 9200 sf; reaudit 2026-11-22 second-pass correction, was 9200 sf); floors approx 11 standard (125 ft) / approx 13 qualifying (145 ft); gross = LOWER of FAR x lot and footprint x floors - FAR caps: standard 57500 sf (5.00 x 11500) / ~900 sf gross per unit arithmetic = ~63 units; with qualifying affordable housing: 69000 sf (6.00 x 11500) = ~76 units - FAR, not height, coverage or parking, is the binding cap. Path 2 subdivision: min lot 1700 sf / 18 ft allows up to 6 zoning lots by area (11500/1700=6) and 8 by width (150/18=8), area caps at 6 - aggregate FAR unchanged, so no unit gain over Path 1. Path 3 second home/added unit: 0 standalone - ADU provisions do not add a separate dwelling on an R7 multifamily zoning lot; added units come only via Path 1. Headline lawful max without rezoning: ~76 units (qualifying affordable tier); ~63 standard market-rate",
      "sources": "https://zr.planning.nyc.gov/index.php/node/88 https://zr.planning.nyc.gov/node/18085 https://zr.planning.nyc.gov/index.php/node/22764 https://zr.planning.nyc.gov/sites/default/files/article/144/chapters/Chapter%203.pdf https://zoningresolution.planning.nyc.gov/print/pdf/node/17540 https://www.nyc.gov/assets/hpd/downloads/pdfs/services/UAP-FACT-SHEET-2025.pdf https://zola.planning.nyc.gov",
      "confidence": "high",
-     "fittable_sf": "131499",
-     "fit_ratio": "2.287",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 57500 SF std (72 u @795 / 84 @680) | upside: UAP affordable tier +11500 | East 138 Street 150 ft | engine 2026-12-06"
+     "fittable_sf": "130500",
+     "fit_ratio": "2.270",
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 57500 SF std (72 u @795 / 84 @680) | upside: UAP affordable tier +11500 | East 138 Street: 100 ft mapped (DCM snapshot) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "ac34b7e5297b",
+   "facts_hash": "9272433e7852",
    "memo": null,
-   "checked_utc": "2026-12-06T17:32:17.207895+00:00"
+   "checked_utc": "2026-12-06T18:38:14.942105+00:00"
   },
   {
    "id": "nyc-2030550047",
@@ -16799,14 +17065,14 @@
      "confidence": "high",
      "fittable_sf": "86480",
      "fit_ratio": "1.600",
-     "fit_verdict": "UPSIDE FOUND",
-     "envelope_note": "governing 54048 SF std (67 u @795 / 79 @680) | upside: UAP affordable tier +13647 | street width not found, narrow assumed | engine 2026-12-06"
+     "fit_verdict": "FITS",
+     "envelope_note": "governing 54048 SF std (67 u @795 / 79 @680) | upside: UAP affordable tier +13647 | street width not in snapshot: narrow assumed (conservative) | snapshot MapPLUTO 26v3 / extracted 2026-12-06"
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "a3289b0ddba2",
+   "facts_hash": "7f66cf33e0d2",
    "memo": null,
-   "checked_utc": "2026-12-06T17:33:49.911625+00:00"
+   "checked_utc": "2026-12-06T18:39:45.785554+00:00"
   },
   {
    "id": "nyc-3025650060",
@@ -16931,7 +17197,7 @@
     "letter_angle": "Approach owner Seventy West Realty LLC directly to explore an off-market acquisition or partnership around the MX-8 zoning potential.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-06T17:33:50.179443+00:00"
+   "checked_utc": "2026-12-06T18:39:45.966615+00:00"
   }
  ],
  "method": "BOUNTY feasibility memos: land-use attorney + architect review for every listed site\nand the strongest off-market targets.\n\nTwo layers, kept separate on purpose:\n  1. FACTS AND MATH (deterministic): parcel data from the official GIS (NYC MapPLUTO,\n     Westchester County parcels), street frontage measured edge by edge, the zoning\n     district's floor area (NYC ZR 23-22 standard and UAP), verified municipal rules\n     (Yonkers Table 43-3 / 43-4: FAR, lot area per unit, coverage, parking), approvals\n     with their public sources (bounty/data/feasibility_sites.json).\n  2. MEMO (Gemini, free tier, no web access): writes the attorney/architect memo from\n     those facts only. It may not add approvals, dates, numbers or programs that are not\n     in the facts; anything missing is listed as a diligence item.\n\nOutput: bounty/data/feasibility.json"
