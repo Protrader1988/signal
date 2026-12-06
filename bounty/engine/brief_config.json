@@ -1,24 +1,31 @@
 {
-  "_about": "Uniform assumptions for the BOUNTY decision brief (Job 8). Every brief prints these. Change them here, never inside a brief.",
+  "_about": "BOUNTY decision brief (Job 8, amended 2026-12-06). Underwriting conventions from Muse's Dec 4 planning-band re-run memo, as restated in the Job 8 amendment. Per-unit and deal-specific: rents and unit counts come from bounty/inbox/deal_inputs.csv, never a uniform $/BSF NOI.",
   "screen_line_psf": 120,
   "screen_line_with_approvals_psf": 125,
-  "noi_per_bsf": 19.75,
+  "vacancy": 0.05,
+  "opex_per_unit": 6500,
+  "taxes_per_unit_base": 2400,
+  "taxes_per_unit_stacked": 500,
+  "stacked_note": "stacked = 485-x abated taxes; the refinance is sized on stacked value",
   "exit_cap": 0.0625,
-  "soft_and_financing_per_bsf": 26,
-  "soft_includes_construction_financing": true,
-  "construction_loan": { "max_ltv_of_stabilized_value": 0.70, "max_ltc_of_total_uses": 0.85, "rate": 0.0875, "points": 0.0125, "interest_reserve": "inside the loan (and inside the $26/BSF soft-and-financing budget)" },
-  "refi": { "ltv_of_value": 0.70, "perm_rate": 0.0675, "amort_years": 30 },
+  "soft_pct_of_hard": 0.08,
+  "closing_pct_of_price": 0.03,
+  "carry_pct_of_hard": 0.005,
+  "construction_loan": { "max_ltv_of_base_value": 0.70, "max_ltc_of_total_uses": 0.85, "rate": 0.0875, "origination": 0.0125, "build_months": 14, "avg_drawn": 0.55, "interest_reserve": "inside the loan" },
+  "refi": { "ltv_of_stacked_value": 0.70, "perm_rate": 0.0675, "amort_years": 30, "dscr": 1.20 },
+  "route2": { "max_equity_pct_of_uses": 0.30, "min_cash_on_cash": 0.03, "price_step": 5000 },
   "hard_cost_run_psf": [200, 225],
   "ladder_psf": [175, 200, 225, 250, 300],
   "working_recycle_breakeven_psf": 200,
   "strong_recycle_breakeven_psf": 225,
   "cash_terms_max_price": 2000000,
   "lanes": {
-    "SOLO": "bank / private loan only: under 40 planning units and a construction loan under the oversized threshold",
-    "MICHAEL": "Bronx deep-affordable, 40-100 planning units",
-    "JOHN": "100+ planning units, non-Bronx agency deals, or an oversized market-rate construction loan",
-    "oversized_construction_loan": 20000000
+    "rule": "route and geography first, then size (proposed by Muse 2026-12-06, pending Nikko's sign-off)",
+    "MICHAEL": "deep-subsidy (B2) in the Bronx at 40-100 units",
+    "JOHN": "B2 outside the Bronx, any deal at 100+ units, or an oversized market-rate loan",
+    "SOLO": "everything else (including Bronx light-affordable B1 holds above 40 units)",
+    "oversized_loan_flag": 20000000
   },
-  "offer_ladder": "walk = the lower of the $120/BSF screen ceiling and the land price at which the recycle break-even is $200/SF; settle = land price at which the recycle break-even is $225/SF (capped at walk); open = 85% of settle",
-  "areas": "economics run on the governing standard-tier buildable SF (the planning band); units at 795 SF gross planning and 680 SF legal maximum"
+  "offer_ladder": "settle = price at which the recycle break-even is $225/SF; walk = price at which it is $200/SF (never above it); open = 85% of settle; the whole ladder is capped at the $120/BSF screen ceiling",
+  "gsf_basis": "hard, soft and carry are on the standard governing buildable SF"
 }

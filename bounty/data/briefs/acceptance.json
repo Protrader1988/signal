@@ -1,8 +1,8 @@
 {
- "run_utc": "2026-12-06T20:06:20.236Z",
+ "run_utc": "2026-12-06T21:42:24.909Z",
  "pass": false,
  "failed": [
-  "4. Poplar recycle break-even just above $175 (±$3)"
+  "4. calibration: Poplar / Belmont / Morris benchmarks"
  ],
  "results": [
   {
@@ -49,15 +49,15 @@
   },
   {
    "id": 4,
-   "name": "Poplar recycle break-even just above $175 (±$3)",
+   "name": "calibration: Poplar / Belmont / Morris benchmarks",
    "ok": false,
-   "detail": "engine $141.2/SF on 7500 BSF at $405,000 land; at $175: uses $1,912,500 vs refi $1,659,000 (-253,500); max possible under these inputs at zero land: $195.20/SF"
+   "detail": "PENDING: deal_inputs.csv has no rent for 2411 Poplar (BBL 2040620023); benchmarks cannot run until Muse supplies the Dec 4 memo inputs"
   },
   {
    "id": 5,
    "name": "cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker",
    "ok": true,
-   "detail": "HOLD · break-even $148.76"
+   "detail": "NO RECOMMENDATION · break-even MISSING (rent input)"
   },
   {
    "id": 6,

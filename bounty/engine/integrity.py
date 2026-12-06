@@ -195,19 +195,45 @@ def main():
                     add("church", fn, f"church-owned or religious-use lot (owner {R.pluto.get(b, {}).get('OwnerName')}, class {R.pluto.get(b, {}).get('BldgClass')}) filed as a target: CHURCH-HELD",
                         row=ln, bbl=b, address=r.get("address", ""), fix="hold out of targets unless buildability AND availability are verified in church_cleared.csv")
 
-    # ---------- Decision Board diff
-    if "decision_board.csv" in files:
-        for ln, r, _ in files["decision_board.csv"][1]:
-            b = r.get("bbl") or (R.resolve(r.get("address", "")) or {}).get("bbl", "")
-            st = (r.get("status") or "").upper()
-            lst = (ledger.get(b, {}).get("status") or "").upper()
-            if b and lst and st and st != lst:
-                add("board", "decision_board.csv", f"board says {st}, ledger says {lst}", row=ln, bbl=b, address=r.get("address", ""), fix="reconcile in the Space")
-            if b and not index.get(b) and not lst:
-                add("board", "decision_board.csv", "board row has no matching CSV row", row=ln, bbl=b, address=r.get("address", ""), fix="add it to the CSVs or drop it from the board")
+    # ---------- Decision Board diff (bounty/inbox/board_export.csv, Muse's export of the board)
+    bpath = os.path.join(INBOX, "board_export.csv")
+    if os.path.exists(bpath):
+        def board_state(t):
+            t = (t or "").lower()
+            if re.search(r"\bconflicted\b", t): return "CONFLICTED"
+            if "not sold" in t or "live candidate" in t: return "NOT SOLD"
+            if "under contract" in t: return "UNDER CONTRACT"
+            if re.search(r"\bkilled\b|self-develop", t): return "KILLED"
+            if re.search(r"\bsold\b", t): return "SOLD"
+            return ""
+        n_bx = n_res = 0
+        for ln, r, _ in read_rows(bpath)[1]:
+            if "bronx" not in (r.get("town") or "").lower(): continue
+            n_bx += 1
+            addr = r.get("address") or ""
+            parts = []
+            for x in re.split(r";|,| and | \+ | & ", addr):
+                m = re.match(r"\s*(\d[\d-]*\s+(?:[EWNS]\.?\s+)?[A-Za-z0-9. ]+?\b(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Pl|Place|Pkwy|Parkway|Ter|Terrace|Concourse|Expy|Ct))\b", x)
+                if m: parts.append(m.group(1))
+            hits = [R.resolve(x) for x in parts]
+            bbls = [h["bbl"] for h in hits if h and h["method"] in ("exact", "dof-range")]
+            if not bbls and not re.match(r"\s*\d", addr): continue          # findings, scripts and channel rows carry no lot
+            if not bbls:
+                add("board", "board_export.csv", "board row does not resolve to a Bronx BBL (exact or DOF-range address match)", row=ln, address=addr, fix="add the BBL to the board row")
+                continue
+            n_res += 1
+            bst = board_state(" ".join([r.get("kind", ""), r.get("status", ""), r.get("verdict", "")]))
+            for b in bbls:
+                lst = (ledger.get(b, {}).get("status") or "").upper()
+                if bst and lst and bst != lst and not (bst == "NOT SOLD" and lst in ("NOT SOLD", "ACTIVE")):
+                    add("board", "board_export.csv", f"board reads {bst}, status.csv reads {lst}", row=ln, bbl=b, address=addr, fix="reconcile in the Space")
+                elif bst in ("SOLD", "KILLED", "UNDER CONTRACT", "CONFLICTED") and not lst:
+                    add("board", "board_export.csv", f"board reads {bst}; status.csv has no row for this BBL", row=ln, bbl=b, address=addr, fix="add the status to status.csv with its evidence")
+                elif lst in ("SOLD", "KILLED", "UNDER CONTRACT", "CONFLICTED") and not bst:
+                    add("board", "board_export.csv", f"status.csv reads {lst}; the board row does not say so", row=ln, bbl=b, address=addr, fix="update the board row")
+        print(f"board export: {n_bx} Bronx rows, {n_res} resolved to BBLs")
     else:
-        add("board", "decision_board.csv", "Decision Board export not in the repo, so the board-vs-CSV diff cannot run",
-            fix="commit bounty/inbox/decision_board.csv (columns: bbl,address,status,updated) from the Space")
+        add("board", "board_export.csv", "board export not in the repo, so the board-vs-files diff cannot run", fix="commit bounty/inbox/board_export.csv")
 
     # ---------- snapshot freshness
     cad = {"pluto": None, "ztld": 30, "dob": 7, "acris_master": 7, "fema_zones": 30, "dof": 30, "zoning_districts": 30, "context": None}
