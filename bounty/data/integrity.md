@@ -1,7 +1,7 @@
-# BOUNTY integrity — 2026-12-06T17:30:43Z
+# BOUNTY integrity — 2026-12-06T17:41:40Z
 
 **CONFLICTS**: 13 named conflicts
-ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17:07:21Z.
+ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17:30:46Z.
 
 ## board (1)
 - **decision_board.csv**: Decision Board export not in the repo, so the board-vs-CSV diff cannot run → commit bounty/inbox/decision_board.csv (columns: bbl,address,status,updated) from the Space
