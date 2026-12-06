@@ -19,8 +19,8 @@ bx-1901-harrison facts only
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
 gemini-flash-latest: HTTP 429
-gemini-flash-latest: HTTP 503
-memo failed bx-927-home HTTP Error 503: Service Unavailable
+gemini-flash-latest: HTTP 429
+memo failed bx-927-home HTTP Error 429: Too Many Requests
 bx-927-home facts only
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
@@ -37,11 +37,6 @@ bx-2411-poplar facts only
 hunt-1815-schieffelin-ave-bronx ok
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
-gemini-flash-latest: The read operation timed out
-memo failed hunt-1815-schieffelin-ave-bronx The read operation timed out
-hunt-1815-schieffelin-ave-bronx facts only
-gemini-3.6-flash: HTTP 503
-gemini-3.6-flash: HTTP 429
 gemini-flash-latest: HTTP 429
 gemini-flash-latest: HTTP 429
 memo failed hunt-1716-barnes-ave-bronx HTTP Error 429: Too Many Requests
@@ -52,12 +47,6 @@ gemini-flash-latest: HTTP 429
 gemini-flash-latest: HTTP 429
 memo failed hunt-1831-paulding-ave-bronx HTTP Error 429: Too Many Requests
 hunt-1831-paulding-ave-bronx facts only
-gemini-3.6-flash: HTTP 429
-gemini-3.6-flash: HTTP 429
-gemini-flash-latest: HTTP 429
-gemini-flash-latest: HTTP 429
-memo failed hunt-2468-st-raymonds-ave-bronx HTTP Error 429: Too Many Requests
-hunt-2468-st-raymonds-ave-bronx facts only
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
 gemini-flash-latest: HTTP 429
@@ -208,7 +197,7 @@ gemini-flash-latest: HTTP 429
 gemini-flash-latest: HTTP 429
 memo failed hunt-4352-wilder-ave-bronx HTTP Error 429: Too Many Requests
 hunt-4352-wilder-ave-bronx facts only
-gemini-3.6-flash: HTTP 503
+gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
 gemini-flash-latest: HTTP 429
 gemini-flash-latest: HTTP 429
