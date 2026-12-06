@@ -227,21 +227,35 @@ def ds_dob(m):
         k = (r.get("job__"), r.get("doc__"))
         if k in seen: continue
         seen.add(k); r["system"] = "BIS"; rows.append(r)
-    groups = get(f"{SODA}/resource/w9ak-ipjd.json", {"$select": "borough, count(*) as n", "$group": "borough"})
+    groups = get(f"{SODA}/resource/w9ak-ipjd.json", {"$select": "borough, count(*) as n", "$group": "borough", "$limit": 100})
     bx_vals = [g["borough"] for g in groups if re.match(r"^(bronx|bx|2)$", str(g.get("borough", "")).strip(), re.I)]
-    if not bx_vals: raise RuntimeError(f"DOB NOW: no Bronx borough value among {[g.get('borough') for g in groups]}")
-    now = soda_all("w9ak-ipjd", "borough in(" + ",".join(f"'{v}'" for v in bx_vals) + ")", select=",".join(now_cols))
-    if not now: raise RuntimeError("DOB NOW returned 0 Bronx filings")
+    now_note = ""
+    if bx_vals:
+        now = soda_all("w9ak-ipjd", "borough in(" + ",".join(f"'{v}'" for v in bx_vals) + ")", select=",".join(now_cols))
+    else:
+        # publisher gap (Dec 2026): DOB NOW job filings on Open Data carry no Bronx rows. Use DOB NOW approved permits instead.
+        pm = soda_meta("rbx6-tga4")
+        keep = [c for c in ["job_filing_number", "work_permit", "filing_reason", "house_no", "street_name", "borough", "block", "lot", "bin",
+                            "work_on_floor", "work_type", "permit_status", "job_description", "estimated_job_costs", "owner_business_name",
+                            "owner_name", "issued_date", "approved_date", "expired_date", "tracking_number"] if c in pm["columns"]]
+        now = soda_all("rbx6-tga4", "borough='Bronx'", select=",".join(keep))
+        for r in now:
+            r["job_type"] = r.get("work_type") or ""; r["filing_date"] = r.get("issued_date") or r.get("approved_date") or ""
+            r["filing_status"] = r.get("permit_status") or ""; r["owner_s_business_name"] = r.get("owner_business_name") or r.get("owner_name") or ""
+        now_note = (f"DOB NOW job filings (w9ak-ipjd) publish no Bronx rows (boroughs present: {[g.get('borough') for g in groups]}); "
+                    f"DOB NOW approved permits (rbx6-tga4, updated {pm['rows_updated']}) used for the Bronx")
+    if not now: raise RuntimeError("DOB NOW returned 0 Bronx rows")
     for r in now:
         try: r["bbl"] = bbl_of(2, r["block"], r["lot"])
         except Exception: continue
         r["system"] = "DOB NOW"; rows.append(r)
     rows.sort(key=lambda r: (r["bbl"], r.get("system"), r.get("job__") or r.get("job_filing_number") or ""))
-    e = write_csv_gz("dob_filings.csv.gz", rows, ["bbl", "system"] + DOB_BIS_COLS + [c for c in DOB_NOW_COLS if c not in DOB_BIS_COLS])
+    extra = ["work_permit", "work_type", "permit_status", "issued_date", "approved_date", "job_description", "estimated_job_costs"]
+    e = write_csv_gz("dob_filings.csv.gz", rows, ["bbl", "system"] + DOB_BIS_COLS + [c for c in DOB_NOW_COLS if c not in DOB_BIS_COLS] + [c for c in extra if c not in DOB_BIS_COLS + DOB_NOW_COLS])
     entry(m, "dob", dataset="DOB job filings, Bronx (BIS NB/A1/DM all lots + full BIS history for board BBLs + all DOB NOW filings)",
           publisher="NYC Department of Buildings", source=f"{SODA}/resource/ic3t-wcy2 ; {SODA}/resource/w9ak-ipjd",
           publisher_release=f"BIS updated {bis_meta['rows_updated']}; DOB NOW updated {now_meta['rows_updated']}",
-          rows=len(rows), board_bbls=len(board), **e)
+          rows=len(rows), board_bbls=len(board), note=now_note, **e)
     print(f"dob: {len(rows)} filings ({len(bis)} BIS NB/A1/DM, {len(hist)} BIS board-history rows, {len(now)} DOB NOW)")
 
 def ds_acris(m):
