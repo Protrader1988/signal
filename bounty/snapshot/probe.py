@@ -1,30 +1,17 @@
 import json, urllib.request, urllib.parse
 UA={"User-Agent":"Mozilla/5.0 (BountySnapshot/1.0)"}
-def get(u):
-    return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=90).read())
-for ds in ["64uk-42ks","fdkv-4t4z","ic3t-wcy2","w9ak-ipjd","8h5j-fqxa","bnx9-e6tj","636b-3b5g","8y4t-faws","yjxr-fw8i","7isb-wh4c"]:
-    try:
-        v=get(f"https://data.cityofnewyork.us/api/views/{ds}.json")
-        cols=[(c["fieldName"],c["dataTypeName"]) for c in v.get("columns",[])]
-        print(f"\n## {ds} | {v.get('name')} | rowsUpdatedAt {v.get('rowsUpdatedAt')} | attribution {v.get('attribution')}")
-        print(" cols:", cols)
-        s=get(f"https://data.cityofnewyork.us/resource/{ds}.json?$limit=1")
-        print(" sample:", json.dumps(s[0])[:900] if s else None)
-    except Exception as e: print(ds,"ERR",e)
-for name,u in [("MAPPLUTO","https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/MAPPLUTO/FeatureServer/0"),
- ("ZoningDistricts","https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/ZoningDistricts/FeatureServer/0"),
- ("nycmih","https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nycmih/FeatureServer/0"),
- ("nysp_sd","https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nysp_sd/FeatureServer/0"),
- ("nyedes","https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nyedesignations/FeatureServer/0"),
- ("DCM","https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/DCM_Street_Center_Line/FeatureServer/0"),
- ("NFHL28","https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"),
- ("NFHL3","https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/3")]:
-    try:
-        v=get(u+"?f=json")
-        print(f"\n## {name} | {v.get('name')} | maxRecordCount {v.get('maxRecordCount')} | editingInfo {v.get('editingInfo')} | adv {v.get('advancedQueryCapabilities',{}).get('supportsPagination')}")
-        print(" fields:", [f['name'] for f in v.get('fields',[])])
-        q=get(u+"/query?"+urllib.parse.urlencode({"where":"1=1","outFields":"*","returnGeometry":"false","resultRecordCount":1,"f":"json"}))
-        print(" sample:", json.dumps(q.get('features',[{}])[0].get('attributes'))[:700])
-    except Exception as e: print(name,"ERR",e)
-# Bronx PLUTO count & version
-print(get("https://data.cityofnewyork.us/resource/64uk-42ks.json?$select=count(*),max(version)&$where=borough='BX'"))
+def get(u,p): return json.loads(urllib.request.urlopen(urllib.request.Request(u+"?"+urllib.parse.urlencode(p),headers=UA),timeout=120).read())
+S="https://data.cityofnewyork.us/resource/"
+L=get(S+"8h5j-fqxa.json",{"$where":"borough=2 AND block=2344","$limit":5000})
+ids=sorted({r["document_id"] for r in L})
+print("block 2344 legals",len(L),"docs",len(ids))
+lots={}
+for r in L: lots.setdefault(r["document_id"],set()).add((r["lot"],r.get("street_number"),r.get("street_name")))
+M=[]
+for i in range(0,len(ids),150):
+    M+=get(S+"bnx9-e6tj.json",{"$where":"document_id in("+",".join(f"'{d}'" for d in ids[i:i+150])+") AND recorded_datetime > '2023-01-01'","$limit":5000})
+for m in sorted(M,key=lambda x:x["recorded_datetime"]):
+    print(m["recorded_datetime"][:10],m["doc_type"],m.get("document_amt"),m["document_id"],sorted(lots[m["document_id"]])[:4])
+print(get(S+"w9ak-ipjd.json",{"$select":"borough,count(*)","$group":"borough"}))
+for r in get(S+"w9ak-ipjd.json",{"$where":"block in('2344','02344') AND upper(street_name) like '%WALTON%'","$limit":50}):
+    print("DOBNOW",r.get("job_filing_number"),r.get("filing_date","")[:10],r.get("house_no"),r.get("street_name"),r.get("lot"),r.get("filing_status"),r.get("job_type"),r.get("proposed_dwelling_units"))
