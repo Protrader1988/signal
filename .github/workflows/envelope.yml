@@ -7,6 +7,9 @@ on:
   push:
     paths:
       - "bounty/inbox/zoning.csv"
+      - "bounty/inbox/listings.csv"
+      - "bounty/engine/finder.mjs"
+      - "bounty/engine/listing_intake.mjs"
       - "site/envelope/**"
       - "bounty/engine/envelope_batch.mjs"
       - "bounty/envelope/**"
@@ -36,13 +39,25 @@ jobs:
         run: node bounty/envelope/snapshot.test.mjs
       - name: Envelope write-back
         run: node bounty/engine/envelope_batch.mjs 2>&1 | tee bounty/data/envelope_run.log
+      - name: Listing intake (every Bronx listing through the engine)
+        run: node bounty/engine/listing_intake.mjs 2>&1 | tee bounty/data/intake_run.log
+      - name: Bronx-wide finder + acceptance (Job 6)
+        id: finder
+        continue-on-error: true
+        shell: bash
+        run: |
+          node bounty/engine/finder.mjs
+          python bounty/envelope/finder_test.py | tee bounty/data/finder_test.log
+      - name: Discard finder output that failed its test
+        if: steps.finder.outcome == 'failure'
+        run: git checkout -- bounty/data/finder_candidates.csv bounty/data/finder.md 2>/dev/null || true; echo "::error::finder test failed; previous candidates kept"
       - name: Commit and verify against the live file
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
-          git add bounty/inbox/zoning.csv bounty/data/envelope_run.log
+          git add bounty/inbox/zoning.csv bounty/inbox/listings.csv bounty/data/envelope_run.log bounty/data/intake_run.log bounty/data/finder_candidates.csv bounty/data/finder.md bounty/data/finder_test.log 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -q -m "bounty: envelope fit write-back [skip ci]"
+          git commit -q -m "bounty: envelope write-back, listing intake, finder [skip ci]"
           ok=0
           for i in 1 2 3; do
             if git pull --rebase origin main && git push; then ok=1; break; fi
@@ -52,5 +67,6 @@ jobs:
           [ "$ok" = 1 ] || exit 1
           git fetch -q origin main
           python bounty/engine/verify_csv.py HEAD~1 origin/main bounty/inbox/zoning.csv --may-change fittable_sf,fit_ratio,fit_verdict,plate_units,envelope_note
+          python bounty/engine/verify_csv.py HEAD~1 origin/main bounty/inbox/listings.csv --may-change bbl_resolved,fittable_sf,bsf_governing,price_per_bsf,screen,fit_verdict,intake_note
           git show origin/main:bounty/inbox/zoning.csv | head -1 | grep -q "fit_verdict" || { echo "live zoning.csv missing fit_verdict"; exit 1; }
           echo "live rows with a verdict: $(git show origin/main:bounty/inbox/zoning.csv | grep -cE 'FITS|ENVELOPE-LIMITED|UPSIDE FOUND')"
