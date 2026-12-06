@@ -1,14 +1,14 @@
 {
- "generated_utc": "2026-12-06T21:58:08Z",
+ "generated_utc": "2026-12-06T21:58:48Z",
  "verdict": "CONFLICTS",
- "count": 14,
+ "count": 22,
  "acris_good_through": "2026-10-31",
  "by_check": {
   "duplicate": 2,
   "status": 2,
   "sale-price": 8,
   "church": 1,
-  "board": 1
+  "board": 9
  },
  "conflicts": [
   {
@@ -31,12 +31,12 @@
   },
   {
    "check": "status",
-   "file": "board-export-full-2026-12-06.csv",
+   "file": "board_export.csv",
    "row": 168,
    "bbl": "2028080021",
    "address": "1925 Grand Concourse",
-   "detail": "ledger says SOLD (2026-10-21) but board-export-full-2026-12-06.csv line 168 still carries it as CLOSED. NY ATTORNEY GENERAL APPROVAL DATED APRIL 22, 2026 (OAG NO. NYC-2026-911) AUTHORIZED NEW COVENANT FAITH AND MIRACLE ARENA, INC. TO SELL BLOCK 2808 LOT 21 TO 1925 GRAND CONCOURSE NY LLC FOR $8,250,000, AND REALTY.COM NOW READS THE PROPERTY CLOSED, NO LONGER ON THE MARKET. IT HAD BEEN CARRIED AS PENDING SINCE JAN 2026 AT A $7,500,000 LIST.",
-   "fix": "mark SOLD in board-export-full-2026-12-06.csv (or remove from targets)"
+   "detail": "ledger says SOLD (2026-10-21) but board_export.csv line 168 still carries it as CLOSED. NY ATTORNEY GENERAL APPROVAL DATED APRIL 22, 2026 (OAG NO. NYC-2026-911) AUTHORIZED NEW COVENANT FAITH AND MIRACLE ARENA, INC. TO SELL BLOCK 2808 LOT 21 TO 1925 GRAND CONCOURSE NY LLC FOR $8,250,000, AND REALTY.COM NOW READS THE PROPERTY CLOSED, NO LONGER ON THE MARKET. IT HAD BEEN CARRIED AS PENDING SINCE JAN 2026 AT A $7,500,000 LIST.",
+   "fix": "mark SOLD in board_export.csv (or remove from targets)"
   },
   {
    "check": "status",
@@ -131,11 +131,83 @@
   {
    "check": "board",
    "file": "board_export.csv",
-   "row": null,
+   "row": 10,
    "bbl": "",
-   "address": "",
-   "detail": "board export not in the repo, so the board-vs-files diff cannot run",
-   "fix": "commit bounty/inbox/board_export.csv"
+   "address": "4638 White Plains Rd",
+   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
+   "fix": "add the BBL to the board row"
+  },
+  {
+   "check": "board",
+   "file": "board_export.csv",
+   "row": 11,
+   "bbl": "",
+   "address": "4638 White Plains Rd (Rank 2, Bronx B1)",
+   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
+   "fix": "add the BBL to the board row"
+  },
+  {
+   "check": "board",
+   "file": "board_export.csv",
+   "row": 75,
+   "bbl": "",
+   "address": "2210 + 2212 Aqueduct Ave East (pair)",
+   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
+   "fix": "add the BBL to the board row"
+  },
+  {
+   "check": "board",
+   "file": "board_export.csv",
+   "row": 76,
+   "bbl": "",
+   "address": "1505 / 1507 / 1515 Morris Ave (lots and trio)",
+   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
+   "fix": "add the BBL to the board row"
+  },
+  {
+   "check": "board",
+   "file": "board_export.csv",
+   "row": 130,
+   "bbl": "",
+   "address": "4638 White Plains Rd: both file gaps closed in the deal's favor",
+   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
+   "fix": "add the BBL to the board row"
+  },
+  {
+   "check": "board",
+   "file": "board_export.csv",
+   "row": 132,
+   "bbl": "",
+   "address": "28 parcels: wide street upside the file had not counted",
+   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
+   "fix": "add the BBL to the board row"
+  },
+  {
+   "check": "board",
+   "file": "board_export.csv",
+   "row": 164,
+   "bbl": "2030960051",
+   "address": "2116 Crotona Ave: envelope dead as computed",
+   "detail": "board reads KILLED; status.csv has no row for this BBL",
+   "fix": "add the status to status.csv with its evidence"
+  },
+  {
+   "check": "board",
+   "file": "board_export.csv",
+   "row": 165,
+   "bbl": "2030960056",
+   "address": "716-722 E 181 St: envelope dead as computed",
+   "detail": "board reads KILLED; status.csv has no row for this BBL",
+   "fix": "add the status to status.csv with its evidence"
+  },
+  {
+   "check": "board",
+   "file": "board_export.csv",
+   "row": 168,
+   "bbl": "2028080021",
+   "address": "1925 Grand Concourse",
+   "detail": "board reads KILLED, status.csv reads SOLD",
+   "fix": "reconcile in the Space"
   }
  ]
 }
