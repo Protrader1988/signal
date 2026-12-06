@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-06T21:56:33Z
+# BOUNTY integrity — 2026-12-06T21:58:08Z
 
-**CONFLICTS**: 13 named conflicts
+**CONFLICTS**: 14 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17:30:46Z.
 
 ## board (1)
@@ -23,6 +23,7 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17
 - **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## status (1)
+## status (2)
+- **board-export-full-2026-12-06.csv** line 168 · 1925 Grand Concourse · BBL 2028080021: ledger says SOLD (2026-10-21) but board-export-full-2026-12-06.csv line 168 still carries it as CLOSED. NY ATTORNEY GENERAL APPROVAL DATED APRIL 22, 2026 (OAG NO. NYC-2026-911) AUTHORIZED NEW COVENANT FAITH AND MIRACLE ARENA, INC. TO SELL BLOCK 2808 LOT 21 TO 1925 GRAND CONCOURSE NY LLC FOR $8,250,000, AND REALTY.COM NOW READS THE PROPERTY CLOSED, NO LONGER ON THE MARKET. IT HAD BEEN CARRIED AS PENDING SINCE JAN 2026 AT A $7,500,000 LIST. → mark SOLD in board-export-full-2026-12-06.csv (or remove from targets)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
 

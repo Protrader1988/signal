@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-06T21:56:33Z",
+ "generated_utc": "2026-12-06T21:58:08Z",
  "verdict": "CONFLICTS",
- "count": 13,
+ "count": 14,
  "acris_good_through": "2026-10-31",
  "by_check": {
   "duplicate": 2,
-  "status": 1,
+  "status": 2,
   "sale-price": 8,
   "church": 1,
   "board": 1
@@ -28,6 +28,15 @@
    "address": "1331-1343 Intervale Ave",
    "detail": "BBL 2029650225 appears on lines 39 and 70",
    "fix": "merge the rows or mark one superseded"
+  },
+  {
+   "check": "status",
+   "file": "board-export-full-2026-12-06.csv",
+   "row": 168,
+   "bbl": "2028080021",
+   "address": "1925 Grand Concourse",
+   "detail": "ledger says SOLD (2026-10-21) but board-export-full-2026-12-06.csv line 168 still carries it as CLOSED. NY ATTORNEY GENERAL APPROVAL DATED APRIL 22, 2026 (OAG NO. NYC-2026-911) AUTHORIZED NEW COVENANT FAITH AND MIRACLE ARENA, INC. TO SELL BLOCK 2808 LOT 21 TO 1925 GRAND CONCOURSE NY LLC FOR $8,250,000, AND REALTY.COM NOW READS THE PROPERTY CLOSED, NO LONGER ON THE MARKET. IT HAD BEEN CARRIED AS PENDING SINCE JAN 2026 AT A $7,500,000 LIST.",
+   "fix": "mark SOLD in board-export-full-2026-12-06.csv (or remove from targets)"
   },
   {
    "check": "status",
