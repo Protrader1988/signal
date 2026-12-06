@@ -4,6 +4,11 @@
   - the 288 Walton construction-loan recording, IF it is in ACRIS Open Data (otherwise reported as a named gap).
 Run: python bounty/envelope/watcher_test.py"""
 import os, sys, io, contextlib, json
+from datetime import datetime, timezone
+LOG = []
+_print = print
+def print(*a, **k):  # noqa: A001 - mirror every line into the replay record
+    LOG.append(" ".join(str(x) for x in a)); _print(*a, **k)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "engine")); sys.path.insert(0, os.path.join(ROOT, "snapshot"))
 import watcher  # noqa: E402
@@ -31,4 +36,9 @@ else:
     print(f"NOT YET TESTABLE  288 Walton construction-loan recording (accepted by Muse 2026-12-06; the kill rests on the DOB and development evidence): no mortgage / building-loan document on BBL 2023440017 after the 2025 deed in {good}. "
           "The watcher flags it the day DOF publishes it; if it was recorded against another BBL, add that BBL to the board.")
 print("\nJOB 4 REPLAY " + ("FAIL" if fails else "PASS") + (f"; not yet testable: {', '.join(gaps)}" if gaps else ""))
+rec = os.path.join(ROOT, "data", "watcher_test.md")
+open(rec, "w").write(f"# Job 4 watcher replay record — {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}\n\n"
+                     "Legs: 2301 Grand Concourse June 2026 deed · 288 Walton developer transfer · 288 Walton construction loan.\n"
+                     "State of the construction-loan leg: NOT YET TESTABLE (accepted by Muse 2026-12-06): the loan is not in the public deed extract; "
+                     "the 288 Walton kill rests on the DOB and development evidence. The leg is re-run on every ACRIS refresh.\n\n```\n" + "\n".join(LOG) + "\n```\n")
 sys.exit(1 if fails else 0)

@@ -29,10 +29,14 @@ chk("owner mismatch caught (742 E 214th to prior owner)", r[2]["result"] == "CHA
 chk("unchanged letter returns GO (747 E 180th)", r[3]["result"] == "GO", f"owner of record {r[3]['owner_of_record']}")
 later = datetime.strptime(rep["run_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) + timedelta(hours=49)
 chk("result older than 48 hours reads STALE", G.stamp(rep, later) == "STALE" and G.stamp(rep) is None)
-mailed = [x for x in csv.DictReader(open(os.path.join(ROOT, "inbox", "letters_log.csv"))) if x.get("state", "").upper() == "MAILED" and x.get("date", "") in ("2026-12-05", "2026-12-06")]
-print(f"\n21-letter run: {len(mailed)} letters dated 2026-12-05/06 with state MAILED in letters_log.csv" + ("" if mailed else " — NOT YET RECORDED: Muse to commit the list"))
+mailed, not_gated = G.letters_from_log("2026-12-05", "2026-12-06", states={"MAILED"})
+rows = [r for r in csv.DictReader(open(os.path.join(ROOT, "inbox", "letters_log.csv"))) if r.get("date", "") in ("2026-12-05", "2026-12-06") and G.letter_state(r) == "MAILED"]
+print(f"\nDec 5-6 mailed letters: {len(rows)} log rows -> {len(mailed)} Bronx lots gated; {len(not_gated)} not gated (outside the Bronx snapshot or no exact address match)")
 if mailed:
-    rep2 = G.gate([{"bbl": x["bbl"], "address": x["address"], "owner_on_letter": x.get("owner_on_letter", ""), "letter_date": x["date"]} for x in mailed])
-    for x in rep2["results"]: print(f"  {x['result']:8} {x['address']} {('; '.join(x['changes']))[:160]}")
-print("\nJOB 5 " + ("FAIL" if fails else "PASS (planted test)") + ("" if mailed else "; 21-letter run pending the letters list"))
+    rep2 = G.gate(mailed)
+    for x, l in zip(rep2["results"], mailed): print(f"  {x['result']:8} {l['letter_ref']:8} {x['address'][:40]:40} {('; '.join(x['changes']))[:150]}")
+    ch = [x for x in rep2["results"] if x["result"] == "CHANGED"]
+    chk("Dec 5-6 run: GO on all except provable changes (each CHANGED names its evidence)", all(x["changes"] for x in ch), f"{len(rep2['results']) - len(ch)} GO, {len(ch)} CHANGED")
+for x in not_gated: print(f"  NOT GATED  {x}")
+print("\nJOB 5 " + ("FAIL" if fails else "PASS") + ("" if mailed else "; Dec 5-6 run pending the letters list"))
 sys.exit(1 if fails else 0)

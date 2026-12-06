@@ -61,7 +61,9 @@ jobs:
         run: python bounty/engine/nj_scan.py 2>&1 | tee bounty/data/nj_run.log
       - name: Filings and recordings watcher (Job 4, Bronx snapshot)
         continue-on-error: true
-        run: python bounty/engine/watcher.py 2>&1 | tee bounty/data/watch_run.log
+        run: |
+          python bounty/engine/watcher.py 2>&1 | tee bounty/data/watch_run.log
+          python bounty/envelope/watcher_test.py   # writes bounty/data/watcher_test.md (replay record incl. NOT YET TESTABLE legs)
       - name: AI deal briefs
         continue-on-error: true
         env:

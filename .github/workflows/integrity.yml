@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Ledger key test (status.csv BBLs = BBL of record)
+        run: python bounty/envelope/ledger_test.py
       - name: Integrity check
         run: python bounty/engine/integrity.py | tee bounty/data/integrity_run.log
       - name: Commit report

@@ -5,7 +5,7 @@ name: bounty-letter-gate
 # stamped with its run time (STALE after 48 hours). It never contacts anyone and never mails anything.
 on:
   push:
-    paths: ["bounty/inbox/letter_gate.csv"]
+    paths: ["bounty/inbox/letter_gate.csv", "bounty/inbox/letters_log.csv"]
   workflow_dispatch:
     inputs:
       bbls:
@@ -32,7 +32,9 @@ jobs:
         run: python bounty/envelope/letter_gate_test.py
       - name: Letter gate (live official data)
         run: |
-          if [ -n "${{ github.event.inputs.bbls }}" ]; then python bounty/engine/letter_gate.py --live --bbls "${{ github.event.inputs.bbls }}"; else python bounty/engine/letter_gate.py --live; fi
+          if [ -n "${{ github.event.inputs.bbls }}" ]; then python bounty/engine/letter_gate.py --live --bbls "${{ github.event.inputs.bbls }}";
+          elif [ "$(tail -n +2 bounty/inbox/letter_gate.csv | grep -c .)" -gt 0 ]; then python bounty/engine/letter_gate.py --live;
+          else python bounty/engine/letter_gate.py --live --log; fi
       - name: Commit result
         run: |
           git config user.name "bounty-actions"

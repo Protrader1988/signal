@@ -384,7 +384,13 @@ function readEdits() {
 
 async function loadNeighbors(bbl, chosen) {
   try {
-    const rows = await D.blockLots(bbl);
+    let rows;
+    if (bbl[0] === "2") {                                   // Bronx: same-block lots from the snapshot (no live city call)
+      const idx = await BX.index(); const blk = String(+bbl.slice(1, 6)); rows = [];
+      for (const c of idx.blocks[blk] || []) for (const r of await BX.cell(c)) if (String(r.p.BBL).slice(1, 6) === bbl.slice(1, 6))
+        rows.push({ bbl: r.p.BBL, address: r.p.Address, lot: +String(r.p.BBL).slice(6), lotarea: r.p.LotArea, lotfront: r.p.LotFront, zonedist1: r.p.ZoneDist1, bldgclass: r.p.BldgClass });
+      rows.sort((a, b) => a.lot - b.lot);
+    } else rows = await D.blockLots(bbl);
     const me = D.splitBBL(bbl).lot;
     const near = rows.filter((r) => Math.abs(+r.lot - me) <= 6);
     $("nbrs").innerHTML = `<table class="nb"><thead><tr><th></th><th>BBL</th><th>Address</th><th>District</th><th class="n">Lot SF</th><th class="n">Front</th><th>Class</th></tr></thead><tbody>` +

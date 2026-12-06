@@ -20,6 +20,8 @@ def csv_sources(bbl, address_re):
                 hits.add(fn)
     return hits
 
+PLUTO = {r["BBL"]: r for r in csv.DictReader(gzip.open(os.path.join(ROOT, "bounty", "snapshot", "bx", "pluto.csv.gz"), "rt"))}
+
 def main():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8799), functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -47,6 +49,12 @@ def main():
             bbl = re.search(r"BBL (\d{10})", panel).group(1)
             chk(f"search '{q}' resolves", (want_bbl is None and bbl.startswith("20309")) or bbl == want_bbl, f"{title} BBL {bbl}{(' · ' + msg) if msg else ''}")
             zfa = int(re.search(r"ZFA \(§23-22\)\s+([\d,]+)", panel).group(1).replace(",", ""))
+            # descriptor must describe the same lot as the math: district and lot area against the BBL's MapPLUTO record
+            rec = PLUTO[bbl]
+            dline = re.search(r"District\(s\)\s*\n?\s*([^\n]+)", panel).group(1)
+            lline = re.search(r"\nLot\s*\n?\s*([\d,]+) SF", panel).group(1).replace(",", "")
+            chk(f"{q} panel descriptor matches MapPLUTO (district {rec['ZoneDist1']}, {int(float(rec['LotArea'])):,} SF)",
+                rec["ZoneDist1"] in dline and int(lline) == int(float(rec["LotArea"])), f"panel: '{dline.strip()[:60]}' / {int(lline):,} SF")
             if want_zfa: chk(f"{q} standard ZFA {want_zfa:,}", zfa == want_zfa, f"{zfa:,}")
             chk(f"{q} verdict shown", bool(re.search(r"FITS|UPSIDE FOUND|ENVELOPE-LIMITED", panel)))
             num = q.split()[0]; street = q.split()[1:]

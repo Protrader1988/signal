@@ -84,7 +84,10 @@ export async function pipeline() {
   const put = async (r, key, file, i) => {
     let bbls = firstBBL(r);
     if (!bbls.length && r.address && (BX.test((r.town || "").trim()) || file === "status.csv" || file === "letters_log.csv")) {
-      const hit = await resolve(r.address); if (hit && hit.method !== "fuzzy") bbls = [hit.bbl]; else { unresolved.push(`${file}: ${r.address}`); return; }
+      for (const a of String(r.address).split(";").map((x) => x.trim()).filter(Boolean)) {
+        const hit = await resolve(a); if (hit && hit.method !== "fuzzy") bbls.push(hit.bbl); else if (file !== "letters_log.csv" || /^NY$/i.test(r.state || "")) unresolved.push(`${file}: ${a}`);
+      }
+      if (!bbls.length) return;
     }
     for (const b of bbls) {
       const e = P.get(b) || { letters: [], sources: [] };
@@ -103,13 +106,28 @@ export async function pipeline() {
   return { byBBL: P, unresolved, lettersLogPresent: letters.length > 0 };
 }
 
-/** One state label for a lot, from its CSV rows. */
+/** Letter state: the state column when it holds BUILT / MAILED / REPLIED, else "STATUS xxx" in notes (Muse's log). */
+export function letterState(l) {
+  const st = String(l.state || "").trim().toUpperCase();
+  if (["BUILT", "MAILED", "REPLIED"].includes(st)) return st;
+  const m = String(l.notes || "").match(/STATUS\s+([A-Za-z_]+)/); if (!m) return "";
+  const v = m[1].toLowerCase();
+  return v.startsWith("mailed") ? "MAILED" : v.startsWith("repl") ? "REPLIED" : v.startsWith("built") ? "BUILT" : m[1].toUpperCase();
+}
+
+/** One state label for a lot, from its CSV rows. The ledger's class (e.g. CHURCH-HELD) is carried alongside the status. */
 export function stateOf(e) {
   if (!e) return null;
+  const r = stateCore(e);
+  const cls = (e.status?.class || "").toUpperCase();
+  return cls ? { ...r, key: /CHURCH/.test(cls) ? "church" : r.key, label: `${r.label} · ${cls}`, cls } : r;
+}
+function stateCore(e) {
   const st = (e.status?.status || e.offmarket?.status || "").toUpperCase();
+  if (st === "HELD") return { key: "church", label: "HELD" };
   if (st === "CONFLICTED") return { key: "reviewed", label: "STATUS CONFLICTED" };
   if (/SOLD|KILLED|UNDER CONTRACT/.test(st) && st !== "NOT SOLD") return { key: "closed", label: st };
-  const letter = e.letters.map((l) => (l.state || "").toUpperCase()).sort((a, b) => ["BUILT", "MAILED", "REPLIED"].indexOf(b) - ["BUILT", "MAILED", "REPLIED"].indexOf(a))[0];
+  const letter = e.letters.map((l) => letterState(l)).sort((a, b) => ["BUILT", "MAILED", "REPLIED"].indexOf(b) - ["BUILT", "MAILED", "REPLIED"].indexOf(a))[0];
   if (letter) return { key: "letter", label: `LETTER ${letter}` };
   if (e.listing) return { key: "listing", label: "ON MARKET" };
   if (e.offmarket) return { key: "target", label: /LETTER-READY/i.test(e.offmarket.notes || "") ? "LETTER-READY" : "OFF-MARKET TARGET" };

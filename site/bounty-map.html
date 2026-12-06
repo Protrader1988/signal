@@ -213,12 +213,12 @@ function pipeHtml(e, p) {
   if (!e) return owner + `<div>State</div><div class="muted">not in any pipeline CSV</div></div>`;
   const l = e.listing, o = e.offmarket, z = e.zoning, sc = e.screen, s = e.status;
   return owner +
-    (s ? `<div>Status ledger</div><div>${esc(s.status)} ${esc(s.status_date)}<br><span class="muted">${esc((s.evidence || "").slice(0, 220))}</span></div>` : "") +
+    (s ? `<div>Status ledger</div><div>${esc(s.status)}${s.class ? ` · <b>${esc(s.class)}</b>` : ""} ${esc(s.status_date)}<br><span class="muted">${esc((s.evidence || "").slice(0, 220))}</span></div>` : "") +
     (l ? `<div>Listing</div><div>$${fmt(+String(l.price).replace(/[^\d.]/g, ""))} · ${esc(l.date)} · ${esc(l.source)}${l.url ? ` · <a href="${esc(l.url)}" target="_blank">link</a>` : ""}</div>` : "") +
     (o ? `<div>Off-market</div><div>${esc(o.date)} · ${fmt(o.computed_bsf)} BSF in record${o.status ? ` · <b>${esc(o.status)}</b>` : ""}<br><span class="muted">${esc((o.notes || "").slice(0, 200))}</span></div>` : "") +
     (z ? `<div>Zoning review</div><div>${esc(z.date)} · ${esc(z.confidence || "")}${z.fit_verdict ? ` · ${esc(z.fit_verdict)}` : ""}</div>` : "") +
     (sc ? `<div>Screen</div><div>${esc(sc.date)} · score ${esc(sc.score)} · ${esc(sc.potential_units)} units</div>` : "") +
-    `<div>Letters</div><div>${e.letters.length ? e.letters.map((x) => `${esc(x.state)} ${esc(x.date)}`).join("<br>") : '<span class="muted">none recorded in letters_log.csv</span>'}</div>` +
+    `<div>Letters</div><div>${e.letters.length ? e.letters.map((x) => `${esc(BX.letterState(x))} ${esc(x.date)} ${esc((String(x.notes || "").match(/LETTER\s+[\w-]+/) || [""])[0])}`).join("<br>") : '<span class="muted">none recorded in letters_log.csv</span>'}</div>` +
     `<div>Sources</div><div class="muted">${esc(e.sources.join(" · "))}</div></div>`;
 }
 

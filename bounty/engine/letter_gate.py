@@ -129,8 +129,11 @@ def gate(letters, live=False, now=None):
         letter_owner = l.get("owner_on_letter") or ""
         owner_ok = None
         if letter_owner:
-            owner_ok = any(same_owner(letter_owner, o) for o in (record_owner, s["dof_owner"], s["pluto_owner"]) if o)
-            if not owner_ok: changes.append(f"owner mismatch: letter addressed to '{letter_owner}', record shows '{cur_owner}'")
+            # the latest recorded deed is the owner of record; DOF / MapPLUTO only stand in when no deed is in the extract
+            owner_ok = same_owner(letter_owner, record_owner) if record_owner else any(same_owner(letter_owner, o) for o in (s["dof_owner"], s["pluto_owner"]) if o)
+            if not owner_ok:
+                src_o = "latest ACRIS deed" if record_owner else "DOF / MapPLUTO"
+                changes.append(f"owner mismatch: letter addressed to '{letter_owner}', {src_o} shows '{cur_owner}'")
         results.append({"bbl": l["bbl"], "address": l.get("address", ""), "letter_date": since, "owner_on_letter": letter_owner,
                         "owner_of_record": cur_owner, "result": "CHANGED" if changes else "GO", "changes": changes,
                         "caveat": (f"ACRIS Open Data is good through {acris_thru}: recordings between then and now cannot be seen yet"
@@ -148,15 +151,56 @@ def to_md(rep):
     md = [f"# Letter gate — run {rep['run_utc']} (valid until {rep['valid_until_utc']}; after that every result reads STALE)", "",
           f"Sources ({rep['coverage'].get('mode')}): ACRIS {rep['coverage'].get('acris')} · DOF {rep['coverage'].get('dof')} · DOB {rep['coverage'].get('dob')} · MapPLUTO {rep['coverage'].get('pluto')}", ""]
     for r in rep["results"]:
-        md.append(f"- **{r['result']}** · {r['address']} (BBL {r['bbl']}) · letter {r['letter_date'] or 'date ?'} to {r['owner_on_letter'] or '?'}"
+        md.append(f"- **{r['result']}** · {r.get('letter_ref') or ''} {r['address']} (BBL {r['bbl']}) · {r.get('letter_state') or ''} letter {r['letter_date'] or 'date ?'} to {r['owner_on_letter'] or '?'}"
                   + "".join(f"\n  - {c}" for c in r["changes"]) + (f"\n  - note: {r['caveat']}" if r["caveat"] else ""))
     go = sum(r["result"] == "GO" for r in rep["results"])
     md += ["", f"{go} GO · {len(rep['results']) - go} CHANGED"]
+    if rep.get("not_gated"):
+        md += ["", f"NOT GATED ({len(rep['not_gated'])}): outside the Bronx snapshot or no exact address match. These need a BBL in letters_log.csv or are out of the Bronx-only scope:"] + [f"- {x}" for x in rep["not_gated"]]
     return "\n".join(md) + "\n"
+
+LETTER_STATES = ("BUILT", "MAILED", "REPLIED")
+
+def letter_state(r):
+    st = (r.get("state") or "").strip().upper()
+    if st in LETTER_STATES: return st
+    m = re.search(r"STATUS\s+([A-Za-z_]+)", r.get("notes") or "")      # Muse's log keeps the mail status in notes ("STATUS mailed")
+    if not m: return ""
+    v = m.group(1).lower()
+    return "MAILED" if v.startswith("mailed") else "REPLIED" if v.startswith("repl") else "BUILT" if v.startswith("built") else v.upper()
+
+def letters_from_log(date_from=None, date_to=None, states=None):
+    """Letters from bounty/inbox/letters_log.csv, one per lot. BBLs come from the bbl column or, when blank, from the Bronx
+    snapshot address index (exact or DOF range only; anything else is listed as unresolved, never guessed)."""
+    sys.path.insert(0, SNAP)
+    from lookup import Resolver
+    R = Resolver()
+    out, skipped = [], []
+    for r in csv.DictReader(open(os.path.join(INBOX, "letters_log.csv"), encoding="utf-8")):
+        d, st = r.get("date", ""), letter_state(r)
+        if date_from and d < date_from or date_to and d > date_to: continue
+        if states and st not in states: continue
+        bbls = re.findall(r"(?<!\d)2\d{9}(?!\d)", r.get("bbl") or "")
+        addrs = [a.strip() for a in (r.get("address") or "").split(";") if a.strip()]
+        if not bbls:
+            for a in addrs:
+                hit = R.resolve(a)
+                if hit and hit["method"] in ("exact", "dof-range"): bbls.append(hit["bbl"])
+                else: skipped.append(f"{a} ({r.get('state') or '?'}; {'closest Bronx match ' + hit['matched'] + ' not taken without confirmation' if hit else 'no exact or DOF-range match in the Bronx snapshot'})")
+        for b in dict.fromkeys(bbls):
+            out.append({"bbl": b, "address": r.get("address", ""), "owner_on_letter": r.get("owner_on_letter", ""),
+                        "mailing_address": r.get("mailing_address", ""), "letter_date": d, "letter_state": st,
+                        "letter_ref": (re.search(r"LETTER\s+([\w-]+)", r.get("notes") or "") or [None, ""])[1]})
+    return out, skipped
 
 def main(argv):
     live = "--live" in argv
-    if "--bbls" in argv:
+    skipped = []
+    if "--log" in argv:
+        a = argv[argv.index("--log") + 1:argv.index("--log") + 3]
+        a = [x for x in a if re.match(r"\d{4}-\d{2}-\d{2}", x)]
+        letters, skipped = letters_from_log(*(a + [None, None])[:2])
+    elif "--bbls" in argv:
         want = argv[argv.index("--bbls") + 1].split(",")
         log = {r["bbl"]: r for r in csv.DictReader(open(os.path.join(INBOX, "letters_log.csv"), encoding="utf-8"))}
         letters = [{"bbl": b, "address": log.get(b, {}).get("address", ""), "owner_on_letter": log.get(b, {}).get("owner_on_letter", ""),
@@ -166,6 +210,9 @@ def main(argv):
     if not letters:
         print("letter gate: no letters to check (bounty/inbox/letter_gate.csv is empty)"); return
     rep = gate(letters, live=live)
+    rep["not_gated"] = skipped
+    for r, l in zip(rep["results"], letters):
+        r["letter_state"] = l.get("letter_state", ""); r["letter_ref"] = l.get("letter_ref", "")
     json.dump(rep, open(os.path.join(DATA, "letter_gate.json"), "w"), indent=1)
     open(os.path.join(DATA, "letter_gate.md"), "w").write(to_md(rep))
     print(to_md(rep))

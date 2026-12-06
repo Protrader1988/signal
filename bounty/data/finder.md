@@ -2,8 +2,8 @@
 
 Snapshot: MapPLUTO 26v3 (extracted 2026-12-06); ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published); DOF roll 2027; updated 2026-09-14
 
-89,169 Bronx lots scanned · 30,404 in R6+ / C-equivalent / MX districts · excluded {"occupied multifamily":6493,"land use 08":362,"public owner":1187,"church-held":807,"regulated housing company / co-op":1568,"land use 09":70,"transport / utility":37,"condominium":198} · 11,063 underbuilt
-12,032 candidates: 10447 single lots, 1556 assemblages / clusters, 29 listings (1 listings did not resolve: East Tremont Bronx development site 25x145 lot R7-1 (East Tremont, Bronx))
+89,169 Bronx lots scanned · 30,404 in R6+ / C-equivalent / MX districts · excluded {"occupied multifamily":6493,"land use 08":351,"public owner":1187,"church-held":830,"regulated housing company / co-op":1568,"land use 09":70,"transport / utility":37,"condominium":198} · 11,056 underbuilt
+12,023 candidates: 10440 single lots, 1553 assemblages / clusters, 30 listings
 Ranking: the pipeline band (10-150 units @795) first, by units weighted by distance under the $120 line; then every listing; then larger and smaller sites.
 Price basis for off-market rows is DOF market value (a proxy, not an ask). Letter-ready requires an ACRIS owner match; mailing addresses only where a deed states one.
 
