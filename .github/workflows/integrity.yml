@@ -1,0 +1,41 @@
+name: bounty-integrity
+
+# Job 2: integrity checker. Daily after the snapshot, and on every inbox change.
+# Reports CLEAN or a named conflict list (bounty/data/integrity.md). It never edits a CSV.
+on:
+  schedule:
+    - cron: "50 11 * * *"
+  workflow_dispatch: {}
+  push:
+    paths:
+      - "bounty/inbox/**"
+      - "bounty/engine/integrity.py"
+      - "bounty/snapshot/manifest.json"
+
+concurrency:
+  group: bounty-integrity
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Integrity check
+        run: python bounty/engine/integrity.py | tee bounty/data/integrity_run.log
+      - name: Commit report
+        run: |
+          git config user.name "bounty-actions"
+          git config user.email "actions@github.com"
+          git add bounty/data/integrity.json bounty/data/integrity.md bounty/inbox/_schema.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "bounty: integrity report $(date -u +%F) [skip ci]"
+          for i in 1 2 3; do if git pull -q --rebase origin main && git push -q; then break; fi; git rebase --abort 2>/dev/null; sleep 5; done
+          git fetch -q origin main
+          git show origin/main:bounty/data/integrity.json | python -c "import json,sys; d=json.load(sys.stdin); print('live report:', d['verdict'], d['count'])"

@@ -67,6 +67,7 @@ const only = process.env.ENVELOPE_ONLY ? new Set(process.env.ENVELOPE_ONLY.split
 
 let done = 0, skipped = 0, failed = 0;
 for (const r of rows.slice(1)) {
+  if (r.every((c) => c.raw === "")) { skipped++; continue; }          // blank line: left exactly as written
   while (r.length < header.length) r.push({ v: "", raw: "" });
   const rec = Object.fromEntries(header.map((h, i) => [h, r[i].v]));
   if (!NYC.test((rec.town || "").trim()) || (only && !only.has(rec.id))) { skipped++; continue; }

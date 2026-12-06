@@ -1,0 +1,140 @@
+{
+ "generated_utc": "2026-12-06T17:04:57Z",
+ "verdict": "CONFLICTS",
+ "count": 14,
+ "acris_good_through": "2026-10-31",
+ "by_check": {
+  "duplicate": 2,
+  "sale-price": 10,
+  "church": 1,
+  "board": 1
+ },
+ "conflicts": [
+  {
+   "check": "duplicate",
+   "file": "zoning.csv",
+   "row": 44,
+   "bbl": "2025260048",
+   "address": "1074 University Ave",
+   "detail": "BBL 2025260048 appears on lines 42 and 44",
+   "fix": "merge the rows or mark one superseded"
+  },
+  {
+   "check": "duplicate",
+   "file": "zoning.csv",
+   "row": 70,
+   "bbl": "2029650225",
+   "address": "1331-1343 Intervale Ave",
+   "detail": "BBL 2029650225 appears on lines 39 and 70",
+   "fix": "merge the rows or mark one superseded"
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 4,
+   "bbl": "2032180022",
+   "address": "2302 Andrews Avenue North",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 5,
+   "bbl": "2027000048",
+   "address": "1077 Intervale Avenue",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 8,
+   "bbl": "2048310011",
+   "address": "4057 White Plains Road",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 13,
+   "bbl": "2028080021",
+   "address": "1925 Grand Concourse",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 16,
+   "bbl": "2051130011",
+   "address": "721 Saint Ouen Street",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 18,
+   "bbl": "2045690011",
+   "address": "3022 Cruger Avenue",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 19,
+   "bbl": "2032130040",
+   "address": "2449 Grand Avenue",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 20,
+   "bbl": "2053090047",
+   "address": "2923 Bruckner Boulevard",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 24,
+   "bbl": "2033180049",
+   "address": "2795 Morris Avenue",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 25,
+   "bbl": "2023070016",
+   "address": "457 Willis Avenue",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "church",
+   "file": "zoning.csv",
+   "row": 46,
+   "bbl": "2026400024",
+   "address": "690-698 E 166th St",
+   "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target",
+   "fix": "remove: church parcels are never targets"
+  },
+  {
+   "check": "board",
+   "file": "decision_board.csv",
+   "row": null,
+   "bbl": "",
+   "address": "",
+   "detail": "Decision Board export not in the repo, so the board-vs-CSV diff cannot run",
+   "fix": "commit bounty/inbox/decision_board.csv (columns: bbl,address,status,updated) from the Space"
+  }
+ ]
+}

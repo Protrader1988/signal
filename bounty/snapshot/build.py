@@ -183,6 +183,19 @@ def board_bbls():
         s.add(bbl_of(2, blk, lot))
     for blk, a, b in re.findall(r"\b2(\d{5})(\d{4})-2\1(\d{4})\b", txt):          # 2029650225-2029650231 ranges
         for n in range(int(a), int(b) + 1): s.add(f"2{blk}{n:04d}")
+    # Bronx rows that carry only an address (comps, listings, status ledger) resolve through the snapshot
+    try:
+        sys.path.insert(0, HERE)
+        from lookup import Resolver
+        R = Resolver()
+        for fn in sorted(os.listdir(os.path.join(ROOT, "inbox"))):
+            if not fn.endswith(".csv"): continue
+            for r in csv.DictReader(open(os.path.join(ROOT, "inbox", fn), encoding="utf-8", errors="ignore")):
+                if (r.get("town") or "").strip().lower() in ("bronx", "the bronx") or fn == "status.csv":
+                    hit = R.resolve(r.get("address") or "")
+                    if hit and hit.get("method") != "fuzzy": s.add(hit["bbl"])
+    except FileNotFoundError:
+        pass                                    # first build: no PLUTO snapshot yet
     return sorted(x for x in s if re.match(r"^2\d{9}$", x) and 2260 <= int(x[1:6]) <= 5999)
 
 DOB_BIS_COLS = ["job__", "doc__", "borough", "house__", "street_name", "block", "lot", "bin__", "job_type", "job_status", "job_status_descrp",

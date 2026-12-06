@@ -51,5 +51,6 @@ jobs:
           done
           [ "$ok" = 1 ] || exit 1
           git fetch -q origin main
+          python bounty/engine/verify_csv.py HEAD~1 origin/main bounty/inbox/zoning.csv --may-change fittable_sf,fit_ratio,fit_verdict,plate_units,envelope_note
           git show origin/main:bounty/inbox/zoning.csv | head -1 | grep -q "fit_verdict" || { echo "live zoning.csv missing fit_verdict"; exit 1; }
           echo "live rows with a verdict: $(git show origin/main:bounty/inbox/zoning.csv | grep -cE 'FITS|ENVELOPE-LIMITED|UPSIDE FOUND')"
