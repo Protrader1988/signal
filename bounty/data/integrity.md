@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-06T22:36:40Z
+# BOUNTY integrity — 2026-12-06T22:50:49Z
 
-**CONFLICTS**: 17 named conflicts
+**CONFLICTS**: 15 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17:30:46Z.
 
 ## board (3)
@@ -25,10 +25,8 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17
 - **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## status (3)
+## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
-- **offmarket.csv** line 27 · 2116 Crotona Avenue · BBL 2030960051: ledger says KILLED (2026-12-06) but offmarket.csv line 27 still carries it → mark KILLED in offmarket.csv (or remove from targets)
-- **offmarket.csv** line 24 · 716-722 East 181 Street · BBL 2030960056: ledger says KILLED (2026-12-06) but offmarket.csv line 24 still carries it → mark KILLED in offmarket.csv (or remove from targets)
 
 ## accepted exceptions (4, not conflicts)
 - board_export.csv line 129: Holland Ave Lot 78: the title cloud does not exist: verdict/group row, exempt from the BBL check (Muse 2026-12-06 §6.5)
