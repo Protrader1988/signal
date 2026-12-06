@@ -176,7 +176,10 @@ def board_bbls():
     txt = ""
     for d in ("inbox", "data"):
         for fn in sorted(os.listdir(os.path.join(ROOT, d))):
-            if fn.endswith(".csv") or fn in ("nyc_deals.json", "onmarket_watch.json", "letters.json", "feasibility.json"):
+            if fn == "finder_candidates.csv":       # only the top of the finder's ranking joins the watch (keeps ACRIS pulls small)
+                rows = list(csv.DictReader(open(os.path.join(ROOT, d, fn), encoding="utf-8")))
+                txt += " ".join(r["bbls"] for r in rows if r.get("band") in ("pipeline band", "listing") and int(r.get("rank") or 9e9) <= 300) + "\n"
+            elif fn.endswith(".csv") or fn in ("nyc_deals.json", "onmarket_watch.json", "letters.json", "feasibility.json"):
                 txt += open(os.path.join(ROOT, d, fn), encoding="utf-8", errors="ignore").read() + "\n"
     s = set(re.findall(r"(?<!\d)(2\d{9})(?:\.0+)?(?!\d)", txt))
     for blk, lot in re.findall(r"Block\s+(\d{1,5})\s+Lots?\s+(\d{1,4})", txt):   # "Block 3096 Lot 8" in Bronx rows
