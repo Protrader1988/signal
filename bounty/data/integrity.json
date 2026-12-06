@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-06T17:12:33Z",
+ "generated_utc": "2026-12-06T17:30:43Z",
  "verdict": "CONFLICTS",
- "count": 14,
+ "count": 13,
  "acris_good_through": "2026-10-31",
  "by_check": {
   "duplicate": 2,
-  "sale-price": 10,
+  "sale-price": 9,
   "church": 1,
   "board": 1
  },
@@ -30,11 +30,20 @@
   },
   {
    "check": "sale-price",
+   "file": "status.csv",
+   "row": 5,
+   "bbl": "2053090050",
+   "address": "2917 Bruckner Boulevard",
+   "detail": "SOLD 2026-10-28 but ACRIS (good through 2026-10-31) shows no deed then; last deed 2012-09-06 $420,000",
+   "fix": "re-verify the sale"
+  },
+  {
+   "check": "sale-price",
    "file": "comps.csv",
    "row": 4,
    "bbl": "2032180022",
    "address": "2302 Andrews Avenue North",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "detail": "sale 2026-11-10 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published",
    "fix": ""
   },
   {
@@ -49,29 +58,11 @@
   {
    "check": "sale-price",
    "file": "comps.csv",
-   "row": 8,
-   "bbl": "2048310011",
-   "address": "4057 White Plains Road",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
-   "fix": ""
-  },
-  {
-   "check": "sale-price",
-   "file": "comps.csv",
-   "row": 13,
-   "bbl": "2028080021",
-   "address": "1925 Grand Concourse",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
-   "fix": ""
-  },
-  {
-   "check": "sale-price",
-   "file": "comps.csv",
    "row": 16,
    "bbl": "2051130011",
    "address": "721 Saint Ouen Street",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
-   "fix": ""
+   "detail": "no ACRIS deed within 120 days of 2026-10-30 (last deed 2002-03-08)",
+   "fix": "verify the sale or drop the comp"
   },
   {
    "check": "sale-price",
@@ -79,7 +70,7 @@
    "row": 18,
    "bbl": "2045690011",
    "address": "3022 Cruger Avenue",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "detail": "sale 2026-11-18 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published",
    "fix": ""
   },
   {
@@ -97,7 +88,7 @@
    "row": 20,
    "bbl": "2053090047",
    "address": "2923 Bruckner Boulevard",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "detail": "sale 2026-11-23 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published",
    "fix": ""
   },
   {
@@ -106,7 +97,7 @@
    "row": 24,
    "bbl": "2033180049",
    "address": "2795 Morris Avenue",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "detail": "sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published",
    "fix": ""
   },
   {
