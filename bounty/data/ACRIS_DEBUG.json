@@ -1,64 +1,22 @@
 {
   "stages": {
-    "legals_sample": {
-      "document_id": [
-        "str",
-        "FT_3520005834952"
-      ],
-      "record_type": [
-        "str",
-        "L"
-      ],
-      "borough": [
-        "str",
-        "3"
-      ],
-      "block": [
-        "str",
-        "4077"
-      ],
-      "lot": [
-        "str",
-        "10"
-      ],
-      "easement": [
-        "str",
-        "N"
-      ],
-      "partial_lot": [
-        "str",
-        "E"
-      ],
-      "air_rights": [
-        "str",
-        "N"
-      ],
-      "subterranean_rights": [
-        "str",
-        "N"
-      ],
-      "property_type": [
-        "str",
-        "PA"
-      ],
-      "good_through_date": [
-        "str",
-        "2026-10-31T00:00:00.000"
-      ]
-    },
+    "legals_probe_error": "HTTP Error 503: Service Unavailable",
     "legals_types": {
-      "borough": false,
-      "block": false,
-      "lot": false
+      "borough": true,
+      "block": true,
+      "lot": true
     },
     "legals_rows": 200000,
-    "parcels_matched": 329,
-    "doc_ids": 3052,
-    "master_rows": 2332,
-    "grantee_rows": 197,
-    "owner_mailing_hits": 239,
-    "motivated": 128,
-    "free_and_clear": 130,
-    "with_tenure": 239
+    "parcels_matched": 338,
+    "doc_ids": 2750,
+    "master_rows": 1440,
+    "parties_errors": [
+      "HTTP Error 503: Service Unavailable"
+    ],
+    "grantee_rows": 120,
+    "owner_mailing_hits": 134,
+    "motivated": 136,
+    "free_and_clear": 140,
+    "with_tenure": 203
   }
 }
