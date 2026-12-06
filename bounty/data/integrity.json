@@ -1,14 +1,14 @@
 {
- "generated_utc": "2026-12-06T21:42:58Z",
+ "generated_utc": "2026-12-06T21:56:33Z",
  "verdict": "CONFLICTS",
- "count": 20,
+ "count": 13,
  "acris_good_through": "2026-10-31",
  "by_check": {
   "duplicate": 2,
   "status": 1,
   "sale-price": 8,
   "church": 1,
-  "board": 8
+  "board": 1
  },
  "conflicts": [
   {
@@ -122,74 +122,11 @@
   {
    "check": "board",
    "file": "board_export.csv",
-   "row": 9,
+   "row": null,
    "bbl": "",
-   "address": "4638 White Plains Rd",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 10,
-   "bbl": "",
-   "address": "4638 White Plains Rd (Rank 2, Bronx B1)",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 33,
-   "bbl": "2053090050",
-   "address": "2917 Bruckner Blvd",
-   "detail": "status.csv reads CONFLICTED; the board row does not say so",
-   "fix": "update the board row"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 116,
-   "bbl": "",
-   "address": "4638 White Plains Rd: both file gaps closed in the deal's favor",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 118,
-   "bbl": "",
-   "address": "28 parcels: wide street upside the file had not counted",
-   "detail": "board row does not resolve to a Bronx BBL (exact or DOF-range address match)",
-   "fix": "add the BBL to the board row"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 138,
-   "bbl": "2046610051",
-   "address": "742 E 214th St",
-   "detail": "board reads KILLED, status.csv reads NOT SOLD",
-   "fix": "reconcile in the Space"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 151,
-   "bbl": "2030960051",
-   "address": "2116 Crotona Ave: envelope dead as computed",
-   "detail": "board reads KILLED; status.csv has no row for this BBL",
-   "fix": "add the status to status.csv with its evidence"
-  },
-  {
-   "check": "board",
-   "file": "board_export.csv",
-   "row": 152,
-   "bbl": "2030960056",
-   "address": "716-722 E 181 St: envelope dead as computed",
-   "detail": "board reads KILLED; status.csv has no row for this BBL",
-   "fix": "add the status to status.csv with its evidence"
+   "address": "",
+   "detail": "board export not in the repo, so the board-vs-files diff cannot run",
+   "fix": "commit bounty/inbox/board_export.csv"
   }
  ]
 }

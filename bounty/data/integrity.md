@@ -1,17 +1,10 @@
-# BOUNTY integrity — 2026-12-06T21:42:58Z
+# BOUNTY integrity — 2026-12-06T21:56:33Z
 
-**CONFLICTS**: 20 named conflicts
+**CONFLICTS**: 13 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17:30:46Z.
 
-## board (8)
-- **board_export.csv** line 9 · 4638 White Plains Rd: board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 10 · 4638 White Plains Rd (Rank 2, Bronx B1): board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 33 · 2917 Bruckner Blvd · BBL 2053090050: status.csv reads CONFLICTED; the board row does not say so → update the board row
-- **board_export.csv** line 116 · 4638 White Plains Rd: both file gaps closed in the deal's favor: board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 118 · 28 parcels: wide street upside the file had not counted: board row does not resolve to a Bronx BBL (exact or DOF-range address match) → add the BBL to the board row
-- **board_export.csv** line 138 · 742 E 214th St · BBL 2046610051: board reads KILLED, status.csv reads NOT SOLD → reconcile in the Space
-- **board_export.csv** line 151 · 2116 Crotona Ave: envelope dead as computed · BBL 2030960051: board reads KILLED; status.csv has no row for this BBL → add the status to status.csv with its evidence
-- **board_export.csv** line 152 · 716-722 E 181 St: envelope dead as computed · BBL 2030960056: board reads KILLED; status.csv has no row for this BBL → add the status to status.csv with its evidence
+## board (1)
+- **board_export.csv**: board export not in the repo, so the board-vs-files diff cannot run → commit bounty/inbox/board_export.csv
 
 ## church (1)
 - **zoning.csv** line 46 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
