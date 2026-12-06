@@ -1,0 +1,41 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shapely/measurement.py:72: RuntimeWarning: invalid value encountered in distance
+  return lib.distance(a, b, **kwargs)
+MapPLUTO live version 26v3; snapshot None
+datasets this run: ['pluto', 'ztld', 'dcp_layers', 'fema', 'dof', 'dob', 'acris', 'context']
+pluto: 89169 lots, 89169 polygons, version ['26v3']; NYC Open Data 64uk-42ks: 89384 Bronx rows, version 26v3
+  pluto: 62s
+ztld: 89301 rows (updated 2026-11-05)
+  ztld: 23s
+dcp layers: {'zoning_districts': 1053, 'special_districts': 80, 'mih_areas': 55, 'dcm_streets': 4803} e-designations 1665
+  dcp_layers: 6s
+fema: 799 zone polygons, 52 panels
+  fema: 9s
+dof: 218844 rows, roll 2027
+  dof: 127s
+dob: 48780 filings (62535 BIS NB/A1/DM, 48650 BIS board-history rows, 0 DOB NOW)
+  dob: 284s
+acris: 400 board BBLs, 7848 legals, 7352 documents, 18879 parties, good through 2026-10-31
+  acris: 620s
+context: 89169 lots (1 without geometry), 5277 split, 1501 church-flagged
+  context: 2006s
+
+SNAPSHOT STATUS
+  acris              OK      extracted 2026-12-06 (0d)  rows -  release: -
+  acris_legals       OK      extracted 2026-12-06 (0d)  rows 7848  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris_master       OK      extracted 2026-12-06 (0d)  rows 7352  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris_parties      OK      extracted 2026-12-06 (0d)  rows 18879  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  context            OK      extracted 2026-12-06 (0d)  rows 89169  release: derived
+  dcm_streets        OK      extracted 2026-12-06 (0d)  rows 4803  release: service data last edited 2025-12-01
+  dcp_layers         OK      extracted 2026-12-06 (0d)  rows -  release: -
+  dob                OK      extracted 2026-12-06 (0d)  rows 48780  release: BIS updated 2026-12-06; DOB NOW updated 2026-12-05
+  dof                OK      extracted 2026-12-06 (0d)  rows 218844  release: roll 2027; updated 2026-09-14
+  e_designations     OK      extracted 2026-12-06 (0d)  rows 1665  release: service current at extraction
+  fema               OK      extracted 2026-12-06 (0d)  rows -  release: -
+  fema_panels        OK      extracted 2026-12-06 (0d)  rows 52  release: effective 2007-09-05 to 2019-08-28
+  fema_zones         OK      extracted 2026-12-06 (0d)  rows 799  release: DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28
+  lot_geom           OK      extracted 2026-12-06 (0d)  rows 89169  release: 26v3
+  mih_areas          OK      extracted 2026-12-06 (0d)  rows 55  release: service data last edited 2026-11-23
+  pluto              OK      extracted 2026-12-06 (0d)  rows 89169  release: 26v3
+  special_districts  OK      extracted 2026-12-06 (0d)  rows 80  release: service data last edited 2026-11-23
+  zoning_districts   OK      extracted 2026-12-06 (0d)  rows 1053  release: service data last edited 2022-12-14
+  ztld               OK      extracted 2026-12-06 (0d)  rows 89301  release: 2026-11-05

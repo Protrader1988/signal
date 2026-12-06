@@ -1,0 +1,227 @@
+{
+  "about": "BOUNTY Bronx snapshot manifest. Staleness = days since extracted_utc; publisher_release is the source's own date.",
+  "datasets": {
+    "acris": {
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "note": "see acris_legals / acris_master / acris_parties",
+      "status": "OK"
+    },
+    "acris_legals": {
+      "board_bbls": 400,
+      "bytes": 86915,
+      "dataset": "ACRIS Real Property Legals (board BBLs)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/acris_legals.csv.gz",
+      "publisher": "NYC Department of Finance (ACRIS)",
+      "publisher_release": "ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)",
+      "rows": 7848,
+      "sha256": "5659c08a489a7b5290a09e313fbfb1c10980d15a8913b535625ab0137f26cadb",
+      "source": "https://data.cityofnewyork.us/resource/8h5j-fqxa",
+      "status": "OK"
+    },
+    "acris_master": {
+      "board_bbls": 400,
+      "bytes": 124175,
+      "dataset": "ACRIS Real Property Master (board BBLs)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/acris_master.csv.gz",
+      "publisher": "NYC Department of Finance (ACRIS)",
+      "publisher_release": "ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)",
+      "rows": 7352,
+      "sha256": "3e92abfd45ac55c629d72e2b73339304a6d3ad972a76196fee1ef64956713a21",
+      "source": "https://data.cityofnewyork.us/resource/bnx9-e6tj",
+      "status": "OK"
+    },
+    "acris_parties": {
+      "board_bbls": 400,
+      "bytes": 277282,
+      "dataset": "ACRIS Real Property Parties (board BBLs)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/acris_parties.csv.gz",
+      "publisher": "NYC Department of Finance (ACRIS)",
+      "publisher_release": "ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)",
+      "rows": 18879,
+      "sha256": "48c627f2101cf206e2cad9677952c106ad5235e6dd849c886eb4325731954682",
+      "source": "https://data.cityofnewyork.us/resource/636b-3b5g",
+      "status": "OK"
+    },
+    "context": {
+      "bytes": 1243222,
+      "dataset": "Per-lot context (derived): split portions, street widths, MIH, transit zone, flood zone/panel, (E), church flag",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/lot_context.csv.gz",
+      "inputs": {
+        "dcm_streets": "service data last edited 2025-12-01",
+        "e_designations": "service current at extraction",
+        "fema_panels": "effective 2007-09-05 to 2019-08-28",
+        "fema_zones": "DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28",
+        "pluto": "26v3",
+        "zoning_districts": "service data last edited 2022-12-14"
+      },
+      "lots_without_geometry": 1,
+      "publisher": "BOUNTY (derived from the snapshot files listed in inputs)",
+      "publisher_release": "derived",
+      "rows": 89169,
+      "sha256": "8bf6e6ccbfd8d2f24e1825cdd230f9feeef13faed2e55001340194da5c78a96e",
+      "source": "bounty/snapshot/build.py ds_context",
+      "status": "OK"
+    },
+    "dcm_streets": {
+      "bytes": 241148,
+      "dataset": "DCP DCM_Street_Center_Line (Bronx extent)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/dcm_streets.json.gz",
+      "publisher": "NYC Department of City Planning",
+      "publisher_release": "service data last edited 2025-12-01",
+      "rows": 4803,
+      "sha256": "8ad1491dc88b24cf9766c0e41d056c668b69908a741e0e062093fe9495af95cf",
+      "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/DCM_Street_Center_Line/FeatureServer/0",
+      "status": "OK"
+    },
+    "dcp_layers": {
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "note": "zoning_districts, special_districts, mih_areas, dcm_streets, e_designations",
+      "status": "OK"
+    },
+    "dob": {
+      "board_bbls": 400,
+      "bytes": 2210176,
+      "dataset": "DOB job filings, Bronx (BIS NB/A1/DM all lots + full BIS history for board BBLs + all DOB NOW filings)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/dob_filings.csv.gz",
+      "publisher": "NYC Department of Buildings",
+      "publisher_release": "BIS updated 2026-12-06; DOB NOW updated 2026-12-05",
+      "rows": 48780,
+      "sha256": "a63a14fbfa6360553e0b392634a11c18f4c8b1060f416ce8c15f177a5ff92621",
+      "source": "https://data.cityofnewyork.us/resource/ic3t-wcy2 ; https://data.cityofnewyork.us/resource/w9ak-ipjd",
+      "status": "OK"
+    },
+    "dof": {
+      "bytes": 5675713,
+      "dataset": "DOF Property Valuation and Assessment (Bronx, roll year 2027)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/dof_valuation.csv.gz",
+      "publisher": "Department of Finance",
+      "publisher_release": "roll 2027; updated 2026-09-14",
+      "rows": 218844,
+      "sha256": "35895de0c46d464dbcb3894654feca37a10128824fca1b09843056a7c15d5b7e",
+      "source": "https://data.cityofnewyork.us/resource/8y4t-faws",
+      "status": "OK"
+    },
+    "e_designations": {
+      "bytes": 10356,
+      "dataset": "DCP (E) Designations (Bronx)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/e_designations.csv.gz",
+      "publisher": "NYC Department of City Planning",
+      "publisher_release": "service current at extraction",
+      "rows": 1665,
+      "sha256": "ec74e8d3193a8ee33287c14dc28c345e4bc37ba65f02f831d2a7ac5637fb6d6f",
+      "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nyedesignations/FeatureServer/0",
+      "status": "OK"
+    },
+    "fema": {
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "note": "see fema_zones / fema_panels",
+      "status": "OK"
+    },
+    "fema_panels": {
+      "bytes": 1328,
+      "dataset": "FEMA NFHL FIRM Panels (Bronx extent)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/fema_panels.json.gz",
+      "publisher": "FEMA",
+      "publisher_release": "effective 2007-09-05 to 2019-08-28",
+      "rows": 52,
+      "sha256": "837dc790d159b0c2928763b417034e106c9c22c56101280a0be8d0193e00d62e",
+      "source": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/3",
+      "status": "OK"
+    },
+    "fema_zones": {
+      "bytes": 4625892,
+      "dataset": "FEMA NFHL Flood Hazard Zones (Bronx extent)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/fema_zones.json.gz",
+      "publisher": "FEMA",
+      "publisher_release": "DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28",
+      "rows": 799,
+      "sha256": "82e3ac450d14ce8df1676a213ad216f162d12780d7b4512ef572195bde807aff",
+      "source": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28",
+      "status": "OK"
+    },
+    "lot_geom": {
+      "bytes": 2661686,
+      "dataset": "MapPLUTO lot polygons (Bronx), WGS84, 6 decimals",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/lot_geom.json.gz",
+      "publisher": "NYC Department of City Planning",
+      "publisher_release": "26v3",
+      "rows": 89169,
+      "sha256": "b7a6592c012c4c59c2742cf52bce175f57ba1eb4f9ca86053cce9048c4ceaa62",
+      "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/MAPPLUTO/FeatureServer/0",
+      "status": "OK"
+    },
+    "mih_areas": {
+      "bytes": 11581,
+      "dataset": "DCP nycmih (Bronx extent)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/mih_areas.json.gz",
+      "publisher": "NYC Department of City Planning",
+      "publisher_release": "service data last edited 2026-11-23",
+      "rows": 55,
+      "sha256": "2e21fb9244a704823ae93bab57a6ad98291098d5c1b029b1a9ffd56a3a64de6e",
+      "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nycmih/FeatureServer/0",
+      "status": "OK"
+    },
+    "pluto": {
+      "bytes": 5803478,
+      "cross_check": "NYC Open Data 64uk-42ks: 89384 Bronx rows, version 26v3",
+      "dataset": "MapPLUTO (Bronx tax lots, all fields)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/pluto.csv.gz",
+      "publisher": "NYC Department of City Planning",
+      "publisher_release": "26v3",
+      "rows": 89169,
+      "sha256": "c99f5ec766586a45798d27d64a5e6e058e97ca4adc637f23bcf376c452e9d589",
+      "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/MAPPLUTO/FeatureServer/0",
+      "status": "OK"
+    },
+    "special_districts": {
+      "bytes": 24758,
+      "dataset": "DCP nysp_sd (Bronx extent)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/special_districts.json.gz",
+      "publisher": "NYC Department of City Planning",
+      "publisher_release": "service data last edited 2026-11-23",
+      "rows": 80,
+      "sha256": "70fef400b9a6afe84fd83a8e5c2742c49d849e857f96c91f3c144db34e679d17",
+      "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nysp_sd/FeatureServer/0",
+      "status": "OK"
+    },
+    "zoning_districts": {
+      "bytes": 609610,
+      "dataset": "DCP ZoningDistricts (Bronx extent)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/zoning_districts.json.gz",
+      "publisher": "NYC Department of City Planning",
+      "publisher_release": "service data last edited 2022-12-14",
+      "rows": 1053,
+      "sha256": "ac9c4c853dc640d980d2a01d4ddd49bf8345e41d7a99db57c7fef398c2ff25fb",
+      "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/ZoningDistricts/FeatureServer/0",
+      "status": "OK"
+    },
+    "ztld": {
+      "bytes": 488177,
+      "dataset": "NYC Zoning Tax Lot Database (Bronx)",
+      "extracted_utc": "2026-12-06T16:07:22Z",
+      "file": "bounty/snapshot/bx/ztld.csv.gz",
+      "publisher": "Department of City Planning (DCP)",
+      "publisher_release": "2026-11-05",
+      "rows": 89301,
+      "sha256": "55b84b8d25d592c2d1c36347b714c5496e16424826e231c7b497305b534d338b",
+      "source": "https://data.cityofnewyork.us/resource/fdkv-4t4z",
+      "status": "OK"
+    }
+  },
+  "updated_utc": "2026-12-06T16:07:22Z"
+}
