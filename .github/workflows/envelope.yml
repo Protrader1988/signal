@@ -1,0 +1,54 @@
+name: bounty-envelope
+
+# BOUNTY Envelope Engine, Level 1: acceptance tests gate the run, then every NYC row in
+# bounty/inbox/zoning.csv gets fittable_sf / fit_ratio / fit_verdict written back from
+# MapPLUTO + DCP GIS. Runs when zoning.csv or the engine changes, and once a day.
+on:
+  push:
+    paths:
+      - "bounty/inbox/zoning.csv"
+      - "site/envelope/**"
+      - "bounty/engine/envelope_batch.mjs"
+      - "bounty/envelope/**"
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: bounty-envelope
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  envelope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Acceptance tests (spec §7, Phase 1)
+        run: node bounty/envelope/acceptance.test.mjs
+      - name: Polygon clipper for split lots
+        run: npm install --no-save --no-package-lock polygon-clipping@0.15.7
+      - name: Envelope write-back
+        run: node bounty/engine/envelope_batch.mjs 2>&1 | tee bounty/data/envelope_run.log
+      - name: Commit and verify against the live file
+        run: |
+          git config user.name "bounty-actions"
+          git config user.email "actions@github.com"
+          git add bounty/inbox/zoning.csv bounty/data/envelope_run.log
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "bounty: envelope fit write-back [skip ci]"
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          [ "$ok" = 1 ] || exit 1
+          git fetch -q origin main
+          git show origin/main:bounty/inbox/zoning.csv | head -1 | grep -q "fit_verdict" || { echo "live zoning.csv missing fit_verdict"; exit 1; }
+          echo "live rows with a verdict: $(git show origin/main:bounty/inbox/zoning.csv | grep -cE 'FITS|ENVELOPE-LIMITED|UPSIDE FOUND')"

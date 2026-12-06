@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>BOUNTY · Envelope Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./envelope/vendor/three.module.min.js" } }</script>
+<script src="./envelope/vendor/polygon-clipping.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#05080a; --bg2:#070b0e; --surface:#0a1014; --surface2:#0d141a; --surface3:#122029;
+    --line:#16232b; --line2:#1f313c; --em:#2fd39a; --em2:#7ce8c3; --emline:rgba(47,211,154,.16);
+    --gold:#c9a227; --gold2:#e6c976; --text:#eef4f2; --text2:#9bb0aa; --muted:#5f7570;
+    --down:#ff5d5d; --warn:#f2b23e; --info:#5aa2ff;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace; --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --serif:'Playfair Display',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(1000px 520px at 80% -6%,rgba(47,211,154,.05),transparent 60%)}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  a{color:var(--em2);text-decoration:none}
+  header{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);background:rgba(5,8,10,.9);border-bottom:1px solid var(--emline)}
+  .hbar{max-width:1280px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .wordmark{font-family:var(--serif);font-weight:800;font-size:22px;letter-spacing:5px;background:linear-gradient(180deg,#e9fff6,#2fd39a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+  .back{margin-left:auto;font-family:var(--mono);font-size:12px}
+  .wrap{max-width:1280px;margin:0 auto;padding:18px 22px 90px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:16px;overflow:hidden}
+  .card-head{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .code{font-family:var(--mono);font-size:10px;letter-spacing:1.4px;color:var(--em);border:1px solid var(--emline);border-radius:5px;padding:2px 7px}
+  .t{font-size:13px;font-weight:600}
+  .body{padding:14px 18px}
+  form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
+  label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:5px}
+  input,select{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:7px;color:var(--text);padding:9px 10px;font-family:var(--mono);font-size:13px}
+  input:focus,select:focus{outline:none;border-color:var(--em)}
+  button{background:#0d2a1e;border:1px solid #1d5a41;color:var(--em2);border-radius:7px;padding:9px 16px;font-family:var(--mono);font-size:12px;cursor:pointer;white-space:nowrap}
+  button:hover{border-color:var(--em)}
+  .hint{color:var(--muted);font-size:12px;margin-top:9px}
+  .grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  @media(max-width:980px){.grid2{grid-template-columns:1fr} form{grid-template-columns:1fr 1fr}}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);font-weight:600;background:var(--bg2)}
+  td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .verdict{display:inline-block;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:1.4px;border-radius:7px;padding:6px 12px}
+  .v-FITS{color:#05080a;background:var(--em)} .v-UPSIDE{color:#05080a;background:var(--gold2)} .v-LIMITED{color:#fff;background:var(--down)} .v-NONE{background:var(--surface3)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+  .kpi{background:var(--surface);padding:12px 16px}
+  .kpi .k{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+  .kpi .v{font-family:var(--mono);font-size:20px;margin-top:2px}
+  .kpi .s{font-size:11px;color:var(--text2)}
+  #view{height:470px;position:relative}
+  .viewbar{display:flex;gap:8px;margin-left:auto}
+  .flag{font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line);color:var(--text2)}
+  .flag b{color:var(--warn);font-family:var(--mono);font-size:11px;margin-right:6px}
+  .cites{font-family:var(--mono);font-size:11.5px;color:var(--text2);columns:2;column-gap:28px}
+  .cites div{break-inside:avoid;padding:2px 0}
+  .muted{color:var(--muted)} .em{color:var(--em2)} .warn{color:var(--warn)} .down{color:var(--down)}
+  #status{font-family:var(--mono);font-size:12px;color:var(--text2);margin-top:10px;white-space:pre-wrap}
+  .lots td input{padding:4px 6px;font-size:12px;width:90px}
+  .lots td select{padding:4px 6px;font-size:12px;width:auto}
+  .pill{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line2);border-radius:20px;padding:1px 8px;color:var(--text2);margin-right:4px}
+  pre{font-family:var(--mono);font-size:11.5px;color:var(--text2);white-space:pre-wrap;word-break:break-all}
+  .nb td{font-size:12px;padding:5px 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div><div class="wordmark">BOUNTY</div><div class="sub">Envelope Engine · Level 1 fit</div></div>
+    <a class="back" href="bounty.html">← Development Terminal</a>
+  </div>
+</header>
+<div class="wrap">
+  <div class="card">
+    <div class="card-head"><span class="code">L1</span><span class="t">What can really be built here</span></div>
+    <div class="body">
+      <form id="f">
+        <div><label>BBL(s) or address</label><input id="q" placeholder="2028640021  ·  2030960007, 2030960008, 2030960009  ·  1337 Inwood Ave" autocomplete="off"></div>
+        <div><label>Borough (address search)</label><select id="boro"><option value="">any</option><option>BX</option><option>BK</option><option>QN</option><option>MN</option><option>SI</option></select></div>
+        <div><label>Ask price ($, optional)</label><input id="price" inputmode="numeric" placeholder="9,000,000"></div>
+        <div><label>MIH area</label><select id="mih"><option value="auto">auto (DCP)</option><option value="in">in MIH</option><option value="out">outside MIH</option></select></div>
+        <div><label>Parking geography</label><select id="pz"><option value="">show all zones</option><option value="ITZ">Inner Transit Zone</option><option value="OTZ">Outer Transit Zone</option><option value="BGTZ">Beyond GTZ</option></select></div>
+        <div><button type="submit">Run envelope</button></div>
+      </form>
+      <div class="hint">Several BBLs separated by commas or spaces are one assemblage (adjacent lots on one street). Every lot is judged as if vacant. Official public data only: MapPLUTO (NYC Open Data 64uk-42ks), DCP zoning districts, Digital City Map street widths, DCP MIH areas.</div>
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <div id="out" style="display:none">
+    <div class="card">
+      <div class="card-head"><span class="code">LOT</span><span class="t" id="title">—</span><span id="verdict" style="margin-left:auto"></span></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><span class="code">3D</span><span class="t">Massing</span>
+          <div class="viewbar"><select id="tierSel" style="width:auto;padding:5px 8px;font-size:12px"><option value="std">Standard tier</option><option value="uap">Affordable tier</option></select>
+          <button id="png">⬇ PNG</button></div></div>
+        <div id="view"></div>
+        <div class="hint" style="padding:0 18px 12px">Solid: fittable floor plates (green to base height, blue above the setback). Dashed gold: legal envelope (street wall to base height, setback to max height). Curb shown at an assumed 15 ft sidewalk. Drag to orbit, scroll to zoom.</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="code">TIERS</span><span class="t">FAR envelope vs geometric envelope</span></div>
+        <div id="tiers"></div>
+        <div class="body" id="upside"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="code">LOTS</span><span class="t">Per-lot contributions</span><span class="muted" style="font-size:12px">edit a field and press Re-run to override the public record</span><button id="rerun" style="margin-left:auto">Re-run</button></div>
+      <div id="lots" style="overflow-x:auto"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><div class="card-head"><span class="code">PLATES</span><span class="t">Floor schedule (standard tier)</span></div><div id="floors" style="max-height:420px;overflow:auto"></div></div>
+      <div class="card">
+        <div class="card-head"><span class="code">FLAGS</span><span class="t">Constraints and diligence</span></div><div class="body" id="flags"></div>
+        <div class="card-head" style="border-top:1px solid var(--line)"><span class="code">PARK</span><span class="t">Parking (constraint line)</span></div><div id="parking"></div>
+      </div>
+    </div>
+
+    <div class="card"><div class="card-head"><span class="code">BLOCK</span><span class="t">Same-block lots (assemblage candidates)</span><span class="muted" style="font-size:12px">tick lots to add, then Re-run</span></div><div id="nbrs" style="max-height:300px;overflow:auto"></div></div>
+
+    <div class="card"><div class="card-head"><span class="code">CITE</span><span class="t">Citations and assumptions</span></div><div class="body"><div class="cites" id="cites"></div></div></div>
+    <div class="card"><div class="card-head"><span class="code">CSV</span><span class="t">zoning.csv fields</span><button id="copyCsv" style="margin-left:auto">Copy</button></div><div class="body"><pre id="csv"></pre></div></div>
+  </div>
+</div>
+
+<script type="module">
+import { analyze, csvFields } from "./envelope/engine.js";
+import * as D from "./envelope/data_nyc.js";
+import { MassingView } from "./envelope/massing.js";
+import * as R from "./envelope/rules_nyc.js";
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n, d = 0) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const status = (t) => { $("status").textContent = t; };
+let VIEW = null, STATE = null;
+
+async function resolveInput(q, boro) {
+  const bbls = (q.match(/[1-5]\d{9}/g) || []).map(D.parseBBL).filter(Boolean);
+  if (bbls.length) return [...new Set(bbls)];
+  const rows = await D.plutoByAddress(q, boro || undefined);
+  if (!rows.length) throw new Error("No MapPLUTO lot matches that address. Try the BBL (ZoLa shows it).");
+  return [D.parseBBL(rows[0].bbl)];
+}
+
+async function loadLot(bbl, log) {
+  const p = await D.plutoByBBL(bbl);
+  const lot = D.lotFromPluto(p);
+  lot.sources = ["MapPLUTO (64uk-42ks)"];
+  try {
+    const st = await D.streetWidths(lot);
+    lot.streetInfo = st;
+    lot.wide = st.frontWidth != null ? st.frontWidth >= R.WIDE_STREET_FT : false;
+    lot.sideWide = st.crossWidth != null ? st.crossWidth >= R.WIDE_STREET_FT : false;
+    lot.wideSource = st.frontWidth != null ? `${st.street}: ${st.frontWidth} ft mapped (DCM)` : "street width not found: narrow assumed (conservative)";
+  } catch (e) { lot.wide = false; lot.wideSource = `street width lookup failed (${e.message}): narrow assumed`; }
+  if (lot.split) {
+    try { const sp = await D.splitPortions(bbl, window.polygonClipping); lot.portions = sp.portions; lot.portionSource = sp.source; }
+    catch (e) {
+      const ds = lot.districts.length ? lot.districts : [lot.zonedist];
+      lot.portions = ds.map((d) => ({ district: d, area: Math.round(lot.lotArea / ds.length) }));
+      lot.portionSource = `GIS split failed (${e.message}): EQUAL SPLIT PLACEHOLDER, enter the real portion areas below`;
+    }
+  }
+  try { lot.mih = await D.inMIH(lot); } catch { lot.mih = undefined; }
+  log(`✓ ${bbl} ${lot.address} · ${lot.zonedist}${lot.split ? " (split)" : ""} · ${fmt(lot.lotArea)} SF`);
+  return lot;
+}
+
+function opts() {
+  const price = +String($("price").value).replace(/[^0-9.]/g, "") || undefined;
+  const m = $("mih").value;
+  const autoMIH = STATE?.lots.some((l) => l.mih?.inMIH) ? true : STATE?.lots.every((l) => l.mih && l.mih.inMIH === false) ? false : undefined;
+  return { price, inMIH: m === "in" ? true : m === "out" ? false : autoMIH, parkingZone: $("pz").value || undefined };
+}
+
+async function run(e) {
+  e?.preventDefault();
+  const q = $("q").value.trim(); if (!q) return;
+  $("out").style.display = "none";
+  const lines = []; const log = (t) => { lines.push(t); status(lines.join("\n")); };
+  try {
+    log("resolving…");
+    const bbls = await resolveInput(q, $("boro").value);
+    const lots = [];
+    for (const b of bbls) lots.push(await loadLot(b, log));
+    STATE = { lots };
+    const url = new URL(location); url.searchParams.set("bbl", bbls.join(","));
+    if ($("price").value) url.searchParams.set("price", String($("price").value).replace(/[^0-9]/g, "")); history.replaceState(null, "", url);
+    compute();
+    loadNeighbors(bbls[0], bbls);
+  } catch (err) { log(`✗ ${err.message}`); }
+}
+
+function compute() {
+  const site = analyze(STATE.lots, opts());
+  const L0 = STATE.lots[0];
+  site.street = L0.streetInfo?.street || "";
+  site.wideLabel = STATE.lots.some((l) => l.wide) ? "WIDE" : "NARROW";
+  STATE.site = site;
+  render(site);
+}
+
+function verdictBadge(v) {
+  const cls = v === "FITS" ? "v-FITS" : v === "UPSIDE FOUND" ? "v-UPSIDE" : v === "ENVELOPE-LIMITED" ? "v-LIMITED" : "v-NONE";
+  return `<span class="verdict ${cls}">${esc(v)}</span>`;
+}
+
+function render(site) {
+  $("out").style.display = "";
+  const r = site.result, s = r.tiers.std, u = r.tiers.uap, lots = STATE.lots;
+  const affLabel = opts().inMIH ? "MIH / UAP" : "UAP";
+  $("tierSel").options[1].text = `${affLabel} tier`;
+  $("title").innerHTML = lots.map((l) => `${esc(l.address)} <span class="muted mono">BBL ${l.bbl}</span>`).join(" + ");
+  $("verdict").innerHTML = verdictBadge(r.verdict);
+  const gov = s.fitRatio != null && s.fitRatio < 1;
+  $("kpis").innerHTML = [
+    ["Lot area", fmt(site.summary.lotArea) + " SF", `${fmt(site.summary.frontage, 1)} × ${fmt(site.summary.depth, 1)} ft · ${site.summary.lotType}`],
+    ["Standard ZFA", fmt(s.zfa) + " SF", `Level 0 read ${fmt(r.level0)} SF`],
+    ["Fittable (std)", s.fittable == null ? "n/a" : fmt(s.fittable) + " SF", s.fitRatio == null ? (s.note || "") : `fit ratio ${s.fitRatio.toFixed(2)}`],
+    ["Governing BSF", fmt(s.governing) + " SF", gov ? "envelope governs" : "FAR governs"],
+    ["Units (std)", `${fmt(s.governingUnitsPlanning)} <span class="muted" style="font-size:12px">@795</span>`, `${fmt(s.governingUnitsDUF)} legal max @680 (§23-52)`],
+    [`${affLabel} BSF`, fmt(u.governing) + " SF", `${fmt(u.governingUnitsPlanning)} @795 · ${fmt(u.governingUnitsDUF)} @680`],
+    ...(r.price ? [["Price / BSF", "$" + fmt(r.price.perFittable), `${r.price.pass} · $${fmt(r.price.perBSF)} per ZFA SF · line $120 ($125 w/ approvals)`]] : []),
+  ].map(([k, v, sub]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(sub)}</div></div>`).join("");
+
+  // tiers
+  const row = (label, f) => `<tr><td>${label}</td><td class="n">${f(s)}</td><td class="n">${f(u)}</td></tr>`;
+  const far = (t) => site.summary.lotArea ? (t.zfa / site.summary.lotArea).toFixed(2) : "—";
+  $("tiers").innerHTML = `<table><thead><tr><th></th><th class="n">Standard</th><th class="n">${affLabel}</th></tr></thead><tbody>
+    ${row("Effective FAR (lot)", far)}
+    ${row("Zoning floor area (ZFA) · §23-22", (t) => fmt(t.zfa))}
+    ${row("Max base / max height · §23-432", (t) => t.heights ? `${t.heights.base}' / ${t.heights.height}'` : "—")}
+    ${row("Floors @10 ft (base / total)", (t) => t.geometry ? `${t.geometry.nBase} / ${t.geometry.nFloors}` : "—")}
+    ${row("Fittable SF (geometric envelope)", (t) => t.fittable == null ? "n/a" : fmt(t.fittable))}
+    ${row("Fit ratio", (t) => t.fitRatio == null ? "—" : `<span class="${t.fitRatio < 1 ? "down" : "em"}">${t.fitRatio.toFixed(2)}</span>`)}
+    ${row("Governing BSF", (t) => `<b>${fmt(t.governing)}</b>`)}
+    ${row("Units, legal max @680 · §23-52", (t) => fmt(t.governingUnitsDUF))}
+    ${row("Units, planning @795 gross", (t) => fmt(t.governingUnitsPlanning))}
+    ${r.price ? row("Price per governing BSF", (t) => "$" + fmt(r.price.ask / Math.max(1, t.governing), 2)) : ""}
+  </tbody></table>`;
+  const up = r.upside.length
+    ? `<div class="t" style="margin-bottom:6px">Understatement check</div>` + r.upside.map((x) => `<div class="flag"><b>UPSIDE</b>${esc(x.tier)}: <span class="em mono">+${fmt(x.delta)} SF</span> <span class="muted">(${esc(x.cite)})</span></div>`).join("")
+    : `<div class="muted">Understatement check: no bonus tier lifts buildable SF materially (10%) above the standard read.</div>`;
+  $("upside").innerHTML = up + (r.verdict === "ENVELOPE-LIMITED" ? `<div class="flag"><b>LIMITED</b>The FAR number overstates this lot by ${fmt(s.zfa - s.fittable)} SF. Price and units above use the fittable figure.</div>` : "");
+
+  // lots
+  $("lots").innerHTML = `<table class="lots"><thead><tr><th>BBL</th><th>Address</th><th>District portions (SF)</th><th class="n">Lot SF</th><th class="n">Frontage</th><th class="n">Depth</th><th>Position</th><th>Street</th><th class="n">FAR std / aff</th><th class="n">ZFA std</th><th class="n">ZFA aff</th></tr></thead><tbody>` +
+    site.lots.map((L, i) => {
+      const lot = lots[i];
+      const parts = L.portions.map((p, j) => `<div><input data-i="${i}" data-p="${j}" data-k="parea" value="${p.area}"> ${esc(p.raw)}${p.district && p.district !== p.raw ? ` <span class="muted">→ ${esc(p.district)}</span>` : ""}${p.note ? ` <span class="warn">${esc(p.note)}</span>` : ""}</div>`).join("");
+      const farTxt = L.portions.map((p) => `${p.far.std ?? 0} / ${p.far.uap ?? 0}`).join("<br>");
+      return `<tr><td class="mono">${L.bbl || "—"}</td><td>${esc(L.address)}${lot.portionSource ? `<div class="muted" style="font-size:11px">${esc(lot.portionSource)}</div>` : ""}</td><td>${parts}</td>
+        <td class="n"><input data-i="${i}" data-k="lotArea" value="${lot.lotArea}"></td><td class="n"><input data-i="${i}" data-k="frontage" value="${lot.frontage}"></td><td class="n"><input data-i="${i}" data-k="depth" value="${Math.round(lot.depth * 100) / 100}"></td>
+        <td><select data-i="${i}" data-k="lotType">${["interior", "corner", "through"].map((t) => `<option ${t === lot.lotType ? "selected" : ""}>${t}</option>`).join("")}</select></td>
+        <td><select data-i="${i}" data-k="wide"><option value="1" ${lot.wide ? "selected" : ""}>wide</option><option value="0" ${!lot.wide ? "selected" : ""}>narrow</option></select><div class="muted" style="font-size:11px">${esc(lot.wideSource || "")}</div></td>
+        <td class="n">${farTxt}</td><td class="n">${fmt(L.zfa.std)}</td><td class="n">${fmt(L.zfa.uap)}</td></tr>`;
+    }).join("") + `<tr><td colspan="9"><b>Development site</b></td><td class="n"><b>${fmt(s.zfa)}</b></td><td class="n"><b>${fmt(u.zfa)}</b></td></tr></tbody></table>`;
+
+  // floors
+  if (s.geometry) {
+    $("floors").innerHTML = `<table><thead><tr><th>Floor</th><th class="n">Elev</th><th class="n">Rear yd</th><th class="n">Plate W × D</th><th class="n">Plate SF</th><th></th></tr></thead><tbody>` +
+      s.geometry.floors.slice().reverse().map((f) => `<tr><td class="mono">${f.floor}</td><td class="n">${f.bottom}'–${f.top}'</td><td class="n">${f.rearYard}'</td><td class="n">${f.plateW} × ${f.plateD}</td><td class="n">${fmt(f.plate)}</td><td style="font-size:11px" class="muted">${f.setback ? "setback" : ""}${f.coverageCapped ? " coverage cap" : ""}</td></tr>`).join("") +
+      `<tr><td colspan="4"><b>Fittable total</b> <span class="muted">(coverage ${Math.round(s.geometry.coverage * 100)}% = ${fmt(s.geometry.coverageSF)} SF)</span></td><td class="n"><b>${fmt(s.fittable)}</b></td><td></td></tr></tbody></table>`;
+  } else $("floors").innerHTML = `<div class="body muted">${esc(s.note || "")}</div>`;
+
+  // flags
+  const fl = [...site.flags.map((f) => [f.code.toUpperCase(), f.text])];
+  for (const l of lots) {
+    if (l.special.length) fl.push(["SPECIAL", `${l.bbl}: special purpose district ${l.special.join(", ")}; its rules can modify FAR, height and use. Read the district chapter before relying on these numbers.`]);
+    if (l.overlays.length) fl.push(["OVERLAY", `${l.bbl}: commercial overlay ${l.overlays.join(", ")} (ground-floor commercial allowed; residential bulk unchanged)`]);
+    if (l.edesig) fl.push(["(E)", `${l.bbl}: E-designation ${l.edesig} (hazmat / noise / air diligence before permits)`]);
+    if (l.landmark || l.histdist) fl.push(["LPC", `${l.bbl}: ${[l.landmark, l.histdist].filter(Boolean).join(" · ")} (Landmarks review)`]);
+    { const fr = R.FAR[l.zonedist]; const std = Array.isArray(fr) ? fr[0] : fr?.narrow?.[0];
+      if (l.residfarPLUTO && std && Math.abs(l.residfarPLUTO - std) > 0.01)
+        fl.push(["PLUTO", l.zonedist === "R6" && l.residfarPLUTO === 2.43
+          ? `${l.bbl}: MapPLUTO residfar 2.43 is pre-reform; §23-22 R6 = 2.20 standard / 3.90 affordable. The engine uses §23-22.`
+          : `${l.bbl}: MapPLUTO residfar ${l.residfarPLUTO} differs from current §23-22 (${std}); the engine uses §23-22.`]); }
+    if (l.existing?.bldgarea) fl.push(["EXISTING", `${l.bbl}: ${l.existing.bldgclass} ${fmt(l.existing.bldgarea)} SF, ${l.existing.unitsres} units, built ${l.existing.yearbuilt || "?"} (context only; lot judged as if vacant)`]);
+  }
+  $("flags").innerHTML = fl.length ? fl.map(([c, t]) => `<div class="flag"><b>${esc(c)}</b>${esc(t)}</div>`).join("") : `<div class="muted">None.</div>`;
+
+  $("parking").innerHTML = r.parking ? `<table><thead><tr><th>Parking geography</th><th class="n">Std rate</th><th class="n">Spaces (std units)</th><th class="n">Aff. rate</th><th>At grade?</th></tr></thead><tbody>` +
+    r.parking.map((p) => `<tr><td>${p.label} <span class="muted mono" style="font-size:11px">${p.cite}</span></td><td class="n">${Math.round(p.rate * 100)}%</td><td class="n">${p.spacesStandardTier}</td><td class="n">${Math.round(p.affordableRate * 100)}%</td><td>${p.spacesStandardTier === 0 ? "none required" : p.fitsAtGrade ? "fits behind / beside plate" : `<span class="warn">no: needs cellar or waiver</span>`}</td></tr>`).join("") +
+    `</tbody></table><div class="hint" style="padding:0 18px 12px">Find the lot's parking geography on ZoLa (City of Yes transit zones). At grade assumes ~300 SF per space incl. aisle.</div>` : `<div class="body muted">n/a</div>`;
+
+  // citations
+  const asm = [
+    "Floor-to-floor 10 ft for every floor (spec assumption); ground-floor lobby / commercial not deducted at Level 1",
+    "Lot modelled as frontage × (area ÷ frontage); assemblage frontages summed along one street",
+    "Wide street = mapped width ≥ 75 ft (DCM); wide-street FAR / height rows apply within 100 ft of the wide street",
+    "Corner lots: no rear yard (§23-344), 100% coverage, setbacks on both street walls",
+    "Towers (§23-435), eligible-site alternatives (§23-434) and permitted obstructions are not modelled",
+    "MapPLUTO residfar is never used for FAR; §23-22 governs",
+  ];
+  $("cites").innerHTML = site.cites.map((c) => `<div>• ${esc(c)}</div>`).join("") + asm.map((a) => `<div class="muted">◦ ${esc(a)}</div>`).join("");
+
+  const cf = csvFields(site);
+  $("csv").textContent = `fittable_sf,fit_ratio,fit_verdict,plate_units\n${cf.fittable_sf},${cf.fit_ratio},${cf.fit_verdict},${cf.plate_units}` +
+    (r.upside.length ? `\n# upside: ${r.upside.map((x) => `${x.tier} +${x.delta}`).join("; ")}` : "");
+
+  if (!VIEW) VIEW = new MassingView($("view"));
+  VIEW.draw(site, $("tierSel").value);
+}
+
+function readEdits() {
+  document.querySelectorAll("#lots [data-k]").forEach((el) => {
+    const lot = STATE.lots[+el.dataset.i], k = el.dataset.k, v = el.value;
+    if (k === "parea") {
+      if (!lot.portions) lot.portions = [{ district: lot.zonedist, area: lot.lotArea }];
+      lot.portions[+el.dataset.p].area = +v; lot.portionSource = "portion areas entered by user";
+    } else if (k === "lotType") lot.lotType = v;
+    else if (k === "wide") { lot.wide = v === "1"; lot.wideSource = "set by user"; }
+    else lot[k] = +v;
+  });
+}
+
+async function loadNeighbors(bbl, chosen) {
+  try {
+    const rows = await D.blockLots(bbl);
+    const me = D.splitBBL(bbl).lot;
+    const near = rows.filter((r) => Math.abs(+r.lot - me) <= 6);
+    $("nbrs").innerHTML = `<table class="nb"><thead><tr><th></th><th>BBL</th><th>Address</th><th>District</th><th class="n">Lot SF</th><th class="n">Front</th><th>Class</th></tr></thead><tbody>` +
+      near.map((r) => { const b = D.parseBBL(r.bbl); return `<tr><td><input type="checkbox" class="nbx" value="${b}" ${chosen.includes(b) ? "checked" : ""} style="width:auto"></td><td class="mono">${b}</td><td>${esc(r.address)}</td><td>${esc(r.zonedist1)}</td><td class="n">${fmt(r.lotarea)}</td><td class="n">${fmt(r.lotfront, 1)}</td><td>${esc(r.bldgclass)}</td></tr>`; }).join("") + `</tbody></table>`;
+    document.querySelectorAll(".nbx").forEach((x) => x.addEventListener("change", () => {
+      const picked = [...document.querySelectorAll(".nbx:checked")].map((c) => c.value);
+      $("q").value = picked.join(", ");
+    }));
+  } catch (e) { $("nbrs").innerHTML = `<div class="body muted">Block lookup failed: ${esc(e.message)}</div>`; }
+}
+
+$("f").addEventListener("submit", run);
+$("rerun").addEventListener("click", () => {
+  const picked = [...document.querySelectorAll(".nbx:checked")].map((c) => c.value);
+  const cur = STATE.lots.map((l) => l.bbl);
+  if (picked.length && (picked.length !== cur.length || picked.some((b) => !cur.includes(b)))) { $("q").value = picked.join(", "); run(); return; }
+  readEdits(); compute();
+});
+$("tierSel").addEventListener("change", () => STATE?.site && VIEW.draw(STATE.site, $("tierSel").value));
+["mih", "pz", "price"].forEach((id) => $(id).addEventListener("change", () => STATE && compute()));
+$("png").addEventListener("click", () => {
+  const a = document.createElement("a"); a.href = VIEW.png(true);
+  a.download = `envelope_${STATE.lots.map((l) => l.bbl).join("_")}_${$("tierSel").value}.png`; a.click();
+});
+$("copyCsv").addEventListener("click", () => navigator.clipboard?.writeText($("csv").textContent));
+
+const params = new URLSearchParams(location.search);
+if (params.get("bbl")) { $("q").value = params.get("bbl").split(",").join(", "); if (params.get("price")) $("price").value = params.get("price"); run(); }
+window.__envelope = { analyze, get state() { return STATE; } };
+</script>
+</body>
+</html>

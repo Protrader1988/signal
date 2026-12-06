@@ -1,0 +1,253 @@
+// BOUNTY Envelope Engine — Level 0-1 computation (pure functions, no network).
+// Runs in the browser (site/envelope.html) and in Node (acceptance tests, zoning.csv write-back).
+//
+// Model: each lot is a rectangle of its frontage x (lot area / frontage). Floor plates are stacked at a
+// 10 ft floor-to-floor; plates below the base height are cut by lot coverage and the rear yard; plates
+// above the base also set back from every street wall. Lots are judged AS IF VACANT.
+import * as R from "./rules_nyc.js";
+
+const round = (x, d = 0) => { const k = 10 ** d; return Math.round(x * k) / k; };
+
+/** Normalize a MapPLUTO / ZoningDistricts district label to the residential district whose rules apply. */
+export function residentialDistrict(raw) {
+  let z = String(raw || "").toUpperCase().replace(/\s+/g, "").trim();
+  if (!z) return { district: null, rule: "no district" };
+  const mx = z.match(/^M\d-\d[A-Z]?\/(R\d+[A-Z]?(?:-\d)?)/);              // M1-4/R7A (MX pairing)
+  if (mx) return { district: mx[1], rule: `MX pairing ${z}`, cite: R.SRC.mx };
+  if (/^M|^C7|^C8/.test(z)) return { district: null, rule: `${z}: residential use not permitted`, cite: "ZR §42-00 / §32-00 use groups" };
+  if (/^C/.test(z)) {
+    const eq = R.EQUIV[z];
+    return eq ? { district: eq, rule: `${z} = ${eq} equivalent`, cite: R.SRC.equiv }
+              : { district: null, rule: `${z}: residential equivalent not in table, verify`, cite: R.SRC.equiv };
+  }
+  if (/^PARK|^BPC/.test(z)) return { district: null, rule: `${z}: not a buildable district` };
+  return { district: z, rule: z, cite: R.SRC.far };
+}
+
+function farRow(d, wide) {
+  const f = R.FAR[d];
+  if (!f) return null;
+  if (Array.isArray(f)) return f;
+  return wide ? f.wide : f.narrow;
+}
+
+function heightRow(d, wide, tier, inMIH) {
+  const h = R.HEIGHT[d];
+  if (!h) return null;
+  const row = h.std ? h : (wide ? h.wide : h.narrow);
+  if (d === "R8" && wide && tier === "uap" && inMIH === false) return { minBase: 60, base: 125, height: 175, note: "§23-432 fn 3 (outside MIH)" };
+  return row[tier];
+}
+
+/** FAR for one district portion of a lot, blending the wide-street row over the first 100 ft of depth. */
+export function portionFAR(district, opts) {
+  const { wide, depth, tier, inMIH } = opts;
+  const narrowRow = farRow(district, false);
+  if (!narrowRow) return null;
+  const idx = tier === "uap" ? 1 : 0;
+  const wideRow = farRow(district, true);
+  let wideVal = wideRow[idx];
+  // §23-22 fn 2: R8 wide-street UAP 8.64 applies only outside MIH areas.
+  if (district === "R8" && tier === "uap" && inMIH !== false) wideVal = narrowRow[idx];
+  const blended = wide && wideRow !== narrowRow;
+  if (!blended) return { far: narrowRow[idx], wideShare: 0, cite: district === "R6" && !wide ? R.SRC.r6 : R.SRC.far };
+  const share = depth > 0 ? Math.min(R.WIDE_REACH_FT, depth) / depth : 1;
+  return { far: share * wideVal + (1 - share) * narrowRow[idx], wideShare: share, wideFar: wideVal, narrowFar: narrowRow[idx],
+           cite: `${R.SRC.far} (wide-street row within ${R.WIDE_REACH_FT} ft)` };
+}
+
+/** Floor plates of the geometric envelope for one rectangle. Returns floors[] and the totals. */
+export function envelopeGeometry(g) {
+  const { width: W, depth: D, lotArea: A, lotType, frontWide, sideWide, heights, coverageOverride } = g;
+  const ftf = g.floorToFloor || R.FLOOR_TO_FLOOR;
+  const cov = coverageOverride ?? R.COVERAGE[lotType] ?? R.COVERAGE.interior;
+  const covCap = cov * A;
+  const sFront = frontWide ? R.SETBACK.wide : R.SETBACK.narrow;
+  const sSide = sideWide ? R.SETBACK.wide : R.SETBACK.narrow;
+  const nFloors = Math.floor(heights.height / ftf);
+  const nBase = Math.floor(heights.base / ftf);
+  const flags = [];
+
+  const rearAt = (top) => {
+    if (lotType === "corner") return 0;                                          // §23-344
+    if (lotType === "through") {
+      if (D < R.REAR.throughMinDepth) return 0;                                  // §23-343 exception
+      const short = Math.max(0, R.REAR.throughFull - D);
+      const base = top <= R.REAR.split ? R.REAR.throughLow : R.REAR.throughHigh;
+      return Math.max(R.REAR.throughMin, base - short);
+    }
+    let ry = W < R.REAR.narrowLotWidth ? R.REAR.high : (top <= R.REAR.split ? R.REAR.low : R.REAR.high);
+    if (D < R.REAR.shallowDepth) ry = Math.max(R.REAR.shallowMin, ry - R.REAR.shallowRate * (R.REAR.shallowDepth - D));
+    return ry;
+  };
+  if (lotType === "interior" && D < R.REAR.shallowDepth)
+    flags.push({ code: "shallow", text: `lot ${round(D)} ft deep: shallow-lot rear yard reduction applied (assumes the lot existed on 12/15/1961, ${R.SRC.rearShallow})` });
+
+  const floors = [];
+  for (let i = 1; i <= nFloors; i++) {
+    const top = i * ftf;
+    const above = i > nBase;
+    const ry = rearAt(top);
+    let w = W, d = D - ry;
+    if (above) {
+      d -= sFront;
+      if (lotType === "through" && D >= R.REAR.throughMinDepth) d -= sFront;   // second street wall
+      if (lotType === "corner") w -= sSide;
+    }
+    const plate = Math.max(0, Math.min(w * Math.max(0, d), covCap));
+    floors.push({ floor: i, bottom: top - ftf, top, rearYard: round(ry, 1), setback: above, plateW: round(w, 1), plateD: round(Math.max(0, d), 1),
+                  plate: round(plate), coverageCapped: w * d > covCap + 0.5 });
+  }
+  const fittable = floors.reduce((s, f) => s + f.plate, 0);
+  return { floors, fittable, nFloors, nBase, coverage: cov, coverageSF: covCap, setbackFront: sFront, setbackSide: sSide, flags,
+           cites: [R.SRC.coverage, lotType === "corner" ? R.SRC.corner : lotType === "through" ? R.SRC.rearEquiv : R.SRC.rear, R.SRC.height, R.SRC.setback] };
+}
+
+/**
+ * Analyze one development site (a single lot, or an assemblage of adjacent lots).
+ * lots: [{ bbl, address, lotArea, frontage, depth, lotType: interior|corner|through, irregular,
+ *          portions: [{ district, area }] | null, zonedist: "R7-1", wide: bool, sideWide: bool }]
+ * opts: { inMIH: bool|undefined, price: number|undefined, parkingZone: "ITZ"|"OTZ"|"BGTZ"|undefined }
+ */
+export function analyze(lots, opts = {}) {
+  const site = { lots: [], flags: [], cites: new Set() };
+  const tiers = ["std", "uap"];
+  const zfa = { std: 0, uap: 0 }, zfaNarrowOnly = { std: 0 };
+  const districtsSeen = new Set();
+
+  for (const lot of lots) {
+    const portions = (lot.portions && lot.portions.length) ? lot.portions : [{ district: lot.zonedist, area: lot.lotArea }];
+    const pTotal = portions.reduce((s, p) => s + p.area, 0);
+    const scale = pTotal > 0 ? lot.lotArea / pTotal : 1;      // reconcile GIS portion areas to the lot record
+    const depth = lot.depth || (lot.frontage ? lot.lotArea / lot.frontage : 0);
+    const out = { bbl: lot.bbl, address: lot.address, lotArea: lot.lotArea, frontage: lot.frontage, depth, lotType: lot.lotType || "interior",
+                  wide: !!lot.wide, portions: [], zfa: { std: 0, uap: 0 } };
+    for (const p of portions) {
+      const area = p.area * scale;
+      const rd = residentialDistrict(p.district);
+      const row = { raw: p.district, district: rd.district, rule: rd.rule, area: round(area), cite: rd.cite, far: {}, zfa: {} };
+      if (rd.cite) site.cites.add(rd.cite);
+      if (!rd.district || !R.FAR[rd.district]) {
+        row.far = { std: 0, uap: 0 }; row.zfa = { std: 0, uap: 0 };
+        row.note = rd.district ? `${rd.district}: no FAR row in table, verify` : "contributes zero residential floor area";
+      } else {
+        districtsSeen.add(rd.district);
+        for (const t of tiers) {
+          const f = portionFAR(rd.district, { wide: lot.wide, depth, tier: t, inMIH: opts.inMIH });
+          row.far[t] = round(f.far, 4); row.zfa[t] = area * f.far; row.farCite = f.cite;
+          if (f.wideShare) row.wideShare = round(f.wideShare, 4);
+          site.cites.add(f.cite);
+        }
+        const nf = portionFAR(rd.district, { wide: false, depth, tier: "std" });
+        zfaNarrowOnly.std += area * nf.far;
+      }
+      for (const t of tiers) { out.zfa[t] += row.zfa[t]; zfa[t] += row.zfa[t]; }
+      out.portions.push(row);
+    }
+    out.zfa.std = round(out.zfa.std); out.zfa.uap = round(out.zfa.uap);
+    site.lots.push(out);
+  }
+
+  // --- merged geometry: adjacent lots along one street, frontages summed ---
+  const lotArea = lots.reduce((s, l) => s + l.lotArea, 0);
+  const frontage = lots.reduce((s, l) => s + (l.frontage || 0), 0);
+  const depth = frontage > 0 ? lotArea / frontage : 0;
+  const lotType = lots.some((l) => l.lotType === "corner") ? "corner" : lots.every((l) => l.lotType === "through") ? "through" : "interior";
+  const wide = lots.some((l) => l.wide);
+  const sideWide = lots.some((l) => l.sideWide);
+  if (lots.length > 1) site.flags.push({ code: "assemblage", text: `${lots.length} lots merged: ${round(frontage, 1)} ft combined frontage x ${round(depth, 1)} ft average depth` });
+  if (lots.some((l) => l.irregular)) site.flags.push({ code: "irregular", text: "irregular lot: modelled as frontage x (area / frontage); survey before pricing the plate" });
+
+  // governing district for geometry = the residential district with the largest share of lot area
+  const resPortions = site.lots.flatMap((l) => l.portions).filter((p) => p.district && R.FAR[p.district]);
+  const gov = resPortions.sort((a, b) => b.area - a.area)[0];
+  const resArea = resPortions.reduce((s, p) => s + p.area, 0);
+  site.summary = { lotArea: round(lotArea), frontage: round(frontage, 2), depth: round(depth, 2), lotType, wide, residentialArea: round(resArea) };
+
+  const result = { tiers: {}, verdict: null };
+  for (const t of tiers) {
+    const z = round(zfa[t]);
+    const tier = { zfa: z, unitsDUF: Math.floor(z / R.DUF), unitsPlanning: Math.floor(z / R.PLANNING_SF_PER_UNIT), cite: R.SRC.far };
+    if (gov && !R.LOW_DENSITY.test(gov.district) && R.HEIGHT[gov.district]) {
+      const h = heightRow(gov.district, wide, t, opts.inMIH);
+      // geometry only over the residential part of a split lot (an M portion holds no residential floor area)
+      const geoArea = resArea;
+      const geoFront = lotArea > 0 ? frontage * (geoArea / lotArea) : frontage;
+      const g = envelopeGeometry({ width: geoFront, depth, lotArea: geoArea, lotType, frontWide: wide, sideWide, heights: h });
+      tier.heights = { ...h, district: gov.district, row: R.HEIGHT[gov.district].std ? "single" : (wide ? "wide" : "narrow") };
+      tier.geometry = g;
+      tier.fittable = round(g.fittable);
+      tier.fitRatio = z > 0 ? round(g.fittable / z, 3) : null;
+      tier.governing = z > 0 ? Math.min(z, tier.fittable) : 0;
+      g.cites.forEach((c) => site.cites.add(c));
+      g.flags.forEach((f) => site.flags.push(f));
+    } else {
+      tier.fittable = null; tier.fitRatio = null; tier.governing = z;
+      tier.note = gov ? `${gov.district}: envelope geometry for R1-R5 (ZR §23-42) not modelled in Phase 1` : "no residential portion";
+    }
+    tier.governingUnitsDUF = Math.floor(tier.governing / R.DUF);
+    tier.governingUnitsPlanning = Math.floor(tier.governing / R.PLANNING_SF_PER_UNIT);
+    result.tiers[t] = tier;
+  }
+  site.cites.add(R.SRC.duf);
+
+  // --- verdict (standard tier governs) ---
+  const s = result.tiers.std;
+  if (s.fitRatio == null) result.verdict = s.zfa > 0 ? "FITS" : "NO RESIDENTIAL";
+  else result.verdict = s.fitRatio >= 1 ? "FITS" : "ENVELOPE-LIMITED";
+  if (s.fitRatio == null && s.zfa > 0) result.verdictNote = "FAR only; envelope not modelled for this district";
+
+  // --- understatement check: every bonus the lot qualifies for vs the Level 0 standard read ---
+  const level0 = round(zfaNarrowOnly.std);
+  const upside = [];
+  const material = Math.max(0.10 * level0, 1000);
+  const gStd = s.governing, gUap = result.tiers.uap.governing;
+  if (wide && gStd - Math.min(level0, s.fittable ?? Infinity) > material)
+    upside.push({ tier: "wide-street FAR", delta: round(gStd - Math.min(level0, s.fittable ?? Infinity)), cite: R.SRC.far });
+  if (gUap - gStd > material) upside.push({ tier: opts.inMIH ? "MIH / UAP affordable tier" : "UAP affordable tier", delta: round(gUap - gStd), cite: R.SRC.far });
+  if (lots.length > 1) {
+    const solo = lots.map((l) => analyze([l], { ...opts, _inner: true }).result.tiers.std.governing).reduce((a, b) => a + b, 0);
+    if (gStd - solo > material) upside.push({ tier: "assemblage (merged envelope)", delta: round(gStd - solo), cite: R.SRC.coverage });
+  }
+  result.level0 = level0;
+  result.upside = upside;
+  if (upside.length && result.verdict === "FITS") result.verdict = "UPSIDE FOUND";
+
+  // --- price ---
+  if (opts.price > 0) {
+    result.price = { ask: opts.price, perBSF: round(opts.price / Math.max(1, s.zfa), 2),
+                     perFittable: round(opts.price / Math.max(1, s.governing), 2), passLine: 120, passLineApprovals: 125 };
+    result.price.pass = result.price.perFittable <= 120 ? "PASS" : result.price.perFittable <= 125 ? "PASS WITH APPROVALS" : "FAIL";
+  }
+
+  // --- parking (constraint line) ---
+  if (gov && !R.LOW_DENSITY.test(gov.district)) {
+    result.parking = Object.entries(R.PARKING).map(([k, p]) => {
+      const u = s.governingUnitsDUF;
+      const rate = p.std(gov.district, lotArea);
+      let spaces = Math.ceil(u * rate);
+      const waiver = p.waiver(gov.district, lotArea);
+      if (spaces <= waiver) spaces = 0;
+      const uapAff = Math.max(0, result.tiers.uap.governingUnitsDUF - u);
+      return { zone: k, label: p.label, cite: p.cite, rate, spacesStandardTier: spaces,
+               affordableRate: p.aff(gov.district), spacesOnAffordableUnits: Math.ceil(uapAff * p.aff(gov.district)),
+               fitsAtGrade: spaces * 300 <= Math.max(0, lotArea - (s.geometry ? s.geometry.floors[0]?.plate || 0 : 0)) };
+    });
+    if (opts.parkingZone) result.parking = result.parking.filter((p) => p.zone === opts.parkingZone);
+  }
+
+  site.result = result;
+  site.cites = [...site.cites];
+  return site;
+}
+
+/** Compact fields for the zoning.csv write-back. */
+export function csvFields(site) {
+  const s = site.result.tiers.std;
+  return {
+    fittable_sf: s.fittable == null ? "" : String(s.fittable),
+    fit_ratio: s.fitRatio == null ? "" : s.fitRatio.toFixed(3),
+    fit_verdict: site.result.verdict,
+    plate_units: "",
+  };
+}
