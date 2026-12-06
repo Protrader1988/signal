@@ -10,6 +10,7 @@ on:
       - "site/envelope/**"
       - "bounty/engine/envelope_batch.mjs"
       - "bounty/envelope/**"
+      - "bounty/snapshot/bx/**"
   schedule:
     - cron: "17 13 * * *"
   workflow_dispatch: {}
@@ -31,8 +32,8 @@ jobs:
           node-version: "22"
       - name: Acceptance tests (spec §7, Phase 1)
         run: node bounty/envelope/acceptance.test.mjs
-      - name: Polygon clipper for split lots
-        run: npm install --no-save --no-package-lock polygon-clipping@0.15.7
+      - name: Job 1 acceptance (snapshot, network off)
+        run: node bounty/envelope/snapshot.test.mjs
       - name: Envelope write-back
         run: node bounty/engine/envelope_batch.mjs 2>&1 | tee bounty/data/envelope_run.log
       - name: Commit and verify against the live file

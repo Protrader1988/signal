@@ -116,6 +116,8 @@ def read_json_gz(name):
     with gzip.open(os.path.join(OUT, name), "rt") as f: return json.load(f)
 
 def entry(m, key, **kw):
+    if not kw.get("rows"):
+        raise RuntimeError(f"{key}: 0 rows returned; refusing to record an empty dataset as OK")
     e = m["datasets"].get(key, {})
     e.update(kw); e["extracted_utc"] = NOW.strftime("%Y-%m-%dT%H:%M:%SZ"); e["status"] = "OK"; e.pop("error", None)
     m["datasets"][key] = e
@@ -212,7 +214,11 @@ def ds_dob(m):
         k = (r.get("job__"), r.get("doc__"))
         if k in seen: continue
         seen.add(k); r["system"] = "BIS"; rows.append(r)
-    now = soda_all("w9ak-ipjd", "upper(borough)='BRONX'", select=",".join(now_cols))
+    groups = get(f"{SODA}/resource/w9ak-ipjd.json", {"$select": "borough, count(*) as n", "$group": "borough"})
+    bx_vals = [g["borough"] for g in groups if re.match(r"^(bronx|bx|2)$", str(g.get("borough", "")).strip(), re.I)]
+    if not bx_vals: raise RuntimeError(f"DOB NOW: no Bronx borough value among {[g.get('borough') for g in groups]}")
+    now = soda_all("w9ak-ipjd", "borough in(" + ",".join(f"'{v}'" for v in bx_vals) + ")", select=",".join(now_cols))
+    if not now: raise RuntimeError("DOB NOW returned 0 Bronx filings")
     for r in now:
         try: r["bbl"] = bbl_of(2, r["block"], r["lot"])
         except Exception: continue
@@ -434,11 +440,12 @@ def ds_context(m):
         row["special_district"] = ";".join(x for x in (r.get("SPDist1"), r.get("SPDist2"), r.get("SPDist3")) if x)
         row["e_designation"] = ";".join(sorted(set(edes.get(b, [])))) or (r.get("EDesigNum") or "")
         own = (r.get("OwnerName") or "").upper()
+        row["pfirm15"] = "Y" if str(r.get("PFIRM15_FLAG") or "") in ("1", "1.0") else "N"
         row["church"] = "Y" if (str(r.get("BldgClass") or "").startswith("M") or CHURCH.search(own)) else "N"
         out.append(row)
     fields = ["bbl", "address", "has_geometry", "gis_area_sf", "portions", "front_street", "front_width_ft", "cross_street", "cross_width_ft",
               "mih", "transit_zone", "special_district", "e_designation", "flood_zone", "flood_sfha_on_lot", "firm_panel",
-              "firm_panel_effective", "church"]
+              "firm_panel_effective", "pfirm15", "church"]
     e = write_csv_gz("lot_context.csv.gz", out, fields)
     inputs = {k: m["datasets"].get(k, {}).get("publisher_release") for k in ("pluto", "zoning_districts", "dcm_streets", "fema_zones", "fema_panels", "e_designations")}
     entry(m, "context", dataset="Per-lot context (derived): split portions, street widths, MIH, transit zone, flood zone/panel, (E), church flag",

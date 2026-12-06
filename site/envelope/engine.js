@@ -204,15 +204,16 @@ export function analyze(lots, opts = {}) {
   const material = Math.max(0.10 * level0, 1000);
   const gStd = s.governing, gUap = result.tiers.uap.governing;
   if (wide && gStd - Math.min(level0, s.fittable ?? Infinity) > material)
-    upside.push({ tier: "wide-street FAR", delta: round(gStd - Math.min(level0, s.fittable ?? Infinity)), cite: R.SRC.far });
-  if (gUap - gStd > material) upside.push({ tier: opts.inMIH ? "MIH / UAP affordable tier" : "UAP affordable tier", delta: round(gUap - gStd), cite: R.SRC.far });
+    upside.push({ tier: "wide-street FAR", delta: round(gStd - Math.min(level0, s.fittable ?? Infinity)), cite: R.SRC.far, site: true });
+  if (gUap - gStd > material) upside.push({ tier: opts.inMIH ? "MIH / UAP affordable tier" : "UAP affordable tier", delta: round(gUap - gStd), cite: R.SRC.far, site: false });
   if (lots.length > 1) {
     const solo = lots.map((l) => analyze([l], { ...opts, _inner: true }).result.tiers.std.governing).reduce((a, b) => a + b, 0);
-    if (gStd - solo > material) upside.push({ tier: "assemblage (merged envelope)", delta: round(gStd - solo), cite: R.SRC.coverage });
+    if (gStd - solo > material) upside.push({ tier: "assemblage (merged envelope)", delta: round(gStd - solo), cite: R.SRC.coverage, site: true });
   }
   result.level0 = level0;
   result.upside = upside;
-  if (upside.length && result.verdict === "FITS") result.verdict = "UPSIDE FOUND";
+  // verdict: site-driven upside only (wide street, assemblage); the affordable tier is shown, never a verdict trigger
+  if (upside.some((u) => u.site) && result.verdict === "FITS") result.verdict = "UPSIDE FOUND";
 
   // --- price ---
   if (opts.price > 0) {

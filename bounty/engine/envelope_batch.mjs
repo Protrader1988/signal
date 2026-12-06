@@ -6,8 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyze, csvFields } from "../../site/envelope/engine.js";
-import * as D from "../../site/envelope/data_nyc.js";
-import * as R from "../../site/envelope/rules_nyc.js";
+import { loadSnapshotNode } from "../../site/envelope/snapshot_nyc.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FILE = process.env.ZONING_CSV || path.join(HERE, "..", "inbox", "zoning.csv");
@@ -47,23 +46,14 @@ function bblsOf(row) {
   return [...new Set(all)];
 }
 
-let clipper = null;
-try { clipper = (await import("polygon-clipping")).default; } catch { /* split lots fall back to the row's stated split */ }
+// Job 1: run against the Bronx snapshot, never live city calls. Non-Bronx NYC rows are reported as not covered.
+const S = await loadSnapshotNode(path.join(HERE, "..", "snapshot"));
+const snapDate = (S.manifest.datasets.pluto || {}).publisher_release + " / extracted " + String((S.manifest.datasets.context || {}).extracted_utc || "").slice(0, 10);
 
-async function lotRecord(bbl, row) {
-  const lot = D.lotFromPluto(await D.plutoByBBL(bbl));
-  try { const st = await D.streetWidths(lot); lot.wide = st.frontWidth != null && st.frontWidth >= R.WIDE_STREET_FT; lot.sideWide = st.crossWidth != null && st.crossWidth >= R.WIDE_STREET_FT; lot.streetNote = st.frontWidth != null ? `${st.street} ${st.frontWidth} ft` : "street width not found, narrow assumed"; }
-  catch { lot.wide = false; lot.streetNote = "street width lookup failed, narrow assumed"; }
-  if (lot.split) {
-    try { lot.portions = (await D.splitPortions(bbl, clipper)).portions; lot.splitNote = "split from DCP GIS"; }
-    catch (e) {
-      // the reviewer often states the split in the district cell, e.g. "R7X 8,424 SF ... M1-2 8,322 SF"
-      const m = [...String(row.district || "").matchAll(/\b([RMC]\d[\w\-\/]*)\s+([\d,]{3,})\s*SF/gi)].map((x) => ({ district: x[1].toUpperCase(), area: +x[2].replace(/,/g, "") }));
-      if (m.length > 1) { lot.portions = m; lot.splitNote = "split from zoning.csv district cell"; }
-      else { lot.splitNote = `SPLIT LOT, portions unknown (${e.message}); verdict uses first district only`; lot.portions = [{ district: lot.zonedist, area: lot.lotArea }]; }
-    }
-  }
-  try { lot.mih = await D.inMIH(lot); } catch { lot.mih = undefined; }
+function lotRecord(bbl) {
+  const lot = S.lot(bbl);
+  if (!lot) throw new Error(`BBL ${bbl} not in the Bronx snapshot (MapPLUTO ${snapDate})`);
+  lot.splitNote = lot.portionSource || ""; lot.streetNote = lot.wideSource;
   return lot;
 }
 
@@ -84,8 +74,10 @@ for (const r of rows.slice(1)) {
   if (!bbls.length) { skipped++; continue; }
   try {
     const lots = [];
-    for (const b of bbls) lots.push(await lotRecord(b, rec));
-    const inMIH = lots.some((l) => l.mih?.inMIH) ? true : lots.every((l) => l.mih && l.mih.inMIH === false) ? false : undefined;
+    if (bbls.some((b) => b[0] !== "2")) throw new Error(`not a Bronx BBL (${bbls.join("+")}): outside the Bronx-only scope`);
+    for (const b of bbls) lots.push(lotRecord(b));
+    if (lots.some((l) => l.church)) throw new Error("church-owned lot: never a target (standing rule 4)");
+    const inMIH = lots.some((l) => l.mih?.inMIH);
     const site = analyze(lots, { inMIH });
     const f = csvFields(site);
     const s = site.result.tiers.std;
@@ -93,7 +85,7 @@ for (const r of rows.slice(1)) {
       `governing ${s.governing} SF std (${s.governingUnitsPlanning} u @795 / ${s.governingUnitsDUF} @680)`,
       site.result.upside.length ? "upside: " + site.result.upside.map((u) => `${u.tier} +${u.delta}`).join("; ") : "",
       s.note || "", ...lots.map((l) => [l.splitNote, l.streetNote].filter(Boolean).join(", ")),
-      `engine ${new Date().toISOString().slice(0, 10)}`,
+      `snapshot MapPLUTO ${snapDate}`,
     ].filter(Boolean).join(" | ");
     const vals = { ...f, envelope_note: note };
     for (const k of NEW) r[col[k]] = { v: vals[k], raw: enc(vals[k]) };
@@ -103,4 +95,5 @@ for (const r of rows.slice(1)) {
 }
 fs.writeFileSync(FILE, serialize(rows, eol));
 console.log(`envelope: ${done} NYC rows written, ${failed} failed, ${skipped} skipped (non-NYC or no BBL)`);
+if (failed > 0) console.log("::warning::envelope write-back: " + failed + " NYC rows could not be computed (named above)");
 if (done === 0 && failed > 0) process.exit(1);
