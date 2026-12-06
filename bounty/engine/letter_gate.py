@@ -71,9 +71,14 @@ def load_sources(bbls, live):
         for r in dof: r["bbl"] = f"2{int(r['block']):05d}{int(r['lot']):04d}"
         cov["dof"] = "live; roll " + max([r.get("year", "") for r in dof] or ["?"])
         dob = []
-        for b in bbls:
-            dob += [dict(r, bbl=b, system="DOB NOW") for r in get("rbx6-tga4", f"borough='Bronx' AND block in('{int(b[1:6])}','{b[1:6]}') AND lot in('{int(b[6:])}','{b[6:]}')")]
-            dob += [dict(r, bbl=b, system="BIS") for r in get("ic3t-wcy2", f"borough='BRONX' AND block in('{int(b[1:6])}','{b[1:6]}') AND lot in('{int(b[6:])}','{b[6:]}')")]
+        blocks = sorted({b[1:6] for b in bbls}); want = set(bbls)
+        for i in range(0, len(blocks), 40):
+            vals = ",".join(f"'{x}','{int(x)}'" for x in blocks[i:i + 40])
+            for ds, where, sysname in (("rbx6-tga4", f"borough='Bronx' AND block in({vals})", "DOB NOW"), ("ic3t-wcy2", f"borough='BRONX' AND block in({vals})", "BIS")):
+                for r in get(ds, where):
+                    try: b = f"2{int(r['block']):05d}{int(r['lot']):04d}"
+                    except Exception: continue
+                    if b in want: dob.append(dict(r, bbl=b, system=sysname))
         cov["dob"] = "live"
     else:
         legals = [r for r in rd("acris_legals.csv.gz") if r["bbl"] in out]
@@ -92,8 +97,8 @@ def load_sources(bbls, live):
         if not m: continue
         ps = P.get(l["document_id"], [])
         out[l["bbl"]]["docs"].append((iso(m.get("recorded_datetime")), iso(m.get("document_date")), m.get("doc_type", ""), float(m.get("document_amt") or 0),
-                                     l["document_id"], "; ".join(p["name"] for p in ps if p.get("party_type") == "1"),
-                                     "; ".join(p["name"] for p in ps if p.get("party_type") == "2")))
+                                     l["document_id"], "; ".join(p.get("name", "") for p in ps if p.get("party_type") == "1"),
+                                     "; ".join(p.get("name", "") for p in ps if p.get("party_type") == "2")))
     for r in dof:
         if r.get("owner") and (not out[r["bbl"]]["dof_owner"] or r.get("period") == "3"): out[r["bbl"]]["dof_owner"] = r["owner"]
     for r in dob:
