@@ -1,0 +1,44 @@
+name: bounty-letter-gate
+
+# Job 5: before letters mail, list their BBLs in bounty/inbox/letter_gate.csv (or dispatch with bbls).
+# The gate re-pulls ACRIS / DOF / DOB live for just those BBLs and returns GO or CHANGED per letter,
+# stamped with its run time (STALE after 48 hours). It never contacts anyone and never mails anything.
+on:
+  push:
+    paths: ["bounty/inbox/letter_gate.csv"]
+  workflow_dispatch:
+    inputs:
+      bbls:
+        description: "comma-separated BBLs (details taken from letters_log.csv); blank = letter_gate.csv"
+        required: false
+        default: ""
+
+concurrency:
+  group: bounty-letter-gate
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gate tests (planted change, STALE rule)
+        run: python bounty/envelope/letter_gate_test.py
+      - name: Letter gate (live official data)
+        run: |
+          if [ -n "${{ github.event.inputs.bbls }}" ]; then python bounty/engine/letter_gate.py --live --bbls "${{ github.event.inputs.bbls }}"; else python bounty/engine/letter_gate.py --live; fi
+      - name: Commit result
+        run: |
+          git config user.name "bounty-actions"
+          git config user.email "actions@github.com"
+          git add bounty/data/letter_gate.json bounty/data/letter_gate.md 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no result"; exit 0; fi
+          git commit -q -m "bounty: letter gate $(date -u +%FT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do if git pull -q --rebase origin main && git push -q; then break; fi; git rebase --abort 2>/dev/null; sleep 5; done
+          git fetch -q origin main && git show origin/main:bounty/data/letter_gate.md | head -3
