@@ -174,9 +174,15 @@ export function analyze(lots, opts = {}) {
   site.summary = { lotArea: round(lotArea), frontage: round(frontage, 2), depth: round(depth, 2), lotType, wide, residentialArea: round(resArea) };
 
   const result = { tiers: {}, verdict: null };
+  // basis labels: wide-street FAR is a SITE attribute of the standard tier (like corner / through), never an affordable tier
+  const wideLots = site.lots.filter((l) => l.portions.some((p) => p.wideShare));
+  const anyMIH = opts.inMIH === true;
   for (const t of tiers) {
     const z = round(zfa[t]);
-    const tier = { zfa: z, unitsDUF: Math.floor(z / R.DUF), unitsPlanning: Math.floor(z / R.PLANNING_SF_PER_UNIT), cite: R.SRC.far };
+    const basis = t === "std"
+      ? (wideLots.length ? `standard · wide-street row (ZR §23-22 fn 1, site attribute: ${wideLots.length === site.lots.length ? "whole site" : wideLots.length + " of " + site.lots.length + " lots"} within 100 ft of a wide street)` : "standard")
+      : (anyMIH ? "affordable · MIH / UAP (lot in an MIH area)" : "affordable · UAP (lot not in an MIH area)");
+    const tier = { basis, zfa: z, unitsDUF: Math.floor(z / R.DUF), unitsPlanning: Math.floor(z / R.PLANNING_SF_PER_UNIT), cite: R.SRC.far };
     if (gov && !R.LOW_DENSITY.test(gov.district) && R.HEIGHT[gov.district]) {
       const jxH = lots.some((l) => jeromeR8A(gov.district, l, opts.inMIH));
       const h = jxH ? { ...heightRow("R8", true, t, false), note: "ZR §141-25: R8 wide-street height and setback" } : heightRow(gov.district, wide, t, opts.inMIH);

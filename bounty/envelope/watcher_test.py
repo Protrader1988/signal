@@ -28,7 +28,7 @@ if loan:
     chk("288 Walton construction-loan recording flagged", True, f"{loan[0]['date']} {loan[0]['type']} ${int(loan[0]['amount']):,} (doc {loan[0]['id']})")
 else:
     gaps.append("288 Walton construction loan")
-    print(f"GAP   288 Walton construction-loan recording: no mortgage / building-loan document on BBL 2023440017 after the 2025 deed in {good}. "
+    print(f"NOT YET TESTABLE  288 Walton construction-loan recording (accepted by Muse 2026-12-06; the kill rests on the DOB and development evidence): no mortgage / building-loan document on BBL 2023440017 after the 2025 deed in {good}. "
           "The watcher flags it the day DOF publishes it; if it was recorded against another BBL, add that BBL to the board.")
-print("\nJOB 4 REPLAY " + ("FAIL" if fails else "PASS") + (f" with {len(gaps)} named gap(s): {', '.join(gaps)}" if gaps else ""))
+print("\nJOB 4 REPLAY " + ("FAIL" if fails else "PASS") + (f"; not yet testable: {', '.join(gaps)}" if gaps else ""))
 sys.exit(1 if fails else 0)

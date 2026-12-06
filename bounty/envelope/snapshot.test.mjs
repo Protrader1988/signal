@@ -41,6 +41,8 @@ for (const k of need) {
   check("2. 121 E 169th St 30,240 SF std (R8 wide-street row)", t.zfa === 30240, `${t.zfa} · pipeline 25,284 was narrow-street`);
   check("2. 121 E 169th St 38 units @795 (pipeline said 31)", t.unitsPlanning === 38, `${t.unitsPlanning}`);
   check("2. 121 E 169th St affordable tier 36,288 (8.64, outside MIH)", s.result.tiers.uap.zfa === 36288, `${s.result.tiers.uap.zfa}`);
+  check("2. 121 E 169th St: 7.20 labeled as the STANDARD tier's wide-street row (site attribute), affordable tier labeled UAP / not MIH",
+        /^standard · wide-street row/.test(t.basis) && /UAP \(lot not in an MIH area\)/.test(s.result.tiers.uap.basis), `${t.basis} | ${s.result.tiers.uap.basis}`);
   check("2. 121 E 169th St narrow-street arithmetic still 25,284", analyze([{ ...l, wide: false }]).result.tiers.std.zfa === 25284, "fixture");
 }
 // 3. R6 reads 2.20 / 3.90 — every narrow-street R6 lot in the snapshot, never 2.43

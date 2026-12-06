@@ -129,6 +129,8 @@ def main():
             if not b: add("status", "status.csv", f"line {ln}: address does not resolve to a Bronx BBL", row=ln, address=r.get("address", "")); continue
             ledger[b] = dict(r, line=ln)
             st, sd, chk = (r.get("status") or "").upper(), d(r.get("status_date")), d(r.get("checked"))
+            if st == "CONFLICTED":
+                add("status", "status.csv", f"CONFLICTED: {r.get('evidence', '')[:260]}", row=ln, bbl=b, address=r.get("address", ""), fix="Muse to settle at deed level")
             if chk and (TODAY - chk).days > STALE_DAYS and st not in ("SOLD", "KILLED"):
                 add("stale", "status.csv", f"{st} last checked {chk} ({(TODAY - chk).days} days)", row=ln, bbl=b, address=r.get("address", ""), fix="re-check status")
             # claimed sale vs ACRIS
@@ -181,13 +183,17 @@ def main():
         elif sd and acris_good and sd > acris_good:
             add("sale-price", "comps.csv", f"sale {sd} is after ACRIS Open Data good-through {acris_good}: UNVERIFIABLE until published", row=ln, bbl=b, address=r.get("address", ""))
 
-    # ---------- church exclusion (targets only)
+    # ---------- church rule (Dec 6 2026): held unless both limbs are cleared in church_cleared.csv
+    cleared = {}
+    if os.path.exists(os.path.join(INBOX, "church_cleared.csv")):
+        for r in csv.DictReader(open(os.path.join(INBOX, "church_cleared.csv"), encoding="utf-8")):
+            if (r.get("buildability_verified") or "").upper().startswith("Y") and (r.get("availability_verified") or "").upper().startswith("Y"): cleared[r["bbl"]] = r
     for b, hits in index.items():
-        if ctx.get(b, {}).get("church") == "Y":
+        if ctx.get(b, {}).get("church") == "Y" and b not in cleared:
             for fn, ln, r in hits:
                 if fn in ("offmarket.csv", "listings.csv", "zoning.csv", "screen.csv", "underwriting.csv"):
-                    add("church", fn, f"church-owned or religious-use lot (owner {R.pluto.get(b, {}).get('OwnerName')}, class {R.pluto.get(b, {}).get('BldgClass')}) filed as a target",
-                        row=ln, bbl=b, address=r.get("address", ""), fix="remove: church parcels are never targets")
+                    add("church", fn, f"church-owned or religious-use lot (owner {R.pluto.get(b, {}).get('OwnerName')}, class {R.pluto.get(b, {}).get('BldgClass')}) filed as a target: CHURCH-HELD",
+                        row=ln, bbl=b, address=r.get("address", ""), fix="hold out of targets unless buildability AND availability are verified in church_cleared.csv")
 
     # ---------- Decision Board diff
     if "decision_board.csv" in files:

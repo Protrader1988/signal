@@ -18,12 +18,15 @@ import { analyze } from "../../site/envelope/engine.js";
 import { loadSnapshotNode, parseCSV } from "../../site/envelope/snapshot_nyc.js";
 import { residentialDistrict } from "../../site/envelope/engine.js";
 import * as R from "../../site/envelope/rules_nyc.js";
+import { churchState } from "../../site/envelope/church.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
 const LINE = 120;
 const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
 const gz = (f) => zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", f))).toString("utf8");
+const csvIn0 = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
+const CLEARED = new Map(csvIn0("church_cleared.csv").map((r) => [r.bbl, r]));
 const csvIn = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
 const num = (x) => (x == null || x === "" ? 0 : +x);
 
@@ -62,7 +65,7 @@ function qualifies(p) {
 }
 const EXCL_OWNER = new Set(["C", "M", "O", "P"]);           // city, mixed city/private, other public, public authority
 function exclusion(p, c) {
-  if (c.church === "Y") return "church-owned";
+  if (c.church === "Y" && !churchState(p.BBL, true, CLEARED).target) return "church-held";
   if (EXCL_OWNER.has(String(p.OwnerType || "").trim())) return `public owner (type ${p.OwnerType})`;
   if (/CITY OF NEW YORK|NYC HOUSING|HOUSING AUTHORITY|METROPOLITAN TRANSPORTATION|TRANSIT AUTH|STATE OF NEW YORK|PEOPLE OF THE STATE|DEPT OF|DEPARTMENT OF|UNITED STATES|PORT AUTHORITY|BOARD OF EDUCATION|SCHOOL CONSTRUCTION|NYC DCAS|PARKS/.test(String(p.OwnerName || "").toUpperCase())) return "public owner (by name)";
   if (/HOUSING DEV|\bH\.?D\.?F\.?C\b|HOUSING COMP|HOUSING CO\b|MITCHELL[- ]LAMA|\bCO-?OP\b|COOPERATIVE/.test(String(p.OwnerName || "").toUpperCase())) return "regulated housing company / co-op";
@@ -112,7 +115,8 @@ function evaluate(bbls, kind, shape, extra = {}) {
     flags: [lots.some((l) => l.special.length) ? `special district ${[...new Set(lots.flatMap((l) => l.special))].join(",")}` : "",
             lots.some((l) => l.edesig) ? `(E) ${[...new Set(lots.map((l) => l.edesig).filter(Boolean))].join(",")}` : "",
             lots.some((l) => l.landmark || l.histdist) ? "landmark/historic" : "", lots.some((l) => l.flood.sfhaOnLot) ? `flood ${lots.map((l) => l.flood.zone).filter(Boolean)[0] || "SFHA"}` : "",
-            lots.some((l) => l.portionSource && /VERIFY/.test(l.portionSource)) ? "split lot unverified" : "", extra.note || ""].filter(Boolean).join("; "),
+            lots.some((l) => l.portionSource && /VERIFY/.test(l.portionSource)) ? "split lot unverified" : "",
+            lots.some((l) => l.church) ? "CHURCH-CLEARED (both limbs verified in church_cleared.csv)" : "", extra.note || ""].filter(Boolean).join("; "),
     source: extra.source || "",
   };
 }

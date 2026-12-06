@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { analyze, csvFields } from "../../site/envelope/engine.js";
 import { loadSnapshotNode } from "../../site/envelope/snapshot_nyc.js";
 import { testFit } from "../../site/envelope/testfit.js";
+import { churchState } from "../../site/envelope/church.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FILE = process.env.ZONING_CSV || path.join(HERE, "..", "inbox", "zoning.csv");
@@ -51,6 +52,8 @@ function bblsOf(row) {
 const S = await loadSnapshotNode(path.join(HERE, "..", "snapshot"));
 const snapDate = (S.manifest.datasets.pluto || {}).publisher_release + " / extracted " + String((S.manifest.datasets.context || {}).extracted_utc || "").slice(0, 10);
 
+const CLEARED = new Map((() => { try { const t = fs.readFileSync(path.join(HERE, "..", "inbox", "church_cleared.csv"), "utf8").trim().split("\n"); const h = t.shift().split(","); return t.map((l) => { const v = l.split(","); return [v[0], Object.fromEntries(h.map((k, i) => [k, v[i] || ""]))]; }); } catch { return []; } })());
+
 function lotRecord(bbl) {
   const lot = S.lot(bbl);
   if (!lot) throw new Error(`BBL ${bbl} not in the Bronx snapshot (MapPLUTO ${snapDate})`);
@@ -78,7 +81,7 @@ for (const r of rows.slice(1)) {
     const lots = [];
     if (bbls.some((b) => b[0] !== "2")) throw new Error(`not a Bronx BBL (${bbls.join("+")}): outside the Bronx-only scope`);
     for (const b of bbls) lots.push(lotRecord(b));
-    if (lots.some((l) => l.church)) throw new Error("church-owned lot: never a target (standing rule 4)");
+    const cs = lots.map((l) => churchState(l.bbl, l.church, CLEARED)).find((c) => c.state !== "none");
     const inMIH = lots.some((l) => l.mih?.inMIH);
     const site = analyze(lots, { inMIH });
     const f = csvFields(site);
@@ -90,6 +93,7 @@ for (const r of rows.slice(1)) {
       !fit2.error ? `Level 2 plate ${fit2.totalUnits} u (typical floor ${fit2.typical.units}, efficiency ${Math.round(fit2.efficiency * 100)}%${fit2.flags.length ? "; " + fit2.flags.map((x) => x.code).join(", ") : ""})` : "",
       site.result.upside.length ? "upside: " + site.result.upside.map((u) => `${u.tier} +${u.delta}`).join("; ") : "",
       s.note || "", ...lots.map((l) => [l.splitNote, l.streetNote].filter(Boolean).join(", ")),
+      cs ? `${cs.state}: ${cs.note}` : "",
       `snapshot MapPLUTO ${snapDate}`,
     ].filter(Boolean).join(" | ");
     const vals = { ...f, envelope_note: note };

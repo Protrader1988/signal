@@ -7,7 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyze } from "../../site/envelope/engine.js";
-import { loadSnapshotNode } from "../../site/envelope/snapshot_nyc.js";
+import { loadSnapshotNode, parseCSV as parsePlain } from "../../site/envelope/snapshot_nyc.js";
+import { churchState } from "../../site/envelope/church.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
@@ -16,6 +17,7 @@ const NEW = ["bbl_resolved", "fittable_sf", "bsf_governing", "price_per_bsf", "s
 const LINE = 120, LINE_APPROVALS = 125;
 const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
 const ADDR = JSON.parse(fs.readFileSync(path.join(ROOT, "..", "site", "bx", "addr.json"), "utf8"));
+const CLEARED = new Map((() => { try { return parsePlain(fs.readFileSync(path.join(ROOT, "inbox", "church_cleared.csv"), "utf8")).map((r) => [r.bbl, r]); } catch { return []; } })());
 const rel = `MapPLUTO ${S.manifest.datasets.pluto?.publisher_release} extracted ${String(S.manifest.datasets.pluto?.extracted_utc).slice(0, 10)}`;
 
 function parseCSV(text) {
@@ -76,9 +78,9 @@ for (const r of rows.slice(1)) {
   const t = site.result.tiers.std, price = +String(rec.price).replace(/[^\d.]/g, "") || 0;
   const psf = price && t.governing ? price / t.governing : 0;
   const screen = !price ? "NO PRICE" : !t.governing ? "NO RESIDENTIAL" : psf <= LINE ? "PASS" : psf <= LINE_APPROVALS ? "PASS WITH APPROVALS" : "FAIL";
-  const church = lots.some((l) => l.church);
+  const cs = lots.map((l) => churchState(l.bbl, l.church, CLEARED)).find((c) => c.state !== "none");
   set({ bbl_resolved: res.bbls.join("+"), fittable_sf: t.fittable ?? "", bsf_governing: t.governing, price_per_bsf: psf ? psf.toFixed(2) : "",
-        screen: church ? "EXCLUDED (church-owned)" : screen, fit_verdict: site.result.verdict,
+        screen: cs && !cs.target ? "CHURCH-HELD" : cs ? `${screen} (CHURCH-CLEARED)` : screen, fit_verdict: site.result.verdict,
         intake_note: `${res.how}; standard tier ${t.governingUnitsPlanning} u @795 / ${t.governingUnitsDUF} @680; affordable ${site.result.tiers.uap.governing} BSF; ${lots[0].wideSource}; ${rel}` });
   done++;
   console.log(`✓ ${rec.address} ${res.bbls.join("+")} ${screen} ${psf ? "$" + psf.toFixed(2) : ""}`);

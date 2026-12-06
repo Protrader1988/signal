@@ -663,8 +663,8 @@ function initMap(){
   if(_map||typeof L==='undefined'){ if(typeof L==='undefined')document.getElementById('nycMap').innerHTML='<div class="empty">Map library blocked by your network — the table view has everything.</div>'; return; }
   const deals=(window.__D.nyc||[]).filter(d=>d.lat&&d.lng);
   _map=L.map('nycMap',{scrollWheelZoom:true,attributionControl:true}).setView([40.68,-73.93],11);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    {maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(_map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    {maxZoom:19,maxNativeZoom:16,attribution:'Tiles © Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(_map);
   deals.forEach(d=>{
     const col=d.tier==='program'?'#b39bff':(d.tier==='market'?'#2fd39a':'#5f7570');
     const b=d.best||{};
@@ -728,8 +728,8 @@ let _triMap=null;
 function initTriMap(){
   if(_triMap||typeof L==='undefined'){ if(typeof L==='undefined'){const el=document.getElementById('triMap'); if(el)el.innerHTML='<div class="empty">Map library blocked by your network — the boards above have every deal.</div>';} return; }
   _triMap=L.map('triMap',{scrollWheelZoom:true,attributionControl:true}).setView([41.15,-73.55],9);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    {maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(_triMap);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    {maxZoom:19,maxNativeZoom:16,attribution:'Tiles © Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(_triMap);
   const groups=[['subs','#7ce8c3','NY Suburbs'],['ct','#5aa2ff','Connecticut'],['nj','#e6a3ff','New Jersey']];
   let plotted=0, approx=0;
   groups.forEach(([key,col,label])=>{

@@ -246,7 +246,9 @@ def ds_dob(m):
             r["job_type"] = r.get("work_type") or ""; r["filing_date"] = r.get("issued_date") or r.get("approved_date") or ""
             r["filing_status"] = r.get("permit_status") or ""; r["owner_s_business_name"] = r.get("owner_business_name") or r.get("owner_name") or ""
         now_note = (f"DOB NOW job filings (w9ak-ipjd) publish no Bronx rows (boroughs present: {[g.get('borough') for g in groups]}); "
-                    f"DOB NOW approved permits (rbx6-tga4, updated {pm['rows_updated']}) used for the Bronx")
+                    f"DOB NOW approved permits (rbx6-tga4, updated {pm['rows_updated']}) used for the Bronx. The watcher is therefore "
+                    "PERMITS-BASED for DOB NOW (a filing shows when a permit issues, not when it is filed). The new-filings feed is re-checked "
+                    "for Bronx rows on every DOB refresh (weekly, so at least monthly); when Bronx rows appear it is used automatically.")
     if not now: raise RuntimeError("DOB NOW returned 0 Bronx rows")
     for r in now:
         try: r["bbl"] = bbl_of(2, r["block"], r["lot"])
@@ -347,8 +349,13 @@ def ds_dcp_layers(m):
         e = write_json_gz(f"{key}.json.gz", items)
         edit = (lmeta.get("editingInfo") or {}).get("dataLastEditDate")
         rel = datetime.fromtimestamp(edit / 1000, timezone.utc).strftime("%Y-%m-%d") if edit else "not stated by service"
+        extra = {"layer_vintage": rel}
+        if key == "zoning_districts":
+            extra["note"] = (f"LAYER VINTAGE {rel}: zoning-district polygons as last edited by DCP on this service. Split-lot portions use them only "
+                             "for the districts MapPLUTO / ZTLD list; small area drift against older pipeline figures (e.g. 458 Southern 42,189 vs 42,120 SF) "
+                             "is vintage, not error.")
         entry(m, key, dataset=f"DCP {lmeta.get('name')} (Bronx extent)", publisher="NYC Department of City Planning", source=url,
-              publisher_release=f"service data last edited {rel}", rows=len(items), **e)
+              publisher_release=f"service data last edited {rel}", rows=len(items), **extra, **e)
         out[key] = len(items)
     _, ed = arcgis_all(f"{FS}/nyedesignations/FeatureServer/0", where="BOROCODE=2", geom=False, out_fields="ENUMBER,CEQR_NUM,ULURP_NUM,BBL,DESCRIPTION")
     rows = sorted((f["attributes"] for f in ed), key=lambda r: (str(r.get("BBL")), str(r.get("ENUMBER"))))

@@ -75,6 +75,8 @@ async function csv(name) { try { const r = await fetch(new URL(name, INBOX), { c
 const firstBBL = (r) => { const m = Object.values(r).join(" ").match(/(?<!\d)(2\d{9})(?!\d)/g); return m ? [...new Set(m)] : []; };
 
 /** Map of BBL -> { listing, offmarket, zoning, screen, status, letters[], sources[] } read straight from the CSVs. */
+export async function churchCleared() { return new Map((await csv("church_cleared.csv")).map((r) => [r.bbl, r])); }
+
 export async function pipeline() {
   const [listings, offmarket, zoning, screen, status, letters] = await Promise.all(
     ["listings.csv", "offmarket.csv", "zoning.csv", "screen.csv", "status.csv", "letters_log.csv"].map(csv));
@@ -105,6 +107,7 @@ export async function pipeline() {
 export function stateOf(e) {
   if (!e) return null;
   const st = (e.status?.status || e.offmarket?.status || "").toUpperCase();
+  if (st === "CONFLICTED") return { key: "reviewed", label: "STATUS CONFLICTED" };
   if (/SOLD|KILLED|UNDER CONTRACT/.test(st) && st !== "NOT SOLD") return { key: "closed", label: st };
   const letter = e.letters.map((l) => (l.state || "").toUpperCase()).sort((a, b) => ["BUILT", "MAILED", "REPLIED"].indexOf(b) - ["BUILT", "MAILED", "REPLIED"].indexOf(a))[0];
   if (letter) return { key: "letter", label: `LETTER ${letter}` };

@@ -257,7 +257,8 @@ function render(site) {
   // tiers
   const row = (label, f) => `<tr><td>${label}</td><td class="n">${f(s)}</td><td class="n">${f(u)}</td></tr>`;
   const far = (t) => site.summary.lotArea ? (t.zfa / site.summary.lotArea).toFixed(2) : "—";
-  $("tiers").innerHTML = `<table><thead><tr><th></th><th class="n">Standard</th><th class="n">${affLabel}</th></tr></thead><tbody>
+  $("tiers").innerHTML = `<table><thead><tr><th></th><th class="n" title="${esc(s.basis)}">Standard${/wide-street/.test(s.basis) ? " · wide-street row" : ""}</th><th class="n" title="${esc(u.basis)}">${affLabel}</th></tr></thead><tbody>
+    <tr><td>Tier basis</td><td class="n" style="font-size:11px">${esc(s.basis)}</td><td class="n" style="font-size:11px">${esc(u.basis)}</td></tr>
     ${row("Effective FAR (lot)", far)}
     ${row("Zoning floor area (ZFA) · §23-22", (t) => fmt(t.zfa))}
     ${row("Max base / max height · §23-432", (t) => t.heights ? `${t.heights.base}' / ${t.heights.height}'` : "—")}

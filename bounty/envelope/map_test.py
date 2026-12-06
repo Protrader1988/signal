@@ -33,7 +33,8 @@ def main():
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         def route(r):
             u = r.request.url
-            if re.search(r"cityofnewyork|arcgis|fema\.gov", u): city.append(u); return r.abort()
+            if re.search(r"cityofnewyork|services\d*\.arcgis\.com|fema\.gov", u): city.append(u); return r.abort()   # city data servers
+            if "arcgisonline.com" in u or "openstreetmap.org" in u: return r.abort()                               # basemap tiles (not data)
             if LEAFLET and "leaflet" in u and "cdnjs" in u:
                 return r.fulfill(path=os.path.join(LEAFLET, "leaflet.css" if u.endswith(".css") else "leaflet.js"))
             if re.search(r"fonts\.g|cartocdn", u): return r.abort()
