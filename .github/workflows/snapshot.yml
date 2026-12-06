@@ -1,0 +1,58 @@
+name: bounty-snapshot
+
+# Job 1: Bronx data layer. Daily check; each dataset refreshes on its own cadence
+# (MapPLUTO on a new DCP release, ZTLD/DOF/FEMA/DCP layers monthly, DOB + ACRIS weekly).
+# A failed dataset keeps its last good file, is marked FAILED in the manifest, and fails the run.
+on:
+  schedule:
+    - cron: "5 9 * * *"
+  workflow_dispatch:
+    inputs:
+      datasets:
+        description: "force these datasets (space separated: pluto ztld dcp_layers fema dof dob acris context); blank = what is due"
+        required: false
+        default: ""
+  push:
+    paths:
+      - "bounty/snapshot/build.py"
+      - ".github/workflows/snapshot.yml"
+
+concurrency:
+  group: bounty-snapshot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q shapely==2.0.6 pyproj==3.7.0
+      - name: Build snapshots
+        id: build
+        continue-on-error: true
+        run: python bounty/snapshot/build.py ${{ github.event.inputs.datasets }} 2>&1 | tee bounty/snapshot/build_run.log; exit ${PIPESTATUS[0]}
+      - name: Commit and verify against the live files
+        run: |
+          git config user.name "bounty-actions"
+          git config user.email "actions@github.com"
+          git add bounty/snapshot
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -q -m "bounty: Bronx snapshot $(date -u +%F) [skip ci]"
+            ok=0; for i in 1 2 3; do if git pull -q --rebase origin main && git push -q; then ok=1; break; fi; git rebase --abort 2>/dev/null; sleep 5; done
+            [ "$ok" = 1 ] || exit 1
+            git fetch -q origin main
+            for f in $(git diff --name-only HEAD~1 HEAD -- bounty/snapshot/bx); do
+              [ "$(git show origin/main:$f | sha256sum)" = "$(sha256sum < $f)" ] || { echo "live file differs: $f"; exit 1; }
+            done
+            echo "live snapshot files verified"
+          fi
+      - name: Report build failure
+        if: steps.build.outcome == 'failure'
+        run: echo "::error::snapshot build had FAILED datasets — see build_run.log and manifest.json" && exit 1
