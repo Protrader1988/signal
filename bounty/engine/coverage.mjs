@@ -11,7 +11,8 @@ const esc = (s) => String(s ?? "").replace(/\|/g, "/");
 let md = `# BOUNTY program coverage (Job 11)\n\nGenerated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC from bounty/engine/subsidy_params.json. ${inv.length} programs: ${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", ")}. The table is the deliverable, not a claim of completeness: a program that cannot be sourced stays here as MISSING with its reason.\n\nStatus key: PRICED = enters the stack math from sourced parameters. STRUCTURE-ONLY = sourced rules, but a needed input is MISSING or the program is not confirmed current. FLAGGED = belongs to a lane no current brief is in, or is expired / terminated / VERIFY. MISSING = the program's own terms were not sourced.\n`;
 for (const f of Object.keys(FAM)) {
   const rows = inv.filter((p) => p.family === f); if (!rows.length) continue;
-  md += `\n## ${f}. ${FAM[f]}\n\n| Program | Status | Lane | Source (read ${rows[0].read}) | Reason |\n|---|---|---|---|---|\n`;
-  for (const p of rows) md += `| ${esc(p.name)} | ${p.status} | ${esc(p.lane)} | ${esc(p.source)} | ${esc(p.reason)} |\n`;
+  md += `\n## ${f}. ${FAM[f]}\n\n| Program | Status | Lane | Key parameters | Source | Read | Reason |\n|---|---|---|---|---|---|---|\n`;
+  const kp = (o) => Object.entries(o || {}).filter(([k]) => k !== "see").map(([k, v]) => `${k}: ${typeof v === "object" && v !== null ? Object.entries(v).map(([a, b]) => `${a} ${b}`).join("; ") : v === null ? "MISSING" : v}`).join("; ");
+  for (const p of rows) md += `| ${esc(p.name)} | ${p.status} | ${esc(p.lane)} | ${esc(kp(p.params)) || "-"} | ${esc(p.source)} | ${p.read} | ${esc(p.reason)} |\n`;
 }
 fs.writeFileSync(OUT, md); console.log(`coverage table: ${inv.length} programs (${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", ")}) -> ${OUT}`);

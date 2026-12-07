@@ -15,5 +15,15 @@ for (const [n, k, best] of [[1, "2030150019", "UAP + 485-x"], [2, "2026000096+20
   check(n, `${b.row.address.slice(0, 26)}: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)`, /FHA 221\(d\)\(4\): MISSING: insured note rate.*Deciding numbers: less equity in.*at a note rate at or below/.test(md), `FHA beats bank on equity in at <= ${b.row.fha_beats_bank_cashin_at_rate || "none"}%, on trapped cash at <= ${b.row.fha_beats_bank_trapped_at_rate || "never"}`);
   check(n, `${b.row.address.slice(0, 26)}: best priced stack unchanged by Job 11 (no new program prices): ${best}`, (b.row.subsidy_best || "").startsWith(best), b.row.subsidy_best);
 }
+// Muse sweep 2026-12-06 ingestion
+check(5, "LIHTC equity sourced and labeled NATIONAL (9% $0.81 / 4% $0.82)", SP.lihtc_equity.price_9pct === 0.81 && SP.lihtc_equity.price_4pct === 0.82 && /NATIONAL/.test(SP.lihtc_equity.granularity));
+check(5, "HDC NC second mortgage $65,000/unit capped at $20,000,000/project (visible on the coverage table)", SP.hdc_nc.second_mortgage_project_max === 20000000 && /20000000/.test(fs.readFileSync(new URL("../data/program_coverage.md", import.meta.url), "utf8")));
+check(5, "HTF $140,000/unit, $10.5M/project; CIF $150,000/unit, $2M; HAF $15M / $30M / 80% LTC / 3% / 50+ units; AHP member agreement Jan 8, 2027", SP.htf.per_unit_max_nyc === 140000 && SP.htf.per_project_max_nyc === 10500000 && SP.cif.per_unit_max_new_construction === 150000 && SP.haf.nyc_total_max === 30000000 && SP.haf.combined_ltc_max === 0.8 && SP.haf.hcr_paid_rate === 0.03 && SP.haf.min_units === 50 && SP.ahp.member_participation_agreement_due === "2027-01-08");
+check(5, "NCF grid not priced until Table 2 columns are verified; HDC bond rate, 2027 HCR dates, FHA note rate stay MISSING", SP.ncf.table2_columns_verified === false && SP.hdc_nc.first_mortgage_rate === null && SP.hcr_9pct_2026.round_2027 === null && SP.fha221d4.note_rate === null);
+for (const [k, haf] of [["2030150019", true], ["2026000096+2026000099+2026000100", true], ["2025260048", false], ["2040620023", false], ["2031120018", true]]) {
+  const b = brief(k.split("+")), md = b.md;
+  check(6, `${b.row.address.slice(0, 22)}: HAF ${haf ? "prices on 50+ unit stacks" : "does not reach 50 units"}`, haf ? /HAF construction layer on .*recycle break-even \$/.test(md) : /HAF: no priced stack reaches its 50-unit minimum/.test(md), haf ? `HAF best ${b.row.haf_best_be} vs bank ${b.row.subsidy_best_be}` : "");
+  check(6, `${b.row.address.slice(0, 22)}: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity`, /9% LIHTC SCENARIO \(IF AWARDED/.test(md) && /at \$0\.81, NATIONAL average/.test(md) && /leaves a subsidy need of/.test(md), `need $${b.row.nine_need_200} vs capacity $${b.row.nine_capacity_200}`);
+}
 console.log(fails ? `JOB 11: ${fails} FAILED` : "JOB 11 ACCEPTANCE PASS");
 process.exit(fails ? 1 : 0);

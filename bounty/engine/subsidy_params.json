@@ -133,7 +133,7 @@
    "deferred_fee": "from cash flow, no more than 15 years of net cash flow",
    "source": "HPD NCF Term Sheet July 1, 2025"
   },
-  "credit_equity_price_per_dollar": null,
+  "credit_equity_price_per_dollar": 0.82,
   "bond_rate": null,
   "eligible_basis_boost_qct_dda": null,
   "missing_note": "LIHTC equity price and HDC bond terms are market figures with no sourced observation in the record; QCT/DDA status of each tract is not pulled. The stack does not price until they are sourced."
@@ -154,7 +154,7 @@
    "site_control_by": null,
    "note": "2027 round dates not found in any official source pulled 2026-12-07: the 9% gate reads MISSING"
   },
-  "credit_equity_price_per_dollar": null
+  "credit_equity_price_per_dollar": 0.81
  },
  "pbv": {
   "source": "24 CFR part 983 (ecfr.gov, read 2026-12-07)",
@@ -294,23 +294,23 @@
    "status": "MISSING",
    "lane": "B2 / JOHN",
    "source": "IRC \u00a742; P.L. 119-21",
-   "read": "2026-12-07",
+   "read": "2026-12-06",
    "params": {},
-   "reason": "LIHTC equity price and HDC bond terms are market figures with no sourced observation; left MISSING, not estimated",
+   "reason": "equity price now sourced (NATIONAL $0.82), but HDC / HFA bond rates are set at each bond sale and are not published: does not price",
    "applies": {}
   },
   {
    "id": "lihtc9",
    "family": "C",
    "name": "9% LIHTC (HCR / HPD rounds)",
-   "status": "MISSING",
+   "status": "PRICED",
    "lane": "B2 / MICHAEL",
-   "source": "IRC \u00a742; HCR 2025 9% term sheet; hcr.ny.gov/multifamily",
-   "read": "2026-12-07",
+   "source": "Novogradac (published survey): https://novogradac-media.novogradac.diviocloud.net/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv); HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {
     "hcr_slihc_per_unit_nyc": 31500
    },
-   "reason": "2027 round dates not published in any source pulled; equity price MISSING",
+   "reason": "priced as a calendar-gated SCENARIO only (if awarded): equity at the NATIONAL $0.81 (Novogradac Sept 2026); HCR NYC caps $35,000/unit and $2.8M/project annual; 2027 round dates MISSING, so never an assumed award",
    "applies": {}
   },
   {
@@ -417,15 +417,15 @@
    "name": "ELLA (HDC bonds + HPD subsidy)",
    "status": "STRUCTURE-ONLY",
    "lane": "B2",
-   "source": "HPD ELLA term sheet (Updated 3.10.2020); HDC ELLA term sheet",
-   "read": "2026-12-07",
+   "source": "HPD / HDC: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {
     "hpd_subsidy_per_unit": {
      "100% LIHTC": 122500,
      "80% LIHTC": 137500
     }
    },
-   "reason": "2020 sheets not on HPD's current term-sheet list; HPD NCF (July 2025) is the current new-construction sheet and governs; pricing both would double-count; needs LIHTC equity and HDC bond terms (MISSING)",
+   "reason": "not a current standalone program: survives as an affordability option inside NCF and a project type inside HDC NC (Nov 2024); never stacked with NCF",
    "applies": {}
   },
   {
@@ -434,8 +434,8 @@
    "name": "Mix & Match (mixed income)",
    "status": "STRUCTURE-ONLY",
    "lane": "B2 mixed income",
-   "source": "HPD Mix and Match term sheet (Updated 3.10.2020)",
-   "read": "2026-12-07",
+   "source": "HPD / HDC: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {
     "subsidy_per_unit_by_tier": {
      "27%": 192500,
@@ -453,7 +453,7 @@
     "ltc_max": 0.9,
     "loan": "AFR, up to 1% paid + 0.25% servicing, 30-yr balloon"
    },
-   "reason": "2020 sheet not on HPD's current list; requires an HDFC sponsor, 40%+ ELI/VLI and a homeless set-aside: a 100%-income-restricted structure the engine's rent case does not model; superseded-unverified",
+   "reason": "not a current standalone program: runs through NCF's Mixed Income option and HDC NC's Mixed Income type",
    "applies": {}
   },
   {
@@ -486,13 +486,13 @@
    "name": "HDC New Construction second mortgage",
    "status": "MISSING",
    "lane": "HDC bond lane",
-   "source": "HDC New Construction term sheet",
-   "read": "2026-12-07",
+   "source": "HDC: https://home4.nyc.gov/assets/hpd/downloads/pdfs/services/hdc-nc-term-sheet.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {
     "second_mortgage_per_unit_max": 65000,
     "project_max": 20000000
    },
-   "reason": "needs HDC first-mortgage bond terms (MISSING)",
+   "reason": "Nov 2024 unified sheet: 100+ units, second mortgage up to $65,000/unit capped at $20,000,000/project; first-mortgage bond rate set at each sale: MISSING",
    "applies": {}
   },
   {
@@ -513,13 +513,13 @@
    "name": "HPD New Construction Finance (NCF)",
    "status": "STRUCTURE-ONLY",
    "lane": "B2",
-   "source": "HPD NCF term sheet (July 1, 2025)",
-   "read": "2026-12-07",
+   "source": "HPD: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {
     "subsidy_4pct_120plus": "160,000-205,000/unit",
     "subsidy_9pct_under120": "380,000-420,000/unit"
    },
-   "reason": "100% affordable with LIHTC: does not price while LIHTC inputs are MISSING",
+   "reason": "Table 2 column assignment not yet verified against the PDF (Muse 2026-12-06): no deal prices off the grid; needs LIHTC; the 9% scenario runs on the HCR path without NCF subsidy",
    "applies": {}
   },
   {
@@ -528,8 +528,8 @@
    "name": "HPD Neighborhood Construction Program (NCP)",
    "status": "STRUCTURE-ONLY",
    "lane": "small infill (<=45 units)",
-   "source": "HPD NCP term sheet (Updated 06/21/2016)",
-   "read": "2026-12-07",
+   "source": "HPD: https://www.nyc.gov/site/hpd/services-and-information/neighborhood-construction-program.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {
     "max_units": 45,
     "subsidy_per_du_max": 100000,
@@ -540,7 +540,7 @@
     "ltc_max": 0.9,
     "max_ami": 165
    },
-   "reason": "the only HPD capital program that needs no LIHTC, but the 2016 sheet states no required affordability mix and NCP is not on HPD's current term-sheet list: priced as nothing until HPD confirms the program and its mix",
+   "reason": "2016 sheet; program page now says up to 30 units (sheet says 45); no mandated mix; not on HPD's current index: dormant, does not price until HPD confirms",
    "applies": {}
   },
   {
@@ -559,38 +559,38 @@
    "id": "nys_home",
    "family": "F",
    "name": "NYS HOME",
-   "status": "FLAGGED",
+   "status": "STRUCTURE-ONLY",
    "lane": "local rounds",
-   "source": "hcr.ny.gov/nys-home-program",
-   "read": "2026-12-07",
+   "source": "HCR: https://hcr.ny.gov/2026-hcr-home-term-sheet (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {},
-   "reason": "NYS HOME runs local funding rounds through municipalities and not-for-profits; the 2025 round is closed",
+   "reason": "0% / 30-50 yr permanent, HOME units at or below 60% AMI; the dollar cap is the HUD HOME per-unit limit by area and bedroom, not pulled per deal: MISSING",
    "applies": {}
   },
   {
    "id": "htf_fed",
    "family": "F",
-   "name": "Federal Housing Trust Fund (via HCR)",
-   "status": "MISSING",
+   "name": "NYS Housing Trust Fund (HCR)",
+   "status": "PRICED",
    "lane": "9% lane",
-   "source": "HCR 2025 9% RFP presentation",
-   "read": "2026-12-07",
+   "source": "HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {},
-   "reason": "HCR stated federal HTF and PBVs were not available through HCR in 2025; 2027 availability not published",
+   "reason": "inside the 9% scenario: $140,000/unit, $10.5M/project NYC (June 2026 sheet supersedes $125,000), 0.25% paid; NYC AMI cap 80%",
    "applies": {}
   },
   {
    "id": "cif",
    "family": "F",
    "name": "Rural and Urban Community Investment Fund",
-   "status": "FLAGGED",
+   "status": "STRUCTURE-ONLY",
    "lane": "non-residential / preservation",
-   "source": "HCR CIF term sheet (July 2025)",
-   "read": "2026-12-07",
+   "source": "HCR: https://hcr.ny.gov/hcr-rural-and-urban-community-investment-fund-cif-term-sheet (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {
     "per_unit_max_preservation": 60000
    },
-   "reason": "supports non-residential components and residential preservation or rehab; not a ground-up residential source",
+   "reason": "$150,000/unit new construction, $2M/project, 70%+ units at or below 90% AMI, 0.25% paid; needs a 1/3 applicant match: not added to the 9% scenario (the match would be another assumed source)",
    "applies": {}
   },
   {
@@ -621,29 +621,29 @@
    "id": "ahp",
    "family": "F",
    "name": "FHLBNY Affordable Housing Program",
-   "status": "STRUCTURE-ONLY",
+   "status": "PRICED",
    "lane": "calendar-gated grant",
-   "source": "FHLBNY AHP page and 2027 training (round opens Feb 8, 2027; $80,000 per AHP-targeted unit; $2.5M per project)",
-   "read": "2026-12-07",
+   "source": "FHLBNY: https://www.fhlbny.com/community/housing-programs/ahp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {
     "round_opens": "2027-02-08",
     "per_targeted_unit_max": 80000,
     "per_project_max": 2500000,
     "funding": "reimbursement; member-bank application"
    },
-   "reason": "the 2027 deadline and the rental income-targeting test (2027 Implementation Plan) were not pulled: never priced as an assumed award",
+   "reason": "priced as a calendar-gated SCENARIO only inside the 9% scenario (rental test: 20%+ of units at or below 50% AMI); member participation agreement due Jan 8, 2027; round opens Feb 8, 2027; never an assumed award",
    "applies": {}
   },
   {
    "id": "haf",
    "family": "F",
    "name": "NYS Housing Acceleration Fund (mixed-income construction loans)",
-   "status": "MISSING",
+   "status": "PRICED",
    "lane": "B1 construction debt",
-   "source": "HCR HAF page and July 2025 NOFA ($215M; lenders CPC, Merchants Bank, Enterprise, LISC)",
-   "read": "2026-12-07",
+   "source": "HCR / HFA (administered by HCR; applications through awarded lenders): https://hcr.ny.gov/system/files/documents/2025/11/housing-acceleration-fund-final-term-sheet.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {},
-   "reason": "not on Muse's list but in scope; the Appendix A term sheet (rate, leverage, affordability) was not pulled",
+   "reason": "B1 construction layer for 50+ unit non-LIHTC stacks: HCR share at 3% (up to $15M, 50% of the loan), $30M total, 80% LTC, 20% min equity, 36 months; co-lender share at the planning-band construction convention because lender pricing is not published",
    "applies": {}
   },
   {
@@ -653,7 +653,7 @@
    "status": "STRUCTURE-ONLY",
    "lane": "financing route",
    "source": "HUD ML 2026-01 (market 87% LTC / 1.15 DSCR; middle income 90% / 1.11 / 7% vacancy); HUD final MIP notice (0.25% annual, statutory minimum); 40-yr amortization after construction (lender sheets citing the MAP Guide)",
-   "read": "2026-12-07",
+   "read": "2026-12-06",
    "params": {
     "ltc_market": 0.87,
     "dscr_market": 1.15,
@@ -663,7 +663,7 @@
     "amort_years": 40,
     "note_rate": null
    },
-   "reason": "the insured note rate is a market rate set at rate lock: MISSING; each brief prints the note rate at which 221(d)(4) would beat the bank route",
+   "reason": "the insured note rate is a market rate set at rate lock: MISSING; each brief prints the note rate at which 221(d)(4) would beat the bank route; lender indication ~125-175 bp over the 10-year Treasury and a 5.68% third-party median endorsed rate are recorded as indications only",
    "applies": {}
   },
   {
@@ -708,10 +708,10 @@
    "name": "NYC Acquisition Fund",
    "status": "MISSING",
    "lane": "acquisition / predevelopment",
-   "source": "NYCAF term sheets (latest pulled: 2017)",
-   "read": "2026-12-07",
+   "source": "NYCAF (Enterprise / LISC co-owned; managed by Forsyth Street Advisors; originating lenders CSH / Enterprise Community Loan Fund / LIIF / LISC NY): https://static1.squarespace.com/static/5159fb77e4b07a98c9124d93/t/660afd062f4aac65c9c037b5/1711996211498/NYCAF+Loan+Product+Occupied+Property+and+Moderate+Rehab+Term+Sheets+Updated+4.1.24-2.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {},
-   "reason": "pricing set by the originating lender; current terms not pulled",
+   "reason": "Occupied Property sheet updated 3.1.24; Vacant Property sheet's pricing line is stale (LIBOR-based): current pricing not published",
    "applies": {}
   },
   {
@@ -720,10 +720,10 @@
    "name": "CPC construction / perm",
    "status": "MISSING",
    "lane": "construction debt",
-   "source": "communityp.com",
-   "read": "2026-12-07",
+   "source": "CPC / CPC Mortgage Company: https://communityp.com/news-cpc/housing-acceleration-fund/ (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {},
-   "reason": "rates and leverage are lender quotes: MISSING",
+   "reason": "product sheets published (Freddie TEL: 1.15x DCR, 85% LTV); note rates not published: MISSING",
    "applies": {}
   },
   {
@@ -753,13 +753,13 @@
   {
    "id": "nyserda",
    "family": "J",
-   "name": "NYSERDA multifamily new construction incentives",
-   "status": "MISSING",
+   "name": "NYSERDA New Efficient Homes NY (heat pump incentive, design support)",
+   "status": "STRUCTURE-ONLY",
    "lane": "energy",
-   "source": "nyserda.ny.gov multifamily programs (rolling proposals)",
-   "read": "2026-12-07",
+   "source": "NYSERDA: https://www.nyserda.ny.gov/All-Programs/New-Efficient-Homes-New-York/Heat-Pump-Incentive (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
    "params": {},
-   "reason": "per-unit incentive amounts not pulled",
+   "reason": "projects under 50,000 SF only: $6,000/unit cold-climate ASHP, $15,000/unit GSHP (Year 1), enrollment through Dec 15, 2029; design-dependent, so shown as a deal line, not in the verdict",
    "applies": {}
   },
   {
@@ -799,6 +799,66 @@
    "params": {},
    "reason": "modeled: adds no NOI on this rent case; Davis-Bacon premium at 9+ units is Nikko's figure",
    "applies": {}
+  },
+  {
+   "id": "open_door",
+   "family": "D",
+   "name": "HPD Open Door (homeownership co-ops)",
+   "status": "FLAGGED",
+   "lane": "homeownership",
+   "source": "HPD: https://home4.nyc.gov/assets/hpd/downloads/pdfs/services/open-door-term-sheet.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
+   "params": {
+    "subsidy_per_unit_max": {
+     "<=80% AMI": 445000,
+     "81-90%": 430000,
+     "91-100%": 365000,
+     "101-120%": 355000
+    }
+   },
+   "reason": "homeownership lane (06.30.2025 sheet; an older 2018 sheet is still live: stale-sheet trap)"
+  },
+  {
+   "id": "boe",
+   "family": "J",
+   "name": "NYSERDA Buildings of Excellence (Round 7)",
+   "status": "STRUCTURE-ONLY",
+   "lane": "competitive energy award",
+   "source": "NYSERDA: https://www.nyserda.ny.gov/All-Programs/New-Efficient-Homes-New-York/Heat-Pump-Incentive (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
+   "params": {
+    "round7_due": "2027-01-20",
+    "funding": 20000000
+   },
+   "reason": "competitive demonstration award: calendar-gated (due Jan 20, 2027), never an assumed award"
+  },
+  {
+   "id": "fhi",
+   "family": "J",
+   "name": "HPD / NYSERDA Future Housing Initiative",
+   "status": "FLAGGED",
+   "lane": "HPD pipeline only",
+   "source": "HPD / NYSERDA: https://www.nyserda.ny.gov/All-Programs/New-Efficient-Homes-New-York/Heat-Pump-Incentive (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
+   "params": {
+    "per_unit": 9000,
+    "per_project": 1500000
+   },
+   "reason": "only for projects already in HPD's pipeline closing by Dec 31, 2026"
+  },
+  {
+   "id": "cei",
+   "family": "J",
+   "name": "HCR / NYSERDA Clean Energy Initiative",
+   "status": "STRUCTURE-ONLY",
+   "lane": "HCR-financed",
+   "source": "HCR / NYSERDA: http://hcr.ny.gov/fall-2023-hcr-clean-energy-initiative-term-sheet-new-construction (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+   "read": "2026-12-06",
+   "params": {
+    "new_construction_base_per_unit": 5500,
+    "boost_per_unit": 7500
+   },
+   "reason": "governing new-construction sheet dated Sept 2023: confirm currency with HCR before pricing"
   }
  ],
  "fha221d4": {
@@ -811,5 +871,108 @@
   "amort_years": 40,
   "note_rate": null,
   "read": "2026-12-07"
+ },
+ "lihtc_equity": {
+  "price_9pct": 0.81,
+  "price_4pct": 0.82,
+  "granularity": "NATIONAL average (Novogradac survey, Sept 2026); NYC / NY-specific pricing is published on request only, not publicly",
+  "cross_check": "CohnReznick Housing Tax Credit Monitor median net equity $0.827 (Aug-Sep 2026)",
+  "source": "Novogradac (published survey): https://novogradac-media.novogradac.diviocloud.net/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "read": "2026-12-06"
+ },
+ "hcr_9pct_2026": {
+  "source": "HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "per_project_max_annual_nyc": 2800000,
+  "per_project_max_annual_nyc_wra": 3000000,
+  "per_unit_max_annual_nyc": 35000,
+  "per_unit_max_annual_nyc_wra": 37000,
+  "allocation_fee_pct_of_annual": 0.08,
+  "round_2026": "closed (RFP July 8 2026; due Sept 10 2026)",
+  "round_2027": null,
+  "ta_session": "required within 12 months before the application",
+  "imputed_income_bands": "10% increments from 20% to 80% AMI (2025 9% term sheet)"
+ },
+ "htf": {
+  "source": "HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "per_unit_max_nyc": 140000,
+  "per_project_max_nyc": 10500000,
+  "paid_rate_via_9pct": 0.0025,
+  "servicing": 0.0025,
+  "term_years": "30-40",
+  "ami_cap_nyc": 80,
+  "note": "June 2026 term sheet supersedes the $125,000 figure on HCR's program page"
+ },
+ "cif": {
+  "source": "HCR: https://hcr.ny.gov/hcr-rural-and-urban-community-investment-fund-cif-term-sheet (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "per_unit_max_new_construction": 150000,
+  "per_project_max": 2000000,
+  "paid_rate": 0.0025,
+  "servicing": 0.0025,
+  "min_share_units_at_or_below_90_ami": 0.7,
+  "match": "applicant provides a 1/3 match of requested CIF"
+ },
+ "nys_home": {
+  "source": "HCR: https://hcr.ny.gov/2026-hcr-home-term-sheet (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "rate": 0.0,
+  "term_years": "30-50",
+  "permanent_only": true,
+  "home_units_ami_max": 60,
+  "per_unit_cap": null,
+  "note": "cap = HUD HOME per-unit subsidy limit by area and bedroom: pull per deal (not pulled): MISSING"
+ },
+ "haf": {
+  "source": "HCR / HFA (administered by HCR; applications through awarded lenders): https://hcr.ny.gov/system/files/documents/2025/11/housing-acceleration-fund-final-term-sheet.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "nyc_hcr_component_max": 15000000,
+  "nyc_total_max": 30000000,
+  "hfa_participation_max_share": 0.5,
+  "combined_ltc_max": 0.8,
+  "hcr_paid_rate": 0.03,
+  "max_term_months": 36,
+  "min_equity_pct_tdc": 0.2,
+  "min_units": 50,
+  "excludes": "projects using LIHTC or bonds",
+  "lenders": "CPC $45.5M, Merchants Bank $42M, Enterprise $7.5M, LISC $5M",
+  "co_lender_rate": null,
+  "co_lender_rate_in_model": "the planning-band construction convention (8.75% + 1.25% origination, Muse Dec 4) stands in for the co-lender share: CPC / Merchants / Enterprise / LISC pricing is not published"
+ },
+ "ahp": {
+  "source": "FHLBNY: https://www.fhlbny.com/community/housing-programs/ahp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "round_opens": "2027-02-08",
+  "member_participation_agreement_due": "2027-01-08",
+  "window_days_approx": 45,
+  "per_targeted_unit_max": 80000,
+  "per_project_max": 2500000,
+  "rental_test": {
+   "share_units_at_or_below_50_ami": 0.2
+  },
+  "awards": "anticipated Q3 2027",
+  "note": "competitive: scenario only, never an assumed award"
+ },
+ "hdc_nc": {
+  "source": "HDC: https://home4.nyc.gov/assets/hpd/downloads/pdfs/services/hdc-nc-term-sheet.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "min_units": 100,
+  "second_mortgage_per_unit_max": 65000,
+  "second_mortgage_project_max": 20000000,
+  "first_mortgage_rate": null,
+  "note": "Nov 2024 unified sheet; first-mortgage rate set at each bond sale: MISSING"
+ },
+ "nyserda_hp": {
+  "source": "NYSERDA: https://www.nyserda.ny.gov/All-Programs/New-Efficient-Homes-New-York/Heat-Pump-Incentive (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "max_project_sf": 50000,
+  "ashp_per_unit_year1": 6000,
+  "gshp_per_unit_year1": 15000,
+  "enrollment_through": "2029-12-15",
+  "note": "design-dependent (cold-climate ASHP or GSHP); projects under 50,000 SF only"
+ },
+ "fha_rate_indication": {
+  "source": "HUD / FHA (lender-quoted): https://hudmultifamily.loan/ (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "lender_indication": "~125-175 bp over the 10-year Treasury (Willowbrook Capital)",
+  "third_party_median_endorsed_rate": 0.0568,
+  "label": "lender / third-party indication only: never an official figure; engine prints the FHA break-even rate instead"
+ },
+ "ncf": {
+  "source": "HPD: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
+  "table2_columns_verified": false,
+  "note": "Table 2's two subsidy columns ($160k-$205k and $380k-$420k) sit under 9%/4% and under/over-120-unit headers that extraction merges: not priced until the column assignment is verified against the PDF"
  }
 }

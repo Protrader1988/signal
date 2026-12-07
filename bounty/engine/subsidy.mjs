@@ -65,7 +65,7 @@ export function subsidyRoute(x) {
     if (!blockers.length) {
       const extra = o && u >= P485.wage.applies_min_units ? P485.wage.wage_premium_pct_of_hard * CFG.build_floor_psf * bsf : 0;
       const d = { bsf, units: u, mkt: mktOf(mix), aff: leg.tot, affShare: shareAll, price: x.price, fheps: false, extraUses: extra };
-      const r = proforma({ ...d, hard: CFG.build_floor_psf });
+      const r = proforma({ ...d, hard: CFG.build_floor_psf }); s.d = d;
       s.be = recycleBreakeven(d); s.trapped = r.trapped; s.cashFlow = r.stacked - r.refi * permK; s.stackedNOI = r.stacked; s.refi = r.refi; s.refiBinding = r.refiBinding; s.uses = r.uses; s.cashIn = r.cashIn;
     }
     s.lane = u >= 100 ? "JOHN (100+ units)" : "SOLO (485-x / zoning program, bank or private loan)";
@@ -164,4 +164,62 @@ export function inventoryLines(ctx) {
   L.push(`  Lanes not in play for this deal: senior (SARA), supportive (SHLP, 15/15, ESSHI/HHAP), preservation (LAMP/PLP, CIF), conversion (467-m)`);
   L.push(`  Not priced (market terms not sourced): C-PACE (rate), NYC Acquisition Fund / CPC / Enterprise / LISC / NYCEEC (lender terms), NYSERDA and utility incentives (amounts), NYS Housing Acceleration Fund (term sheet not pulled)`);
   return { lines: L, fha: th };
+}
+
+// ---------------- Job 11 update (Muse sweep 2026-12-06) ----------------
+const Cc = CFG.construction_loan, bankF = Cc.origination + Cc.rate * (Cc.build_months / 12) * Cc.avg_drawn;
+const bis = (f, lo, hi) => { let a = lo, b = hi, fa = f(a); if (fa * f(b) > 0) return null; for (let i = 0; i < 80; i++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } return (a + b) / 2; };
+
+/** HAF construction layer on a priced B1 stack (no LIHTC, no bonds, 50+ units): one project loan up to 80% LTC and $30M (NYC);
+ *  HCR share up to 50% and $15M at 3% paid; co-lender share at the planning-band construction convention; same refinance. */
+export function hafRun(d, hard) {
+  const H = SP.haf, r = proforma({ ...d, hard }), S = r.uses - r.financing;
+  let uses = S, L = 0, hcr = 0;
+  for (let i = 0; i < 60; i++) { L = Math.min(H.combined_ltc_max * uses, H.nyc_total_max); hcr = Math.min(H.hfa_participation_max_share * L, H.nyc_hcr_component_max);
+    uses = S + hcr * H.hcr_paid_rate * (Cc.build_months / 12) * Cc.avg_drawn + (L - hcr) * bankF; }
+  return { uses, loan: L, hcr, cashIn: uses - L, trapped: uses - r.refi, refi: r.refi, bankTrapped: r.trapped, bankCashIn: r.cashIn, equityOk: (uses - L) >= H.min_equity_pct_tdc * uses - 1 };
+}
+export const hafBreakeven = (d) => { const f = (h) => hafRun(d, h).trapped; return f(0) > 0 ? null : bis(f, 0, 1000); };
+
+/** 9% LIHTC SCENARIO (if awarded; never an assumed award): 100% affordable at 20% of units at 50% AMI and 80% at 60% (HOME/LIHTC table;
+ *  avg 58%, meets HCR's 20-80% bands, HTF's 80% NYC cap and AHP's 20%-at-50% rental test). Sources: DSCR 1.15 perm at the bank-rule perm
+ *  terms, LIHTC equity at the NATIONAL $0.81 on eligible basis (TDC less land and closing, no QCT/DDA boost: tract status not pulled), capped
+ *  at HCR's $35,000/unit and $2.8M/project annual; HTF $140,000/unit to $10.5M; AHP $80,000/unit to $2.5M (separate gate). */
+export function nineRun(x, mix, bsf, hard) {
+  const u = mix.reduce((t, [, n]) => t + n, 0), E = SP.lihtc_equity, H9 = SP.hcr_9pct_2026, HT = SP.htf, A = SP.ahp;
+  let rent = 0, miss = [];
+  for (const [br, n] of mix) { for (const [b, w] of [[50, 0.2], [60, 0.8]]) { const v = amiRent("HOME-LIHTC 2026", String(b), br); if (v.missing) miss.push(`${br} ${b}%`); else rent += n * w * v.rent; } }
+  if (miss.length) return { missing: `MISSING: HOME/LIHTC rent cells (${miss.join(", ")})` };
+  const noi = rent * 12 * (1 - CFG.vacancy) - u * (CFG.opex_per_unit + CFG.taxes_per_unit_stacked);
+  const S0 = x.price * (1 + CFG.closing_pct_of_price) + hard * bsf * (1 + CFG.soft_pct_of_hard + CFG.carry_pct_of_hard);
+  const tdc = S0 / (1 - Cc.max_ltc_of_total_uses * bankF);
+  const basis = tdc - x.price * (1 + CFG.closing_pct_of_price);
+  const credit = Math.min(basis * SP.lihtc_9pct.credit_rate, H9.per_unit_max_annual_nyc * u, H9.per_project_max_annual_nyc);
+  const fee = H9.allocation_fee_pct_of_annual * credit, uses = tdc + fee;
+  const equity = credit * 10 * E.price_9pct, perm = noi / 1.15 / permK, htf = Math.min(HT.per_unit_max_nyc * u, HT.per_project_max_nyc), ahp = Math.min(A.per_targeted_unit_max * u, A.per_project_max);
+  const need = Math.max(0, uses - perm);     // subsidy the deal needs after its perm loan; credits / HTF are sized to need (IRC §42(m)(2)), never to cash out
+  return { units: u, noi, uses, credit, equity, perm, htf, ahp, need, cap: equity + htf, capA: equity + htf + ahp, gap: need - equity - htf, gapAHP: need - equity - htf - ahp };
+}
+export const nineBreakeven = (x, mix, bsf, key = "gap") => { const f = (h) => nineRun(x, mix, bsf, h)[key]; return nineRun(x, mix, bsf, 0).missing || f(0) > 0 ? null : bis(f, 0, 2000); };
+
+export function updateLines(x, R) {
+  const L = [], money = (v) => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v)).toLocaleString(), fl = CFG.build_floor_psf;
+  // HAF on each priced zoning-program stack
+  for (const s of R.stacks.filter((s) => s.be !== undefined && s.units >= SP.haf.min_units)) {
+    const d = s.d, h = hafRun(d, fl), be = hafBreakeven(d);
+    s.haf = { be, ...h };
+    L.push(`  HAF construction layer on ${s.name}: project loan ${money(h.loan)} (HCR share ${money(h.hcr)} at 3%), 80% LTC / $30M cap · cash in ${money(h.cashIn)} vs bank ${money(h.bankCashIn)} · at $${fl}/SF ${h.trapped > 0 ? "traps " + money(h.trapped) : "clears by " + money(-h.trapped)} (bank route ${h.bankTrapped > 0 ? "traps " + money(h.bankTrapped) : "clears by " + money(-h.bankTrapped)}) · recycle break-even ${be == null ? "none" : "$" + be.toFixed(2)} vs $${s.be == null ? "none" : s.be.toFixed(2)} bank · co-lender share at the planning-band rate (lender pricing not published) · non-competitive, through CPC / Merchants / Enterprise / LISC`);
+  }
+  if (!R.stacks.some((s) => s.be !== undefined && s.units >= SP.haf.min_units)) L.push(`  HAF: no priced stack reaches its 50-unit minimum`);
+  // 9% scenario
+  const n = nineRun(x, x.mixAff, x.bsfAff, fl);
+  if (n.missing) L.push(`  9% LIHTC SCENARIO: does not price (${n.missing})`);
+  else { const be = nineBreakeven(x, x.mixAff, x.bsfAff), beA = nineBreakeven(x, x.mixAff, x.bsfAff, "gapAHP");
+    R.nine = { ...n, be, beA };
+    L.push(`  9% LIHTC SCENARIO (IF AWARDED; competitive; MISSING: 2027 HCR round dates (not published), so never an assumed award): ${n.units} units 100% affordable (20% at 50% / 80% at 60% AMI, HOME/LIHTC 2026 rents) · TDC ${money(n.uses)} at $${fl}/SF · perm ${money(n.perm)} (1.15x DSCR) leaves a subsidy need of ${money(n.need)} · capacity: LIHTC equity up to ${money(n.equity)} (${money(n.credit)}/yr x 10 at $0.81, NATIONAL average, Novogradac Sept 2026; no QCT/DDA boost) + HTF up to ${money(n.htf)}${n.need <= n.equity ? " · LIHTC alone covers the need" : n.gap <= 0 ? " · LIHTC + HTF cover the need" : " · short " + money(n.gap) + " before AHP"}; credits and HTF are sized to need (IRC §42(m)(2)), so excess capacity is not cash out · AHP up to ${money(n.ahp)} adds a separate gate (member agreement due Jan 8, 2027; opens Feb 8, 2027) · the need is covered up to ${be == null ? "no hard cost" : "$" + be.toFixed(2) + "/SF"} hard cost (${beA == null ? "none" : "$" + beA.toFixed(2)} with AHP) · lane ${n.units >= 100 ? "JOHN" : n.units >= 40 ? "MICHAEL" : "SOLO"} · not modeled: developer fee, HCR scoring and set-asides, prevailing-wage rules`); }
+  // NYSERDA heat pump incentive
+  if (x.bsfStd < SP.nyserda_hp.max_project_sf) L.push(`  NYSERDA heat pump incentive (design-dependent): under 50,000 SF, so eligible: $6,000/unit cold-climate ASHP = ${money(6000 * x.unitsStd)} (GSHP $15,000/unit); enrollment through Dec 15, 2029; not in the verdict`);
+  else L.push(`  NYSERDA heat pump incentive: not eligible (${Math.round(x.bsfStd).toLocaleString()} SF is over the 50,000 SF limit)`);
+  L.push(`  FHA note rate: lender indications only (~125-175 bp over the 10-yr Treasury; 5.68% third-party median endorsed rate): never an official figure; the deciding rates above stand`);
+  return L;
 }
