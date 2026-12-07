@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T03:48:46Z · finished 2026-12-07T03:49:04Z · code 82f1e06
+Started 2026-12-07T04:18:34Z · finished 2026-12-07T04:18:48Z · code e480b7d
 
-coverage table: 46 programs (4 PRICED, 13 STRUCTURE-ONLY, 15 FLAGGED, 14 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 50 programs (8 PRICED, 17 STRUCTURE-ONLY, 15 FLAGGED, 10 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 92a76d02a72e
@@ -12,10 +12,10 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json 248679abf68c
+- bounty/engine/subsidy_params.json 69d90474802c
 - bounty/snapshot/manifest.json a51a94caeb15
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 03:49 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 04:18 UTC
 
 ```
 == brief_test.mjs
@@ -47,6 +47,17 @@ PASS  0. params lihtc_4pct carries a source  — IRC §42(b)(3) (4% floor, Conso
 PASS  0. params lihtc_9pct carries a source  — IRC §42(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS
 PASS  0. params pbv carries a source  — 24 CFR part 983 (ecfr.gov, read 2026-12-07)
 PASS  0. params fha221d4 carries a source  — HUD Mortgagee Letter 2026-01 (hud.gov hudclips 2026-01hsgml.pdf); HUD 
+PASS  0. params lihtc_equity carries a source  — Novogradac (published survey): https://novogradac-media.novogradac.div
+PASS  0. params hcr_9pct_2026 carries a source  — HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12
+PASS  0. params htf carries a source  — HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12
+PASS  0. params cif carries a source  — HCR: https://hcr.ny.gov/hcr-rural-and-urban-community-investment-fund-
+PASS  0. params nys_home carries a source  — HCR: https://hcr.ny.gov/2026-hcr-home-term-sheet (pulled 2026-12-06; v
+PASS  0. params haf carries a source  — HCR / HFA (administered by HCR; applications through awarded lenders):
+PASS  0. params ahp carries a source  — FHLBNY: https://www.fhlbny.com/community/housing-programs/ahp (pulled 
+PASS  0. params hdc_nc carries a source  — HDC: https://home4.nyc.gov/assets/hpd/downloads/pdfs/services/hdc-nc-t
+PASS  0. params nyserda_hp carries a source  — NYSERDA: https://www.nyserda.ny.gov/All-Programs/New-Efficient-Homes-N
+PASS  0. params fha_rate_indication carries a source  — HUD / FHA (lender-quoted): https://hudmultifamily.loan/ (pulled 2026-1
+PASS  0. params ncf carries a source  — HPD: https://www.nyc.gov/site/hpd/services-and-information/term-sheets
 PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
 PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
 PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)
@@ -94,6 +105,20 @@ PASS  3. 1074 UNIVERSITY AVENUE: inventory block prints FHA 221(d)(4) deciding n
 PASS  3. 1074 UNIVERSITY AVENUE: best priced stack unchanged by Job 11 (no new program prices): 485-x only  — 485-x only (standard tier)
 PASS  4. 2411 POPLAR STREET: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 8.86%, on trapped cash at <= never
 PASS  4. 2411 POPLAR STREET: best priced stack unchanged by Job 11 (no new program prices): MIH Option 2 + 485-x  — MIH Option 2 + 485-x (MIH tier)
+PASS  5. LIHTC equity sourced and labeled NATIONAL (9% $0.81 / 4% $0.82)
+PASS  5. HDC NC second mortgage $65,000/unit capped at $20,000,000/project (visible on the coverage table)
+PASS  5. HTF $140,000/unit, $10.5M/project; CIF $150,000/unit, $2M; HAF $15M / $30M / 80% LTC / 3% / 50+ units; AHP member agreement Jan 8, 2027
+PASS  5. NCF grid not priced until Table 2 columns are verified; HDC bond rate, 2027 HCR dates, FHA note rate stay MISSING
+PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 228.89 vs bank 221.46
+PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5218682 vs capacity $21877981
+PASS  6. 860 EAST 147 STREET + : HAF prices on 50+ unit stacks  — HAF best 215.83 vs bank 208.19
+PASS  6. 860 EAST 147 STREET + : 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $6933520 vs capacity $23205141
+PASS  6. 1074 UNIVERSITY AVENUE: HAF does not reach 50 units
+PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $904396 vs capacity $9294764
+PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
+PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $355271 vs capacity $3616798
+PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 251.37 vs bank 243.45
+PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $3855862 vs capacity $33180000
 JOB 11 ACCEPTANCE PASS
 == acceptance.test.mjs
 PASS  1. 1337 Inwood Ave standard ZFA = 76,430 BSF  — 76430 BSF
