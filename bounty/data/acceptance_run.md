@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T03:10:00Z · finished 2026-12-07T03:10:23Z · code 7535f07
+Started 2026-12-07T03:16:46Z · finished 2026-12-07T03:17:06Z · code 39df51e
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 92a76d02a72e
@@ -13,7 +13,7 @@ Inputs (sha256, first 12):
 - bounty/engine/subsidy_params.json a8eab1444e14
 - bounty/snapshot/manifest.json a51a94caeb15
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 03:10 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 03:17 UTC
 
 ```
 == brief_test.mjs
@@ -50,7 +50,7 @@ PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line
 PASS  1. 1720 Boone: route verdict names the best stack in one line  — SUBSIDY ROUTE (Job 9): BEST: UAP + 485-x (affordable tier): recycles up to $221.46/SF, trapped none at $200; it carries the most hard cost o
 PASS  2. 860-870 E 147th: MIH mandatory (Options 1 and 3), no standard-tier-only stack
 PASS  2. 860-870 E 147th: 108 units trips the 485-x wage floor (cost MISSING, does not price); the 99-unit variant prices and names the trade-off
-PASS  2. 860-870 E 147th: verdict says no stack clears and why
+PASS  2. 860-870 E 147th: verdict names the best stack and says whether it clears  — SUBSIDY ROUTE (Job 9): BEST: MIH Option 1 + 485-x (MIH tier), built to 99 units: recycles up to $208.19/SF, trapped none at $200; it carries the most hard cost 
 PASS  3. 1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80% AMI from the HPD AMR table
 PASS  3. 1074 University: verdict picks the best priced stack
 JOB 9 PART B ACCEPTANCE PASS
