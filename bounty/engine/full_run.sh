@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# One consistent regeneration (Muse 2026-12-06 item 4): every brief built in ONE run from current inputs, then every
+# acceptance suite run against that same output; the record carries the input hashes so it verifies one vintage.
+set -u
+cd "$(dirname "$0")/../.."
+OUT=bounty/data/acceptance_run.md
+ACC="2030150019 2026000096+2026000099+2026000100 2025260048"        # Job 9 acceptance cases
+keys=$( (ls bounty/data/briefs/*.md 2>/dev/null | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC; do echo $k; done) | sort -u | tr '\n' ' ')
+started=$(date -u +%FT%TZ)
+node bounty/envelope/brief_test.mjs > bounty/data/briefs_test.log 2>&1   # the Job 8 gate first: it writes acceptance.json, which sets the banner
+rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv
+node bounty/engine/brief.mjs --top 20 > /tmp/full_top.log 2>&1
+node bounty/engine/brief.mjs $keys > /tmp/full_keys.log 2>&1
+{
+  echo "# BOUNTY acceptance run: one vintage"
+  echo
+  echo "Started $started · finished $(date -u +%FT%TZ) · code $(git rev-parse --short HEAD)$(git diff --quiet -- bounty/engine site/envelope || echo ' + uncommitted engine changes')"
+  echo
+  echo "Inputs (sha256, first 12):"
+  for f in bounty/inbox/rent_schedule.csv bounty/inbox/market_rents.csv bounty/inbox/deal_inputs.csv bounty/inbox/status.csv bounty/inbox/letters_log.csv bounty/engine/brief_config.json bounty/engine/cost_params.json bounty/engine/subsidy_params.json bounty/snapshot/manifest.json; do
+    echo "- $f $(sha256sum $f | cut -c1-12)"; done
+  echo
+  echo "Briefs generated in this run: $(ls bounty/data/briefs/*.md | wc -l) (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at $(head -c 0 /dev/null)$(grep -h -m1 '^Generated' bounty/data/briefs/*.md | cut -c11-26 | sort -u | tr '\n' ' ')UTC"
+  echo
+  echo '```'
+  for t in brief_test.mjs job9_test.mjs job10_test.mjs acceptance.test.mjs snapshot.test.mjs; do echo "== $t"; node bounty/envelope/$t 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|ACCEPTANCE|PASS$|FAILED" ; done
+  for t in letter_gate_test ledger_test finder_test watcher_test; do echo "== $t.py"; python3 bounty/envelope/$t.py 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED" | tail -12; done
+  echo '```'
+} > $OUT
+grep -c "^FAIL" $OUT | xargs -I{} echo "acceptance run written: $OUT ({} FAIL lines)"

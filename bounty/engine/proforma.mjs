@@ -13,11 +13,12 @@ export const kAt = (rate) => { const r = rate / 12, n = F.amort_years * 12; retu
 export const k = kAt(F.perm_rate);
 // Stress (Job 10 Part 3): d.stress = { perm_rate, exit_cap } overrides; d.extraUses = costs added to uses (Nikko's own figures only, e.g. parking at his $/space)
 
-export function noi({ units, mkt, aff, fheps: fhepsOn = true, stress = {} }) {
+export function noi({ units, mkt, aff, fheps: fhepsOn = true, stress = {}, affShare: d_affShare }) {
   const cap = stress.exit_cap ?? CFG.exit_cap;
   const v = 1 - CFG.vacancy;
   const baseIncome = mkt * 12;
-  const stackRent = (ST.affordable_share * aff + (1 - ST.affordable_share) * mkt) * 12;
+  const share = d_affShare ?? ST.affordable_share;
+  const stackRent = (share * aff + (1 - share) * mkt) * 12;
   const rubs = ST.rubs_per_unit_year * units, fheps = fhepsOn ? ST.cityfheps_bump_month * 12 * ST.cityfheps_share * units : 0;
   const egiBase = baseIncome * v, egiStacked = (stackRent + rubs + fheps) * v;
   const base = egiBase - units * (CFG.opex_per_unit + CFG.taxes_per_unit_base);

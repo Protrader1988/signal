@@ -1,0 +1,157 @@
+# BOUNTY acceptance run: one vintage
+
+Started 2026-12-07T02:52:31Z · finished 2026-12-07T02:52:54Z · code 4244d96 + uncommitted engine changes
+
+Inputs (sha256, first 12):
+- bounty/inbox/rent_schedule.csv 92a76d02a72e
+- bounty/inbox/market_rents.csv d1c73b620e2f
+- bounty/inbox/deal_inputs.csv c548558d40d7
+- bounty/inbox/status.csv 6b9acd5fc635
+- bounty/inbox/letters_log.csv ab7434efdb74
+- bounty/engine/brief_config.json 79507c579e4b
+- bounty/engine/cost_params.json 4bac20284083
+- bounty/engine/subsidy_params.json a8eab1444e14
+- bounty/snapshot/manifest.json 5f71bd4dc00e
+
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 02:52 UTC
+
+```
+== brief_test.mjs
+PASS  1. Inwood 76,430 SF std / 91,411 MIH-UAP / 96 units @795  — 76430 / 91411 / 96
+PASS  1. Inwood letter: built, not mailed, $4,127,220 financed  — Letter INW-01 2026-12-05: built_not_mailed · $4,127,220 financed · diligence 45 days · to 1343 Partners LLC
+PASS  1. Inwood E-442 named as a blocker covered by the 45-day diligence  — (E) designation E-442: hazmat / noise / air testing before permits (covered by the 45-day diligence period in the letter terms)
+PASS  2. E 169th 30,240 SF / 38 units on the standard wide-street tier  — standard · wide-street row (ZR §23-22 fn
+PASS  2. E 169th ceiling $3,628,800  — $3,628,800
+PASS  2. E 169th $1,365,336 letter on the corrected basis (1,365,336 / 30,240 = $45.15 exactly; brief text said $45.14)  — letter E169-01 (cash): $1,365,336 = $45.15/BSF → PASS (letters_log.csv 2026-12-05)
+PASS  3. 742 E 214th NOT SOLD / live candidate, owner Stalin Abreu, $98.00/BSF at $980,000, ~12 units  — NOT SOLD · ABREU, STALIN · $98/BSF · 12 units
+PASS  4. Poplar traps $201,600 at $200 and $405,037 at $225  — $201,600 / $405,037
+PASS  4. Poplar recycle +$5,302 at $175 (solver check only; restated by Muse 2026-12-06, vacancy on all income)  — clears by $5,302
+PASS  4. Poplar break-even inside $173-180  — $175.61
+PASS  4. Poplar Route 2 max $680,000 @200 / $480,000 @225  — $680,000 (binds (b) equity in <= 30%) / $480,000 (binds (b) equity in <= 30%)
+PASS  4. Belmont Route 2 max $900,000 / $665,000 / $430,000 @175/200/225  — $900,000 / $665,000 / $430,000
+PASS  4. Belmont recycle traps $435,909 @200  — $435,909
+PASS  4. Morris Route 2 max $645,000 per lot @175  — $645,000 (binds (b) equity in <= 30%)
+PASS  5. cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker  — PURSUE · break-even $255.69
+PASS  6. church-held short-circuit 2032710079  — buildability not verified; availability not verified (status UNDER CONTRACT: not available)
+PASS  6. church-held short-circuit 2026400024+2026400027  — buildability not verified (landmark / historic district: Morris High School Historic District); availability not verified
+PASS  7. dead-lot short-circuit 2023440017 (KILLED)  — KILLED
+PASS  7. dead-lot short-circuit 2031640031 (SOLD)  — SOLD
+JOB 8 ACCEPTANCE PASS
+== job9_test.mjs
+PASS  0. params 485x carries a source  — NY Real Property Tax Law §485-x (nysenate.gov/legislation/laws/RPT/485
+PASS  0. params uap carries a source  — NYC Zoning Resolution §27-11 (affordable floor area, UAP sites) and HP
+PASS  0. params mih carries a source  — NYC Zoning Resolution §27-131(a)(3)-(5) (zr.planning.nyc.gov, read 202
+PASS  0. params lihtc_4pct carries a source  — IRC §42(b)(3) (4% floor, Consolidated Appropriations Act 2021); IRC §4
+PASS  0. params lihtc_9pct carries a source  — IRC §42(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS
+PASS  0. params pbv carries a source  — 24 CFR part 983 (ecfr.gov, read 2026-12-07)
+PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
+PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
+PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)
+PASS  1. 1720 Boone: route verdict names the best stack in one line  — SUBSIDY ROUTE (Job 9): BEST: UAP + 485-x (affordable tier): recycles up to $221.46/SF, trapped none at $200; it carries the most hard cost o
+PASS  2. 860-870 E 147th: MIH mandatory (Options 1 and 3), no standard-tier-only stack
+PASS  2. 860-870 E 147th: 108 units trips the 485-x wage floor (cost MISSING, does not price); the 99-unit variant prices and names the trade-off
+PASS  2. 860-870 E 147th: verdict says no stack clears and why
+PASS  3. 1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80% AMI from the HPD AMR table
+PASS  3. 1074 University: verdict picks the best priced stack
+JOB 9 PART B ACCEPTANCE PASS
+== job10_test.mjs
+PASS  1. 771 E 182 base $255.69 (cold demo $284.45 → $269.50 market-capped studio → $255.69 bank-rule refi; parking moves nothing)  — $255.69
+PASS  1. 771 E 182 requirement block: 44 required, fit at grade and shortfall stated  — BINDS: 44 spaces required on the standard tier (+0 on affordable-tier units at 0%) · 20 fit at grade (open lot 6,000 SF 
+PASS  1. 771 E 182 verdict line carries the parking qualifier in-line
+PASS  1. 771 E 182 no parking cost in uses (no Nikko figure)
+PASS  2. 1337 Inwood base $216.04 (cold demo $277.16 → $228.35 10452 market caps → $216.04 bank-rule refi; the (E) flag moves nothing)  — $216.04
+PASS  2. 1337 Inwood E-442 flagged with its requirements and OER fees
+PASS  2. 1337 Inwood remediation range: high-end math or MISSING (no figure invented)
+PASS  3. Poplar base $192.58 (cold demo $286.75 → $203.81 10461 market caps → $192.58 bank-rule refi; the stress band moves nothing)  — $192.58
+PASS  3. Poplar stress band printed (a / b / c) with the floor test  — perm $169.5, cap $184.91, both $169.5
+PASS  3. Poplar STRESS-FRAGILE only when the base clears $200 and (c) breaks it (base now below the floor: not fragile, BELOW BUILD FLOOR)
+PASS  4. terms template reads 'cash terms at or under $2,000,000, financed above'
+PASS  6. 10460 1BR cell flagged MISSING: 771 E 182 1BR rests on the payment standard
+PASS  6. 10460 studio market-capped at $2,525
+PASS  6. 10457 corrected medians used (studio $2,497 INVERTED-FLAGGED, 1BR $2,175, 2BR $2,808)
+JOB 10 ACCEPTANCE PASS (parts 1-3 and the template fix; part 4 pack template, part 6 market check live on market_rents.csv)
+== acceptance.test.mjs
+PASS  1. 1337 Inwood Ave standard ZFA = 76,430 BSF  — 76430 BSF
+PASS  1. 1337 Inwood Ave ~96 units @795  — 96 units @795, 112 legal max @680
+PASS  2. 121 E 169th St standard ZFA ~ 25,280 BSF  — 25284 BSF (4,200 x 6.02)
+PASS  2. 121 E 169th St ~31 units @795  — 31 units
+PASS  3. R6 5000 SF reads 2.20 / 3.90  — 2.2 / 3.9
+PASS  3. R6 4278 SF reads 2.20 / 3.90  — 2.2 / 3.9
+PASS  3. R6 2500 SF reads 2.20 / 3.90  — 2.2 / 3.9
+PASS  4. R7X portion only: 8,424 x 5.00 = 42,120  — 42120
+PASS  4. M1-2 portion (no MX pairing) contributes zero  — M1-2: residential use not permitted
+PASS  4. total not double-counted (42,120, not 67,000 or 83,730)  — 42120
+PASS  4. affordable tier on R7X only: 50,544  — 50544
+PASS  6. one merged envelope  — 60 ft x 135.65 ft, 8139 SF
+PASS  6. one combined BSF ~ 31,362 (pipeline)  — 31358 BSF, wide-street blend
+PASS  6. per-lot contributions shown and sum to total  — 745 E 180th St 10453, 747 E 180th St 10453, 749 E 180th St 10453
+PASS  5. compliant rear yard: clean plate  — 19 units, typical floor 4 units, efficiency 64%
+PASS  5. 5 ft rear yard: affected floors flagged, no clean plate  — 5 floors flagged; units 19 -> 9; e.g. floor 1: rear windows 5 ft from the rear lot line; ZR §23-372 needs 20 ft; 2 rear units not counted
+PASS  5. shallow lot (60 ft): window distance follows the shallow rear yard (min 10 ft), still clean  — rear yard 10 ft
+PASS  7. Inwood (J, narrow, MIH): 125 ft standard / 145 ft affordable  — 95/125 std, 105/145 aff (ZR §23-432 R8A)
+PASS  7. J R8A on a wide street outside MIH: R8 wide-street rules (§141-22 / §141-25)  — FAR 6.6846 / 8.011, height 135 std, 175 aff
+ALL ACCEPTANCE TESTS PASS (spec 1-6, plus 7: Jerome height regression)
+== snapshot.test.mjs
+PASS  0. manifest: pluto  — OK · 89169 rows · release 26v3 · extracted 2026-12-06T16:07:22Z
+PASS  0. manifest: lot_geom  — OK · 89169 rows · release 26v3 · extracted 2026-12-06T16:07:22Z
+PASS  0. manifest: ztld  — OK · 89301 rows · release 2026-11-05 · extracted 2026-12-06T16:07:22Z
+PASS  0. manifest: dob  — OK · 149860 rows · release BIS updated 2026-12-06; DOB NOW updated 2026-12-05 · extracted 2026-12-06T17:30:46Z
+PASS  0. manifest: acris_legals  — OK · 8042 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-06T17:07:21Z
+PASS  0. manifest: acris_master  — OK · 7542 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-06T17:07:21Z
+PASS  0. manifest: acris_parties  — OK · 19356 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-06T17:07:21Z
+PASS  0. manifest: fema_zones  — OK · 799 rows · release DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28 · extracted 2026-12-06T16:07:22Z
+PASS  0. manifest: fema_panels  — OK · 52 rows · release effective 2007-09-05 to 2019-08-28 · extracted 2026-12-06T16:07:22Z
+PASS  0. manifest: dof  — OK · 218844 rows · release roll 2027; updated 2026-09-14 · extracted 2026-12-06T16:07:22Z
+PASS  0. manifest: zoning_districts  — OK · 1053 rows · release service data last edited 2022-12-14 · extracted 2026-12-06T16:07:22Z
+PASS  0. manifest: dcm_streets  — OK · 4803 rows · release service data last edited 2025-12-01 · extracted 2026-12-06T16:07:22Z
+PASS  0. manifest: e_designations  — OK · 1665 rows · release service current at extraction · extracted 2026-12-06T16:07:22Z
+PASS  0. manifest: context  — OK · 89169 rows · release derived · extracted 2026-12-06T16:07:22Z
+PASS  1. 1337 Inwood Ave 76,430 SF std  — 76430 (R8A, 12696 SF, Inwood Avenue: 60 ft mapped (DCM snapshot))
+PASS  1. 1337 Inwood Ave 96 units @795  — 96
+PASS  2. 121 E 169th St read as a wide street from the City Map snapshot  — East 169 Street: 80 ft mapped (DCM snapshot)
+PASS  2. 121 E 169th St 30,240 SF std (R8 wide-street row)  — 30240 · pipeline 25,284 was narrow-street
+PASS  2. 121 E 169th St 38 units @795 (pipeline said 31)  — 38
+PASS  2. 121 E 169th St affordable tier 36,288 (8.64, outside MIH)  — 36288
+PASS  2. 121 E 169th St: 7.20 labeled as the STANDARD tier's wide-street row (site attribute), affordable tier labeled UAP / not MIH  — standard · wide-street row (ZR §23-22 fn 1, site attribute: whole site within 100 ft of a wide street) | affordable · UAP (lot not in an MIH area)
+PASS  2. 121 E 169th St narrow-street arithmetic still 25,284  — fixture
+PASS  3. R6 2.20 / 3.90 on all 8338 narrow-street single-district R6 lots
+PASS  4. 458 Southern split from GIS  — R7X 8472 / M1-2 8342 · DCP zoning districts x lot polygon (snapshot)
+PASS  4. 458 Southern M portion contributes zero  — M1-2: residential use not permitted
+PASS  4. 458 Southern 42,120 SF std (±0.5%)  — 42189
+PASS  6. E 180th lots found in snapshot  — 2030960009, 2030960008, 2030960006
+PASS  6. E 180th assemblage 31,358 SF std  — 31358 · 2030960009 10453, 2030960008 10453, 2030960006 10453 · East 180 Street: 80 ft mapped (DCM snapshot)
+JOB 1 ACCEPTANCE PASS: manifest complete; Phase 1 values reproduced from the snapshot with the network off
+== letter_gate_test.py
+PASS  planted post-letter deed caught (2301 Grand Concourse)  — new deed 2026-06-10 (doc 2026060800646001) GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC; new DOB filing 2026-09-02: DOB NOW Construction Fence X0144
+PASS  unchanged letter returns GO (742 E 214th)
+PASS  owner mismatch caught (742 E 214th to prior owner)  — owner mismatch: letter addressed to 'LETTERA, DIANA M', latest ACRIS deed shows 'ABREU, STALIN'
+PASS  unchanged letter returns GO (747 E 180th)  — owner of record COSME, GERARDO; COSME, JULIA
+PASS  result older than 48 hours reads STALE
+PASS  Dec 5-6 run: GO on all except provable changes (each CHANGED names its evidence)  — 19 GO, 0 CHANGED
+JOB 5 PASS
+== ledger_test.py
+PASS  status.csv line 2: 742 East 214th Street -> 2046610051
+PASS  status.csv line 3: 1925 Grand Concourse -> 2028080021
+PASS  status.csv line 4: 2800 Webster Avenue -> 2032730109
+PASS  status.csv line 5: 2917 Bruckner Boulevard -> 2053090050
+PASS  status.csv line 6: 2923 Bruckner Boulevard -> 2053090047
+PASS  status.csv line 7: 3817 Bailey Avenue -> 2032710079
+PASS  status.csv line 8: 288 Walton Avenue -> 2023440017
+PASS  status.csv line 9: 2301 Grand Concourse -> 2031640031
+PASS  status.csv line 10: 690-698 East 166th Street -> 2026400024
+PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
+PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
+LEDGER KEYS PASS
+== finder_test.py
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 111/111 = 100.0%; not re-found: ; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  every Bronx listing carries an envelope at intake  — 30 of 30 listings evaluated (16 in qualifying districts); unresolvable rows are named in finder.md
+PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
+PASS  top-20: no pure-manufacturing parcel
+PASS  top-20: no already-sold parcel (ledger + ACRIS deeds since 2025-12)
+JOB 6 PASS
+== watcher_test.py
+PASS  2301 Grand Concourse June 2026 deed flagged  — 2026-06-10 DEED GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC (doc 2026060800646001)
+PASS  288 Walton deed to WALTON STREET GC DEVELOPMENTS LLC flagged  — 2025-01-06 $1,030,250 → WALTON STREET GC DEVELOPMENTS LLC
+NOT YET TESTABLE  288 Walton construction-loan recording (accepted by Muse 2026-12-06; the kill rests on the DOB and development evidence): no mortgage / building-loan document of $1M+ after the 2025-01-06 deed on 288 Walton (2023440017), 261 Grand Concourse (2023440001) or 315 Grand Concourse (2023440027) in ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) (lots with ACRIS rows in the watch: 288 Walton Ave). The $135M figure comes from trade press, never from an ACRIS recording. The watcher flags it the day DOF publishes it; if it was recorded against another BBL, add that BBL to the board.
+JOB 4 REPLAY PASS; not yet testable: 288 Walton construction loan
+```

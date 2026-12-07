@@ -1,0 +1,64 @@
+{
+  "_about": "Job 9 Part B subsidy-route parameters. Every value carries its official source and the date it was read. A null value is MISSING: any stack that needs it does not price. Rents never live here: they come only from bounty/inbox/rent_schedule.csv at the band the program allows.",
+  "485x": {
+    "source": "NY Real Property Tax Law §485-x (nysenate.gov/legislation/laws/RPT/485-X, read 2026-12-07)",
+    "option_b_modest": { "min_units": 6, "max_units": 99, "affordable_share_units": 0.20, "weighted_avg_ami_max": 80, "max_bands": 3, "band_max_ami": 100, "benefit_years": 35, "full_exemption_years": 25, "cite": "§485-x 1(b), 1(ee), 1(qq), subd. 2" },
+    "option_a_large": { "min_units": 100, "affordable_share_units": 0.25, "weighted_avg_ami_max": 80, "max_bands": 3, "band_max_ami": 100, "benefit_years": 35, "full_exemption_years": 35, "cite": "§485-x 1(a)(i), 1(bb), 1(qq)" },
+    "option_a_very_large": { "min_units": 150, "zones": "Zone A / Zone B only (Manhattan below 96th St and listed Brooklyn / Queens areas): not available in the Bronx", "cite": "§485-x 1(a)(ii), 1(ss), 1(uu), 1(vv)" },
+    "option_c_small": { "min_units": 6, "max_units": 10, "max_residential_floor_area_sf": 12500, "share_rent_stabilized": 0.50, "benefit_years": 10, "cite": "§485-x 1(c), 1(oo)" },
+    "wage": { "applies_min_units": 100, "base_hourly_wages_and_supplements": 40.0, "annual_escalation": 0.025, "escalation_start": "2025-07-01", "rate_on_2026_12_07": 42.025, "rate_note": "exact escalation ($40 x 1.025 x 1.025); the statute pulled states no rounding rule", "cite": "§485-x subd. 3(a); 3(h)-(i) exclusions (project labor agreement, waiving CBA)",
+      "cost_input_note": "The statute sets the wage floor. What it adds to hard cost is a cost assumption: Nikko's figure (wage_premium_pct_of_hard below). Null = a 100+ unit 485-x stack does not price." ,
+      "wage_premium_pct_of_hard": null },
+    "unit_mix_rule": "affordable mix proportional to market units, or at least 50% two-bedroom-plus and no more than 25% under one bedroom (§485-x 8(b))",
+    "tax_treatment_in_model": "485-x exemption modeled with the stacked-case tax convention ($500/unit, Muse Dec 4 conventions)"
+  },
+  "uap": {
+    "source": "NYC Zoning Resolution §27-11 (affordable floor area, UAP sites) and HPD UAP Fact Sheet 2025 (zr.planning.nyc.gov; nyc.gov/assets/hpd/downloads/pdfs/services/UAP-FACT-SHEET-2025.pdf; read 2026-12-07)",
+    "weighted_avg_ami_max": 60, "max_bands": 3, "band_max_ami": 100,
+    "deep_band": { "applies_when_affordable_floor_area_sf_at_least": 10000, "share_of_affordable_floor_area": 0.20, "band_ami": 40 },
+    "districts": "R6 through R10", "bedroom_mix": "proportional to market-rate units",
+    "affordable_floor_area_in_model": "the UAP bonus floor area (affordable tier minus standard tier), never less than what 485-x requires"
+  },
+  "mih": {
+    "source": "NYC Zoning Resolution §27-131(a)(3)-(5) (zr.planning.nyc.gov, read 2026-12-07)",
+    "options": {
+      "Option 1": { "share_of_residential_floor_area": 0.25, "weighted_avg_ami_max": 60, "max_bands": 3, "band_max_ami": 130, "deep": { "share_of_residential_floor_area": 0.10, "band_ami": 40 } },
+      "Option 2": { "share_of_residential_floor_area": 0.30, "weighted_avg_ami_max": 80, "max_bands": 3, "band_max_ami": 130 },
+      "Option 3": { "share_of_residential_floor_area": 0.20, "weighted_avg_ami_max": 40, "max_bands": 3, "band_max_ami": 130, "public_funding": "none unless HPD finds it necessary for a significant amount of additional affordable housing" },
+      "Option 4": { "share_of_residential_floor_area": 0.30, "weighted_avg_ami_max": 115, "max_bands": 4, "band_max_ami": 135, "public_funding": "none", "limits": "must combine with Option 1, 2 or 3; not in the Manhattan Core; expires per Appendix F" }
+    },
+    "exemption": { "max_dwelling_units": 10, "max_residential_floor_area_sf": 12500 },
+    "mandatory": "MIH applies to any development in an MIH area above the exemption; the standard-tier-only stack is not available there"
+  },
+  "lihtc_4pct": {
+    "source": "IRC §42(b)(3) (4% floor, Consolidated Appropriations Act 2021); IRC §42(h)(4) as amended by P.L. 119-21 (One Big Beautiful Bill Act, 2025-07-04): bond test 25% of aggregate basis for buildings placed in service after 2025-12-31 with at least 5% of basis financed by bonds issued after 2025-12-31 (statute summaries read 2026-12-07)",
+    "credit_rate": 0.04, "bond_test_share_of_basis": 0.25, "min_post_2025_bond_share": 0.05,
+    "hpd_ncf_subsidy_per_unit_4pct_120_plus_units": { "100% LIHTC (avg 50% AMI)": 160000, "80% LIHTC (avg 55%)": 185000, "70% LIHTC (avg 57.5%)": 195000, "60% LIHTC, mixed income (avg 60%)": 205000, "min_units": 120,
+      "source": "HPD New Construction Finance Term Sheet, July 1, 2025, Table 2 (nyc.gov/assets/hpd/downloads/pdfs/services/hpd-ncf-term-sheet.pdf, read 2026-12-07)" },
+    "ncf_rules": { "eli_vli_min_share": 0.50, "homeless_set_aside_min": 0.15, "avg_lihtc_ami_max": 60, "lihtc_income_max_ami": 80, "dscr_min": 1.15, "income_to_expense_min": 1.05,
+      "paid_developer_fee_per_unit": { "units_1_100": 50000, "units_101_250": 20000, "above_250": 10000 }, "deferred_fee": "from cash flow, no more than 15 years of net cash flow", "source": "HPD NCF Term Sheet July 1, 2025" },
+    "credit_equity_price_per_dollar": null,
+    "bond_rate": null, "eligible_basis_boost_qct_dda": null,
+    "missing_note": "LIHTC equity price and HDC bond terms are market figures with no sourced observation in the record; QCT/DDA status of each tract is not pulled. The stack does not price until they are sourced."
+  },
+  "lihtc_9pct": {
+    "source": "IRC §42(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS HCR Multifamily Finance 9% LIHTC RFP (hcr.ny.gov/multifamily, read 2026-12-07: applications twice annually; TA session required within 12 months of the due date per governor.ny.gov)",
+    "credit_rate": 0.09,
+    "hpd_ncf_subsidy_per_unit_9pct_under_120_units": { "100% LIHTC (avg 50% AMI)": 380000, "80% LIHTC (avg 55%)": 400000, "70% LIHTC (avg 57.5%)": 410000, "60% LIHTC, mixed income (avg 60%)": 420000, "max_units": 119 },
+    "calendar_2027": { "application_due": null, "ta_session_deadline": null, "site_control_by": null, "note": "2027 round dates not found in any official source pulled 2026-12-07: the 9% gate reads MISSING" },
+    "credit_equity_price_per_dollar": null
+  },
+  "pbv": {
+    "source": "24 CFR part 983 (ecfr.gov, read 2026-12-07)",
+    "project_cap": "greater of 25 units or 25% of dwelling units (§983.54(a)); greater of 25 units or 40% where vouchers are difficult to use (§983.54(b)); elderly and supportive-services units excepted (§983.54(c)(2))",
+    "davis_bacon_min_assisted_units": 9, "davis_bacon_cite": "§983.4 (development of a project with nine or more assisted units; 29 CFR part 5)",
+    "rent_to_owner": "lowest of 110% of FMR (or exception payment standard) minus utility allowance, the reasonable rent, and the owner's request (§983.301(b))",
+    "hap_term": "initial up to 20 years; extensions up to 20 years each, total remaining term never above 40 years (§983.205)",
+    "davis_bacon_premium_pct_of_hard": null,
+    "model_note": "The rent to owner is capped by the reasonable rent (the market check) and by 110% FMR. The brief's market leg is already the lower of the payment standard and the market check, so a PBV slice adds no NOI on this rent case; it adds Davis-Bacon at 9+ PBV units, a cost input that is Nikko's."
+  },
+  "bcp": { "source": "NYS Brownfield Cleanup Program", "note": "priced only where a lot is flagged; NYS DEC BCP site data is not in the snapshot yet (read not done)" },
+  "pilot": { "note": "priced only where the record supports one; no PILOT in the record for any Bronx brief" },
+  "band_table": "Affordable Monthly Rents (AMI page table headed 2025)",
+  "band_table_note": "HPD's program rent table in rent_schedule.csv with bands 40/50/60/80/100% AMI; the HOME/LIHTC table stops at 60%. Band mixes are chosen from published bands only, to meet each program's weighted-average and deep-band tests exactly."
+}

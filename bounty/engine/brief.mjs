@@ -20,6 +20,7 @@ const ROOT = path.join(HERE, "..");
 const OUT = path.join(ROOT, "data", "briefs");
 import { CFG, proforma, recycleBreakeven, valueBreakeven, priceAtRecycle, route2Max } from "./proforma.mjs";
 import { voucher, amiRent, parseMix, ADMINS } from "./rents.mjs";
+import { subsidyRoute, subsidyLines } from "./subsidy.mjs";
 const COST = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "cost_params.json"), "utf8"));
 export { CFG, proforma, recycleBreakeven, route2Max };
 export const _data = () => ({ S, M, parties, docsByBBL, status, EDES, inbox });
@@ -260,12 +261,12 @@ export function brief(bbls) {
   if (!mix.length) need.push("bedroom mix (required deal_inputs.csv field, e.g. 0BR:2;1BR:5;2BR:4)");
   if (!admin) need.push("voucher administrator (CityFHEPS / NYCHA / HPD) in deal_inputs.csv or brief_config.json brief_rent_case");
   if (!affTable || !affBand) need.push("program table and AMI band for the stacked 25% affordable leg");
-  const mktLines = [], affLines = []; let mkt = 0, affRent = 0, marketCapped = false; const marketMissing = [];
+  const mktLines = [], affLines = []; let mkt = 0, affRent = 0, marketCapped = false; const marketMissing = []; const mktBR = new Map();
   if (mix.length && admin) for (const [br, n] of mix) { const v = voucher(admin, br, zip);
     if (v.missing) { need.push(v.missing); continue; }
     const m0 = mcFor(zip, br), m = m0 && !m0.missing ? m0 : null;
     const capped = m && m.rent < v.rent, use = capped ? m.rent : v.rent;
-    mkt += n * use; if (capped) marketCapped = true; if (!m) marketMissing.push(br);
+    mkt += n * use; mktBR.set(br, use); if (capped) marketCapped = true; if (!m) marketMissing.push(br);
     const src = m ? m.source.replace(/\s*INVERTED-FLAGGED\s*/i, " ").trim() : "";
     mktLines.push(`${n} x ${br} at ${$(use)}/mo${capped ? " MARKET-CAPPED" : ""}: payment standard ${$(v.rent)} (${v.table}, ${v.granularity}, effective ${v.effective}) · market check ${m ? `${$(m.rent)} (median asking, ${m.comp_count} comps, ZIP ${zip}${m.neighborhood ? " " + m.neighborhood : ""}, ${src}, pulled ${m.pull_date})${m.inverted ? " INVERTED-FLAGGED (median above the next-larger bedroom count; a real supply skew per Muse 2026-12-06, not a data error)" : ""} · gap ${$(m.rent - v.rent)}` : MISSING("market check", m0 ? `ZIP ${zip} ${br} cell is flagged MISSING in bounty/inbox/market_rents.csv until a fuller pull supports it; this line rests on the payment standard alone` : `no sourced comp pull for ZIP ${zip} ${br} in bounty/inbox/market_rents.csv; this line rests on the payment standard alone`)}`); }
   if (mix.length && affTable && affBand) for (const [br, n] of mix) { const v = amiRent(affTable, affBand, br);
@@ -288,7 +289,7 @@ export function brief(bbls) {
   const extraUses = parkCost + (eRows.length && envNikko ? envHigh : 0);
   const D = { bsf, units, mkt, aff: affRent, price: land, fheps: fhepsOn, extraUses };
   let rbe = null, headline = "NOT MODELED", r200 = null, modeled = false;
-  let stressFragile = false, stressLines = [];
+  let stressFragile = false, stressLines = [], subsidyR = null;
   const qual = () => [parkFit && parkFit.short > 0 ? (parkCost ? `includes parking at Nikko's ${$(nikkoPark)}/space (${parkFit.short} spaces)` : `break-even excludes parking: ${parkFit.req} required, ${parkFit.fit} fit at grade`) : "",
     eRows.length ? (envNikko ? `includes (E) remediation at the high end ${$(envHigh)} (Nikko's figure; low ${$(envLow)})` : "break-even excludes (E) remediation: no remediation figure (Nikko's to set)") : "",
     marketCapped ? "market leg MARKET-CAPPED on at least one bedroom type" : marketMissing.length ? "market leg rests on the payment standard alone (no sourced market comp pull for this ZIP)" : ""].filter(Boolean);
@@ -333,7 +334,10 @@ export function brief(bbls) {
     const r2 = CFG.hard_cost_run_psf.map((h) => [h, route2Max(D, h)]);
     const r2s = CFG.hard_cost_run_psf.map((h) => [h, route2Max({ ...D, stress: { perm_rate: CFG.refi.perm_rate + COST.stress.perm_rate_bump } }, h)]);
     blocks.push(["7. Routes", [
-      `SUBSIDY: subsidy route not modeled yet (affordable tier ${sf(aff.governing)}, ${aff.basis})`,
+      ...(() => { const R = subsidyRoute({ bsfStd: std.governing, bsfAff: aff.governing, mixStd: mix, mktBR, price: land,
+          inMIH: lots.some((l) => l.mih.inMIH), mihOptions: [...new Set(lots.flatMap((l) => String(l.mih.options || "").split(/,\s*/).filter(Boolean)))] });
+        subsidyR = R; Object.assign(row, { subsidy_verdict: R.verdict.split(":")[0], subsidy_best: R.best ? R.best.name : "", subsidy_best_be: R.best?.be == null ? "" : +R.best.be.toFixed(2) });
+        return subsidyLines(R); })(),
       `FINANCING: max viable price ${r2.map(([h, x]) => `${x.price == null ? "none" : $(x.price)} at ${$(h)}/SF (binds: ${x.binds})`).join("; ")} → ${r2.some(([, x]) => x.price != null && x.price >= land) ? "carries at the current price basis" : "does not carry at the current price basis"}`,
       `FINANCING at perm +100bps: ${r2s.map(([h, x]) => `${x.price == null ? "none" : $(x.price)} at ${$(h)}/SF (binds: ${x.binds})`).join("; ")}`,
       `RECYCLE: ${below ? "recycle does not clear at any buildable cost" : `clears up to ${$(rbe, 2)}/SF (no unit-count floor when the recycle test passes)`}${stressFragile ? " · STRESS-FRAGILE: the combined stress breaks the $" + CFG.build_floor_psf + " floor" : ""}${qual().length ? ` · ${qual().join("; ")}` : ""}`,
