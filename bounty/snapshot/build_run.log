@@ -1,6 +1,9 @@
-datasets this run: ['acris']
-FAILED acris: https://data.cityofnewyork.us/resource/bnx9-e6tj.json?%24where=document_id+in%28%272015090300274002%27%2C%272015090300274005%27%2C%272015090300274006%27%2C%2720 failed after 6 tries: HTTP Error 503: Service Unavailable  (previous good file kept; extracted 2026-12-06T17:07:21Z)
-  acris: 2189s
+MapPLUTO live version 26v3; snapshot 26v3
+datasets this run: ['acris', 'dec_remediation']
+FAILED acris: https://data.cityofnewyork.us/resource/636b-3b5g.json?%24where=document_id+in%28%272026091600317001%27%2C%272026091600317003%27%2C%272026091600317005%27%2C%2720 failed after 6 tries: HTTP Error 503: Service Unavailable  (previous good file kept; extracted 2026-12-06T17:07:21Z)
+  acris: 3500s
+dec_remediation: 9276 Bronx rows, 4329 resolved to a BBL
+  dec_remediation: 5s
 
 SNAPSHOT STATUS
   acris              FAILED  extracted 2026-12-06 (0d)  rows -  release: -
@@ -10,6 +13,7 @@ SNAPSHOT STATUS
   context            OK      extracted 2026-12-06 (0d)  rows 89169  release: derived
   dcm_streets        OK      extracted 2026-12-06 (0d)  rows 4803  release: service data last edited 2025-12-01
   dcp_layers         OK      extracted 2026-12-06 (0d)  rows -  release: -
+  dec_remediation    OK      extracted 2026-12-07 (0d)  rows 9276  release: updated 2026-12-06
   dob                OK      extracted 2026-12-06 (0d)  rows 149860  release: BIS updated 2026-12-06; DOB NOW updated 2026-12-05
   dof                OK      extracted 2026-12-06 (0d)  rows 218844  release: roll 2027; updated 2026-09-14
   e_designations     OK      extracted 2026-12-06 (0d)  rows 1665  release: service current at extraction
