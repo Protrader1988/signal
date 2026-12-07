@@ -12,7 +12,7 @@ check(0, "every program has a status, a source, a read date and a reason", !bad.
 check(0, "coverage table published", fs.existsSync(new URL("../data/program_coverage.md", import.meta.url)));
 for (const [n, k, best] of [[1, "2030150019", "UAP + 485-x"], [2, "2026000096+2026000099+2026000100", "MIH Option 1 + 485-x"], [3, "2025260048", "485-x only"], [4, "2040620023", "MIH Option 2 + 485-x"]]) {
   const b = brief(k.split("+")), md = b.md;
-  check(n, `${b.row.address.slice(0, 26)}: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)`, /FHA 221\(d\)\(4\): note rate MISSING.*Deciding numbers: less equity in.*at a note rate at or below/.test(md), `FHA beats bank on equity in at <= ${b.row.fha_beats_bank_cashin_at_rate || "none"}%, on trapped cash at <= ${b.row.fha_beats_bank_trapped_at_rate || "never"}`);
+  check(n, `${b.row.address.slice(0, 26)}: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)`, /FHA 221\(d\)\(4\): MISSING: insured note rate.*Deciding numbers: less equity in.*at a note rate at or below/.test(md), `FHA beats bank on equity in at <= ${b.row.fha_beats_bank_cashin_at_rate || "none"}%, on trapped cash at <= ${b.row.fha_beats_bank_trapped_at_rate || "never"}`);
   check(n, `${b.row.address.slice(0, 26)}: best priced stack unchanged by Job 11 (no new program prices): ${best}`, (b.row.subsidy_best || "").startsWith(best), b.row.subsidy_best);
 }
 console.log(fails ? `JOB 11: ${fails} FAILED` : "JOB 11 ACCEPTANCE PASS");

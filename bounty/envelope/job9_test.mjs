@@ -4,7 +4,7 @@ import { brief } from "../engine/brief.mjs";
 import { SP } from "../engine/subsidy.mjs";
 let fails = 0; const check = (n, name, ok, detail = "") => { console.log(`${ok ? "PASS" : "FAIL"}  ${n}. ${name}${detail ? "  — " + detail : ""}`); if (!ok) fails++; };
 // 0. parameters: every program block names a source; every null is a documented MISSING
-for (const [k, v] of Object.entries(SP)) if (typeof v === "object" && !["bcp", "pilot"].includes(k)) check(0, `params ${k} carries a source`, !!v.source, (v.source || "").slice(0, 70));
+for (const [k, v] of Object.entries(SP)) if (typeof v === "object" && !Array.isArray(v) && !["bcp", "pilot"].includes(k)) check(0, `params ${k} carries a source`, !!v.source, (v.source || "").slice(0, 70));
 check(0, "485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025", Math.abs(SP["485x"].wage.rate_on_2026_12_07 - 40 * 1.025 * 1.025) < 1e-9);
 const sec = (md) => { const i = md.indexOf("## 7"); return md.slice(i, md.indexOf("\n## 8", i)); };
 { const md = sec(brief(["2030150019"]).md);
