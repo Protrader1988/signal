@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T05:00:57Z · finished 2026-12-07T05:01:17Z · code f88f81f
+Started 2026-12-07T05:24:05Z · finished 2026-12-07T05:24:24Z · code 3bede0a + uncommitted engine changes
 
-coverage table: 50 programs (13 PRICED, 14 STRUCTURE-ONLY, 15 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 50 programs (10 PRICED, 14 STRUCTURE-ONLY, 19 FLAGGED, 7 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -12,10 +12,10 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json cac6cf1c640b
+- bounty/engine/subsidy_params.json 9a7ab3c0183e
 - bounty/snapshot/manifest.json efe49b7902ec
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 05:01 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 05:24 UTC
 
 ```
 == brief_test.mjs
@@ -45,7 +45,7 @@ PASS  0. params uap carries a source  — NYC Zoning Resolution §27-11 (afforda
 PASS  0. params mih carries a source  — NYC Zoning Resolution §27-131(a)(3)-(5) (zr.planning.nyc.gov, read 202
 PASS  0. params lihtc_4pct carries a source  — IRC §42(b)(3) (4% floor, Consolidated Appropriations Act 2021); IRC §4
 PASS  0. params lihtc_9pct carries a source  — IRC §42(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS
-PASS  0. params pbv carries a source  — 24 CFR part 983 (ecfr.gov, read 2026-12-07)
+PASS  0. params pbv carries a source  — HPD PBV RFP page https://www.nyc.gov/site/hpd/services-and-information
 PASS  0. params fha221d4 carries a source  — HUD Mortgagee Letter 2026-01 (hud.gov hudclips 2026-01hsgml.pdf); HUD 
 PASS  0. params lihtc_equity carries a source  — Novogradac (published survey): https://novogradac-media.novogradac.div
 PASS  0. params hcr_9pct_2026 carries a source  — HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12
@@ -61,6 +61,11 @@ PASS  0. params ncf carries a source  — HPD: https://www.nyc.gov/site/hpd/serv
 PASS  0. params ncp_size_check carries a source  — https://www.nyc.gov/assets/hpd/downloads/pdfs/services/ncp-termsheet.p
 PASS  0. params ella_2019_page carries a source  — https://shnny.org/fundingguide/extremely-low-and-low-income-affordabil
 PASS  0. params dated_sheets carries a source  — HPD term sheets on nyc.gov (ELLA and Mix & Match updated 3.10.2020; NC
+PASS  0. params qap_2026 carries a source  — HPD QAP dated Feb 23, 2026: https://www.nyc.gov/assets/hpd/downloads/p
+PASS  0. params sara carries a source  — HPD SARA term sheet July 2025: https://www.nyc.gov/assets/hpd/download
+PASS  0. params shlp carries a source  — HPD SHLP term sheet July 2025: https://www.nyc.gov/assets/hpd/download
+PASS  0. params nycaf carries a source  — NYCAF Vacant Property Loan Term Sheet updated Jan 14, 2026; HDC memo S
+PASS  0. params wage_485x carries a source  — HPD 485-x page; Muse program deep-dive audit 2026-12-07 (bounty/inbox/
 PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
 PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
 PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)
@@ -111,10 +116,15 @@ PASS  4. 2411 POPLAR STREET: best priced stack unchanged by Job 11 (no new progr
 PASS  5. LIHTC equity sourced and labeled NATIONAL (9% $0.81 / 4% $0.82)
 PASS  5. HDC NC second mortgage $65,000/unit capped at $20,000,000/project (visible on the coverage table)
 PASS  5. HTF $140,000/unit, $10.5M/project; CIF $150,000/unit, $2M; HAF $15M / $30M / 80% LTC / 3% / 50+ units; AHP member agreement Jan 8, 2027
-PASS  5. NCF grid not priced until Table 2 columns are verified; 2027 HCR dates, FHA note rate, HDC construction rate stay MISSING; HDC perm rate carries its sale vintage
+PASS  5. NCF Table 2 settled by the audit; 2027 HCR dates, FHA note rate, HDC construction rate stay MISSING; HDC perm rate carries its sale vintage
 PASS  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate  — 28 lines
-PASS  5d. every priced dated-sheet stack prints its sheet date and the confirm-availability label  — 52 lines
-PASS  5e. dated-sheet terms are the agency's own: ELLA $122,500/unit, Mix & Match 27% tier $192,500, NCP $100,000/unit at a 30-unit cap (HPD page supersedes the sheet's 45)
+PASS  5d. every NCF route line names its Table 2 column and prints the other cell as NOT PUBLISHED  — 56 lines
+PASS  5e. no brief prints the unpublished NYSERDA per-unit figures; PBV is out of every proforma
+PASS  5f. NCF Table 2 per the audit: ELLA 100% $160,000 (4%/>=120) / $380,000 (9%/<120); Mixed Income $205,000 / $420,000
+PASS  5g. HDC NC per the audit: 80% LTV, 1.50% COI, 50 bp first-year MIP, $1,000/unit operating reserve, $400/unit/yr replacement reserve
+PASS  5h. QAP Feb 23, 2026: 25% bond test; basis caps $300,000 (9%), $525,000 / $675,000 (4% without / with prevailing wage)
+PASS  5i. SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP flagged unusable
+PASS  5j. gaps register worked: all 129 rows carry a status (CLOSED, RECORDED or MISSING with its reason)  — 129 rows
 PASS  5b. HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage
 PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 228.89 vs bank 221.46
 PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5218682 vs capacity $21877981

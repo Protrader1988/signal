@@ -157,14 +157,19 @@
   "credit_equity_price_per_dollar": 0.81
  },
  "pbv": {
-  "source": "24 CFR part 983 (ecfr.gov, read 2026-12-07)",
+  "source": "HPD PBV RFP page https://www.nyc.gov/site/hpd/services-and-information/project-based-vouchers-rfp.page; 24 CFR 983.56; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
   "project_cap": "greater of 25 units or 25% of dwelling units (§983.54(a)); greater of 25 units or 40% where vouchers are difficult to use (§983.54(b)); elderly and supportive-services units excepted (§983.54(c)(2))",
   "davis_bacon_min_assisted_units": 9,
   "davis_bacon_cite": "§983.4 (development of a project with nine or more assisted units; 29 CFR part 5)",
   "rent_to_owner": "lowest of 110% of FMR (or exception payment standard) minus utility allowance, the reasonable rent, and the owner's request (§983.301(b))",
   "hap_term": "initial up to 20 years; extensions up to 20 years each, total remaining term never above 40 years (§983.205)",
   "davis_bacon_premium_pct_of_hard": null,
-  "model_note": "The rent to owner is capped by the reasonable rent (the market check) and by 110% FMR. The brief's market leg is already the lower of the payment standard and the market check, so a PBV slice adds no NOI on this rent case; it adds Davis-Bacon at 9+ PBV units, a cost input that is Nikko's."
+  "model_note": "The rent to owner is capped by the reasonable rent (the market check) and by 110% FMR. The brief's market leg is already the lower of the payment standard and the market check, so a PBV slice adds no NOI on this rent case; it adds Davis-Bacon at 9+ PBV units, a cost input that is Nikko's.",
+  "status": "NO OPEN HPD WINDOW: Summer and Fall 2025 cycles cancelled for lack of federal funding; Winter/Spring 2026 TBD with no dates",
+  "in_proforma": false,
+  "cap": "greater of 25 units or 25% of units (24 CFR 983.56); up to 40% in census tracts with poverty at or under 20%",
+  "min_request_units": 8,
+  "hap_term_years": 20
  },
  "bcp": {
   "source": "NYS Brownfield Cleanup Program",
@@ -296,7 +301,7 @@
    "source": "IRC §42; P.L. 119-21",
    "read": "2026-12-07",
    "params": {},
-   "reason": "scenario on HDC 2026 Series G/H sale rates (OS June 11, 2026) and the HDC NC term sheet (Jan 2025); NATIONAL $0.82 equity",
+   "reason": "priced on HDC 2026 Series G/H sale rates (OS June 11, 2026), HDC NC sheet terms incl. 80% LTV, 1.50% COI, 50 bp MIP, reserves; 25% bond test and $525,000 / $675,000 basis caps (QAP Feb 23, 2026)",
    "applies": {}
   },
   {
@@ -415,7 +420,7 @@
    "id": "ella",
    "family": "D",
    "name": "ELLA (HDC bonds + HPD subsidy)",
-   "status": "PRICED",
+   "status": "FLAGGED",
    "lane": "B2",
    "source": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/ella-term-sheet-hpd.pdf",
    "read": "2026-12-07",
@@ -425,14 +430,14 @@
      "80% LIHTC": 137500
     }
    },
-   "reason": "DATED-SHEET scenario: HPD ELLA sheet 3.10.2020 ($122,500/unit at 100% LIHTC); confirm availability before relying; open question: NCF (July 2025) Table 2 names 'ELLA Options' with its own subsidy, which may supersede the 2020 sheet",
+   "reason": "SUPERSEDED: HPD ELLA sheet (3.10.2020) by NCF July 2025 (ELLA Options are NCF Table 2 tiers); HDC's ELLA sheet ($15M) by the HDC NC sheet (Nov 2024)",
    "applies": {}
   },
   {
    "id": "mixmatch",
    "family": "D",
    "name": "Mix & Match (mixed income)",
-   "status": "PRICED",
+   "status": "FLAGGED",
    "lane": "B2 mixed income",
    "source": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/mixed-income-mix-match-term-sheet.pdf",
    "read": "2026-12-07",
@@ -453,7 +458,7 @@
     "ltc_max": 0.9,
     "loan": "AFR, up to 1% paid + 0.25% servicing, 30-yr balloon"
    },
-   "reason": "DATED-SHEET scenario: HPD Mix & Match sheet 3.10.2020 (per-tier subsidy table), priced beside NCF; open question: NCF (July 2025) Table 2 carries its own 'Mixed Income Option', which may supersede it; confirm availability before relying",
+   "reason": "SUPERSEDED: HPD Mix & Match sheet (3.10.2020) by NCF July 2025 (Mixed Income Option); HDC Mix & Match sheet (02/28/2018, $75,000/unit, $15M) by the HDC NC sheet, where the 40-60% LIHTC type is named 'Mix & Match'",
    "applies": {}
   },
   {
@@ -465,7 +470,7 @@
    "source": "HPD SARA term sheet (July 2025)",
    "read": "2026-12-07",
    "params": {},
-   "reason": "senior lane: all units paired with project-based rental assistance; no current brief is a senior project",
+   "reason": "senior lane; term sheet July 2025: $75,000 (4%/>=120 units) / $235,000 (9%/<120 units); HPD page's single $75,000 figure contradicts the 9% column, sheet governs",
    "applies": {}
   },
   {
@@ -477,7 +482,7 @@
    "source": "HPD SHLP term sheet (Updated 3.10.2021)",
    "read": "2026-12-07",
    "params": {},
-   "reason": "supportive lane",
+   "reason": "supportive lane, nonprofit control; term sheet July 2025: $100,000 (4%/>=120) / $210,000 (9%/<120); HPD page's $125,000 matches neither, sheet governs",
    "applies": {}
   },
   {
@@ -511,22 +516,22 @@
    "id": "ncf",
    "family": "E",
    "name": "HPD New Construction Finance (NCF)",
-   "status": "STRUCTURE-ONLY",
+   "status": "PRICED",
    "lane": "B2",
    "source": "HPD: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-   "read": "2026-12-06",
+   "read": "2026-12-07",
    "params": {
     "subsidy_4pct_120plus": "160,000-205,000/unit",
     "subsidy_9pct_under120": "380,000-420,000/unit"
    },
-   "reason": "Table 2 column assignment not yet verified against the PDF (Muse 2026-12-06): no deal prices off the grid; needs LIHTC; the 9% scenario runs on the HCR path without NCF subsidy",
+   "reason": "Table 2 settled (audit, visual read p.5): 4%/>=120 units $160,000-$205,000; 9%/<120 units $380,000-$420,000; 4%/<120 and 9%/>=120 NOT PUBLISHED. Priced as ELLA Option and Mixed Income Option routes; HDFC + track record or JV",
    "applies": {}
   },
   {
    "id": "ncp",
    "family": "E",
    "name": "HPD Neighborhood Construction Program (NCP)",
-   "status": "PRICED",
+   "status": "FLAGGED",
    "lane": "small infill (<=30 units per HPD NCP page; sheet says 45)",
    "source": "HPD: https://www.nyc.gov/assets/hpd/downloads/pdfs/services/ncp-termsheet.pdf (sheet updated 06/21/2016); program page https://www.nyc.gov/site/hpd/services-and-information/neighborhood-construction-program-ncp.page",
    "read": "2026-12-07",
@@ -540,7 +545,7 @@
     "ltc_max": 0.9,
     "max_ami": 165
    },
-   "reason": "DATED-SHEET scenario: HPD NCP sheet 06/21/2016 ($100,000/unit at 1%), 30-unit cap per HPD's NCP page; confirm availability before relying",
+   "reason": "UNUSABLE as documented: unit cap conflict (sheet 06/21/2016 says 45; HPD page says 30; neither supersedes) and a pure-NCP deal earns no developer fee; reference line only for <=30-unit deals",
    "applies": {}
   },
   {
@@ -706,12 +711,12 @@
    "id": "nycaf",
    "family": "I",
    "name": "NYC Acquisition Fund",
-   "status": "MISSING",
+   "status": "STRUCTURE-ONLY",
    "lane": "acquisition / predevelopment",
    "source": "NYCAF (Enterprise / LISC co-owned; managed by Forsyth Street Advisors; originating lenders CSH / Enterprise Community Loan Fund / LIIF / LISC NY): https://static1.squarespace.com/static/5159fb77e4b07a98c9124d93/t/660afd062f4aac65c9c037b5/1711996211498/NYCAF+Loan+Product+Occupied+Property+and+Moderate+Rehab+Term+Sheets+Updated+4.1.24-2.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-   "read": "2026-12-06",
+   "read": "2026-12-07",
    "params": {},
-   "reason": "Occupied Property sheet updated 3.1.24; Vacant Property sheet's pricing line is stale (LIBOR-based): current pricing not published",
+   "reason": "for-profit eligibility OPEN (HDC memo Sep 24, 2026; vacant sheet Jan 14, 2026): gate is a strong NYC affordable track record or an approved JV; up to 130% LTV, SOFR-indexed, 5.5% floor, $10M vacant; acquisition bridge only, not priced in the stack",
    "applies": {}
   },
   {
@@ -759,7 +764,7 @@
    "source": "NYSERDA: https://www.nyserda.ny.gov/All-Programs/New-Efficient-Homes-New-York/Heat-Pump-Incentive (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
    "read": "2026-12-06",
    "params": {},
-   "reason": "projects under 50,000 SF only: $6,000/unit cold-climate ASHP, $15,000/unit GSHP (Year 1), enrollment through Dec 15, 2029; design-dependent, so shown as a deal line, not in the verdict",
+   "reason": "projects under 50,000 SF only: $6,000/unit cold-climate ASHP, $15,000/unit GSHP (Year 1), enrollment through Dec 15, 2029; design-dependent, so shown as a deal line, not in the verdict; per-unit amounts NOT PUBLISHED on the program page: removed",
    "applies": {}
   },
   {
@@ -792,12 +797,12 @@
    "id": "pbv",
    "family": "G",
    "name": "Project-based vouchers (slice)",
-   "status": "PRICED",
+   "status": "FLAGGED",
    "lane": "any",
    "source": "24 CFR part 983",
    "read": "2026-12-07",
    "params": {},
-   "reason": "modeled: adds no NOI on this rent case; Davis-Bacon premium at 9+ units is Nikko's figure",
+   "reason": "no open HPD PBV window (2025 cycles cancelled; 2026 TBD): out of standard proformas unless an award is on record; cap greater of 25 units or 25% (983.56), up to 40% in <=20% poverty tracts",
    "applies": {}
   },
   {
@@ -900,7 +905,8 @@
   "servicing": 0.0025,
   "term_years": "30-40",
   "ami_cap_nyc": 80,
-  "note": "June 2026 term sheet supersedes the $125,000 figure on HCR's program page"
+  "note": "June 2026 term sheet supersedes the $125,000 figure on HCR's program page",
+  "senior_ami_cap": 60
  },
  "cif": {
   "source": "HCR: https://hcr.ny.gov/hcr-rural-and-urban-community-investment-fund-cif-term-sheet (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
@@ -909,7 +915,9 @@
   "paid_rate": 0.0025,
   "servicing": 0.0025,
   "min_share_units_at_or_below_90_ami": 0.7,
-  "match": "applicant provides a 1/3 match of requested CIF"
+  "match": "applicant provides a 1/3 match of requested CIF",
+  "preservation_per_unit": 60000,
+  "note_audit": "$150,000/unit is new construction / adaptive reuse only; preservation/rehab $60,000/unit (June 2026 sheet)"
  },
  "nys_home": {
   "source": "HCR: https://hcr.ny.gov/2026-hcr-home-term-sheet (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
@@ -927,7 +935,8 @@
    "source": "https://public-inspection.federalregister.gov/2026-06926.pdf (read 2026-12-07); NAHRO summary 2026-04-10",
    "next_update": "HUD states it intends to update annually; no 2026-vintage schedule published as of 2026-12-07"
   },
-  "note": "HOME funds are awarded (HCR NOFA): priced as capacity in the IF-AWARDED scenarios only"
+  "note": "HOME funds are awarded (HCR NOFA): priced as capacity in the IF-AWARDED scenarios only",
+  "ccp_eligible": false
  },
  "haf": {
   "source": "HCR / HFA (administered by HCR; applications through awarded lenders): https://hcr.ny.gov/system/files/documents/2025/11/housing-acceleration-fund-final-term-sheet.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
@@ -1019,7 +1028,29 @@
    "second_rate_construction": "AFR, 1% paid",
    "second_rate_perm": 0.01,
    "second_term": "30 yrs or coterminous",
-   "developer_fee": "tax credit deals only: 15% of improvement costs, 10% of acquisition (HPD QAP); up to 10% of paid portion at closing; rest deferred"
+   "developer_fee": "tax credit deals only: 15% of improvement costs, 10% of acquisition (HPD QAP); up to 10% of paid portion at closing; rest deferred",
+   "ltv_note": "flat 80% on the HDC first and overall (Nov 2024 sheet); 85% appears nowhere (audit §A.4.10a)",
+   "project_types": {
+    "ELLA": "70-100% LIHTC",
+    "Mix & Match": "40-60% LIHTC"
+   }
+  },
+  "audit_2026_12_07": {
+   "source": "HDC NC term sheet Nov 2024 (published Jan 2025): https://home4.nyc.gov/assets/hpd/downloads/pdfs/services/hdc-nc-term-sheet.pdf; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
+   "costs_of_issuance": 0.015,
+   "mip_first_year": 0.005,
+   "nys_bond_issuance_charge": 0.0035,
+   "operating_reserve_per_unit": 1000,
+   "replacement_reserve_per_unit_yr": 400,
+   "tc_monitoring_pct": 0.0075,
+   "tc_monitoring_cap_150": 12500,
+   "tc_monitoring_cap_over": 17500,
+   "tc_monitoring_per_building": 100,
+   "bond_test_share": 0.25,
+   "servicing": "25 bp on the permanent senior (in M&O)",
+   "mandatory_prepayment_months": 46,
+   "conversion": "95% residential rent-up",
+   "guarantees": "for-profits: borrower + one or more individual guarantors"
   }
  },
  "nyserda_hp": {
@@ -1028,7 +1059,9 @@
   "ashp_per_unit_year1": 6000,
   "gshp_per_unit_year1": 15000,
   "enrollment_through": "2029-12-15",
-  "note": "design-dependent (cold-climate ASHP or GSHP); projects under 50,000 SF only"
+  "note": "$6,000 / $15,000 per-unit figures NOT PUBLISHED on NYSERDA's official program page; removed until read from the PON 6242 document; under-50,000 SF cap and 35%-of-cost cap confirmed",
+  "per_unit_ashp": null,
+  "per_unit_gshp": null
  },
  "fha_rate_indication": {
   "source": "HUD / FHA (lender-quoted): https://hudmultifamily.loan/ (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
@@ -1038,8 +1071,56 @@
  },
  "ncf": {
   "source": "HPD: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-  "table2_columns_verified": false,
-  "note": "Table 2's two subsidy columns ($160k-$205k and $380k-$420k) sit under 9%/4% and under/over-120-unit headers that extraction merges: not priced until the column assignment is verified against the PDF"
+  "table2_columns_verified": true,
+  "note": "Table 2's two subsidy columns ($160k-$205k and $380k-$420k) sit under 9%/4% and under/over-120-unit headers that extraction merges: not priced until the column assignment is verified against the PDF",
+  "table2": {
+   "columns": [
+    "4% LIHTC, >= 120 units",
+    "9% LIHTC, < 120 units"
+   ],
+   "ella_100": {
+    "4pct_120_plus": 160000,
+    "9pct_under_120": 380000,
+    "target_avg_ami": 50
+   },
+   "ella_80": {
+    "4pct_120_plus": 185000,
+    "9pct_under_120": 400000,
+    "target_avg_ami": 55
+   },
+   "ella_70": {
+    "4pct_120_plus": 195000,
+    "9pct_under_120": 410000,
+    "target_avg_ami": 57.5
+   },
+   "mixed_60": {
+    "4pct_120_plus": 205000,
+    "9pct_under_120": 420000,
+    "target_avg_ami": 60
+   },
+   "not_published": "4% LIHTC under 120 units; 9% LIHTC at 120+ units",
+   "rule": "all units in a project receive the same subsidy per unit; figures are maximums",
+   "source": "HPD NCF term sheet July 2025, Table 2 p.5 (visual read): https://www1.nyc.gov/assets/hpd/downloads/pdfs/services/hpd-ncf-term-sheet.pdf; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)"
+  },
+  "gates": {
+   "sponsor": "HDFC alone or in partnership; track record or JV with an experienced entity",
+   "eli_vli_min": 0.5,
+   "homeless_min": 0.15,
+   "homeless_max": 0.3,
+   "max_tiers": 4,
+   "lihtc_share_min": 0.6,
+   "dscr_all": 1.15,
+   "income_to_expense_min": 1.05,
+   "paid_fee_per_unit": {
+    "1-100": 50000,
+    "101-250": 20000,
+    "over_250": 10000
+   },
+   "sponsor_equity": "0.25% of TDC per 1% of average AMI above 60%",
+   "our_space": "$7,500/unit capitalized services, furnishings $2,000 studio / $3,000 other, services up to $5,000/unit/yr, reserve cap $15,000/unit",
+   "closing_fees": "$1,400 EO50; $30,000 prevailing-wage monitoring where applicable; $100/building sign",
+   "land": "lesser of purchase price and appraised value; no recognition of rezoning uplift"
+  }
  },
  "ncp_size_check": {
   "max_units": 45,
@@ -1128,5 +1209,59 @@
   },
   "open_question": "NCF (July 2025) Table 2 names 'ELLA Options' and a 'Mixed Income Option' with its own per-unit subsidy. It does not say it replaces the 2020 ELLA / Mix & Match sheets. Priced beside NCF per Muse 2026-12-07; whether NCF supersedes them is for Muse / Nikko.",
   "source": "HPD term sheets on nyc.gov (ELLA and Mix & Match updated 3.10.2020; NCP updated 06/21/2016) and HPD's NCP program page; read 2026-12-07"
- }
+ },
+ "qap_2026": {
+  "source": "HPD QAP dated Feb 23, 2026: https://www.nyc.gov/assets/hpd/downloads/pdfs/services/qualified-allocation-plan.pdf; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
+  "bond_test": 0.25,
+  "bond_test_note": "25% of aggregate basis for bonds issued after Dec 31, 2025 (QAP §VIII.A.3(c), P.L. 119-21); the 50% test is superseded",
+  "basis_cap_9pct": 300000,
+  "basis_cap_4pct_prevailing_wage": 675000,
+  "basis_cap_4pct_no_prevailing_wage": 525000,
+  "developer_fee": "15% of improvement costs + 10% of acquisition",
+  "allocation_fee": 0.08,
+  "application_fee_4pct": {
+   "for_profit": 3000,
+   "nonprofit": 2000
+  }
+ },
+ "sara": {
+  "source": "HPD SARA term sheet July 2025: https://www.nyc.gov/assets/hpd/downloads/pdfs/services/snh-sara-term-sheet.pdf (Table 1 p.3); Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
+  "subsidy": {
+   "4pct_120_plus": 75000,
+   "9pct_under_120": 235000
+  },
+  "gates": "100% 62+, all units <=60% AMI, 30% homeless, project-based rental assistance, HDFC",
+  "web_page_conflict": "HPD senior page says up to $75,000/unit (4% column only); the term sheet governs"
+ },
+ "shlp": {
+  "source": "HPD SHLP term sheet July 2025: https://www.nyc.gov/assets/hpd/downloads/pdfs/services/snh-shlp-term-sheet.pdf (Table 2 p.4); Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
+  "subsidy": {
+   "4pct_120_plus": 100000,
+   "9pct_under_120": 210000
+  },
+  "gates": "100% affordable <=80% AMI, 60% homeless, nonprofit long-term control, 50-unit minimum preferred",
+  "web_page_conflict": "HPD supportive page says up to $125,000/unit, matching neither column; the term sheet governs"
+ },
+ "nycaf": {
+  "source": "NYCAF Vacant Property Loan Term Sheet updated Jan 14, 2026; HDC memo Sep 24, 2026; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
+  "for_profit_eligible": true,
+  "gate": "strong track record developing affordable or supportive housing in NYC, or an approved JV",
+  "vacant_max": 10000000,
+  "occupied_max": 20000000,
+  "ltv_max": 1.3,
+  "pricing": "30-day SOFR-indexed, 5.5% all-in floor",
+  "origination": "1.5%-2.5%",
+  "equity_min": "5% of acquisition + predevelopment",
+  "term": "up to 3 years + two 6-month extensions"
+ },
+ "wage_485x": {
+  "base": 40.0,
+  "escalation": 0.025,
+  "in_effect_from_2026_07_01": 42.025,
+  "next_2027_07_01": 43.08,
+  "zone_a_in_effect": 76.12,
+  "zone_b_in_effect": 66.19,
+  "source": "HPD 485-x page; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)"
+ },
+ "ncp_label": "HPD Neighborhood Construction Program (NCP) is not HCR's New Construction Capital Program (NCCP), which NCF names as a stacking source"
 }
