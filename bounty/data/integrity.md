@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-07T05:16:23Z
+# BOUNTY integrity — 2026-12-07T14:33:15Z
 
-**CONFLICTS**: 17 named conflicts
+**CONFLICTS**: 23 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T03:41:50Z.
 
 ## board (3)
@@ -25,8 +25,14 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T03
 - **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (1)
+## schema (7)
 - **market.csv** line 42: blank line at line 42 → delete the blank line
+- **offmarket.csv** line 193: blank line at line 193 → delete the blank line
+- **offmarket.csv** line 194 · 3509 Webster Avenue: line 194 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 195 · 205 West Fordham Road: line 195 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 196 · 3428 Jerome Avenue: line 196 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 197 · 305 East Kingsbridge Road: line 197 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 198 · 233 East 204 Street: line 198 has 13 fields, header has 14 → quote any value containing a comma
 
 ## snapshot (1)
 - **manifest.json**: acris FAILED: https://data.cityofnewyork.us/resource/636b-3b5g.json?%24where=document_id+in%28%272026091600317001%27%2C%272026091600317003%27%2C%272026091600317005%27%2C%2720 → see snapshot run log
