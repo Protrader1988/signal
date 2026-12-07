@@ -13,6 +13,7 @@ rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/b
 node bounty/engine/coverage.mjs > /tmp/full_cov.log 2>&1
 node bounty/engine/brief.mjs --top 20 > /tmp/full_top.log 2>&1
 node bounty/engine/brief.mjs $keys > /tmp/full_keys.log 2>&1
+node bounty/engine/portfolio.mjs > /tmp/portfolio.log 2>&1 || echo "portfolio build failed" >> /tmp/full_keys.log
 BRIEF_CRASH=""; grep -q "^\(ReferenceError\|TypeError\|SyntaxError\|Error\)" /tmp/full_top.log /tmp/full_keys.log && BRIEF_CRASH=1
 {
   echo "# BOUNTY acceptance run: one vintage"

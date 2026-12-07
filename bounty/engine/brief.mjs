@@ -25,6 +25,7 @@ const COST = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(imp
 export { CFG, proforma, recycleBreakeven, route2Max };
 export const _data = () => ({ S, M, parties, docsByBBL, status, EDES, inbox });
 const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
+const DECS = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "dec_spills.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const DECR = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "dec_remediation.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const EDES = (() => { try { return new Map(parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "e_designations.csv.gz"))).toString("utf8")).map((r) => [String(r.BBL), r.DESCRIPTION])); } catch { return new Map(); } })();
 const gz = (f) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", f))).toString("utf8"));
@@ -46,6 +47,7 @@ const dobByBBL = new Map(); for (const r of gz("dob_filings.csv.gz")) { if (!dob
 const ADDR = JSON.parse(fs.readFileSync(path.join(ROOT, "..", "site", "bx", "addr.json"), "utf8"));
 const status = new Map(inbox("status.csv").map((r) => [r.bbl, r]));
 const cleared = new Map(inbox("church_cleared.csv").map((r) => [r.bbl, r]));
+const priceUpdates = (() => { try { return inbox("price_updates.csv"); } catch { return []; } })();
 const listings = inbox("listings.csv"), offmarket = inbox("offmarket.csv"), zoning = inbox("zoning.csv"), letters = inbox("letters_log.csv");
 let watchHist = []; try { watchHist = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "watch_flags.json"), "utf8")); } catch {}
 
@@ -224,11 +226,12 @@ export function brief(bbls) {
   // 4. Price basis -----------------------------------------------------------------
   const lst = bbls.flatMap((b) => rowsFor(b, listings, ["bbl_resolved", "url", "notes"]));
   const prices = [];
+  for (const u of priceUpdates.filter((u) => bbls.includes(String(u.bbl)))) prices.push({ kind: "broker-confirmed", v: num(u.price), src: `price_updates.csv ${u.date} (${u.source}): ${u.note}`, checked: u.date });
   for (const l of lst) if (num(l.price)) prices.push({ kind: "ask", v: num(l.price), src: `listings.csv ${l.date} (${l.source})`, checked: l.date });
   for (const l of ltr) if (l.price) prices.push({ kind: `letter ${l.ref} (${l.terms})`, v: l.price, src: `letters_log.csv ${l.date}` });
   const ceiling = std.governing * CFG.screen_line_psf;
   const claims = lst.map((l) => (l.notes || "").match(/broker states ([^,;]+)/i)).filter(Boolean).map((m) => m[1]);
-  const basis = prices.find((p) => p.kind === "ask") || prices[0] || { kind: "off-market ceiling", v: ceiling, src: `governing BSF x $${CFG.screen_line_psf}` };
+  const basis = prices.find((p) => p.kind === "broker-confirmed") || prices.find((p) => p.kind === "ask") || prices[0] || { kind: "off-market ceiling", v: ceiling, src: `governing BSF x $${CFG.screen_line_psf}` };
   const distinct = [...new Set(prices.map((p) => p.v))];
   const psf = (v) => std.governing ? v / std.governing : null;
   const screen = (v) => { const x = psf(v); return x == null ? "n/a" : x <= CFG.screen_line_psf ? "PASS" : x <= CFG.screen_line_with_approvals_psf ? "PASS WITH APPROVALS IN HAND" : "FAIL"; };
@@ -286,9 +289,13 @@ export function brief(bbls) {
   ] : [];
   const decHits = DECR ? bbls.flatMap((b) => DECR.get(b) || []) : null;
   const decTxt = (r) => Object.entries(r).filter(([k, v]) => v && /program|site_?name|class|facility/i.test(k)).map(([k, v]) => `${k} ${v}`).join(", ");
-  const spillNote = DECR == null ? "DEC remediation-site (incl. Brownfield Cleanup Program) flag: read not done (the snapshot step is added; the dataset has not landed yet); spill data not in the snapshot"
-    : decHits.length ? `DEC remediation site on this lot: ${decHits.map(decTxt).join(" | ")} (NYS DEC Environmental Remediation Sites, snapshot ${String(M.dec_remediation?.extracted_utc || "").slice(0, 10)}); BCP credit amounts are site-specific and read as MISSING; spill data not in the snapshot`
-    : `No DEC remediation site (Superfund / BCP / ERP / VCP) resolved to this lot (NYS DEC data, snapshot ${String(M.dec_remediation?.extracted_utc || "").slice(0, 10)}); spill data not in the snapshot`;
+  const spillHits = DECS ? bbls.flatMap((b) => DECS.get(b) || []) : null;
+  const spillTxt = DECS == null ? "spill read not done: the NYS DEC Spill Incidents snapshot step is added; the dataset has not landed yet"
+    : !spillHits.length ? `no NYS DEC spill incident resolved to this lot (Spill Incidents, snapshot ${String(M.dec_spills?.extracted_utc || "").slice(0, 10)}; addresses that do not resolve exactly are not matched)`
+    : `NYS DEC spill incidents on this lot: ${spillHits.length} (${spillHits.filter((r) => !r.close_date).length} with no close date) · ${spillHits.slice().sort((a, b) => String(b.spill_date).localeCompare(String(a.spill_date))).slice(0, 4).map((r) => `#${r.spill_number} ${String(r.spill_date).slice(0, 10)} ${r.material_name || "material n/a"}${r.close_date ? ", closed " + String(r.close_date).slice(0, 10) : ", OPEN"}`).join("; ")} (Spill Incidents, snapshot ${String(M.dec_spills?.extracted_utc || "").slice(0, 10)}) · flag only: no cost attached (Nikko's field or diligence)`;
+  const spillNote = DECR == null ? "DEC remediation-site (incl. Brownfield Cleanup Program) flag: read not done (the snapshot step is added; the dataset has not landed yet) · " + spillTxt
+    : decHits.length ? `DEC remediation site on this lot: ${decHits.map(decTxt).join(" | ")} (NYS DEC Environmental Remediation Sites, snapshot ${String(M.dec_remediation?.extracted_utc || "").slice(0, 10)}); BCP credit amounts are site-specific and read as MISSING · ${spillTxt}`
+    : `No DEC remediation site (Superfund / BCP / ERP / VCP) resolved to this lot (NYS DEC data, snapshot ${String(M.dec_remediation?.extracted_utc || "").slice(0, 10)}) · ${spillTxt}`;
   const nikkoPark = num(di.parking_cost_per_space) || null;
   const parkCost = parkFit && parkFit.short > 0 && nikkoPark ? parkFit.short * nikkoPark : 0;
   const extraUses = parkCost + (eRows.length && envNikko ? envHigh : 0);
@@ -307,7 +314,7 @@ export function brief(bbls) {
     blocks.push(["7. Routes", ["SUBSIDY: subsidy route not modeled yet", MISSING("FINANCING route", "rent inputs missing"), MISSING("RECYCLE route", "rent inputs missing")]]);
   } else {
     modeled = true;
-    const runs = CFG.hard_cost_run_psf.map((h) => proforma({ ...D, hard: h })); r200 = runs[0];
+    const runs = CFG.hard_cost_run_psf.map((h) => proforma({ ...D, hard: h })); r200 = runs[0]; Object.assign(row, { cash_in_200: Math.round(r200.cashIn), trapped_200: Math.round(r200.trapped), cash_out_200: Math.round(r200.cashOutAtRefi) });
     rbe = recycleBreakeven(D); const vbe = valueBreakeven(D);
     const floor = CFG.build_floor_psf, below = rbe == null || rbe < floor;
     const steps = [...new Set([...CFG.ladder_psf, ...(!below && rbe < CFG.ladder_psf.at(-1) ? [Math.round(rbe * 100) / 100] : [])])].sort((x, y) => x - y);

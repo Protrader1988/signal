@@ -1,6 +1,6 @@
 # BOUNTY program coverage (Job 11)
 
-Generated 2026-12-07 15:24 UTC from bounty/engine/subsidy_params.json. 50 programs: 10 PRICED, 14 STRUCTURE-ONLY, 19 FLAGGED, 7 MISSING. The table is the deliverable, not a claim of completeness: a program that cannot be sourced stays here as MISSING with its reason.
+Generated 2026-12-07 17:52 UTC from bounty/engine/subsidy_params.json. 52 programs: 10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING. The table is the deliverable, not a claim of completeness: a program that cannot be sourced stays here as MISSING with its reason.
 
 Status key: PRICED = enters the stack math from sourced parameters. STRUCTURE-ONLY = sourced rules, but a needed input is MISSING or the program is not confirmed current. FLAGGED = belongs to a lane no current brief is in, or is expired / terminated / VERIFY. MISSING = the program's own terms were not sourced.
 
@@ -92,6 +92,8 @@ Status key: PRICED = enters the stack math from sourced parameters. STRUCTURE-ON
 | CPC construction / perm | MISSING | construction debt | NOT PUBLISHED / not read | - | CPC / CPC Mortgage Company: https://communityp.com/news-cpc/housing-acceleration-fund/ (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv) | 2026-12-06 | product sheets published (Freddie TEL: 1.15x DCR, 85% LTV); note rates not published: MISSING |
 | Enterprise / LISC loan funds | MISSING | acquisition / predevelopment | NOT PUBLISHED / not read | - | program pages | 2026-12-07 | terms not pulled |
 | NYCEEC (incl. Multifamily Express Green Loan) | MISSING | energy / construction debt | NOT PUBLISHED / not read | - | NYCEEC | 2026-12-07 | terms not pulled |
+| NYCEDC Emerging Developer Loan Fund (EDLF), with Basis Management Group | MISSING | predevelopment / acquisition (projects under $30M) | emerging developers on projects under $30M; revenue test not stated on the current page (2016 launch: annual revenue under $10M) | pilot_capital: 10000000; project_size_max: 30000000; eligible_uses: legal and title; security deposits and rent; environmental assessments and appraisal fees; design and tax-credit application fees; financing costs of an acquisition or ground lease (list introduced with 'including'); lender: Basis Management Group (212.842.5712) | https://edc.nyc/program/emerging-developer-loan-fund (read 2026-12-07) | 2026-12-07 | MISSING: rate, maximum loan and term (EDC's page says only 'low-interest loans' and states none; a 2016-era sponsored article quoted 4.5% + 1-month LIBOR, LIBOR no longer exists, and EDC has since issued an RFP for an EDLF II, so the current fund's terms must come from Basis); application window not stated |
+| HPD Hotel Conversion | FLAGGED | conversion of hotels to permanent housing (not ground-up) | NOT PUBLISHED on the hub page | - | https://www.nyc.gov/site/hpd/services-and-information/new-construction-financing.page -> hotel-conversion-applicants.page (read 2026-12-07) | 2026-12-07 | FLAGGED: lane mismatch (hotel-to-residential conversion; the briefs are ground-up sites); HPD's hub publishes no term sheet, subsidy figure or eligibility for it |
 
 ## J. Energy
 

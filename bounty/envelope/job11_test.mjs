@@ -36,10 +36,24 @@ check("5i", "SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP 
   check("5j", "gaps register worked: all 129 rows carry a status (CLOSED, RECORDED or MISSING with its reason)", rows >= 129, `${rows} rows`); }
 { const dir = new URL("../data/briefs/", import.meta.url), B = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => fs.readFileSync(new URL(f, dir), "utf8"));
   const routes = B.flatMap((b) => b.split("\n").filter((l) => /(4% LIHTC \+ HDC BOND SCENARIO \(|9% LIHTC SCENARIO \(IF AWARDED|NCF (ELLA|Mixed Income) Option \()/.test(l)));
-  const fees = B.flatMap((b) => b.split("\n").filter((l) => /DEVELOPER FEE, /.test(l)));
-  check("5k", "every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without", fees.length >= routes.length && fees.every((l) => /total \$[\d,]+ · paid /.test(l) && /deferred \$[\d,]+/.test(l) && /in eligible basis: /.test(l) && /with the fee vs /.test(l)), `${fees.length} fee lines / ${routes.length} routes`);
+  const fees = B.flatMap((b) => b.split("\n").filter((l) => /DEVELOPER FEE, /.test(l) && !/no program fee cap applies/.test(l)));
+  const feeOther = B.filter((b) => /BORROWER GATES BY ROUTE/.test(b)).every((b) => /DEVELOPER FEE, market stacks \(485-x \/ UAP \/ MIH\) and HAF: no program fee cap applies/.test(b));
+  check("5k", "every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without", feeOther && fees.length >= routes.length && fees.every((l) => /total \$[\d,]+ · paid /.test(l) && /deferred \$[\d,]+/.test(l) && /in eligible basis: /.test(l) && /with the fee vs /.test(l)), `${fees.length} fee lines / ${routes.length} routes`);
   const gates = B.flatMap((b) => b.split("\n").filter((l) => /BORROWER GATES BY ROUTE/.test(l)));
   check("5l", "every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks", gates.length === B.filter((b) => b.includes("JOB 11 UPDATE")).length && gates.length > 0 && gates.every((l) => /HDC New Construction \(4% route\): no HDFC requirement/.test(l) && /HAF: for-profit expressly eligible/.test(l) && /NCF: HDFC vehicle mandatory/.test(l)), `${gates.length} briefs with a subsidy block (KILLED briefs carry none)`); }
+{ const dir = new URL("../data/briefs/", import.meta.url), F = fs.readdirSync(dir).filter((f) => f.endsWith(".md")), B = F.map((f) => fs.readFileSync(new URL(f, dir), "utf8"));
+  const DS = B.flatMap((b) => b.split("\n").filter((l) => /06\/21\/2016|3\.10\.2020/.test(l)));
+  check("R1", "readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label", DS.length > 0 && DS.every((l) => /confirm availability before relying/.test(l)), `${DS.length} lines`);
+  const uni = fs.readFileSync(new URL("2025260048.md", dir), "utf8").split("\n").find((l) => /NCP \(terms per/.test(l)) || "";
+  check("R1b", "readiness 1: University NCP line states the 30-vs-45 cap conflict at 36 affordable-tier units (25 standard-tier), unresolved", /25 units on the standard tier, 36 on the qualifying affordable tier/.test(uni) && /affordable tier: CAP CONFLICT UNRESOLVED: 36 units is over the 30-unit cap on HPD's current NCP page and under the 45-unit cap in the 2016 sheet/.test(uni), uni.slice(0, 120));
+  const boone = fs.readFileSync(new URL("2030150019.md", dir), "utf8");
+  check("R4", "readiness 4: 1720 Boone prices on $5,900,000, broker-confirmed (Charles Wong, by phone to Nikko, 2026-12-07)", /broker-confirmed/.test(boone) && /\$5,900,000/.test(boone) && /Charles Wong/.test(boone));
+  const port = fs.readFileSync(new URL("../data/portfolio.md", import.meta.url), "utf8");
+  const liveKeys = B.filter((b) => !/KILLED \(status\.csv\)/.test(b)).length;
+  check("P5", "portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates", (port.match(/^\| \d+ \|/gm) || []).length === liveKeys && /Funding gates/.test(port), `${(port.match(/^\| \d+ \|/gm) || []).length} rows / ${liveKeys} live briefs`);
+  const terms = B.filter((b) => /^## 10\./m.test(b));
+  check("B10", "block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10", terms.length > 0 && terms.every((b) => /cash terms at or under \$2,000,000, financed above/.test(b)), `${terms.length} briefs`);
+  check("D6", "DEC remediation (BCP) read is real on every brief (no 'read not done' for the remediation flag)", B.every((b) => !/DEC remediation-site \(incl\. Brownfield Cleanup Program\) flag: read not done/.test(b))); }
 check("5b", "HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage", SP.nys_home.per_unit_cap["0BR"] === 187658 && SP.nys_home.per_unit_cap["3BR"] === 338419 && /2025 limits/.test(SP.nys_home.per_unit_cap.vintage));
 for (const [k, haf] of [["2030150019", true], ["2026000096+2026000099+2026000100", true], ["2025260048", false], ["2040620023", false], ["2031120018", true]]) {
   const b = brief(k.split("+")), md = b.md;

@@ -26,7 +26,7 @@ BX_ENV = {"xmin": -73.935, "ymin": 40.784, "xmax": -73.747, "ymax": 40.918, "spa
 NOW = datetime.now(timezone.utc)
 
 # days between refreshes; pluto/geom refresh when DCP publishes a new version (checked every run)
-CADENCE = {"pluto": "release", "ztld": 30, "dob": 7, "acris": 7, "fema": 30, "dof": 30, "dcp_layers": 30, "context": "after inputs", "dec_remediation": 30}
+CADENCE = {"pluto": "release", "ztld": 30, "dob": 7, "acris": 7, "fema": 30, "dof": 30, "dcp_layers": 30, "context": "after inputs", "dec_remediation": 30, "dec_spills": 30}
 
 
 # ---------------------------------------------------------------- http
@@ -361,6 +361,31 @@ def ds_dec_remediation(m):
           rows=len(rows), resolved=sum(1 for r in rows if r["bbl"]), **e)
     print(f"dec_remediation: {len(rows)} Bronx rows, {sum(1 for r in rows if r['bbl'])} resolved to a BBL")
 
+def ds_dec_spills(m):
+    """NYS DEC Spill Incidents, NY Open Data u44d-k5fk, Bronx rows, each resolved to a BBL by street_1 where it resolves exactly.
+    Flags only: the engine never attaches a cost to a spill (costs are Nikko's fields or come from diligence)."""
+    NY = "https://data.ny.gov"
+    v = get(f"{NY}/api/views/u44d-k5fk.json")
+    cols = [c["fieldName"] for c in v.get("columns", []) if not c["fieldName"].startswith(":")]
+    rows, off = [], 0
+    while True:
+        chunk = get(f"{NY}/resource/u44d-k5fk.json", {"$where": "upper(county)='BRONX'", "$limit": 50000, "$offset": off, "$order": ":id"})
+        rows += chunk
+        if len(chunk) < 50000: break
+        off += 50000
+    try:
+        sys.path.insert(0, HERE); from lookup import Resolver; R = Resolver()
+    except Exception: R = None
+    for r in rows:
+        hit = R.resolve(r.get("street_1") or "") if R else None
+        r["bbl"] = hit["bbl"] if hit and hit.get("method") in ("exact", "dof-range") else ""
+        r["bbl_method"] = hit.get("method") if hit else "unresolved"
+    e = write_csv_gz("dec_spills.csv.gz", rows, ["bbl", "bbl_method"] + cols)
+    entry(m, "dec_spills", dataset="NYS DEC Spill Incidents (Bronx)", publisher=v.get("attribution") or "NYS DEC",
+          source=f"{NY}/resource/u44d-k5fk", publisher_release=f"updated {datetime.fromtimestamp(v.get('rowsUpdatedAt') or 0, timezone.utc).strftime('%Y-%m-%d')}",
+          rows=len(rows), resolved=sum(1 for r in rows if r["bbl"]), **e)
+    print(f"dec_spills: {len(rows)} Bronx rows, {sum(1 for r in rows if r['bbl'])} resolved to a BBL")
+
 def ds_dcp_layers(m):
     """DCP layers the engine needs offline: zoning districts, special districts, E-designations, street centerline widths."""
     out = {}
@@ -523,7 +548,7 @@ def ds_context(m):
 
 
 DATASETS = {"pluto": ds_pluto, "ztld": ds_ztld, "dcp_layers": ds_dcp_layers, "fema": ds_fema, "dof": ds_dof, "dob": ds_dob,
-            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "context": ds_context}
+            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "context": ds_context}
 
 def pluto_release_changed(m):
     try:

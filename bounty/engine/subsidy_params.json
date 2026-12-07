@@ -880,6 +880,35 @@
     "boost_per_unit": 7500
    },
    "reason": "governing new-construction sheet dated Sept 2023: confirm currency with HCR before pricing"
+  },
+  {
+   "id": "edlf",
+   "name": "NYCEDC Emerging Developer Loan Fund (EDLF), with Basis Management Group",
+   "family": "I",
+   "status": "MISSING",
+   "lane": "predevelopment / acquisition (projects under $30M)",
+   "source": "https://edc.nyc/program/emerging-developer-loan-fund (read 2026-12-07)",
+   "read": "2026-12-07",
+   "params": {
+    "pilot_capital": 10000000,
+    "project_size_max": 30000000,
+    "eligible_uses": "legal and title; security deposits and rent; environmental assessments and appraisal fees; design and tax-credit application fees; financing costs of an acquisition or ground lease (list introduced with 'including')",
+    "lender": "Basis Management Group (212.842.5712)"
+   },
+   "reason": "MISSING: rate, maximum loan and term (EDC's page says only 'low-interest loans' and states none; a 2016-era sponsored article quoted 4.5% + 1-month LIBOR, LIBOR no longer exists, and EDC has since issued an RFP for an EDLF II, so the current fund's terms must come from Basis); application window not stated",
+   "borrower_gate": "emerging developers on projects under $30M; revenue test not stated on the current page (2016 launch: annual revenue under $10M)"
+  },
+  {
+   "id": "hotel_conversion",
+   "name": "HPD Hotel Conversion",
+   "family": "I",
+   "status": "FLAGGED",
+   "lane": "conversion of hotels to permanent housing (not ground-up)",
+   "source": "https://www.nyc.gov/site/hpd/services-and-information/new-construction-financing.page -> hotel-conversion-applicants.page (read 2026-12-07)",
+   "read": "2026-12-07",
+   "params": {},
+   "reason": "FLAGGED: lane mismatch (hotel-to-residential conversion; the briefs are ground-up sites); HPD's hub publishes no term sheet, subsidy figure or eligibility for it",
+   "borrower_gate": "NOT PUBLISHED on the hub page"
   }
  ],
  "fha221d4": {

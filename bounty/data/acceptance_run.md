@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T15:24:50Z · finished 2026-12-07T15:25:17Z · code 7cc733d
+Started 2026-12-07T17:52:39Z · finished 2026-12-07T17:53:08Z · code 119d2d6 + uncommitted engine changes
 
-coverage table: 50 programs (10 PRICED, 14 STRUCTURE-ONLY, 19 FLAGGED, 7 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -12,10 +12,10 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json 1bc17aeb2b1f
+- bounty/engine/subsidy_params.json 84f08cc29c68
 - bounty/snapshot/manifest.json efe49b7902ec
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 15:25 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 17:53 UTC
 
 ```
 == brief_test.mjs
@@ -70,7 +70,7 @@ PASS  0. params developer_fee carries a source  — HPD QAP Feb 23, 2026 §IX; H
 PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
 PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
 PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)
-PASS  1. 1720 Boone: route verdict names the best stack in one line  — SUBSIDY ROUTE (Job 9): BEST: UAP + 485-x (affordable tier): recycles up to $221.46/SF, trapped none at $200; it carries the most hard cost o
+PASS  1. 1720 Boone: route verdict names the best stack in one line  — SUBSIDY ROUTE (Job 9): BEST: UAP + 485-x (affordable tier): recycles up to $217.16/SF, trapped none at $200; it carries the most hard cost o
 PASS  2. 860-870 E 147th: MIH mandatory (Options 1 and 3), no standard-tier-only stack
 PASS  2. 860-870 E 147th: 108 units trips the 485-x wage floor (cost MISSING, does not price); the 99-unit variant prices and names the trade-off
 PASS  2. 860-870 E 147th: verdict names the best stack and says whether it clears  — SUBSIDY ROUTE (Job 9): BEST: MIH Option 1 + 485-x (MIH tier), built to 99 units: recycles up to $208.19/SF, trapped none at $200; it carries the most hard cost 
@@ -106,7 +106,7 @@ PASS  0. family I: every program on Muse's list is on the coverage table
 PASS  0. family J: every program on Muse's list is on the coverage table
 PASS  0. every program has a status, a source, a read date and a reason
 PASS  0. coverage table published
-PASS  1. 1720 BOONE AVENUE: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 9.06%, on trapped cash at <= never
+PASS  1. 1720 BOONE AVENUE: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 8.89%, on trapped cash at <= never
 PASS  1. 1720 BOONE AVENUE: best priced stack unchanged by Job 11 (no new program prices): UAP + 485-x  — UAP + 485-x (affordable tier)
 PASS  2. 860 EAST 147 STREET + 868 : inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 9.21%, on trapped cash at <= never
 PASS  2. 860 EAST 147 STREET + 868 : best priced stack unchanged by Job 11 (no new program prices): MIH Option 1 + 485-x  — MIH Option 1 + 485-x (MIH tier), built to 99 units
@@ -128,9 +128,15 @@ PASS  5i. SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP fla
 PASS  5j. gaps register worked: all 129 rows carry a status (CLOSED, RECORDED or MISSING with its reason)  — 129 rows
 PASS  5k. every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without  — 112 fee lines / 112 routes
 PASS  5l. every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks  — 28 briefs with a subsidy block (KILLED briefs carry none)
+PASS  R1. readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label  — 56 lines
+PASS  R1b. readiness 1: University NCP line states the 30-vs-45 cap conflict at 36 affordable-tier units (25 standard-tier), unresolved  — -   NCP (terms per HPD's published sheet dated 06/21/2016; not on the agency's current index: confirm availability befor
+PASS  R4. readiness 4: 1720 Boone prices on $5,900,000, broker-confirmed (Charles Wong, by phone to Nikko, 2026-12-07)
+PASS  P5. portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates  — 31 rows / 31 live briefs
+PASS  B10. block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10  — 28 briefs
+PASS  D6. DEC remediation (BCP) read is real on every brief (no 'read not done' for the remediation flag)
 PASS  5b. HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage
-PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 228.89 vs bank 221.46
-PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5239195 vs capacity $23954985
+PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 224.59 vs bank 217.16
+PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5567480 vs capacity $23968943
 PASS  6. 860 EAST 147 STREET + : HAF prices on 50+ unit stacks  — HAF best 215.83 vs bank 208.19
 PASS  6. 860 EAST 147 STREET + : 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $6956326 vs capacity $25514273
 PASS  6. 1074 UNIVERSITY AVENUE: HAF does not reach 50 units
