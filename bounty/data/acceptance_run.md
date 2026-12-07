@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T17:54:54Z · finished 2026-12-07T17:55:17Z · code 0bbf5fd
+Started 2026-12-07T19:21:26Z · finished 2026-12-07T19:21:59Z · code 24160cf
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -13,9 +13,9 @@ Inputs (sha256, first 12):
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
 - bounty/engine/subsidy_params.json 84f08cc29c68
-- bounty/snapshot/manifest.json efe49b7902ec
+- bounty/snapshot/manifest.json 8de5be9d8662
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 17:55 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 19:21 UTC
 
 ```
 == brief_test.mjs
@@ -133,7 +133,7 @@ PASS  R1b. readiness 1: University NCP line states the 30-vs-45 cap conflict at 
 PASS  R4. readiness 4: 1720 Boone prices on $5,900,000, broker-confirmed (Charles Wong, by phone to Nikko, 2026-12-07)
 PASS  P5. portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates  — 31 rows / 31 live briefs
 PASS  B10. block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10  — 28 briefs
-PASS  D6. DEC remediation (BCP) read is real on every brief (no 'read not done' for the remediation flag)
+PASS  D6. DEC remediation (BCP) and spill reads are real on every brief (no 'read not done'); spill flags carry no cost
 PASS  5b. HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage
 PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 224.59 vs bank 217.16
 PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5567480 vs capacity $23968943
@@ -172,9 +172,9 @@ PASS  0. manifest: pluto  — OK · 89169 rows · release 26v3 · extracted 2026
 PASS  0. manifest: lot_geom  — OK · 89169 rows · release 26v3 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: ztld  — OK · 89301 rows · release 2026-11-05 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: dob  — OK · 149860 rows · release BIS updated 2026-12-06; DOB NOW updated 2026-12-05 · extracted 2026-12-06T17:30:46Z
-PASS  0. manifest: acris_legals  — OK · 8042 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-06T17:07:21Z
-PASS  0. manifest: acris_master  — OK · 7542 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-06T17:07:21Z
-PASS  0. manifest: acris_parties  — OK · 19356 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-06T17:07:21Z
+PASS  0. manifest: acris_legals  — OK · 22350 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-07T17:54:34Z
+PASS  0. manifest: acris_master  — OK · 20120 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-07T17:54:34Z
+PASS  0. manifest: acris_parties  — OK · 52838 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-07T17:54:34Z
 PASS  0. manifest: fema_zones  — OK · 799 rows · release DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: fema_panels  — OK · 52 rows · release effective 2007-09-05 to 2019-08-28 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: dof  — OK · 218844 rows · release roll 2027; updated 2026-09-14 · extracted 2026-12-06T16:07:22Z
@@ -228,6 +228,6 @@ JOB 6 PASS
 == watcher_test.py
 PASS  2301 Grand Concourse June 2026 deed flagged  — 2026-06-10 DEED GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC (doc 2026060800646001)
 PASS  288 Walton deed to WALTON STREET GC DEVELOPMENTS LLC flagged  — 2025-01-06 $1,030,250 → WALTON STREET GC DEVELOPMENTS LLC
-NOT YET TESTABLE  288 Walton construction-loan recording (accepted by Muse 2026-12-06; the kill rests on the DOB and development evidence): no mortgage / building-loan document of $1M+ after the 2025-01-06 deed on 288 Walton (2023440017), 261 Grand Concourse (2023440001) or 315 Grand Concourse (2023440027) in ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) (lots with ACRIS rows in the watch: 288 Walton Ave). The $135M figure comes from trade press, never from an ACRIS recording. The watcher flags it the day DOF publishes it; if it was recorded against another BBL, add that BBL to the board.
-JOB 4 REPLAY PASS; not yet testable: 288 Walton construction loan
+PASS  288 Walton development construction-loan recording flagged  — 261 Grand Concourse 2025-08-14 MTGE $20,000,000 (doc 2025081200191004)
+JOB 4 REPLAY PASS
 ```
