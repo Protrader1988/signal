@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T04:18:34Z · finished 2026-12-07T04:18:48Z · code e480b7d
+Started 2026-12-07T04:33:44Z · finished 2026-12-07T04:34:06Z · code 4b7acf7 + uncommitted engine changes
 
-coverage table: 50 programs (8 PRICED, 17 STRUCTURE-ONLY, 15 FLAGGED, 10 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 50 programs (8 PRICED, 17 STRUCTURE-ONLY, 15 FLAGGED, 10 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 92a76d02a72e
@@ -12,10 +12,10 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json 69d90474802c
+- bounty/engine/subsidy_params.json c0129f66bca2
 - bounty/snapshot/manifest.json a51a94caeb15
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 04:18 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 04:34 UTC
 
 ```
 == brief_test.mjs
@@ -108,7 +108,9 @@ PASS  4. 2411 POPLAR STREET: best priced stack unchanged by Job 11 (no new progr
 PASS  5. LIHTC equity sourced and labeled NATIONAL (9% $0.81 / 4% $0.82)
 PASS  5. HDC NC second mortgage $65,000/unit capped at $20,000,000/project (visible on the coverage table)
 PASS  5. HTF $140,000/unit, $10.5M/project; CIF $150,000/unit, $2M; HAF $15M / $30M / 80% LTC / 3% / 50+ units; AHP member agreement Jan 8, 2027
-PASS  5. NCF grid not priced until Table 2 columns are verified; HDC bond rate, 2027 HCR dates, FHA note rate stay MISSING
+PASS  5. NCF grid not priced until Table 2 columns are verified; 2027 HCR dates, FHA note rate, HDC construction rate stay MISSING; HDC perm rate carries its sale vintage
+PASS  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate  — 28 lines
+PASS  5b. HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage
 PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 228.89 vs bank 221.46
 PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5218682 vs capacity $21877981
 PASS  6. 860 EAST 147 STREET + : HAF prices on 50+ unit stacks  — HAF best 215.83 vs bank 208.19
