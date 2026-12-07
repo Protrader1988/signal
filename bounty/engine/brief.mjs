@@ -123,11 +123,40 @@ export function brief(bbls) {
   if (site.summary.lotType === "corner") upside.push({ tier: "corner lot (100% coverage, no rear yard)", delta: null });
   if (site.summary.lotType === "through") upside.push({ tier: "through lot (rear-yard equivalent instead of a rear yard)", delta: null });
   if (site.lots.some((l) => l.portions.some((p) => p.special))) upside.push({ tier: "special-district provision", delta: null });
+  // A1. street classification ------------------------------------------------------
+  const DCM = M.dcm_streets || {};
+  const dcmSrc = `DCP DCM_Street_Center_Line (data last edited ${DCM.layer_vintage || "?"}, snapshot pulled ${String(DCM.extracted_utc || "?").slice(0, 10)})`;
+  const streetLines = lots.map((l) => {
+    const si = l.streetInfo || {}, out = [];
+    const cls = (w) => w == null ? "width not in the snapshot: NARROW ASSUMED (conservative)" : `${w} ft, ${w >= 75 ? "WIDE" : "NARROW"} (wide = 75 ft or more, ZR §12-10)`;
+    out.push(`${l.address}: front ${si.street || "street not named in the snapshot"}: ${cls(si.frontWidth)}`);
+    if (si.crossStreet) out.push(`  cross ${si.crossStreet}: ${cls(si.crossWidth)}`);
+    const governs = si.crossStreet ? `front street governs the FAR tier${l.sideWide && !l.wide ? "; NOTE the cross street is wide: wide-street FAR within 100 ft of it is NOT applied by the engine (verify; possible upside)" : ""}; the cross street sets the side setback` : "single frontage";
+    out.push(`  ${governs} · tier triggered: ${std.basis.includes("wide-street") ? "wide-street row" : "narrow-street row"} (${std.basis}) · source ${dcmSrc}`);
+    return out;
+  }).flat();
+  // A2. parking status -------------------------------------------------------------
+  const pz = [...new Set(lots.map((l) => l.parkingZone).filter(Boolean))];
+  const tzRaw = [...new Set(P.map((p) => p.TrnstZone).filter(Boolean))].join("; ");
+  let parkLines;
+  if (!site.result.parking) parkLines = [`Parking: ${MISSING("parking read", `low-density district (${site.result.governing?.district || lots[0].zonedist}): ZR §25-2x low-density read not done for this lot`)}`];
+  else if (pz.length !== 1) parkLines = [`Parking: ${MISSING("parking read", pz.length ? `lots fall in more than one transit zone (${pz.join(", ")})` : /25-241/.test(tzRaw) ? `MapPLUTO TrnstZone reads "${tzRaw}": the lot is under the special parking provisions of ZR §25-241, whose code read has not been done; not assumed waived` : `transit zone not on the lot record (MapPLUTO TrnstZone "${tzRaw || "blank"}"); not assumed waived`)}`];
+  else {
+    const pk = site.result.parking.find((x) => x.zone === pz[0]);
+    const u = std.governing ? Math.floor(std.governing / 680) : 0;
+    const word = pk.rate === 0 ? "WAIVED / NONE" : pk.spacesStandardTier === 0 ? "WAIVED / NONE" : pk.affordableRate < pk.rate ? "REQUIRED (REDUCED for income-restricted units)" : "REQUIRED";
+    const why = pk.rate === 0 ? `no requirement in the ${pk.label} (${pk.cite}, City of Yes)` : pk.spacesStandardTier === 0 ? `${(pk.rate * 100).toFixed(0)}% of units would be required, but the count falls within the waiver (${pk.cite})` : `${(pk.rate * 100).toFixed(0)}% of dwelling units (${pk.cite}); income-restricted units ${(pk.affordableRate * 100).toFixed(0)}%`;
+    parkLines = [`Parking: ${word}: ${why} · transit zone ${pk.label} (MapPLUTO TrnstZone "${tzRaw}", DCP City of Yes transit zones)`,
+      pk.spacesStandardTier > 0 ? `  BINDS: ${pk.spacesStandardTier} spaces on the standard tier (+${pk.spacesOnAffordableUnits} on affordable-tier units); ${pk.fitsAtGrade ? "fit at grade beside the plate (300 SF/space)" : "do NOT fit at grade beside the plate (300 SF/space): structured or cellar parking changes the fit and the cost"}` : "  Does not bind on this lot."];
+    Object.assign(row, { parking: word, parking_spaces: pk.spacesStandardTier });
+  }
   blocks.push(["2. Envelope (verified)", [
     `Standard tier · ${std.basis}: ${sf(std.zfa)} zoning floor area; governing ${sf(std.governing)} → ${u680(std)} units legal max @680 · ${u795(std)} planning @795`,
     `Affordable tier · ${aff.basis}: ${sf(aff.governing)} → ${u680(aff)} @680 · ${u795(aff)} @795 (program tier: shown, never counted as upside)`,
     `Fit: ${site.result.verdict} · fit ratio ${std.fitRatio ?? "n/a"} (fittable ${std.fittable == null ? "n/a" : sf(std.fittable)}) · height ${std.heights ? `${std.heights.base}' base / ${std.heights.height}' max` : "n/a"}`,
     `Site-driven upside: ${upside.length ? upside.map((x) => `${x.tier}${x.delta ? " +" + sf(x.delta) : ""}`).join("; ") : "none"}`,
+    "Street classification:", ...streetLines,
+    ...parkLines,
   ]]);
   Object.assign(row, { zfa_std: std.zfa, bsf_std: std.governing, bsf_aff: aff.governing, units_795: u795(std), units_680: u680(std), tier_basis: std.basis, fit_verdict: site.result.verdict });
 
@@ -152,7 +181,19 @@ export function brief(bbls) {
       diligence: (n.match(/diligence\s+(\d+)\s+days/i) || [, null])[1], owner: l.owner_on_letter, raw: n };
   });
   const watch = watchHist.flatMap((h) => (h.flags || []).filter((f) => bbls.includes(f.bbl)).map((f) => `${f.date} ${f.kind} ${f.type}: ${f.what}`));
+  const lstP = bbls.flatMap((b) => rowsFor(b, listings, ["bbl_resolved", "url", "notes"]));
+  const offP = bbls.flatMap((b) => rowsFor(b, inbox("offmarket.csv"), ["bbl"], "address", false));
+  const voice = (t) => /\b(voice|by phone|phone call|called|spoke (with|to))\b/i.test(t || "");
+  const prov = [];
+  for (const l of lstP) prov.push(`active listing: ${l.source || "portal ?"}, last seen ${l.date}${voice(l.notes) ? ` · broker/seller voice confirmation on record (${(l.notes.match(/[^.;]*(voice|phone|called|spoke)[^.;]*/i) || [""])[0].trim()})` : " · UNCONFIRMED: portal read only; availability closes only on broker/seller voice confirmation"}`);
+  for (const s0 of st) prov.push(`ledger ${s0.status}${s0.status_date ? " " + s0.status_date : ""}: basis ${s0.source || "?"}${s0.acris_verified ? ` · ACRIS-verified ${s0.acris_verified}` : ""}${voice(s0.evidence) ? " · voice confirmation on record" : ""}`);
+  for (const o of offP) prov.push(`off-market target: ${o.source || "?"} ${o.date}${o.status ? " · " + o.status : ""} (deed owner per block 3; availability UNCONFIRMED until the owner answers)`);
+  const ltrP = bbls.flatMap((b) => rowsFor(b, letters, ["bbl"], "address", false));
+  for (const l of ltrP) prov.push(`off-market, owner-letter route: letter ${((l.notes || "").match(/LETTER\s+([\w-]+)/) || [, "?"])[1]} ${l.date} to ${l.owner_on_letter || "?"} (letters_log.csv; owner per the ACRIS deed in this block); availability UNCONFIRMED until the owner answers`);
+  const provWord = lstP.some((l) => voice(l.notes)) || st.some((s0) => voice(s0.evidence)) ? "CONFIRMED BY VOICE" : lstP.length ? "ACTIVE LISTING · UNCONFIRMED" : st.length || offP.length || ltrP.length ? "OFF-MARKET (ledger / deed basis) · availability UNCONFIRMED" : "UNCONFIRMED";
+  Object.assign(row, { status_provenance: provWord });
   blocks.push(["3. Ownership and status", [
+    `Status provenance: ${provWord}${prov.length ? "" : ": no listing, no ledger row, no off-market row; availability unknown"}`, ...prov.map((x) => "  " + x),
     ...owners.map((o) => `Deed owner of record: ${o.line}`),
     `Owner mailing: ${owners.map((o) => o.mail).filter(Boolean).join(" | ") || (ledgerMail.length ? `${ledgerMail.join(" | ")} (status.csv, per DOF tax bill)` : MISSING("mailing address", "no public record in the snapshot states one"))}`,
     `Ledger: ${stateWord ? `${stateWord}${cls.length ? " · " + cls.join(", ") : ""} (status.csv)` : "no status.csv row (not sold, killed or conflicted on record)"}${stateWord === "NOT SOLD" ? " · live candidate" : ""}`,
@@ -189,9 +230,15 @@ export function brief(bbls) {
   }
   const di = dealInputs.get(key) || dealInputs.get(bbls[0]) || {};
   const zip = di.zip || P[0]?.ZipCode || "";
-  const mix = parseMix(di.mix), units = mix.reduce((t, [, n]) => t + n, 0);
-  const admin = di.administrator || CFG.brief_rent_case.administrator;
-  const affTable = di.affordable_table || CFG.brief_rent_case.affordable_table, affBand = di.affordable_ami_band || CFG.brief_rent_case.affordable_ami_band;
+  const RC = CFG.brief_rent_case;
+  const lr = (N, shares) => { const raw = shares.map(([b, f]) => [b, N * f]); const out = raw.map(([b, x]) => [b, Math.floor(x)]);
+    let left = N - out.reduce((t, [, n]) => t + n, 0); raw.map(([, x], i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => out[i][1]++); return out.filter(([, n]) => n > 0); };
+  const mixFromDeal = parseMix(di.mix).length > 0;
+  const mix = mixFromDeal ? parseMix(di.mix) : u680(std) > 0 ? lr(u680(std), RC.default_mix) : [];
+  const units = mix.reduce((t, [, n]) => t + n, 0);
+  const fhepsOn = di.cityfheps_bump ? /^y|true/i.test(di.cityfheps_bump) : !!RC.cityfheps_bump;
+  const admin = di.administrator || RC.administrator;
+  const affTable = di.affordable_table || RC.affordable_table, affBand = di.affordable_ami_band || RC.affordable_ami_band;
   const need = [];
   if (!mix.length) need.push("bedroom mix (required deal_inputs.csv field, e.g. 0BR:2;1BR:5;2BR:4)");
   if (!admin) need.push("voucher administrator (CityFHEPS / NYCHA / HPD) in deal_inputs.csv or brief_config.json brief_rent_case");
@@ -202,9 +249,9 @@ export function brief(bbls) {
   if (mix.length && affTable && affBand) for (const [br, n] of mix) { const v = amiRent(affTable, affBand, br);
     if (v.missing) need.push(v.missing); else { affRent += n * v.rent; affLines.push(`${n} x ${br} at ${$(v.rent)}/mo: ${v.table} ${affBand}, ${v.granularity}, effective ${v.effective}`); } }
   const refStd = zip ? ["CityFHEPS", "NYCHA", "HPD"].map((a) => `${a} at ZIP ${zip}: ${["0BR", "1BR", "2BR", "3BR"].map((br) => { const v = voucher(a, br, zip); return `${br} ${v.missing ? "MISSING" : $(v.rent)}`; }).join(" · ")} (${a === "HPD" ? voucher("HPD", "1BR", zip).granularity + "; HPD schedule last published 2024-01-01" : voucher(a, "1BR", zip).granularity}, eff. ${voucher(a, "1BR", zip).effective})`) : [];
-  const D = { bsf, units, mkt, aff: affRent, price: land };
+  const D = { bsf, units, mkt, aff: affRent, price: land, fheps: fhepsOn };
   let rbe = null, headline = "NOT MODELED", r200 = null, modeled = false;
-  const mixLine = mix.length ? `Bedroom mix used: ${mix.map(([b, n]) => `${n} x ${b}`).join(", ")} = ${units} units (deal_inputs.csv${di.source ? ", " + di.source : ""})` : MISSING("bedroom mix", "no deal_inputs.csv row with a mix for this site");
+  const mixLine = mix.length ? `Bedroom mix used: ${mix.map(([b, n]) => `${n} x ${b}`).join(", ")} = ${units} units (${mixFromDeal ? `deal_inputs.csv${di.source ? ", " + di.source : ""}` : `default: Level 2 test-fit mix 20% studio / 50% 1BR / 30% 2BR on the ${u680(std)}-unit legal max @680, largest-remainder rounding`})` : MISSING("bedroom mix", "no deal_inputs.csv row with a mix for this site");
   if (need.length) {
     blocks.push(["5. Economics at the planning band", [...need.map((n) => MISSING("rent input", n)), ...(mix.length ? [mixLine] : []),
       ...(refStd.length ? ["Sourced voucher payment standards at this ZIP (reference, not yet applied):", ...refStd] : [MISSING("ZIP", "no ZIP on the lot record")]),
@@ -222,7 +269,7 @@ export function brief(bbls) {
     blocks.push(["5. Economics at the planning band", [mixLine,
       `Market leg (voucher case, administrator ${admin}): ${$(mkt)}/mo across ${units} units`, ...mktLines,
       `Affordable leg (stacked case, ${CFG.stacked.affordable_share * 100}% of units): ${affTable} ${affBand}`, ...affLines,
-      `NOI base ${$(runs[0].base)} (every unit at the voucher standard, taxes ${$(CFG.taxes_per_unit_base)}/unit) · stacked ${$(runs[0].stacked)} (25% affordable leg, RUBS ${$(CFG.stacked.rubs_per_unit_year)}/unit/yr, CityFHEPS +${$(CFG.stacked.cityfheps_bump_month)}/mo on ${CFG.stacked.cityfheps_share * 100}% of units, taxes ${$(CFG.taxes_per_unit_stacked)}/unit) · value base ${$(runs[0].valueBase)} / stacked ${$(runs[0].valueStacked)} at ${(CFG.exit_cap * 100).toFixed(2)}% · refi ${$(runs[0].refi)}`,
+      `NOI base ${$(runs[0].base)} (every unit at the voucher standard, taxes ${$(CFG.taxes_per_unit_base)}/unit) · stacked ${$(runs[0].stacked)} (25% affordable leg, RUBS ${$(CFG.stacked.rubs_per_unit_year)}/unit/yr, ${fhepsOn ? `CityFHEPS +${$(CFG.stacked.cityfheps_bump_month)}/mo on ${CFG.stacked.cityfheps_share * 100}% of units` : "CityFHEPS +$300 add-on OFF (market leg is already a payment standard)"}, taxes ${$(CFG.taxes_per_unit_stacked)}/unit) · value base ${$(runs[0].valueBase)} / stacked ${$(runs[0].valueStacked)} at ${(CFG.exit_cap * 100).toFixed(2)}% · refi ${$(runs[0].refi)}`,
       ...runs.map((r) => `At ${$(r.hard)}/SF hard: total uses ${$(r.uses)} (hard ${$(r.hardCost)}, soft ${$(r.soft)}, carry ${$(r.carry)}, closing ${$(r.closing)}, financing ${$(r.financing)}) · construction loan ${$(r.loan)} (${r.binding}) · ${pf(r)} · perm ${$(r.perm)} (${r.permBinding})`),
     ]]);
     blocks.push(["6. Cost ladder and break-evens", [
@@ -271,6 +318,7 @@ export function brief(bbls) {
   const availability = lst.length ? `Availability: listed (${lst.map((l) => `${l.source} ${l.date}`).join("; ")}); availability unconfirmed — broker confirmation queued for Nikko's approval`
     : `Availability: not listed; off-market (owner-letter route); availability unconfirmed`;
   bl.push(availability);
+  if (row.parking_spaces > 0) bl.unshift(`Parking binds: ${row.parking_spaces} required spaces (block 2) are NOT priced in the economics; a structured or cellar garage raises cost and can cut the fit. Price it before any offer.`);
   blocks.push(["9. Blockers and unknowns", bl]);
 
   // 10. Recommendation -----------------------------------------------------------------------
@@ -286,7 +334,7 @@ export function brief(bbls) {
   else if (rent == null) { recWord = "NO RECOMMENDATION"; rec = `The economics need this site's sourced rent inputs (block 5). Screen alone: ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF.`; }
   else if (screen(basis.v) === "FAIL") { recWord = headline === "BELOW BUILD FLOOR" ? "PASS" : "HOLD"; rec = `${basis.kind} ${$(basis.v)} is ${$(psf(basis.v), 2)}/BSF, over the $${CFG.screen_line_psf} line; it recycles up to ${rbe == null ? "no" : $(rbe, 2) + "/SF"} hard cost.`; }
   else if (headline === "BELOW BUILD FLOOR") { recWord = "HOLD"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF but recycle does not clear at any buildable cost (break-even ${rbe == null ? "none" : $(rbe, 2) + "/SF"}, below the $${CFG.build_floor_psf} floor). Pursue only at or under the walk price.`; }
-  else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.`; }
+  else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.${row.parking_spaces > 0 ? ` Parking binds (${row.parking_spaces} spaces, unpriced): price it first.` : ""}`; }
   const ladderLine = walk == null ? `Offer ladder: ${MISSING("open / settle / walk", "rent inputs missing")}` : walk > 0
     ? `Offer ladder (capped at the $${CFG.screen_line_psf}/BSF ceiling ${$(ceiling)}; ${terms(settle)} terms at or under ${$(CFG.cash_terms_max_price)}, financed above): open ${$(open)} · settle ${$(settle)} (break-even $${CFG.strong_recycle_breakeven_psf}) · walk ${$(walk)} (break-even $${CFG.working_recycle_breakeven_psf})`
     : `Offer ladder: no price recycles at $${CFG.working_recycle_breakeven_psf}/SF hard; walk is $0.`;
@@ -303,10 +351,12 @@ function acceptanceBanner() {
 }
 
 function finish(b) {
-  const head = [`# BOUNTY decision brief — ${b.row.address || b.key}`, "", acceptanceBanner().trim(), "",
+  const unmodeled = b.kind === "full" && !b.row.ladder_verdict;
+  const banner = acceptanceBanner().trim() || (unmodeled ? "> NOT DECISION-GRADE: the economics are not modeled for this site (rent inputs MISSING, block 5). Read the numbers, do not decide on them." : "");
+  const head = [`# BOUNTY decision brief — ${b.row.address || b.key}`, "", banner, "",
     `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC · data snapshot: ${SNAP_LINE.join(" · ")}`, ""];
   b.md = head.join("\n") + b.blocks.map(([h, lines]) => `## ${h}\n\n` + lines.map((l) => `- ${l}`).join("\n")).join("\n\n") +
-    `\n\n## Assumptions (Muse Job 8 completion package, 2026-12-06)\n\n- Rents only from bounty/inbox/rent_schedule.csv at the property's ZIP and finest published granularity; bedroom mix, administrator and affordable band from bounty/inbox/deal_inputs.csv; no estimated or interpolated cell\n- Base case: every unit at the voucher standard; vacancy ${CFG.vacancy * 100}% on all income; opex $${CFG.opex_per_unit}/unit; taxes $${CFG.taxes_per_unit_base}/unit\n- Stacked case: ${CFG.stacked.affordable_share * 100}% of units at the AMI-band limit, the rest at the voucher standard; RUBS $${CFG.stacked.rubs_per_unit_year}/unit/yr; CityFHEPS +$${CFG.stacked.cityfheps_bump_month}/mo on ${CFG.stacked.cityfheps_share * 100}% of units; taxes $${CFG.taxes_per_unit_stacked}/unit (485-x)\n- Value = NOI / ${(CFG.exit_cap * 100).toFixed(2)}%; refi ${Math.round(CFG.refi.ltv_of_stacked_value * 100)}% of stacked value; perm ${CFG.refi.perm_rate * 100}% / ${CFG.refi.amort_years} yr, ${CFG.refi.dscr.toFixed(2)}x DSCR\n- Construction loan: lesser of ${Math.round(CFG.construction_loan.max_ltv_of_base_value * 100)}% of base value and ${Math.round(CFG.construction_loan.max_ltc_of_total_uses * 100)}% of total uses; ${CFG.construction_loan.rate * 100}% + ${CFG.construction_loan.origination * 100}% origination; interest reserve inside the loan (${Math.round(CFG.construction_loan.avg_drawn * 100)}% average drawn, ${CFG.construction_loan.build_months}-month build)\n- Soft ${Math.round(CFG.soft_pct_of_hard * 100)}% of hard; closing ${Math.round(CFG.closing_pct_of_price * 100)}% of price; carry ${CFG.carry_pct_of_hard * 100}% of hard; ${CFG.gsf_basis}\n- Hard cost floor $${CFG.build_floor_psf}/SF; recycle: trapped cash = total uses - refi, clears at <= $0\n- ${CFG.offer_ladder}\n`;
+    `\n\n## Assumptions (Muse Job 8 completion package, 2026-12-06)\n\n- Rents only from bounty/inbox/rent_schedule.csv at the property's ZIP and finest published granularity; bedroom mix, administrator and affordable band from bounty/inbox/deal_inputs.csv; no estimated or interpolated cell\n- Base case: every unit at the voucher standard; vacancy ${CFG.vacancy * 100}% on all income; opex $${CFG.opex_per_unit}/unit; taxes $${CFG.taxes_per_unit_base}/unit\n- Stacked case: ${CFG.stacked.affordable_share * 100}% of units at the AMI-band limit, the rest at the voucher standard; RUBS $${CFG.stacked.rubs_per_unit_year}/unit/yr; CityFHEPS +$${CFG.stacked.cityfheps_bump_month}/mo add-on OFF in briefs (calibration only); taxes $${CFG.taxes_per_unit_stacked}/unit (485-x)\n- Rent case (Nikko 2026-12-06): HPD Section 8 at the lot's ZIP for the market leg; HPD HOME/LIHTC 60% AMI for the affordable leg; default mix 20% studio / 50% 1BR / 30% 2BR on the legal-max units; HPD's payment-standard schedule was last published 2024-01-01\n- Value = NOI / ${(CFG.exit_cap * 100).toFixed(2)}%; refi ${Math.round(CFG.refi.ltv_of_stacked_value * 100)}% of stacked value; perm ${CFG.refi.perm_rate * 100}% / ${CFG.refi.amort_years} yr, ${CFG.refi.dscr.toFixed(2)}x DSCR\n- Construction loan: lesser of ${Math.round(CFG.construction_loan.max_ltv_of_base_value * 100)}% of base value and ${Math.round(CFG.construction_loan.max_ltc_of_total_uses * 100)}% of total uses; ${CFG.construction_loan.rate * 100}% + ${CFG.construction_loan.origination * 100}% origination; interest reserve inside the loan (${Math.round(CFG.construction_loan.avg_drawn * 100)}% average drawn, ${CFG.construction_loan.build_months}-month build)\n- Soft ${Math.round(CFG.soft_pct_of_hard * 100)}% of hard; closing ${Math.round(CFG.closing_pct_of_price * 100)}% of price; carry ${CFG.carry_pct_of_hard * 100}% of hard; ${CFG.gsf_basis}\n- Hard cost floor $${CFG.build_floor_psf}/SF; recycle: trapped cash = total uses - refi, clears at <= $0\n- ${CFG.offer_ladder}\n`;
   b.row.generated_utc = new Date().toISOString();
   return b;
 }

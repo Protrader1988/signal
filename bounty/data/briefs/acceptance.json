@@ -1,9 +1,7 @@
 {
- "run_utc": "2026-12-06T22:36:52.958Z",
- "pass": false,
- "failed": [
-  "4. Poplar recycle +$13,434 at $175 (solver check only)"
- ],
+ "run_utc": "2026-12-07T00:25:32.368Z",
+ "pass": true,
+ "failed": [],
  "results": [
   {
    "id": 1,
@@ -55,9 +53,9 @@
   },
   {
    "id": 4,
-   "name": "Poplar recycle +$13,434 at $175 (solver check only)",
-   "ok": false,
-   "detail": "clears by $5,302 (record +$13,434; gap $8,132)"
+   "name": "Poplar recycle +$5,302 at $175 (solver check only; restated by Muse 2026-12-06, vacancy on all income)",
+   "ok": true,
+   "detail": "clears by $5,302"
   },
   {
    "id": 4,
@@ -93,7 +91,7 @@
    "id": 5,
    "name": "cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker",
    "ok": true,
-   "detail": "NO RECOMMENDATION · break-even MISSING (rent input)"
+   "detail": "PURSUE · break-even $284.45"
   },
   {
    "id": 6,

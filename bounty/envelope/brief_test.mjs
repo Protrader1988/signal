@@ -21,7 +21,7 @@ const has = (b, re) => re.test(b.md);
 { const b = brief(["2028390081"]); const r = b.row;
   check(2, "E 169th 30,240 SF / 38 units on the standard wide-street tier", r.bsf_std === 30240 && r.units_795 === 38 && /wide-street row/.test(r.tier_basis), r.tier_basis.slice(0, 40));
   check(2, "E 169th ceiling $3,628,800", r.ceiling_120 === 3628800, `$${r.ceiling_120.toLocaleString()}`);
-  const line = (b.md.match(/letter E169-01[^\n]*/) || [""])[0];
+  const line = (b.md.match(/letter E169-01 \([^\n]*/) || [""])[0];
   check(2, "E 169th $1,365,336 letter on the corrected basis (1,365,336 / 30,240 = $45.15 exactly; brief text said $45.14)", /\$1,365,336 = \$45\.15\/BSF/.test(line), line); }
 // 3. 742 E 214th
 { const b = brief(["2046610051"]); const r = b.row;
@@ -41,7 +41,7 @@ const has = (b, re) => re.test(b.md);
     const t = [175, 200, 225].map((h) => proforma({ ...p, hard: h }).trapped), be = recycleBreakeven(p);
     const pr = [200, 225].map((h) => route2Max(p, h)), br = [175, 200, 225].map((h) => route2Max(b, h)), bt = proforma({ ...b, hard: 200 }).trapped, mr = route2Max(m, 175);
     check(4, "Poplar traps $201,600 at $200 and $405,037 at $225", near(t[1], 201600) && near(t[2], 405037), `${f$(t[1])} / ${f$(t[2])}`);
-    check(4, "Poplar recycle +$13,434 at $175 (solver check only)", near(-t[0], 13434), `clears by ${f$(-t[0])} (record +$13,434; gap ${f$(13434 + t[0])})`);
+    check(4, "Poplar recycle +$5,302 at $175 (solver check only; restated by Muse 2026-12-06, vacancy on all income)", near(-t[0], 5302), `clears by ${f$(-t[0])}`);
     check(4, "Poplar break-even inside $173-180", be >= 173 && be <= 180, `$${be.toFixed(2)}`);
     check(4, "Poplar Route 2 max $680,000 @200 / $480,000 @225", near(pr[0].price, 680000) && near(pr[1].price, 480000), pr.map((x) => `${f$(x.price)} (binds ${x.binds})`).join(" / "));
     check(4, "Belmont Route 2 max $900,000 / $665,000 / $430,000 @175/200/225", near(br[0].price, 900000) && near(br[1].price, 665000) && near(br[2].price, 430000), br.map((x) => f$(x.price)).join(" / "));

@@ -11,11 +11,11 @@ const C = CFG.construction_loan, F = CFG.refi, ST = CFG.stacked;
 export const finFactor = C.origination + C.rate * (C.build_months / 12) * C.avg_drawn;   // origination + interest reserve, per $ of loan
 export const k = (() => { const r = F.perm_rate / 12, n = F.amort_years * 12; return 12 * r / (1 - Math.pow(1 + r, -n)); })();
 
-export function noi({ units, mkt, aff }) {
+export function noi({ units, mkt, aff, fheps: fhepsOn = true }) {
   const v = 1 - CFG.vacancy;
   const baseIncome = mkt * 12;
   const stackRent = (ST.affordable_share * aff + (1 - ST.affordable_share) * mkt) * 12;
-  const rubs = ST.rubs_per_unit_year * units, fheps = ST.cityfheps_bump_month * 12 * ST.cityfheps_share * units;
+  const rubs = ST.rubs_per_unit_year * units, fheps = fhepsOn ? ST.cityfheps_bump_month * 12 * ST.cityfheps_share * units : 0;
   const egiBase = baseIncome * v, egiStacked = (stackRent + rubs + fheps) * v;
   const base = egiBase - units * (CFG.opex_per_unit + CFG.taxes_per_unit_base);
   const stacked = egiStacked - units * (CFG.opex_per_unit + CFG.taxes_per_unit_stacked);

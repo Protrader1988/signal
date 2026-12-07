@@ -66,9 +66,24 @@
   "base_note": "base case: every unit at the market leg (briefs: the named voucher payment standard), 5% vacancy, opex $6,500/unit, taxes $2,400/unit; sizes the construction loan cap (70% of base value)",
   "build_floor_psf": 200,
   "brief_rent_case": {
-    "administrator": "",
-    "affordable_table": "",
-    "affordable_ami_band": "",
-    "note": "Default rent case for briefs when deal_inputs.csv does not name one. Blank = not set: the economics read MISSING until Muse names the administrator (CityFHEPS / NYCHA / HPD) and the program table and AMI band for the stacked affordable leg."
+    "administrator": "HPD",
+    "affordable_table": "HOME-LIHTC 2026",
+    "affordable_ami_band": "60%",
+    "cityfheps_bump": false,
+    "default_mix": [
+      [
+        "0BR",
+        0.2
+      ],
+      [
+        "1BR",
+        0.5
+      ],
+      [
+        "2BR",
+        0.3
+      ]
+    ],
+    "note": "Approved by Nikko 2026-12-06 (Muse): market leg = HPD Section 8 at the lot's exact ZIP (EPS row when listed, Metro Area base otherwise); stacked 25% affordable leg = HPD HOME/LIHTC 60% AMI by bedroom; CityFHEPS +$300 OFF in briefs (double-counts once the market leg is a payment standard; calibration only); default mix = Level 2 test-fit mix (20% studio, 50% 1BR, 30% 2BR) on the legal-max unit count, largest-remainder rounding, until deal_inputs.csv states a mix. A deal_inputs.csv row overrides any of these per deal."
   }
 }
