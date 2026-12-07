@@ -34,12 +34,17 @@ export function proforma(d) {
   let uses = S / (1 - C.max_ltc_of_total_uses * finFactor), loan = C.max_ltc_of_total_uses * uses, binding = "85% of total uses";
   if (loan > ltvCap) { loan = ltvCap; uses = S + finFactor * loan; binding = "70% of base value"; }
   const financing = uses - S;
-  const refi = F.ltv_of_stacked_value * N.valueStacked;
-  const cashIn = uses - loan, cashOutAtRefi = refi - loan, trapped = uses - refi;          // recycle clears when trapped <= 0
+  // Bank rule (Muse 2026-12-06, approved): the refinance is the LESSER of 70% of stacked value and the 1.20x DSCR perm
+  // (6.75% / 30 yr). d.refiSizing = "ltv" reproduces the Dec 4 benchmark convention (70% of stacked value only) for calibration.
   const kk = d.stress?.perm_rate != null ? kAt(d.stress.perm_rate) : k;
-  const dscrLoan = N.stacked / F.dscr / kk, perm = Math.min(refi, dscrLoan);
+  const ltvRefi = F.ltv_of_stacked_value * N.valueStacked, dscrLoan = N.stacked / F.dscr / kk;
+  const lesser = (d.refiSizing || CFG.refi.sizing || "lesser") === "lesser";
+  const refi = lesser ? Math.min(ltvRefi, dscrLoan) : ltvRefi;
+  const refiBinding = !lesser ? "70% of stacked value (calibration convention)" : dscrLoan < ltvRefi ? "1.20x DSCR" : "70% of stacked value";
+  const cashIn = uses - loan, cashOutAtRefi = refi - loan, trapped = uses - refi;          // recycle clears when trapped <= 0
+  const perm = Math.min(ltvRefi, dscrLoan);
   const cf = N.stacked - perm * kk;
-  return { ...N, hard, hardCost, soft, carry, closing, extra, financing, uses, loan, binding, refi, cashIn, cashOutAtRefi, trapped,
+  return { ...N, hard, hardCost, soft, carry, closing, extra, financing, uses, loan, binding, refi, ltvRefi, dscrLoan, refiBinding, cashIn, cashOutAtRefi, trapped,
     yieldOnCost: N.stacked / uses, perm, permBinding: perm === refi ? "70% of stacked value" : "1.20x DSCR", cashFlow: cf,
     trappedAtPerm: uses - perm,                                   // DSCR-sized check: trapped against the perm loan actually sized
     cashOnCash: trapped > 0 ? cf / trapped : Infinity, verdict: trapped <= 0 ? "full recycle" : cashOutAtRefi > 0 ? "partial" : "trapped" };

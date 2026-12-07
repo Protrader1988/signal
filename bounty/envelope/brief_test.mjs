@@ -32,7 +32,8 @@ const has = (b, re) => re.test(b.md);
 //    CD market rents and the $1,600 affordable figure; these validate mechanics only and never feed a brief. Tolerance ±$8,100.
 { const cal = parseCSV(fs.readFileSync(path.join(HERE, "..", "inbox", "deal_inputs.csv"), "utf8")).filter((r) => r.case === "calibration");
   const TOL = 8100, near = (a, b) => a != null && Math.abs(a - b) <= TOL, f$ = (x) => x == null ? "none" : "$" + Math.round(x).toLocaleString();
-  const D = (r) => ({ bsf: +r.bsf, units: +r.units, mkt: +r.market_rent_calibration * +r.units, aff: CFG.stacked.affordable_rent_calibration * +r.units, price: +r.price });
+  // refiSizing "ltv": the Dec 4 benchmarks were produced with the refi at 70% of stacked value; briefs run the bank rule (lesser of 70% and DSCR)
+  const D = (r) => ({ bsf: +r.bsf, units: +r.units, mkt: +r.market_rent_calibration * +r.units, aff: CFG.stacked.affordable_rent_calibration * +r.units, price: +r.price, refiSizing: "ltv" });
   const get = (re) => cal.find((r) => re.test(r.address));
   const P = get(/2411 POPLAR/i), B = get(/2304 BELMONT/i), Mo = get(/1505 MORRIS/i);
   if (!P || !B || !Mo) check(4, "calibration rows present (Poplar, Belmont, Morris)", false, "deal_inputs.csv is missing a calibration row");

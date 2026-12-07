@@ -24,7 +24,9 @@
     "ltv_of_stacked_value": 0.7,
     "perm_rate": 0.0675,
     "amort_years": 30,
-    "dscr": 1.2
+    "dscr": 1.2,
+    "sizing": "lesser",
+    "sizing_note": "Bank rule (Muse 2026-12-06, approved by Nikko): refinance = lesser of 70% of stacked value and the 1.20x DSCR perm at 6.75% / 30 yr; both printed, binding test named. Calibration runs with refiSizing 'ltv', the convention the Dec 4 benchmarks were produced under."
   },
   "route2": {
     "max_equity_pct_of_uses": 0.3,
