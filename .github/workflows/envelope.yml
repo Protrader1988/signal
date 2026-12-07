@@ -85,7 +85,7 @@ jobs:
           git stash -u -q 2>/dev/null || true      # any other file a test rewrote is not ours to push
           ok=0
           for i in 1 2 3; do
-            if git pull --rebase origin main && git push; then ok=1; break; fi
+            if git pull --rebase -X theirs origin main && git push; then ok=1; break; fi   # generated output: this run's fresh files win
             git rebase --abort 2>/dev/null || true
             sleep 5
           done
