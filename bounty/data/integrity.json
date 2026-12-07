@@ -1,9 +1,10 @@
 {
- "generated_utc": "2026-12-07T01:27:48Z",
+ "generated_utc": "2026-12-07T01:43:16Z",
  "verdict": "CONFLICTS",
- "count": 15,
+ "count": 16,
  "acris_good_through": "2026-10-31",
  "by_check": {
+  "schema": 1,
   "duplicate": 2,
   "status": 1,
   "sale-price": 8,
@@ -11,6 +12,15 @@
   "board": 3
  },
  "conflicts": [
+  {
+   "check": "schema",
+   "file": "market.csv",
+   "row": 42,
+   "bbl": "",
+   "address": "",
+   "detail": "blank line at line 42",
+   "fix": "delete the blank line"
+  },
   {
    "check": "duplicate",
    "file": "zoning.csv",

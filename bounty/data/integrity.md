@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-07T01:27:48Z
+# BOUNTY integrity — 2026-12-07T01:43:16Z
 
-**CONFLICTS**: 15 named conflicts
+**CONFLICTS**: 16 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17:30:46Z.
 
 ## board (3)
@@ -24,6 +24,9 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-06T17
 - **comps.csv** line 20 · 2923 Bruckner Boulevard · BBL 2053090047: sale 2026-11-23 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+
+## schema (1)
+- **market.csv** line 42: blank line at line 42 → delete the blank line
 
 ## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
