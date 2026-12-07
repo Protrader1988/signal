@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T14:12:09Z · finished 2026-12-07T14:12:41Z · code 54a4aa4 + uncommitted engine changes
+Started 2026-12-07T14:14:38Z · finished 2026-12-07T14:14:56Z · code 7fec44f
 
-coverage table: 50 programs (10 PRICED, 14 STRUCTURE-ONLY, 19 FLAGGED, 7 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 50 programs (10 PRICED, 14 STRUCTURE-ONLY, 19 FLAGGED, 7 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -15,7 +15,7 @@ Inputs (sha256, first 12):
 - bounty/engine/subsidy_params.json 1bc17aeb2b1f
 - bounty/snapshot/manifest.json efe49b7902ec
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 14:12 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 14:14 UTC
 
 ```
 == brief_test.mjs
