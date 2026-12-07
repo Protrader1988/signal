@@ -355,7 +355,7 @@ export function brief(bbls) {
       ...(() => { const R = subsidyRoute({ bsfStd: std.governing, bsfAff: aff.governing, mixStd: mix, mktBR, price: land,
           inMIH: lots.some((l) => l.mih.inMIH), mihOptions: [...new Set(lots.flatMap((l) => String(l.mih.options || "").split(/,\s*/).filter(Boolean)))] });
         subsidyR = R; Object.assign(row, { subsidy_verdict: R.verdict.split(":")[0], subsidy_best: R.best ? R.best.name : "", subsidy_best_be: R.best?.be == null ? "" : +R.best.be.toFixed(2) });
-        const I = inventoryLines({ units, unitsAff: Math.floor(aff.governing / 680), inMIH: lots.some((l) => l.mih.inMIH), landmark: P.some((p) => p.Landmark || p.HistDist), conversion: false, D });
+        const I = inventoryLines({ dec: decHits == null ? null : decHits.map(decTxt), decDate: String(M.dec_remediation?.extracted_utc || "").slice(0, 10), units, unitsAff: Math.floor(aff.governing / 680), inMIH: lots.some((l) => l.mih.inMIH), landmark: P.some((p) => p.Landmark || p.HistDist), conversion: false, D });
         Object.assign(row, { fha_beats_bank_trapped_at_rate: I.fha.rate == null ? "" : +(I.fha.rate * 100).toFixed(2), fha_beats_bank_cashin_at_rate: I.fha.cashInRate == null ? "" : +(I.fha.cashInRate * 100).toFixed(2) });
         const qctdda = QD ? (bbls.map((k) => QD.get(k)).find(Boolean) || null) : null;
         const U = updateLines({ qctdda, price: land, mixAff: scaleMix(mix, Math.floor(aff.governing / 680)), bsfAff: aff.governing, bsfStd: std.governing, unitsStd: units }, R);
