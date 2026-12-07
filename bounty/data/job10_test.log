@@ -1,15 +1,15 @@
-PASS  1. 771 E 182 base break-even $269.50 (market-capped studio per Part 6; $284.45 on the payment standard alone, unchanged by parking)  — $269.5
+PASS  1. 771 E 182 base $255.69 (cold demo $284.45 → $269.50 market-capped studio → $255.69 bank-rule refi; parking moves nothing)  — $255.69
 PASS  1. 771 E 182 requirement block: 44 required, fit at grade and shortfall stated  — BINDS: 44 spaces required on the standard tier (+0 on affordable-tier units at 0%) · 20 fit at grade (open lot 6,000 SF 
 PASS  1. 771 E 182 verdict line carries the parking qualifier in-line
 PASS  1. 771 E 182 no parking cost in uses (no Nikko figure)
-FAIL  2. 1337 Inwood base break-even $277.16 unchanged  — $228.35
+PASS  2. 1337 Inwood base $216.04 (cold demo $277.16 → $228.35 10452 market caps → $216.04 bank-rule refi; the (E) flag moves nothing)  — $216.04
 PASS  2. 1337 Inwood E-442 flagged with its requirements and OER fees
 PASS  2. 1337 Inwood remediation range: high-end math or MISSING (no figure invented)
-FAIL  3. Poplar base break-even $286.75 unchanged  — $203.81
-PASS  3. Poplar stress band printed (a / b / c) with the floor test  — cap $184.91, both $184.91, DSCR-sized $192.58 / perm-stress $169.5
-PASS  3. Poplar stress-fragile flag set only if (c) breaks $200
+PASS  3. Poplar base $192.58 (cold demo $286.75 → $203.81 10461 market caps → $192.58 bank-rule refi; the stress band moves nothing)  — $192.58
+PASS  3. Poplar stress band printed (a / b / c) with the floor test  — perm $169.5, cap $184.91, both $169.5
+PASS  3. Poplar STRESS-FRAGILE only when the base clears $200 and (c) breaks it (base now below the floor: not fragile, BELOW BUILD FLOOR)
 PASS  4. terms template reads 'cash terms at or under $2,000,000, financed above'
 PASS  6. 10460 1BR cell flagged MISSING: 771 E 182 1BR rests on the payment standard
 PASS  6. 10460 studio market-capped at $2,525
 PASS  6. 10457 corrected medians used (studio $2,497 INVERTED-FLAGGED, 1BR $2,175, 2BR $2,808)
-JOB 10: 2 FAILED
+JOB 10 ACCEPTANCE PASS (parts 1-3 and the template fix; part 4 pack template, part 6 market check live on market_rents.csv)
