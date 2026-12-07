@@ -1,30 +1,29 @@
 MapPLUTO live version 26v3; snapshot 26v3
-datasets this run: ['acris', 'dec_remediation']
-FAILED acris: https://data.cityofnewyork.us/resource/636b-3b5g.json?%24where=document_id+in%28%272026091600317001%27%2C%272026091600317003%27%2C%272026091600317005%27%2C%2720 failed after 6 tries: HTTP Error 503: Service Unavailable  (previous good file kept; extracted 2026-12-06T17:07:21Z)
-  acris: 3500s
-dec_remediation: 9276 Bronx rows, 4329 resolved to a BBL
-  dec_remediation: 5s
+datasets this run: ['acris', 'dec_spills']
+acris: 1145 board BBLs, 22350 legals, 20120 documents, 52838 parties, good through 2026-10-31
+  acris: 3403s
+dec_spills: 15199 Bronx rows, 5605 resolved to a BBL
+  dec_spills: 9s
 
 SNAPSHOT STATUS
-  acris              FAILED  extracted 2026-12-06 (0d)  rows -  release: -
-  acris_legals       OK      extracted 2026-12-06 (0d)  rows 8042  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
-  acris_master       OK      extracted 2026-12-06 (0d)  rows 7542  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
-  acris_parties      OK      extracted 2026-12-06 (0d)  rows 19356  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
-  context            OK      extracted 2026-12-06 (0d)  rows 89169  release: derived
-  dcm_streets        OK      extracted 2026-12-06 (0d)  rows 4803  release: service data last edited 2025-12-01
-  dcp_layers         OK      extracted 2026-12-06 (0d)  rows -  release: -
+  acris              OK      extracted 2026-12-07 (0d)  rows -  release: -
+  acris_legals       OK      extracted 2026-12-07 (0d)  rows 22350  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris_master       OK      extracted 2026-12-07 (0d)  rows 20120  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris_parties      OK      extracted 2026-12-07 (0d)  rows 52838  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  context            OK      extracted 2026-12-06 (1d)  rows 89169  release: derived
+  dcm_streets        OK      extracted 2026-12-06 (1d)  rows 4803  release: service data last edited 2025-12-01
+  dcp_layers         OK      extracted 2026-12-06 (1d)  rows -  release: -
   dec_remediation    OK      extracted 2026-12-07 (0d)  rows 9276  release: updated 2026-12-06
-  dob                OK      extracted 2026-12-06 (0d)  rows 149860  release: BIS updated 2026-12-06; DOB NOW updated 2026-12-05
-  dof                OK      extracted 2026-12-06 (0d)  rows 218844  release: roll 2027; updated 2026-09-14
-  e_designations     OK      extracted 2026-12-06 (0d)  rows 1665  release: service current at extraction
-  fema               OK      extracted 2026-12-06 (0d)  rows -  release: -
-  fema_panels        OK      extracted 2026-12-06 (0d)  rows 52  release: effective 2007-09-05 to 2019-08-28
-  fema_zones         OK      extracted 2026-12-06 (0d)  rows 799  release: DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28
-  lot_geom           OK      extracted 2026-12-06 (0d)  rows 89169  release: 26v3
-  mih_areas          OK      extracted 2026-12-06 (0d)  rows 55  release: service data last edited 2026-11-23
-  pluto              OK      extracted 2026-12-06 (0d)  rows 89169  release: 26v3
-  special_districts  OK      extracted 2026-12-06 (0d)  rows 80  release: service data last edited 2026-11-23
-  zoning_districts   OK      extracted 2026-12-06 (0d)  rows 1053  release: service data last edited 2022-12-14
-  ztld               OK      extracted 2026-12-06 (0d)  rows 89301  release: 2026-11-05
-
-FAILED: acris
+  dec_spills         OK      extracted 2026-12-07 (0d)  rows 15199  release: updated 2026-12-07
+  dob                OK      extracted 2026-12-06 (1d)  rows 149860  release: BIS updated 2026-12-06; DOB NOW updated 2026-12-05
+  dof                OK      extracted 2026-12-06 (1d)  rows 218844  release: roll 2027; updated 2026-09-14
+  e_designations     OK      extracted 2026-12-06 (1d)  rows 1665  release: service current at extraction
+  fema               OK      extracted 2026-12-06 (1d)  rows -  release: -
+  fema_panels        OK      extracted 2026-12-06 (1d)  rows 52  release: effective 2007-09-05 to 2019-08-28
+  fema_zones         OK      extracted 2026-12-06 (1d)  rows 799  release: DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28
+  lot_geom           OK      extracted 2026-12-06 (1d)  rows 89169  release: 26v3
+  mih_areas          OK      extracted 2026-12-06 (1d)  rows 55  release: service data last edited 2026-11-23
+  pluto              OK      extracted 2026-12-06 (1d)  rows 89169  release: 26v3
+  special_districts  OK      extracted 2026-12-06 (1d)  rows 80  release: service data last edited 2026-11-23
+  zoning_districts   OK      extracted 2026-12-06 (1d)  rows 1053  release: service data last edited 2022-12-14
+  ztld               OK      extracted 2026-12-06 (1d)  rows 89301  release: 2026-11-05
