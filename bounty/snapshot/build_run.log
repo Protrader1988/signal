@@ -1,9 +1,7 @@
 MapPLUTO live version 26v3; snapshot 26v3
-datasets this run: ['acris', 'dec_spills']
-acris: 1145 board BBLs, 22350 legals, 20120 documents, 52838 parties, good through 2026-10-31
-  acris: 3403s
-dec_spills: 15199 Bronx rows, 5605 resolved to a BBL
-  dec_spills: 9s
+datasets this run: ['hud_qct_dda']
+hud_qct_dda: 222 Bronx QCTs, 22 DDA ZCTAs in the Bronx extent, 43260 QCT lots, 19280 DDA lots
+  hud_qct_dda: 4s
 
 SNAPSHOT STATUS
   acris              OK      extracted 2026-12-07 (0d)  rows -  release: -
@@ -21,6 +19,7 @@ SNAPSHOT STATUS
   fema               OK      extracted 2026-12-06 (1d)  rows -  release: -
   fema_panels        OK      extracted 2026-12-06 (1d)  rows 52  release: effective 2007-09-05 to 2019-08-28
   fema_zones         OK      extracted 2026-12-06 (1d)  rows 799  release: DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28
+  hud_qct_dda        OK      extracted 2026-12-07 (0d)  rows 89169  release: 2026 designations, effective 2026-01-01 (FR 2025-09-30)
   lot_geom           OK      extracted 2026-12-06 (1d)  rows 89169  release: 26v3
   mih_areas          OK      extracted 2026-12-06 (1d)  rows 55  release: service data last edited 2026-11-23
   pluto              OK      extracted 2026-12-06 (1d)  rows 89169  release: 26v3

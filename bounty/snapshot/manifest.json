@@ -178,6 +178,20 @@
       "source": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28",
       "status": "OK"
     },
+    "hud_qct_dda": {
+      "bytes": 233158,
+      "dataset": "HUD 2026 Qualified Census Tracts and Small Difficult Development Areas (Bronx lots)",
+      "dda_zctas": 22,
+      "extracted_utc": "2026-12-07T20:32:31Z",
+      "file": "bounty/snapshot/bx/hud_qct_dda.csv.gz",
+      "publisher": "HUD PD&R",
+      "publisher_release": "2026 designations, effective 2026-01-01 (FR 2025-09-30)",
+      "qct_tracts": 222,
+      "rows": 89169,
+      "sha256": "e61a16034ac82b1df55f56ab9e52fbb1631e3d7cddb5611cff6c8c21645cdc13",
+      "source": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0 ; https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Difficult_Development_Areas_2026/FeatureServer/0",
+      "status": "OK"
+    },
     "lot_geom": {
       "bytes": 2661686,
       "dataset": "MapPLUTO lot polygons (Bronx), WGS84, 6 decimals",
@@ -256,5 +270,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-07T17:54:34Z"
+  "updated_utc": "2026-12-07T20:32:31Z"
 }
