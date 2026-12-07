@@ -78,9 +78,10 @@ jobs:
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
-          git add bounty/inbox/zoning.csv bounty/inbox/listings.csv bounty/data/envelope_run.log bounty/data/intake_run.log bounty/data/finder_candidates.csv bounty/data/finder.md bounty/data/finder_test.log bounty/data/briefs bounty/data/briefs_test.log bounty/data/job10_test.log bounty/data/job9_test.log bounty/data/acceptance_run.md bounty/data/diligence bounty/data/diligence_run.log 2>/dev/null || true
+          git add bounty/inbox/zoning.csv bounty/inbox/listings.csv bounty/data/envelope_run.log bounty/data/intake_run.log bounty/data/finder_candidates.csv bounty/data/finder.md bounty/data/finder_test.log bounty/data/briefs bounty/data/briefs_test.log bounty/data/job10_test.log bounty/data/job9_test.log bounty/data/acceptance_run.md bounty/data/watcher_test.md bounty/data/diligence bounty/data/diligence_run.log 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "bounty: envelope write-back, listing intake, finder [skip ci]"
+          git stash -u -q 2>/dev/null || true      # any other file a test rewrote is not ours to push
           ok=0
           for i in 1 2 3; do
             if git pull --rebase origin main && git push; then ok=1; break; fi
