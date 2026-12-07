@@ -20,7 +20,7 @@ const ROOT = path.join(HERE, "..");
 const OUT = path.join(ROOT, "data", "briefs");
 import { CFG, proforma, recycleBreakeven, valueBreakeven, priceAtRecycle, route2Max } from "./proforma.mjs";
 import { voucher, amiRent, parseMix, ADMINS } from "./rents.mjs";
-import { subsidyRoute, subsidyLines, inventoryLines, updateLines, scaleMix } from "./subsidy.mjs";
+import { subsidyRoute, subsidyLines, inventoryLines, updateLines, scaleMix, datedSheetLines } from "./subsidy.mjs";
 const COST = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "cost_params.json"), "utf8"));
 export { CFG, proforma, recycleBreakeven, route2Max };
 export const _data = () => ({ S, M, parties, docsByBBL, status, EDES, inbox });
@@ -345,9 +345,10 @@ export function brief(bbls) {
         const I = inventoryLines({ units, unitsAff: Math.floor(aff.governing / 680), inMIH: lots.some((l) => l.mih.inMIH), landmark: P.some((p) => p.Landmark || p.HistDist), conversion: false, D });
         Object.assign(row, { fha_beats_bank_trapped_at_rate: I.fha.rate == null ? "" : +(I.fha.rate * 100).toFixed(2), fha_beats_bank_cashin_at_rate: I.fha.cashInRate == null ? "" : +(I.fha.cashInRate * 100).toFixed(2) });
         const U = updateLines({ price: land, mixAff: scaleMix(mix, Math.floor(aff.governing / 680)), bsfAff: aff.governing, bsfStd: std.governing, unitsStd: units }, R);
+        const DS = datedSheetLines({ price: land, mixAff: scaleMix(mix, Math.floor(aff.governing / 680)), mixStd: scaleMix(mix, units), bsfAff: aff.governing, bsfStd: std.governing }, R);
         const hafBest = R.stacks.filter((s) => s.haf && s.haf.be != null).sort((a, b) => b.haf.be - a.haf.be)[0];
-        Object.assign(row, { haf_best: hafBest ? hafBest.name : "", haf_best_be: hafBest ? +hafBest.haf.be.toFixed(2) : "", nine_be: R.nine?.be == null ? "" : +R.nine.be.toFixed(2), nine_be_ahp: R.nine?.beA == null ? "" : +R.nine.beA.toFixed(2), nine_need_200: R.nine ? Math.round(R.nine.need) : "", nine_capacity_200: R.nine ? Math.round(R.nine.cap) : "", four_be: R.four?.be == null ? "" : +R.four.be.toFixed(2), four_be_5875: R.four?.beLo == null ? "" : +R.four.beLo.toFixed(2), four_beats_best: R.four ? (R.four.small ? "UNDER_50_UNITS" : (R.four.beats ? "Y" : "N") + (R.four.elig === "case-by-case" ? "_CASE_BY_CASE" : "")) : "", four_gap_200: R.four ? Math.round(R.four.gap) : "" });
-        return [...subsidyLines(R), ...I.lines, "JOB 11 UPDATE (Muse sweep 2026-12-06)", ...U]; })(),
+        Object.assign(row, { haf_best: hafBest ? hafBest.name : "", haf_best_be: hafBest ? +hafBest.haf.be.toFixed(2) : "", nine_be: R.nine?.be == null ? "" : +R.nine.be.toFixed(2), nine_be_ahp: R.nine?.beA == null ? "" : +R.nine.beA.toFixed(2), nine_need_200: R.nine ? Math.round(R.nine.need) : "", nine_capacity_200: R.nine ? Math.round(R.nine.cap) : "", four_be: R.four?.be == null ? "" : +R.four.be.toFixed(2), four_be_5875: R.four?.beLo == null ? "" : +R.four.beLo.toFixed(2), four_beats_best: R.four ? (R.four.small ? "UNDER_50_UNITS" : (R.four.beats ? "Y" : "N") + (R.four.elig === "case-by-case" ? "_CASE_BY_CASE" : "")) : "", four_gap_200: R.four ? Math.round(R.four.gap) : "", ella_be: R.dated?.ella?.be == null ? "" : +R.dated.ella.be.toFixed(2), mm_be: R.dated?.mm?.be == null ? "" : +R.dated.mm.be.toFixed(2), mm_tier: R.dated?.mm?.tier ?? "", ncp_cash_in_200: R.dated?.ncp ? Math.round(R.dated.ncp.cashIn) : "" });
+        return [...subsidyLines(R), ...I.lines, "JOB 11 UPDATE (Muse sweep 2026-12-06)", ...U, "DATED-SHEET SCENARIOS (latest-published-sheet rule, 2026-12-07)", ...DS]; })(),
       `FINANCING: max viable price ${r2.map(([h, x]) => `${x.price == null ? "none" : $(x.price)} at ${$(h)}/SF (binds: ${x.binds})`).join("; ")} → ${r2.some(([, x]) => x.price != null && x.price >= land) ? "carries at the current price basis" : "does not carry at the current price basis"}`,
       `FINANCING at perm +100bps: ${r2s.map(([h, x]) => `${x.price == null ? "none" : $(x.price)} at ${$(h)}/SF (binds: ${x.binds})`).join("; ")}`,
       `RECYCLE: ${below ? "recycle does not clear at any buildable cost" : `clears up to ${$(rbe, 2)}/SF (no unit-count floor when the recycle test passes)`}${stressFragile ? " · STRESS-FRAGILE: the combined stress breaks the $" + CFG.build_floor_psf + " floor" : ""}${qual().length ? ` · ${qual().join("; ")}` : ""}`,

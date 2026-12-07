@@ -23,6 +23,10 @@ check(5, "NCF grid not priced until Table 2 columns are verified; 2027 HCR dates
 { const dir = new URL("../data/briefs/", import.meta.url), B = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => fs.readFileSync(new URL(f, dir), "utf8"));
   const L4 = B.flatMap((b) => b.split("\n").filter((l) => l.includes("4% LIHTC + HDC BOND SCENARIO (")));
   check("5c", "every brief that prices the 4% route prints the HDC bond vintage next to the rate", L4.length > 0 && L4.every((l) => /6\.100%, 30-yr amortization per the Jan 2025 HDC NC term sheet, 1\.15x DSCR \(HDC rate vintage: 2026 Series G\/H OS dated June 11, 2026/.test(l)), `${L4.length} lines`); }
+{ const dir = new URL("../data/briefs/", import.meta.url), B = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => fs.readFileSync(new URL(f, dir), "utf8"));
+  const DL = B.flatMap((b) => b.split("\n").filter((l) => /(ELLA|MIX & MATCH|NCP) DATED-SHEET SCENARIO \(/.test(l)));
+  check("5d", "every priced dated-sheet stack prints its sheet date and the confirm-availability label", DL.length > 0 && DL.every((l) => /published sheet dated (3\.10\.2020|06\/21\/2016); not on the agency's current index: confirm availability before relying/.test(l)), `${DL.length} lines`);
+  check("5e", "dated-sheet terms are the agency's own: ELLA $122,500/unit, Mix & Match 27% tier $192,500, NCP $100,000/unit at a 30-unit cap (HPD page supersedes the sheet's 45)", SP.dated_sheets.ella_hpd.subsidy_per_unit["100% LIHTC"] === 122500 && SP.dated_sheets.mix_match_hpd.subsidy_by_tier["27"] === 192500 && SP.dated_sheets.ncp_hpd.subsidy_per_unit === 100000 && SP.dated_sheets.ncp_hpd.max_units === 30); }
 check("5b", "HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage", SP.nys_home.per_unit_cap["0BR"] === 187658 && SP.nys_home.per_unit_cap["3BR"] === 338419 && /2025 limits/.test(SP.nys_home.per_unit_cap.vintage));
 for (const [k, haf] of [["2030150019", true], ["2026000096+2026000099+2026000100", true], ["2025260048", false], ["2040620023", false], ["2031120018", true]]) {
   const b = brief(k.split("+")), md = b.md;

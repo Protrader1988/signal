@@ -291,12 +291,12 @@
    "id": "lihtc4",
    "family": "C",
    "name": "4% LIHTC + tax-exempt bonds",
-   "status": "MISSING",
+   "status": "PRICED",
    "lane": "B2 / JOHN",
    "source": "IRC §42; P.L. 119-21",
-   "read": "2026-12-06",
+   "read": "2026-12-07",
    "params": {},
-   "reason": "equity price now sourced (NATIONAL $0.82), but HDC / HFA bond rates are set at each bond sale and are not published: does not price",
+   "reason": "scenario on HDC 2026 Series G/H sale rates (OS June 11, 2026) and the HDC NC term sheet (Jan 2025); NATIONAL $0.82 equity",
    "applies": {}
   },
   {
@@ -415,27 +415,27 @@
    "id": "ella",
    "family": "D",
    "name": "ELLA (HDC bonds + HPD subsidy)",
-   "status": "STRUCTURE-ONLY",
+   "status": "PRICED",
    "lane": "B2",
-   "source": "HPD / HDC: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-   "read": "2026-12-06",
+   "source": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/ella-term-sheet-hpd.pdf",
+   "read": "2026-12-07",
    "params": {
     "hpd_subsidy_per_unit": {
      "100% LIHTC": 122500,
      "80% LIHTC": 137500
     }
    },
-   "reason": "not a current standalone program: survives as an affordability option inside NCF and a project type inside HDC NC (Nov 2024); never stacked with NCF",
+   "reason": "DATED-SHEET scenario: HPD ELLA sheet 3.10.2020 ($122,500/unit at 100% LIHTC); confirm availability before relying; open question: NCF (July 2025) Table 2 names 'ELLA Options' with its own subsidy, which may supersede the 2020 sheet",
    "applies": {}
   },
   {
    "id": "mixmatch",
    "family": "D",
    "name": "Mix & Match (mixed income)",
-   "status": "STRUCTURE-ONLY",
+   "status": "PRICED",
    "lane": "B2 mixed income",
-   "source": "HPD / HDC: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-   "read": "2026-12-06",
+   "source": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/mixed-income-mix-match-term-sheet.pdf",
+   "read": "2026-12-07",
    "params": {
     "subsidy_per_unit_by_tier": {
      "27%": 192500,
@@ -453,7 +453,7 @@
     "ltc_max": 0.9,
     "loan": "AFR, up to 1% paid + 0.25% servicing, 30-yr balloon"
    },
-   "reason": "not a current standalone program: runs through NCF's Mixed Income option and HDC NC's Mixed Income type",
+   "reason": "DATED-SHEET scenario: HPD Mix & Match sheet 3.10.2020 (per-tier subsidy table), priced beside NCF; open question: NCF (July 2025) Table 2 carries its own 'Mixed Income Option', which may supersede it; confirm availability before relying",
    "applies": {}
   },
   {
@@ -484,15 +484,15 @@
    "id": "hdc_nc",
    "family": "D",
    "name": "HDC New Construction second mortgage",
-   "status": "MISSING",
+   "status": "PRICED",
    "lane": "HDC bond lane",
    "source": "HDC: https://home4.nyc.gov/assets/hpd/downloads/pdfs/services/hdc-nc-term-sheet.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-   "read": "2026-12-06",
+   "read": "2026-12-07",
    "params": {
     "second_mortgage_per_unit_max": 65000,
     "project_max": 20000000
    },
-   "reason": "Nov 2024 unified sheet: 100+ units, second mortgage up to $65,000/unit capped at $20,000,000/project; first-mortgage bond rate set at each sale: MISSING",
+   "reason": "Jan 2025 sheet: 100+ units (50-99 case-by-case), first at bond rate (latest sale: June 11, 2026, Bronx 5.875%-6.100%), 30/30, 1.15x overall; second $65,000/unit to $20M at 1%",
    "applies": {}
   },
   {
@@ -526,12 +526,12 @@
    "id": "ncp",
    "family": "E",
    "name": "HPD Neighborhood Construction Program (NCP)",
-   "status": "STRUCTURE-ONLY",
-   "lane": "small infill (<=45 units)",
-   "source": "HPD: https://www.nyc.gov/site/hpd/services-and-information/neighborhood-construction-program.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-   "read": "2026-12-06",
+   "status": "PRICED",
+   "lane": "small infill (<=30 units per HPD NCP page; sheet says 45)",
+   "source": "HPD: https://www.nyc.gov/assets/hpd/downloads/pdfs/services/ncp-termsheet.pdf (sheet updated 06/21/2016); program page https://www.nyc.gov/site/hpd/services-and-information/neighborhood-construction-program-ncp.page",
+   "read": "2026-12-07",
    "params": {
-    "max_units": 45,
+    "max_units": 30,
     "subsidy_per_du_max": 100000,
     "loan": "1% + 0.25% servicing during construction, 30-yr, balloon allowed up to 100%",
     "lihtc": "not required",
@@ -540,7 +540,7 @@
     "ltc_max": 0.9,
     "max_ami": 165
    },
-   "reason": "2016 sheet; program page now says up to 30 units (sheet says 45); no mandated mix; not on HPD's current index: dormant, does not price until HPD confirms",
+   "reason": "DATED-SHEET scenario: HPD NCP sheet 06/21/2016 ($100,000/unit at 1%), 30-unit cap per HPD's NCP page; confirm availability before relying",
    "applies": {}
   },
   {
@@ -552,7 +552,7 @@
    "source": "HPD NCF (July 2025) and NCP (2016) sheets",
    "read": "2026-12-07",
    "params": {},
-   "reason": "never stacked together: NCP is the <=45-unit infill program, NCF the 100%-affordable LIHTC program (4% at 120+ units, 9% under 120); a deal takes one HPD capital source",
+   "reason": "never stacked together: NCP is the <=30-unit infill program, NCF the 100%-affordable LIHTC program (4% at 120+ units, 9% under 120); a deal takes one HPD capital source",
    "applies": {}
   },
   {
@@ -1052,5 +1052,81 @@
  "ella_2019_page": {
   "note": "SHNNY funding guide, updated 08/29/2019: 100-unit minimum, $65,000/unit ($55,000 with rental subsidy), $15M cap; superseded by the Jan 2025 HDC NC sheet ($20M)",
   "source": "https://shnny.org/fundingguide/extremely-low-and-low-income-affordability-ella1/"
+ },
+ "dated_sheets": {
+  "rule": "Nikko 2026-12-07: terms = the latest term sheet the agency itself publishes on its official site, whatever its date, unless a newer published source supersedes it or the agency states the program is closed. Absence from an index page earns an availability label, not exclusion.",
+  "label": "terms per {agency}'s published sheet dated {date}; not on the agency's current index: confirm availability before relying",
+  "ella_hpd": {
+   "date": "3.10.2020",
+   "agency": "HPD",
+   "url": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/ella-term-sheet-hpd.pdf",
+   "subsidy_per_unit": {
+    "100% LIHTC": 122500,
+    "80% LIHTC": 137500
+   },
+   "rate": "AFR + 0.25% servicing in construction; paid up to 1% (perm, inclusive)",
+   "paid_rate": 0.01,
+   "min_low_income_share": 0.8,
+   "homeless_min": 0.15,
+   "eli_vli_min": 0.5,
+   "eli_min": 0.25,
+   "dscr_all": 1.15,
+   "ltc_max": 0.9,
+   "lihtc": "4% (HDC/HFA bonds) or 9%",
+   "combination_bar": "none stated"
+  },
+  "mix_match_hpd": {
+   "date": "3.10.2020",
+   "agency": "HPD",
+   "url": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/mixed-income-mix-match-term-sheet.pdf",
+   "subsidy_by_tier": {
+    "27": 192500,
+    "37": 165000,
+    "47": 137500,
+    "57": 107500,
+    "67": 72500,
+    "77": 45000,
+    "90": 137500,
+    "100": 105000,
+    "110": 70000,
+    "120": 37500,
+    "130": 0,
+    "OurSpace": 220000
+   },
+   "paid_rate": 0.01,
+   "low_share": [
+    0.4,
+    0.6
+   ],
+   "moderate_max_ami": 120,
+   "eli_vli_min": 0.4,
+   "homeless_min": 0.15,
+   "dscr_all": 1.15,
+   "ltc_max": 0.9,
+   "lihtc_avg_max": 60,
+   "mih_note": "MIH projects requesting subsidy for MIH units add 15% more permanently affordable units",
+   "combination_bar": "none stated"
+  },
+  "ncp_hpd": {
+   "date": "06/21/2016",
+   "agency": "HPD",
+   "url": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/ncp-termsheet.pdf",
+   "program_page": "https://www.nyc.gov/site/hpd/services-and-information/neighborhood-construction-program-ncp.page (2025 footer): 'up to 30 units' supersedes the sheet's 45 (newer agency publication); no closure stated",
+   "max_units": 30,
+   "subsidy_per_unit": 100000,
+   "paid_rate": 0.01,
+   "servicing_construction": 0.0025,
+   "dscr_all": 1.15,
+   "ltc_max": 0.9,
+   "combined_ltv_max": 0.95,
+   "borrower": "HDFC (alone or in partnership)",
+   "tax": "Article XI eligible",
+   "mix": "no mandated mix; low-income tiers 30-60% AMI, moderate/middle 80-150%; preference to lower bands"
+  },
+  "superseded": {
+   "hdc_ella_and_mix_match_sheets": "HDC's own ELLA (2019 SHNNY copy, $15M cap) and Mix & Match (updated 02/28/2018, $75k/unit, $15M cap) sheets are superseded by the HDC New Construction term sheet (January 2025), which folds ELLA and Mix & Match in as project types with $65,000/unit to $20M"
+  },
+  "open_question": "NCF (July 2025) Table 2 names 'ELLA Options' and a 'Mixed Income Option' with its own per-unit subsidy. It does not say it replaces the 2020 ELLA / Mix & Match sheets. Priced beside NCF per Muse 2026-12-07; whether NCF supersedes them is for Muse / Nikko.",
+  "source": "HPD term sheets on nyc.gov (ELLA and Mix & Match updated 3.10.2020; NCP updated 06/21/2016) and HPD's NCP program page; read 2026-12-07"
  }
 }

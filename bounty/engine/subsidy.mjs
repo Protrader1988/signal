@@ -215,7 +215,8 @@ export function fourRun(x, mix, bsf, hard, rate = SP.hdc_nc.first_mortgage_rate.
   if (miss.length) return { missing: `MISSING: HOME/LIHTC rent cells (${miss.join(", ")})` };
   const noi = rent * 12 * (1 - CFG.vacancy) - u * (CFG.opex_per_unit + CFG.taxes_per_unit_stacked);
   const S0 = x.price * (1 + CFG.closing_pct_of_price) + hard * bsf * (1 + CFG.soft_pct_of_hard + CFG.carry_pct_of_hard);
-  const perm = noi / 1.15 / k40(rate);
+  const hdc2pre = mix.reduce((t, [, n]) => t + n, 0) >= SP.hdc_nc.term_sheet.case_by_case_min_units ? Math.min(SP.hdc_nc.second_mortgage_per_unit_max * mix.reduce((t, [, n]) => t + n, 0), SP.hdc_nc.second_mortgage_project_max) : 0;
+  const perm = Math.max(0, (noi / 1.15 - 0.01 * hdc2pre) / k40(rate));   // 1.15x on all financing (HDC second's 1% paid included)
   const tdc = S0 / (1 - Cc.max_ltc_of_total_uses * bankF) + F.commitment_fee_pct * perm;
   const basis = tdc - x.price * (1 + CFG.closing_pct_of_price);
   const credit = basis * SP.lihtc_4pct.credit_rate, equity = credit * 10 * E.price_4pct;
@@ -227,6 +228,62 @@ export function fourRun(x, mix, bsf, hard, rate = SP.hdc_nc.first_mortgage_rate.
   return { elig, units: u, noi, uses: tdc, perm, credit, equity, hdc2, home, need, cap: equity + hdc2, gap: need - equity - hdc2, rate };
 }
 export const fourBreakeven = (x, mix, bsf, rate) => { const f = (h) => fourRun(x, mix, bsf, h, rate).gap; return fourRun(x, mix, bsf, 0, rate).missing || f(0) > 0 ? null : bis(f, 0, 3000); };
+
+// ---------------- DATED-SHEET scenarios (Nikko's latest-published-sheet rule, 2026-12-07) ----------------
+const BANDS_T = [30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130];
+/** Rent at an HPD underwriting tier (27/47/57%...) from HPD's 2025 Affordable Monthly Rents table: the next band up, scaled by tier/band
+ *  (the table is linear in AMI: rent = 30% of income at the band). Exact derivation from the official table, no estimate. */
+function tierRent(tier, br) { const band = BANDS_T.find((b) => b >= tier); const v = amiRent("HPD AMR 2025", String(band), br); return v.missing ? v : { rent: v.rent * tier / band }; }
+/** tiers: [[tierAMI, share, hpdPerUnit, lihtc]]; first: {rate, years, hdc}; returns gap at hard cost (TDC less every source, after the 90% LTC cap). */
+export function sheetRun(x, mix, bsf, hard, S) {
+  const u = mix.reduce((t, [, n]) => t + n, 0), miss = [];
+  let rent = 0;
+  for (const [br, n] of mix) for (const [t, w] of S.tiers) { const v = tierRent(t, br); if (v.missing) miss.push(`${br} ${t}%`); else rent += n * w * v.rent; }
+  if (miss.length) return { missing: `MISSING: HPD rent cells (${miss.join(", ")})` };
+  const noi = rent * 12 * (1 - CFG.vacancy) - u * (CFG.opex_per_unit + CFG.taxes_per_unit_stacked);
+  const S0 = x.price * (1 + CFG.closing_pct_of_price) + hard * bsf * (1 + CFG.soft_pct_of_hard + CFG.carry_pct_of_hard);
+  const HN = SP.hdc_nc, T = HN.term_sheet;
+  const hpd = u * S.tiers.reduce((t, [, w, h]) => t + w * h, 0);
+  const hdc2 = S.first.hdc ? Math.min(HN.second_mortgage_per_unit_max * u, HN.second_mortgage_project_max) : 0;
+  const kk = (r, yrs) => { const m = r / 12; return 12 * m / (1 - Math.pow(1 + m, -yrs * 12)); };
+  let soft = hpd + hdc2, first = Math.max(0, (noi / 1.15 - 0.01 * soft) / kk(S.first.rate, S.first.years));
+  let tdc = S0 / (1 - Cc.max_ltc_of_total_uses * bankF) + (S.first.hdc ? HN.first_mortgage_rate.commitment_fee_pct * first : 0);
+  if (first + soft > 0.9 * tdc) { soft = Math.max(0, 0.9 * tdc - first); if (soft === 0) first = 0.9 * tdc; first = Math.max(0, (noi / 1.15 - 0.01 * soft) / kk(S.first.rate, S.first.years)); first = Math.min(first, 0.9 * tdc - soft); }
+  const lihtcShare = S.tiers.reduce((t, [, w, , l]) => t + (l ? w : 0), 0);
+  const basis = tdc - x.price * (1 + CFG.closing_pct_of_price), equity = S.lihtc ? basis * lihtcShare * SP.lihtc_4pct.credit_rate * 10 * SP.lihtc_equity.price_4pct : 0;
+  return { units: u, noi, uses: tdc, first, hpd: Math.min(hpd, soft), hdc2: Math.max(0, soft - Math.min(hpd, soft)), equity, gap: tdc - first - soft - equity };
+}
+// searched from the build floor up: below it the 90% LTC cap makes the gap non-monotonic (land-only TDC)
+export const sheetBreakeven = (x, mix, bsf, S) => { const lo = CFG.build_floor_psf, f = (h) => sheetRun(x, mix, bsf, h, S).gap; return sheetRun(x, mix, bsf, lo, S).missing || f(lo) > 0 ? null : bis(f, lo, 3000); };
+export function datedSheetLines(x, R) {
+  const D = SP.dated_sheets, F = SP.hdc_nc.first_mortgage_rate, fl = CFG.build_floor_psf, L = [], best = R.best?.be ?? null;
+  const money = (v) => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v)).toLocaleString();
+  const lab = (s) => `terms per ${s.agency}'s published sheet dated ${s.date}; not on the agency's current index: confirm availability before relying`;
+  const hdcFirst = { rate: F.bronx_high, years: SP.hdc_nc.term_sheet.first_amort_years, hdc: true };
+  const uA = x.mixAff.reduce((t, [, n]) => t + n, 0), hdcOk = uA >= SP.hdc_nc.term_sheet.case_by_case_min_units;
+  R.dated = {};
+  // ELLA (HPD 3.10.2020) + HDC NC (Jan 2025) + 4%
+  { const E = D.ella_hpd, S = { tiers: [[27, 0.25, E.subsidy_per_unit["100% LIHTC"], true], [47, 0.25, E.subsidy_per_unit["100% LIHTC"], true], [57, 0.5, E.subsidy_per_unit["100% LIHTC"], true]], first: hdcFirst, lihtc: true };
+    if (!hdcOk) L.push(`  ELLA DATED-SHEET SCENARIO: not priced: ${uA} units is under HDC's 50-unit case-by-case floor (ELLA needs HDC / HFA bonds)`);
+    else { const q = sheetRun(x, x.mixAff, x.bsfAff, fl, S), be = sheetBreakeven(x, x.mixAff, x.bsfAff, S);
+      R.dated.ella = { be, gap: q.gap };
+      L.push(`  ELLA DATED-SHEET SCENARIO (${lab(E)}): ${q.units} units, minimum-compliance mix from the sheet's floors: 25% at the 27% tier (15% homeless + 10% ELI; homeless units priced at the 27% rent, no rental assistance assumed), 25% at 47%, 50% at 57% (rents from HPD's 2025 table scaled to tier) · HPD ELLA ${money(q.hpd)} ($122,500/unit, 100% LIHTC, 1% paid) + HDC second ${money(q.hdc2)} + HDC first ${money(q.first)} at ${(F.bronx_high * 100).toFixed(3)}% (June 11, 2026 sale), 30/30, 1.15x on all financing, 90% LTC + 4% equity ${money(q.equity)} at $0.82 NATIONAL · at $${fl}/SF ${q.gap > 0 ? "short " + money(q.gap) : "covered (sized to need)"} · covered up to ${be == null ? "no hard cost" : "$" + be.toFixed(2) + "/SF"} vs best market stack $${best == null ? "none" : best.toFixed(2)}${uA < 100 ? " (HDC case-by-case at 50-99 units)" : ""} · open question: NCF (July 2025) Table 2 names 'ELLA Options' with its own subsidy and may supersede this sheet`); } }
+  // Mix & Match (HPD 3.10.2020) + HDC NC + 4% on the low-income half
+  { const M = D.mix_match_hpd, t = M.subsidy_by_tier, low = [[27, 0.15, t["27"], true], [47, 0.25, t["47"], true], [57, 0.10, t["57"], true]];
+    if (!hdcOk) L.push(`  MIX & MATCH DATED-SHEET SCENARIO: not priced: ${uA} units is under HDC's 50-unit case-by-case floor`);
+    else { const res = [90, 100, 120].map((m) => { const S = { tiers: [...low, [m, 0.5, t[String(m)], false]], first: hdcFirst, lihtc: true }; return [m, sheetRun(x, x.mixAff, x.bsfAff, fl, S), sheetBreakeven(x, x.mixAff, x.bsfAff, S)]; });
+      const top = res.reduce((a, b) => ((b[2] ?? -1) > (a[2] ?? -1) ? b : a));
+      R.dated.mm = { be: top[2], tier: top[0] };
+      L.push(`  MIX & MATCH DATED-SHEET SCENARIO (${lab(M)}): ${res[0][1].units} units, 50% low income at the sheet's floors (15% at 27% incl. homeless, 25% at 47%, 10% at 57%; LIHTC 4% on these) + 50% moderate at one tier; HPD per-tier subsidy (1% paid) + HDC second + HDC first at ${(F.bronx_high * 100).toFixed(3)}% (June 11, 2026 sale), 30/30, 1.15x on all financing, 90% LTC · covered up to: ${res.map(([m, q, be]) => `moderate at ${m}%: ${be == null ? "none" : "$" + be.toFixed(2) + "/SF"} (at $${fl}: ${q.gap > 0 ? "short " + money(q.gap) : "covered"})`).join("; ")} vs best market stack $${best == null ? "none" : best.toFixed(2)} · the sheet sets no single moderate tier, so all three print · open question: NCF (July 2025) carries a 'Mixed Income Option' that may supersede this sheet`); } }
+  // NCP (HPD 06/21/2016; 30-unit cap per HPD's NCP page) on the standard tier, private first at the bank-rule perm
+  { const N = D.ncp_hpd, mixS = x.mixStd, uS = mixS ? mixS.reduce((t, [, n]) => t + n, 0) : 0;
+    if (!mixS || uS > N.max_units) L.push(`  NCP DATED-SHEET SCENARIO: not priced: ${uS} units is over NCP's ${N.max_units}-unit cap (HPD NCP page; the 06/21/2016 sheet says 45)`);
+    else { const res = [60, 100].map((b) => { const S = { tiers: [[b, 1, N.subsidy_per_unit, false]], first: { rate: CFG.refi.perm_rate, years: CFG.refi.amort_years, hdc: false }, lihtc: false }; return [b, sheetRun(x, mixS, x.bsfStd, fl, S), sheetBreakeven(x, mixS, x.bsfStd, S)]; });
+      const mkt = R.best?.trapped ?? null;
+      R.dated.ncp = { cashIn: Math.min(...res.map(([, q]) => q.gap)) };
+      L.push(`  NCP DATED-SHEET SCENARIO (${lab(N)}; 30-unit cap per HPD's NCP page): ${uS} units, HDFC borrower, Article XI · HPD $100,000/unit at 1% + private first at the bank-rule perm (${(CFG.refi.perm_rate * 100).toFixed(2)}%, ${CFG.refi.amort_years}-yr; NCP names no lender rate), 1.15x on all financing, 90% LTC, so at least 10% of TDC stays in · no mandated mix, so two cases: ${res.map(([b, q]) => `all at ${b}% AMI: cash left in at $${fl}/SF ${money(q.gap)} (TDC ${money(q.uses)}, HPD ${money(q.hpd)}, first ${money(q.first)})`).join("; ")} · vs best market stack at $${fl}/SF: ${mkt == null ? "none" : mkt > 0 ? "traps " + money(mkt) : "clears by " + money(-mkt)}: ${res.every(([, q]) => mkt != null && q.gap > mkt) ? "market stack leaves less cash in" : "NCP leaves less cash in"} · NCP never fully recycles (90% LTC)`); } }
+  return L;
+}
 
 export function updateLines(x, R) {
   const L = [], money = (v) => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v)).toLocaleString(), fl = CFG.build_floor_psf;
