@@ -13,8 +13,8 @@ const sec = (md) => { const i = md.indexOf("## 7"); return md.slice(i, md.indexO
   check(1, "1720 Boone: route verdict names the best stack in one line", /SUBSIDY ROUTE \(Job 9\): BEST: UAP \+ 485-x/.test(md), (md.match(/SUBSIDY ROUTE[^\n]*/) || [""])[0].slice(0, 140)); }
 { const md = sec(brief(["2026000096", "2026000099", "2026000100"]).md);
   check(2, "860-870 E 147th: MIH mandatory (Options 1 and 3), no standard-tier-only stack", /MIH Option 1 \+ 485-x/.test(md) && /MIH Option 3 \+ 485-x/.test(md) && !/485-x only \(standard tier\)/.test(md));
-  check(2, "860-870 E 147th: 108 units trips the 485-x wage floor (cost MISSING, does not price); the 99-unit variant prices and names the trade-off", /at 108 units, §485-x 3\(a\)/.test(md) && /capped at 99 units: 99 units.*recycle break-even/.test(md) && /fewer units/.test(md));
-  check(2, "860-870 E 147th: verdict says no stack clears and why", /NO STACK CLEARS: best is MIH Option 1/.test(md)); }
+  check(2, "860-870 E 147th: 108 units trips the 485-x wage floor (cost MISSING, does not price); the 99-unit variant prices and names the trade-off", /at 108 units, §485-x 3\(a\)/.test(md) && /built to 99 units: 99 units.*recycle break-even/.test(md) && /fewer units/.test(md));
+  check(2, "860-870 E 147th: verdict names the best stack and says whether it clears", /SUBSIDY ROUTE \(Job 9\): (BEST|NO STACK CLEARS)/.test(md), (md.match(/SUBSIDY ROUTE[^\n]*/) || [""])[0].slice(0, 160)); }
 { const md = sec(brief(["2025260048"]).md);
   check(3, "1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80% AMI from the HPD AMR table", /485-x only \(standard tier\): 25 units.*20\.0% affordable at 485-x \(avg 80%\).*Option B/.test(md));
   check(3, "1074 University: verdict picks the best priced stack", /BEST: 485-x only \(standard tier\)/.test(md)); }

@@ -47,8 +47,8 @@ export function subsidyRoute(x) {
     const s0 = stackOne(name, bsf, mix, share, bandKey, notes);
     const u = unitsOf(mix), cap = P485.wage.applies_min_units - 1;
     if (u > cap && s0.blockers.some((b) => /wage floor/.test(b))) {
-      const m99 = scaleMix(mix, cap);
-      stackOne(`${name}, capped at ${cap} units`, bsf, m99, share, bandKey, [...notes, `same floor area as ${cap} larger units (avg ${Math.round(bsf / cap)} SF gross per unit vs ${Math.round(bsf / u)}): stays under the 100-unit 485-x wage trigger; trade-off: ${u - cap} fewer units`]);
+      const m99 = scaleMix(mix, cap), bsf99 = bsf * cap / u;
+      stackOne(`${name}, built to ${cap} units`, bsf99, m99, share, bandKey, [...notes, `${cap} units at the same unit size, ${Math.round(bsf99).toLocaleString()} SF built of ${Math.round(bsf).toLocaleString()} SF allowed (${Math.round(bsf - bsf99).toLocaleString()} SF of FAR left unused): stays under the 100-unit 485-x wage trigger; trade-off: ${u - cap} fewer units`]);
     }
     return s0;
   };
