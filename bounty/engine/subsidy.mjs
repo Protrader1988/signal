@@ -123,3 +123,45 @@ export function subsidyLines(R, fmt) {
   }
   return [...L, ...R.lines.map((l) => "  " + l)];
 }
+
+// ---------------- Job 11: full program inventory per deal ----------------
+const kFHA = (rate) => { const r = rate / 12, n = SP.fha221d4.amort_years * 12; return 12 * r / (1 - Math.pow(1 + r, -n)); };
+/** FHA 221(d)(4) vs the bank route, no estimated rate: the insured note rate at which FHA leaves no more cash trapped than the bank route.
+ *  One construction-to-perm loan: lesser of 87% LTC and the 1.15x DSCR size at (note + 0.25% MIP) over 40 years; construction interest
+ *  at the note rate on the same 55%-drawn / 14-month convention as the bank loan, plus MIP during construction. HUD fees not included. */
+export function fhaThreshold(D) {
+  const F = SP.fha221d4, C = CFG.construction_loan, hard = CFG.build_floor_psf;
+  const bank = proforma({ ...D, hard }); const S = bank.uses - bank.financing;
+  const fha = (rate) => { let loan = F.ltc_market * S;
+    for (let i = 0; i < 60; i++) { const fin = loan * (rate * (C.build_months / 12) * C.avg_drawn + F.mip_annual * (C.build_months / 12)); const uses = S + fin;
+      const dscrLoan = bank.stacked / F.dscr_market / kFHA(rate + F.mip_annual); loan = Math.min(F.ltc_market * uses, dscrLoan); }
+    const uses = S + loan * (rate * (C.build_months / 12) * C.avg_drawn + F.mip_annual * (C.build_months / 12));
+    return { loan, uses, trapped: uses - loan, binds: loan >= F.ltc_market * uses - 1 ? "87% LTC" : "1.15x DSCR" }; };
+  // second deciding number: equity in during construction (FHA: uses - loan; bank: uses - construction loan)
+  const g = (r) => fha(r).trapped - bank.cashIn; let a = 0.005, b = 0.20, cashInRate;
+  if (g(a) > 0) cashInRate = null; else if (g(b) <= 0) cashInRate = b; else { for (let i = 0; i < 80; i++) { const m = (a + b) / 2; if (g(m) <= 0) a = m; else b = m; } cashInRate = a; }
+  const extra = { cashInRate, bankCashIn: bank.cashIn };
+  const target = bank.trapped, f = (r) => fha(r).trapped - target;
+  let lo = 0.005, hi = 0.20; if (f(lo) > 0) return { ...extra, rate: null, bankTrapped: target, note: "on trapped cash FHA never wins: its 87% LTC caps proceeds below the bank route's refinance" };
+  if (f(hi) <= 0) return { ...extra, rate: hi, bankTrapped: target, note: "FHA beats the bank route even at a 20% note rate" };
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (f(m) <= 0) lo = m; else hi = m; }
+  const at = fha(lo); return { ...extra, rate: lo, bankTrapped: target, fhaLoan: at.loan, binds: at.binds };
+}
+
+export function inventoryLines(ctx) {
+  // ctx: { units, unitsAff, inMIH, landmark, conversion, D }
+  const L = ["PROGRAM INVENTORY (Job 11; coverage table bounty/data/program_coverage.md)"];
+  const th = fhaThreshold(ctx.D);
+  const pct = (r) => r == null ? "no rate" : (r * 100).toFixed(2) + "%";
+  L.push(`  FHA 221(d)(4): note rate MISSING (market rate at lock; +0.25% MIP, 87% LTC / 1.15x DSCR / 40 yr, non-recourse). Deciding numbers: less equity in during construction than the bank route (bank cash in $${Math.round(th.bankCashIn).toLocaleString()}) at a note rate at or below ${pct(th.cashInRate)}; less cash trapped after stabilization (bank traps ${th.bankTrapped > 0 ? "$" + Math.round(th.bankTrapped).toLocaleString() : "nothing"} at $${CFG.build_floor_psf}/SF) at ${pct(th.rate)}${th.note ? " (" + th.note + ")" : ""}`);
+  const u = ctx.units;
+  if (u <= 45) L.push(`  HPD NCP: qualifies on size (${u} units <= 45; up to $100,000/unit at 1% paid, no LIHTC needed), but the 2016 sheet states no affordability mix and NCP is not on HPD's current term-sheet list: does not price`);
+  else L.push(`  HPD NCP: does not qualify (${u} units > 45)`);
+  L.push(`  HPD NCF: ${ctx.unitsAff >= 120 ? "4% lane (120+ units)" : "9% lane only (under 120 units)"}; ELLA / Mix & Match (2020 sheets) superseded by NCF, never stacked with it or with NCP; all need LIHTC inputs (MISSING)`);
+  L.push(`  FHLBNY AHP: 2027 round opens Feb 8, 2027 (max $80,000 per targeted unit, $2.5M per project); never an assumed award: rental targeting test and deadline not pulled`);
+  L.push(`  Tax exemptions: 485-x priced above; 420-c and Article XI ride on LIHTC / HPD subsidy (not priced); 467-m n/a (${ctx.conversion ? "conversion lane: VERIFY" : "ground-up, not a conversion"}); PILOT none on record`);
+  L.push(`  Credits: 45L and 179D terminated (after June 30, 2026); 48E solar expired for any project not begun by July 4, 2026; geothermal VERIFY; historic credits ${ctx.landmark ? "FLAGGED: lot carries a landmark / historic-district record" : "n/a (no landmark record)"}; BCP awaiting the DEC snapshot`);
+  L.push(`  Lanes not in play for this deal: senior (SARA), supportive (SHLP, 15/15, ESSHI/HHAP), preservation (LAMP/PLP, CIF), conversion (467-m)`);
+  L.push(`  Not priced, market terms MISSING: C-PACE (rate), NYC Acquisition Fund / CPC / Enterprise / LISC / NYCEEC (lender terms), NYSERDA and utility incentives (amounts), NYS Housing Acceleration Fund (term sheet not pulled)`);
+  return { lines: L, fha: th };
+}

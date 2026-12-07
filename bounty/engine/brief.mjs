@@ -20,11 +20,12 @@ const ROOT = path.join(HERE, "..");
 const OUT = path.join(ROOT, "data", "briefs");
 import { CFG, proforma, recycleBreakeven, valueBreakeven, priceAtRecycle, route2Max } from "./proforma.mjs";
 import { voucher, amiRent, parseMix, ADMINS } from "./rents.mjs";
-import { subsidyRoute, subsidyLines } from "./subsidy.mjs";
+import { subsidyRoute, subsidyLines, inventoryLines } from "./subsidy.mjs";
 const COST = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "cost_params.json"), "utf8"));
 export { CFG, proforma, recycleBreakeven, route2Max };
 export const _data = () => ({ S, M, parties, docsByBBL, status, EDES, inbox });
 const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
+const DECR = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "dec_remediation.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const EDES = (() => { try { return new Map(parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "e_designations.csv.gz"))).toString("utf8")).map((r) => [String(r.BBL), r.DESCRIPTION])); } catch { return new Map(); } })();
 const gz = (f) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", f))).toString("utf8"));
 const inbox = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
@@ -283,7 +284,11 @@ export function brief(bbls) {
     envNikko ? `Remediation range (Nikko's figure): low ${$(envLow)} / high ${$(envHigh)}; the economics below run at the HIGH end.`
              : MISSING("remediation cost range", "no official source publishes one; under Nikko's doctrine it is his figure (deal_inputs.csv env_cost_low / env_cost_high, or cost_params.json). The break-even EXCLUDES remediation"),
   ] : [];
-  const spillNote = "Spill and Brownfield Cleanup Program flags: read not done (NYS DEC spill and remediation-site data are not in the snapshot yet)";
+  const decHits = DECR ? bbls.flatMap((b) => DECR.get(b) || []) : null;
+  const decTxt = (r) => Object.entries(r).filter(([k, v]) => v && /program|site_?name|class|facility/i.test(k)).map(([k, v]) => `${k} ${v}`).join(", ");
+  const spillNote = DECR == null ? "DEC remediation-site (incl. Brownfield Cleanup Program) flag: read not done (the snapshot step is added; the dataset has not landed yet); spill data not in the snapshot"
+    : decHits.length ? `DEC remediation site on this lot: ${decHits.map(decTxt).join(" | ")} (NYS DEC Environmental Remediation Sites, snapshot ${String(M.dec_remediation?.extracted_utc || "").slice(0, 10)}); BCP credit amounts are site-specific and read as MISSING; spill data not in the snapshot`
+    : `No DEC remediation site (Superfund / BCP / ERP / VCP) resolved to this lot (NYS DEC data, snapshot ${String(M.dec_remediation?.extracted_utc || "").slice(0, 10)}); spill data not in the snapshot`;
   const nikkoPark = num(di.parking_cost_per_space) || null;
   const parkCost = parkFit && parkFit.short > 0 && nikkoPark ? parkFit.short * nikkoPark : 0;
   const extraUses = parkCost + (eRows.length && envNikko ? envHigh : 0);
@@ -337,7 +342,9 @@ export function brief(bbls) {
       ...(() => { const R = subsidyRoute({ bsfStd: std.governing, bsfAff: aff.governing, mixStd: mix, mktBR, price: land,
           inMIH: lots.some((l) => l.mih.inMIH), mihOptions: [...new Set(lots.flatMap((l) => String(l.mih.options || "").split(/,\s*/).filter(Boolean)))] });
         subsidyR = R; Object.assign(row, { subsidy_verdict: R.verdict.split(":")[0], subsidy_best: R.best ? R.best.name : "", subsidy_best_be: R.best?.be == null ? "" : +R.best.be.toFixed(2) });
-        return subsidyLines(R); })(),
+        const I = inventoryLines({ units, unitsAff: Math.floor(aff.governing / 680), inMIH: lots.some((l) => l.mih.inMIH), landmark: P.some((p) => p.Landmark || p.HistDist), conversion: false, D });
+        Object.assign(row, { fha_beats_bank_trapped_at_rate: I.fha.rate == null ? "" : +(I.fha.rate * 100).toFixed(2), fha_beats_bank_cashin_at_rate: I.fha.cashInRate == null ? "" : +(I.fha.cashInRate * 100).toFixed(2) });
+        return [...subsidyLines(R), ...I.lines]; })(),
       `FINANCING: max viable price ${r2.map(([h, x]) => `${x.price == null ? "none" : $(x.price)} at ${$(h)}/SF (binds: ${x.binds})`).join("; ")} → ${r2.some(([, x]) => x.price != null && x.price >= land) ? "carries at the current price basis" : "does not carry at the current price basis"}`,
       `FINANCING at perm +100bps: ${r2s.map(([h, x]) => `${x.price == null ? "none" : $(x.price)} at ${$(h)}/SF (binds: ${x.binds})`).join("; ")}`,
       `RECYCLE: ${below ? "recycle does not clear at any buildable cost" : `clears up to ${$(rbe, 2)}/SF (no unit-count floor when the recycle test passes)`}${stressFragile ? " · STRESS-FRAGILE: the combined stress breaks the $" + CFG.build_floor_psf + " floor" : ""}${qual().length ? ` · ${qual().join("; ")}` : ""}`,

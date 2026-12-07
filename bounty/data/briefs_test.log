@@ -12,10 +12,10 @@ PASS  4. Poplar Route 2 max $680,000 @200 / $480,000 @225  — $680,000 (binds (
 PASS  4. Belmont Route 2 max $900,000 / $665,000 / $430,000 @175/200/225  — $900,000 / $665,000 / $430,000
 PASS  4. Belmont recycle traps $435,909 @200  — $435,909
 PASS  4. Morris Route 2 max $645,000 per lot @175  — $645,000 (binds (b) equity in <= 30%)
-PASS  5. cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker  — PURSUE · break-even $255.69
+FAIL  5. cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker  — -   FHA 221(d)(4): note rate MISSING (market rate at lock; +0.25% MIP, 87% LTC / 1.15x DSCR / 40 yr, non-recourse). Deciding numbers: less equity in during construction than the bank route (bank cash in $5,062,382) at a note rate at or below 11.28%; less cash trapped after stabilization (bank traps nothing at $200/SF) at no rate (on trapped cash FHA never wins: its 87% LTC caps proceeds below the bank route's refinance) | -   HPD NCF: 4% lane (120+ units); ELLA / Mix & Match (2020 sheets) superseded by NCF, never stacked with it or with NCP; all need LIHTC inputs (MISSING)
 PASS  6. church-held short-circuit 2032710079  — buildability not verified; availability not verified (status UNDER CONTRACT: not available)
 PASS  6. church-held short-circuit 2026400024+2026400027  — buildability not verified (landmark / historic district: Morris High School Historic District); availability not verified
 PASS  7. dead-lot short-circuit 2023440017 (KILLED)  — KILLED
 PASS  7. dead-lot short-circuit 2031640031 (SOLD)  — SOLD
 
-JOB 8 ACCEPTANCE PASS
+JOB 8: 1 FAILED — briefs carry a NOT DECISION-GRADE banner until every test passes

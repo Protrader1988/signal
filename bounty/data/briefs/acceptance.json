@@ -1,7 +1,9 @@
 {
- "run_utc": "2026-12-07T03:17:12.006Z",
- "pass": true,
- "failed": [],
+ "run_utc": "2026-12-07T03:40:22.008Z",
+ "pass": false,
+ "failed": [
+  "5. cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker"
+ ],
  "results": [
   {
    "id": 1,
@@ -90,8 +92,8 @@
   {
    "id": 5,
    "name": "cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker",
-   "ok": true,
-   "detail": "PURSUE · break-even $255.69"
+   "ok": false,
+   "detail": "-   FHA 221(d)(4): note rate MISSING (market rate at lock; +0.25% MIP, 87% LTC / 1.15x DSCR / 40 yr, non-recourse). Deciding numbers: less equity in during construction than the bank route (bank cash in $5,062,382) at a note rate at or below 11.28%; less cash trapped after stabilization (bank traps nothing at $200/SF) at no rate (on trapped cash FHA never wins: its 87% LTC caps proceeds below the bank route's refinance) | -   HPD NCF: 4% lane (120+ units); ELLA / Mix & Match (2020 sheets) superseded by NCF, never stacked with it or with NCP; all need LIHTC inputs (MISSING)"
   },
   {
    "id": 6,

@@ -1,6 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T03:16:46Z · finished 2026-12-07T03:17:06Z · code 39df51e
+Started 2026-12-07T03:39:53Z · finished 2026-12-07T03:40:16Z · code 2771067 + uncommitted engine changes
+
+coverage table: 46 programs (4 PRICED, 13 STRUCTURE-ONLY, 15 FLAGGED, 14 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 92a76d02a72e
@@ -10,10 +12,10 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json a8eab1444e14
+- bounty/engine/subsidy_params.json 248679abf68c
 - bounty/snapshot/manifest.json a51a94caeb15
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 03:17 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 03:40 UTC
 
 ```
 == brief_test.mjs
@@ -31,12 +33,12 @@ PASS  4. Poplar Route 2 max $680,000 @200 / $480,000 @225  — $680,000 (binds (
 PASS  4. Belmont Route 2 max $900,000 / $665,000 / $430,000 @175/200/225  — $900,000 / $665,000 / $430,000
 PASS  4. Belmont recycle traps $435,909 @200  — $435,909
 PASS  4. Morris Route 2 max $645,000 per lot @175  — $645,000 (binds (b) equity in <= 30%)
-PASS  5. cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker  — PURSUE · break-even $255.69
+FAIL  5. cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker  — -   FHA 221(d)(4): note rate MISSING (market rate at lock; +0.25% MIP, 87% LTC / 1.15x DSCR / 40 yr, non-recourse). Deciding numbers: less equity in during construction than the bank route (bank cash in $5,062,382) at a note rate at or below 11.28%; less cash trapped after stabilization (bank traps nothing at $200/SF) at no rate (on trapped cash FHA never wins: its 87% LTC caps proceeds below the bank route's refinance) | -   HPD NCF: 4% lane (120+ units); ELLA / Mix & Match (2020 sheets) superseded by NCF, never stacked with it or with NCP; all need LIHTC inputs (MISSING)
 PASS  6. church-held short-circuit 2032710079  — buildability not verified; availability not verified (status UNDER CONTRACT: not available)
 PASS  6. church-held short-circuit 2026400024+2026400027  — buildability not verified (landmark / historic district: Morris High School Historic District); availability not verified
 PASS  7. dead-lot short-circuit 2023440017 (KILLED)  — KILLED
 PASS  7. dead-lot short-circuit 2031640031 (SOLD)  — SOLD
-JOB 8 ACCEPTANCE PASS
+JOB 8: 1 FAILED — briefs carry a NOT DECISION-GRADE banner until every test passes
 == job9_test.mjs
 PASS  0. params 485x carries a source  — NY Real Property Tax Law §485-x (nysenate.gov/legislation/laws/RPT/485
 PASS  0. params uap carries a source  — NYC Zoning Resolution §27-11 (affordable floor area, UAP sites) and HP
@@ -44,6 +46,8 @@ PASS  0. params mih carries a source  — NYC Zoning Resolution §27-131(a)(3)-(
 PASS  0. params lihtc_4pct carries a source  — IRC §42(b)(3) (4% floor, Consolidated Appropriations Act 2021); IRC §4
 PASS  0. params lihtc_9pct carries a source  — IRC §42(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS
 PASS  0. params pbv carries a source  — 24 CFR part 983 (ecfr.gov, read 2026-12-07)
+FAIL  0. params inventory carries a source
+PASS  0. params fha221d4 carries a source  — HUD Mortgagee Letter 2026-01 (hud.gov hudclips 2026-01hsgml.pdf); HUD 
 PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
 PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
 PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)
@@ -53,7 +57,7 @@ PASS  2. 860-870 E 147th: 108 units trips the 485-x wage floor (cost MISSING, do
 PASS  2. 860-870 E 147th: verdict names the best stack and says whether it clears  — SUBSIDY ROUTE (Job 9): BEST: MIH Option 1 + 485-x (MIH tier), built to 99 units: recycles up to $208.19/SF, trapped none at $200; it carries the most hard cost 
 PASS  3. 1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80% AMI from the HPD AMR table
 PASS  3. 1074 University: verdict picks the best priced stack
-JOB 9 PART B ACCEPTANCE PASS
+JOB 9: 1 FAILED
 == job10_test.mjs
 PASS  1. 771 E 182 base $255.69 (cold demo $284.45 → $269.50 market-capped studio → $255.69 bank-rule refi; parking moves nothing)  — $255.69
 PASS  1. 771 E 182 requirement block: 44 required, fit at grade and shortfall stated  — BINDS: 44 spaces required on the standard tier (+0 on affordable-tier units at 0%) · 20 fit at grade (open lot 6,000 SF 
@@ -70,6 +74,28 @@ PASS  6. 10460 1BR cell flagged MISSING: 771 E 182 1BR rests on the payment stan
 PASS  6. 10460 studio market-capped at $2,525
 PASS  6. 10457 corrected medians used (studio $2,497 INVERTED-FLAGGED, 1BR $2,175, 2BR $2,808)
 JOB 10 ACCEPTANCE PASS (parts 1-3 and the template fix; part 4 pack template, part 6 market check live on market_rents.csv)
+== job11_test.mjs
+PASS  0. family A: every program on Muse's list is on the coverage table
+PASS  0. family B: every program on Muse's list is on the coverage table
+PASS  0. family C: every program on Muse's list is on the coverage table
+PASS  0. family D: every program on Muse's list is on the coverage table
+PASS  0. family E: every program on Muse's list is on the coverage table
+PASS  0. family F: every program on Muse's list is on the coverage table
+PASS  0. family G: every program on Muse's list is on the coverage table
+PASS  0. family H: every program on Muse's list is on the coverage table
+PASS  0. family I: every program on Muse's list is on the coverage table
+PASS  0. family J: every program on Muse's list is on the coverage table
+PASS  0. every program has a status, a source, a read date and a reason
+PASS  0. coverage table published
+PASS  1. 1720 BOONE AVENUE: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 9.06%, on trapped cash at <= never
+PASS  1. 1720 BOONE AVENUE: best priced stack unchanged by Job 11 (no new program prices): UAP + 485-x  — UAP + 485-x (affordable tier)
+PASS  2. 860 EAST 147 STREET + 868 : inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 9.21%, on trapped cash at <= never
+PASS  2. 860 EAST 147 STREET + 868 : best priced stack unchanged by Job 11 (no new program prices): MIH Option 1 + 485-x  — MIH Option 1 + 485-x (MIH tier), built to 99 units
+PASS  3. 1074 UNIVERSITY AVENUE: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 9.43%, on trapped cash at <= never
+PASS  3. 1074 UNIVERSITY AVENUE: best priced stack unchanged by Job 11 (no new program prices): 485-x only  — 485-x only (standard tier)
+PASS  4. 2411 POPLAR STREET: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 8.86%, on trapped cash at <= never
+PASS  4. 2411 POPLAR STREET: best priced stack unchanged by Job 11 (no new program prices): MIH Option 2 + 485-x  — MIH Option 2 + 485-x (MIH tier)
+JOB 11 ACCEPTANCE PASS
 == acceptance.test.mjs
 PASS  1. 1337 Inwood Ave standard ZFA = 76,430 BSF  — 76430 BSF
 PASS  1. 1337 Inwood Ave ~96 units @795  — 96 units @795, 112 legal max @680

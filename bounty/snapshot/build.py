@@ -26,7 +26,7 @@ BX_ENV = {"xmin": -73.935, "ymin": 40.784, "xmax": -73.747, "ymax": 40.918, "spa
 NOW = datetime.now(timezone.utc)
 
 # days between refreshes; pluto/geom refresh when DCP publishes a new version (checked every run)
-CADENCE = {"pluto": "release", "ztld": 30, "dob": 7, "acris": 7, "fema": 30, "dof": 30, "dcp_layers": 30, "context": "after inputs"}
+CADENCE = {"pluto": "release", "ztld": 30, "dob": 7, "acris": 7, "fema": 30, "dof": 30, "dcp_layers": 30, "context": "after inputs", "dec_remediation": 30}
 
 
 # ---------------------------------------------------------------- http
@@ -333,6 +333,34 @@ def ds_dof(m):
           source=f"{SODA}/resource/8y4t-faws", publisher_release=f"roll {yr}; updated {md['rows_updated']}", rows=len(rows), **e)
     print(f"dof: {len(rows)} rows, roll {yr}")
 
+def ds_dec_remediation(m):
+    """NYS DEC Environmental Remediation Sites (State Superfund, Brownfield Cleanup, Environmental Restoration, Voluntary Cleanup),
+    NY Open Data c6ci-rzpg, Bronx rows, each resolved to a BBL by address where it resolves exactly (Job 11, BCP flags)."""
+    NY = "https://data.ny.gov"
+    v = get(f"{NY}/api/views/c6ci-rzpg.json")
+    cols = [c["fieldName"] for c in v.get("columns", []) if not c["fieldName"].startswith(":")]
+    county = next((c for c in cols if "county" in c.lower()), None)
+    if not county: raise RuntimeError(f"dec_remediation: no county column in {cols}")
+    rows, off = [], 0
+    while True:
+        chunk = get(f"{NY}/resource/c6ci-rzpg.json", {"$where": f"upper({county})='BRONX'", "$limit": 50000, "$offset": off, "$order": ":id"})
+        rows += chunk
+        if len(chunk) < 50000: break
+        off += 50000
+    addr_col = next((c for c in cols if "address" in c.lower()), None)
+    try:
+        sys.path.insert(0, HERE); from lookup import Resolver; R = Resolver()
+    except Exception: R = None
+    for r in rows:
+        hit = R.resolve(r.get(addr_col) or "") if (R and addr_col) else None
+        r["bbl"] = hit["bbl"] if hit and hit.get("method") in ("exact", "dof-range") else ""
+        r["bbl_method"] = hit.get("method") if hit else "unresolved"
+    e = write_csv_gz("dec_remediation.csv.gz", rows, ["bbl", "bbl_method"] + cols)
+    entry(m, "dec_remediation", dataset="NYS DEC Environmental Remediation Sites (Bronx)", publisher=v.get("attribution") or "NYS DEC",
+          source=f"{NY}/resource/c6ci-rzpg", publisher_release=f"updated {datetime.fromtimestamp(v.get('rowsUpdatedAt') or 0, timezone.utc).strftime('%Y-%m-%d')}",
+          rows=len(rows), resolved=sum(1 for r in rows if r["bbl"]), **e)
+    print(f"dec_remediation: {len(rows)} Bronx rows, {sum(1 for r in rows if r['bbl'])} resolved to a BBL")
+
 def ds_dcp_layers(m):
     """DCP layers the engine needs offline: zoning districts, special districts, E-designations, street centerline widths."""
     out = {}
@@ -495,7 +523,7 @@ def ds_context(m):
 
 
 DATASETS = {"pluto": ds_pluto, "ztld": ds_ztld, "dcp_layers": ds_dcp_layers, "fema": ds_fema, "dof": ds_dof, "dob": ds_dob,
-            "acris": ds_acris, "context": ds_context}
+            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "context": ds_context}
 
 def pluto_release_changed(m):
     try:
