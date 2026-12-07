@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T14:14:38Z · finished 2026-12-07T14:14:56Z · code 7fec44f
+Started 2026-12-07T15:24:50Z · finished 2026-12-07T15:25:17Z · code 7cc733d
 
 coverage table: 50 programs (10 PRICED, 14 STRUCTURE-ONLY, 19 FLAGGED, 7 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -15,7 +15,7 @@ Inputs (sha256, first 12):
 - bounty/engine/subsidy_params.json 1bc17aeb2b1f
 - bounty/snapshot/manifest.json efe49b7902ec
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 14:14 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 15:25 UTC
 
 ```
 == brief_test.mjs
@@ -213,7 +213,7 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 111/111 = 100.0%; not re-found: ; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 115/116 = 99.1%; not re-found: 233 East 204 Street 2033110152 R8 K1; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  every Bronx listing carries an envelope at intake  — 30 of 30 listings evaluated (16 in qualifying districts); unresolvable rows are named in finder.md
 PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
 PASS  top-20: no pure-manufacturing parcel
