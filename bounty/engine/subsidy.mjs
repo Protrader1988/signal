@@ -207,7 +207,7 @@ export const nineBreakeven = (x, mix, bsf, key = "gap") => { const f = (h) => ni
  *  OS June 11, 2026: Bronx 5.875%-6.100%, 40-yr) sized at 1.15x DSCR (NCF rule); 4% equity at the NATIONAL $0.82 on eligible basis (no
  *  QCT/DDA boost); HDC second at 1% up to $65,000/unit and $20M (100+ units). HPD NCF Table 2 subsidy excluded (columns unverified).
  *  Construction rate MISSING in the OS: carried at the planning-band convention. HDC 1% commitment fee in uses. */
-const k40 = (rate) => { const r = rate / 12, n = 480; return 12 * r / (1 - Math.pow(1 + r, -n)); };
+const k40 = (rate) => { const r = rate / 12, n = SP.hdc_nc.term_sheet.first_amort_years * 12; return 12 * r / (1 - Math.pow(1 + r, -n)); };
 export function fourRun(x, mix, bsf, hard, rate = SP.hdc_nc.first_mortgage_rate.bronx_high) {
   const u = mix.reduce((t, [, n]) => t + n, 0), E = SP.lihtc_equity, HN = SP.hdc_nc, F = HN.first_mortgage_rate;
   let rent = 0, miss = [];
@@ -219,10 +219,12 @@ export function fourRun(x, mix, bsf, hard, rate = SP.hdc_nc.first_mortgage_rate.
   const tdc = S0 / (1 - Cc.max_ltc_of_total_uses * bankF) + F.commitment_fee_pct * perm;
   const basis = tdc - x.price * (1 + CFG.closing_pct_of_price);
   const credit = basis * SP.lihtc_4pct.credit_rate, equity = credit * 10 * E.price_4pct;
-  const hdc2 = u >= HN.min_units ? Math.min(HN.second_mortgage_per_unit_max * u, HN.second_mortgage_project_max) : 0;
+  const T = HN.term_sheet, elig = u >= T.min_units_program ? "eligible" : u >= T.case_by_case_min_units ? "case-by-case" : "none";
+  const hdc2raw = elig === "none" ? 0 : Math.min(HN.second_mortgage_per_unit_max * u, HN.second_mortgage_project_max);
+  const hdc2 = Math.max(0, Math.min(hdc2raw, T.overall_ltc_max * tdc - perm));   // 90% LTC overall cap on first + second
   const lim = SP.nys_home.per_unit_cap; let home = 0; for (const [br, n] of mix) home += n * (lim[br] ?? lim["4BR"]);
   const need = Math.max(0, tdc - perm);
-  return { units: u, noi, uses: tdc, perm, credit, equity, hdc2, home, need, cap: equity + hdc2, gap: need - equity - hdc2, rate };
+  return { elig, units: u, noi, uses: tdc, perm, credit, equity, hdc2, home, need, cap: equity + hdc2, gap: need - equity - hdc2, rate };
 }
 export const fourBreakeven = (x, mix, bsf, rate) => { const f = (h) => fourRun(x, mix, bsf, h, rate).gap; return fourRun(x, mix, bsf, 0, rate).missing || f(0) > 0 ? null : bis(f, 0, 3000); };
 
@@ -245,9 +247,9 @@ export function updateLines(x, R) {
   const F = SP.hdc_nc.first_mortgage_rate, q = fourRun(x, x.mixAff, x.bsfAff, fl);
   if (q.missing) L.push(`  4% LIHTC + HDC BOND SCENARIO: does not price (${q.missing})`);
   else { const be = fourBreakeven(x, x.mixAff, x.bsfAff, F.bronx_high), beLo = fourBreakeven(x, x.mixAff, x.bsfAff, F.bronx_low);
-    const best = R.best?.be ?? null, small = q.units < SP.hdc_nc.min_units, beats = !small && be != null && best != null && be > best;
+    const best = R.best?.be ?? null, small = q.elig === "none", beats = !small && be != null && best != null && be > best;
     R.four = { ...q, be, beLo, beats, small };
-    L.push(`  4% LIHTC + HDC BOND SCENARIO (as-of-right credits; subject to HDC bond allocation and the 25% bond test): ${q.units} units 100% affordable (20% at 50% / 80% at 60% AMI, HOME/LIHTC 2026) · HDC senior perm ${money(q.perm)} at ${(F.bronx_high * 100).toFixed(3)}%, 40-yr, 1.15x DSCR (HDC rate vintage: 2026 Series G/H OS dated June 11, 2026, Bronx loans 5.875%-6.100%) · TDC ${money(q.uses)} at $${fl}/SF incl. HDC 1% commitment fee · need after perm ${money(q.need)} · sources: 4% equity ${money(q.equity)} (${money(q.credit)}/yr x 10 at $0.82, NATIONAL average, Novogradac Sept 2026; no QCT/DDA boost)${q.hdc2 ? " + HDC second " + money(q.hdc2) + " at 1% (100+ units, $65,000/unit to $20M)" : " · no HDC second (under 100 units)"} · ${q.gap <= 0 ? "covered (excess not cash out: credits sized to need)" : "short " + money(q.gap)} · covered up to ${be == null ? "no hard cost" : "$" + be.toFixed(2) + "/SF"} hard cost at 6.100% (${beLo == null ? "none" : "$" + beLo.toFixed(2)} at 5.875%) vs best market stack $${best == null ? "none" : best.toFixed(2)}: ${small ? `NOT COMPARED: ${q.units} units is under the HDC New Construction term sheet's ${SP.hdc_nc.min_units}-unit minimum, so no published HDC path exists at this size (economics shown for reference)` : beats ? "4% ROUTE CARRIES MORE HARD COST" : "best market stack carries more"} · NYS HOME (if awarded, 0%): up to ${money(q.home)}, HUD's 2025 per-unit ceiling (FR 2026-06926): a statutory ceiling, not an award size; not in the figure above · excluded: HPD NCF Table 2 subsidy (columns unverified) · MISSING: HDC construction-period rate (not stated in the June 11, 2026 OS; planning-band convention carried) · not modeled: developer fee, prevailing wage, NCF ELI/homeless set-asides`); }
+    L.push(`  4% LIHTC + HDC BOND SCENARIO (as-of-right credits; subject to HDC bond allocation and the 25% bond test): ${q.units} units 100% affordable (20% at 50% / 80% at 60% AMI, HOME/LIHTC 2026) · HDC senior perm ${money(q.perm)} at ${(F.bronx_high * 100).toFixed(3)}%, 30-yr amortization per the Jan 2025 HDC NC term sheet, 1.15x DSCR (HDC rate vintage: 2026 Series G/H OS dated June 11, 2026, Bronx loans 5.875%-6.100%) · TDC ${money(q.uses)} at $${fl}/SF incl. HDC 1% commitment fee · need after perm ${money(q.need)} · sources: 4% equity ${money(q.equity)} (${money(q.credit)}/yr x 10 at $0.82, NATIONAL average, Novogradac Sept 2026; no QCT/DDA boost)${q.hdc2 ? " + HDC second " + money(q.hdc2) + " at 1% ($65,000/unit to $20M, held to 90% LTC overall)" : " · no HDC second (under 50 units, or 90% LTC reached)"} · ${q.gap <= 0 ? "covered (excess not cash out: credits sized to need)" : "short " + money(q.gap)} · covered up to ${be == null ? "no hard cost" : "$" + be.toFixed(2) + "/SF"} hard cost at 6.100% (${beLo == null ? "none" : "$" + beLo.toFixed(2)} at 5.875%) vs best market stack $${best == null ? "none" : best.toFixed(2)}: ${small ? `NOT COMPARED: ${q.units} units is under 50, below the HDC New Construction term sheet's case-by-case floor (100 units, 50-99 case-by-case; Jan 2025), so no HDC path at this size (economics shown for reference)` : (beats ? "4% ROUTE CARRIES MORE HARD COST" : "best market stack carries more") + (q.elig === "case-by-case" ? " (HDC case-by-case at 50-99 units, Jan 2025 term sheet)" : "")} · NYS HOME (if awarded, 0%): up to ${money(q.home)}, HUD's 2025 per-unit ceiling (FR 2026-06926): a statutory ceiling, not an award size; not in the figure above · excluded: HPD NCF Table 2 subsidy (columns unverified) · MISSING: HDC construction-period rate (not stated in the June 11, 2026 OS; planning-band convention carried) · not modeled: developer fee, prevailing wage, NCF ELI/homeless set-asides`); }
   // 9% scenario gets the HOME capacity line
   if (R.nine) L.push(`  NYS HOME on the 9% scenario (if awarded, 0%, 30-50 yr): up to ${money(fourRun(x, x.mixAff, x.bsfAff, fl).home ?? 0)} at HUD's 2025 per-unit limits (240% of Section 234 elevator; FR 2026-06926, 2025 vintage)`);
   // NYSERDA heat pump incentive

@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T04:35:47Z · finished 2026-12-07T04:36:07Z · code 0f1c071
+Started 2026-12-07T04:41:03Z · finished 2026-12-07T04:41:29Z · code 0f1c071 + uncommitted engine changes
 
 coverage table: 50 programs (8 PRICED, 17 STRUCTURE-ONLY, 15 FLAGGED, 10 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -12,10 +12,10 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json c0129f66bca2
+- bounty/engine/subsidy_params.json 9fb58ab84541
 - bounty/snapshot/manifest.json a51a94caeb15
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 04:36 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 04:41 UTC
 
 ```
 == brief_test.mjs
@@ -58,6 +58,8 @@ PASS  0. params hdc_nc carries a source  — HDC: https://home4.nyc.gov/assets/h
 PASS  0. params nyserda_hp carries a source  — NYSERDA: https://www.nyserda.ny.gov/All-Programs/New-Efficient-Homes-N
 PASS  0. params fha_rate_indication carries a source  — HUD / FHA (lender-quoted): https://hudmultifamily.loan/ (pulled 2026-1
 PASS  0. params ncf carries a source  — HPD: https://www.nyc.gov/site/hpd/services-and-information/term-sheets
+PASS  0. params ncp_size_check carries a source  — https://www.nyc.gov/assets/hpd/downloads/pdfs/services/ncp-termsheet.p
+PASS  0. params ella_2019_page carries a source  — https://shnny.org/fundingguide/extremely-low-and-low-income-affordabil
 PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
 PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
 PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)

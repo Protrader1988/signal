@@ -993,7 +993,7 @@
      40
     ]
    },
-   "amort_years": 40,
+   "amort_years": 30,
    "subordinate_rate": 0.01,
    "construction_rate": null,
    "construction_rate_note": "construction-period mortgage rate not stated in the OS: MISSING; construction interest carried at the engine's planning-band construction convention, labeled",
@@ -1001,9 +1001,26 @@
    "servicing_fee_min": 0.0025,
    "fee_source": "HDC Board memo May 28, 2026 (Series G-K authorizing resolution): 1.00% upfront commitment fee; annual servicing fee of at least 0.25% on first permanent loans (whether the OS rate includes it is not stated)",
    "source": "HDC Multi-Family Housing Revenue Bonds 2026 Series G/H/I Official Statement dated June 11, 2026 (delivered 6/16-6/18/2026), 'PLAN OF FINANCING' new construction mortgage loan chart: https://www.nychdc.com/sites/default/files/2026-06/2026%20GHI%202021%20F3%20OS_06152026.pdf (read 2026-12-07)",
-   "superseded_when": "2026 Series K/L/M (pricing 12/7-12/8/2026, delivery 12/15/2026) final OS posts"
+   "superseded_when": "2026 Series K/L/M (pricing 12/7-12/8/2026, delivery 12/15/2026) final OS posts",
+   "amort_note": "OS loans amortize over 35-40 yrs, but the January 2025 term sheet underwrites 30/30: priced at the term sheet"
   },
-  "note": "Nov 2024 unified sheet for second-mortgage caps; first-mortgage rate = latest published HDC sale (vintage dated)"
+  "note": "Nov 2024 unified sheet for second-mortgage caps; first-mortgage rate = latest published HDC sale (vintage dated)",
+  "term_sheet": {
+   "date": "January 2025",
+   "source": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/hdc-nc-term-sheet.pdf (read 2026-12-07)",
+   "min_units_program": 100,
+   "case_by_case_min_units": 50,
+   "min_units_applies_to": "whole program (Eligible Uses)",
+   "first_underwrite": "fixed: bond rate + 50 bp mortgage insurance; DSCR 1.15 overall (open resolution), 1.20 first / 1.15 overall stand-alone",
+   "first_term_years": 30,
+   "first_amort_years": 30,
+   "first_ltv_max": 0.8,
+   "overall_ltc_max": 0.9,
+   "second_rate_construction": "AFR, 1% paid",
+   "second_rate_perm": 0.01,
+   "second_term": "30 yrs or coterminous",
+   "developer_fee": "tax credit deals only: 15% of improvement costs, 10% of acquisition (HPD QAP); up to 10% of paid portion at closing; rest deferred"
+  }
  },
  "nyserda_hp": {
   "source": "NYSERDA: https://www.nyserda.ny.gov/All-Programs/New-Efficient-Homes-New-York/Heat-Pump-Incentive (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
@@ -1023,5 +1040,17 @@
   "source": "HPD: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
   "table2_columns_verified": false,
   "note": "Table 2's two subsidy columns ($160k-$205k and $380k-$420k) sit under 9%/4% and under/over-120-unit headers that extraction merges: not priced until the column assignment is verified against the PDF"
+ },
+ "ncp_size_check": {
+  "max_units": 45,
+  "date": "updated 06/21/2016",
+  "subsidy_per_unit": 100000,
+  "rate": "1% + 0.25% servicing",
+  "source": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/ncp-termsheet.pdf (read 2026-12-07)",
+  "resolves": "30 vs 45 unit discrepancy: the PDF says up to 45; program status not stated (2016 sheet): stays dormant"
+ },
+ "ella_2019_page": {
+  "note": "SHNNY funding guide, updated 08/29/2019: 100-unit minimum, $65,000/unit ($55,000 with rental subsidy), $15M cap; superseded by the Jan 2025 HDC NC sheet ($20M)",
+  "source": "https://shnny.org/fundingguide/extremely-low-and-low-income-affordability-ella1/"
  }
 }
