@@ -5,13 +5,15 @@ set -u
 cd "$(dirname "$0")/../.."
 OUT=bounty/data/acceptance_run.md
 ACC="2030150019 2026000096+2026000099+2026000100 2025260048"        # Job 9 acceptance cases
-keys=$( (ls bounty/data/briefs/*.md 2>/dev/null | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC; do echo $k; done) | sort -u | tr '\n' ' ')
+# brief keys on record = files on disk + files in the last commit (a crashed run that deleted the folder cannot shrink the set)
+keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD bounty/data/briefs/ 2>/dev/null | grep '\.md$') | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC; do echo $k; done) | sort -u | tr '\n' ' ')
 started=$(date -u +%FT%TZ)
 node bounty/envelope/brief_test.mjs > bounty/data/briefs_test.log 2>&1   # the Job 8 gate first: it writes acceptance.json, which sets the banner
 rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv
 node bounty/engine/coverage.mjs > /tmp/full_cov.log 2>&1
 node bounty/engine/brief.mjs --top 20 > /tmp/full_top.log 2>&1
 node bounty/engine/brief.mjs $keys > /tmp/full_keys.log 2>&1
+BRIEF_CRASH=""; grep -q "^\(ReferenceError\|TypeError\|SyntaxError\|Error\)" /tmp/full_top.log /tmp/full_keys.log && BRIEF_CRASH=1
 {
   echo "# BOUNTY acceptance run: one vintage"
   echo
@@ -25,6 +27,7 @@ node bounty/engine/brief.mjs $keys > /tmp/full_keys.log 2>&1
   echo
   echo "Briefs generated in this run: $(ls bounty/data/briefs/*.md | wc -l) (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at $(head -c 0 /dev/null)$(grep -h -m1 '^Generated' bounty/data/briefs/*.md | cut -c11-26 | sort -u | tr '\n' ' ')UTC"
   echo
+  [ -n "$BRIEF_CRASH" ] && echo "FAIL  brief generation crashed: $(grep -h -m1 -E '^(ReferenceError|TypeError|SyntaxError|Error)' /tmp/full_top.log /tmp/full_keys.log | head -1) (no silent failures)"
   echo '```'
   for t in brief_test.mjs job9_test.mjs job10_test.mjs job11_test.mjs acceptance.test.mjs snapshot.test.mjs; do echo "== $t"; node bounty/envelope/$t 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|ACCEPTANCE|PASS$|FAILED" ; done
   for t in letter_gate_test ledger_test finder_test watcher_test; do echo "== $t.py"; python3 bounty/envelope/$t.py 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED" | tail -12; done

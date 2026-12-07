@@ -34,6 +34,12 @@ check("5h", "QAP Feb 23, 2026: 25% bond test; basis caps $300,000 (9%), $525,000
 check("5i", "SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP flagged unusable", SP.sara.subsidy["9pct_under_120"] === 235000 && SP.shlp.subsidy["4pct_120_plus"] === 100000 && SP.nycaf.for_profit_eligible === true && SP.inventory.find((p) => p.id === "ncp").status === "FLAGGED");
 { const rows = fs.readFileSync(new URL("../data/program_gaps_status_2026-12-07.csv", import.meta.url), "utf8").trim().split("\n").length - 1;
   check("5j", "gaps register worked: all 129 rows carry a status (CLOSED, RECORDED or MISSING with its reason)", rows >= 129, `${rows} rows`); }
+{ const dir = new URL("../data/briefs/", import.meta.url), B = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => fs.readFileSync(new URL(f, dir), "utf8"));
+  const routes = B.flatMap((b) => b.split("\n").filter((l) => /(4% LIHTC \+ HDC BOND SCENARIO \(|9% LIHTC SCENARIO \(IF AWARDED|NCF (ELLA|Mixed Income) Option \()/.test(l)));
+  const fees = B.flatMap((b) => b.split("\n").filter((l) => /DEVELOPER FEE, /.test(l)));
+  check("5k", "every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without", fees.length >= routes.length && fees.every((l) => /total \$[\d,]+ · paid /.test(l) && /deferred \$[\d,]+/.test(l) && /in eligible basis: /.test(l) && /with the fee vs /.test(l)), `${fees.length} fee lines / ${routes.length} routes`);
+  const gates = B.flatMap((b) => b.split("\n").filter((l) => /BORROWER GATES BY ROUTE/.test(l)));
+  check("5l", "every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks", gates.length === B.filter((b) => b.includes("JOB 11 UPDATE")).length && gates.length > 0 && gates.every((l) => /HDC New Construction \(4% route\): no HDFC requirement/.test(l) && /HAF: for-profit expressly eligible/.test(l) && /NCF: HDFC vehicle mandatory/.test(l)), `${gates.length} briefs with a subsidy block (KILLED briefs carry none)`); }
 check("5b", "HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage", SP.nys_home.per_unit_cap["0BR"] === 187658 && SP.nys_home.per_unit_cap["3BR"] === 338419 && /2025 limits/.test(SP.nys_home.per_unit_cap.vintage));
 for (const [k, haf] of [["2030150019", true], ["2026000096+2026000099+2026000100", true], ["2025260048", false], ["2040620023", false], ["2031120018", true]]) {
   const b = brief(k.split("+")), md = b.md;

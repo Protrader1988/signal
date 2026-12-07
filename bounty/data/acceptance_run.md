@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T05:26:03Z · finished 2026-12-07T05:26:27Z · code 0a0381a
+Started 2026-12-07T14:12:09Z · finished 2026-12-07T14:12:41Z · code 54a4aa4 + uncommitted engine changes
 
-coverage table: 50 programs (10 PRICED, 14 STRUCTURE-ONLY, 19 FLAGGED, 7 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 50 programs (10 PRICED, 14 STRUCTURE-ONLY, 19 FLAGGED, 7 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -12,10 +12,10 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json 9a7ab3c0183e
+- bounty/engine/subsidy_params.json 1bc17aeb2b1f
 - bounty/snapshot/manifest.json efe49b7902ec
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 05:26 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 14:12 UTC
 
 ```
 == brief_test.mjs
@@ -66,6 +66,7 @@ PASS  0. params sara carries a source  — HPD SARA term sheet July 2025: https:
 PASS  0. params shlp carries a source  — HPD SHLP term sheet July 2025: https://www.nyc.gov/assets/hpd/download
 PASS  0. params nycaf carries a source  — NYCAF Vacant Property Loan Term Sheet updated Jan 14, 2026; HDC memo S
 PASS  0. params wage_485x carries a source  — HPD 485-x page; Muse program deep-dive audit 2026-12-07 (bounty/inbox/
+PASS  0. params developer_fee carries a source  — HPD QAP Feb 23, 2026 §IX; HDC NC sheet (Nov 2024 / Jan 2025) §7; NCF J
 PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
 PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
 PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)
@@ -125,15 +126,17 @@ PASS  5g. HDC NC per the audit: 80% LTV, 1.50% COI, 50 bp first-year MIP, $1,000
 PASS  5h. QAP Feb 23, 2026: 25% bond test; basis caps $300,000 (9%), $525,000 / $675,000 (4% without / with prevailing wage)
 PASS  5i. SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP flagged unusable
 PASS  5j. gaps register worked: all 129 rows carry a status (CLOSED, RECORDED or MISSING with its reason)  — 129 rows
+PASS  5k. every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without  — 112 fee lines / 112 routes
+PASS  5l. every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks  — 28 briefs with a subsidy block (KILLED briefs carry none)
 PASS  5b. HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage
 PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 228.89 vs bank 221.46
-PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5218682 vs capacity $21877981
+PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5239195 vs capacity $23954985
 PASS  6. 860 EAST 147 STREET + : HAF prices on 50+ unit stacks  — HAF best 215.83 vs bank 208.19
-PASS  6. 860 EAST 147 STREET + : 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $6933520 vs capacity $23205141
+PASS  6. 860 EAST 147 STREET + : 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $6956326 vs capacity $25514273
 PASS  6. 1074 UNIVERSITY AVENUE: HAF does not reach 50 units
-PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $904396 vs capacity $9294764
+PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $911441 vs capacity $10007991
 PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
-PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $355271 vs capacity $3616798
+PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $358026 vs capacity $3895728
 PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 251.37 vs bank 243.45
 PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $3855862 vs capacity $33180000
 JOB 11 ACCEPTANCE PASS

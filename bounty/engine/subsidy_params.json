@@ -193,7 +193,8 @@
     "see": "subsidy_params 485x"
    },
    "reason": "priced in every brief; wage premium at 100+ units is Nikko's cost figure",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "none: no HDFC, borrower-type or track-record requirement (audit 2026-12-07 (program_deep_dive_2026-12-07.md) §2)"
   },
   {
    "id": "420c",
@@ -207,7 +208,8 @@
     "requires": "HDFC or non-profit-controlled owner participating in federal LIHTC; NCF: 420-c needs 70%+ units funded with LIHTC"
    },
    "reason": "rides on LIHTC: does not price while LIHTC equity price is MISSING",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "HDFC / 50%+ charitable-organization control (the exemption creates the need for an HDFC, not the loan)"
   },
   {
    "id": "articlexi",
@@ -222,7 +224,8 @@
     "form": "complete or partial exemption; request originates from the HPD loan program; City Council resolution; HDFC owner"
    },
    "reason": "discretionary and tied to an HPD subsidy program, none of which prices yet",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "HDFC owner"
   },
   {
    "id": "pilot",
@@ -266,7 +269,8 @@
     "note": "ZR §27-131 (2024) names Options 1-4; 'Deep Affordability' and 'Workforce' are the pre-2024 names of the 20%@40% and 30%@115% options, which match Options 3 and 4 term for term"
    },
    "reason": "Options 1-3 price; Option 4 needs bands above 100% AMI that rent_schedule.csv does not publish",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "none: no borrower requirement (audit 2026-12-07 (program_deep_dive_2026-12-07.md) §4)"
   },
   {
    "id": "uap",
@@ -278,7 +282,8 @@
    "read": "2026-12-07",
    "params": {},
    "reason": "priced",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "none: no HDFC, borrower-type or track-record requirement (audit 2026-12-07 (program_deep_dive_2026-12-07.md) §3)"
   },
   {
    "id": "ih_legacy",
@@ -302,7 +307,8 @@
    "read": "2026-12-07",
    "params": {},
    "reason": "priced on HDC 2026 Series G/H sale rates (OS June 11, 2026), HDC NC sheet terms incl. 80% LTV, 1.50% COI, 50 bp MIP, reserves; 25% bond test and $525,000 / $675,000 basis caps (QAP Feb 23, 2026)",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "for-profit and nonprofit both eligible; HPD sponsor review / adverse-findings threshold (QAP §VIII.A.9); application fee $3,000 for-profit / $2,000 nonprofit"
   },
   {
    "id": "lihtc9",
@@ -316,7 +322,8 @@
     "hcr_slihc_per_unit_nyc": 31500
    },
    "reason": "priced as a calendar-gated SCENARIO only (if awarded): equity at the NATIONAL $0.81 (Novogradac Sept 2026); HCR NYC caps $35,000/unit and $2.8M/project annual; 2027 round dates MISSING, so never an assumed award",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "for-profit and nonprofit both eligible; competitive; experience scored, no numeric track-record gate published"
   },
   {
    "id": "slihc",
@@ -471,7 +478,8 @@
    "read": "2026-12-07",
    "params": {},
    "reason": "senior lane; term sheet July 2025: $75,000 (4%/>=120 units) / $235,000 (9%/<120 units); HPD page's single $75,000 figure contradicts the 9% column, sheet governs",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "HDFC (HPD capital); 100% 62+"
   },
   {
    "id": "shlp",
@@ -483,7 +491,8 @@
    "read": "2026-12-07",
    "params": {},
    "reason": "supportive lane, nonprofit control; term sheet July 2025: $100,000 (4%/>=120) / $210,000 (9%/<120); HPD page's $125,000 matches neither, sheet governs",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "long-term control and beneficial ownership must sit with a nonprofit"
   },
   {
    "id": "hdc_nc",
@@ -498,7 +507,8 @@
     "project_max": 20000000
    },
    "reason": "Jan 2025 sheet: 100+ units (50-99 case-by-case), first at bond rate (latest sale: June 11, 2026, Bronx 5.875%-6.100%), 30/30, 1.15x overall; second $65,000/unit to $20M at 1%",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "no HDFC requirement in the sheet (HDFC enters only if electing 420-c / Article XI); track record or JV; financial stability and liquidity (audit 2026-12-07 (program_deep_dive_2026-12-07.md) §5)"
   },
   {
    "id": "lamp_plp",
@@ -525,7 +535,8 @@
     "subsidy_9pct_under120": "380,000-420,000/unit"
    },
    "reason": "Table 2 settled (audit, visual read p.5): 4%/>=120 units $160,000-$205,000; 9%/<120 units $380,000-$420,000; 4%/<120 and 9%/>=120 NOT PUBLISHED. Priced as ELLA Option and Mixed Income Option routes; HDFC + track record or JV",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "HDFC vehicle mandatory, alone or in partnership with for-profit developers; track record or JV"
   },
   {
    "id": "ncp",
@@ -546,7 +557,8 @@
     "max_ami": 165
    },
    "reason": "UNUSABLE as documented: unit cap conflict (sheet 06/21/2016 says 45; HPD page says 30; neither supersedes) and a pure-NCP deal earns no developer fee; reference line only for <=30-unit deals",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "HDFC required, for-profits eligible in partnership with the HDFC"
   },
   {
    "id": "ncf_ncp_rule",
@@ -570,7 +582,8 @@
    "read": "2026-12-06",
    "params": {},
    "reason": "0% / 30-50 yr permanent, HOME units at or below 60% AMI; the dollar cap is the HUD HOME per-unit limit by area and bedroom, not pulled per deal: MISSING",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "for-profit eligible (also local government, nonprofit, CHDO)"
   },
   {
    "id": "htf_fed",
@@ -649,7 +662,8 @@
    "read": "2026-12-06",
    "params": {},
    "reason": "B1 construction layer for 50+ unit non-LIHTC stacks: HCR share at 3% (up to $15M, 50% of the loan), $30M total, 80% LTC, 20% min equity, 36 months; co-lender share at the planning-band construction convention because lender pricing is not published",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "for-profit expressly eligible (also limited-dividend, nonprofit); single-asset entity; 50+ units; no published track-record / JV requirement; HFA + co-lender credit review"
   },
   {
    "id": "fha221d4",
@@ -717,7 +731,8 @@
    "read": "2026-12-07",
    "params": {},
    "reason": "for-profit eligibility OPEN (HDC memo Sep 24, 2026; vacant sheet Jan 14, 2026): gate is a strong NYC affordable track record or an approved JV; up to 130% LTV, SOFR-indexed, 5.5% floor, $10M vacant; acquisition bridge only, not priced in the stack",
-   "applies": {}
+   "applies": {},
+   "borrower_gate": "for-profit eligible since the Jan 14, 2026 sheet; strong NYC affordable track record or approved JV"
   },
   {
    "id": "cpc",
@@ -821,7 +836,8 @@
      "101-120%": 355000
     }
    },
-   "reason": "homeownership lane (06.30.2025 sheet; an older 2018 sheet is still live: stale-sheet trap)"
+   "reason": "homeownership lane (06.30.2025 sheet; an older 2018 sheet is still live: stale-sheet trap)",
+   "borrower_gate": "HDFC (for-sale co-op product)"
   },
   {
    "id": "boe",
@@ -1263,5 +1279,32 @@
   "zone_b_in_effect": 66.19,
   "source": "HPD 485-x page; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)"
  },
- "ncp_label": "HPD Neighborhood Construction Program (NCP) is not HCR's New Construction Capital Program (NCCP), which NCF names as a stacking source"
+ "ncp_label": "HPD Neighborhood Construction Program (NCP) is not HCR's New Construction Capital Program (NCCP), which NCF names as a stacking source",
+ "developer_fee": {
+  "source": "HPD QAP Feb 23, 2026 §IX; HDC NC sheet (Nov 2024 / Jan 2025) §7; NCF July 2025 Table 4; NCP sheet; audit 2026-12-07 (program_deep_dive_2026-12-07.md)",
+  "cap_improvement": 0.15,
+  "cap_acquisition": 0.1,
+  "improvement_excludes": "developer fee, reserves, syndication and partnership expenses",
+  "allowed_only": "when tax credits are used or funds combine with public subsidy programs allowing fees",
+  "ncf_paid_schedule": [
+   [
+    100,
+    50000
+   ],
+   [
+    250,
+    20000
+   ],
+   [
+    null,
+    10000
+   ]
+  ],
+  "ncf_collection": "25% construction closing / 25% substantial completion-TCO / 50% conversion",
+  "deferred_years": 15,
+  "deferred_rule": "deferred fee recognized only if payable from cash flow within 15 years (NCF: no more than 15 years of net cash flow before asset management fees)",
+  "hdc_paid": "HDC allows up to 10% of the paid fee released at closing; the paid amount on an HDC-only deal is NOT PUBLISHED",
+  "hcr_9pct_paid": "HCR CPM deferral: paid share NOT fully re-verified (75% deferred shown as a construction source in Unified Funding practice, 2017 record)",
+  "basis": "fee includable in eligible basis; HPD may require removal of deferred fee on 4% deals where it inflates basis"
+ }
 }
