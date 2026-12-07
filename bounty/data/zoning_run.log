@@ -30,5 +30,18 @@ Traceback (most recent call last):
     raise HTTPError(req.full_url, code, msg, hdrs, fp)
 urllib.error.HTTPError: HTTP Error 503: Service Unavailable
 ZAP layer failed: HTTP Error 503: Service Unavailable
-news radar: 48 scored items
-zoning radar: {'nyc_total': 0, 'nyc_upzonings': 0, 'nyc_in_review_or_approved': 0, 'nyc_lots_covered': 0, 'news_items': 48}
+  news Bedford: HTTP Error 429: Too Many Requests
+  news Yorktown: HTTP Error 429: Too Many Requests
+  news Fishkill: HTTP Error 429: Too Many Requests
+  news Poughkeepsie: HTTP Error 429: Too Many Requests
+  news Hyde Park: HTTP Error 429: Too Many Requests
+  news Stamford: HTTP Error 429: Too Many Requests
+  news Westport: HTTP Error 429: Too Many Requests
+  news Ridgefield: HTTP Error 429: Too Many Requests
+  news New Haven: HTTP Error 429: Too Many Requests
+  news Leonia: HTTP Error 429: Too Many Requests
+  news Bergenfield: HTTP Error 429: Too Many Requests
+  news City Planning Commission rezoning: HTTP Error 429: Too Many Requests
+  news ULURP rezoning Bronx: HTTP Error 429: Too Many Requests
+news radar: 36 scored items
+zoning radar: {'nyc_total': 0, 'nyc_upzonings': 0, 'nyc_in_review_or_approved': 0, 'nyc_lots_covered': 0, 'news_items': 36}

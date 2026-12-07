@@ -1,5 +1,5 @@
 # BOUNTY watcher — DAILY 2026-12-07
 
-0 flags (0 items incl. routine). 1110 watched BBLs; 5 newly watched (their history is baseline, not flagged)
+0 flags (0 items incl. routine). 1115 watched BBLs; 1 newly watched (their history is baseline, not flagged)
 ACRIS: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published). DOB: BIS updated 2026-12-06; DOB NOW updated 2026-12-05.
 
