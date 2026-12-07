@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T02:52:31Z · finished 2026-12-07T02:52:54Z · code 4244d96 + uncommitted engine changes
+Started 2026-12-07T02:54:24Z · finished 2026-12-07T02:54:49Z · code aaec4ec
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 92a76d02a72e
@@ -11,9 +11,9 @@ Inputs (sha256, first 12):
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
 - bounty/engine/subsidy_params.json a8eab1444e14
-- bounty/snapshot/manifest.json 5f71bd4dc00e
+- bounty/snapshot/manifest.json a51a94caeb15
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 02:52 UTC
+Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 02:54 UTC
 
 ```
 == brief_test.mjs
