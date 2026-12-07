@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-07T14:33:15Z",
+ "generated_utc": "2026-12-07T14:36:41Z",
  "verdict": "CONFLICTS",
- "count": 23,
+ "count": 22,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 7,
+  "schema": 6,
   "duplicate": 2,
   "status": 1,
   "sale-price": 8,
@@ -27,16 +27,16 @@
    "file": "offmarket.csv",
    "row": 193,
    "bbl": "",
-   "address": "",
-   "detail": "blank line at line 193",
-   "fix": "delete the blank line"
+   "address": "3509 Webster Avenue",
+   "detail": "line 193 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
   },
   {
    "check": "schema",
    "file": "offmarket.csv",
    "row": 194,
    "bbl": "",
-   "address": "3509 Webster Avenue",
+   "address": "205 West Fordham Road",
    "detail": "line 194 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
@@ -45,7 +45,7 @@
    "file": "offmarket.csv",
    "row": 195,
    "bbl": "",
-   "address": "205 West Fordham Road",
+   "address": "3428 Jerome Avenue",
    "detail": "line 195 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
@@ -54,7 +54,7 @@
    "file": "offmarket.csv",
    "row": 196,
    "bbl": "",
-   "address": "3428 Jerome Avenue",
+   "address": "305 East Kingsbridge Road",
    "detail": "line 196 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
@@ -63,17 +63,8 @@
    "file": "offmarket.csv",
    "row": 197,
    "bbl": "",
-   "address": "305 East Kingsbridge Road",
-   "detail": "line 197 has 13 fields, header has 14",
-   "fix": "quote any value containing a comma"
-  },
-  {
-   "check": "schema",
-   "file": "offmarket.csv",
-   "row": 198,
-   "bbl": "",
    "address": "233 East 204 Street",
-   "detail": "line 198 has 13 fields, header has 14",
+   "detail": "line 197 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
   {
