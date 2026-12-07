@@ -16,6 +16,11 @@ on:
       - "bounty/inbox/deal_inputs.csv"
       - "bounty/inbox/rent_schedule.csv"
       - "bounty/engine/rents.mjs"
+      - "bounty/engine/cost_params.json"
+      - "bounty/engine/diligence.mjs"
+      - "bounty/inbox/market_rent_check.csv"
+      - "bounty/inbox/live_deals.csv"
+      - "bounty/inbox/letters_log.csv"
       - "site/envelope/**"
       - "bounty/engine/envelope_batch.mjs"
       - "bounty/envelope/**"
@@ -60,6 +65,10 @@ jobs:
         run: |
           node bounty/envelope/brief_test.mjs | tee bounty/data/briefs_test.log || true
           node bounty/engine/brief.mjs --top 20
+          keys=$(ls bounty/data/briefs/*.md 2>/dev/null | xargs -n1 basename | sed 's/\.md$//; s/_/+/g' | tr '\n' ' ')
+          [ -n "$keys" ] && node bounty/engine/brief.mjs $keys > /dev/null
+          node bounty/envelope/job10_test.mjs | tee bounty/data/job10_test.log || true
+          node bounty/engine/diligence.mjs | tee bounty/data/diligence_run.log
       - name: Discard finder output that failed its test
         if: steps.finder.outcome == 'failure'
         run: git checkout -- bounty/data/finder_candidates.csv bounty/data/finder.md 2>/dev/null || true; echo "::error::finder test failed; previous candidates kept"
@@ -67,7 +76,7 @@ jobs:
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
-          git add bounty/inbox/zoning.csv bounty/inbox/listings.csv bounty/data/envelope_run.log bounty/data/intake_run.log bounty/data/finder_candidates.csv bounty/data/finder.md bounty/data/finder_test.log bounty/data/briefs bounty/data/briefs_test.log 2>/dev/null || true
+          git add bounty/inbox/zoning.csv bounty/inbox/listings.csv bounty/data/envelope_run.log bounty/data/intake_run.log bounty/data/finder_candidates.csv bounty/data/finder.md bounty/data/finder_test.log bounty/data/briefs bounty/data/briefs_test.log bounty/data/job10_test.log bounty/data/diligence bounty/data/diligence_run.log 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "bounty: envelope write-back, listing intake, finder [skip ci]"
           ok=0

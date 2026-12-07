@@ -20,8 +20,11 @@ const ROOT = path.join(HERE, "..");
 const OUT = path.join(ROOT, "data", "briefs");
 import { CFG, proforma, recycleBreakeven, valueBreakeven, priceAtRecycle, route2Max } from "./proforma.mjs";
 import { voucher, amiRent, parseMix, ADMINS } from "./rents.mjs";
+const COST = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "cost_params.json"), "utf8"));
 export { CFG, proforma, recycleBreakeven, route2Max };
+export const _data = () => ({ S, M, parties, docsByBBL, status, EDES, inbox });
 const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
+const EDES = (() => { try { return new Map(parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "e_designations.csv.gz"))).toString("utf8")).map((r) => [String(r.BBL), r.DESCRIPTION])); } catch { return new Map(); } })();
 const gz = (f) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", f))).toString("utf8"));
 const inbox = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
 const num = (x) => { const v = +String(x ?? "").replace(/[^\d.-]/g, ""); return isFinite(v) ? v : 0; };
@@ -66,6 +69,8 @@ function rowsFor(bbl, rows, cols, addrCol = "address", bronxOnly = true) {
 }
 
 // calibration rows carry CD market rents: they never feed a brief
+const marketCheck = inbox("market_rent_check.csv").filter((r) => r.zips && r.bedrooms && +r.median_asking_rent);
+const mcFor = (zip, br) => marketCheck.find((r) => r.zips.split(/[;| ]+/).includes(String(zip)) && r.bedrooms.toUpperCase().replace("STUDIO", "0BR") === br);
 const dealInputs = new Map(inbox("deal_inputs.csv").filter((r) => r.bbl && r.case !== "calibration").map((r) => [r.bbl, r]));
 
 // ---------------------------------------------------------------- one brief
@@ -138,7 +143,7 @@ export function brief(bbls) {
   // A2. parking status -------------------------------------------------------------
   const pz = [...new Set(lots.map((l) => l.parkingZone).filter(Boolean))];
   const tzRaw = [...new Set(P.map((p) => p.TrnstZone).filter(Boolean))].join("; ");
-  let parkLines;
+  let parkLines, parkFit = null;
   if (!site.result.parking) parkLines = [`Parking: ${MISSING("parking read", `low-density district (${site.result.governing?.district || lots[0].zonedist}): ZR §25-2x low-density read not done for this lot`)}`];
   else if (pz.length !== 1) parkLines = [`Parking: ${MISSING("parking read", pz.length ? `lots fall in more than one transit zone (${pz.join(", ")})` : /25-241/.test(tzRaw) ? `MapPLUTO TrnstZone reads "${tzRaw}": the lot is under the special parking provisions of ZR §25-241, whose code read has not been done; not assumed waived` : `transit zone not on the lot record (MapPLUTO TrnstZone "${tzRaw || "blank"}"); not assumed waived`)}`];
   else {
@@ -147,7 +152,14 @@ export function brief(bbls) {
     const word = pk.rate === 0 ? "WAIVED / NONE" : pk.spacesStandardTier === 0 ? "WAIVED / NONE" : pk.affordableRate < pk.rate ? "REQUIRED (REDUCED for income-restricted units)" : "REQUIRED";
     const why = pk.rate === 0 ? `no requirement in the ${pk.label} (${pk.cite}, City of Yes)` : pk.spacesStandardTier === 0 ? `${(pk.rate * 100).toFixed(0)}% of units would be required, but the count falls within the waiver (${pk.cite})` : `${(pk.rate * 100).toFixed(0)}% of dwelling units (${pk.cite}); income-restricted units ${(pk.affordableRate * 100).toFixed(0)}%`;
     parkLines = [`Parking: ${word}: ${why} · transit zone ${pk.label} (MapPLUTO TrnstZone "${tzRaw}", DCP City of Yes transit zones)`,
-      pk.spacesStandardTier > 0 ? `  BINDS: ${pk.spacesStandardTier} spaces on the standard tier (+${pk.spacesOnAffordableUnits} on affordable-tier units); ${pk.fitsAtGrade ? "fit at grade beside the plate (300 SF/space)" : "do NOT fit at grade beside the plate (300 SF/space): structured or cellar parking changes the fit and the cost"}` : "  Does not bind on this lot."];
+      ...(pk.spacesStandardTier > 0 ? (() => {
+        const per = COST.parking_sf_per_space.value, plate = std.geometry?.floors?.[0]?.plate || 0, open = Math.max(0, site.summary.lotArea - plate);
+        const fit = Math.min(pk.spacesStandardTier, Math.floor(open / per)), short = pk.spacesStandardTier - fit;
+        parkFit = { req: pk.spacesStandardTier, fit, short, cellarSF: short * per };
+        return [`  BINDS: ${pk.spacesStandardTier} spaces required on the standard tier (+${pk.spacesOnAffordableUnits} on affordable-tier units at ${(pk.affordableRate * 100).toFixed(0)}%) · ${fit} fit at grade (open lot ${sf(open)} beside the ${sf(plate)} plate, ${per} SF/space planning convention) · shortfall ${short}`,
+          ...(short > 0 ? [`  To satisfy it: ${sf(short * per)} of parking area off the open lot: a cellar level of that size, or that much ground-floor area taken from the plate, or an off-site / reduction path where ZR Article II Chapter 5 allows one (not read for this lot). Stated as a physical requirement, not a cost.`] : [])]; })()
+        : ["  Does not bind on this lot."]),
+  ];
     Object.assign(row, { parking: word, parking_spaces: pk.spacesStandardTier });
   }
   blocks.push(["2. Envelope (verified)", [
@@ -243,14 +255,36 @@ export function brief(bbls) {
   if (!mix.length) need.push("bedroom mix (required deal_inputs.csv field, e.g. 0BR:2;1BR:5;2BR:4)");
   if (!admin) need.push("voucher administrator (CityFHEPS / NYCHA / HPD) in deal_inputs.csv or brief_config.json brief_rent_case");
   if (!affTable || !affBand) need.push("program table and AMI band for the stacked 25% affordable leg");
-  const mktLines = [], affLines = []; let mkt = 0, affRent = 0;
+  const mktLines = [], affLines = []; let mkt = 0, affRent = 0, marketCapped = false; const marketMissing = [];
   if (mix.length && admin) for (const [br, n] of mix) { const v = voucher(admin, br, zip);
-    if (v.missing) need.push(v.missing); else { mkt += n * v.rent; mktLines.push(`${n} x ${br} at ${$(v.rent)}/mo: ${v.table}, ${v.granularity}, effective ${v.effective}`); } }
+    if (v.missing) { need.push(v.missing); continue; }
+    const m = mcFor(zip, br), capped = m && +m.median_asking_rent < v.rent, use = capped ? +m.median_asking_rent : v.rent;
+    mkt += n * use; if (capped) marketCapped = true; if (!m) marketMissing.push(br);
+    mktLines.push(`${n} x ${br} at ${$(use)}/mo${capped ? " MARKET-CAPPED" : ""}: payment standard ${$(v.rent)} (${v.table}, ${v.granularity}, effective ${v.effective}) · market check ${m ? `${$(+m.median_asking_rent)} (${m.source}, pulled ${m.pull_date}, ${m.comp_count} comps, ${m.submarket}) · gap ${$(+m.median_asking_rent - v.rent)}` : MISSING("market check", `no sourced comp pull for ZIP ${zip} ${br} in bounty/inbox/market_rent_check.csv; this line rests on the payment standard alone`)}`); }
   if (mix.length && affTable && affBand) for (const [br, n] of mix) { const v = amiRent(affTable, affBand, br);
     if (v.missing) need.push(v.missing); else { affRent += n * v.rent; affLines.push(`${n} x ${br} at ${$(v.rent)}/mo: ${v.table} ${affBand}, ${v.granularity}, effective ${v.effective}`); } }
   const refStd = zip ? ["CityFHEPS", "NYCHA", "HPD"].map((a) => `${a} at ZIP ${zip}: ${["0BR", "1BR", "2BR", "3BR"].map((br) => { const v = voucher(a, br, zip); return `${br} ${v.missing ? "MISSING" : $(v.rent)}`; }).join(" · ")} (${a === "HPD" ? voucher("HPD", "1BR", zip).granularity + "; HPD schedule last published 2024-01-01" : voucher(a, "1BR", zip).granularity}, eff. ${voucher(a, "1BR", zip).effective})`) : [];
-  const D = { bsf, units, mkt, aff: affRent, price: land, fheps: fhepsOn };
+  // Job 10 Part 2: environmental flags (E-designation in the snapshot; spills / BCP not yet in the snapshot) ----------
+  const eRows = bbls.map((b, i) => ({ b, e: ctxs[i].e_designation || P[i].EDesigNum || "" })).filter((x) => x.e);
+  const eDesc = eRows.map((x) => `${x.b}: ${x.e}${EDES.get(x.b) ? " (" + EDES.get(x.b) + ")" : ""}`);
+  const envLow = num(di.env_cost_low) || COST.remediation_cost_range.low, envHigh = num(di.env_cost_high) || COST.remediation_cost_range.high;
+  const envNikko = !!(num(di.env_cost_high) || COST.remediation_cost_range.high);
+  const envLines = eRows.length ? [
+    `Environmental flag: (E) designation ${eDesc.join("; ")} (DCP (E) Designations, snapshot ${String(M.e_designations?.extracted_utc || "").slice(0, 10)})`,
+    `OER review fees (official, ${COST.oer_e_fees.source.split(",")[0]}): $${COST.oer_e_fees.notice_to_proceed_and_satisfaction_per_phase.toLocaleString()} per phase of review (Notice to Proceed / Notice of Satisfaction); $${COST.oer_e_fees.additional_review_after_ntp} per added review. Review fees, not remediation.`,
+    envNikko ? `Remediation range (Nikko's figure): low ${$(envLow)} / high ${$(envHigh)}; the economics below run at the HIGH end.`
+             : MISSING("remediation cost range", "no official source publishes one; under Nikko's doctrine it is his figure (deal_inputs.csv env_cost_low / env_cost_high, or cost_params.json). The break-even EXCLUDES remediation"),
+  ] : [];
+  const spillNote = "Spill and Brownfield Cleanup Program flags: read not done (NYS DEC spill and remediation-site data are not in the snapshot yet)";
+  const nikkoPark = num(di.parking_cost_per_space) || null;
+  const parkCost = parkFit && parkFit.short > 0 && nikkoPark ? parkFit.short * nikkoPark : 0;
+  const extraUses = parkCost + (eRows.length && envNikko ? envHigh : 0);
+  const D = { bsf, units, mkt, aff: affRent, price: land, fheps: fhepsOn, extraUses };
   let rbe = null, headline = "NOT MODELED", r200 = null, modeled = false;
+  let stressFragile = false, stressLines = [];
+  const qual = () => [parkFit && parkFit.short > 0 ? (parkCost ? `includes parking at Nikko's ${$(nikkoPark)}/space (${parkFit.short} spaces)` : `break-even excludes parking: ${parkFit.req} required, ${parkFit.fit} fit at grade`) : "",
+    eRows.length ? (envNikko ? `includes (E) remediation at the high end ${$(envHigh)} (Nikko's figure; low ${$(envLow)})` : "break-even excludes (E) remediation: no remediation figure (Nikko's to set)") : "",
+    marketCapped ? "market leg MARKET-CAPPED on at least one bedroom type" : marketMissing.length ? "market leg rests on the payment standard alone (no sourced market comp pull for this ZIP)" : ""].filter(Boolean);
   const mixLine = mix.length ? `Bedroom mix used: ${mix.map(([b, n]) => `${n} x ${b}`).join(", ")} = ${units} units (${mixFromDeal ? `deal_inputs.csv${di.source ? ", " + di.source : ""}` : `default: Level 2 test-fit mix 20% studio / 50% 1BR / 30% 2BR on the ${u680(std)}-unit legal max @680, largest-remainder rounding`})` : MISSING("bedroom mix", "no deal_inputs.csv row with a mix for this site");
   if (need.length) {
     blocks.push(["5. Economics at the planning band", [...need.map((n) => MISSING("rent input", n)), ...(mix.length ? [mixLine] : []),
@@ -266,6 +300,16 @@ export function brief(bbls) {
     const steps = [...new Set([...CFG.ladder_psf, ...(!below && rbe < CFG.ladder_psf.at(-1) ? [Math.round(rbe * 100) / 100] : [])])].sort((x, y) => x - y);
     const pf = (r) => `cash in ${$(r.cashIn)} · cash out at refi ${$(r.cashOutAtRefi)} · ${r.trapped > 0 ? `traps ${$(r.trapped)}` : `clears by ${$(-r.trapped)}`} · yield on cost ${(r.yieldOnCost * 100).toFixed(2)}% · ${r.verdict}`;
     headline = below ? "BELOW BUILD FLOOR" : rbe >= CFG.strong_recycle_breakeven_psf ? "STRONG" : "WORKING";
+    const SB = COST.stress, pr = CFG.refi.perm_rate, xc = CFG.exit_cap;
+    const cases = [["base", {}], ["(a) perm +100bps", { perm_rate: pr + SB.perm_rate_bump }], ["(b) exit cap +50bps", { exit_cap: xc + SB.exit_cap_bump }], ["(c) both", { perm_rate: pr + SB.perm_rate_bump, exit_cap: xc + SB.exit_cap_bump }]];
+    const st_ = cases.map(([n, x]) => ({ n, conv: recycleBreakeven({ ...D, stress: x }), dscr: recycleBreakeven({ ...D, stress: x }, "trappedAtPerm") }));
+    const fmt = (v) => v == null ? "none" : $(v, 2);
+    const breaks = st_.slice(1).filter((x) => x.conv == null || x.conv < floor).map((x) => x.n);
+    const breaksD = st_.filter((x) => x.dscr == null || x.dscr < floor).map((x) => x.n);
+    stressFragile = !below && (st_[3].conv == null || st_[3].conv < floor);
+    stressLines = [`Stress band (recycle convention: trapped = uses - 70% of stacked value): ${st_.map((x) => `${x.n} ${fmt(x.conv)}`).join(" · ")}${breaks.length ? ` · BREAKS the $${floor} floor under ${breaks.join(", ")}` : ` · no stress breaks the $${floor} floor`}. The perm rate does not enter this test, so (a) cannot move it.`,
+      `DSCR-sized check (trapped against the perm loan actually sized, lesser of 70% and 1.20x DSCR): ${st_.map((x) => `${x.n} ${fmt(x.dscr)}`).join(" · ")}${breaksD.length ? ` · below the $${floor} floor under ${breaksD.join(", ")}` : ""}. Shown for the perm-rate stress; the verdict stays on the base convention.`];
+    Object.assign(row, { be_stress_cap: st_[2].conv == null ? "" : +st_[2].conv.toFixed(2), be_stress_both: st_[3].conv == null ? "" : +st_[3].conv.toFixed(2), be_dscr_base: st_[0].dscr == null ? "" : +st_[0].dscr.toFixed(2), be_dscr_perm_stress: st_[1].dscr == null ? "" : +st_[1].dscr.toFixed(2), stress_fragile: stressFragile ? "Y" : "" });
     blocks.push(["5. Economics at the planning band", [mixLine,
       `Market leg (voucher case, administrator ${admin}): ${$(mkt)}/mo across ${units} units`, ...mktLines,
       `Affordable leg (stacked case, ${CFG.stacked.affordable_share * 100}% of units): ${affTable} ${affBand}`, ...affLines,
@@ -276,14 +320,17 @@ export function brief(bbls) {
       below ? `RECYCLE BREAK-EVEN: ${rbe == null ? "none (traps cash even at $0/SF)" : $(rbe, 2) + "/SF"}, below the $${floor} build floor.`
             : `RECYCLE BREAK-EVEN: this deal works up to ${$(rbe, 2)} per SF hard cost (trapped cash = $0).`,
       `Value break-even: ${vbe == null ? "n/a" : $(vbe, 2) + " per SF"} (yield on cost = ${(CFG.exit_cap * 100).toFixed(2)}% exit cap).`,
-      `Verdict: ${headline}. The $${CFG.screen_line_psf}/BSF screen (${screen(basis.v)}) is separate.`,
+      `Verdict: ${headline}${qual().length ? ` (${qual().join("; ")})` : ""}. The $${CFG.screen_line_psf}/BSF screen (${screen(basis.v)}) is separate.`,
+      ...stressLines,
       ...steps.map((h) => `${$(h, h % 1 ? 2 : 0)}/SF${!below && Math.abs(h - rbe) < 0.01 ? " (break-even)" : ""}: ${pf(proforma({ ...D, hard: h }))}`),
     ]]);
     const r2 = CFG.hard_cost_run_psf.map((h) => [h, route2Max(D, h)]);
+    const r2s = CFG.hard_cost_run_psf.map((h) => [h, route2Max({ ...D, stress: { perm_rate: CFG.refi.perm_rate + COST.stress.perm_rate_bump } }, h)]);
     blocks.push(["7. Routes", [
       `SUBSIDY: subsidy route not modeled yet (affordable tier ${sf(aff.governing)}, ${aff.basis})`,
       `FINANCING: max viable price ${r2.map(([h, x]) => `${x.price == null ? "none" : $(x.price)} at ${$(h)}/SF (binds: ${x.binds})`).join("; ")} → ${r2.some(([, x]) => x.price != null && x.price >= land) ? "carries at the current price basis" : "does not carry at the current price basis"}`,
-      `RECYCLE: ${below ? "recycle does not clear at any buildable cost" : `clears up to ${$(rbe, 2)}/SF (no unit-count floor when the recycle test passes)`}`,
+      `FINANCING at perm +100bps: ${r2s.map(([h, x]) => `${x.price == null ? "none" : $(x.price)} at ${$(h)}/SF (binds: ${x.binds})`).join("; ")}`,
+      `RECYCLE: ${below ? "recycle does not clear at any buildable cost" : `clears up to ${$(rbe, 2)}/SF (no unit-count floor when the recycle test passes)`}${stressFragile ? " · STRESS-FRAGILE: the combined stress breaks the $" + CFG.build_floor_psf + " floor" : ""}${qual().length ? ` · ${qual().join("; ")}` : ""}`,
     ]]);
     Object.assign(row, { zip, administrator: admin, mix: mix.map(([b, n]) => `${b}:${n}`).join(";"), units_econ: units, rent_mkt_month: mkt, rent_aff_month: affRent,
       recycle_breakeven_psf: rbe == null ? "" : +rbe.toFixed(2), value_breakeven_psf: vbe == null ? "" : +vbe.toFixed(2), ladder_verdict: headline,
@@ -319,7 +366,8 @@ export function brief(bbls) {
     : `Availability: not listed; off-market (owner-letter route); availability unconfirmed`;
   bl.push(availability);
   if (row.units_econ >= 100) bl.unshift(`485-x at ${row.units_econ} units (100+): the construction wage requirement applies and is NOT priced in the hard cost; the stacked case's $500/unit tax assumes the exemption is taken (subsidy model, Job 9).`);
-  if (row.parking_spaces > 0) bl.unshift(`Parking binds: ${row.parking_spaces} required spaces (block 2) are NOT priced in the economics; a structured or cellar garage raises cost and can cut the fit. Price it before any offer.`);
+  if (parkFit && parkFit.short > 0) bl.unshift(parkCost ? `Parking: ${parkFit.short} spaces priced at Nikko's ${$(nikkoPark)}/space = ${$(parkCost)} in uses.` : `Parking binds: ${parkFit.req} required, ${parkFit.fit} fit at grade, shortfall ${parkFit.short} (${sf(parkFit.cellarSF)} of parking area, block 2). Not priced: the cost is Nikko's figure (deal_inputs.csv parking_cost_per_space).`);
+  bl.push(...envLines, spillNote);
   blocks.push(["9. Blockers and unknowns", bl]);
 
   // 10. Recommendation -----------------------------------------------------------------------
@@ -335,9 +383,9 @@ export function brief(bbls) {
   else if (rent == null) { recWord = "NO RECOMMENDATION"; rec = `The economics need this site's sourced rent inputs (block 5). Screen alone: ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF.`; }
   else if (screen(basis.v) === "FAIL") { recWord = headline === "BELOW BUILD FLOOR" ? "PASS" : "HOLD"; rec = `${basis.kind} ${$(basis.v)} is ${$(psf(basis.v), 2)}/BSF, over the $${CFG.screen_line_psf} line; it recycles up to ${rbe == null ? "no" : $(rbe, 2) + "/SF"} hard cost.`; }
   else if (headline === "BELOW BUILD FLOOR") { recWord = "HOLD"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF but recycle does not clear at any buildable cost (break-even ${rbe == null ? "none" : $(rbe, 2) + "/SF"}, below the $${CFG.build_floor_psf} floor). Pursue only at or under the walk price.`; }
-  else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.${row.units_econ >= 100 ? ` 100+ units: the 485-x wage requirement is unpriced.` : ""}${row.parking_spaces > 0 ? ` Parking binds (${row.parking_spaces} spaces, unpriced): price it first.` : ""}`; }
+  else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.${row.units_econ >= 100 ? ` 100+ units: the 485-x wage requirement is unpriced.` : ""}${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}${stressFragile ? " STRESS-FRAGILE." : ""}`; }
   const ladderLine = walk == null ? `Offer ladder: ${MISSING("open / settle / walk", "rent inputs missing")}` : walk > 0
-    ? `Offer ladder (capped at the $${CFG.screen_line_psf}/BSF ceiling ${$(ceiling)}; ${terms(settle)} terms at or under ${$(CFG.cash_terms_max_price)}, financed above): open ${$(open)} · settle ${$(settle)} (break-even $${CFG.strong_recycle_breakeven_psf}) · walk ${$(walk)} (break-even $${CFG.working_recycle_breakeven_psf})`
+    ? `Offer ladder (capped at the $${CFG.screen_line_psf}/BSF ceiling ${$(ceiling)}; cash terms at or under ${$(CFG.cash_terms_max_price)}, financed above): open ${$(open)} · settle ${$(settle)} (break-even $${CFG.strong_recycle_breakeven_psf}) · walk ${$(walk)} (break-even $${CFG.working_recycle_breakeven_psf})`
     : `Offer ladder: no price recycles at $${CFG.working_recycle_breakeven_psf}/SF hard; walk is $0.`;
   blocks.push(["10. Recommendation", [`${recWord}: ${rec}`, ladderLine, "Nothing here feeds a letter until Muse verifies it against its test."]]);
   Object.assign(row, { state: stateWord || "candidate", recommendation: recWord, open: open == null ? "" : Math.round(open), settle: settle == null ? "" : Math.round(settle), walk: walk == null ? "" : Math.round(walk) });

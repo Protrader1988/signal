@@ -1,0 +1,16 @@
+{
+  "_about": "Job 10 parameters. Doctrine (Nikko 2026-12-06): legally enforced figures are exact from the source; market rents are observed, sourced and dated; cost assumptions are Nikko's. Nothing here is estimated: a figure with no source or no Nikko entry is null and reads MISSING.",
+  "oer_e_fees": {
+    "source": "NYC Mayor's Office of Environmental Remediation, E Fees page, https://www.nyc.gov/site/oer/remediation/e-fees.page (read 2026-12-07; page states no effective date or rule citation)",
+    "notice_to_proceed_and_satisfaction_per_phase": 1325,
+    "additional_review_after_ntp": 475,
+    "notice_of_no_objection_minor": 475,
+    "note": "OER review fees only; they are not remediation cost. OER asks applicants not to pay until a fee request issues with an OER project number."
+  },
+  "remediation_cost_range": { "low": null, "high": null, "source": null,
+    "note": "No official source publishes a per-site (E) / spill / BCP remediation cost range (searched NYC OER and NYS DEC 2026-12-07; published figures are site-specific remedial work plans, not benchmarks). Under Nikko's doctrine this is his cost assumption: set a standing low/high here or per deal in deal_inputs.csv (env_cost_low, env_cost_high)." },
+  "parking_cost_per_space_nikko": { "at_grade": null, "structured": null, "below_grade": null,
+    "note": "Nikko's own figures only (Job 10 Part 1 amendment 2026-12-06). Null = parking is reported, never priced. Per deal: deal_inputs.csv parking_cost_per_space." },
+  "parking_sf_per_space": { "value": 300, "note": "the engine's planning area per space incl. aisle (engine.js fitsAtGrade); a planning convention, not a code figure" },
+  "stress": { "perm_rate_bump": 0.01, "exit_cap_bump": 0.005, "note": "Job 10 Part 3: (a) perm +100bps, (b) exit cap +50bps, (c) both" }
+}

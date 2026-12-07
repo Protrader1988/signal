@@ -9,9 +9,12 @@ import { fileURLToPath } from "node:url";
 export const CFG = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "brief_config.json"), "utf8"));
 const C = CFG.construction_loan, F = CFG.refi, ST = CFG.stacked;
 export const finFactor = C.origination + C.rate * (C.build_months / 12) * C.avg_drawn;   // origination + interest reserve, per $ of loan
-export const k = (() => { const r = F.perm_rate / 12, n = F.amort_years * 12; return 12 * r / (1 - Math.pow(1 + r, -n)); })();
+export const kAt = (rate) => { const r = rate / 12, n = F.amort_years * 12; return 12 * r / (1 - Math.pow(1 + r, -n)); };
+export const k = kAt(F.perm_rate);
+// Stress (Job 10 Part 3): d.stress = { perm_rate, exit_cap } overrides; d.extraUses = costs added to uses (Nikko's own figures only, e.g. parking at his $/space)
 
-export function noi({ units, mkt, aff, fheps: fhepsOn = true }) {
+export function noi({ units, mkt, aff, fheps: fhepsOn = true, stress = {} }) {
+  const cap = stress.exit_cap ?? CFG.exit_cap;
   const v = 1 - CFG.vacancy;
   const baseIncome = mkt * 12;
   const stackRent = (ST.affordable_share * aff + (1 - ST.affordable_share) * mkt) * 12;
@@ -19,31 +22,34 @@ export function noi({ units, mkt, aff, fheps: fhepsOn = true }) {
   const egiBase = baseIncome * v, egiStacked = (stackRent + rubs + fheps) * v;
   const base = egiBase - units * (CFG.opex_per_unit + CFG.taxes_per_unit_base);
   const stacked = egiStacked - units * (CFG.opex_per_unit + CFG.taxes_per_unit_stacked);
-  return { egiBase, egiStacked, rubs, fheps, base, stacked, valueBase: base / CFG.exit_cap, valueStacked: stacked / CFG.exit_cap };
+  return { egiBase, egiStacked, rubs, fheps, base, stacked, valueBase: base / cap, valueStacked: stacked / cap };
 }
 
 export function proforma(d) {
   const { bsf, price, hard } = d, N = noi(d);
   const hardCost = hard * bsf, soft = CFG.soft_pct_of_hard * hardCost, carry = CFG.carry_pct_of_hard * hardCost, closing = CFG.closing_pct_of_price * price;
-  const S = price + closing + hardCost + soft + carry;                                       // uses before financing
+  const extra = d.extraUses || 0;
+  const S = price + closing + hardCost + soft + carry + extra;                               // uses before financing
   const ltvCap = C.max_ltv_of_base_value * N.valueBase;
   let uses = S / (1 - C.max_ltc_of_total_uses * finFactor), loan = C.max_ltc_of_total_uses * uses, binding = "85% of total uses";
   if (loan > ltvCap) { loan = ltvCap; uses = S + finFactor * loan; binding = "70% of base value"; }
   const financing = uses - S;
   const refi = F.ltv_of_stacked_value * N.valueStacked;
   const cashIn = uses - loan, cashOutAtRefi = refi - loan, trapped = uses - refi;          // recycle clears when trapped <= 0
-  const dscrLoan = N.stacked / F.dscr / k, perm = Math.min(refi, dscrLoan);
-  const cf = N.stacked - perm * k;
-  return { ...N, hard, hardCost, soft, carry, closing, financing, uses, loan, binding, refi, cashIn, cashOutAtRefi, trapped,
+  const kk = d.stress?.perm_rate != null ? kAt(d.stress.perm_rate) : k;
+  const dscrLoan = N.stacked / F.dscr / kk, perm = Math.min(refi, dscrLoan);
+  const cf = N.stacked - perm * kk;
+  return { ...N, hard, hardCost, soft, carry, closing, extra, financing, uses, loan, binding, refi, cashIn, cashOutAtRefi, trapped,
     yieldOnCost: N.stacked / uses, perm, permBinding: perm === refi ? "70% of stacked value" : "1.20x DSCR", cashFlow: cf,
+    trappedAtPerm: uses - perm,                                   // DSCR-sized check: trapped against the perm loan actually sized
     cashOnCash: trapped > 0 ? cf / trapped : Infinity, verdict: trapped <= 0 ? "full recycle" : cashOutAtRefi > 0 ? "partial" : "trapped" };
 }
 
 const bisect = (f, lo, hi, it = 80) => { let a = lo, b = hi, fa = f(a); if (fa * f(b) > 0) return null; for (let i = 0; i < it; i++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } return (a + b) / 2; };
 /** hard $/SF at which trapped cash = 0 (null if it traps even at $0). */
-export const recycleBreakeven = (d) => { const f = (h) => proforma({ ...d, hard: h }).trapped; return f(0) > 0 ? null : bisect(f, 0, 1000) ?? Infinity; };
+export const recycleBreakeven = (d, key = "trapped") => { const f = (h) => proforma({ ...d, hard: h })[key]; return f(0) > 0 ? null : bisect(f, 0, 1000) ?? Infinity; };
 /** hard $/SF at which yield on cost (stacked NOI / total uses) falls to the exit cap. */
-export const valueBreakeven = (d) => bisect((h) => proforma({ ...d, hard: h }).yieldOnCost - CFG.exit_cap, 0, 2000);
+export const valueBreakeven = (d) => bisect((h) => proforma({ ...d, hard: h }).yieldOnCost - (d.stress?.exit_cap ?? CFG.exit_cap), 0, 2000);
 /** price at which the recycle break-even equals `hard` (0 if no price does). */
 export const priceAtRecycle = (d, hard) => { const f = (p) => proforma({ ...d, price: p, hard }).trapped; if (f(0) > 0) return 0; return bisect(f, 0, 1e9) ?? 1e9; };
 
