@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T19:21:26Z · finished 2026-12-07T19:21:59Z · code 24160cf
+Started 2026-12-07T20:30:19Z · finished 2026-12-07T20:30:55Z · code 46dd1a0 + uncommitted engine changes
 
 coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -12,10 +12,12 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json 84f08cc29c68
+- bounty/engine/subsidy_params.json 47cb42a1cb6f
 - bounty/snapshot/manifest.json 8de5be9d8662
 
-Briefs generated in this run: 32 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 19:21 UTC
+Briefs coverage (finder, 12,019 candidates): 15 of 15 screen-passing candidates with a real price (listing ask, letter, off-market) carry a brief. 8,628 more pass only on the DOF market-value proxy: no seller price exists, so they are target rows for outreach, not decision briefs (36 of them already carry one).
+
+Briefs generated in this run: 44 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 20:30 UTC
 
 ```
 == brief_test.mjs
@@ -118,22 +120,25 @@ PASS  5. LIHTC equity sourced and labeled NATIONAL (9% $0.81 / 4% $0.82)
 PASS  5. HDC NC second mortgage $65,000/unit capped at $20,000,000/project (visible on the coverage table)
 PASS  5. HTF $140,000/unit, $10.5M/project; CIF $150,000/unit, $2M; HAF $15M / $30M / 80% LTC / 3% / 50+ units; AHP member agreement Jan 8, 2027
 PASS  5. NCF Table 2 settled by the audit; 2027 HCR dates, FHA note rate, HDC construction rate stay MISSING; HDC perm rate carries its sale vintage
-PASS  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate  — 28 lines
-PASS  5d. every NCF route line names its Table 2 column and prints the other cell as NOT PUBLISHED  — 56 lines
+PASS  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate  — 40 lines
+PASS  5d. every NCF route line names its Table 2 column and prints the other cell as NOT PUBLISHED  — 80 lines
 PASS  5e. no brief prints the unpublished NYSERDA per-unit figures; PBV is out of every proforma
 PASS  5f. NCF Table 2 per the audit: ELLA 100% $160,000 (4%/>=120) / $380,000 (9%/<120); Mixed Income $205,000 / $420,000
 PASS  5g. HDC NC per the audit: 80% LTV, 1.50% COI, 50 bp first-year MIP, $1,000/unit operating reserve, $400/unit/yr replacement reserve
 PASS  5h. QAP Feb 23, 2026: 25% bond test; basis caps $300,000 (9%), $525,000 / $675,000 (4% without / with prevailing wage)
 PASS  5i. SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP flagged unusable
 PASS  5j. gaps register worked: all 129 rows carry a status (CLOSED, RECORDED or MISSING with its reason)  — 129 rows
-PASS  5k. every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without  — 112 fee lines / 112 routes
-PASS  5l. every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks  — 28 briefs with a subsidy block (KILLED briefs carry none)
-PASS  R1. readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label  — 56 lines
+PASS  5k. every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without  — 160 fee lines / 160 routes
+PASS  5l. every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks  — 40 briefs with a subsidy block (KILLED briefs carry none)
+PASS  R1. readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label  — 80 lines
 PASS  R1b. readiness 1: University NCP line states the 30-vs-45 cap conflict at 36 affordable-tier units (25 standard-tier), unresolved  — -   NCP (terms per HPD's published sheet dated 06/21/2016; not on the agency's current index: confirm availability befor
 PASS  R4. readiness 4: 1720 Boone prices on $5,900,000, broker-confirmed (Charles Wong, by phone to Nikko, 2026-12-07)
-PASS  P5. portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates  — 31 rows / 31 live briefs
-PASS  B10. block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10  — 28 briefs
+PASS  P5. portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates  — 43 rows / 43 live briefs
+PASS  B10. block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10  — 40 briefs
 PASS  D6. DEC remediation (BCP) and spill reads are real on every brief (no 'read not done'); spill flags carry no cost
+PASS  J2a. Job 12 2a: Boone's $5,600,000 ask is a superseded note; the verdict computes on $5,900,000 (no 'record conflicts' hold)
+PASS  J2b. Job 12 2b: every brief with a subsidy route labels the unit-count basis (tier and divisor) on its subsidy lines  — 40 briefs
+PASS  J4. Job 12 4: every subsidy brief prints its QCT / DDA status (HUD 2026) or a named MISSING; the HDC construction rate is stated NOT PUBLISHED; NYC equity search recorded
 PASS  5b. HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage
 PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 224.59 vs bank 217.16
 PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5567480 vs capacity $23968943

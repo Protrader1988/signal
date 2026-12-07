@@ -26,7 +26,7 @@ BX_ENV = {"xmin": -73.935, "ymin": 40.784, "xmax": -73.747, "ymax": 40.918, "spa
 NOW = datetime.now(timezone.utc)
 
 # days between refreshes; pluto/geom refresh when DCP publishes a new version (checked every run)
-CADENCE = {"pluto": "release", "ztld": 30, "dob": 7, "acris": 7, "fema": 30, "dof": 30, "dcp_layers": 30, "context": "after inputs", "dec_remediation": 30, "dec_spills": 30}
+CADENCE = {"pluto": "release", "ztld": 30, "dob": 7, "acris": 7, "fema": 30, "dof": 30, "dcp_layers": 30, "context": "after inputs", "dec_remediation": 30, "dec_spills": 30, "hud_qct_dda": 30}
 
 
 # ---------------------------------------------------------------- http
@@ -386,6 +386,42 @@ def ds_dec_spills(m):
           rows=len(rows), resolved=sum(1 for r in rows if r["bbl"]), **e)
     print(f"dec_spills: {len(rows)} Bronx rows, {sum(1 for r in rows if r['bbl'])} resolved to a BBL")
 
+HUD_QCT = "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0"
+HUD_DDA = "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Difficult_Development_Areas_2026/FeatureServer/0"
+
+def ds_hud_qct_dda(m):
+    """HUD 2026 Qualified Census Tracts (2020 tracts) and Small DDAs (2020 ZCTAs), effective Jan 1, 2026, resolved per Bronx lot:
+    QCT by PLUTO BCT2020 -> tract GEOID; DDA by the PLUTO lot point inside the HUD ZCTA polygon (HUD says use the ZCTA, not the USPS ZIP)."""
+    from shapely.geometry import Polygon, Point
+    from shapely.strtree import STRtree
+    _, q = arcgis_all(HUD_QCT, where="STATE='36' AND COUNTY='005'", out_fields="GEOID,TRACT,NAME", geom=False)
+    qct = {f["attributes"]["GEOID"] for f in q}
+    _, d = arcgis_all(HUD_DDA, geometry=BX_ENV, out_fields="ZCTA5,DDA_CODE,DDA_NAME,DDA_TYPE", precision=6)
+    polys, attrs = [], []
+    for f in d:
+        g = f.get("geometry") or {}
+        for ring in g.get("rings", []):
+            try: polys.append(Polygon(ring)); attrs.append(f["attributes"])
+            except Exception: pass
+    tree = STRtree(polys)
+    rows = []
+    for r in read_csv_gz("pluto.csv.gz"):
+        bbl = str(r.get("BBL") or r.get("bbl") or "").split(".")[0]
+        bct = str(r.get("BCT2020") or "").split(".")[0]
+        geoid = ("36005" + bct[1:].zfill(6)) if bct else ""
+        dda = ""
+        try:
+            pt = Point(float(r["Longitude"]), float(r["Latitude"]))
+            for i in tree.query(pt):
+                if polys[i].contains(pt): dda = attrs[i]["ZCTA5"]; break
+        except Exception: pass
+        rows.append({"bbl": bbl, "tract_geoid": geoid, "qct": "Y" if geoid in qct else ("N" if geoid else ""), "dda_zcta": dda, "dda": "Y" if dda else "N"})
+    e = write_csv_gz("hud_qct_dda.csv.gz", rows, ["bbl", "tract_geoid", "qct", "dda_zcta", "dda"])
+    entry(m, "hud_qct_dda", dataset="HUD 2026 Qualified Census Tracts and Small Difficult Development Areas (Bronx lots)", publisher="HUD PD&R",
+          source=f"{HUD_QCT} ; {HUD_DDA}", publisher_release="2026 designations, effective 2026-01-01 (FR 2025-09-30)",
+          rows=len(rows), qct_tracts=len(qct), dda_zctas=len({a["ZCTA5"] for a in attrs}), **e)
+    print(f"hud_qct_dda: {len(qct)} Bronx QCTs, {len({a['ZCTA5'] for a in attrs})} DDA ZCTAs in the Bronx extent, {sum(1 for r in rows if r['qct']=='Y')} QCT lots, {sum(1 for r in rows if r['dda']=='Y')} DDA lots")
+
 def ds_dcp_layers(m):
     """DCP layers the engine needs offline: zoning districts, special districts, E-designations, street centerline widths."""
     out = {}
@@ -548,7 +584,7 @@ def ds_context(m):
 
 
 DATASETS = {"pluto": ds_pluto, "ztld": ds_ztld, "dcp_layers": ds_dcp_layers, "fema": ds_fema, "dof": ds_dof, "dob": ds_dob,
-            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "context": ds_context}
+            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "hud_qct_dda": ds_hud_qct_dda, "context": ds_context}
 
 def pluto_release_changed(m):
     try:

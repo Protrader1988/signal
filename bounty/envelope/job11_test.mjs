@@ -54,6 +54,13 @@ check("5i", "SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP 
   const terms = B.filter((b) => /^## 10\./m.test(b));
   check("B10", "block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10", terms.length > 0 && terms.every((b) => /cash terms at or under \$2,000,000, financed above/.test(b)), `${terms.length} briefs`);
   check("D6", "DEC remediation (BCP) and spill reads are real on every brief (no 'read not done'); spill flags carry no cost", B.every((b) => !/DEC remediation-site \(incl\. Brownfield Cleanup Program\) flag: read not done/.test(b) && !/spill read not done/.test(b)) && B.every((b) => !/spill incidents on this lot/.test(b) || /flag only: no cost attached/.test(b))); }
+{ const dir = new URL("../data/briefs/", import.meta.url), F = fs.readdirSync(dir).filter((f) => f.endsWith(".md")), B = F.map((f) => fs.readFileSync(new URL(f, dir), "utf8"));
+  const boone = fs.readFileSync(new URL("2030150019.md", dir), "utf8");
+  check("J2a", "Job 12 2a: Boone's $5,600,000 ask is a superseded note; the verdict computes on $5,900,000 (no 'record conflicts' hold)", /Superseded: ask \$5,600,000/.test(boone) && !/The record conflicts/.test(boone) && !/CONFLICT: the record carries/.test(boone));
+  const sub = B.filter((b) => /^## 7\. Routes/m.test(b) && /SUBSIDY ROUTE \(Job 9\)/.test(b));
+  check("J2b", "Job 12 2b: every brief with a subsidy route labels the unit-count basis (tier and divisor) on its subsidy lines", sub.length > 0 && sub.every((b) => /\[unit basis: \d+ = (standard|qualifying affordable) tier, [\d,]+ SF \/ 680 SF per unit/.test(b)), `${sub.length} briefs`);
+  const gate = B.filter((b) => /BORROWER GATES BY ROUTE/.test(b));
+  check("J4", "Job 12 4: every subsidy brief prints its QCT / DDA status (HUD 2026) or a named MISSING; the HDC construction rate is stated NOT PUBLISHED; NYC equity search recorded", gate.every((b) => /QCT \/ DDA \(HUD 2026, effective Jan 1, 2026\)|MISSING: QCT \/ DDA status/.test(b)) && SP.hdc_nc.first_mortgage_rate.construction_rate === null && /NOT PUBLISHED as a mortgage rate/.test(SP.hdc_nc.first_mortgage_rate.construction_rate_note) && SP.lihtc_equity.nyc_specific === null); }
 check("5b", "HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage", SP.nys_home.per_unit_cap["0BR"] === 187658 && SP.nys_home.per_unit_cap["3BR"] === 338419 && /2025 limits/.test(SP.nys_home.per_unit_cap.vintage));
 for (const [k, haf] of [["2030150019", true], ["2026000096+2026000099+2026000100", true], ["2025260048", false], ["2040620023", false], ["2031120018", true]]) {
   const b = brief(k.split("+")), md = b.md;

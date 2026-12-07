@@ -5,8 +5,17 @@ set -u
 cd "$(dirname "$0")/../.."
 OUT=bounty/data/acceptance_run.md
 ACC="2030150019 2026000096+2026000099+2026000100 2025260048"        # Job 9 acceptance cases
+# Briefs at finder scale (Muse Job 12, item 3): every finder candidate with a real price (listing ask, letter or off-market figure, not the
+# DOF market-value proxy) that clears the $120/BSF screen is briefed in the same run.
+FINDER=$(python3 -c "
+import csv
+for r in csv.DictReader(open('bounty/data/finder_candidates.csv')):
+    try: p = float(r['price_per_bsf'])
+    except: continue
+    if r['price_basis'] not in ('', 'DOF market value (proxy)') and p <= 120: print(r['bbls'])
+" 2>/dev/null | tr '\n' ' ')
 # brief keys on record = files on disk + files in the last commit (a crashed run that deleted the folder cannot shrink the set)
-keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD bounty/data/briefs/ 2>/dev/null | grep '\.md$') | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC; do echo $k; done) | sort -u | tr '\n' ' ')
+keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD bounty/data/briefs/ 2>/dev/null | grep '\.md$') | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC $FINDER; do echo $k; done) | sort -u | tr '\n' ' ')
 started=$(date -u +%FT%TZ)
 node bounty/envelope/brief_test.mjs > bounty/data/briefs_test.log 2>&1   # the Job 8 gate first: it writes acceptance.json, which sets the banner
 rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv
@@ -25,6 +34,18 @@ BRIEF_CRASH=""; grep -q "^\(ReferenceError\|TypeError\|SyntaxError\|Error\)" /tm
   echo "Inputs (sha256, first 12):"
   for f in bounty/inbox/rent_schedule.csv bounty/inbox/market_rents.csv bounty/inbox/deal_inputs.csv bounty/inbox/status.csv bounty/inbox/letters_log.csv bounty/engine/brief_config.json bounty/engine/cost_params.json bounty/engine/subsidy_params.json bounty/snapshot/manifest.json; do
     echo "- $f $(sha256sum $f | cut -c1-12)"; done
+  echo
+  echo "$(python3 -c "
+import csv, os
+R = list(csv.DictReader(open('bounty/data/finder_candidates.csv')))
+have = {f[:-3].replace('_', '+') for f in os.listdir('bounty/data/briefs') if f.endswith('.md')}
+def p(r):
+    try: return float(r['price_per_bsf'])
+    except: return None
+real = [r for r in R if r['price_basis'] not in ('', 'DOF market value (proxy)') and p(r) is not None and p(r) <= 120]
+proxy = [r for r in R if r['price_basis'] == 'DOF market value (proxy)' and p(r) is not None and p(r) <= 120]
+print(f'Briefs coverage (finder, {len(R):,} candidates): {sum(1 for r in real if r[\"bbls\"] in have)} of {len(real)} screen-passing candidates with a real price (listing ask, letter, off-market) carry a brief. {len(proxy):,} more pass only on the DOF market-value proxy: no seller price exists, so they are target rows for outreach, not decision briefs ({sum(1 for r in proxy if r[\"bbls\"] in have)} of them already carry one).')
+")"
   echo
   echo "Briefs generated in this run: $(ls bounty/data/briefs/*.md | wc -l) (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at $(head -c 0 /dev/null)$(grep -h -m1 '^Generated' bounty/data/briefs/*.md | cut -c11-26 | sort -u | tr '\n' ' ')UTC"
   echo

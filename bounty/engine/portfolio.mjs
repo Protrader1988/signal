@@ -66,3 +66,27 @@ const lines = [
 ];
 fs.writeFileSync(path.join(ROOT, "data", "portfolio.md"), lines.join("\n") + "\n");
 console.log(`portfolio: ${live.length} live briefs written to bounty/data/portfolio.md`);
+
+// Sortable HTML view (site/bounty-portfolio.html): same rows, click a header to sort; filter by verdict and lane.
+{
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const cols = ["#", "Site", "Verdict", "Lane", "Price basis", "Base break-even", "Best market stack", "With HAF", "Cash in at $200", "Trapped (+) / cash out (-) at $200", "4% + HDC", "NCF", "9% HCR", "Funding gates"];
+  const rowsH = live.map((r, i) => [i + 1, `${r.address} (${r.key})`, r.recommendation || "n/a", r.lane || "n/a", `${$(r.price)} (${r.price_basis || "n/a"})`, psf(r.recycle_breakeven_psf), r.subsidy_best ? `${r.subsidy_best} (${psf(r.subsidy_best_be)})` : "n/a", psf(r.haf_best_be), $(r.cash_in_200), $(r.trapped_200), psf(r.four_be), n(r.ncf_ella_be) == null ? "n/a" : `${psf(r.ncf_ella_be)} ELLA / ${psf(r.ncf_mixed_be)} Mixed (${r.ncf_path})`, psf(r.nine_be), gates(r)]);
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOUNTY portfolio</title>
+<style>body{font:14px/1.4 system-ui,sans-serif;margin:16px;color:#1b1f24}h1{font-size:20px;margin:0 0 4px}p{margin:4px 0 10px;color:#555}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{position:sticky;top:0;background:#f4f5f7;cursor:pointer;white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.PURSUE{color:#0a6b2e;font-weight:600}.HOLD{color:#8a5a00;font-weight:600}.PASS{color:#8a1c1c;font-weight:600}select{margin-right:8px}.wrap{overflow-x:auto}</style></head><body>
+<h1>BOUNTY portfolio</h1><p>Generated ${new Date().toISOString().slice(0, 10)} from the same regeneration as the briefs. ${live.length} live briefs (KILLED excluded). Cash figures: base case at the $200/SF build floor, bank rule. Affordable routes are scenarios outside the verdict. Nothing here feeds a letter.</p>
+<p>Verdict <select id="fv"><option value="">all</option><option>PURSUE</option><option>HOLD</option><option>PASS</option></select> Lane <select id="fl"><option value="">all</option><option>SOLO</option><option>MICHAEL</option><option>JOHN</option></select></p>
+<div class="wrap"><table id="t"><thead><tr>${cols.map((c, i) => `<th data-i="${i}">${esc(c)}</th>`).join("")}</tr></thead><tbody>
+${rowsH.map((r) => `<tr data-v="${esc(r[2])}" data-l="${esc(r[3])}">${r.map((c, i) => `<td class="${i === 2 ? esc(c) : /^[-$\d]/.test(String(c)) ? "n" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("\n")}
+</tbody></table></div>
+<h2 style="font-size:16px">Funding calendar</h2><ul><li>Dec 15, 2026: HDC 2026 Series K/L/M delivers (4% route swaps to its final terms)</li><li>Jan 8, 2027: FHLBNY AHP member participation agreement due</li><li>Jan 20, 2027: NYSERDA Buildings of Excellence Round 7 due</li><li>Feb 8, 2027: AHP round opens</li><li>MISSING: HCR 2027 9% round dates and TA sessions (not published)</li><li>Site-control deadlines: none on record (no deal in letters_log.csv or live_deals.csv carries one)</li></ul>
+<script>
+const t=document.getElementById('t'),tb=t.tBodies[0];let dir={};
+const val=(td)=>{const s=td.textContent.trim();const m=s.replace(/[$,]/g,'').match(/^-?\\d+(\\.\\d+)?/);return m&&/^[-$\\d]/.test(s)?parseFloat(m[0]):s.toLowerCase();};
+t.tHead.addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const i=+th.dataset.i;dir[i]=!dir[i];const rs=[...tb.rows];rs.sort((a,b)=>{const x=val(a.cells[i]),y=val(b.cells[i]);const c=(typeof x==='number'&&typeof y==='number')?x-y:String(x).localeCompare(String(y));return dir[i]?c:-c;});rs.forEach(r=>tb.appendChild(r));});
+const f=()=>{const v=document.getElementById('fv').value,l=document.getElementById('fl').value;[...tb.rows].forEach(r=>{r.style.display=(!v||r.dataset.v===v)&&(!l||r.dataset.l===l)?'':'none';});};
+document.getElementById('fv').onchange=f;document.getElementById('fl').onchange=f;
+</script></body></html>`;
+  fs.writeFileSync(path.join(ROOT, "..", "site", "bounty-portfolio.html"), html);
+  console.log("portfolio: site/bounty-portfolio.html written");
+}

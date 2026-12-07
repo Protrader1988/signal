@@ -928,7 +928,9 @@
   "granularity": "NATIONAL average (Novogradac survey, Sept 2026); NYC / NY-specific pricing is published on request only, not publicly",
   "cross_check": "CohnReznick Housing Tax Credit Monitor median net equity $0.827 (Aug-Sep 2026)",
   "source": "Novogradac (published survey): https://novogradac-media.novogradac.diviocloud.net/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-  "read": "2026-12-06"
+  "read": "2026-12-06",
+  "nyc_specific": null,
+  "nyc_note": "No NYC- or NY-specific equity price is published in readable form: Novogradac's state medians are an image without values; CohnReznick's TCA monitor (Dec 2026) reports a national median net price of $0.827. The national $0.81 / $0.82 stays, labeled NATIONAL."
  },
  "hcr_9pct_2026": {
   "source": "HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
@@ -1050,7 +1052,7 @@
    "amort_years": 30,
    "subordinate_rate": 0.01,
    "construction_rate": null,
-   "construction_rate_note": "construction-period mortgage rate not stated in the OS: MISSING; construction interest carried at the engine's planning-band construction convention, labeled",
+   "construction_rate_note": "NOT PUBLISHED as a mortgage rate: the June 11, 2026 OS publishes the short-term construction bonds (2026 G-2: $13.32M at 3.00% to a Jan 2, 2029 tender; $241.365M at 3.15% to a July 1, 2030 tender) but states no rate the mortgage loans bear during construction; HDC's NC sheet gives only an underwriting method (base rate + cushion + fees for variable). Construction interest stays on the engine's planning-band convention, labeled.",
    "commitment_fee_pct": 0.01,
    "servicing_fee_min": 0.0025,
    "fee_source": "HDC Board memo May 28, 2026 (Series G-K authorizing resolution): 1.00% upfront commitment fee; annual servicing fee of at least 0.25% on first permanent loans (whether the OS rate includes it is not stated)",

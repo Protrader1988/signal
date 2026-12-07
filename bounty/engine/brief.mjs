@@ -25,6 +25,7 @@ const COST = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(imp
 export { CFG, proforma, recycleBreakeven, route2Max };
 export const _data = () => ({ S, M, parties, docsByBBL, status, EDES, inbox });
 const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
+const QD = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "hud_qct_dda.csv.gz"))).toString("utf8"))) m.set(r.bbl, r); return m; } catch { return null; } })();
 const DECS = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "dec_spills.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const DECR = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "dec_remediation.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const EDES = (() => { try { return new Map(parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "e_designations.csv.gz"))).toString("utf8")).map((r) => [String(r.BBL), r.DESCRIPTION])); } catch { return new Map(); } })();
@@ -232,11 +233,16 @@ export function brief(bbls) {
   const ceiling = std.governing * CFG.screen_line_psf;
   const claims = lst.map((l) => (l.notes || "").match(/broker states ([^,;]+)/i)).filter(Boolean).map((m) => m[1]);
   const basis = prices.find((p) => p.kind === "broker-confirmed") || prices.find((p) => p.kind === "ask") || prices[0] || { kind: "off-market ceiling", v: ceiling, src: `governing BSF x $${CFG.screen_line_psf}` };
-  const distinct = [...new Set(prices.map((p) => p.v))];
+  // a broker-confirmed price (price_updates.csv) is the record: it retires the listing ask to a superseded note (Muse Job 12, 2a)
+  const confirmed = prices.find((p) => p.kind === "broker-confirmed");
+  const superseded = confirmed ? prices.filter((p) => p.kind === "ask" && p.v !== confirmed.v) : [];
+  const live = prices.filter((p) => !superseded.includes(p));
+  const distinct = [...new Set(live.map((p) => p.v))];
   const psf = (v) => std.governing ? v / std.governing : null;
   const screen = (v) => { const x = psf(v); return x == null ? "n/a" : x <= CFG.screen_line_psf ? "PASS" : x <= CFG.screen_line_with_approvals_psf ? "PASS WITH APPROVALS IN HAND" : "FAIL"; };
   blocks.push(["4. Price basis", [
-    ...prices.map((p) => `${p.kind}: ${$(p.v)} = ${$(psf(p.v), 2)}/BSF → ${screen(p.v)} (${p.src})`),
+    ...live.map((p) => `${p.kind}: ${$(p.v)} = ${$(psf(p.v), 2)}/BSF → ${screen(p.v)} (${p.src})`),
+    ...superseded.map((p) => `Superseded: ${p.kind} ${$(p.v)} (${p.src}), retired by the broker-confirmed figure; not a live price and not in the economics`),
     `Off-market ceiling at $${CFG.screen_line_psf}/BSF: ${$(ceiling)}`,
     ...(distinct.length > 1 ? [`CONFLICT: the record carries ${distinct.length} prices (${distinct.map((v) => $(v)).join(" vs ")}); no pick made`] : []),
     ...(claims.length ? claims.map((c) => `Broker claim (not an input): ${c}`) : []),
@@ -351,8 +357,9 @@ export function brief(bbls) {
         subsidyR = R; Object.assign(row, { subsidy_verdict: R.verdict.split(":")[0], subsidy_best: R.best ? R.best.name : "", subsidy_best_be: R.best?.be == null ? "" : +R.best.be.toFixed(2) });
         const I = inventoryLines({ units, unitsAff: Math.floor(aff.governing / 680), inMIH: lots.some((l) => l.mih.inMIH), landmark: P.some((p) => p.Landmark || p.HistDist), conversion: false, D });
         Object.assign(row, { fha_beats_bank_trapped_at_rate: I.fha.rate == null ? "" : +(I.fha.rate * 100).toFixed(2), fha_beats_bank_cashin_at_rate: I.fha.cashInRate == null ? "" : +(I.fha.cashInRate * 100).toFixed(2) });
-        const U = updateLines({ price: land, mixAff: scaleMix(mix, Math.floor(aff.governing / 680)), bsfAff: aff.governing, bsfStd: std.governing, unitsStd: units }, R);
-        const DS = datedSheetLines({ price: land, mixAff: scaleMix(mix, Math.floor(aff.governing / 680)), mixStd: scaleMix(mix, units), bsfAff: aff.governing, bsfStd: std.governing }, R);
+        const qctdda = QD ? (bbls.map((k) => QD.get(k)).find(Boolean) || null) : null;
+        const U = updateLines({ qctdda, price: land, mixAff: scaleMix(mix, Math.floor(aff.governing / 680)), bsfAff: aff.governing, bsfStd: std.governing, unitsStd: units }, R);
+        const DS = datedSheetLines({ qctdda, price: land, mixAff: scaleMix(mix, Math.floor(aff.governing / 680)), mixStd: scaleMix(mix, units), bsfAff: aff.governing, bsfStd: std.governing }, R);
         const hafBest = R.stacks.filter((s) => s.haf && s.haf.be != null).sort((a, b) => b.haf.be - a.haf.be)[0];
         Object.assign(row, { haf_best: hafBest ? hafBest.name : "", haf_best_be: hafBest ? +hafBest.haf.be.toFixed(2) : "", nine_be: R.nine?.be == null ? "" : +R.nine.be.toFixed(2), nine_be_ahp: R.nine?.beA == null ? "" : +R.nine.beA.toFixed(2), nine_need_200: R.nine ? Math.round(R.nine.need) : "", nine_capacity_200: R.nine ? Math.round(R.nine.cap) : "", four_be: R.four?.be == null ? "" : +R.four.be.toFixed(2), four_be_5875: R.four?.beLo == null ? "" : +R.four.beLo.toFixed(2), four_beats_best: R.four ? (R.four.small ? "UNDER_50_UNITS" : (R.four.beats ? "Y" : "N") + (R.four.elig === "case-by-case" ? "_CASE_BY_CASE" : "")) : "", four_gap_200: R.four ? Math.round(R.four.gap) : "", ncf_ella_be: R.dated?.ELLA?.be == null ? "" : +R.dated.ELLA.be.toFixed(2), ncf_mixed_be: R.dated?.MIXED?.be == null ? "" : +R.dated.MIXED.be.toFixed(2), ncf_path: R.dated?.ELLA?.path ?? "", ncf_ella_be_pw: R.dated?.ELLA?.beP == null ? "" : +R.dated.ELLA.beP.toFixed(2), four_be_pw: R.four?.bePW == null ? "" : +R.four.bePW.toFixed(2), ncp_ref_cash_in_200: R.dated?.ncp ? Math.round(R.dated.ncp.cashIn) : "" });
         return [...subsidyLines(R), ...I.lines, "JOB 11 UPDATE (Muse sweep 2026-12-06)", ...U, "NCF TABLE 2 ROUTES AND DATED SHEETS (audit 2026-12-07)", ...DS]; })(),
@@ -397,6 +404,20 @@ export function brief(bbls) {
   if (parkFit && parkFit.short > 0) bl.unshift(parkCost ? `Parking: ${parkFit.short} spaces priced at Nikko's ${$(nikkoPark)}/space = ${$(parkCost)} in uses.` : `Parking binds: ${parkFit.req} required, ${parkFit.fit} fit at grade, shortfall ${parkFit.short} (${sf(parkFit.cellarSF)} of parking area, block 2). Not priced: the cost is Nikko's figure (deal_inputs.csv parking_cost_per_space).`);
   bl.push(...envLines, spillNote);
   blocks.push(["9. Blockers and unknowns", bl]);
+
+  // Unit-count basis on every subsidy line (Muse Job 12, 2b): each "N units" a line multiplies is tagged with the tier and divisor that produced it
+  { const R7 = blocks.find(([h]) => h === "7. Routes");
+    if (R7) { const uS = u680(std), uA = u680(aff), lab = new Map();
+      lab.set(uA, `qualifying affordable tier, ${aff.governing.toLocaleString()} SF / 680 SF per unit`);
+      lab.set(uS, `standard tier, ${std.governing.toLocaleString()} SF / 680 SF per unit${typeof units === "number" && units === uS ? " (also the bedroom mix in block 5)" : ""}`);
+      if (typeof units === "number" && !lab.has(units)) lab.set(units, `bedroom mix used for the economics (block 5)`);
+      { const p = Math.max(25, Math.floor(0.25 * uA)); if (!lab.has(p)) lab.set(p, `PBV cap: greater of 25 units or 25% of the ${uA}-unit affordable tier`); }
+      if (!lab.has(99)) lab.set(99, `built-to-99 variant: floor area scaled down at the same unit size`);
+      const RULE = /((?<!built )to|under|over|of|minimum|min\.?|greater of|first|than|and|or|-)\s*$/i;
+      R7[1] = R7[1].map((l) => { if (/\[unit basis:/.test(l)) return l;
+        const hits = [...l.matchAll(/(\d[\d,]*)\s+units?\b/g)].filter((m) => !RULE.test(l.slice(Math.max(0, m.index - 14), m.index)) && !/\d+\+|-unit|units? or \d+%/.test(l.slice(m.index, m.index + m[0].length + 8))).map((m) => +m[1].replace(/,/g, "")).filter((n) => lab.has(n));
+        const uniq = [...new Set(hits)];
+        return uniq.length ? `${l} [unit basis: ${uniq.map((n) => `${n} = ${lab.get(n)}`).join("; ")}]` : l; }); } }
 
   // 10. Recommendation -----------------------------------------------------------------------
   const conflicted = st.some((s) => s.status === "CONFLICTED") || distinct.length > 1;
