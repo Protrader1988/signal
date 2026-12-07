@@ -69,8 +69,13 @@ function rowsFor(bbl, rows, cols, addrCol = "address", bronxOnly = true) {
 }
 
 // calibration rows carry CD market rents: they never feed a brief
-const marketCheck = inbox("market_rent_check.csv").filter((r) => r.zips && r.bedrooms && +r.median_asking_rent);
-const mcFor = (zip, br) => marketCheck.find((r) => r.zips.split(/[;| ]+/).includes(String(zip)) && r.bedrooms.toUpperCase().replace("STUDIO", "0BR") === br);
+// Job 10 Part 6 market check: Muse's bounty/inbox/market_rents.csv (observed asking-rent medians by ZIP and bedroom count).
+// A cell flagged MISSING (flag column or source text) is not usable; INVERTED-FLAGGED is usable but always prints its flag.
+const marketCheck = inbox("market_rents.csv").filter((r) => r.zip && r.bedrooms).map((r) => {
+  const flagText = `${r.flag || ""} ${r.source || ""}`;
+  return { ...r, rent: +r.median_asking_rent_usd || 0, br: r.bedrooms.toUpperCase().replace("STUDIO", "0BR"),
+    missing: /\bMISSING\b/i.test(flagText) || !(+r.median_asking_rent_usd), inverted: /INVERTED-FLAGGED/i.test(flagText) }; });
+const mcFor = (zip, br) => marketCheck.find((r) => r.zip === String(zip) && r.br === br);
 const dealInputs = new Map(inbox("deal_inputs.csv").filter((r) => r.bbl && r.case !== "calibration").map((r) => [r.bbl, r]));
 
 // ---------------------------------------------------------------- one brief
@@ -258,9 +263,11 @@ export function brief(bbls) {
   const mktLines = [], affLines = []; let mkt = 0, affRent = 0, marketCapped = false; const marketMissing = [];
   if (mix.length && admin) for (const [br, n] of mix) { const v = voucher(admin, br, zip);
     if (v.missing) { need.push(v.missing); continue; }
-    const m = mcFor(zip, br), capped = m && +m.median_asking_rent < v.rent, use = capped ? +m.median_asking_rent : v.rent;
+    const m0 = mcFor(zip, br), m = m0 && !m0.missing ? m0 : null;
+    const capped = m && m.rent < v.rent, use = capped ? m.rent : v.rent;
     mkt += n * use; if (capped) marketCapped = true; if (!m) marketMissing.push(br);
-    mktLines.push(`${n} x ${br} at ${$(use)}/mo${capped ? " MARKET-CAPPED" : ""}: payment standard ${$(v.rent)} (${v.table}, ${v.granularity}, effective ${v.effective}) · market check ${m ? `${$(+m.median_asking_rent)} (${m.source}, pulled ${m.pull_date}, ${m.comp_count} comps, ${m.submarket}) · gap ${$(+m.median_asking_rent - v.rent)}` : MISSING("market check", `no sourced comp pull for ZIP ${zip} ${br} in bounty/inbox/market_rent_check.csv; this line rests on the payment standard alone`)}`); }
+    const src = m ? m.source.replace(/\s*INVERTED-FLAGGED\s*/i, " ").trim() : "";
+    mktLines.push(`${n} x ${br} at ${$(use)}/mo${capped ? " MARKET-CAPPED" : ""}: payment standard ${$(v.rent)} (${v.table}, ${v.granularity}, effective ${v.effective}) · market check ${m ? `${$(m.rent)} (median asking, ${m.comp_count} comps, ZIP ${zip}${m.neighborhood ? " " + m.neighborhood : ""}, ${src}, pulled ${m.pull_date})${m.inverted ? " INVERTED-FLAGGED (median above the next-larger bedroom count; a real supply skew per Muse 2026-12-06, not a data error)" : ""} · gap ${$(m.rent - v.rent)}` : MISSING("market check", m0 ? `ZIP ${zip} ${br} cell is flagged MISSING in bounty/inbox/market_rents.csv until a fuller pull supports it; this line rests on the payment standard alone` : `no sourced comp pull for ZIP ${zip} ${br} in bounty/inbox/market_rents.csv; this line rests on the payment standard alone`)}`); }
   if (mix.length && affTable && affBand) for (const [br, n] of mix) { const v = amiRent(affTable, affBand, br);
     if (v.missing) need.push(v.missing); else { affRent += n * v.rent; affLines.push(`${n} x ${br} at ${$(v.rent)}/mo: ${v.table} ${affBand}, ${v.granularity}, effective ${v.effective}`); } }
   const refStd = zip ? ["CityFHEPS", "NYCHA", "HPD"].map((a) => `${a} at ZIP ${zip}: ${["0BR", "1BR", "2BR", "3BR"].map((br) => { const v = voucher(a, br, zip); return `${br} ${v.missing ? "MISSING" : $(v.rent)}`; }).join(" · ")} (${a === "HPD" ? voucher("HPD", "1BR", zip).granularity + "; HPD schedule last published 2024-01-01" : voucher(a, "1BR", zip).granularity}, eff. ${voucher(a, "1BR", zip).effective})`) : [];

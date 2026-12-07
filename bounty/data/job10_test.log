@@ -1,4 +1,4 @@
-PASS  1. 771 E 182 base break-even $284.45 unchanged  — $284.45
+PASS  1. 771 E 182 base break-even $269.50 (market-capped studio per Part 6; $284.45 on the payment standard alone, unchanged by parking)  — $269.5
 PASS  1. 771 E 182 requirement block: 44 required, fit at grade and shortfall stated  — BINDS: 44 spaces required on the standard tier (+0 on affordable-tier units at 0%) · 20 fit at grade (open lot 6,000 SF 
 PASS  1. 771 E 182 verdict line carries the parking qualifier in-line
 PASS  1. 771 E 182 no parking cost in uses (no Nikko figure)
@@ -9,4 +9,7 @@ PASS  3. Poplar base break-even $286.75 unchanged  — $286.75
 PASS  3. Poplar stress band printed (a / b / c) with the floor test  — cap $261.71, both $261.71, DSCR-sized $271.87 / perm-stress $241.28
 PASS  3. Poplar stress-fragile flag set only if (c) breaks $200
 PASS  4. terms template reads 'cash terms at or under $2,000,000, financed above'
-JOB 10 ACCEPTANCE PASS (parts 1-3 and the template fix; part 4 pack template, part 6 market check MISSING until a comp pull is sourced)
+PASS  6. 10460 1BR cell flagged MISSING: 771 E 182 1BR rests on the payment standard
+PASS  6. 10460 studio market-capped at $2,525
+PASS  6. 10457 corrected medians used (studio $2,497 INVERTED-FLAGGED, 1BR $2,175, 2BR $2,808)
+JOB 10 ACCEPTANCE PASS (parts 1-3 and the template fix; part 4 pack template, part 6 market check live on market_rents.csv)

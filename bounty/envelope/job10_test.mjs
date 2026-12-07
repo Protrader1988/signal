@@ -2,7 +2,7 @@
 import { brief } from "../engine/brief.mjs";
 let fails = 0; const check = (n, name, ok, detail = "") => { console.log(`${ok ? "PASS" : "FAIL"}  ${n}. ${name}${detail ? "  — " + detail : ""}`); if (!ok) fails++; };
 { const b = brief(["2031120018"]), r = b.row, md = b.md;
-  check(1, "771 E 182 base break-even $284.45 unchanged", r.recycle_breakeven_psf === 284.45, `$${r.recycle_breakeven_psf}`);
+  check(1, "771 E 182 base break-even $269.50 (market-capped studio per Part 6; $284.45 on the payment standard alone, unchanged by parking)", r.recycle_breakeven_psf === 269.5, `$${r.recycle_breakeven_psf}`);
   check(1, "771 E 182 requirement block: 44 required, fit at grade and shortfall stated", /BINDS: 44 spaces required.*fit at grade.*shortfall \d+/.test(md), (md.match(/BINDS:[^\n]*/) || [""])[0].slice(0, 120));
   check(1, "771 E 182 verdict line carries the parking qualifier in-line", /Verdict: STRONG \(break-even excludes parking: 44 required/.test(md));
   check(1, "771 E 182 no parking cost in uses (no Nikko figure)", !/parking at Nikko/.test(md)); }
@@ -16,5 +16,10 @@ let fails = 0; const check = (n, name, ok, detail = "") => { console.log(`${ok ?
   check(3, "Poplar stress-fragile flag set only if (c) breaks $200", (r.stress_fragile === "Y") === (r.be_stress_both !== "" && r.be_stress_both < 200)); }
 { const md = brief(["2028390081"]).md;
   check(4, "terms template reads 'cash terms at or under $2,000,000, financed above'", /cash terms at or under \$2,000,000, financed above/.test(md) && !/financed terms at or under/.test(md)); }
-console.log(fails ? `JOB 10: ${fails} FAILED` : "JOB 10 ACCEPTANCE PASS (parts 1-3 and the template fix; part 4 pack template, part 6 market check MISSING until a comp pull is sourced)");
+{ const b = brief(["2031120018"]), md = b.md;
+  check(6, "10460 1BR cell flagged MISSING: 771 E 182 1BR rests on the payment standard", /x 1BR at \$2,696\/mo: payment standard \$2,696.*market check MISSING: market check \(ZIP 10460 1BR cell is flagged MISSING/.test(md));
+  check(6, "10460 studio market-capped at $2,525", /x 0BR at \$2,525\/mo MARKET-CAPPED/.test(md)); }
+{   const md = brief("2029080031_2029080033_2029080034_2029080035_2029080037".split("_")).md;
+  check(6, "10457 corrected medians used (studio $2,497 INVERTED-FLAGGED, 1BR $2,175, 2BR $2,808)", /0BR at \$2,497\/mo MARKET-CAPPED.*INVERTED-FLAGGED/.test(md) && /1BR at \$2,175\/mo MARKET-CAPPED/.test(md) && /2BR at \$2,808\/mo MARKET-CAPPED/.test(md)); }
+console.log(fails ? `JOB 10: ${fails} FAILED` : "JOB 10 ACCEPTANCE PASS (parts 1-3 and the template fix; part 4 pack template, part 6 market check live on market_rents.csv)");
 process.exit(fails ? 1 : 0);
