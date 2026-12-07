@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T20:30:19Z · finished 2026-12-07T20:30:55Z · code 46dd1a0 + uncommitted engine changes
+Started 2026-12-07T20:32:47Z · finished 2026-12-07T20:33:08Z · code 9961647
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -17,7 +17,7 @@ Inputs (sha256, first 12):
 
 Briefs coverage (finder, 12,019 candidates): 15 of 15 screen-passing candidates with a real price (listing ask, letter, off-market) carry a brief. 8,628 more pass only on the DOF market-value proxy: no seller price exists, so they are target rows for outreach, not decision briefs (36 of them already carry one).
 
-Briefs generated in this run: 44 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 20:30 UTC
+Briefs generated in this run: 44 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 20:33 UTC
 
 ```
 == brief_test.mjs
