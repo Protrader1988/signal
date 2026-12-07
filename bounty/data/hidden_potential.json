@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T01:09:10.087421+00:00",
+ "generated_utc": "2026-12-07T01:43:07.404116+00:00",
  "region": "Westchester (municipalities with verified zoning rules)",
  "method": "County parcels x county zoning layer, checked against the municipality's own dimensional schedule. Units: apartments at 900 gross sf each, capped by the zone's lot-area-per-unit rule; subdivision: lot count limited by BOTH area and width. Survey, slopes, rock, sewer and the municipal zoning map must be confirmed before an offer.",
  "rules": {
@@ -64,9 +64,9 @@
   }
  },
  "counts": {
-  "candidates": 2743,
-  "subdivide": 1562,
-  "multifamily": 1181,
+  "candidates": 1352,
+  "subdivide": 513,
+  "multifamily": 839,
   "on_market": 5
  },
  "on_market": [
@@ -98,7 +98,8 @@
     "broker": "Fleetwood Realty (Rosalie Rose)",
     "note": "Paper max 53 (FAR 3.0); ~45-49 after 40% coverage + height cap (1.5x street width); ~30 if parking must be at grade. 69 ft frontage. Ludlow station 0.23 mi."
    },
-   "price_per_unit": 30189
+   "price_per_unit": 30189,
+   "carried": true
   },
   {
    "printkey": "1.-445-10",
@@ -157,7 +158,8 @@
     "broker": "Borrani Realty Corp (Grace Borrani)",
     "note": "NOT CONFIRMED: county map shows ~35 ft frontage on Glenbrook (flag lot); S-50 needs 50 ft at the street line and frontage on a mapped street. North edge may be a paper street: check Official City Map + survey."
    },
-   "price_per_unit": 499000
+   "price_per_unit": 499000,
+   "carried": true
   },
   {
    "printkey": "4.-4651-86",
@@ -257,7 +259,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 427,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "4.-4450-145",
@@ -297,7 +300,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 241,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "4.-4474-20.65",
@@ -317,7 +321,8 @@
    "rule": "MG: FAR 1.2, 1000 sf of lot per unit, 40% coverage, height 3 stories / 35 ft",
    "parking_spaces": 233,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5345-1",
@@ -337,7 +342,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 226,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-186-132",
@@ -357,7 +363,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 187,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-493-65",
@@ -397,7 +404,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 173,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-509-1",
@@ -437,7 +445,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 140,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-121-19",
@@ -517,7 +526,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 119,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "6.-6315-45",
@@ -557,7 +567,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 114,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-496-22",
@@ -657,7 +668,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 101,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-161-30",
@@ -677,7 +689,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 97,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "3.-3570-200",
@@ -757,7 +770,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 83,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "6.-6315-22",
@@ -817,7 +831,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 80,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5250-91",
@@ -837,7 +852,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 79,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2022-87",
@@ -857,7 +873,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 76,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-172-94.98",
@@ -877,7 +894,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 76,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2092-1",
@@ -957,7 +975,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 73,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2021-6",
@@ -977,7 +996,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 73,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-48-67",
@@ -1037,7 +1057,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 69,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "6.-6120-58",
@@ -1057,7 +1078,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 69,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-202-9",
@@ -1077,7 +1099,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 69,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2174-101",
@@ -1117,7 +1140,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 68,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "3.-3570-4",
@@ -1157,7 +1181,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 65,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-26-38",
@@ -1217,7 +1242,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 61,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "6.-6340-57.62",
@@ -1237,7 +1263,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 61,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-118-29.32",
@@ -1297,7 +1324,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 58,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-186-162",
@@ -1317,7 +1345,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 58,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "6.-6246-1.9",
@@ -1337,7 +1366,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 56,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2018-75",
@@ -1357,7 +1387,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 56,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-33-64",
@@ -1417,7 +1448,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 55,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5530-325",
@@ -1437,7 +1469,8 @@
    "rule": "MG: FAR 1.2, 1000 sf of lot per unit, 40% coverage, height 3 stories / 35 ft",
    "parking_spaces": 54,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2021-1",
@@ -1457,7 +1490,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 54,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "3.-3570-15",
@@ -1497,7 +1531,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 54,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5125-55",
@@ -1597,7 +1632,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 51,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2013-45",
@@ -1617,7 +1653,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 51,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-186-164",
@@ -1637,7 +1674,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 51,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-35-87",
@@ -1677,7 +1715,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 51,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2018-79",
@@ -1697,7 +1736,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 51,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-48-56.58",
@@ -1737,7 +1777,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 49,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-186-47",
@@ -1757,7 +1798,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 49,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2066-11",
@@ -1777,7 +1819,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 48,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-114-18",
@@ -1877,7 +1920,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 48,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-187-6.9",
@@ -1897,7 +1941,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 48,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2021-10",
@@ -1917,7 +1962,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 48,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2018-1",
@@ -1937,7 +1983,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 47,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-186-37",
@@ -1957,7 +2004,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 47,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-30-13.15",
@@ -1997,7 +2045,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 47,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "4.-4474-4",
@@ -2017,7 +2066,8 @@
    "rule": "MG: FAR 1.2, 1000 sf of lot per unit, 40% coverage, height 3 stories / 35 ft",
    "parking_spaces": 45,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-186-39",
@@ -2037,7 +2087,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 45,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-124-63.65",
@@ -2077,7 +2128,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 45,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2174-91",
@@ -2177,7 +2229,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 44,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-48-77.79",
@@ -2217,7 +2270,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 44,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2020-13",
@@ -2237,7 +2291,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 44,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-208-35",
@@ -2257,7 +2312,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 42,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-49-35.38",
@@ -2317,7 +2373,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 41,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-208-34",
@@ -2337,7 +2394,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 41,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2135-37",
@@ -2377,7 +2435,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 40,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2091-72",
@@ -2437,7 +2496,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 40,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-415-165",
@@ -2457,7 +2517,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 40,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-405-21.22",
@@ -2477,7 +2538,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 40,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5650-20",
@@ -2497,7 +2559,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 40,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-49-13.14",
@@ -2537,7 +2600,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 40,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-125-13.15",
@@ -2577,7 +2641,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 38,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "3.-3570-78",
@@ -2637,7 +2702,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 38,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-430-3",
@@ -2657,7 +2723,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 38,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-186-166",
@@ -2677,7 +2744,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 38,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-170-34.36",
@@ -2697,7 +2765,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 38,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-127-40",
@@ -2717,7 +2786,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 37,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2198-15",
@@ -2777,7 +2847,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 37,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2079-16.17",
@@ -2837,7 +2908,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 37,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-186-45",
@@ -2857,7 +2929,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 37,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-133-14",
@@ -2897,7 +2970,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 37,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-159-3",
@@ -2917,7 +2991,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 35,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-157-54",
@@ -2937,7 +3012,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 35,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2174-124",
@@ -2997,7 +3073,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 35,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-176-32",
@@ -3017,7 +3094,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 35,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-48-46.48",
@@ -3077,7 +3155,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 35,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-48-63.65",
@@ -3117,7 +3196,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 35,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-171-33",
@@ -3137,7 +3217,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 35,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-33-59.61",
@@ -3197,7 +3278,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 34,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-463-1.7",
@@ -3257,7 +3339,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 34,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-42-32.34",
@@ -3377,7 +3460,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 34,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2078-21",
@@ -3417,7 +3501,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 34,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-32-1.4",
@@ -3497,7 +3582,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 33,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5250-93",
@@ -3517,7 +3603,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 33,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2078-10",
@@ -3557,7 +3644,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 33,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-131-17",
@@ -3717,7 +3805,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 31,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-124-10",
@@ -3777,7 +3866,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 31,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-176-46",
@@ -3797,7 +3887,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 31,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-176-42",
@@ -3817,7 +3908,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 31,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5250-39",
@@ -3837,7 +3929,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 31,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-48-51.52",
@@ -3957,7 +4050,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 30,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2118-39",
@@ -3977,7 +4071,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 30,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2116-40",
@@ -3997,7 +4092,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 30,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2174-7",
@@ -4037,7 +4133,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 30,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2054-4.6",
@@ -4057,7 +4154,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 30,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2114-45",
@@ -4077,7 +4175,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 30,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-124-40.41",
@@ -4217,7 +4316,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 30,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-49-23.24",
@@ -4377,7 +4477,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 28,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "6.-6251-1",
@@ -4617,7 +4718,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 28,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-48-59.60",
@@ -4697,7 +4799,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 28,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-39-29",
@@ -4737,7 +4840,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 28,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-113-24.25",
@@ -4937,7 +5041,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 28,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2079-49",
@@ -5057,7 +5162,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 28,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-58-21",
@@ -5077,7 +5183,8 @@
    "rule": "MG: FAR 1.2, 1000 sf of lot per unit, 40% coverage, height 3 stories / 35 ft",
    "parking_spaces": 27,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2088-7",
@@ -5117,7 +5224,8 @@
    "rule": "MG: FAR 1.2, 1000 sf of lot per unit, 40% coverage, height 3 stories / 35 ft",
    "parking_spaces": 27,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "3.-3001-11",
@@ -5157,7 +5265,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 27,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "3.-3002-45",
@@ -5197,7 +5306,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 27,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2091-73",
@@ -5237,7 +5347,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 27,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2174-115.116",
@@ -5277,7 +5388,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 27,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-172-80",
@@ -5297,7 +5409,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 27,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "6.-6279-10.11",
@@ -5317,7 +5430,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 27,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-172-84",
@@ -5337,7 +5451,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 27,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5250-33",
@@ -5357,7 +5472,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 27,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-124-18",
@@ -5457,7 +5573,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 27,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-113-31.32",
@@ -5557,7 +5674,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 27,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2013-42",
@@ -5577,7 +5695,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 27,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-125-37.38",
@@ -5697,7 +5816,8 @@
    "rule": "MG: FAR 1.2, 1000 sf of lot per unit, 40% coverage, height 3 stories / 35 ft",
    "parking_spaces": 26,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2167-12",
@@ -5757,7 +5877,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 26,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "3.-3002-11.13",
@@ -5857,7 +5978,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 26,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5530-406",
@@ -5877,7 +5999,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 26,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-117-14.15",
@@ -6057,7 +6180,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 26,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5655-7",
@@ -6077,7 +6201,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 26,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2174-28",
@@ -6217,7 +6342,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 26,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "5.-5390-77",
@@ -6237,7 +6363,8 @@
    "rule": "MG: FAR 1.2, 1000 sf of lot per unit, 40% coverage, height 3 stories / 35 ft",
    "parking_spaces": 24,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2167-51",
@@ -6277,7 +6404,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 24,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-39-44",
@@ -6337,7 +6465,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-509-26",
@@ -6417,7 +6546,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-175-25.26",
@@ -6437,7 +6567,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2116-8",
@@ -6457,7 +6588,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-49-1.2",
@@ -6497,7 +6629,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-39-46",
@@ -6557,7 +6690,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2116-5",
@@ -6577,7 +6711,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-202-3",
@@ -6597,7 +6732,8 @@
    "rule": "BA: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-39-45",
@@ -6637,7 +6773,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-32-10",
@@ -6797,7 +6934,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-131-31",
@@ -6857,7 +6995,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 24,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-122-24.25",
@@ -6997,7 +7136,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 23,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-459-20.24",
@@ -7137,7 +7277,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 23,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-170-51",
@@ -7157,7 +7298,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 23,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2013-41",
@@ -7177,7 +7319,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 23,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-62-15.16",
@@ -7237,7 +7380,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 23,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-42-15.16",
@@ -7277,7 +7421,8 @@
    "rule": "A: FAR 3.0, no per-unit cap, 40% coverage, height 1.5 x width of fronting street",
    "parking_spaces": 23,
    "parking": "needs structured parking or a parking variance",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2078-12",
@@ -7917,7 +8062,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 21,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2121-15",
@@ -7957,7 +8103,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 21,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2080-3.126",
@@ -8117,7 +8264,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 20,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2146-29",
@@ -8197,7 +8345,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 20,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "2.-2158-5",
