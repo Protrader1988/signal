@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T20:32:47Z · finished 2026-12-07T20:33:08Z · code 9961647
+Started 2026-12-07T20:34:08Z · finished 2026-12-07T20:34:39Z · code 99f3933
 
 coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -13,11 +13,11 @@ Inputs (sha256, first 12):
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
 - bounty/engine/subsidy_params.json 47cb42a1cb6f
-- bounty/snapshot/manifest.json 8de5be9d8662
+- bounty/snapshot/manifest.json b45b8e567945
 
 Briefs coverage (finder, 12,019 candidates): 15 of 15 screen-passing candidates with a real price (listing ask, letter, off-market) carry a brief. 8,628 more pass only on the DOF market-value proxy: no seller price exists, so they are target rows for outreach, not decision briefs (36 of them already carry one).
 
-Briefs generated in this run: 44 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 20:33 UTC
+Briefs generated in this run: 44 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 20:34 UTC
 
 ```
 == brief_test.mjs
@@ -141,13 +141,13 @@ PASS  J2b. Job 12 2b: every brief with a subsidy route labels the unit-count bas
 PASS  J4. Job 12 4: every subsidy brief prints its QCT / DDA status (HUD 2026) or a named MISSING; the HDC construction rate is stated NOT PUBLISHED; NYC equity search recorded
 PASS  5b. HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage
 PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 224.59 vs bank 217.16
-PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5567480 vs capacity $23968943
+PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5607388 vs capacity $28009626
 PASS  6. 860 EAST 147 STREET + : HAF prices on 50+ unit stacks  — HAF best 215.83 vs bank 208.19
-PASS  6. 860 EAST 147 STREET + : 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $6956326 vs capacity $25514273
+PASS  6. 860 EAST 147 STREET + : 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $7000813 vs capacity $30018555
 PASS  6. 1074 UNIVERSITY AVENUE: HAF does not reach 50 units
-PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $911441 vs capacity $10007991
+PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $926161 vs capacity $11498388
 PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
-PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $358026 vs capacity $3895728
+PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $363761 vs capacity $4476447
 PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 251.37 vs bank 243.45
 PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $3855862 vs capacity $33180000
 JOB 11 ACCEPTANCE PASS
