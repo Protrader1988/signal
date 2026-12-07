@@ -2,9 +2,11 @@
   "about": "BOUNTY Bronx snapshot manifest. Staleness = days since extracted_utc; publisher_release is the source's own date.",
   "datasets": {
     "acris": {
+      "error": "https://data.cityofnewyork.us/resource/bnx9-e6tj.json?%24where=document_id+in%28%272015090300274002%27%2C%272015090300274005%27%2C%272015090300274006%27%2C%2720 failed after 6 tries: HTTP Error 503: Service Unavailable",
       "extracted_utc": "2026-12-06T17:07:21Z",
+      "failed_utc": "2026-12-07T02:05:33Z",
       "note": "see acris_legals / acris_master / acris_parties",
-      "status": "OK"
+      "status": "FAILED"
     },
     "acris_legals": {
       "board_bbls": 414,
@@ -230,5 +232,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-06T17:30:46Z"
+  "updated_utc": "2026-12-07T02:05:33Z"
 }

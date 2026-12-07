@@ -1,8 +1,9 @@
-MapPLUTO live version 26v3; snapshot 26v3
-datasets this run: []
+datasets this run: ['acris']
+FAILED acris: https://data.cityofnewyork.us/resource/bnx9-e6tj.json?%24where=document_id+in%28%272015090300274002%27%2C%272015090300274005%27%2C%272015090300274006%27%2C%2720 failed after 6 tries: HTTP Error 503: Service Unavailable  (previous good file kept; extracted 2026-12-06T17:07:21Z)
+  acris: 2189s
 
 SNAPSHOT STATUS
-  acris              OK      extracted 2026-12-06 (0d)  rows -  release: -
+  acris              FAILED  extracted 2026-12-06 (0d)  rows -  release: -
   acris_legals       OK      extracted 2026-12-06 (0d)  rows 8042  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
   acris_master       OK      extracted 2026-12-06 (0d)  rows 7542  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
   acris_parties      OK      extracted 2026-12-06 (0d)  rows 19356  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
@@ -21,3 +22,5 @@ SNAPSHOT STATUS
   special_districts  OK      extracted 2026-12-06 (0d)  rows 80  release: service data last edited 2026-11-23
   zoning_districts   OK      extracted 2026-12-06 (0d)  rows 1053  release: service data last edited 2022-12-14
   ztld               OK      extracted 2026-12-06 (0d)  rows 89301  release: 2026-11-05
+
+FAILED: acris
