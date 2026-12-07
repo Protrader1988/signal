@@ -4,6 +4,8 @@ PASS  0. params mih carries a source  — NYC Zoning Resolution §27-131(a)(3)-(
 PASS  0. params lihtc_4pct carries a source  — IRC §42(b)(3) (4% floor, Consolidated Appropriations Act 2021); IRC §4
 PASS  0. params lihtc_9pct carries a source  — IRC §42(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS
 PASS  0. params pbv carries a source  — 24 CFR part 983 (ecfr.gov, read 2026-12-07)
+FAIL  0. params inventory carries a source
+PASS  0. params fha221d4 carries a source  — HUD Mortgagee Letter 2026-01 (hud.gov hudclips 2026-01hsgml.pdf); HUD 
 PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
 PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
 PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)
@@ -13,4 +15,4 @@ PASS  2. 860-870 E 147th: 108 units trips the 485-x wage floor (cost MISSING, do
 PASS  2. 860-870 E 147th: verdict names the best stack and says whether it clears  — SUBSIDY ROUTE (Job 9): BEST: MIH Option 1 + 485-x (MIH tier), built to 99 units: recycles up to $208.19/SF, trapped none at $200; it carries the most hard cost 
 PASS  3. 1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80% AMI from the HPD AMR table
 PASS  3. 1074 University: verdict picks the best priced stack
-JOB 9 PART B ACCEPTANCE PASS
+JOB 9: 1 FAILED
