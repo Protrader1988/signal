@@ -3,17 +3,13 @@ land comps $/SF: {'BX': 318.0, 'BK': 467.0, 'QN': 295.0} (348 usable sales of 12
 zoning radar: 0 lots inside rezonings, 0 blocks with upzonings
 PLUTO 1322 parcels fetched
 excluded 512 non-acquirable owners; underwrote 741
-  ACRIS legals boro 3 chunk failed: The read operation timed out
-  ACRIS legals boro 4 chunk failed: The read operation timed out
+  ACRIS legals boro 3 chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS legals boro 4 chunk failed: HTTP Error 503: Service Unavailable
   ACRIS master chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS parties chunk failed: HTTP Error 503: Service Unavailable
-  ACRIS: 105 motivated (121 free-and-clear), 160 with tenure
-  streets: 247 resolved · wide 43 · 27 re-underwritten at wide-street FAR
+  ACRIS: 108 motivated (113 free-and-clear), 173 with tenure
+  streets: 249 resolved · wide 43 · 30 re-underwritten at wide-street FAR
   ECB chunk failed: HTTP Error 503: Service Unavailable
-  ECB chunk failed: HTTP Error 503: Service Unavailable
-  diligence: DOB 133 lots w/ violations · ECB 86 · lien sale 21 · DEC sites 39828
-  diligence: 58 lots with red flags, 23 flipped to pass, 21 on the lien sale list
-qualified 741 | actionable 276 (offer 223 / negotiate 53) | program 252 | pass 64 | rfp 149 | mailing 5 | new 0 | emitted 340
+  lien sale chunk failed: HTTP Error 503: Service Unavailable
+  diligence: DOB 133 lots w/ violations · ECB 108 · lien sale 20 · DEC sites 39828
+  diligence: 57 lots with red flags, 23 flipped to pass, 20 on the lien sale list
+qualified 741 | actionable 276 (offer 223 / negotiate 53) | program 252 | pass 64 | rfp 149 | mailing 64 | new 0 | emitted 340

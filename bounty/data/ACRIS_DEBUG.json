@@ -1,79 +1,23 @@
 {
   "stages": {
-    "legals_sample": {
-      "document_id": [
-        "str",
-        "2026102800715001"
-      ],
-      "record_type": [
-        "str",
-        "L"
-      ],
-      "borough": [
-        "str",
-        "5"
-      ],
-      "block": [
-        "str",
-        "631"
-      ],
-      "lot": [
-        "str",
-        "117"
-      ],
-      "easement": [
-        "str",
-        "N"
-      ],
-      "partial_lot": [
-        "str",
-        "E"
-      ],
-      "air_rights": [
-        "str",
-        "N"
-      ],
-      "subterranean_rights": [
-        "str",
-        "N"
-      ],
-      "property_type": [
-        "str",
-        "D1"
-      ],
-      "street_number": [
-        "str",
-        "140"
-      ],
-      "street_name": [
-        "str",
-        "LONGVIEW ROAD"
-      ],
-      "good_through_date": [
-        "str",
-        "2026-10-31T00:00:00.000"
-      ]
-    },
+    "legals_probe_error": "HTTP Error 503: Service Unavailable",
     "legals_types": {
-      "borough": false,
-      "block": false,
-      "lot": false
+      "borough": true,
+      "block": true,
+      "lot": true
     },
     "legals_errors": [
-      "The read operation timed out",
-      "The read operation timed out"
-    ],
-    "legals_rows": 100000,
-    "parcels_matched": 191,
-    "doc_ids": 1734,
-    "master_rows": 1320,
-    "parties_errors": [
+      "HTTP Error 503: Service Unavailable",
       "HTTP Error 503: Service Unavailable"
     ],
-    "grantee_rows": 18,
-    "owner_mailing_hits": 20,
-    "motivated": 105,
-    "free_and_clear": 121,
-    "with_tenure": 160
+    "legals_rows": 100000,
+    "parcels_matched": 230,
+    "doc_ids": 1501,
+    "master_rows": 1381,
+    "grantee_rows": 147,
+    "owner_mailing_hits": 173,
+    "motivated": 108,
+    "free_and_clear": 113,
+    "with_tenure": 173
   }
 }
