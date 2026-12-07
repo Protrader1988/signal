@@ -28,12 +28,9 @@ Traceback (most recent call last):
              ^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
     raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 503: Service Unavailable
-ZAP layer failed: HTTP Error 503: Service Unavailable
-  news Mamaroneck: HTTP Error 429: Too Many Requests
-  news Putnam Valley: HTTP Error 429: Too Many Requests
-  news Danbury: HTTP Error 429: Too Many Requests
-  news New Haven: HTTP Error 429: Too Many Requests
-  news Cliffside Park: HTTP Error 429: Too Many Requests
+urllib.error.HTTPError: HTTP Error 500: Server Error
+ZAP layer failed: HTTP Error 500: Server Error
+  news Somers: HTTP Error 429: Too Many Requests
+  news Brewster: HTTP Error 429: Too Many Requests
 news radar: 48 scored items
-zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 830, 'news_items': 48}
+zoning radar: {'nyc_total': 0, 'nyc_upzonings': 0, 'nyc_in_review_or_approved': 0, 'nyc_lots_covered': 0, 'news_items': 48}

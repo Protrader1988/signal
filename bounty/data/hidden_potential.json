@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T04:24:33.625911+00:00",
+ "generated_utc": "2026-12-07T05:19:55.919875+00:00",
  "region": "Westchester (municipalities with verified zoning rules)",
  "method": "County parcels x county zoning layer, checked against the municipality's own dimensional schedule. Units: apartments at 900 gross sf each, capped by the zone's lot-area-per-unit rule; subdivision: lot count limited by BOTH area and width. Survey, slopes, rock, sewer and the municipal zoning map must be confirmed before an offer.",
  "rules": {
@@ -64,9 +64,9 @@
   }
  },
  "counts": {
-  "candidates": 1531,
-  "subdivide": 692,
-  "multifamily": 839,
+  "candidates": 819,
+  "subdivide": 249,
+  "multifamily": 570,
   "on_market": 5
  },
  "on_market": [
@@ -133,6 +133,35 @@
    "price_per_unit": 42450
   },
   {
+   "printkey": "4.-4652-56",
+   "address": "101 Cresthill Rd",
+   "class": "210",
+   "zone": "S-75",
+   "lot_sf": 22018,
+   "dims_ft": "155x167",
+   "owner": "Rego, Michael",
+   "owner_mailing": "101 Cresthill Rd, Yonkers, NY, 107102626",
+   "lat": 40.964339,
+   "lng": -73.831024,
+   "play": "subdivide",
+   "lots": 2,
+   "new_lots": 1,
+   "fit": "lot shape allows it; street frontage not yet measured",
+   "rule": "S-75: min 7,500 sf and 75 ft wide per lot",
+   "units": 2,
+   "muni": "Yonkers",
+   "frontage_ft": null,
+   "listing": {
+    "price": 745000,
+    "status": "Active (OneKey MLS)",
+    "url": "https://www.houzeo.com/homes/101-cresthill-rd-yonkers-ny-10710/hzid_ed1a1cd9",
+    "checked": "2026-11-20",
+    "broker": "DeSimone Real Estate (John Quartararo, 914-563-5989)",
+    "note": "1 lot only: ~85 ft frontage on Cresthill Rd; two S-75 lots need 150 ft."
+   },
+   "price_per_unit": 372500
+  },
+  {
    "printkey": "1.-211-66",
    "address": "223 Glenbrook Ave",
    "class": "330",
@@ -175,11 +204,11 @@
    "play": "subdivide",
    "lots": 2,
    "new_lots": 1,
-   "fit": "167 ft of street frontage measured; 75 ft needed per lot",
+   "fit": "lot shape allows it; street frontage not yet measured",
    "rule": "S-75: min 7,500 sf and 75 ft wide per lot",
    "units": 2,
    "muni": "Yonkers",
-   "frontage_ft": 167,
+   "frontage_ft": null,
    "listing": {
     "price": 1190000,
     "status": "Pending (OneKey MLS)",
@@ -189,35 +218,6 @@
     "note": "2 lots: ~168 ft frontage, 17,096 sf. ~50 ft grade change."
    },
    "price_per_unit": 595000
-  },
-  {
-   "printkey": "4.-4652-56",
-   "address": "101 Cresthill Rd",
-   "class": "210",
-   "zone": "S-75",
-   "lot_sf": 22018,
-   "dims_ft": "155x167",
-   "owner": "Rego, Michael",
-   "owner_mailing": "101 Cresthill Rd, Yonkers, NY, 107102626",
-   "lat": 40.964339,
-   "lng": -73.831024,
-   "play": "subdivide",
-   "lots": 1,
-   "new_lots": 0,
-   "fit": "1 lot only: 83 ft of street frontage, 150 ft needed for two",
-   "rule": "S-75: min 7,500 sf and 75 ft wide per lot",
-   "units": 1,
-   "muni": "Yonkers",
-   "frontage_ft": 83,
-   "listing": {
-    "price": 745000,
-    "status": "Active (OneKey MLS)",
-    "url": "https://www.houzeo.com/homes/101-cresthill-rd-yonkers-ny-10710/hzid_ed1a1cd9",
-    "checked": "2026-11-20",
-    "broker": "DeSimone Real Estate (John Quartararo, 914-563-5989)",
-    "note": "1 lot only: ~85 ft frontage on Cresthill Rd; two S-75 lots need 150 ft."
-   },
-   "price_per_unit": 745000
   }
  ],
  "off_market": [
@@ -7992,7 +7992,8 @@
    "rule": "M: FAR 1.25, 800 sf of lot per unit, 40% coverage, height 65 ft",
    "parking_spaces": 21,
    "parking": "fits on site (surface)",
-   "muni": "Yonkers"
+   "muni": "Yonkers",
+   "carried": true
   },
   {
    "printkey": "1.-198-17",
