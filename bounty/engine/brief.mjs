@@ -318,6 +318,7 @@ export function brief(bbls) {
   const availability = lst.length ? `Availability: listed (${lst.map((l) => `${l.source} ${l.date}`).join("; ")}); availability unconfirmed — broker confirmation queued for Nikko's approval`
     : `Availability: not listed; off-market (owner-letter route); availability unconfirmed`;
   bl.push(availability);
+  if (row.units_econ >= 100) bl.unshift(`485-x at ${row.units_econ} units (100+): the construction wage requirement applies and is NOT priced in the hard cost; the stacked case's $500/unit tax assumes the exemption is taken (subsidy model, Job 9).`);
   if (row.parking_spaces > 0) bl.unshift(`Parking binds: ${row.parking_spaces} required spaces (block 2) are NOT priced in the economics; a structured or cellar garage raises cost and can cut the fit. Price it before any offer.`);
   blocks.push(["9. Blockers and unknowns", bl]);
 
@@ -334,7 +335,7 @@ export function brief(bbls) {
   else if (rent == null) { recWord = "NO RECOMMENDATION"; rec = `The economics need this site's sourced rent inputs (block 5). Screen alone: ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF.`; }
   else if (screen(basis.v) === "FAIL") { recWord = headline === "BELOW BUILD FLOOR" ? "PASS" : "HOLD"; rec = `${basis.kind} ${$(basis.v)} is ${$(psf(basis.v), 2)}/BSF, over the $${CFG.screen_line_psf} line; it recycles up to ${rbe == null ? "no" : $(rbe, 2) + "/SF"} hard cost.`; }
   else if (headline === "BELOW BUILD FLOOR") { recWord = "HOLD"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF but recycle does not clear at any buildable cost (break-even ${rbe == null ? "none" : $(rbe, 2) + "/SF"}, below the $${CFG.build_floor_psf} floor). Pursue only at or under the walk price.`; }
-  else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.${row.parking_spaces > 0 ? ` Parking binds (${row.parking_spaces} spaces, unpriced): price it first.` : ""}`; }
+  else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.${row.units_econ >= 100 ? ` 100+ units: the 485-x wage requirement is unpriced.` : ""}${row.parking_spaces > 0 ? ` Parking binds (${row.parking_spaces} spaces, unpriced): price it first.` : ""}`; }
   const ladderLine = walk == null ? `Offer ladder: ${MISSING("open / settle / walk", "rent inputs missing")}` : walk > 0
     ? `Offer ladder (capped at the $${CFG.screen_line_psf}/BSF ceiling ${$(ceiling)}; ${terms(settle)} terms at or under ${$(CFG.cash_terms_max_price)}, financed above): open ${$(open)} · settle ${$(settle)} (break-even $${CFG.strong_recycle_breakeven_psf}) · walk ${$(walk)} (break-even $${CFG.working_recycle_breakeven_psf})`
     : `Offer ladder: no price recycles at $${CFG.working_recycle_breakeven_psf}/SF hard; walk is $0.`;
