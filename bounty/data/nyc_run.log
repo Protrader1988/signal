@@ -1,5 +1,3 @@
-rolling-sales fields: ['borough', 'neighborhood', 'building_class_category', 'tax_class_at_present', 'block', 'lot', 'building_class_at_present', 'address', 'zip_code', 'residential_units', 'commercial_units', 'total_units', 'land_square_feet', 'gross_square_feet', 'year_built', 'tax_class_at_time_of_sale', 'building_class_at_time_of', 'sale_price', 'sale_date']
-comps class-filter failed: HTTP Error 503: Service Unavailable
-land comps $/SF: {'BX': None, 'BK': None, 'QN': None} (0 usable sales of 0 fetched)
-zoning radar: 0 lots inside rezonings, 0 blocks with upzonings
+comps failed entirely (HTTP Error 503: Service Unavailable); degrading to assessed-only anchor (labeled)
+zoning radar: 821 lots inside rezonings, 86 blocks with upzonings
 FATAL
