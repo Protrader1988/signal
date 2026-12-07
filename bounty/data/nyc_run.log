@@ -1,5 +1,20 @@
-rolling-sales fields: ['borough', 'neighborhood', 'building_class_category', 'tax_class_at_present', 'block', 'lot', 'building_class_at_present', 'address', 'zip_code', 'residential_units', 'commercial_units', 'total_units', 'land_square_feet', 'gross_square_feet', 'year_built', 'tax_class_at_time_of_sale', 'building_class_at_time_of', 'sale_price', 'sale_date']
-comps class-filter failed: HTTP Error 503: Service Unavailable
-land comps $/SF: {'BX': None, 'BK': None, 'QN': None} (0 usable sales of 0 fetched)
+comps failed entirely (HTTP Error 503: Service Unavailable); degrading to assessed-only anchor (labeled)
 zoning radar: 0 lots inside rezonings, 0 blocks with upzonings
-FATAL
+PLUTO 1322 parcels fetched
+excluded 512 non-acquirable owners; underwrote 700
+  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS master chunk failed: HTTP Error 503: Service Unavailable
+  ACRIS: 127 motivated (134 free-and-clear), 241 with tenure
+  streets: 266 resolved · wide 36 · 21 re-underwritten at wide-street FAR
+  ECB chunk failed: HTTP Error 503: Service Unavailable
+  ECB chunk failed: HTTP Error 503: Service Unavailable
+  ECB chunk failed: HTTP Error 503: Service Unavailable
+  lien sale chunk failed: HTTP Error 503: Service Unavailable
+  diligence: DOB 152 lots w/ violations · ECB 73 · lien sale 19 · DEC sites 39828
+  diligence: 50 lots with red flags, 24 flipped to pass, 19 on the lien sale list
+qualified 700 | actionable 367 (offer 357 / negotiate 10) | program 155 | pass 31 | rfp 147 | mailing 175 | new 0 | emitted 340
