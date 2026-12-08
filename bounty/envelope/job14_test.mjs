@@ -19,5 +19,9 @@ const sets = frows.filter((r) => r.length > 1).map((r) => r[bi].split("+").sort(
 check("K9", "finder emits one row per lot set (no duplicate assemblage rows)", new Set(sets).size === sets.length, `${sets.length} rows, ${sets.length - new Set(sets).size} duplicates`);
 const acc = fs.existsSync(new URL("../data/acceptance_run.md", import.meta.url)) ? fs.readFileSync(new URL("../data/acceptance_run.md", import.meta.url), "utf8") : "";
 check("K10", "acceptance run prints the brief-count and off-market reconciliations", /Brief count reconciliation: \d+ brief files = \d+ briefs\.csv rows/.test(acc) && /lot sets pass on the DOF proxy: [\d,]+ carry a live brief \+ [\d,]+ an off-market brief/.test(acc));
+const TXT = "NCF subsidy: available in principle on this route; HPD publishes no per-unit figure for 4% projects under 120 units (Table 2 prices 4% at 120+ units and 9% under 120), so any award is case-by-case with HPD and is NOT priced in this scenario";
+const four = B.flatMap(([, b]) => b.split("\n").filter((l) => /4% LIHTC \+ HDC BOND SCENARIO \(/.test(l)));
+const small = four.filter((l) => { const m = /: (\d+) units 100% affordable/.exec(l); return m && +m[1] < 120; });
+check("K11", "every 4% route under 120 units names NCF subsidy as an unpriced case-by-case option (standing rule, Muse 2026-12-08); no brief says the NCF columns are unverified or the subsidy is excluded", small.length > 0 && small.every((l) => l.includes(TXT)) && B.every(([, b]) => !/columns unverified|excluded: HPD NCF/.test(b)), `${small.length} sub-120 4% lines`);
 console.log(`\nJOB 14: ${fail ? fail + " FAILED" : "ALL PASSED"} (${pass} passed)`);
 process.exitCode = fail ? 1 : 0;

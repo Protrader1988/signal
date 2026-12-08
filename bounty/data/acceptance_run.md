@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-08T14:26:32Z · finished 2026-12-08T14:27:09Z · code 204eaa8
+Started 2026-12-08T17:28:46Z · finished 2026-12-08T17:29:31Z · code 639ffc1 + uncommitted engine changes
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 11,971 candidate lot sets): 15 of 15 screen-passing lot sets with a real price carry a live brief. 8,589 lot sets pass on the DOF proxy: 82 carry a live brief + 8,507 an off-market brief = 8,589 (0 without). The off-market index holds 8,507 rows (0 not in the current finder).
 Brief count reconciliation: 104 brief files = 104 briefs.csv rows = 100 with a verdict (57 PURSUE, 34 HOLD, 9 PASS) + 4 without (KILLED, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 103 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 14:26 2026-12-08 14:27 UTC
+Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 17:29 UTC
 
 ```
 == brief_test.mjs
@@ -177,6 +177,7 @@ PASS  K7. SHLP $100K / $210K and SARA $75K / $235K confirmed at July 2025 vintag
 PASS  K8. every subsidy brief prints its IH studio-rent basis (2025 AMI at 0.7 HHF election, or 2026 at 0.6) — 100 briefs
 PASS  K9. finder emits one row per lot set (no duplicate assemblage rows) — 11971 rows, 0 duplicates
 PASS  K10. acceptance run prints the brief-count and off-market reconciliations
+PASS  K11. every 4% route under 120 units names NCF subsidy as an unpriced case-by-case option (standing rule, Muse 2026-12-08); no brief says the NCF columns are unverified or the subsidy is excluded — 58 sub-120 4% lines
 == acceptance.test.mjs
 PASS  1. 1337 Inwood Ave standard ZFA = 76,430 BSF  — 76430 BSF
 PASS  1. 1337 Inwood Ave ~96 units @795  — 96 units @795, 112 legal max @680
@@ -250,7 +251,7 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 115/116 = 99.1%; not re-found: 233 East 204 Street 2033110152 R8 K1; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 119/121 = 98.3%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  every Bronx listing carries an envelope at intake  — 30 of 30 listings evaluated (16 in qualifying districts); unresolvable rows are named in finder.md
 PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
 PASS  top-20: no pure-manufacturing parcel
