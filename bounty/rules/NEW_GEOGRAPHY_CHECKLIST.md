@@ -15,6 +15,7 @@ No geography opens without Nikko's go. Nothing from a new pack feeds a letter un
 
 ## 2. Official zoning source
 
+- [ ] Source fetch (standing, Nikko 2026-12-08): Muse finds and delivers the town's official sources (its own zoning map or GIS layer, the code publisher's district texts and tables, amendments, municipal records) as verbatim files with provenance in bounty/inbox/<town>/ or the goal workspace, with an inventory. Claude sends the town's needs list at build start in the Job 17 acceptance shape and programs from what is delivered. A source Claude cannot reach goes on the needs list; it is never replaced by a county compilation, a third-party mirror or name-parsed rules.
 - [ ] Expansion zoning rule (Nikko, 2026-12-08): the town's own adopted code, read district by district from the official municipal source. 20+ unit multifamily counts only where the code permits it as-of-right, with district and section cited. No county or regional generalizations, no assumed or typical district rules. A town whose code cannot be read from an official source stays unbuilt, with the gap named.
 - [ ] The governing code, with its amendment date (for example, Yonkers Code Ch. 43, Table 43-3 through Ord. 4-2025).
 - [ ] District layer from the municipality, or a district per parcel from the county service. A parcel with no district reads MISSING.
