@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-08T02:58:51Z · finished 2026-12-08T02:59:26Z · code 028e281
+Started 2026-12-08T14:23:55Z · finished 2026-12-08T14:24:34Z · code 2fcc587 + uncommitted engine changes
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -12,12 +12,13 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json f5e7c8046adf
+- bounty/engine/subsidy_params.json 942c5a7e8877
 - bounty/snapshot/manifest.json b45b8e567945
 
-Briefs coverage (finder, 12,019 candidates): 15 of 15 screen-passing candidates with a real price carry a live brief. 8,628 of 8,628 candidates that pass on the DOF proxy carry a decision brief at our computed offer (97 live, 8,531 off-market in bounty/data/offmarket); the rest are duplicate finder rows or lots briefed under an assemblage key.
+Briefs coverage (finder, 11,971 candidate lot sets): 15 of 15 screen-passing lot sets with a real price carry a live brief. 8,589 lot sets pass on the DOF proxy: 82 carry a live brief + 8,507 an off-market brief = 8,589 (0 without). The off-market index holds 8,507 rows (0 not in the current finder).
+Brief count reconciliation: 104 brief files = 104 briefs.csv rows = 100 with a verdict (57 PURSUE, 34 HOLD, 9 PASS) + 4 without (KILLED, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 103 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 02:59 UTC
+Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 14:24 UTC
 
 ```
 == brief_test.mjs
@@ -69,6 +70,8 @@ PASS  0. params shlp carries a source  — HPD SHLP term sheet July 2025: https:
 PASS  0. params nycaf carries a source  — NYCAF Vacant Property Loan Term Sheet updated Jan 14, 2026; HDC memo S
 PASS  0. params wage_485x carries a source  — HPD 485-x page; Muse program deep-dive audit 2026-12-07 (bounty/inbox/
 PASS  0. params developer_fee carries a source  — HPD QAP Feb 23, 2026 §IX; HDC NC sheet (Nov 2024 / Jan 2025) §7; NCF J
+PASS  0. params bcp_treatment carries a source  — HPD NCF / HDC NC sheets (Muse read 2026-12-08)
+PASS  0. params ih_studio_rents carries a source  — https://www.nyc.gov/site/hpd/services-and-information/inclusionary-hou
 PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
 PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
 PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)
@@ -163,6 +166,17 @@ PASS  C7. every brief prints a data-as-of line
 PASS  C8. the DOF market-value proxy never prints as a price basis (finder filter only)
 PASS  C9. off-market index: every row has a verdict, and open <= settle <= walk <= our $120/BSF ceiling where a ladder exists
 PASS  C10. committed off-market briefs price on our off-market ceiling (or a letter / ask on record), print data-as-of, never the DOF proxy
+== job14_test.mjs
+PASS  K1. NCF Table 2 confirmed in the text layer (caveat closed); 4% column >= 120 units, 9% column < 120
+PASS  K2. every NCF route line prints the sponsor-equity field (0.25% of TDC per point over 60% AMI; land discount up to 50%) — 200 lines
+PASS  K3. every NCF route line prints HPD's acquisition rule (lesser of price and appraisal, no rezoning uplift) with appraisal MISSING
+PASS  K4. HDC second caps print where the HDC second prices ($65,000/unit, $20M, 1% paid in perm)
+PASS  K5. NCF paid fee schedule tiered ($50K to 100 units, $20K to 250, $10K beyond); deferred fee capped at 15 years of net cash flow
+PASS  K6. BCP treatment note carried (capitalized remediation; credits syndicated or bought at conversion; excess 50/50); flag only, no cost
+PASS  K7. SHLP $100K / $210K and SARA $75K / $235K confirmed at July 2025 vintage
+PASS  K8. every subsidy brief prints its IH studio-rent basis (2025 AMI at 0.7 HHF election, or 2026 at 0.6) — 100 briefs
+PASS  K9. finder emits one row per lot set (no duplicate assemblage rows) — 11971 rows, 0 duplicates
+PASS  K10. acceptance run prints the brief-count and off-market reconciliations
 == acceptance.test.mjs
 PASS  1. 1337 Inwood Ave standard ZFA = 76,430 BSF  — 76430 BSF
 PASS  1. 1337 Inwood Ave ~96 units @795  — 96 units @795, 112 legal max @680

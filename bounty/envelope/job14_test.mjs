@@ -1,0 +1,23 @@
+// Job 14: HPD hub study ingest (Muse, 2026-12-08) and count reconciliation.
+import fs from "node:fs";
+const SP = JSON.parse(fs.readFileSync(new URL("../engine/subsidy_params.json", import.meta.url), "utf8"));
+const dir = new URL("../data/briefs/", import.meta.url), B = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => [f, fs.readFileSync(new URL(f, dir), "utf8")]);
+let pass = 0, fail = 0; const check = (id, name, ok, d = "") => { ok ? pass++ : fail++; console.log(`${ok ? "PASS" : "FAIL"}  ${id}. ${name}${d ? " — " + d : ""}`); };
+const ncf = B.flatMap(([, b]) => b.split("\n").filter((l) => /NCF (ELLA|Mixed Income) Option \(/.test(l)));
+check("K1", "NCF Table 2 confirmed in the text layer (caveat closed); 4% column >= 120 units, 9% column < 120", SP.ncf.table2.verified === "text layer, 2026-12-08" && !/\(visual read\)/.test(SP.ncf.table2.source) && SP.ncf.table2.ella_100["4pct_120_plus"] === 160000 && SP.ncf.table2.mixed_60["9pct_under_120"] === 420000);
+check("K2", "every NCF route line prints the sponsor-equity field (0.25% of TDC per point over 60% AMI; land discount up to 50%)", ncf.length > 0 && ncf.every((l) => /sponsor equity \(NCF\): average AMI \d+%/.test(l) && /up to 50%/.test(l)), `${ncf.length} lines`);
+check("K3", "every NCF route line prints HPD's acquisition rule (lesser of price and appraisal, no rezoning uplift) with appraisal MISSING", ncf.every((l) => /lesser of the price and appraised value, never rezoning uplift; MISSING: appraised value/.test(l)));
+check("K4", "HDC second caps print where the HDC second prices ($65,000/unit, $20M, 1% paid in perm)", ncf.filter((l) => /HDC second \$/.test(l)).every((l) => /1% paid in perm \(cap \$65,000\/unit, \$20M\/project\)/.test(l)) && SP.hdc_nc.second_mortgage_per_unit_max === 65000 && SP.hdc_nc.second_mortgage_project_max === 20000000);
+check("K5", "NCF paid fee schedule tiered ($50K to 100 units, $20K to 250, $10K beyond); deferred fee capped at 15 years of net cash flow", JSON.stringify(SP.developer_fee.ncf_paid_schedule) === JSON.stringify([[100, 50000], [250, 20000], [null, 10000]]) && SP.developer_fee.deferred_years === 15);
+check("K6", "BCP treatment note carried (capitalized remediation; credits syndicated or bought at conversion; excess 50/50); flag only, no cost", /50\/50/.test(SP.bcp_treatment.text) && /no cost/.test(SP.bcp_treatment.cost));
+check("K7", "SHLP $100K / $210K and SARA $75K / $235K confirmed at July 2025 vintage", SP.shlp.subsidy["4pct_120_plus"] === 100000 && SP.shlp.subsidy["9pct_under_120"] === 210000 && SP.sara.subsidy["4pct_120_plus"] === 75000 && SP.sara.subsidy["9pct_under_120"] === 235000 && /confirmed/.test(SP.shlp.confirmed + SP.sara.confirmed));
+const sub = B.filter(([, b]) => /BORROWER GATES BY ROUTE/.test(b));
+check("K8", "every subsidy brief prints its IH studio-rent basis (2025 AMI at 0.7 HHF election, or 2026 at 0.6)", sub.length > 0 && sub.every(([, b]) => /IH studio-rent basis \(UAP \/ MIH lines\): HPD 202[56] AMI at the 0\.[67] household factor/.test(b)), `${sub.length} briefs`);
+const parse = (s) => { const rows = []; let row = [], f = "", q = false; for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { if (c === '"' && s[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; } else if (c === '"') q = true; else if (c === ",") { row.push(f); f = ""; } else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; } else if (c !== "\r") f += c; } if (f || row.length) { row.push(f); rows.push(row); } return rows; };
+const [hdr, ...frows] = parse(fs.readFileSync(new URL("../data/finder_candidates.csv", import.meta.url), "utf8")), bi = hdr.indexOf("bbls");
+const sets = frows.filter((r) => r.length > 1).map((r) => r[bi].split("+").sort().join("+"));
+check("K9", "finder emits one row per lot set (no duplicate assemblage rows)", new Set(sets).size === sets.length, `${sets.length} rows, ${sets.length - new Set(sets).size} duplicates`);
+const acc = fs.existsSync(new URL("../data/acceptance_run.md", import.meta.url)) ? fs.readFileSync(new URL("../data/acceptance_run.md", import.meta.url), "utf8") : "";
+check("K10", "acceptance run prints the brief-count and off-market reconciliations", /Brief count reconciliation: \d+ brief files = \d+ briefs\.csv rows/.test(acc) && /lot sets pass on the DOF proxy: [\d,]+ carry a live brief \+ [\d,]+ an off-market brief/.test(acc));
+console.log(`\nJOB 14: ${fail ? fail + " FAILED" : "ALL PASSED"} (${pass} passed)`);
+process.exitCode = fail ? 1 : 0;

@@ -48,15 +48,20 @@ om = set()
 try:
     om = {r['key'] for r in csv.DictReader(open('bounty/data/offmarket/index.csv'))}
 except Exception: pass
-pk = [r for r in proxy if r[\"bbls\"] in have or r[\"bbls\"] in om]
-print(f'Briefs coverage (finder, {len(R):,} candidates): {sum(1 for r in real if r[\"bbls\"] in have)} of {len(real)} screen-passing candidates with a real price carry a live brief. {len(pk):,} of {len(proxy):,} candidates that pass on the DOF proxy carry a decision brief at our computed offer ({sum(1 for r in proxy if r[\"bbls\"] in have)} live, {sum(1 for r in proxy if r[\"bbls\"] in om and r[\"bbls\"] not in have):,} off-market in bounty/data/offmarket); the rest are duplicate finder rows or lots briefed under an assemblage key.')
+ps = {r[\"bbls\"] for r in proxy}
+print(f'Briefs coverage (finder, {len(R):,} candidate lot sets): {sum(1 for r in real if r[\"bbls\"] in have)} of {len(real)} screen-passing lot sets with a real price carry a live brief. {len(ps):,} lot sets pass on the DOF proxy: {len(ps & have):,} carry a live brief + {len(ps & om):,} an off-market brief = {len(ps & (have | om)):,} ({len(ps - have - om)} without). The off-market index holds {len(om):,} rows ({len(om - ps)} not in the current finder).')
+B = list(csv.DictReader(open('bounty/data/briefs/briefs.csv')))
+import collections as C
+v = C.Counter(b['recommendation'] for b in B if b['recommendation']); nr = [b for b in B if not b['recommendation']]
+k = [b for b in nr if 'KILLED' in (b.get('state', '') + b.get('status', ''))]
+print(f'Brief count reconciliation: {len(have)} brief files = {len(B)} briefs.csv rows = {sum(v.values())} with a verdict ({v[\"PURSUE\"]} PURSUE, {v[\"HOLD\"]} HOLD, {v[\"PASS\"]} PASS) + {len(nr)} without ({\", \".join(b[\"state\"] or b[\"status\"] for b in nr)}). The portfolio lists {len(B) - len(k)} live briefs: all but the {len(k)} KILLED.')
 ")"
   echo
   echo "Briefs generated in this run: $(ls bounty/data/briefs/*.md | wc -l) (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at $(head -c 0 /dev/null)$(grep -h -m1 '^Generated' bounty/data/briefs/*.md | cut -c11-26 | sort -u | tr '\n' ' ')UTC"
   echo
   [ -n "$BRIEF_CRASH" ] && echo "FAIL  brief generation crashed: $(grep -h -m1 -E '^(ReferenceError|TypeError|SyntaxError|Error)' /tmp/full_top.log /tmp/full_keys.log | head -1) (no silent failures)"
   echo '```'
-  for t in brief_test.mjs job9_test.mjs job10_test.mjs job11_test.mjs job13_test.mjs acceptance.test.mjs snapshot.test.mjs; do echo "== $t"; node bounty/envelope/$t 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|ACCEPTANCE|PASS$|FAILED" ; done
+  for t in brief_test.mjs job9_test.mjs job10_test.mjs job11_test.mjs job13_test.mjs job14_test.mjs acceptance.test.mjs snapshot.test.mjs; do echo "== $t"; node bounty/envelope/$t 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|ACCEPTANCE|PASS$|FAILED" ; done
   for t in letter_gate_test ledger_test finder_test watcher_test; do echo "== $t.py"; python3 bounty/envelope/$t.py 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED" | tail -12; done
   echo '```'
 } > $OUT

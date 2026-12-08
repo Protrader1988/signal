@@ -1158,7 +1158,8 @@
    },
    "not_published": "4% LIHTC under 120 units; 9% LIHTC at 120+ units",
    "rule": "all units in a project receive the same subsidy per unit; figures are maximums",
-   "source": "HPD NCF term sheet July 2025, Table 2 p.5 (visual read): https://www1.nyc.gov/assets/hpd/downloads/pdfs/services/hpd-ncf-term-sheet.pdf; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)"
+   "source": "HPD NCF term sheet July 2025, Table 2 p.5 (confirmed in the sheet text layer, Muse read of HPD's New Construction Financing hub 2026-12-08; earlier visual read superseded): https://www1.nyc.gov/assets/hpd/downloads/pdfs/services/hpd-ncf-term-sheet.pdf; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
+   "verified": "text layer, 2026-12-08"
   },
   "gates": {
    "sponsor": "HDFC alone or in partnership; track record or JV with an experienced entity",
@@ -1177,7 +1178,15 @@
    "sponsor_equity": "0.25% of TDC per 1% of average AMI above 60%",
    "our_space": "$7,500/unit capitalized services, furnishings $2,000 studio / $3,000 other, services up to $5,000/unit/yr, reserve cap $15,000/unit",
    "closing_fees": "$1,400 EO50; $30,000 prevailing-wage monitoring where applicable; $100/building sign",
-   "land": "lesser of purchase price and appraised value; no recognition of rezoning uplift"
+   "land": "lesser of purchase price and appraised value; no recognition of rezoning uplift",
+   "sponsor_equity_rule": {
+    "threshold_avg_ami": 60,
+    "pct_of_tdc_per_point": 0.0025,
+    "land_discount_credit_max": 0.5,
+    "text": "sponsor equity required when average AMI exceeds 60%: 0.25% of TDC per 1% of average AMI above 60; a below-market land price can satisfy up to 50% of it",
+    "source": "HPD NCF term sheet July 2025 (Muse read 2026-12-08)"
+   },
+   "acquisition_recognition": "HPD recognizes the lesser of purchase price and appraised value; rezoning uplift is not recognized (NCF July 2025)"
   }
  },
  "ncp_size_check": {
@@ -1289,7 +1298,8 @@
    "9pct_under_120": 235000
   },
   "gates": "100% 62+, all units <=60% AMI, 30% homeless, project-based rental assistance, HDFC",
-  "web_page_conflict": "HPD senior page says up to $75,000/unit (4% column only); the term sheet governs"
+  "web_page_conflict": "HPD senior page says up to $75,000/unit (4% column only); the term sheet governs",
+  "confirmed": "July 2025 term sheet figures confirmed by Muse's read of HPD's hub, 2026-12-08"
  },
  "shlp": {
   "source": "HPD SHLP term sheet July 2025: https://www.nyc.gov/assets/hpd/downloads/pdfs/services/snh-shlp-term-sheet.pdf (Table 2 p.4); Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
@@ -1298,7 +1308,8 @@
    "9pct_under_120": 210000
   },
   "gates": "100% affordable <=80% AMI, 60% homeless, nonprofit long-term control, 50-unit minimum preferred",
-  "web_page_conflict": "HPD supportive page says up to $125,000/unit, matching neither column; the term sheet governs"
+  "web_page_conflict": "HPD supportive page says up to $125,000/unit, matching neither column; the term sheet governs",
+  "confirmed": "July 2025 term sheet figures confirmed by Muse's read of HPD's hub, 2026-12-08"
  },
  "nycaf": {
   "source": "NYCAF Vacant Property Loan Term Sheet updated Jan 14, 2026; HDC memo Sep 24, 2026; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
@@ -1348,5 +1359,14 @@
   "hdc_paid": "HDC allows up to 10% of the paid fee released at closing; the paid amount on an HDC-only deal is NOT PUBLISHED",
   "hcr_9pct_paid": "HCR CPM deferral: paid share NOT fully re-verified (75% deferred shown as a construction source in Unified Funding practice, 2017 record)",
   "basis": "fee includable in eligible basis; HPD may require removal of deferred fee on 4% deals where it inflates basis"
+ },
+ "bcp_treatment": {
+  "text": "remediation capitalized in the development budget; BCP credits syndicated or purchased at conversion; excess credits split 50/50 (reserves / HDC paydown vs sponsor)",
+  "source": "HPD NCF / HDC NC sheets (Muse read 2026-12-08)",
+  "cost": "flag only: no cost assumed (Nikko's field or diligence)"
+ },
+ "ih_studio_rents": {
+  "rule": "HPD IH: studio max rents use the 2026 AMI at a 0.6 household factor, or by election the 2025 AMI at 0.7 until the 2027 AMI is adopted",
+  "source": "https://www.nyc.gov/site/hpd/services-and-information/inclusionary-housing.page (read 2026-12-08)"
  }
 }

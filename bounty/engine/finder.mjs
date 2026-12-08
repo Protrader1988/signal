@@ -219,6 +219,10 @@ function splitAddr(a) {
 const BAND = [10, 150];
 const inBand = (r) => r.units_795 >= BAND[0] && r.units_795 <= BAND[1];
 const score = (r) => r.units_795 * (r.under_line_pct === "" ? 0.6 : Math.max(0.2, 1 + Math.min(60, r.under_line_pct) / 100));
+// one row per lot set (Job 14): an assemblage reached from two seed lots, or as both a listing and an off-market set, is one
+// candidate; the listing row wins, else the first found
+{ const seen = new Map(); for (const r of cand) { const k = r.bbls.split("+").sort().join("+"); const o = seen.get(k); if (!o || (o.kind !== "on-market" && r.kind === "on-market")) seen.set(k, r); }
+  const before = cand.length; cand.splice(0, cand.length, ...new Set(seen.values())); if (before !== cand.length) console.log(`finder: ${before - cand.length} duplicate lot-set rows dropped`); }
 cand.forEach((r) => (r.band = r.kind === "on-market" ? "listing" : inBand(r) ? "pipeline band" : r.units_795 > BAND[1] ? "large site" : "small"));
 const bandOrder = { "listing": 0, "pipeline band": 1, "large site": 2, "small": 3 };
 cand.sort((a, b) => (a.band === "listing" || b.band === "listing" ? 0 : bandOrder[a.band] - bandOrder[b.band]) || score(b) - score(a));
