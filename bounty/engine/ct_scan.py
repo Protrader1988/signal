@@ -27,16 +27,16 @@ BASE = "https://data.ct.gov/resource/rny9-6ak2.json"
 # 8-30g status by town — % affordable approx from DOH Affordable Housing Appeals
 # Listing (verify current list + moratoria before relying on it).
 TOWNS = {
-    "GREENWICH":  {"pct": 5.3,  "applies": True},
-    "WESTPORT":   {"pct": 3.5,  "applies": True},
-    "RIDGEFIELD": {"pct": 3.4,  "applies": True},
-    "NEW CANAAN": {"pct": 3.0,  "applies": True},
-    "DARIEN":     {"pct": 3.4,  "applies": True, "note": "has pursued moratoria before — verify current status"},
-    "STAMFORD":   {"pct": 13.5, "applies": False, "reason": "≥10% affordable — 8-30g exempt"},
-    "NEW HAVEN":  {"pct": 31.0, "applies": False, "reason": "≥10% affordable — 8-30g exempt"},
+    "GREENWICH":  {"pct": None,  "applies": True},
+    "WESTPORT":   {"pct": None,  "applies": True},
+    "RIDGEFIELD": {"pct": None,  "applies": True},
+    "NEW CANAAN": {"pct": None,  "applies": True},
+    "DARIEN":     {"pct": None,  "applies": True, "note": "has pursued moratoria before — verify current status"},
+    "STAMFORD":   {"pct": None, "applies": False, "reason": "≥10% affordable — 8-30g exempt"},
+    "NEW HAVEN":  {"pct": None, "applies": False, "reason": "≥10% affordable — 8-30g exempt"},
 }
 ASSUMPTIONS = {
-    "density_8_30g_uac": 16, "density_base_uac": 8,
+    "density_8_30g_uac": None, "density_base_uac": None,  # pulled 2026-12-08
     "density_note": "Units assume ~16/acre WHERE 8-30g override is available (set-aside can exceed base zoning), else ~8/acre. Verify with an 8-30g affordability plan / town zoning.",
     "min_acres": 0.35, "max_acres": 15.0, "min_value_per_acre": 40000,
     "value_floor_note": "CT Gold Coast land is expensive; parcels under ~$40k/acre are almost certainly unbuildable (wetlands, ledge, no sewer).",
@@ -111,6 +111,11 @@ def fetch_town(F, town):
     return out
 
 def main():
+    # Per-town zoning rule (2026-12-08): disabled; see NOTE
+    import json as _j, os as _o
+    _d = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'data')
+    _s = _j.loads('{"deals": []}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on assumed densities (16 / 8 units/acre) and approximate 8-30g percentages, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); _j.dump(_s, open(_o.path.join(_d, 'ct_deals.json'), 'w'), indent=1)
+    print('ct_scan: disabled (per-town zoning rule)'); return
     os.makedirs("bounty/data", exist_ok=True)
     today = date.today().isoformat()
     A = ASSUMPTIONS

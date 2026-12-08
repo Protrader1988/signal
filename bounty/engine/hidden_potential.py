@@ -291,6 +291,11 @@ def scan(code, rule, watch):
 
 
 def main():
+    # Per-town zoning rule (2026-12-08): disabled; see NOTE
+    import json as _j, os as _o
+    _d = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'data')
+    _s = _j.loads('{"on_market": [], "off_market": [], "counts": {}, "rules": {}}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on Yonkers dimensional rules (Table 43-3) applied to parcels zoned from the county's compiled zoning layer (DataHub 207), not the City's own zoning map, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); _j.dump(_s, open(_o.path.join(_d, 'hidden_potential.json'), 'w'), indent=1)
+    print('hidden_potential: disabled (per-town zoning rule)'); return
     watch = load_watch()
     allrows, rules_out = [], {}
     for code, rule in MUNIS.items():

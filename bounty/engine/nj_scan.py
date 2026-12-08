@@ -28,14 +28,14 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; BountyEngine/1.0)"}
 LAYER = ("https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/"
          "Parcels_Composite_NJ_WM/FeatureServer/0/query")
 
-# Bergen + Hudson waterfront / GWB-corridor targets.
+# Bergen + Hudson waterfront / GWB-corridor targets. Densities pulled 2026-12-08 (assumed, not town code figures).
 TOWNS = [
-    ("FORT LEE", "BERGEN", 40), ("EDGEWATER", "BERGEN", 45), ("ENGLEWOOD", "BERGEN", 25),
-    ("ENGLEWOOD CLIFFS", "BERGEN", 20), ("CLIFFSIDE PARK", "BERGEN", 45), ("FAIRVIEW", "BERGEN", 35),
-    ("PALISADES PARK", "BERGEN", 35), ("LEONIA", "BERGEN", 20), ("RIDGEFIELD", "BERGEN", 25),
-    ("HACKENSACK", "BERGEN", 30), ("TEANECK", "BERGEN", 20), ("BOGOTA", "BERGEN", 20),
-    ("NORTH BERGEN", "HUDSON", 40), ("WEST NEW YORK", "HUDSON", 55), ("UNION CITY", "HUDSON", 55),
-    ("WEEHAWKEN", "HUDSON", 45), ("GUTTENBERG", "HUDSON", 55),
+    ("FORT LEE", "BERGEN", None), ("EDGEWATER", "BERGEN", None), ("ENGLEWOOD", "BERGEN", None),
+    ("ENGLEWOOD CLIFFS", "BERGEN", None), ("CLIFFSIDE PARK", "BERGEN", None), ("FAIRVIEW", "BERGEN", None),
+    ("PALISADES PARK", "BERGEN", None), ("LEONIA", "BERGEN", None), ("RIDGEFIELD", "BERGEN", None),
+    ("HACKENSACK", "BERGEN", None), ("TEANECK", "BERGEN", None), ("BOGOTA", "BERGEN", None),
+    ("NORTH BERGEN", "HUDSON", None), ("WEST NEW YORK", "HUDSON", None), ("UNION CITY", "HUDSON", None),
+    ("WEEHAWKEN", "HUDSON", None), ("GUTTENBERG", "HUDSON", None),
 ]
 CLASSES = ("1", "4A", "4B")   # vacant, commercial, industrial (dev/redev sites)
 ASSUMPTIONS = {
@@ -81,6 +81,11 @@ def fetch_town(town, county):
     return out
 
 def main():
+    # Per-town zoning rule (2026-12-08): disabled; see NOTE
+    import json as _j, os as _o
+    _d = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'data')
+    _s = _j.loads('{"deals": []}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on assumed per-town densities (20-55 units/acre), not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); _j.dump(_s, open(_o.path.join(_d, 'nj_deals.json'), 'w'), indent=1)
+    print('nj_scan: disabled (per-town zoning rule)'); return
     os.makedirs("bounty/data", exist_ok=True)
     today = date.today().isoformat()
     A = ASSUMPTIONS

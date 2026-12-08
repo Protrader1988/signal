@@ -995,6 +995,8 @@ function onePager(i){
     const [feas,letters,hunt]=await Promise.all([j('feasibility.json').catch(()=>null),j('letters.json').catch(()=>null),j('hunter_status.json').catch(()=>null)]);
     const [wch,ffd,nnj]=await Promise.all([j('westchester_all.json').catch(()=>null),j('ct_fairfield.json').catch(()=>null),j('nj_north.json').catch(()=>null)]);
     if(!deals){throw new Error('primary data unavailable (network/rate-limit) — retrying on reload');}
+    { const off=[['NY suburbs screen',subs],['Connecticut screen',ct],['North NJ screen',nj],['Westchester scan',wch],['Fairfield scan',ffd],['North NJ scan',nnj],['Yonkers hidden potential',hidden]].filter(([,x])=>x&&x.disabled);
+      if(off.length){const n=document.createElement('div');n.className='subnote';n.textContent='Disabled under the per-town zoning rule (2026-12-08): '+off.map(([k])=>k).join(', ')+'. These scans rested on county-level zoning tables or assumed densities, not each town\'s own adopted code. Expansion towns are built per town once verified.';const tw=document.getElementById('tableWrap');if(tw)tw.parentNode.insertBefore(n,tw);} }
 
     // feasibility memos
     try{ if(hunt){const el=document.createElement('div');el.className='subnote';el.innerHTML=`<span class="badge b-prog">Listing hunter</span> ${hunt.engine?('Last run '+(hunt.generated_utc||'').slice(0,10)+' via '+hunt.engine+': '+(hunt.added||0)+' new listings added'+(hunt.sheet?(' ('+hunt.sheet.rows+' rows in the BOUNTY Listings sheet)'):'')+'. '+Object.entries(hunt.areas||{}).map(([k,v])=>k+': '+v).join(' · ')):'Waiting for the BOUNTY Listings sheet (Muse + saved-search alerts) to be connected.'}`;$('memoList').before(el);}

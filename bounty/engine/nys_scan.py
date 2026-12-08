@@ -22,7 +22,7 @@ BASE = "https://data.ny.gov/resource/7vem-aaz7.json"
 COUNTIES = ["Westchester", "Putnam", "Dutchess"]
 
 ASSUMPTIONS = {
-    "density_units_per_acre": 20,
+    "density_units_per_acre": None,  # pulled 2026-12-08: assumed density, not a town code figure
     "density_note": "Est. units assume ~20/acre multifamily density IF zoning allows or can be obtained — VERIFY at town hall; this is a screen, not an entitlement analysis.",
     "min_acres": 0.4, "max_acres": 12.0,
     "min_value_per_acre": 30000,
@@ -104,6 +104,11 @@ def fetch_county(F, county, classes, roll_year):
     return out
 
 def main():
+    # Per-town zoning rule (2026-12-08): disabled; see NOTE
+    import json as _j, os as _o
+    _d = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'data')
+    _s = _j.loads('{"deals": []}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on an assumed 20 units/acre density, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); _j.dump(_s, open(_o.path.join(_d, 'nys_deals.json'), 'w'), indent=1)
+    print('nys_scan: disabled (per-town zoning rule)'); return
     os.makedirs("bounty/data", exist_ok=True)
     today = date.today().isoformat()
     A = ASSUMPTIONS
