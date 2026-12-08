@@ -4,12 +4,7 @@ str-225-lordship ok
 str-382-ferry ok
 ffd-467-tunxis ok
 dbr-56-town-hill ok
-gemini-3.6-flash: HTTP 503
-gemini-3.6-flash: HTTP 429
-gemini-flash-latest: HTTP 503
-gemini-flash-latest: HTTP 503
-memo failed bx-3848-bailey HTTP Error 503: Service Unavailable
-bx-3848-bailey facts only
+bx-3848-bailey ok
 bx-1901-harrison ok
 bx-927-home ok
 bx-1185-grant ok
@@ -81,7 +76,7 @@ yon-1.-211-66 ok
 yon-4.-4652-56 ok
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
-gemini-flash-latest: HTTP 429
+gemini-flash-latest: HTTP 503
 gemini-flash-latest: HTTP 503
 memo failed yon-4.-4651-86 HTTP Error 503: Service Unavailable
 yon-4.-4651-86 facts only
@@ -90,9 +85,8 @@ nyc-2023490080 ok
 nyc-4003810005 ok
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429
-gemini-flash-latest: HTTP 429
-gemini-flash-latest: HTTP 429
-memo failed nyc-2023200066 HTTP Error 429: Too Many Requests
+gemini-flash-latest: The read operation timed out
+memo failed nyc-2023200066 The read operation timed out
 nyc-2023200066 facts only
 gemini-3.6-flash: HTTP 429
 gemini-3.6-flash: HTTP 429

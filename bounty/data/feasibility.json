@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T18:07:38.060934+00:00",
+ "generated_utc": "2026-12-08T02:38:58.858852+00:00",
  "memos": [
   {
    "id": "pch-15-n-main",
@@ -246,7 +246,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:54:31.001712+00:00"
+   "checked_utc": "2026-12-08T02:30:58.287380+00:00"
   },
   {
    "id": "bpt-439-e-main",
@@ -400,7 +400,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:54:31.004628+00:00"
+   "checked_utc": "2026-12-08T02:30:58.288911+00:00"
   },
   {
    "id": "str-225-lordship",
@@ -566,7 +566,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:54:31.007473+00:00"
+   "checked_utc": "2026-12-08T02:30:58.290362+00:00"
   },
   {
    "id": "str-382-ferry",
@@ -713,7 +713,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:54:31.010328+00:00"
+   "checked_utc": "2026-12-08T02:30:58.291826+00:00"
   },
   {
    "id": "ffd-467-tunxis",
@@ -885,7 +885,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:54:31.013162+00:00"
+   "checked_utc": "2026-12-08T02:30:58.293260+00:00"
   },
   {
    "id": "dbr-56-town-hill",
@@ -1078,7 +1078,7 @@
     "letter_angle": "Inquire whether the owner is interested in a recapitalization or outright sale given that site clearing began in February 2025.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:54:31.016041+00:00"
+   "checked_utc": "2026-12-08T02:30:58.294684+00:00"
   },
   {
    "id": "bx-3848-bailey",
@@ -1381,8 +1381,30 @@
     "conflicts_with_independent_check": []
    },
    "facts_hash": "d5859301cf82",
-   "memo": null,
-   "checked_utc": "2026-12-07T17:56:18.223890+00:00"
+   "memo": {
+    "verdict": "An as-of-right multifamily building of 24 to 35 units is physically allowable, but the deal is not worth pursuing at the $1,150,000 ask because analyst underwriting muse estimates indicate negative supportable land value.",
+    "as_of_right": "In an R7-1 district on a 6,268 square foot lot, standard FAR 3.44 permits 21,562 gross square feet (~24 units), while a wide-street location allows up to FAR 4.00 (25,072 square feet). Universal Affordability Preference (UAP) at FAR 4.13 permits 25,874 square feet (~29 units), and qualifying affordable housing at FAR 5.01 permits 31,403 square feet (~35 units). No parking is required under ZR 25-232 as calculated spaces total 10 or fewer in the Greater Transit Zone.",
+    "approval_path": "As-of-right. Standard Department of Buildings plan review applies with no discretionary land-use approvals required. Pursuing the UAP or qualifying affordable tier requires an HPD/HDC regulatory agreement.",
+    "legal_issues": [
+     "Lot area discrepancy: Listing states 3,134 square feet, but tax records show 6,268 square feet.",
+     "Affordability covenant: UAP and qualifying FAR 5.01 require permanent income restrictions under an HPD or HDC regulatory agreement.",
+     "Adjacent development history: 3846 Bailey Avenue next door completed 32 units on a 6,268 square foot lot in 2025."
+    ],
+    "test_fit": "Max lot coverage of 80% yields a 5,014 square foot building footprint with a 20-foot rear yard and no required front or side yards. Envelope heights range from 75 feet (standard narrow street) to 85 feet (wide street) and 105 to 115 feet (UAP/qualifying affordable). Likely unit count ranges from 24 units (standard) to 35 units (qualifying affordable). Zero parking spaces are required. FAR is the binding cap that limits density first.",
+    "value": "At the $1,150,000 ask, land cost is $37,097 to $50,000 per unit for standard development and $25,000 to $33,824 per unit under UAP. Land comps in the Bronx range from $83 to $130 per buildable square foot. Underwriting muse analyst estimates show a negative maximum supportable land value (-$3,798,779 conventional / -$7,146,884 affordable) based on $450 per square foot hard costs.",
+    "diligence": [
+     "Verify exact lot area and legal boundaries being sold due to the listing discrepancy (3,134 sf vs 6,268 sf).",
+     "Confirm wide-street FAR 4.00 application under ZR 23-22 with a registered architect.",
+     "Review HPD/HDC regulatory requirements and 485-x tax exemption terms for UAP affordable tiers.",
+     "Obtain a title commitment to verify encumbrances, easements, and covenants.",
+     "Perform environmental phase I assessment and geotechnical soil borings."
+    ],
+    "enablers": "Universal Affordability Preference (UAP) under ZR Chapter 27, qualifying affordable housing FAR bonus under ZR 23-22, City of Yes parking mandate elimination in the Greater Transit Zone, and 485-x tax exemption.",
+    "highest_and_best_use": "Market-rate rental development of approximately 24 units provides the direct path, but analyst underwriting muse notes yield on cost is only 4.46% at zero land value. Viability depends on securing a substantial price reduction or tax incentives.",
+    "letter_angle": "",
+    "_model": "gemini-3.6-flash"
+   },
+   "checked_utc": "2026-12-08T02:31:19.400538+00:00"
   },
   {
    "id": "bx-1901-harrison",
@@ -1705,7 +1727,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:18.943827+00:00"
+   "checked_utc": "2026-12-08T02:31:20.043238+00:00"
   },
   {
    "id": "bx-927-home",
@@ -2027,7 +2049,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:19.615702+00:00"
+   "checked_utc": "2026-12-08T02:31:20.560613+00:00"
   },
   {
    "id": "bx-1185-grant",
@@ -2349,7 +2371,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:20.381371+00:00"
+   "checked_utc": "2026-12-08T02:31:21.069854+00:00"
   },
   {
    "id": "bx-2411-poplar",
@@ -2673,7 +2695,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:21.057587+00:00"
+   "checked_utc": "2026-12-08T02:31:21.516446+00:00"
   },
   {
    "id": "hunt-1815-schieffelin-ave-bronx",
@@ -2998,7 +3020,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:21.710682+00:00"
+   "checked_utc": "2026-12-08T02:31:21.959530+00:00"
   },
   {
    "id": "hunt-1716-barnes-ave-bronx",
@@ -3324,7 +3346,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-07T17:56:22.564821+00:00"
+   "checked_utc": "2026-12-08T02:31:22.473901+00:00"
   },
   {
    "id": "hunt-1831-paulding-ave-bronx",
@@ -3617,7 +3639,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-07T17:56:23.455368+00:00"
+   "checked_utc": "2026-12-08T02:31:22.974661+00:00"
   },
   {
    "id": "hunt-2468-st-raymonds-ave-bronx",
@@ -3911,7 +3933,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-07T17:56:24.103552+00:00"
+   "checked_utc": "2026-12-08T02:31:23.492727+00:00"
   },
   {
    "id": "hunt-129-e-233rd-st-bronx",
@@ -4204,7 +4226,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:24.677564+00:00"
+   "checked_utc": "2026-12-08T02:31:23.942045+00:00"
   },
   {
    "id": "hunt-524-n-terrace-ave-mount-vernon",
@@ -4336,7 +4358,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:24.680493+00:00"
+   "checked_utc": "2026-12-08T02:31:23.943415+00:00"
   },
   {
    "id": "hunt-652654-noble-ave-bridgeport",
@@ -4477,7 +4499,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:24.683211+00:00"
+   "checked_utc": "2026-12-08T02:31:23.944783+00:00"
   },
   {
    "id": "hunt-111-calhoun-pl-bridgeport",
@@ -4619,7 +4641,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:24.685920+00:00"
+   "checked_utc": "2026-12-08T02:31:23.946119+00:00"
   },
   {
    "id": "hunt-203205-lenox-ave-bridgeport",
@@ -4761,7 +4783,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:24.688725+00:00"
+   "checked_utc": "2026-12-08T02:31:23.947452+00:00"
   },
   {
    "id": "hunt-556-westside-ave-jersey-city",
@@ -5009,7 +5031,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:24.691641+00:00"
+   "checked_utc": "2026-12-08T02:31:23.948803+00:00"
   },
   {
    "id": "hunt-145-beverly-rd-white-plains",
@@ -5200,7 +5222,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:24.694467+00:00"
+   "checked_utc": "2026-12-08T02:31:23.950141+00:00"
   },
   {
    "id": "hunt-89-neptune-ave-jersey-city",
@@ -5427,7 +5449,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:24.697322+00:00"
+   "checked_utc": "2026-12-08T02:31:23.951489+00:00"
   },
   {
    "id": "hunt-753-den-rd-stamford",
@@ -5606,7 +5628,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:24.700143+00:00"
+   "checked_utc": "2026-12-08T02:31:23.952832+00:00"
   },
   {
    "id": "hunt-3729-paulding-ave-bronx",
@@ -5903,7 +5925,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:25.514066+00:00"
+   "checked_utc": "2026-12-08T02:31:24.520658+00:00"
   },
   {
    "id": "hunt-182184-lincoln-ave-yonkers",
@@ -6084,7 +6106,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:25.516974+00:00"
+   "checked_utc": "2026-12-08T02:31:24.522065+00:00"
   },
   {
    "id": "hunt-1001-summit-ave-bronx",
@@ -6389,7 +6411,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:26.528497+00:00"
+   "checked_utc": "2026-12-08T02:31:24.972283+00:00"
   },
   {
    "id": "hunt-1730-hunt-ave-bronx",
@@ -6689,7 +6711,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:27.346292+00:00"
+   "checked_utc": "2026-12-08T02:31:25.428953+00:00"
   },
   {
    "id": "hunt-1074-university-ave-bronx",
@@ -6993,7 +7015,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-07T17:56:28.066919+00:00"
+   "checked_utc": "2026-12-08T02:31:25.887870+00:00"
   },
   {
    "id": "hunt-4165-laconia-ave-bronx",
@@ -7297,7 +7319,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:28.751027+00:00"
+   "checked_utc": "2026-12-08T02:31:26.386015+00:00"
   },
   {
    "id": "hunt-1148-e-211th-st-bronx",
@@ -7564,7 +7586,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-07T17:56:29.441863+00:00"
+   "checked_utc": "2026-12-08T02:31:26.893130+00:00"
   },
   {
    "id": "hunt-113-old-bay-st-peekskill",
@@ -7734,7 +7756,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.444745+00:00"
+   "checked_utc": "2026-12-08T02:31:26.894890+00:00"
   },
   {
    "id": "hunt-120-smith-st-peekskill",
@@ -7905,7 +7927,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.447522+00:00"
+   "checked_utc": "2026-12-08T02:31:26.896852+00:00"
   },
   {
    "id": "hunt-931-2nd-st-peekskill",
@@ -8075,7 +8097,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.450337+00:00"
+   "checked_utc": "2026-12-08T02:31:26.898727+00:00"
   },
   {
    "id": "hunt-298-bleloch-ave-peekskill",
@@ -8246,7 +8268,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.453287+00:00"
+   "checked_utc": "2026-12-08T02:31:26.900136+00:00"
   },
   {
    "id": "hunt-806-bay-st-peekskill",
@@ -8416,7 +8438,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.456148+00:00"
+   "checked_utc": "2026-12-08T02:31:26.901507+00:00"
   },
   {
    "id": "hunt-527-union-ave-peekskill",
@@ -8587,7 +8609,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.458912+00:00"
+   "checked_utc": "2026-12-08T02:31:26.902863+00:00"
   },
   {
    "id": "hunt-26-pratt-st-new-rochelle",
@@ -8720,7 +8742,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.461734+00:00"
+   "checked_utc": "2026-12-08T02:31:26.904217+00:00"
   },
   {
    "id": "hunt-83-horton-ave-new-rochelle",
@@ -8853,7 +8875,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-07T17:56:29.464614+00:00"
+   "checked_utc": "2026-12-08T02:31:26.905576+00:00"
   },
   {
    "id": "hunt-1-bayview-ave-new-rochelle",
@@ -8986,7 +9008,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.467491+00:00"
+   "checked_utc": "2026-12-08T02:31:26.906951+00:00"
   },
   {
    "id": "hunt-17-3rd-st-new-rochelle",
@@ -9120,7 +9142,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.470503+00:00"
+   "checked_utc": "2026-12-08T02:31:26.908311+00:00"
   },
   {
    "id": "hunt-59-crescent-ave-new-rochelle",
@@ -9254,7 +9276,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.473528+00:00"
+   "checked_utc": "2026-12-08T02:31:26.909682+00:00"
   },
   {
    "id": "hunt-1-lemke-pl-new-rochelle",
@@ -9386,7 +9408,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.476431+00:00"
+   "checked_utc": "2026-12-08T02:31:26.911041+00:00"
   },
   {
    "id": "hunt-292-5th-ave-new-rochelle",
@@ -9519,7 +9541,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.479250+00:00"
+   "checked_utc": "2026-12-08T02:31:26.912370+00:00"
   },
   {
    "id": "hunt-27-high-st-crotononhudson",
@@ -9594,7 +9616,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.481967+00:00"
+   "checked_utc": "2026-12-08T02:31:26.914785+00:00"
   },
   {
    "id": "hunt-73-melrose-ave-crotononhudson",
@@ -9661,7 +9683,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:29.484753+00:00"
+   "checked_utc": "2026-12-08T02:31:26.918297+00:00"
   },
   {
    "id": "hunt-6029-huxley-ave-bronx",
@@ -9943,7 +9965,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:30.011861+00:00"
+   "checked_utc": "2026-12-08T02:31:27.428513+00:00"
   },
   {
    "id": "hunt-2808-palisade-ave-weehawken",
@@ -10048,7 +10070,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:30.014574+00:00"
+   "checked_utc": "2026-12-08T02:31:27.429873+00:00"
   },
   {
    "id": "hunt-528-undercliff-ave-edgewater",
@@ -10122,7 +10144,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:30.017309+00:00"
+   "checked_utc": "2026-12-08T02:31:27.431191+00:00"
   },
   {
    "id": "hunt-107-old-palisade-rd-fort-lee",
@@ -10187,7 +10209,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:30.020007+00:00"
+   "checked_utc": "2026-12-08T02:31:27.432501+00:00"
   },
   {
    "id": "hunt-13311343-intervale-ave-bronx",
@@ -10457,7 +10479,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:30.696346+00:00"
+   "checked_utc": "2026-12-08T02:31:27.927896+00:00"
   },
   {
    "id": "hunt-408-e-154th-st-bronx",
@@ -10753,7 +10775,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:31.299455+00:00"
+   "checked_utc": "2026-12-08T02:31:28.411918+00:00"
   },
   {
    "id": "hunt-757-warburton-ave-yonkers",
@@ -10971,7 +10993,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:31.302258+00:00"
+   "checked_utc": "2026-12-08T02:31:28.413305+00:00"
   },
   {
    "id": "hunt-143-oliver-ave-yonkers",
@@ -11152,7 +11174,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:31.305043+00:00"
+   "checked_utc": "2026-12-08T02:31:28.414661+00:00"
   },
   {
    "id": "hunt-127-downing-st-yonkers",
@@ -11332,7 +11354,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:31.307787+00:00"
+   "checked_utc": "2026-12-08T02:31:28.416007+00:00"
   },
   {
    "id": "hunt-2889-zulette-ave-bronx",
@@ -11659,7 +11681,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:31.801908+00:00"
+   "checked_utc": "2026-12-08T02:31:28.871806+00:00"
   },
   {
    "id": "hunt-1865-barnes-ave-bronx",
@@ -11958,7 +11980,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:32.370292+00:00"
+   "checked_utc": "2026-12-08T02:31:29.321805+00:00"
   },
   {
    "id": "hunt-2819-roebling-ave-bronx",
@@ -12259,7 +12281,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:33.015883+00:00"
+   "checked_utc": "2026-12-08T02:31:29.837376+00:00"
   },
   {
    "id": "hunt-127-park-ave-yonkers",
@@ -12438,7 +12460,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:33.018725+00:00"
+   "checked_utc": "2026-12-08T02:31:29.838751+00:00"
   },
   {
    "id": "hunt-526-n-terrace-ave-mount-vernon",
@@ -12542,7 +12564,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:33.021427+00:00"
+   "checked_utc": "2026-12-08T02:31:29.840090+00:00"
   },
   {
    "id": "hunt-32-terrace-ave-ossining",
@@ -12611,7 +12633,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:33.024155+00:00"
+   "checked_utc": "2026-12-08T02:31:29.841402+00:00"
   },
   {
    "id": "hunt-187-old-mamaroneck-rd-white-plains",
@@ -12801,7 +12823,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:33.026864+00:00"
+   "checked_utc": "2026-12-08T02:31:29.842746+00:00"
   },
   {
    "id": "hunt-13471351-intervale-ave-3lot-package-1347-1349-1351-bronx",
@@ -13088,7 +13110,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:33.635208+00:00"
+   "checked_utc": "2026-12-08T02:31:30.384385+00:00"
   },
   {
    "id": "hunt-1720-boone-ave-bronx",
@@ -13430,7 +13452,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:34.367410+00:00"
+   "checked_utc": "2026-12-08T02:31:30.882784+00:00"
   },
   {
    "id": "hunt-4638-white-plains-rd-bronx",
@@ -13702,7 +13724,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:56:34.845213+00:00"
+   "checked_utc": "2026-12-08T02:31:31.399285+00:00"
   },
   {
    "id": "hunt-675-east-223rd-st-bronx",
@@ -13975,7 +13997,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-07T17:56:35.532513+00:00"
+   "checked_utc": "2026-12-08T02:31:31.904617+00:00"
   },
   {
    "id": "hunt-2769-reservoir-ave-bronx",
@@ -14305,7 +14327,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:57:30.588372+00:00"
+   "checked_utc": "2026-12-08T02:31:32.658539+00:00"
   },
   {
    "id": "hunt-742-east-214th-st-bronx",
@@ -14576,7 +14598,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:57:31.253726+00:00"
+   "checked_utc": "2026-12-08T02:31:34.141199+00:00"
   },
   {
    "id": "hunt-east-tremont-bronx-development-site-25x145-lot-r71-east-trem",
@@ -14840,7 +14862,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:57:31.806449+00:00"
+   "checked_utc": "2026-12-08T02:31:34.592063+00:00"
   },
   {
    "id": "hunt-4352-wilder-ave-bronx",
@@ -15108,7 +15130,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:58:09.533129+00:00"
+   "checked_utc": "2026-12-08T02:31:35.102247+00:00"
   },
   {
    "id": "hunt-860-868-870-east-147th-st-bronx",
@@ -15405,7 +15427,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:58:10.173243+00:00"
+   "checked_utc": "2026-12-08T02:31:35.608191+00:00"
   },
   {
    "id": "hunt-1611-mahan-ave-bronx",
@@ -15710,7 +15732,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:58:10.796678+00:00"
+   "checked_utc": "2026-12-08T02:31:36.164906+00:00"
   },
   {
    "id": "yon-1.-445-10",
@@ -15944,7 +15966,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:58:21.097993+00:00"
+   "checked_utc": "2026-12-08T02:31:43.179526+00:00"
   },
   {
    "id": "yon-1.-176-29",
@@ -16178,7 +16200,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T17:58:31.668967+00:00"
+   "checked_utc": "2026-12-08T02:31:49.218122+00:00"
   },
   {
    "id": "yon-1.-211-66",
@@ -16412,7 +16434,7 @@
     "letter_angle": "",
     "_model": "gemini-flash-latest"
    },
-   "checked_utc": "2026-12-07T17:58:44.151187+00:00"
+   "checked_utc": "2026-12-08T02:31:56.513822+00:00"
   },
   {
    "id": "yon-4.-4652-56",
@@ -16647,7 +16669,7 @@
     "letter_angle": "",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T18:00:23.231571+00:00"
+   "checked_utc": "2026-12-08T02:32:15.351544+00:00"
   },
   {
    "id": "yon-4.-4651-86",
@@ -16669,10 +16691,24 @@
      "2 lots: ~168 ft frontage, 17,096 sf. ~50 ft grade change."
     ],
     "parcel": {
-     "error": "<urlopen error timed out>"
+     "source": "Westchester County tax parcels; Yonkers Code Ch. 43, Table 43-3 (thru Ord. 4-2025); parking Table 43-4",
+     "printkey": "4.-4651-86",
+     "zoning": "S-75",
+     "lot_sf": 17096,
+     "street_frontage_ft": 167,
+     "property_class": "210",
+     "owner": "Rodrigues, Jose",
+     "rule": "S-75: 7,500 sf and 75 ft of width at the street line per lot; every lot must front a mapped street",
+     "lots_by_area": 2,
+     "lots_by_frontage": 2,
+     "lots_allowed": 2
     },
-    "scenarios_units": {},
-    "ask_per_unit": {},
+    "scenarios_units": {
+     "lots allowed": "2"
+    },
+    "ask_per_unit": {
+     "lots allowed": "$595,000"
+    },
     "local_context": {
      "board_precedents": [
       {
@@ -16842,9 +16878,9 @@
     },
     "conflicts_with_independent_check": []
    },
-   "facts_hash": "d9dcfa1a7580",
+   "facts_hash": "5f323ad22862",
    "memo": null,
-   "checked_utc": "2026-12-07T18:03:27.951379+00:00"
+   "checked_utc": "2026-12-08T02:34:11.983127+00:00"
   },
   {
    "id": "nyc-4004110018",
@@ -16968,7 +17004,7 @@
     "letter_angle": "Approach the off-market owner directly to assess interest in a potential sale or joint-venture development.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T18:03:28.083222+00:00"
+   "checked_utc": "2026-12-08T02:34:12.145198+00:00"
   },
   {
    "id": "nyc-2023490080",
@@ -17281,7 +17317,7 @@
     "letter_angle": "Approach owner Public Storage to inquire if they would consider divesting this non-core vacant parcel based on prevailing Bronx land comps.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T18:04:35.812921+00:00"
+   "checked_utc": "2026-12-08T02:34:12.272696+00:00"
   },
   {
    "id": "nyc-4003810005",
@@ -17412,7 +17448,7 @@
     "letter_angle": "Approach the off-market owner to inquire about acquiring the vacant parcel for as-of-right residential redevelopment subject to environmental diligence.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T18:04:35.955666+00:00"
+   "checked_utc": "2026-12-08T02:34:12.341444+00:00"
   },
   {
    "id": "nyc-2023200066",
@@ -17704,7 +17740,7 @@
    },
    "facts_hash": "9eb7883c6a37",
    "memo": null,
-   "checked_utc": "2026-12-07T18:06:06.837745+00:00"
+   "checked_utc": "2026-12-08T02:37:27.921142+00:00"
   },
   {
    "id": "nyc-2030550047",
@@ -17996,7 +18032,7 @@
    },
    "facts_hash": "cf85b990f5e2",
    "memo": null,
-   "checked_utc": "2026-12-07T18:07:37.805350+00:00"
+   "checked_utc": "2026-12-08T02:38:58.720995+00:00"
   },
   {
    "id": "nyc-3025650060",
@@ -18121,7 +18157,7 @@
     "letter_angle": "Approach owner Seventy West Realty LLC directly to explore an off-market acquisition or partnership around the MX-8 zoning potential.",
     "_model": "gemini-3.6-flash"
    },
-   "checked_utc": "2026-12-07T18:07:38.060197+00:00"
+   "checked_utc": "2026-12-08T02:38:58.858265+00:00"
   }
  ],
  "method": "BOUNTY feasibility memos: land-use attorney + architect review for every listed site\nand the strongest off-market targets.\n\nTwo layers, kept separate on purpose:\n  1. FACTS AND MATH (deterministic): parcel data from the official GIS (NYC MapPLUTO,\n     Westchester County parcels), street frontage measured edge by edge, the zoning\n     district's floor area (NYC ZR 23-22 standard and UAP), verified municipal rules\n     (Yonkers Table 43-3 / 43-4: FAR, lot area per unit, coverage, parking), approvals\n     with their public sources (bounty/data/feasibility_sites.json).\n  2. MEMO (Gemini, free tier, no web access): writes the attorney/architect memo from\n     those facts only. It may not add approvals, dates, numbers or programs that are not\n     in the facts; anything missing is listed as a diligence item.\n\nOutput: bounty/data/feasibility.json"
