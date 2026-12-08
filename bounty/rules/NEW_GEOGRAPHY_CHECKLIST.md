@@ -33,6 +33,7 @@ No geography opens without Nikko's go. Nothing from a new pack feeds a letter un
 
 ## 4. Program differences
 
+- [ ] Program layer: start from the Job 15 inventory for the geography (`bounty/rules/expansion/westchester_programs.json`, `nj_programs.json`, `ct_programs.json`, rendered by `node bounty/engine/expansion_coverage.mjs` to `bounty/data/expansion_program_coverage.md`). Town sequence: `bounty/rules/expansion/town_scope_draft.json`.
 - [ ] City programs drop out. 485-x, HPD (NCF, NCP), HDC and NYCAF are NYC only.
 - [ ] Local tax exemptions sourced: RPTL 421-series as adopted locally, a PILOT through the local IDA, and any local abatement.
 - [ ] State programs that carry over: HCR 9% / 4% (bonds through HFA), HTF, HAF, CIF, NYS HOME, NYSERDA, DEC BCP. Re-check each for geographic set-asides.

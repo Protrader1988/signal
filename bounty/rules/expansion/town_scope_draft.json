@@ -1,0 +1,177 @@
+{
+  "id": "expansion_town_scope",
+  "status": "DRAFT",
+  "scope_rule": "Not live. Nikko's scope (2026-12-08). Bronx only until Nikko opens a geography; each town becomes its own rule pack (bounty/rules/<id>.json) through NEW_GEOGRAPHY_CHECKLIST.md. The Job 15 inventories are each pack's program layer.",
+  "sequence": [
+    {
+      "geography": "Westchester County, NY",
+      "program_layer": [
+        "bounty/rules/expansion/westchester_programs.json",
+        "NYS HCR state layer (bounty/data/program_coverage.md)"
+      ],
+      "criterion": "Municipality whose own zoning code permits multifamily buildings of 20+ units. Single-family-only municipalities are out.",
+      "towns": [
+        {
+          "town": "Yonkers",
+          "order": 1,
+          "criterion": "MET in draft: Table 43-3 districts A / BA (FAR 3.0)",
+          "pack": "bounty/rules/yonkers_draft.json"
+        },
+        {
+          "town": "New Rochelle",
+          "order": 2,
+          "criterion": "VERIFY on code",
+          "pack": null
+        },
+        {
+          "town": "White Plains",
+          "order": 3,
+          "criterion": "VERIFY on code",
+          "pack": null
+        },
+        {
+          "town": "Port Chester (village)",
+          "order": 4,
+          "criterion": "VERIFY on code",
+          "pack": null
+        },
+        {
+          "town": "Peekskill",
+          "order": 5,
+          "criterion": "VERIFY on code",
+          "pack": null
+        },
+        {
+          "town": "Mount Vernon",
+          "order": 6,
+          "criterion": "VERIFY on code",
+          "pack": null
+        },
+        {
+          "town": "Ossining (village)",
+          "order": 7,
+          "criterion": "VERIFY on code",
+          "pack": null
+        },
+        {
+          "town": "Tarrytown (village)",
+          "order": 8,
+          "criterion": "VERIFY on code",
+          "pack": null
+        },
+        {
+          "town": "Mamaroneck (village)",
+          "order": 9,
+          "criterion": "VERIFY on code",
+          "pack": null
+        },
+        {
+          "town": "every other Westchester town and village",
+          "order": 10,
+          "criterion": "screen each code; admit only where 20+ unit multifamily is permitted",
+          "pack": null
+        }
+      ]
+    },
+    {
+      "geography": "Fairfield County, CT (county-wide)",
+      "program_layer": [
+        "bounty/rules/expansion/ct_programs.json"
+      ],
+      "criterion": "County-wide. Named towns lead; the rest of the county follows.",
+      "town_program_note": "8-30g appeals route applies in towns under 10% on the latest DOH Affordable Housing Appeals List (see ct_programs.json town_note_8_30g). Zoning route, never priced.",
+      "towns": [
+        {
+          "town": "Stamford",
+          "order": 1,
+          "8_30g": "MISSING: 2025 list not read"
+        },
+        {
+          "town": "Bridgeport",
+          "order": 2,
+          "8_30g": "exempt on 2023 list (20.68%); 2025 not read"
+        },
+        {
+          "town": "Danbury",
+          "order": 3,
+          "8_30g": "exempt on 2023 list (10.51%); 2025 not read"
+        },
+        {
+          "town": "Greenwich",
+          "order": 4,
+          "8_30g": "MISSING: 2025 list not read"
+        },
+        {
+          "town": "Westport",
+          "order": 5,
+          "8_30g": "MISSING; has held a moratorium (OLR 2025-R-0143), current status MISSING"
+        },
+        {
+          "town": "Darien",
+          "order": 6,
+          "8_30g": "MISSING; has held moratoria, current status MISSING"
+        },
+        {
+          "town": "New Canaan",
+          "order": 7,
+          "8_30g": "MISSING: 2025 list not read"
+        },
+        {
+          "town": "Ridgefield",
+          "order": 8,
+          "8_30g": "MISSING; has held a moratorium, current status MISSING"
+        },
+        {
+          "town": "rest of Fairfield County",
+          "order": 9,
+          "8_30g": "per 2025 list"
+        }
+      ],
+      "existing_data": "bounty/data/ct_fairfield.json and ct_deals.json predate this scope; untouched"
+    },
+    {
+      "geography": "North New Jersey",
+      "program_layer": [
+        "bounty/rules/expansion/nj_programs.json"
+      ],
+      "criterion": "Named cities near NYC, in Nikko's order.",
+      "towns": [
+        {
+          "town": "Newark",
+          "order": 1
+        },
+        {
+          "town": "Elizabeth",
+          "order": 2
+        },
+        {
+          "town": "East Orange",
+          "order": 3
+        },
+        {
+          "town": "Jersey City",
+          "order": 4
+        },
+        {
+          "town": "Hackensack",
+          "order": 5
+        },
+        {
+          "town": "Fort Lee",
+          "order": 6
+        },
+        {
+          "town": "Edgewater",
+          "order": 7
+        }
+      ]
+    }
+  ],
+  "go_live_items_common": [
+    "parcel layer and snapshot step",
+    "zoning tables per town",
+    "local PHA payment standards and HUD area rents",
+    "Nikko's screen and build floor per geography (Bronx $120 / $200 do not carry by default)",
+    "acceptance suite on the geography's briefs"
+  ]
+}

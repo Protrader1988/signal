@@ -1,0 +1,218 @@
+{
+  "id": "nj_programs",
+  "geography": "New Jersey (state layer for North NJ towns)",
+  "kind": "PROGRAM_INVENTORY",
+  "status": "REFERENCE",
+  "scope_rule": "Reference data under the Job 13 rule-pack on-ramp. Not live: no parcels, briefs or verdicts. Bronx only until Nikko opens a geography.",
+  "inventory_date": "2026-12-08",
+  "hub": {
+    "url": "https://business.nj.gov/housingprograms",
+    "read": "FAILED: the hub returned a client error on every fetch attempt (2026-12-08). The 18 rows below are built from the agencies' own pages (NJHMFA, NJEDA, DCA) and business.nj.gov's NJEDA program listing. Reconciling these rows one-for-one against the hub's 18 items is an open item, not assumed done."
+  },
+  "state_rules": {
+    "tax_exempt_set_aside": "20% of units at or below 50% of median, or 40% at or below 60%; income averaging 40% averaging 60% (NJHMFA Underwriting Guidelines, approved Sept 3, 2026)",
+    "developer_fee": "Up to 15% of TDC excluding acquisition, working capital, marketing, escrows, operating deficit reserves; 20% for projects of 25 units or fewer, scattered-site 1-2 family, or Supportive Housing Cycle; non-deferred portion capped at 8% (13% for those types) (Underwriting Guidelines, Sept 3, 2026)",
+    "prevailing_wage": "Construction cost estimates on NJ prevailing wages (NJHMFA Multifamily Appendix)",
+    "abatement": "NJHMFA prefers a municipal PILOT under N.J.S.A. 55:14K-37 for the mortgage term over the Long Term Tax Exemption Law (Underwriting Guidelines, Sept 3, 2026)"
+  },
+  "programs": [
+    {
+      "program": "NJHMFA Multifamily Conduit Bond Program",
+      "agency": "NJHMFA",
+      "status": "STRUCTURE-ONLY",
+      "key_terms": ["Pass-through issuance of tax-exempt / taxable bonds; borrower selects underwriter; 50 bp charge on total bond amount; $15,000 application fee for conduit projects", "Guidelines adopted Aug 18, 2011, revised through Sept 20, 2018; the permanent-only checklist still calls it a demonstration program", "Tax-exempt bonds subject to IRC 142(d) and the statewide volume cap; taxable bonds typically about 200 bp higher"],
+      "sponsor_gates": "Well-capitalized developers (program description); for-profit and nonprofit eligible",
+      "not_published": "Rate (market, set at pricing), minimum / maximum bond size",
+      "source": "nj.gov/dca/hmfa/developers/docs/multifamily/mf_conduit_bond_program_desc.pdf; mf_rental_financing_underwriting_guidelines.pdf (approved Sept 3, 2026); multifamily/generalinfo (rev. 10/07/2021)",
+      "read": "2026-12-08",
+      "reason": "structure and fees sourced; the rate is a market sale rate, not published"
+    },
+    {
+      "program": "NJHMFA Multifamily Rental Financing (direct lending, construction / permanent)",
+      "agency": "NJHMFA",
+      "status": "STRUCTURE-ONLY",
+      "key_terms": ["Loan: for-profit lesser of 90% of total project cost, as-completed appraised value, or amortizable amount; nonprofit up to 100%", "30-year standard term (longer may need credit enhancement); fixed rate = HMFA cost of funds + spread, locked at closing or one week before pricing", "DSCR minimum 1.15 for the first 15 years"],
+      "sponsor_gates": "Qualified for-profit or nonprofit sponsor; single-asset entity formed solely to own the project",
+      "not_published": "Current rate: the 'Current Multifamily Pooled Bond Interest Rates' page was not read",
+      "source": "nj.gov/dca/hmfa/developers/docs/multifamily/mf_rental_financing_underwriting_guidelines.pdf (approved Sept 3, 2026)",
+      "read": "2026-12-08",
+      "reason": "underwriting sourced; rate MISSING until the current rates page is read"
+    },
+    {
+      "program": "9% LIHTC (competitive, Family / Age-Friendly Senior / Supportive Housing cycles, Mixed-Income and Preservation set-asides)",
+      "agency": "NJHMFA",
+      "status": "STRUCTURE-ONLY",
+      "key_terms": ["Two rounds a year (spring / fall); Family cycle min 50% of awards, cap $2,000,000 annual credits per project; Mixed-Income set-aside $2,000,000 and up to $30,000 per LIHTC unit (July 21, 2025 proposal raises it to $34,300); Preservation $1,400,000", "Age-Friendly Senior min 20%, cap $1,600,000; Supportive min 12.5%, cap $1,600,000 (LIHTC Application Appendix)", "Cost containment: $350,000/unit (1-4 stories), $380,000 (5-6), $410,000 (6+) (2025 LIHTC FAQs)", "One application per developer per municipality per round in Family and Senior cycles (2026 FAQs); allocation fee 2% of 10-year credits (HMFA-financed) or 3%"],
+      "sponsor_gates": "for-profit and nonprofit; qualified nonprofit points; inclusionary review package for inclusionary developments",
+      "not_published": "NJ equity price; 2026 round dates (the Mar 10, 2026 timeline bulletin was listed, not read); final adopted mixed-income per-unit figure",
+      "source": "nj.gov/dca/hmfa/developers/docs/uniap/dev_uniap_lihtc_appendix.pdf; 2025 Spring / Fall ranking charts; 2025 and 2026 LIHTC FAQs; regs_qap_proposal_notice7_21_25.pdf",
+      "read": "2026-12-08",
+      "reason": "caps sourced; would price only as a calendar-gated IF-AWARDED scenario and the NJ equity price and 2026-27 dates are MISSING"
+    },
+    {
+      "program": "4% LIHTC with tax-exempt bonds (volume cap credits, N.J.A.C. 5:80-33.9)",
+      "agency": "NJHMFA",
+      "status": "STRUCTURE-ONLY",
+      "key_terms": ["Not limited by the state credit ceiling and not competitive; rolling applications", "Bond test and set-aside per the tax-exempt rule above"],
+      "sponsor_gates": "for-profit and nonprofit",
+      "not_published": "NJ equity price; volume cap availability",
+      "source": "nj.gov/dca/hmfa/developers/docs/lihtc/qap/tc_qap_download.pdf; uniap Part I guidelines",
+      "read": "2026-12-08",
+      "reason": "rules sourced; equity price MISSING"
+    },
+    {
+      "program": "Affordable Housing Production Fund (AHPF)",
+      "agency": "NJHMFA",
+      "status": "PRICED",
+      "key_terms": ["Max $150,000 per unit, not to exceed $10,000,000 per project", "Paired with 4% LIHTC and HMFA tax-exempt bond financing; not with conduit financing; permanent debt must be an HMFA mortgage sized to the maximum supportable"],
+      "sponsor_gates": "Family and senior projects; equitable-distribution limit per sponsor (text truncated in read)",
+      "not_published": "Guideline adoption date; remaining fund capacity: confirm availability",
+      "source": "nj.gov/dca/hmfa/developers/docs/multifamily/AHPF_ProgramGuidelinesApproved.pdf",
+      "read": "2026-12-08",
+      "reason": "would price as an IF-AWARDED scenario at the published cap on the HMFA-financed 4% route only; confirm availability"
+    },
+    {
+      "program": "State Tax Credit Subsidy (STCS) Program Fund",
+      "agency": "NJHMFA",
+      "status": "STRUCTURE-ONLY",
+      "key_terms": ["Max $150,000 per affordable unit (approved Oct 2, 2025)", "Loan coterminous with HMFA mortgage; M/WBE participation commitment (20% interest or 20% of construction cost)"],
+      "sponsor_gates": "M/WBE commitment; family and senior eligible",
+      "not_published": "Per-project cap and pairing rules beyond the excerpt (full guideline not extracted)",
+      "source": "nj.gov/dca/hmfa/developers/docs/multifamily/STCS_ProgramFundGuidelines.pdf (Oct 2, 2025)",
+      "read": "2026-12-08",
+      "reason": "per-unit cap sourced; pairing and project cap not extracted"
+    },
+    {
+      "program": "Multifamily Gap Financing / Affordable Housing Gap Subsidy Loan Program",
+      "agency": "NJHMFA",
+      "status": "MISSING",
+      "key_terms": ["Board approved MGFP guidelines with up to $22M of FY2022 funds (Feb 24, 2022 minutes)"],
+      "sponsor_gates": "NOT READ",
+      "not_published": "current terms and whether funds remain",
+      "source": "nj.gov/dca/hmfa/about/boardinfo/minutes/2022_minutes/20220224.pdf",
+      "read": "2026-12-08",
+      "reason": "only a 2022 board action found; current terms not sourced"
+    },
+    {
+      "program": "Workforce Housing Program (WFH)",
+      "agency": "NJHMFA",
+      "status": "MISSING",
+      "key_terms": ["Named in the 2024 Annual Report among gap programs drawing on $535M allocated to the agency"],
+      "sponsor_gates": "NOT READ",
+      "not_published": "guidelines not read",
+      "source": "nj.gov/dca/hmfa/reports/2024AnnualReport",
+      "read": "2026-12-08",
+      "reason": "guidelines not sourced"
+    },
+    {
+      "program": "National Housing Trust Fund (NHTF)",
+      "agency": "NJ DCA",
+      "status": "MISSING",
+      "key_terms": ["Loans to build or rehabilitate rental homes (business.nj.gov listing)", "Federal NHTF targets extremely low income (30% AMI) households"],
+      "sponsor_gates": "NOT READ",
+      "not_published": "NJ per-unit subsidy limit, NOFA dates",
+      "source": "account.business.nj.gov/njeda listing",
+      "read": "2026-12-08",
+      "reason": "DCA's NHTF allocation plan not read"
+    },
+    {
+      "program": "Affordable Housing Trust Fund (AHTF)",
+      "agency": "NJ DCA",
+      "status": "MISSING",
+      "key_terms": [],
+      "sponsor_gates": "NOT READ",
+      "not_published": "terms",
+      "source": "SHANJ practical guide (Dec 2025) listing; DCA terms not read",
+      "read": "2026-12-08",
+      "reason": "agency terms not sourced"
+    },
+    {
+      "program": "NJRA municipal gap and predevelopment loans (Redevelopment Investment Fund and related)",
+      "agency": "NJ Redevelopment Authority",
+      "status": "MISSING",
+      "key_terms": ["Gap financing and predevelopment capital (SHANJ guide listing)"],
+      "sponsor_gates": "NOT READ (generally tied to NJRA-eligible urban municipalities)",
+      "not_published": "rates, terms, eligible-municipality list",
+      "source": "none read at njra.us",
+      "read": "2026-12-08",
+      "reason": "NJRA program sheets not read"
+    },
+    {
+      "program": "NJEDA Aspire",
+      "agency": "NJEDA",
+      "status": "FLAGGED",
+      "key_terms": ["Gap tax credit for commercial, mixed-use and residential projects (replaced ERG); residential projects need at least 20% affordable", "PAUSED: no new applications since 5:00 p.m. July 23, 2026; NJEDA expected to reopen with revised criteria"],
+      "sponsor_gates": "NJEDA financing-gap test: project must be infeasible without the award",
+      "not_published": "reopening date and revised criteria",
+      "source": "njeda.gov/aspire (pause notice); NJEDA press release Sept 19, 2025",
+      "read": "2026-12-08",
+      "reason": "listed but paused; prints as 'paused, confirm availability', never priced"
+    },
+    {
+      "program": "Special Needs Housing Trust Fund",
+      "agency": "NJHMFA",
+      "status": "FLAGGED",
+      "key_terms": ["Trust Fund generally not more than 50% of TDC; never more than 80%"],
+      "sponsor_gates": "special-needs / supportive sponsors",
+      "not_published": "-",
+      "source": "nj.gov/dca/hmfa/developers/docs/supportivehousing/sn_trust_fund_guidelines.pdf",
+      "read": "2026-12-08",
+      "reason": "supportive-housing lane; no target lane in the expansion scope"
+    },
+    {
+      "program": "Section 811 Project Rental Assistance",
+      "agency": "NJHMFA",
+      "status": "FLAGGED",
+      "key_terms": ["Separate application"],
+      "sponsor_gates": "supportive set-aside",
+      "not_published": "-",
+      "source": "nj.gov/dca/hmfa/developers/supportivehousing",
+      "read": "2026-12-08",
+      "reason": "rental assistance for supportive units, not capital"
+    },
+    {
+      "program": "Resilient Multifamily Housing Program",
+      "agency": "NJHMFA",
+      "status": "FLAGGED",
+      "key_terms": ["Loans to storm-harden buildings (Ida recovery, resilience)"],
+      "sponsor_gates": "existing multifamily owners",
+      "not_published": "-",
+      "source": "account.business.nj.gov/njeda listing",
+      "read": "2026-12-08",
+      "reason": "existing-building resilience; not a new-construction source"
+    },
+    {
+      "program": "Neighborhood Revitalization Tax Credit (NRTC)",
+      "agency": "NJ DCA",
+      "status": "FLAGGED",
+      "key_terms": [],
+      "sponsor_gates": "nonprofit with an approved neighborhood plan",
+      "not_published": "-",
+      "source": "SHANJ guide listing",
+      "read": "2026-12-08",
+      "reason": "nonprofit-only lane"
+    },
+    {
+      "program": "Neighborhood Preservation Program (NPP)",
+      "agency": "NJ DCA",
+      "status": "FLAGGED",
+      "key_terms": [],
+      "sponsor_gates": "designated municipalities",
+      "not_published": "-",
+      "source": "SHANJ guide listing; DCA programs book",
+      "read": "2026-12-08",
+      "reason": "municipal neighborhood program, not developer capital"
+    },
+    {
+      "program": "HMFA tax abatement / PILOT (N.J.S.A. 55:14K-37) and Long Term Tax Exemption (N.J.S.A. 40A:20)",
+      "agency": "Municipality with NJHMFA",
+      "status": "STRUCTURE-ONLY",
+      "key_terms": ["Municipal resolution granting abatement and PILOT for the mortgage term; HMFA statute preferred over LTTE"],
+      "sponsor_gates": "HMFA-financed project; Urban Renewal entity for LTTE (advise HMFA before forming)",
+      "not_published": "PILOT percentage: set per municipality",
+      "source": "mf_rental_financing_underwriting_guidelines.pdf (Sept 3, 2026); conduit checklist",
+      "read": "2026-12-08",
+      "reason": "record-dependent per town, like the Bronx PILOT row"
+    }
+  ]
+}
