@@ -19,33 +19,112 @@
     ]
   },
   "zoning": {
-    "authority": "Yonkers Code Ch. 43, Table 43-3 (through Ord. 4-2025); parking Table 43-4",
-    "rules_module": "bounty/engine/hidden_potential.py MUNIS['YON'] (to be ported to a rules_yonkers.js)",
-    "districts": {
-      "A": {
-        "far": 3.0,
-        "per_unit": null,
-        "height": "1.5 x width of fronting street"
+    "authority": "Zoning Ordinance of the City of Yonkers, Code Ch. 43 (eCode360, the City's codifier)",
+    "use_table": {
+      "source": "https://ecode360.com/attachment/339639/YO0144-043a%20Table%2043-1.pdf",
+      "cite": "Table 43-1, Schedule of Use Regulations (43 Attachment 1:1), amended through 3-11-2025 by Ord. No. 4-2025",
+      "read": "2026-12-08",
+      "apartment_houses_permitted_P": [
+        "MG",
+        "M",
+        "A",
+        "B",
+        "BA",
+        "CB",
+        "PMD",
+        "L-MX"
+      ],
+      "not_permitted": [
+        "S-200",
+        "S-100",
+        "S-75",
+        "S-60",
+        "S-50",
+        "T",
+        "OL",
+        "A&I",
+        "CA"
+      ],
+      "note": "P = permitted use (as of right; site plan review under Art. IX still applies). Downtown districts (D-MX, D-IRT, UR-LD, UR-MD, UR-HD) are governed by Art. XVIII (Table 43-6), not Table 43-1. Planned apartment complexes are Ps (\u00a7 43-34C: 40,000 SF tract, 1,000 SF lot/unit, FAR 1.00, 3 stories/36 ft, max 24 units per building)."
+    },
+    "dimensional_table": {
+      "source": "https://ecode360.com/attachment/339639/YO0144-043c%20Table%2043-3.pdf",
+      "cite": "Table 43-3, Schedule of Dimensional Regulations for Residential Uses (43 Attachment 3:1-3:3), amended through 3-11-2025 by Ord. No. 4-2025",
+      "read": "2026-12-08",
+      "multifamily": {
+        "MG": {
+          "min_lot_sf": 10000,
+          "min_width_ft": 100,
+          "lot_area_per_unit_sf": 1000,
+          "far": 1.2,
+          "coverage": 0.4,
+          "height": "3 stories / 35 ft",
+          "min_gfa_apartment_sf": 350
+        },
+        "M": {
+          "min_lot_sf": null,
+          "lot_area_per_unit_sf": 800,
+          "far": 1.25,
+          "coverage": 0.4,
+          "height": "65 ft",
+          "min_gfa_apartment_sf": 350
+        },
+        "A": {
+          "lot_area_per_unit_sf": null,
+          "far": 3.0,
+          "coverage": 0.4,
+          "height": "1.5 x width of the fronting street right-of-way (wider street if more than one) (note 3)",
+          "min_gfa_apartment_sf": 350
+        },
+        "B": {
+          "lot_area_per_unit_sf": null,
+          "far": 1.25,
+          "coverage": 0.4,
+          "height": "35 ft",
+          "min_gfa_apartment_sf": 350
+        },
+        "BA": {
+          "lot_area_per_unit_sf": null,
+          "far": 3.0,
+          "coverage": 0.4,
+          "height": "1.5 x width of the fronting street right-of-way (note 3)",
+          "min_gfa_apartment_sf": 350
+        },
+        "CB": {
+          "far": 5.0,
+          "coverage": 0.9,
+          "height": "50 ft",
+          "designated_development_site": "coverage 100%, min 2 stories/25 ft, max 400 ft, FAR 6.00 (note 4)",
+          "min_gfa_apartment_sf": 350
+        },
+        "L-MX": {
+          "coverage": 0.7,
+          "height": "65 ft unless \u00a7 43-238 / Map G permits more; min 25 ft and 2 stories",
+          "far": "per \u00a7 43-238 (not yet read)"
+        }
       },
-      "BA": {
-        "far": 3.0,
-        "per_unit": null,
-        "height": "1.5 x width of fronting street"
-      },
-      "M": {
-        "far": 1.25,
-        "per_unit": 800,
-        "height": "65 ft"
-      },
-      "MG": {
-        "far": 1.2,
-        "per_unit": 1000,
-        "height": "3 stories / 35 ft"
+      "twenty_unit_capability": {
+        "MG": "20 units need a 20,000 SF lot (1,000 SF/unit; min lot 10,000 SF, 100 ft width)",
+        "M": "20 units need a 16,000 SF lot (800 SF/unit)",
+        "A": "no per-unit lot area; FAR 3.00 governs",
+        "B": "no per-unit lot area; FAR 1.25, 35 ft governs",
+        "BA": "no per-unit lot area; FAR 3.00 governs",
+        "CB": "FAR 5.00 governs"
       }
     },
-    "coverage_multifamily": 0.4,
-    "parking": "Table 43-4: 1 space per unit + 0.33 per bedroom; DEFECT to fix when porting: the current module averages it to 1.4/unit",
-    "as_of_right_20_plus": "UNVERIFIED (Job 17): Table 43-1 not yet read from the official publication"
+    "parking": "Table 43-4 (not yet re-read; the old module averaged 1 + 0.33/bedroom to 1.4/unit, a defect to fix)",
+    "as_of_right_20_plus": "CITED for MG, M, A, B, BA, CB (Table 43-1 P + Table 43-3), lot-size dependent as above; PMD, L-MX, SB and the downtown districts pending (PMD rules, \u00a7 43-238, \u00a7 43-47, Art. XVIII Table 43-6)",
+    "districts_pending": [
+      "PMD",
+      "L-MX (\u00a7 43-236 to 43-238)",
+      "SB South Broadway (\u00a7 43-47, Map E)",
+      "D-MX, D-IRT, UR-LD, UR-MD, UR-HD (Art. XVIII, Tables 43-6, 43-8, 43-9, Map D amended through 1-27-2026 by Ord. No. 1-2026)"
+    ],
+    "amendments_to_check": [
+      "Ord. No. 1-2026 (1-27-2026; amends Map D)",
+      "L.L. No. 4-2026 (3-24-2026)",
+      "Ord. No. 10-2026 (9-15-2026)"
+    ]
   },
   "rents": {
     "market_leg": "MISSING: MHACY / Westchester County PHA payment standards (not pulled)",
@@ -99,21 +178,14 @@
       "url": "https://ecode360.com/15113784"
     },
     "b_district_rules": {
-      "met": false,
-      "detail": "Districts read: \u00a7 43-11 establishes 32 district classes, including MG (apartment houses, low density), M (apartment houses, medium density) and A (apartment houses, high density), plus B/BA/CB/DW/GC/C/CM/OL/BR business, IP/I (residences excluded), PMD, SB (South Broadway), D-MX and the downtown UR districts under Art. XVIII (\u00a7\u00a7 43-219 to 43-227). Uses are governed by Table 43-1 (Schedule of Use Regulations), which controls over Table 43-2 (Schedule of Use Regulations section, ecode360.com/15114433: 'any use not specifically listed as being permitted shall be deemed to be prohibited'). Table 43-1 and Table 43-3 are code attachments that could not be retrieved from the official publication with the tools available; copies found online are broker-hosted and do not count. So no district yet has its as-of-right 20+ unit multifamily permission cited.",
-      "sections": [
-        "\u00a7 43-11",
-        "\u00a7 43-12",
-        "Schedule of Use Regulations section (ecode360.com/15114433)",
-        "Table 43-1",
-        "Table 43-3",
-        "Art. XVIII \u00a7\u00a7 43-219 to 43-227"
-      ]
+      "met": "PARTIAL",
+      "detail": "Use and dimensional rules read and cited for MG, M, A, B, BA, CB from the official attachments (Table 43-1, Table 43-3, both through Ord. No. 4-2025). Pending: PMD, L-MX, SB (\u00a7 43-47), the downtown districts (Art. XVIII), parking (Table 43-4), and the three 2026 amendments."
     },
     "b_south_broadway": "South Broadway District (SB), \u00a7 43-47, Core subdistrict: carried in as verified per Muse (2026-12-08); the verified citation text is not yet in this repo and is to be attached",
     "c_zoning_map": {
-      "met": "PENDING: City PDF to locate and read",
-      "detail": "CORRECTED 2026-12-08: the City's Planning & Development Department has posted a PDF of the zoning map, described by the City as an 'unofficial computer version' for website users (official interpretation from Housing & Buildings); the adopted map itself is on file at City offices (\u00a7 43-12). The City PDF is the town's own map and is the parcel-district source to use once its current version is located; the old Planning Google Site that hosted it now requires sign-in. Third-party layers (county DataHub 207 compilation, Zoneomics) are secondhand under the per-town rule."
+      "met": "PARTIAL",
+      "detail": "Downtown: Map D: Districts (43 Attachment 16, amended through 1-27-2026 by Ord. No. 1-2026) and Map E: South Broadway District are published in the code. Citywide: the adopted Zoning Map (\u00a7 43-12) is not posted; the City's own FAQ says zoning maps are sold in the City Clerk's office (yonkersny.gov/faq.aspx?qid=101). The professional source for every district outside downtown is that purchased official map, digitized against the county tax parcels with split-lot parcels flagged.",
+      "action": "Nikko: buy the official Zoning Map from the Yonkers City Clerk (and ask whether a digital/GIS version exists)"
     },
     "d_program_layer": {
       "met": true,
