@@ -20,100 +20,8 @@
   },
   "zoning": {
     "authority": "Zoning Ordinance of the City of Yonkers, Code Ch. 43 (eCode360, the City's codifier)",
-    "use_table": {
-      "source": "https://ecode360.com/attachment/339639/YO0144-043a%20Table%2043-1.pdf",
-      "cite": "Table 43-1, Schedule of Use Regulations (43 Attachment 1:1), amended through 3-11-2025 by Ord. No. 4-2025",
-      "read": "2026-12-08",
-      "apartment_houses_permitted_P": [
-        "MG",
-        "M",
-        "A",
-        "B",
-        "BA",
-        "CB",
-        "PMD",
-        "L-MX"
-      ],
-      "not_permitted": [
-        "S-200",
-        "S-100",
-        "S-75",
-        "S-60",
-        "S-50",
-        "T",
-        "OL",
-        "A&I",
-        "CA"
-      ],
-      "note": "P = permitted use (as of right; site plan review under Art. IX still applies). Downtown districts (D-MX, D-IRT, UR-LD, UR-MD, UR-HD) are governed by Art. XVIII (Table 43-6), not Table 43-1. Planned apartment complexes are Ps (\u00a7 43-34C: 40,000 SF tract, 1,000 SF lot/unit, FAR 1.00, 3 stories/36 ft, max 24 units per building)."
-    },
-    "dimensional_table": {
-      "source": "https://ecode360.com/attachment/339639/YO0144-043c%20Table%2043-3.pdf",
-      "cite": "Table 43-3, Schedule of Dimensional Regulations for Residential Uses (43 Attachment 3:1-3:3), amended through 3-11-2025 by Ord. No. 4-2025",
-      "read": "2026-12-08",
-      "multifamily": {
-        "MG": {
-          "min_lot_sf": 10000,
-          "min_width_ft": 100,
-          "lot_area_per_unit_sf": 1000,
-          "far": 1.2,
-          "coverage": 0.4,
-          "height": "3 stories / 35 ft",
-          "min_gfa_apartment_sf": 350
-        },
-        "M": {
-          "min_lot_sf": null,
-          "lot_area_per_unit_sf": 800,
-          "far": 1.25,
-          "coverage": 0.4,
-          "height": "65 ft",
-          "min_gfa_apartment_sf": 350
-        },
-        "A": {
-          "lot_area_per_unit_sf": null,
-          "far": 3.0,
-          "coverage": 0.4,
-          "height": "1.5 x width of the fronting street right-of-way (wider street if more than one) (note 3)",
-          "min_gfa_apartment_sf": 350
-        },
-        "B": {
-          "lot_area_per_unit_sf": null,
-          "far": 1.25,
-          "coverage": 0.4,
-          "height": "35 ft",
-          "min_gfa_apartment_sf": 350
-        },
-        "BA": {
-          "lot_area_per_unit_sf": null,
-          "far": 3.0,
-          "coverage": 0.4,
-          "height": "1.5 x width of the fronting street right-of-way (note 3)",
-          "min_gfa_apartment_sf": 350
-        },
-        "CB": {
-          "far": 5.0,
-          "coverage": 0.9,
-          "height": "50 ft",
-          "designated_development_site": "coverage 100%, min 2 stories/25 ft, max 400 ft, FAR 6.00 (note 4)",
-          "min_gfa_apartment_sf": 350
-        },
-        "L-MX": {
-          "coverage": 0.7,
-          "height": "65 ft unless \u00a7 43-238 / Map G permits more; min 25 ft and 2 stories",
-          "far": "per \u00a7 43-238 (not yet read)"
-        }
-      },
-      "twenty_unit_capability": {
-        "MG": "20 units need a 20,000 SF lot (1,000 SF/unit; min lot 10,000 SF, 100 ft width)",
-        "M": "20 units need a 16,000 SF lot (800 SF/unit)",
-        "A": "no per-unit lot area; FAR 3.00 governs",
-        "B": "no per-unit lot area; FAR 1.25, 35 ft governs",
-        "BA": "no per-unit lot area; FAR 3.00 governs",
-        "CB": "FAR 5.00 governs"
-      }
-    },
-    "parking": "Table 43-4 (not yet re-read; the old module averaged 1 + 0.33/bedroom to 1.4/unit, a defect to fix)",
-    "as_of_right_20_plus": "CITED for MG, M, A, B, BA, CB (Table 43-1 P + Table 43-3), lot-size dependent as above; PMD, L-MX, SB and the downtown districts pending (PMD rules, \u00a7 43-238, \u00a7 43-47, Art. XVIII Table 43-6)",
+    "parking": "UNREAD: Table 43-4 (per bedroom; never averaged)",
+    "as_of_right_20_plus": "not stated for any district until the pack passes (standing standard, 2026-12-08)",
     "districts_pending": [
       "PMD",
       "L-MX (\u00a7 43-236 to 43-238)",
@@ -124,7 +32,8 @@
       "Ord. No. 1-2026 (1-27-2026; amends Map D)",
       "L.L. No. 4-2026 (3-24-2026)",
       "Ord. No. 10-2026 (9-15-2026)"
-    ]
+    ],
+    "districts": "see district_ledger"
   },
   "rents": {
     "market_leg": "MISSING: MHACY / Westchester County PHA payment standards (not pulled)",
@@ -170,37 +79,77 @@
     "NYS DEC remediation sites and spills (county filter Westchester)",
     "no open (E)-designation equivalent named"
   ],
-  "acceptance_job17": {
-    "read": "2026-12-08",
-    "a_code_source": {
-      "met": "PARTIAL",
-      "detail": "Zoning Ordinance of the City of Yonkers (Ch. 43), read on eCode360, the City's codifier (attachments marked Supp 34, Dec 2022). eCode lists 34 'New Laws' not yet codified; each must be checked for Ch. 43 amendments (e.g. the downtown D-MX map and height amendment, laws/LF1967311.pdf) before the pack passes. eCode's Ch. 43 history lists 2026 zoning amendments (Ord. 1-2026 Jan 27, L.L. 4-2026 Mar 24, Ord. 10-2026 Sept 15) to read.",
-      "url": "https://ecode360.com/15113784"
+  "status_block": {
+    "UNREAD (blocks the town)": [
+      "PMD: apartment houses P in Table 43-1; PMD dimensional rules not read",
+      "L-MX: apartment houses P in Table 43-1; \u00a7\u00a7 43-236 to 43-238 and Map G not read",
+      "D-MX, D-IRT, UR-LD, UR-MD, UR-HD: Art. XVIII \u00a7\u00a7 43-219 to 43-227, Tables 43-6, 43-8, 43-9 not read",
+      "AASS: \u00a7 43-48 not read",
+      "DW, GC, C: Table 43-1 residential columns omit them, while \u00a7 43-11 describes C as permitting residences above the first floor in predominantly residential buildings; Table 43-2 and the C/DW/GC provisions not read, so the conflict is unresolved",
+      "Parking: Table 43-4 not read (to be applied per bedroom, never averaged)",
+      "Amendments after the attachments' currency: Ord. No. 1-2026 (1-27-2026), L.L. No. 4-2026 (3-24-2026), Ord. No. 10-2026 (9-15-2026)"
+    ],
+    "MISSING": [
+      "Per-parcel district source in usable form: the City's property record system (IMO, now Beacon) carries a zoning field, but Schneider's Software Terms prohibit robots, screen scraping and other data gathering scripts, so it cannot be read by automated means; close by FOIL to the City Clerk for an export of the zoning field by SBL and the zoning map in GIS or PDF form",
+      "SB (\u00a7 43-47, Core subdistrict): verified by Muse Dec 7; citation text to be committed to bounty/inbox",
+      "Flood: FEMA NFHL for Yonkers not snapshotted",
+      "Parcels: county tax parcels (MunicipalTaxParcels layer 483) named; no snapshot"
+    ],
+    "currency": "Ch. 43 attachments current through Ord. No. 4-2025 (3-11-2025); Map D through Ord. No. 1-2026 (1-27-2026); \u00a7 43-11 through Ord. No. 12-2022; later amendments listed UNREAD"
+  },
+  "district_ledger": {
+    "read_and_cited": {
+      "MG": "Apartment houses P (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025)); multifamily: min lot 10,000 SF, width 100 ft, 1,000 SF lot area per unit, FAR 1.20, coverage 40%, 3 stories / 35 ft, min apartment 350 SF (Table 43-3 (43 Attachment 3:1-3:3, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "M": "Apartment houses P (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025)); multifamily: 800 SF lot area per unit, FAR 1.25, coverage 40%, 65 ft, min apartment 350 SF (Table 43-3 (43 Attachment 3:1-3:3, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "A": "Apartment houses P (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025)); multifamily: no lot-area-per-unit figure, FAR 3.00, coverage 40%, height 1.5 x fronting street right-of-way width (note 3), min apartment 350 SF (Table 43-3 (43 Attachment 3:1-3:3, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "B": "Apartment houses P (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025)); multifamily: no lot-area-per-unit figure, FAR 1.25, coverage 40%, 35 ft, min apartment 350 SF (Table 43-3 (43 Attachment 3:1-3:3, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "BA": "Apartment houses P (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025)); multifamily: no lot-area-per-unit figure, FAR 3.00, coverage 40%, height 1.5 x street width (note 3), min apartment 350 SF (Table 43-3 (43 Attachment 3:1-3:3, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "CB": "Apartment houses P (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025)); multifamily FAR 5.00, coverage 90%, 50 ft; designated development site FAR 6.00, coverage 100%, 25 ft min to 400 ft max (note 4), min apartment 350 SF (Table 43-3 (43 Attachment 3:1-3:3, amended through 3-11-2025 by Ord. No. 4-2025))"
     },
-    "b_district_rules": {
-      "met": "PARTIAL",
-      "detail": "Use and dimensional rules read and cited for MG, M, A, B, BA, CB from the official attachments (Table 43-1, Table 43-3, both through Ord. No. 4-2025). Pending: PMD, L-MX, SB (\u00a7 43-47), the downtown districts (Art. XVIII), parking (Table 43-4), and the three 2026 amendments."
+    "read_and_excluded": {
+      "S-200": "Apartment houses not permitted (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "S-100": "same",
+      "S-75": "same",
+      "S-60": "same",
+      "S-50": "same",
+      "T": "Apartment houses not permitted (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "OL": "Residences excluded (\u00a7 43-11 (amended through 11-22-2022 by Ord. No. 12-2022)); apartment houses not permitted (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "A & I": "Apartment houses not permitted (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "CA": "Apartment houses not permitted (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025)); note 2 permits only a resident manager / owner-occupant accessory residence in historic buildings over 50,000 SF",
+      "BR": "Residences excluded (\u00a7 43-11 (amended through 11-22-2022 by Ord. No. 12-2022))",
+      "CM": "Residences excluded (\u00a7 43-11 (amended through 11-22-2022 by Ord. No. 12-2022))",
+      "IP": "Residences excluded (\u00a7 43-11 (amended through 11-22-2022 by Ord. No. 12-2022))",
+      "I": "Residences excluded (\u00a7 43-11 (amended through 11-22-2022 by Ord. No. 12-2022))",
+      "CU": "Colleges, universities and theological seminaries (\u00a7 43-11 (amended through 11-22-2022 by Ord. No. 12-2022)); not a residential column of Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025); \u00a7 43-25 schedule text (ecode360.com/15114433): Table 43-1 governs over Table 43-2; any use not listed as permitted is prohibited"
     },
-    "b_south_broadway": "South Broadway District (SB), \u00a7 43-47, Core subdistrict: carried in as verified per Muse (2026-12-08); the verified citation text is not yet in this repo and is to be attached",
-    "c_zoning_map": {
-      "met": "PENDING",
-      "detail": "Per-parcel district source: the City of Yonkers property record system (Image Mate Online, imo.yonkersny.gov, City with SDG; its public access now opens the City's Beacon site, beacon.schneidercorp.com app=CityOfYonkersNY, last data upload 12/7/2026). Muse verified its zoning field on 197 S Broadway on Dec 7, 2026 ('SB', data upload Dec 4, 2026). Spot-check against the code's own district maps where they exist (Map D downtown through Ord. 1-2026; Map E South Broadway). A parcel whose city zoning field is missing or conflicts is flagged, not the town blocked.",
-      "access_gate": "Beacon requires accepting the City's Terms and Conditions and Schneider's Global Terms of Service before any lookup; Nikko's approval needed, and the terms decide whether lookups may be automated or must be per-parcel on candidate sites only",
-      "file_form": "If a map document or GIS layer is needed as a file: FOIL request to the Yonkers City Clerk, logged; never a paid map",
-      "rule": "Public records get public routes: exhaust them, FOIL included, before any paid source is proposed (Nikko, 2026-12-08)"
+    "verified_by_muse": {
+      "SB": "South Broadway District, \u00a7 43-47, Core subdistrict (Muse, Dec 7, 2026); Map E: South Broadway District in the code"
     },
-    "d_program_layer": {
-      "met": true,
-      "detail": "bounty/rules/expansion/westchester_programs.json (Job 15) plus the NYS HCR state layer"
-    },
-    "e_flood_parcel": {
-      "met": "PARTIAL",
-      "detail": "Parcels: Westchester County tax parcels (MunicipalTaxParcels layer 483) named as the parcel geometry and assessment source. Flood: FEMA NFHL named, not yet snapshotted."
-    },
-    "unblock": [
-      "the City's adopted Zoning Map in a readable form (digital file or scanned sheets) from the Yonkers Planning Bureau / City Clerk (\u00a7 43-14 copies) - Nikko's call, the system contacts no one",
-      "Table 43-1 and 43-3 from the official eCode360 attachment (retrievable through a browser session)",
-      "the post-Supp 34 zoning laws in eCode's New Laws list"
+    "unread": [
+      "PMD",
+      "L-MX",
+      "D-MX",
+      "D-IRT",
+      "UR-LD",
+      "UR-MD",
+      "UR-HD",
+      "AASS",
+      "DW",
+      "GC",
+      "C"
     ]
+  },
+  "parcel_source": {
+    "city_system": "City of Yonkers Image Mate Online (imo.yonkersny.gov, with SDG) -> Beacon (beacon.schneidercorp.com, app=CityOfYonkersNY); per-parcel zoning field (Muse verified 197 S Broadway = SB, data upload Dec 4, 2026)",
+    "automation": "PROHIBITED by Schneider Software Terms (schneidergis.com/softwareterms): robots, screen scraping and data gathering scripts; not used by the system",
+    "route": "FOIL to the City Clerk: (1) zoning field by SBL from the assessment / property record system, (2) the Zoning Map in GIS or PDF form; log the request"
+  },
+  "acceptance": {
+    "a_code_source": "MET for the attachments read; currency stated above",
+    "b_district_rules": "NOT MET: 11 districts UNREAD",
+    "c_parcel_district_source": "NOT MET: city field not readable by automated means; FOIL pending",
+    "d_program_layer": "MET (bounty/rules/expansion/westchester_programs.json + NYS HCR layer)",
+    "e_flood_parcel": "NOT MET: named, not snapshotted",
+    "count": "1 of 5 met"
   }
 }
