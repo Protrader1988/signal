@@ -21,3 +21,8 @@ for (const f of files) {
 }
 fs.writeFileSync("bounty/data/expansion_program_coverage.md", out.join(""));
 console.log(JSON.stringify(counts));
+// Expansion zoning rule (2026-12-08): a town counts as 20+ unit capable only with its own code's district and section cited from an official source.
+{ const T = JSON.parse(fs.readFileSync("bounty/rules/expansion/town_scope_draft.json", "utf8")), bad = [];
+  for (const g of T.sequence) for (const t of g.towns) { const z = t.zoning_record; if (t.as_of_right_20_plus === true && !(z && z.district && z.code_section && /^https?:\/\//.test(z.official_source_url || "") && z.read_date)) bad.push(t.town); }
+  console.log(`${bad.length ? "FAIL" : "PASS"}  X1. expansion zoning rule: every town counted 20+ unit capable cites its own code's district, section and official source — ${bad.length ? bad.join(", ") : T.sequence.reduce((n, g) => n + g.towns.filter((t) => t.as_of_right_20_plus === true).length, 0) + " towns counted"}`);
+  if (bad.length) process.exitCode = 1; }
