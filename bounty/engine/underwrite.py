@@ -36,35 +36,10 @@ Program terms encoded from current sources (verified Oct 2026):
 """
 
 ASSUMPTIONS = {
-    # construction (per SF of GROSS building area)
-    "hard_cost_psf": {"institutional": 350, "owner_builder": 290},
-    "hard_cost_basis_note": "institutional = third-party GC bid; owner_builder = principal acts as GC (Ground Up Group), ~15-18% below",
-    "gross_factor": 1.08,          # gross SF / zoning floor area (cellar, mech, bulkhead)
-    "hard_cost_wage_premium": 1.10, # 485-x 100+ unit wage floors
-    "soft_cost_pct": 0.20,          # A/E, permits, legal, insurance, contingency
-    "financing_pct": 0.06,          # construction interest reserve + loan fees (% of hard+soft)
-    "du_factor_sf": 680, "efficiency": 0.85,
-    # income (blended per-unit monthly rents, 2026 — editable)
-    "rent_mo": {
-        "market": {"BX": 2280, "BK": 2790, "QN": 2580},
-        "ami80": 2330, "ami60": 1750, "ami40": 1160,
-        "s8_vps_blended": 2850,   # NYCHA VPS new-rental schedule eff. 2026-01-01, 1BR-heavy mix
-        "s8_note": "Voucher pays the LESSER of VPS and a rent-reasonableness comp — modeled as min(market, VPS). Benefit is 2% vacancy, not a premium.",
-    },
-    "vacancy": 0.05, "vacancy_s8": 0.02,
-    # opex split so tax exemptions can be modeled honestly (per SF of gross area)
-    "opex_psf_extax": 10.5, "tax_psf_unabated": 7.0, "tax_psf_abated": 0.75,
-    # debt
-    "conv_rate": 0.0675, "conv_amort": 30, "conv_ltc": 0.70, "conv_min_dscr": 1.20,
-    "bond_rate": 0.054, "bond_amort": 35, "bond_min_dscr": 1.15,
-    # feasibility gates
-    "target_yoc": 0.0625,          # NOI / TDC must clear this (debt 6.75% -> ~0 negative leverage)
-    "max_equity_pct": 0.45,
-    # affordable stack
-    "lihtc_equity_pct_tdc": 0.30, "city_subsidy_per_unit": 185000,
-    "aff_dev_fee_pct": 0.10,
-    "dev_fee_pct": 0.07,
-    "note": "Screening estimates, not appraisals. Costs on gross area; owner-builder basis assumes the principal is the GC. Program terms per HPD 485-x page and City of Yes UAP (verified Oct 2026).",
+    # Job 16 (Nikko, 2026-12-08): every screening estimate that stood here (hard cost $350 / $290 psf, blended market rents,
+    # LIHTC equity at 30% of TDC, $185,000/unit city subsidy, 5.4% bond rate, opex / tax psf, yield-on-cost gate, fees) was
+    # unsourced and is pulled. The legacy NYC screen that used them (nyc_scan.py -> nyc_deals.json) is disabled.
+    "pulled": "Pulled under the Job 16 input rule (Nikko, 2026-12-08): this legacy screen ran on unsourced estimates and is disabled. Priced deals live in the BOUNTY briefs and portfolio.",
 }
 
 def _pmt(loan, rate, years):

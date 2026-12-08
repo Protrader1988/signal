@@ -309,6 +309,9 @@ def offmarket_targets(n):
 
 
 def main():
+    # Job 16: disabled (memo economics rested on unsourced estimates)
+    json.dump({"disabled": True, "reason": "Pulled under the Job 16 input rule (Nikko, 2026-12-08): this legacy screen ran on unsourced estimates and is disabled. Priced deals live in the BOUNTY briefs and portfolio.", "memos": []}, open(os.path.join(DATA, "feasibility.json"), "w"), indent=2)
+    print("feasibility: disabled (Job 16)"); return
     key = os.environ.get("GEMINI_API_KEY", "")
     cur = load("feasibility_sites.json", {"sites": []})
     sites = cur.get("sites", [])

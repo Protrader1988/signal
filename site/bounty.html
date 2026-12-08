@@ -998,7 +998,7 @@ function onePager(i){
 
     // feasibility memos
     try{ if(hunt){const el=document.createElement('div');el.className='subnote';el.innerHTML=`<span class="badge b-prog">Listing hunter</span> ${hunt.engine?('Last run '+(hunt.generated_utc||'').slice(0,10)+' via '+hunt.engine+': '+(hunt.added||0)+' new listings added'+(hunt.sheet?(' ('+hunt.sheet.rows+' rows in the BOUNTY Listings sheet)'):'')+'. '+Object.entries(hunt.areas||{}).map(([k,v])=>k+': '+v).join(' · ')):'Waiting for the BOUNTY Listings sheet (Muse + saved-search alerts) to be connected.'}`;$('memoList').before(el);}
-      const box=$('memoList'); if(feas&&feas.memos&&feas.memos.length){
+      const box=$('memoList'); if(feas&&feas.disabled){box.innerHTML=`<div class="empty">${feas.reason}</div>`;} else if(feas&&feas.memos&&feas.memos.length){
       const esc=t=>String(t==null?'':t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
       const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
       box.innerHTML=feas.memos.map(m=>{const f=m.facts||{},p=f.parcel||{},mm=m.memo||{},ap=f.approval||{};
@@ -1215,6 +1215,7 @@ function onePager(i){
     if(ct&&ct.deals)attachListing(ct.deals,x=>'ct|'+x.town+'|'+x.address);
     if(nj&&nj.deals)attachListing(nj.deals,x=>x.pams_pin||('nj|'+x.town+'|'+x.address));
     DEALS=deals.deals||[]; window.__D.nyc=DEALS;
+    if(deals.disabled){const n=document.createElement('div');n.className='subnote';n.textContent=deals.reason;const tw=document.getElementById('tableWrap');if(tw)tw.parentNode.insertBefore(n,tw);}
     const c=deals.counts||{};
     // city-owned RFP pipeline board
     const RFP=DEALS.filter(d=>d.city_owned||d.action==='rfp'); window.__D.rfp=RFP;

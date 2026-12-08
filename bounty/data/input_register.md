@@ -1,6 +1,6 @@
 # BOUNTY input register (Job 16)
 
-Generated 2026-12-08 18:33 UTC by bounty/engine/input_register.mjs from subsidy_params.json, cost_params.json, brief_config.json, the code literals and the input tables listed in input_classes.json.
+Generated 2026-12-08 19:04 UTC by bounty/engine/input_register.mjs from subsidy_params.json, cost_params.json, brief_config.json, the code literals and the input tables listed in input_classes.json.
 
 Standing rule (Nikko, 2026-12-08): every numeric input is local to what is actually priced, a published term, Nikko's own convention, or a genuinely national figure verified current. Anything unsourced, stale or survey-blended where a local actual exists is MISSING, never estimated. A number that cannot be entered here with a source does not stay in the engine; the acceptance run fails on one.
 
@@ -18,58 +18,11 @@ Null params (MISSING, they do not price) are listed in each program's own record
 | fha_rate_indication.third_party_median_endorsed_rate and lender_indication | 5.68% third-party median; ~125-175 bp over the 10-yr Treasury (printed on every subsidy brief) | MISSING: insured note rate (set at rate lock) | brief text only; the FHA break-even note rates still print; no verdict moves |
 | ahp.window_days_approx | 45 (approximate) | null; the published dates govern | none (unused) |
 
-## Conventions and stale sheets awaiting a ruling
+## Rulings (2026-12-08)
 
-- subsidy_params.ncp_size_check.max_units = 45: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.ncp_size_check.subsidy_per_unit = 100000: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ella_hpd.subsidy_per_unit.100% LIHTC = 122500: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ella_hpd.subsidy_per_unit.80% LIHTC = 137500: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ella_hpd.paid_rate = 0.01: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ella_hpd.min_low_income_share = 0.8: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ella_hpd.homeless_min = 0.15: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ella_hpd.eli_vli_min = 0.5: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ella_hpd.eli_min = 0.25: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ella_hpd.dscr_all = 1.15: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ella_hpd.ltc_max = 0.9: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.27 = 192500: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.37 = 165000: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.47 = 137500: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.57 = 107500: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.67 = 72500: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.77 = 45000: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.90 = 137500: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.100 = 105000: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.110 = 70000: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.120 = 37500: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.130 = 0: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.subsidy_by_tier.OurSpace = 220000: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.paid_rate = 0.01: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.low_share[0] = 0.4: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.low_share[1] = 0.6: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.moderate_max_ami = 120: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.eli_vli_min = 0.4: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.homeless_min = 0.15: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.dscr_all = 1.15: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.ltc_max = 0.9: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.mix_match_hpd.lihtc_avg_max = 60: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ncp_hpd.max_units = 30: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ncp_hpd.subsidy_per_unit = 100000: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ncp_hpd.paid_rate = 0.01: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ncp_hpd.servicing_construction = 0.0025: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ncp_hpd.dscr_all = 1.15: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ncp_hpd.ltc_max = 0.9: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- subsidy_params.dated_sheets.ncp_hpd.combined_ltv_max = 0.95: stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs
-- cost_params.parking_sf_per_space.value = 300: Nikko to confirm (planning convention, not a code figure)
-- brief_config.construction_loan.max_ltv_of_base_value = 0.7: Nikko to confirm as his convention; otherwise it is a market band with no local actual and pulls to MISSING, which stops every proforma
-- brief_config.construction_loan.max_ltc_of_total_uses = 0.85: Nikko to confirm as his convention; otherwise it is a market band with no local actual and pulls to MISSING, which stops every proforma
-- brief_config.construction_loan.rate = 0.0875: Nikko to confirm as his convention; otherwise it is a market band with no local actual and pulls to MISSING, which stops every proforma
-- brief_config.construction_loan.origination = 0.0125: Nikko to confirm as his convention; otherwise it is a market band with no local actual and pulls to MISSING, which stops every proforma
-- brief_config.construction_loan.build_months = 14: Nikko to confirm as his convention; otherwise it is a market band with no local actual and pulls to MISSING, which stops every proforma
-- brief_config.construction_loan.avg_drawn = 0.55: Nikko to confirm as his convention; otherwise it is a market band with no local actual and pulls to MISSING, which stops every proforma
-- brief_config.stacked.rubs_per_unit_year = 600: Nikko to confirm this is his convention (not a market claim)
-- brief_config.stacked.cityfheps_bump_month = 300: Nikko to confirm; briefs run with cityfheps_bump false
-- brief_config.stacked.cityfheps_share = 0.2: Nikko to confirm; briefs run with cityfheps_bump false
-- tax_credit_income_mix_20_50_80_60 = 20% at 50% AMI / 80% at 60% AMI: Nikko to confirm the scenario mix
+- Conventions confirmed as Nikko's: construction loan (8.75% + 1.25% origination, 70% LTV / 85% LTC, 14 months, 55% average draw); RUBS $600; CityFHEPS +$300 on 20% (off in briefs); 300 SF per parking space; the 20% at 50% / 80% at 60% tax-credit mix.
+- NCP (2016) and ELLA / Mix & Match (2020) stay under the latest-published-sheet rule: dated, reference only, confirm availability before relying.
+- 9%: every documented NYC 9% closing (equity and credit amount both on record) is added to lihtc_equity.observations_9pct and the input sits at the low end of the observed range (R16 enforces). 4%: MISSING until a real NYC pair is documented; the hunt covers syndicator and lender closing notices, not only agency documents.
 
 ## Input tables
 
@@ -102,7 +55,7 @@ Null params (MISSING, they do not price) are listed in each program's own record
 - bounty/engine/underwrite.py (ASSUMPTIONS, used by nyc_scan.py -> bounty/data/nyc_deals.json)
 - bounty/engine/feasibility.py (-> bounty/data/feasibility.json, site/bounty.html feasibility memos)
 
-UNSOURCED: screening estimates (hard cost $350 / $290 psf, blended market rents, LIHTC equity at 30% of TDC, $185,000/unit city subsidy, 5.4% bond rate, 6.25% yield-on-cost gate and others) with no row-level source. They do not feed briefs, verdicts or letters, but they publish numbers on the older terminal. Pulling them disables those two outputs: held for Nikko's go.
+PULLED 2026-12-08 (Job 16 follow-up, Nikko's go): underwrite.py ASSUMPTIONS emptied of every estimate; nyc_scan.py and feasibility.py exit early and publish a disabled stub (nyc_deals.json, feasibility.json); ai_briefs.py, which read nyc_deals.json, publishes 'not available'; the terminal shows the disabled notice in place of the board and the memos.
 
 ## Param values
 
@@ -420,7 +373,7 @@ UNSOURCED: screening estimates (hard cost $350 / $290 psf, blended market rents,
 | cost_params.oer_e_fees.notice_to_proceed_and_satisfaction_per_phase | 1325 | PUBLISHED TERMS | NYC Mayor's Office of Environmental Remediation, E Fees page, https://www.nyc.gov/site/oer/remediation/e-fees.page (read 2026-12-07; page states no effective date or rule citation) | 2026-12-07 |
 | cost_params.oer_e_fees.additional_review_after_ntp | 475 | PUBLISHED TERMS | NYC Mayor's Office of Environmental Remediation, E Fees page, https://www.nyc.gov/site/oer/remediation/e-fees.page (read 2026-12-07; page states no effective date or rule citation) | 2026-12-07 |
 | cost_params.oer_e_fees.notice_of_no_objection_minor | 475 | PUBLISHED TERMS | NYC Mayor's Office of Environmental Remediation, E Fees page, https://www.nyc.gov/site/oer/remediation/e-fees.page (read 2026-12-07; page states no effective date or rule citation) | 2026-12-07 |
-| cost_params.parking_sf_per_space.value | 300 | NIKKO CONVENTION | engine planning area per parking space (300 SF incl. aisle); reports parking fit, never prices | 2026-12-06 |
+| cost_params.parking_sf_per_space.value | 300 | NIKKO CONVENTION | Nikko's planning area per parking space (300 SF incl. aisle); reports parking fit, never prices | 2026-12-06 |
 | cost_params.stress.perm_rate_bump | 0.01 | NIKKO CONVENTION | Job 10 Part 3 stress convention (perm +100 bp, exit cap +50 bp) | 2026-12-06 |
 | cost_params.stress.exit_cap_bump | 0.005 | NIKKO CONVENTION | Job 10 Part 3 stress convention (perm +100 bp, exit cap +50 bp) | 2026-12-06 |
 | brief_config.screen_line_psf | 120 | NIKKO CONVENTION | Nikko: $120/BSF screen | 2026-12-06 |
@@ -433,12 +386,12 @@ UNSOURCED: screening estimates (hard cost $350 / $290 psf, blended market rents,
 | brief_config.soft_pct_of_hard | 0.08 | NIKKO CONVENTION | Nikko cost convention (soft 8% of hard) | 2026-12-06 |
 | brief_config.closing_pct_of_price | 0.03 | NIKKO CONVENTION | Nikko cost convention (closing 3% of price) | 2026-12-06 |
 | brief_config.carry_pct_of_hard | 0.005 | NIKKO CONVENTION | Nikko cost convention (carry 0.5% of hard) | 2026-12-06 |
-| brief_config.construction_loan.max_ltv_of_base_value | 0.7 | NIKKO CONVENTION | Muse Dec 4 construction-loan planning convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
-| brief_config.construction_loan.max_ltc_of_total_uses | 0.85 | NIKKO CONVENTION | Muse Dec 4 construction-loan planning convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
-| brief_config.construction_loan.rate | 0.0875 | NIKKO CONVENTION | Muse Dec 4 construction-loan planning convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
-| brief_config.construction_loan.origination | 0.0125 | NIKKO CONVENTION | Muse Dec 4 construction-loan planning convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
-| brief_config.construction_loan.build_months | 14 | NIKKO CONVENTION | Muse Dec 4 construction-loan planning convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
-| brief_config.construction_loan.avg_drawn | 0.55 | NIKKO CONVENTION | Muse Dec 4 construction-loan planning convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
+| brief_config.construction_loan.max_ltv_of_base_value | 0.7 | NIKKO CONVENTION | Nikko's construction-loan convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
+| brief_config.construction_loan.max_ltc_of_total_uses | 0.85 | NIKKO CONVENTION | Nikko's construction-loan convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
+| brief_config.construction_loan.rate | 0.0875 | NIKKO CONVENTION | Nikko's construction-loan convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
+| brief_config.construction_loan.origination | 0.0125 | NIKKO CONVENTION | Nikko's construction-loan convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
+| brief_config.construction_loan.build_months | 14 | NIKKO CONVENTION | Nikko's construction-loan convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
+| brief_config.construction_loan.avg_drawn | 0.55 | NIKKO CONVENTION | Nikko's construction-loan convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw) | 2026-12-04 |
 | brief_config.refi.ltv_of_stacked_value | 0.7 | NIKKO CONVENTION | Nikko bank rule: lesser of 70% of stacked value and the 1.20x DSCR perm at 6.75% / 30 yr (Muse 2026-12-06, approved by Nikko) | 2026-12-06 |
 | brief_config.refi.perm_rate | 0.0675 | NIKKO CONVENTION | Nikko bank rule: lesser of 70% of stacked value and the 1.20x DSCR perm at 6.75% / 30 yr (Muse 2026-12-06, approved by Nikko) | 2026-12-06 |
 | brief_config.refi.amort_years | 30 | NIKKO CONVENTION | Nikko bank rule: lesser of 70% of stacked value and the 1.20x DSCR perm at 6.75% / 30 yr (Muse 2026-12-06, approved by Nikko) | 2026-12-06 |
@@ -458,9 +411,9 @@ UNSOURCED: screening estimates (hard cost $350 / $290 psf, blended market rents,
 | brief_config.lanes.oversized_loan_flag | 20000000 | NIKKO CONVENTION | Nikko lane rules, signed off 2026-12-06 | 2026-12-06 |
 | brief_config.stacked.affordable_share | 0.25 | NIKKO CONVENTION | Nikko stacked case (25% of units at the affordable rent) | 2026-12-06 |
 | brief_config.stacked.affordable_rent_calibration | 1600 | NIKKO CONVENTION | calibration only ($1,600; never feeds a brief) | 2026-12-06 |
-| brief_config.stacked.rubs_per_unit_year | 600 | NIKKO CONVENTION | Muse Dec 6 stacked-case convention (RUBS $600/unit/yr) | 2026-12-06 |
-| brief_config.stacked.cityfheps_bump_month | 300 | NIKKO CONVENTION | Muse Dec 6 stacked-case convention (CityFHEPS +$300/month) | 2026-12-06 |
-| brief_config.stacked.cityfheps_share | 0.2 | NIKKO CONVENTION | Muse Dec 6 stacked-case convention (20% of units) | 2026-12-06 |
+| brief_config.stacked.rubs_per_unit_year | 600 | NIKKO CONVENTION | Nikko's stacked-case convention (RUBS $600/unit/yr) | 2026-12-06 |
+| brief_config.stacked.cityfheps_bump_month | 300 | NIKKO CONVENTION | Nikko's stacked-case convention (CityFHEPS +$300/month) | 2026-12-06 |
+| brief_config.stacked.cityfheps_share | 0.2 | NIKKO CONVENTION | Nikko's stacked-case convention (20% of units) | 2026-12-06 |
 | brief_config.build_floor_psf | 200 | NIKKO CONVENTION | Nikko: $200/SF build floor | 2026-12-06 |
 | brief_config.brief_rent_case.default_mix[0][1] | 0.2 | NIKKO CONVENTION | brief default bedroom mix (used where deal_inputs.csv names none) | 2026-12-06 |
 | brief_config.brief_rent_case.default_mix[1][1] | 0.5 | NIKKO CONVENTION | brief default bedroom mix (used where deal_inputs.csv names none) | 2026-12-06 |

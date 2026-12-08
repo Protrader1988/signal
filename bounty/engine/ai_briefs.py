@@ -66,6 +66,8 @@ def main():
         json.dump({"available":False,"note":"Add GEMINI_API_KEY secret to enable AI deal briefs."},
                   open("bounty/data/briefs.json","w"),indent=2); return
     d=json.load(open("bounty/data/nyc_deals.json"))
+    if d.get("disabled"):
+        json.dump({"available":False,"note":"AI deal briefs read the legacy NYC screen, which is disabled (Job 16)."},open("bounty/data/briefs.json","w"),indent=2); return
     mk=[x for x in d["deals"] if x.get("action") in ("offer","negotiate")][:10]
     fa=[x for x in d["deals"] if x.get("faith_owned") and x.get("action") in ("offer","negotiate")][:3]
     pr=[x for x in d["deals"] if x.get("action")=="program"][:2]

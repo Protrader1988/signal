@@ -216,30 +216,30 @@
     {
       "path": "brief_config.stacked.rubs_per_unit_year",
       "class": "NIKKO CONVENTION",
-      "source": "Muse Dec 6 stacked-case convention (RUBS $600/unit/yr)",
+      "source": "Nikko's stacked-case convention (RUBS $600/unit/yr)",
       "date": "2026-12-06",
-      "confirm": "Nikko to confirm this is his convention (not a market claim)"
+      "confirmed": "confirmed as Nikko's convention 2026-12-08 (Job 16 follow-up)"
     },
     {
       "path": "brief_config.stacked.cityfheps_bump_month",
       "class": "NIKKO CONVENTION",
-      "source": "Muse Dec 6 stacked-case convention (CityFHEPS +$300/month)",
+      "source": "Nikko's stacked-case convention (CityFHEPS +$300/month)",
       "date": "2026-12-06",
-      "confirm": "Nikko to confirm; briefs run with cityfheps_bump false"
+      "confirmed": "confirmed as Nikko's convention 2026-12-08 (Job 16 follow-up)"
     },
     {
       "path": "brief_config.stacked.cityfheps_share",
       "class": "NIKKO CONVENTION",
-      "source": "Muse Dec 6 stacked-case convention (20% of units)",
+      "source": "Nikko's stacked-case convention (20% of units)",
       "date": "2026-12-06",
-      "confirm": "Nikko to confirm; briefs run with cityfheps_bump false"
+      "confirmed": "confirmed as Nikko's convention 2026-12-08 (Job 16 follow-up)"
     },
     {
       "path": "brief_config.construction_loan.",
       "class": "NIKKO CONVENTION",
-      "source": "Muse Dec 4 construction-loan planning convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw)",
+      "source": "Nikko's construction-loan convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw)",
       "date": "2026-12-04",
-      "confirm": "Nikko to confirm as his convention; otherwise it is a market band with no local actual and pulls to MISSING, which stops every proforma"
+      "confirmed": "confirmed as Nikko's convention 2026-12-08 (Job 16 follow-up)"
     },
     {
       "path": "brief_config.brief_rent_case.default_mix",
@@ -256,37 +256,37 @@
     {
       "path": "cost_params.parking_sf_per_space.value",
       "class": "NIKKO CONVENTION",
-      "source": "engine planning area per parking space (300 SF incl. aisle); reports parking fit, never prices",
+      "source": "Nikko's planning area per parking space (300 SF incl. aisle); reports parking fit, never prices",
       "date": "2026-12-06",
-      "confirm": "Nikko to confirm (planning convention, not a code figure)"
+      "confirmed": "confirmed as Nikko's convention 2026-12-08 (Job 16 follow-up)"
     },
     {
       "path": "subsidy_params.dated_sheets.ella_hpd.",
       "class": "PUBLISHED TERMS",
       "source": "HPD ELLA term sheet, updated 3.10.2020 (superseded by NCF July 2025; confirm availability)",
       "date": "2020-03-10",
-      "confirm": "stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs"
+      "ruling": "Muse / Nikko 2026-12-08: stays under the latest-published-sheet rule, dated, reference only, 'confirm availability before relying'"
     },
     {
       "path": "subsidy_params.dated_sheets.mix_match_hpd.",
       "class": "PUBLISHED TERMS",
       "source": "HPD Mix & Match term sheet, updated 3.10.2020 (superseded by NCF July 2025; confirm availability)",
       "date": "2020-03-10",
-      "confirm": "stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs"
+      "ruling": "Muse / Nikko 2026-12-08: stays under the latest-published-sheet rule, dated, reference only, 'confirm availability before relying'"
     },
     {
       "path": "subsidy_params.dated_sheets.ncp_hpd.",
       "class": "PUBLISHED TERMS",
       "source": "HPD NCP term sheet, updated 06/21/2016 (not on HPD's current term-sheet list; confirm availability)",
       "date": "2016-06-21",
-      "confirm": "stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs"
+      "ruling": "Muse / Nikko 2026-12-08: stays under the latest-published-sheet rule, dated, reference only, 'confirm availability before relying'"
     },
     {
       "path": "subsidy_params.ncp_size_check.",
       "class": "PUBLISHED TERMS",
       "source": "HPD NCP term sheet, updated 06/21/2016 (reference only)",
       "date": "2016-06-21",
-      "confirm": "stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs"
+      "ruling": "Muse / Nikko 2026-12-08: stays under the latest-published-sheet rule, dated, reference only, 'confirm availability before relying'"
     }
   ],
   "literals": [
@@ -321,7 +321,7 @@
       "class": "NIKKO CONVENTION",
       "source": "scenario income mix built on the IRC §142(d) 20/50 and 40/60 set-asides (modeling choice, not a program requirement)",
       "date": "2026-12-06",
-      "confirm": "Nikko to confirm the scenario mix"
+      "confirmed": "confirmed as Nikko's convention 2026-12-08 (Job 16 follow-up)"
     },
     {
       "id": "basis_boost_130",
@@ -431,7 +431,7 @@
       "bounty/engine/underwrite.py (ASSUMPTIONS, used by nyc_scan.py -> bounty/data/nyc_deals.json)",
       "bounty/engine/feasibility.py (-> bounty/data/feasibility.json, site/bounty.html feasibility memos)"
     ],
-    "status": "UNSOURCED: screening estimates (hard cost $350 / $290 psf, blended market rents, LIHTC equity at 30% of TDC, $185,000/unit city subsidy, 5.4% bond rate, 6.25% yield-on-cost gate and others) with no row-level source. They do not feed briefs, verdicts or letters, but they publish numbers on the older terminal. Pulling them disables those two outputs: held for Nikko's go."
+    "status": "PULLED 2026-12-08 (Job 16 follow-up, Nikko's go): underwrite.py ASSUMPTIONS emptied of every estimate; nyc_scan.py and feasibility.py exit early and publish a disabled stub (nyc_deals.json, feasibility.json); ai_briefs.py, which read nyc_deals.json, publishes 'not available'; the terminal shows the disabled notice in place of the board and the memos."
   },
   "pulled": [
     {
@@ -464,5 +464,6 @@
       "after": "null; the published dates govern",
       "effect": "none (unused)"
     }
-  ]
+  ],
+  "equity_rule": "9%: every documented NYC 9% closing (equity and credit amount both on record) is added to lihtc_equity.observations_9pct and the input sits at the low end of the observed range (R16 enforces). 4%: MISSING until a real NYC pair is documented; the hunt covers syndicator and lender closing notices, not only agency documents."
 }

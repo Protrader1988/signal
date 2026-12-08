@@ -24,7 +24,7 @@ function walk(o, path, anc) {
     const ov = C.overrides.filter((x) => path.startsWith(x.path)).sort((a, b) => b.path.length - a.path.length)[0];
     const near = anc[anc.length - 1];
     const dateAnc = [...anc].reverse().find((x) => x.date)?.date || null;
-    rows.push(ov ? { path, value: o, class: ov.class, source: ov.source, date: ov.date, confirm: ov.confirm || "" }
+    rows.push(ov ? { path, value: o, class: ov.class, source: ov.source, date: ov.date, confirm: "" }
       : near ? { path, value: o, class: "PUBLISHED TERMS", source: near.src, date: near.date || dateAnc, confirm: "" }
       : { path, value: o, class: null, source: null, date: null, confirm: "" });
   }
@@ -58,7 +58,7 @@ const md = [`# BOUNTY input register (Job 16)`, ``,
   `**${rows.length + C.literals.length} numeric inputs** (${rows.length} param values + ${C.literals.length} code literals) and ${tables.length} input tables: ${C.classes.map((c) => `${by(c)} ${c}`).join(" · ")}. Register violations: ${fails.length}.`, ``,
   `Null params (MISSING, they do not price) are listed in each program's own record and in program_coverage.md; they carry no number, so they have no row here.`, ``,
   `## Pulled or replaced in Job 16 (before / after)`, ``, `| Input | Before | After | Effect |`, `|---|---|---|---|`, ...(C.pulled || []).map((p) => `| ${esc(p.input)} | ${esc(p.before)} | ${esc(p.after)} | ${esc(p.effect)} |`), ``,
-  `## Conventions and stale sheets awaiting a ruling`, ``, ...[...rows.filter((r) => r.confirm), ...C.literals.filter((l) => l.confirm)].map((r) => `- ${r.path || r.id} = ${r.value}: ${r.confirm}`).filter((v, i, a) => a.indexOf(v) === i), ``,
+  `## Rulings (2026-12-08)`, ``, `- Conventions confirmed as Nikko's: construction loan (8.75% + 1.25% origination, 70% LTV / 85% LTC, 14 months, 55% average draw); RUBS $600; CityFHEPS +$300 on 20% (off in briefs); 300 SF per parking space; the 20% at 50% / 80% at 60% tax-credit mix.`, `- NCP (2016) and ELLA / Mix & Match (2020) stay under the latest-published-sheet rule: dated, reference only, confirm availability before relying.`, `- ${C.equity_rule}`, ``,
   `## Input tables`, ``, `| File | Class | Rows | Required per row | Rows missing a required field | Note |`, `|---|---|---|---|---|---|`,
   ...tables.map((t) => `| ${t.file} | ${t.class} | ${t.rows} | ${t.needs.join(", ")} | ${t.bad} | ${esc(t.note)} |`), ``,
   `## Code literals`, ``, `| Literal | File | Value | Class | Source | Date |`, `|---|---|---|---|---|---|`,
