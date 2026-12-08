@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-08T00:48:46Z",
+ "generated_utc": "2026-12-08T14:31:50Z",
  "verdict": "CONFLICTS",
- "count": 21,
+ "count": 27,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 6,
+  "schema": 12,
   "duplicate": 2,
   "status": 1,
   "sale-price": 8,
@@ -19,6 +19,15 @@
    "bbl": "",
    "address": "",
    "detail": "blank line at line 42",
+   "fix": "delete the blank line"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 198,
+   "bbl": "",
+   "address": "",
+   "detail": "blank line at line 198",
    "fix": "delete the blank line"
   },
   {
@@ -64,6 +73,51 @@
    "bbl": "",
    "address": "233 East 204 Street",
    "detail": "line 197 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 199,
+   "bbl": "",
+   "address": "1058 Union Avenue",
+   "detail": "line 199 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 200,
+   "bbl": "",
+   "address": "1660 Southern Boulevard",
+   "detail": "line 200 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 201,
+   "bbl": "",
+   "address": "5235 Broadway",
+   "detail": "line 201 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 202,
+   "bbl": "",
+   "address": "5564 Broadway",
+   "detail": "line 202 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 203,
+   "bbl": "",
+   "address": "5645 Broadway",
+   "detail": "line 203 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
   {
