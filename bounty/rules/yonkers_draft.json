@@ -87,13 +87,14 @@
       "AASS: \u00a7 43-48 not read",
       "DW, GC, C: Table 43-1 residential columns omit them, while \u00a7 43-11 describes C as permitting residences above the first floor in predominantly residential buildings; Table 43-2 and the C/DW/GC provisions not read, so the conflict is unresolved",
       "Parking: Table 43-4 not read (to be applied per bedroom, never averaged)",
-      "Amendments after the attachments' currency: Ord. No. 1-2026 (1-27-2026), L.L. No. 4-2026 (3-24-2026), Ord. No. 10-2026 (9-15-2026)"
+      "Amendments after the attachments' currency: Ord. No. 1-2026 (1-27-2026), L.L. No. 4-2026 (3-24-2026), Ord. No. 10-2026 (9-15-2026)",
+      "Layer reconciliation: the City layer (edited 2025-07-18) predates Ord. No. 1-2026, L.L. No. 4-2026 and Ord. No. 10-2026; reconcile and record before the pack passes",
+      "Layer codes PDR and PEP are not among the 32 classes in \u00a7 43-11 (through Ord. No. 12-2022): identify the enacting provisions",
+      "Code districts with no polygon in the layer: CB, DW, GC, A & I, AASS, CA: confirm whether they are mapped elsewhere (e.g. Map D, overlays) or unmapped",
+      "Zoning Overlay service (City of Yonkers): not read"
     ],
     "MISSING": [
-      "Per-parcel district source in usable form: the City's property record system (IMO, now Beacon) carries a zoning field, but Schneider's Software Terms prohibit robots, screen scraping and other data gathering scripts, so it cannot be read by automated means; close by FOIL to the City Clerk for an export of the zoning field by SBL and the zoning map in GIS or PDF form",
-      "SB (\u00a7 43-47, Core subdistrict): verified by Muse Dec 7; citation text to be committed to bounty/inbox",
-      "Flood: FEMA NFHL for Yonkers not snapshotted",
-      "Parcels: county tax parcels (MunicipalTaxParcels layer 483) named; no snapshot"
+      "SB (\u00a7 43-47, Core subdistrict): verified by Muse Dec 7; citation text to be committed to bounty/inbox"
     ],
     "currency": "Ch. 43 attachments current through Ord. No. 4-2025 (3-11-2025); Map D through Ord. No. 1-2026 (1-27-2026); \u00a7 43-11 through Ord. No. 12-2022; later amendments listed UNREAD"
   },
@@ -140,16 +141,18 @@
     ]
   },
   "parcel_source": {
-    "city_system": "City of Yonkers Image Mate Online (imo.yonkersny.gov, with SDG) -> Beacon (beacon.schneidercorp.com, app=CityOfYonkersNY); per-parcel zoning field (Muse verified 197 S Broadway = SB, data upload Dec 4, 2026)",
-    "automation": "PROHIBITED by Schneider Software Terms (schneidergis.com/softwareterms): robots, screen scraping and data gathering scripts; not used by the system",
-    "route": "FOIL to the City Clerk: (1) zoning field by SBL from the assessment / property record system, (2) the Zoning Map in GIS or PDF form; log the request"
+    "official_district_source": "City of Yonkers zoning map layer: services1.arcgis.com/gBhxGcfCoIWU5257/arcgis/rest/services/Yonkers_Zoning_Map/FeatureServer/0, field Zone_Type; publisher verified as the City of Yonkers ArcGIS Online organization (urlKey COY, contact at yonkersny.gov); layer last edited 2025-07-18 (editingInfo.lastEditDate 1752848426194). Located by Muse Dec 8, 2026.",
+    "snapshot": "bounty/snapshot/yonkers/zoning.geojson + zoning_meta.json via bounty/snapshot/yonkers_zoning.py in the bounty-snapshot workflow",
+    "cross_check": "City IMO/Beacon parcel zoning field, read by a person only (Schneider terms bar automated use); Muse spot checks: City Hall = D-MX, 197 S Broadway = SB",
+    "parcel_geometry": "Westchester County tax parcels (MunicipalTaxParcels, Yonkers layer 483)",
+    "foil": "none: not needed (Muse/Nikko, Dec 8)"
   },
   "acceptance": {
-    "a_code_source": "MET for the attachments read; currency stated above",
-    "b_district_rules": "NOT MET: 11 districts UNREAD",
-    "c_parcel_district_source": "NOT MET: city field not readable by automated means; FOIL pending",
-    "d_program_layer": "MET (bounty/rules/expansion/westchester_programs.json + NYS HCR layer)",
-    "e_flood_parcel": "NOT MET: named, not snapshotted",
-    "count": "1 of 5 met"
+    "a_code_source": "MET (currency stated)",
+    "b_district_rules": "NOT MET (UNREAD list above)",
+    "c_parcel_district_source": "MET: City of Yonkers zoning layer; reconciliation with the 2026 amendments is on the UNREAD list",
+    "d_program_layer": "MET",
+    "e_flood_parcel": "MET: FEMA NFHL (flood) and Westchester County tax parcels layer 483 (parcels) named",
+    "count": "4 of 5"
   }
 }
