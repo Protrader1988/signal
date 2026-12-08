@@ -1,6 +1,6 @@
 {
   "stages": {
-    "legals_probe_error": "HTTP Error 503: Service Unavailable",
+    "legals_probe_error": "The read operation timed out",
     "legals_types": {
       "borough": true,
       "block": true,
@@ -10,16 +10,13 @@
       "HTTP Error 503: Service Unavailable"
     ],
     "legals_rows": 150000,
-    "parcels_matched": 297,
-    "doc_ids": 2317,
-    "master_rows": 1680,
-    "parties_errors": [
-      "HTTP Error 503: Service Unavailable"
-    ],
-    "grantee_rows": 53,
-    "owner_mailing_hits": 58,
-    "motivated": 130,
-    "free_and_clear": 128,
-    "with_tenure": 196
+    "parcels_matched": 232,
+    "doc_ids": 2167,
+    "master_rows": 2047,
+    "grantee_rows": 179,
+    "owner_mailing_hits": 202,
+    "motivated": 129,
+    "free_and_clear": 135,
+    "with_tenure": 202
   }
 }
