@@ -1,12 +1,6 @@
-Traceback (most recent call last):
-  File "/home/runner/work/signal/signal/bounty/engine/region_scan.py", line 359, in scan_fairfield
-    feats = page(CT, {"where": f"Town_Name='{town}' AND Land_Acres>=0.25",
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/signal/signal/bounty/engine/region_scan.py", line 49, in page
-    raise RuntimeError(d["error"])
-RuntimeError: {'code': 400, 'message': 'Cannot perform query. Invalid query parameters.', 'details': ['Unable to perform query. Please check your parameters.']}
 rail stops: 903
 regions: ['fairfield']
+Fairfield New Canaan: 5695 parcels >= 1/4 acre, 261 candidates
 Fairfield New Fairfield: 5284 parcels >= 1/4 acre, 171 candidates
 Fairfield Newtown: 10437 parcels >= 1/4 acre, 522 candidates
 Fairfield Norwalk: 10692 parcels >= 1/4 acre, 667 candidates
