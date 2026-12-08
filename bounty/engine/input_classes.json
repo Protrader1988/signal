@@ -1,0 +1,468 @@
+{
+  "_about": "Job 16 input provenance (Nikko standing rule, 2026-12-08). Every numeric input carries a source and a class: LOCAL OBSERVED (an actual NYC / NYS deal or observed local market data), PUBLISHED TERMS (an agency's published schedule, statute or term sheet), NIKKO CONVENTION (Nikko's own stated sizing or cost convention; changes only when he changes it), NATIONAL VERIFIED (a genuinely national quantity, verified current), MISSING (null: does not price). Unsourced, stale or survey-blended figures are pulled to MISSING, never estimated. bounty/engine/input_register.mjs reads this file plus the param files and fails the acceptance run on any numeric input with no register row.",
+  "classes": [
+    "LOCAL OBSERVED",
+    "PUBLISHED TERMS",
+    "NIKKO CONVENTION",
+    "NATIONAL VERIFIED",
+    "MISSING"
+  ],
+  "national_max_age_days": 400,
+  "overrides": [
+    {
+      "path": "subsidy_params.lihtc_equity.",
+      "class": "LOCAL OBSERVED",
+      "source": "Melrose Concourse, Bronx 9% LIHTC: $12,598,740 equity (Walker & Dunlop closed-deal notice) on $1,260,000 annual credits (HPD Credits Awarded, 2024 round)",
+      "date": "2025-12-02"
+    },
+    {
+      "path": "subsidy_params.hdc_nc.first_mortgage_rate.bronx_",
+      "class": "LOCAL OBSERVED",
+      "source": "HDC 2026 Series G/H official statement: sale rates on Sol on Park and 1920 Turnbull (Bronx)",
+      "date": "2026-06-11"
+    },
+    {
+      "path": "subsidy_params.hdc_nc.first_mortgage_rate.range_all_nyc",
+      "class": "LOCAL OBSERVED",
+      "source": "HDC 2026 Series G/H official statement, NYC deals",
+      "date": "2026-06-11"
+    },
+    {
+      "path": "subsidy_params.hdc_nc.first_mortgage_rate.observations",
+      "class": "LOCAL OBSERVED",
+      "source": "HDC 2026 Series G/H official statement, per-deal rates and terms",
+      "date": "2026-06-11"
+    },
+    {
+      "path": "subsidy_params.lihtc_4pct.credit_rate",
+      "class": "NATIONAL VERIFIED",
+      "source": "IRC §42(b)(3) fixed 4% floor (as amended; in force under P.L. 119-21)",
+      "date": "2026-12-07"
+    },
+    {
+      "path": "subsidy_params.lihtc_9pct.credit_rate",
+      "class": "NATIONAL VERIFIED",
+      "source": "IRC §42(b)(2) 9% floor",
+      "date": "2026-12-07"
+    },
+    {
+      "path": "subsidy_params.lihtc_4pct.bond_test_share_of_basis",
+      "class": "NATIONAL VERIFIED",
+      "source": "IRC §42(h)(4)(B) as amended by P.L. 119-21 (25% test, buildings placed in service after 2025)",
+      "date": "2026-12-07"
+    },
+    {
+      "path": "subsidy_params.lihtc_4pct.min_post_2025_bond_share",
+      "class": "NATIONAL VERIFIED",
+      "source": "P.L. 119-21 (5%+ of basis from post-2025 bonds)",
+      "date": "2026-12-07"
+    },
+    {
+      "path": "subsidy_params.nys_home.per_unit_cap",
+      "class": "NATIONAL VERIFIED",
+      "source": "HUD HOME maximum per-unit subsidy, 2025 limits (FR 2026-06926, published 2026-04-10; single national schedule)",
+      "date": "2026-04-10"
+    },
+    {
+      "path": "subsidy_params.fha221d4.",
+      "class": "NATIONAL VERIFIED",
+      "source": "HUD MAP Guide 221(d)(4) terms (national program) and HUD MIP notice",
+      "date": "2026-12-07"
+    },
+    {
+      "path": "subsidy_params.inventory[34].",
+      "class": "NATIONAL VERIFIED",
+      "source": "HUD MAP Guide 221(d)(4) terms (national program)",
+      "date": "2026-12-07"
+    },
+    {
+      "path": "subsidy_params.hdc_nc.audit_2026_12_07.bond_test_share",
+      "class": "NATIONAL VERIFIED",
+      "source": "IRC §42(h)(4)(B) as amended by P.L. 119-21",
+      "date": "2026-12-07"
+    },
+    {
+      "path": "subsidy_params.qap_2026.bond_test",
+      "class": "NATIONAL VERIFIED",
+      "source": "IRC §42(h)(4)(B) as amended by P.L. 119-21; restated in HPD QAP Feb 23, 2026",
+      "date": "2026-02-23"
+    },
+    {
+      "path": "brief_config.screen_line_psf",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko: $120/BSF screen",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.screen_line_with_approvals_psf",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko: $125/BSF with approvals",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.build_floor_psf",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko: $200/SF build floor",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.working_recycle_breakeven_psf",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko offer ladder (walk at $200)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.strong_recycle_breakeven_psf",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko offer ladder (settle at $225)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.ladder_psf",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko offer ladder, signed off 2026-12-06",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.hard_cost_run_psf",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko build-cost runs ($200 / $225)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.refi.",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko bank rule: lesser of 70% of stacked value and the 1.20x DSCR perm at 6.75% / 30 yr (Muse 2026-12-06, approved by Nikko)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.exit_cap",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko convention from the Bronx record (6.25% cap)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.opex_per_unit",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko convention from the Bronx record ($6,500/unit)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.taxes_per_unit_base",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko convention from the Bronx record ($2,400/unit unabated)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.taxes_per_unit_stacked",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko convention ($500/unit under 485-x, Muse Dec 4 conventions)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.vacancy",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko convention (5% on all income; reproduces the Dec 4 benchmarks)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.soft_pct_of_hard",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko cost convention (soft 8% of hard)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.carry_pct_of_hard",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko cost convention (carry 0.5% of hard)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.closing_pct_of_price",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko cost convention (closing 3% of price)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.route2.",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko Route 2 test (equity <= 30% of uses, >= 3% cash-on-cash, $5,000 steps)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.cash_terms_max_price",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko: cash terms at or under $2,000,000",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.lanes.",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko lane rules, signed off 2026-12-06",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.stacked.affordable_share",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko stacked case (25% of units at the affordable rent)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.stacked.affordable_rent_calibration",
+      "class": "NIKKO CONVENTION",
+      "source": "calibration only ($1,600; never feeds a brief)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "brief_config.stacked.rubs_per_unit_year",
+      "class": "NIKKO CONVENTION",
+      "source": "Muse Dec 6 stacked-case convention (RUBS $600/unit/yr)",
+      "date": "2026-12-06",
+      "confirm": "Nikko to confirm this is his convention (not a market claim)"
+    },
+    {
+      "path": "brief_config.stacked.cityfheps_bump_month",
+      "class": "NIKKO CONVENTION",
+      "source": "Muse Dec 6 stacked-case convention (CityFHEPS +$300/month)",
+      "date": "2026-12-06",
+      "confirm": "Nikko to confirm; briefs run with cityfheps_bump false"
+    },
+    {
+      "path": "brief_config.stacked.cityfheps_share",
+      "class": "NIKKO CONVENTION",
+      "source": "Muse Dec 6 stacked-case convention (20% of units)",
+      "date": "2026-12-06",
+      "confirm": "Nikko to confirm; briefs run with cityfheps_bump false"
+    },
+    {
+      "path": "brief_config.construction_loan.",
+      "class": "NIKKO CONVENTION",
+      "source": "Muse Dec 4 construction-loan planning convention (8.75% + 1.25% origination, 70% LTV of base value, 85% LTC, 14 months, 55% average draw)",
+      "date": "2026-12-04",
+      "confirm": "Nikko to confirm as his convention; otherwise it is a market band with no local actual and pulls to MISSING, which stops every proforma"
+    },
+    {
+      "path": "brief_config.brief_rent_case.default_mix",
+      "class": "NIKKO CONVENTION",
+      "source": "brief default bedroom mix (used where deal_inputs.csv names none)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "cost_params.stress.",
+      "class": "NIKKO CONVENTION",
+      "source": "Job 10 Part 3 stress convention (perm +100 bp, exit cap +50 bp)",
+      "date": "2026-12-06"
+    },
+    {
+      "path": "cost_params.parking_sf_per_space.value",
+      "class": "NIKKO CONVENTION",
+      "source": "engine planning area per parking space (300 SF incl. aisle); reports parking fit, never prices",
+      "date": "2026-12-06",
+      "confirm": "Nikko to confirm (planning convention, not a code figure)"
+    },
+    {
+      "path": "subsidy_params.dated_sheets.ella_hpd.",
+      "class": "PUBLISHED TERMS",
+      "source": "HPD ELLA term sheet, updated 3.10.2020 (superseded by NCF July 2025; confirm availability)",
+      "date": "2020-03-10",
+      "confirm": "stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs"
+    },
+    {
+      "path": "subsidy_params.dated_sheets.mix_match_hpd.",
+      "class": "PUBLISHED TERMS",
+      "source": "HPD Mix & Match term sheet, updated 3.10.2020 (superseded by NCF July 2025; confirm availability)",
+      "date": "2020-03-10",
+      "confirm": "stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs"
+    },
+    {
+      "path": "subsidy_params.dated_sheets.ncp_hpd.",
+      "class": "PUBLISHED TERMS",
+      "source": "HPD NCP term sheet, updated 06/21/2016 (not on HPD's current term-sheet list; confirm availability)",
+      "date": "2016-06-21",
+      "confirm": "stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs"
+    },
+    {
+      "path": "subsidy_params.ncp_size_check.",
+      "class": "PUBLISHED TERMS",
+      "source": "HPD NCP term sheet, updated 06/21/2016 (reference only)",
+      "date": "2016-06-21",
+      "confirm": "stale sheet, reference only (no verdict prices on it): Muse to rule whether the latest-published-sheet rule (keep, dated, confirm availability) or the Job 16 stale rule (pull to MISSING) governs"
+    }
+  ],
+  "literals": [
+    {
+      "id": "unit_divisor_680",
+      "file": "bounty/engine/brief.mjs",
+      "value": 680,
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko: units = buildable SF / 680 (qualifying affordable / standard tier unit basis)",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "unit_divisor_795",
+      "file": "bounty/engine/brief.mjs, finder.mjs",
+      "value": 795,
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko: finder unit count at 795 SF/unit",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "dscr_115_tax_credit_routes",
+      "file": "bounty/engine/subsidy.mjs (nineRun, fourRun, sheetRun)",
+      "value": 1.15,
+      "class": "PUBLISHED TERMS",
+      "source": "HPD NCF term sheet July 1, 2025 (1.15x on all financing); HDC NC term sheet",
+      "date": "2025-07-01"
+    },
+    {
+      "id": "tax_credit_income_mix_20_50_80_60",
+      "file": "bounty/engine/subsidy.mjs (nineRun, fourRun)",
+      "value": "20% at 50% AMI / 80% at 60% AMI",
+      "class": "NIKKO CONVENTION",
+      "source": "scenario income mix built on the IRC §142(d) 20/50 and 40/60 set-asides (modeling choice, not a program requirement)",
+      "date": "2026-12-06",
+      "confirm": "Nikko to confirm the scenario mix"
+    },
+    {
+      "id": "basis_boost_130",
+      "file": "bounty/engine/subsidy.mjs (BB)",
+      "value": 1.3,
+      "class": "NATIONAL VERIFIED",
+      "source": "IRC §42(d)(5)(B) (QCT / DDA 130% basis boost); HUD 2026 QCT / DDA designations",
+      "date": "2026-01-01"
+    },
+    {
+      "id": "credit_period_10",
+      "file": "bounty/engine/subsidy.mjs",
+      "value": 10,
+      "class": "NATIONAL VERIFIED",
+      "source": "IRC §42(f)(1) ten-year credit period",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "offer_open_85",
+      "file": "bounty/engine/brief.mjs (offer ladder)",
+      "value": 0.85,
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko offer ladder: open = 85% of settle",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "finder_assemblage_7500",
+      "file": "bounty/engine/finder.mjs",
+      "value": 7500,
+      "class": "NIKKO CONVENTION",
+      "source": "finder screen: assemblages of 7,500 SF+ (screen criterion; never prices)",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "finder_band_10_150",
+      "file": "bounty/engine/finder.mjs",
+      "value": "10-150 units",
+      "class": "NIKKO CONVENTION",
+      "source": "finder ranking band (the scale BOUNTY buys; never prices)",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "finder_soft_site_1970_30pct",
+      "file": "bounty/engine/finder.mjs",
+      "value": "pre-1970 low-rise, <= 30% coverage",
+      "class": "NIKKO CONVENTION",
+      "source": "finder soft-site screen (never prices)",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "hhf_07_06",
+      "file": "bounty/engine/subsidy.mjs",
+      "value": "0.7 / 0.6",
+      "class": "PUBLISHED TERMS",
+      "source": "HPD AMI household factor election (2025 AMI at 0.7 until the 2027 AMI is adopted; 2026 at 0.6)",
+      "date": "2026-12-07"
+    }
+  ],
+  "tables": [
+    {
+      "file": "bounty/inbox/rent_schedule.csv",
+      "class": "PUBLISHED TERMS",
+      "needs": [
+        "source",
+        "effective_date"
+      ],
+      "note": "HPD / HCR / NYCHA published rent and payment-standard schedules"
+    },
+    {
+      "file": "bounty/inbox/market_rents.csv",
+      "class": "LOCAL OBSERVED",
+      "needs": [
+        "source",
+        "pull_date"
+      ],
+      "note": "observed, dated median asking rents by ZIP (market check)"
+    },
+    {
+      "file": "bounty/inbox/comps.csv",
+      "class": "LOCAL OBSERVED",
+      "needs": [
+        "source",
+        "date"
+      ],
+      "note": "recorded land sales"
+    },
+    {
+      "file": "bounty/inbox/price_updates.csv",
+      "class": "LOCAL OBSERVED",
+      "needs": [
+        "source",
+        "date"
+      ],
+      "note": "broker-confirmed price basis"
+    },
+    {
+      "file": "bounty/inbox/deal_inputs.csv",
+      "class": "LOCAL OBSERVED",
+      "needs": [
+        "source"
+      ],
+      "note": "per-deal units, mix and price from the listing or broker"
+    }
+  ],
+  "legacy_screens": {
+    "files": [
+      "bounty/engine/underwrite.py (ASSUMPTIONS, used by nyc_scan.py -> bounty/data/nyc_deals.json)",
+      "bounty/engine/feasibility.py (-> bounty/data/feasibility.json, site/bounty.html feasibility memos)"
+    ],
+    "status": "UNSOURCED: screening estimates (hard cost $350 / $290 psf, blended market rents, LIHTC equity at 30% of TDC, $185,000/unit city subsidy, 5.4% bond rate, 6.25% yield-on-cost gate and others) with no row-level source. They do not feed briefs, verdicts or letters, but they publish numbers on the older terminal. Pulling them disables those two outputs: held for Nikko's go."
+  },
+  "pulled": [
+    {
+      "input": "lihtc_equity.price_9pct",
+      "before": "0.81 (NATIONAL, Novogradac Sept 2026)",
+      "after": "0.9999 NYC OBSERVED (Melrose Concourse, Bronx 9%, closed Dec 2025)",
+      "effect": "9% scenario capacity up 11.6%-16.0%; 9% break-evens up $20.86-$65.42/SF; no verdict moves"
+    },
+    {
+      "input": "lihtc_equity.price_4pct",
+      "before": "0.82 (NATIONAL, Novogradac Sept 2026)",
+      "after": "MISSING (no NYC 4% closing documents both equity and credits)",
+      "effect": "4% LIHTC + HDC scenario and the NCF 4% routes (120+ units) print 'does not price'; four_be, four_beats_best, ncf_ella_be / ncf_mixed_be on 4% routes blank; no verdict moves"
+    },
+    {
+      "input": "subsidy_params hdc_nc / lihtc_9pct credit_equity_price_per_dollar copies",
+      "before": "0.82 / 0.81 duplicates",
+      "after": "pointer to lihtc_equity",
+      "effect": "none (unused duplicates)"
+    },
+    {
+      "input": "fha_rate_indication.third_party_median_endorsed_rate and lender_indication",
+      "before": "5.68% third-party median; ~125-175 bp over the 10-yr Treasury (printed on every subsidy brief)",
+      "after": "MISSING: insured note rate (set at rate lock)",
+      "effect": "brief text only; the FHA break-even note rates still print; no verdict moves"
+    },
+    {
+      "input": "ahp.window_days_approx",
+      "before": "45 (approximate)",
+      "after": "null; the published dates govern",
+      "effect": "none (unused)"
+    }
+  ]
+}

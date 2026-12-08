@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-08T18:09:14Z · finished 2026-12-08T18:09:42Z · code 34ca831
+Started 2026-12-08T18:29:09Z · finished 2026-12-08T18:29:46Z · code 3287de3 + uncommitted engine changes
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -12,13 +12,13 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json 942c5a7e8877
+- bounty/engine/subsidy_params.json 45684199c019
 - bounty/snapshot/manifest.json b45b8e567945
 
 Briefs coverage (finder, 11,971 candidate lot sets): 15 of 15 screen-passing lot sets with a real price carry a live brief. 8,589 lot sets pass on the DOF proxy: 82 carry a live brief + 8,507 an off-market brief = 8,589 (0 without). The off-market index holds 8,507 rows (0 not in the current finder).
 Brief count reconciliation: 104 brief files = 104 briefs.csv rows = 100 with a verdict (57 PURSUE, 34 HOLD, 9 PASS) + 4 without (KILLED, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 103 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 18:09 UTC
+Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 18:29 UTC
 
 ```
 == brief_test.mjs
@@ -50,7 +50,7 @@ PASS  0. params lihtc_4pct carries a source  — IRC §42(b)(3) (4% floor, Conso
 PASS  0. params lihtc_9pct carries a source  — IRC §42(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS
 PASS  0. params pbv carries a source  — HPD PBV RFP page https://www.nyc.gov/site/hpd/services-and-information
 PASS  0. params fha221d4 carries a source  — HUD Mortgagee Letter 2026-01 (hud.gov hudclips 2026-01hsgml.pdf); HUD 
-PASS  0. params lihtc_equity carries a source  — Novogradac (published survey): https://novogradac-media.novogradac.div
+PASS  0. params lihtc_equity carries a source  — NYC observed: Walker & Dunlop closed-deal notice Dec 2, 2025 (Melrose 
 PASS  0. params hcr_9pct_2026 carries a source  — HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12
 PASS  0. params htf carries a source  — HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12
 PASS  0. params cif carries a source  — HCR: https://hcr.ny.gov/hcr-rural-and-urban-community-investment-fund-
@@ -119,11 +119,11 @@ PASS  3. 1074 UNIVERSITY AVENUE: inventory block prints FHA 221(d)(4) deciding n
 PASS  3. 1074 UNIVERSITY AVENUE: best priced stack unchanged by Job 11 (no new program prices): 485-x only  — 485-x only (standard tier)
 PASS  4. 2411 POPLAR STREET: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 8.86%, on trapped cash at <= never
 PASS  4. 2411 POPLAR STREET: best priced stack unchanged by Job 11 (no new program prices): MIH Option 2 + 485-x  — MIH Option 2 + 485-x (MIH tier)
-PASS  5. LIHTC equity sourced and labeled NATIONAL (9% $0.81 / 4% $0.82)
+PASS  5. LIHTC equity is NYC observed or MISSING (Job 16): 9% at the low end of the documented NYC 9% closings, 4% MISSING, national averages removed
 PASS  5. HDC NC second mortgage $65,000/unit capped at $20,000,000/project (visible on the coverage table)
 PASS  5. HTF $140,000/unit, $10.5M/project; CIF $150,000/unit, $2M; HAF $15M / $30M / 80% LTC / 3% / 50+ units; AHP member agreement Jan 8, 2027
 PASS  5. NCF Table 2 settled by the audit; 2027 HCR dates, FHA note rate, HDC construction rate stay MISSING; HDC perm rate carries its sale vintage
-PASS  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate  — 100 lines
+PASS  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate; with the 4% equity price MISSING (Job 16) every 4% scenario line says it does not price and names the blocker  — 0 priced lines
 PASS  5d. every NCF route line names its Table 2 column and prints the other cell as NOT PUBLISHED  — 200 lines
 PASS  5e. no brief prints the unpublished NYSERDA per-unit figures; PBV is out of every proforma
 PASS  5f. NCF Table 2 per the audit: ELLA 100% $160,000 (4%/>=120) / $380,000 (9%/<120); Mixed Income $205,000 / $420,000
@@ -131,7 +131,7 @@ PASS  5g. HDC NC per the audit: 80% LTV, 1.50% COI, 50 bp first-year MIP, $1,000
 PASS  5h. QAP Feb 23, 2026: 25% bond test; basis caps $300,000 (9%), $525,000 / $675,000 (4% without / with prevailing wage)
 PASS  5i. SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP flagged unusable
 PASS  5j. gaps register worked: all 129 rows carry a status (CLOSED, RECORDED or MISSING with its reason)  — 129 rows
-PASS  5k. every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without  — 400 fee lines / 400 routes
+PASS  5k. every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without  — 216 fee lines / 216 routes
 PASS  5l. every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks  — 100 briefs with a subsidy block (KILLED briefs carry none)
 PASS  R1. readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label  — 200 lines
 PASS  R1b. readiness 1: University NCP line states the 30-vs-45 cap conflict at 36 affordable-tier units (25 standard-tier), unresolved  — -   NCP (terms per HPD's published sheet dated 06/21/2016; not on the agency's current index: confirm availability befor
@@ -145,15 +145,15 @@ PASS  J4. Job 12 4: every subsidy brief prints its QCT / DDA status (HUD 2026) o
 PASS  J1b. Job 12 1b: no brief says the DEC / BCP read is not done; the routes section's BCP line matches the DEC read in block 9
 PASS  5b. HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage
 PASS  6. 1720 BOONE AVENUE: HAF prices on 50+ unit stacks  — HAF best 224.59 vs bank 217.16
-PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $5607388 vs capacity $28009626
+PASS  6. 1720 BOONE AVENUE: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $5607388 vs capacity $32114660
 PASS  6. 860 EAST 147 STREET + : HAF prices on 50+ unit stacks  — HAF best 215.83 vs bank 208.19
-PASS  6. 860 EAST 147 STREET + : 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $7000813 vs capacity $30018555
+PASS  6. 860 EAST 147 STREET + : 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $7000813 vs capacity $34594572
 PASS  6. 1074 UNIVERSITY AVENUE: HAF does not reach 50 units
-PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $926161 vs capacity $11498388
+PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $926161 vs capacity $13012521
 PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
-PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $363761 vs capacity $4476447
+PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $363761 vs capacity $5066414
 PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 251.37 vs bank 243.45
-PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $3855862 vs capacity $33180000
+PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $3855862 vs capacity $38497200
 JOB 11 ACCEPTANCE PASS
 == job13_test.mjs
 PASS  C1. verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and screen PASS; HOLD below floor: break-even < $200)
@@ -168,7 +168,7 @@ PASS  C9. off-market index: every row has a verdict, and open <= settle <= walk 
 PASS  C10. committed off-market briefs price on our off-market ceiling (or a letter / ask on record), print data-as-of, never the DOF proxy
 == job14_test.mjs
 PASS  K1. NCF Table 2 confirmed in the text layer (caveat closed); 4% column >= 120 units, 9% column < 120
-PASS  K2. every NCF route line prints the sponsor-equity field (0.25% of TDC per point over 60% AMI; land discount up to 50%) — 200 lines
+PASS  K2. every NCF route line prints the sponsor-equity field (0.25% of TDC per point over 60% AMI; land discount up to 50%) — 116 lines
 PASS  K3. every NCF route line prints HPD's acquisition rule (lesser of price and appraisal, no rezoning uplift) with appraisal MISSING
 PASS  K4. HDC second caps print where the HDC second prices ($65,000/unit, $20M, 1% paid in perm)
 PASS  K5. NCF paid fee schedule tiered ($50K to 100 units, $20K to 250, $10K beyond); deferred fee capped at 15 years of net cash flow
@@ -229,6 +229,9 @@ PASS  4. 458 Southern 42,120 SF std (±0.5%)  — 42189
 PASS  6. E 180th lots found in snapshot  — 2030960009, 2030960008, 2030960006
 PASS  6. E 180th assemblage 31,358 SF std  — 31358 · 2030960009 10453, 2030960008 10453, 2030960006 10453 · East 180 Street: 80 ft mapped (DCM snapshot)
 JOB 1 ACCEPTANCE PASS: manifest complete; Phase 1 values reproduced from the snapshot with the network off
+== input_register.mjs (Job 16)
+PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 368 inputs, 0 violations
+REGISTER: 21 LOCAL OBSERVED · 270 PUBLISHED TERMS · 52 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
 == letter_gate_test.py
 PASS  planted post-letter deed caught (2301 Grand Concourse)  — new deed 2026-06-10 (doc 2026060800646001) GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC; new DOB filing 2026-09-02: DOB NOW Construction Fence X0144
 PASS  unchanged letter returns GO (742 E 214th)

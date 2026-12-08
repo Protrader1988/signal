@@ -133,10 +133,10 @@
    "deferred_fee": "from cash flow, no more than 15 years of net cash flow",
    "source": "HPD NCF Term Sheet July 1, 2025"
   },
-  "credit_equity_price_per_dollar": 0.82,
+  "credit_equity_price_per_dollar": "see lihtc_equity (Job 16)",
   "bond_rate": "see hdc_nc.first_mortgage_rate (HDC 2026 Series G/H, OS June 11, 2026)",
   "eligible_basis_boost_qct_dda": null,
-  "missing_note": "Prices on the HDC June 11, 2026 sale terms (vintage) and the NATIONAL $0.82 equity; QCT/DDA boost not pulled; HPD NCF Table 2 subsidy excluded pending the PDF column check; construction-period rate MISSING (planning band used)"
+  "missing_note": "HDC June 11, 2026 sale terms (vintage); 4% equity price MISSING (Job 16: national $0.82 removed, no NYC 4% closing documents equity and credits); QCT/DDA boost not pulled; HPD NCF Table 2 subsidy excluded pending the PDF column check; construction-period rate MISSING (planning band used)"
  },
  "lihtc_9pct": {
   "source": "IRC §42(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS HCR Multifamily Finance 9% LIHTC RFP (hcr.ny.gov/multifamily, read 2026-12-07: applications twice annually; TA session required within 12 months of the due date per governor.ny.gov)",
@@ -154,7 +154,7 @@
    "site_control_by": null,
    "note": "2027 round dates not found in any official source pulled 2026-12-07: the 9% gate reads MISSING"
   },
-  "credit_equity_price_per_dollar": 0.81
+  "credit_equity_price_per_dollar": "see lihtc_equity (Job 16)"
  },
  "pbv": {
   "source": "HPD PBV RFP page https://www.nyc.gov/site/hpd/services-and-information/project-based-vouchers-rfp.page; 24 CFR 983.56; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
@@ -306,7 +306,7 @@
    "source": "IRC §42; P.L. 119-21",
    "read": "2026-12-07",
    "params": {},
-   "reason": "priced on HDC 2026 Series G/H sale rates (OS June 11, 2026), HDC NC sheet terms incl. 80% LTV, 1.50% COI, 50 bp MIP, reserves; 25% bond test and $525,000 / $675,000 basis caps (QAP Feb 23, 2026)",
+   "reason": "does not price: 4% LIHTC equity price MISSING (no NYC 4% closing documents both equity and credits; national averages removed under the Job 16 rule); HDC 2026 Series G/H terms, 80% LTV, COI, MIP, reserves, 25% bond test and the $525,000 / $675,000 basis caps stay sourced",
    "applies": {},
    "borrower_gate": "for-profit and nonprofit both eligible; HPD sponsor review / adverse-findings threshold (QAP §VIII.A.9); application fee $3,000 for-profit / $2,000 nonprofit"
   },
@@ -316,12 +316,12 @@
    "name": "9% LIHTC (HCR / HPD rounds)",
    "status": "PRICED",
    "lane": "B2 / MICHAEL",
-   "source": "Novogradac (published survey): https://novogradac-media.novogradac.diviocloud.net/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv); HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-   "read": "2026-12-06",
+   "source": "NYC observed: Walker & Dunlop closed-deal notice Dec 2, 2025 + HPD Credits Awarded (2024 round); HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06)",
+   "read": "2026-12-08",
    "params": {
     "hcr_slihc_per_unit_nyc": 31500
    },
-   "reason": "priced as a calendar-gated SCENARIO only (if awarded): equity at the NATIONAL $0.81 (Novogradac Sept 2026); HCR NYC caps $35,000/unit and $2.8M/project annual; 2027 round dates MISSING, so never an assumed award",
+   "reason": "priced as a calendar-gated SCENARIO only (if awarded): equity at $0.9999 NYC OBSERVED (Melrose Concourse, Bronx: $12,598,740 equity on $1,260,000 annual HPD credits, closed Dec 2025); HCR NYC caps $35,000/unit and $2.8M/project annual; 2027 round dates MISSING, so never an assumed award",
    "applies": {},
    "borrower_gate": "for-profit and nonprofit both eligible; competitive; experience scored, no numeric track-record gate published"
   },
@@ -682,7 +682,7 @@
     "amort_years": 40,
     "note_rate": null
    },
-   "reason": "the insured note rate is a market rate set at rate lock: MISSING; each brief prints the note rate at which 221(d)(4) would beat the bank route; lender indication ~125-175 bp over the 10-year Treasury and a 5.68% third-party median endorsed rate are recorded as indications only",
+   "reason": "the insured note rate is a market rate set at rate lock: MISSING; each brief prints the note rate at which 221(d)(4) would beat the bank route; lender and third-party indications pulled under the Job 16 rule (no local actual)",
    "applies": {}
   },
   {
@@ -923,19 +923,39 @@
   "read": "2026-12-07"
  },
  "lihtc_equity": {
-  "price_9pct": 0.81,
-  "price_4pct": 0.82,
-  "granularity": "NATIONAL average (Novogradac survey, Sept 2026); NYC / NY-specific pricing is published on request only, not publicly",
-  "cross_check": "CohnReznick Housing Tax Credit Monitor median net equity $0.827 (Aug-Sep 2026)",
-  "source": "Novogradac (published survey): https://novogradac-media.novogradac.diviocloud.net/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-  "read": "2026-12-06",
-  "nyc_specific": null,
-  "nyc_note": "No NYC- or NY-specific equity price is published in readable form: Novogradac's state medians are an image without values; CohnReznick's TCA monitor (Dec 2026) reports a national median net price of $0.827. The national $0.81 / $0.82 stays, labeled NATIONAL.",
-  "nyc_attempts": [
-   "2026-12-07: Novogradac state medians (image, no readable values); CohnReznick TCA monitor Dec 2026 (national median $0.827)",
-   "2026-12-08: HDC board memo May 28, 2026 lists each NYC deal's expected syndicator / investor (Hudson Housing, Boston Financial, Richman; Capital One, JPMorgan Chase, Goldman Sachs, Freddie Mac, TD Bank) but no equity amount or price"
+  "price_9pct": 0.9999,
+  "price_4pct": null,
+  "class_9pct": "LOCAL OBSERVED",
+  "class_4pct": "MISSING",
+  "rule": "Job 16 (Nikko standing rule 2026-12-08): NYC-observed deal prices only; the Novogradac / CohnReznick national averages ($0.81 / $0.82 / $0.827) are removed and never price",
+  "source": "NYC observed: Walker & Dunlop closed-deal notice Dec 2, 2025 (Melrose Concourse, $12,598,740 LIHTC equity) + HPD Credits Awarded, 2024 round ($1,260,000 annual credits reserved)",
+  "observations_9pct": [
+   {
+    "deal": "Melrose Concourse (404 Claremont Pkwy, 1169 Washington Ave, 12 Gouverneur Pl, Bronx; 72 units, 60 LIHTC; Settlement Housing Fund / Beechwood)",
+    "equity": 12598740,
+    "equity_source": "Walker & Dunlop closed-deal notice, Dec 2, 2025 (walkerdunlop.com/closed-deals/melrose-concourse): 'arranged $12,598,740 in LIHTC equity' for a 9% LIHTC development",
+    "annual_credit": 1260000,
+    "credit_source": "HPD, Credits Awarded by HPD (2024 round, credit year 2025): Beech Set Melrose Owner LLC, Melrose Concourse, $1,260,000 reserved (nyc.gov/assets/hpd/downloads/pdfs/services/2024-credits-awarded-by-hpd.pdf)",
+    "price_per_credit_dollar": 0.9999,
+    "caveat": "price implied from HPD's reserved annual credit; the credit amount certified at placed-in-service can differ; equity is as arranged at closing (Dec 2025)"
+   }
   ],
-  "nyc_closes_by": "a written price indication from one of the syndicators HDC's memo names (Hudson Housing Capital, Boston Financial, Richman Housing) for a Bronx 4% deal"
+  "observed_range_9pct": [
+   0.9999,
+   0.9999
+  ],
+  "observation_count_9pct": 1,
+  "setting_9pct": "conservative end of the observed range; one documented NYC 9% closing, so the range is that deal",
+  "missing_4pct": "No NYC 4% closing found that discloses both the equity amount and the credit amount: HDC board memos (Mar 20 and May 28, 2026) name syndicators and investors but no equity or credits; the Series G/H and 2026 J official statements and the Nostrand PACT POS publish no LIHTC equity; HCR / HPD press releases give equity without the credit amount. 4% scenarios print MISSING until one is documented.",
+  "removed": {
+   "price_9pct_national": "$0.81 (removed 2026-12-08, never prices)",
+   "price_4pct_national": "$0.82 (removed 2026-12-08, never prices)",
+   "source": "Novogradac survey Sept 2026 (pulled 2026-12-06); CohnReznick TCA monitor $0.827",
+   "removed_on": "2026-12-08",
+   "why": "national survey average; a local actual exists for 9% and none is allowed to stand in for 4%"
+  },
+  "read": "2026-12-08",
+  "closes_4pct_by": "an NYC 4% deal with both figures documented (an HDC / HFA OS describing equity and credits, an HCR release naming both, or a closing notice plus an HPD / HCR credit figure)"
  },
  "hcr_9pct_2026": {
   "source": "HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
@@ -1009,14 +1029,15 @@
   "source": "FHLBNY: https://www.fhlbny.com/community/housing-programs/ahp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
   "round_opens": "2027-02-08",
   "member_participation_agreement_due": "2027-01-08",
-  "window_days_approx": 45,
+  "window_days_approx": null,
   "per_targeted_unit_max": 80000,
   "per_project_max": 2500000,
   "rental_test": {
    "share_units_at_or_below_50_ami": 0.2
   },
   "awards": "anticipated Q3 2027",
-  "note": "competitive: scenario only, never an assumed award"
+  "note": "competitive: scenario only, never an assumed award",
+  "window_days_note": "Job 16: the approximate 45-day window was pulled (an approximation, not a published term); the published dates (round opens 2027-02-08, member agreement due 2027-01-08) govern"
  },
  "hdc_nc": {
   "source": "HDC: https://home4.nyc.gov/assets/hpd/downloads/pdfs/services/hdc-nc-term-sheet.pdf (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
@@ -1123,9 +1144,9 @@
  },
  "fha_rate_indication": {
   "source": "HUD / FHA (lender-quoted): https://hudmultifamily.loan/ (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-  "lender_indication": "~125-175 bp over the 10-year Treasury (Willowbrook Capital)",
-  "third_party_median_endorsed_rate": 0.0568,
-  "label": "lender / third-party indication only: never an official figure; engine prints the FHA break-even rate instead"
+  "lender_indication": null,
+  "third_party_median_endorsed_rate": null,
+  "label": "Job 16: lender and third-party indications pulled (national survey-grade, no local actual): the FHA note rate is MISSING until rate lock; the engine prints the break-even note rate only"
  },
  "ncf": {
   "source": "HPD: https://www.nyc.gov/site/hpd/services-and-information/term-sheets.page (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
