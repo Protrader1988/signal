@@ -183,9 +183,11 @@
     },
     "b_south_broadway": "South Broadway District (SB), \u00a7 43-47, Core subdistrict: carried in as verified per Muse (2026-12-08); the verified citation text is not yet in this repo and is to be attached",
     "c_zoning_map": {
-      "met": "PARTIAL",
-      "detail": "Downtown: Map D: Districts (43 Attachment 16, amended through 1-27-2026 by Ord. No. 1-2026) and Map E: South Broadway District are published in the code. Citywide: the adopted Zoning Map (\u00a7 43-12) is not posted; the City's own FAQ says zoning maps are sold in the City Clerk's office (yonkersny.gov/faq.aspx?qid=101). The professional source for every district outside downtown is that purchased official map, digitized against the county tax parcels with split-lot parcels flagged.",
-      "action": "Nikko: buy the official Zoning Map from the Yonkers City Clerk (and ask whether a digital/GIS version exists)"
+      "met": "PENDING",
+      "detail": "Per-parcel district source: the City of Yonkers property record system (Image Mate Online, imo.yonkersny.gov, City with SDG; its public access now opens the City's Beacon site, beacon.schneidercorp.com app=CityOfYonkersNY, last data upload 12/7/2026). Muse verified its zoning field on 197 S Broadway on Dec 7, 2026 ('SB', data upload Dec 4, 2026). Spot-check against the code's own district maps where they exist (Map D downtown through Ord. 1-2026; Map E South Broadway). A parcel whose city zoning field is missing or conflicts is flagged, not the town blocked.",
+      "access_gate": "Beacon requires accepting the City's Terms and Conditions and Schneider's Global Terms of Service before any lookup; Nikko's approval needed, and the terms decide whether lookups may be automated or must be per-parcel on candidate sites only",
+      "file_form": "If a map document or GIS layer is needed as a file: FOIL request to the Yonkers City Clerk, logged; never a paid map",
+      "rule": "Public records get public routes: exhaust them, FOIL included, before any paid source is proposed (Nikko, 2026-12-08)"
     },
     "d_program_layer": {
       "met": true,
