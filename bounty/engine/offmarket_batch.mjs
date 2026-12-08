@@ -23,7 +23,8 @@ const parse = (t) => { const rows = []; let row = [], f = "", q = false;
 
 const cand = parse(fs.readFileSync(path.join(ROOT, "data", "finder_candidates.csv"), "utf8"));
 const live = new Set(fs.readdirSync(path.join(ROOT, "data", "briefs")).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3).replace(/_/g, "+")));
-const pick = cand.filter((r) => r.price_basis === "DOF market value (proxy)" && r.price_per_bsf !== "" && +r.price_per_bsf <= 120 && !live.has(r.bbls))
+const seen = new Set();
+const pick = cand.filter((r) => !seen.has(r.bbls) && seen.add(r.bbls)).filter((r) => r.price_basis === "DOF market value (proxy)" && r.price_per_bsf !== "" && +r.price_per_bsf <= 120 && !live.has(r.bbls))
   .sort((a, b) => +a.rank - +b.rank)
   .slice(0, LIMIT);
 
@@ -33,11 +34,14 @@ const allDir = process.env.OFFMARKET_ALL_DIR || null;
 const sec = (md, n) => md.split(/\n## /).find((s) => s.startsWith(`${n}.`)) || "";
 const esc = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 const cols = ["om_rank", "finder_rank", "key", "address", "district", "units_680", "price_basis", "verdict", "our_ceiling", "open", "settle", "walk", "terms", "recycle_breakeven_psf", "room_over_floor_psf", "best_stack", "best_stack_be", "lane", "blockers", "brief"];
-const t0 = Date.now(); let errs = 0; const done = [];
+const t0 = Date.now(); let errs = 0; const done = [], promote = [];
 // 1. brief every selected row (md kept only where it will be written)
 const tmp = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || "/tmp", "om-"));
 for (const r of pick) {
   let b; try { b = brief(r.bbls.split("+")); } catch (e) { errs++; console.log(`ERROR ${r.bbls}: ${e.message}`); continue; }
+  // a lot whose brief finds a real price (our letter, a listing ask, a broker figure) is not off-market: it is promoted to the live
+  // brief set (full_run reads promote.txt), so it carries one brief, priced on the real figure
+  if (!/Basis used for the economics: off-market ceiling/.test(b.md)) { promote.push(b.key); continue; }
   const fname = `${b.key.replace(/\+/g, "_")}.md`; fs.writeFileSync(path.join(tmp, fname), b.md);
   const v = /^- (PURSUE|HOLD|PASS|NO RECOMMENDATION):/m.exec(sec(b.md, 10))?.[1] || b.row.recommendation || b.row.state || "";
   const best = Math.max(+(b.row.recycle_breakeven_psf || -1e9), +(b.row.subsidy_best_be || -1e9));
@@ -60,13 +64,14 @@ for (const [i, d] of done.entries()) {
 }
 fs.rmSync(tmp, { recursive: true, force: true });
 const n = done.length;
+fs.writeFileSync(path.join(ROOT, "data", "offmarket", "promote.txt"), promote.join("\n") + (promote.length ? "\n" : ""));
 fs.writeFileSync(path.join(ROOT, "data", "offmarket", "index.csv"), lines.join("\n") + "\n");
 fs.writeFileSync(path.join(ROOT, "data", "offmarket", "README.md"), [
   "# Off-market decision briefs", "", DATA_AS_OF, "",
-  `Generated ${new Date().toISOString().slice(0, 10)}. ${n} briefs for finder candidates whose only price is the DOF market-value proxy and that pass the $120/BSF screen on it, ranked by the economics: PURSUE first, then by break-even room over the $200 floor (best of the bank-route recycle and the best market stack), then finder rank. The DOF proxy only selected the rows; it never prices or ranks. ${errs} errors. Lots already carrying a live brief are skipped.`, "",
+  `Generated ${new Date().toISOString().slice(0, 10)}. ${n} briefs for finder candidates whose only price is the DOF market-value proxy and that pass the $120/BSF screen on it, ranked by the economics: PURSUE first, then by break-even room over the $200 floor (best of the bank-route recycle and the best market stack), then finder rank. The DOF proxy only selected the rows; it never prices or ranks. ${errs} errors. Lots already carrying a live brief are skipped; ${promote.length} lots whose brief found a real price (our letter, a listing ask, a broker figure) were promoted to the live brief set (promote.txt); duplicate finder rows were briefed once.`, "",
   "Each brief computes our offer. The ceiling is $120/BSF of governing floor area, and the open / settle / walk ladder comes from the break-evens. The DOF proxy is the filter that selected the row, never a price basis.", "",
   `- index.csv: every row with verdict, ceiling, ladder, break-evens, route, lane and blockers`,
   `- top/: full briefs for ranks 1-${Math.min(TOP, n)}`,
   `- all ranks: GitHub release "offmarket-briefs" (asset offmarket-briefs.tar.gz, batches of ${BATCH})`, "",
   "Nothing here feeds a letter until Muse verifies it against its test.", ""].join("\n"));
-console.log(`offmarket: ${n} briefs (${errs} errors) in ${((Date.now() - t0) / 60000).toFixed(1)} min; top ${Math.min(TOP, n)} committed`);
+console.log(`offmarket: ${n} briefs, ${promote.length} promoted to the live set (${errs} errors) in ${((Date.now() - t0) / 60000).toFixed(1)} min; top ${Math.min(TOP, n)} committed`);

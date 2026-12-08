@@ -15,7 +15,7 @@ for r in csv.DictReader(open('bounty/data/finder_candidates.csv')):
     if r['price_basis'] not in ('', 'DOF market value (proxy)') and p <= 120: print(r['bbls'])
 " 2>/dev/null | tr '\n' ' ')
 # brief keys on record = files on disk + files in the last commit (a crashed run that deleted the folder cannot shrink the set)
-keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD bounty/data/briefs/ 2>/dev/null | grep '\.md$') | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC $FINDER; do echo $k; done) | sort -u | tr '\n' ' ')
+keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD bounty/data/briefs/ 2>/dev/null | grep '\.md$') | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC $FINDER $(cat bounty/data/offmarket/promote.txt 2>/dev/null); do echo $k; done) | sort -u | tr '\n' ' ')
 started=$(date -u +%FT%TZ)
 node bounty/envelope/brief_test.mjs > bounty/data/briefs_test.log 2>&1   # the Job 8 gate first: it writes acceptance.json, which sets the banner
 rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv
