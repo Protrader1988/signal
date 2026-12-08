@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-08T01:48:22Z · finished 2026-12-08T01:49:02Z · code 9702cda
+Started 2026-12-08T02:58:51Z · finished 2026-12-08T02:59:26Z · code 028e281
 
 coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -17,7 +17,7 @@ Inputs (sha256, first 12):
 
 Briefs coverage (finder, 12,019 candidates): 15 of 15 screen-passing candidates with a real price carry a live brief. 8,628 of 8,628 candidates that pass on the DOF proxy carry a decision brief at our computed offer (97 live, 8,531 off-market in bounty/data/offmarket); the rest are duplicate finder rows or lots briefed under an assemblage key.
 
-Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 01:48 2026-12-08 01:49 UTC
+Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 02:59 UTC
 
 ```
 == brief_test.mjs
