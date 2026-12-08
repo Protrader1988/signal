@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-08T01:12:27Z · finished 2026-12-08T01:13:04Z · code 690284b + uncommitted engine changes
+Started 2026-12-08T01:15:24Z · finished 2026-12-08T01:16:05Z · code 468e6fa
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -17,7 +17,7 @@ Inputs (sha256, first 12):
 
 Briefs coverage (finder, 12,019 candidates): 15 of 15 screen-passing candidates with a real price (listing ask, letter, off-market) carry a brief. 8,628 more pass only on the DOF market-value proxy: no seller price exists, so they are target rows for outreach, not decision briefs (97 of them already carry one).
 
-Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 01:12 2026-12-08 01:13 UTC
+Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 01:15 2026-12-08 01:16 UTC
 
 ```
 == brief_test.mjs
@@ -133,7 +133,7 @@ PASS  5l. every brief prints per-route borrower gates; HDFC appears only on HPD 
 PASS  R1. readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label  — 200 lines
 PASS  R1b. readiness 1: University NCP line states the 30-vs-45 cap conflict at 36 affordable-tier units (25 standard-tier), unresolved  — -   NCP (terms per HPD's published sheet dated 06/21/2016; not on the agency's current index: confirm availability befor
 PASS  R4. readiness 4: 1720 Boone prices on $5,900,000, broker-confirmed (Charles Wong, by phone to Nikko, 2026-12-07)
-FAIL  P5. portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates  — 603 rows / 103 live briefs
+PASS  P5. portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates  — 103 rows / 103 live briefs
 PASS  B10. block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10  — 100 briefs
 PASS  D6. DEC remediation (BCP) and spill reads are real on every brief (no 'read not done'); spill flags carry no cost
 PASS  J2a. Job 12 2a: Boone's $5,600,000 ask is a superseded note; the verdict computes on $5,900,000 (no 'record conflicts' hold)
@@ -151,11 +151,11 @@ PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
 PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $363761 vs capacity $4476447
 PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 251.37 vs bank 243.45
 PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $3855862 vs capacity $33180000
-JOB 11: 1 FAILED
+JOB 11 ACCEPTANCE PASS
 == job13_test.mjs
 PASS  C1. verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and screen PASS; HOLD below floor: break-even < $200)
 PASS  C2. offer ladder ordered open <= settle <= walk <= the $120/BSF ceiling (lower governs)
-FAIL  C3. every subsidy-route line that prints the standard- or affordable-tier unit count carries its [unit basis] label — 2 brief(s): 2033550132_2033550134_2033550136:   DEVELOPER FEE, NCF ELLA 9% (HPD QAP §IX: 15% of improvement cost | 2033550132_2033550134_2033550136:   DEVELOPER FEE, NCF MIXED 9% (HPD QAP §IX: 15% of improvement cos
+PASS  C3. every subsidy-route line that prints the standard- or affordable-tier unit count carries its [unit basis] label
 PASS  C4. every brief prints its price basis and its status provenance (a SOLD lot prints its deed evidence; a held lot its owner of record and class)
 PASS  C5. parking shortfall and (E)-designation qualifiers appear in the verdict wherever they bind
 PASS  C6. no stale template language ('not modeled yet', 'read not done' where a read exists, 'not pulled' for a pulled item); superseded figures only inside superseded notes
@@ -163,7 +163,6 @@ PASS  C7. every brief prints a data-as-of line
 PASS  C8. the DOF market-value proxy never prints as a price basis (finder filter only)
 PASS  C9. off-market index: every row has a verdict, and open <= settle <= walk <= our $120/BSF ceiling where a ladder exists
 PASS  C10. committed off-market briefs price on our off-market ceiling (or a letter / ask on record), print data-as-of, never the DOF proxy
-JOB 13: 1 FAILED (9 passed, 104 briefs)
 == acceptance.test.mjs
 PASS  1. 1337 Inwood Ave standard ZFA = 76,430 BSF  — 76430 BSF
 PASS  1. 1337 Inwood Ave ~96 units @795  — 96 units @795, 112 legal max @680
