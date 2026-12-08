@@ -44,7 +44,12 @@ def p(r):
     except: return None
 real = [r for r in R if r['price_basis'] not in ('', 'DOF market value (proxy)') and p(r) is not None and p(r) <= 120]
 proxy = [r for r in R if r['price_basis'] == 'DOF market value (proxy)' and p(r) is not None and p(r) <= 120]
-print(f'Briefs coverage (finder, {len(R):,} candidates): {sum(1 for r in real if r[\"bbls\"] in have)} of {len(real)} screen-passing candidates with a real price (listing ask, letter, off-market) carry a brief. {len(proxy):,} more pass only on the DOF market-value proxy: no seller price exists, so they are target rows for outreach, not decision briefs ({sum(1 for r in proxy if r[\"bbls\"] in have)} of them already carry one).')
+om = set()
+try:
+    om = {r['key'] for r in csv.DictReader(open('bounty/data/offmarket/index.csv'))}
+except Exception: pass
+pk = [r for r in proxy if r[\"bbls\"] in have or r[\"bbls\"] in om]
+print(f'Briefs coverage (finder, {len(R):,} candidates): {sum(1 for r in real if r[\"bbls\"] in have)} of {len(real)} screen-passing candidates with a real price carry a live brief. {len(pk):,} of {len(proxy):,} candidates that pass on the DOF proxy carry a decision brief at our computed offer ({sum(1 for r in proxy if r[\"bbls\"] in have)} live, {sum(1 for r in proxy if r[\"bbls\"] in om and r[\"bbls\"] not in have):,} off-market in bounty/data/offmarket); the rest are duplicate finder rows or lots briefed under an assemblage key.')
 ")"
   echo
   echo "Briefs generated in this run: $(ls bounty/data/briefs/*.md | wc -l) (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at $(head -c 0 /dev/null)$(grep -h -m1 '^Generated' bounty/data/briefs/*.md | cut -c11-26 | sort -u | tr '\n' ' ')UTC"

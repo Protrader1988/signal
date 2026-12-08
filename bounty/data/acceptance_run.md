@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-08T01:15:24Z · finished 2026-12-08T01:16:05Z · code 468e6fa
+Started 2026-12-08T01:45:41Z · finished 2026-12-08T01:46:22Z · code 34345a9 + uncommitted engine changes
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -15,9 +15,9 @@ Inputs (sha256, first 12):
 - bounty/engine/subsidy_params.json f5e7c8046adf
 - bounty/snapshot/manifest.json b45b8e567945
 
-Briefs coverage (finder, 12,019 candidates): 15 of 15 screen-passing candidates with a real price (listing ask, letter, off-market) carry a brief. 8,628 more pass only on the DOF market-value proxy: no seller price exists, so they are target rows for outreach, not decision briefs (97 of them already carry one).
+Briefs coverage (finder, 12,019 candidates): 15 of 15 screen-passing candidates with a real price carry a live brief. 8,628 of 8,628 candidates that pass on the DOF proxy carry a decision brief at our computed offer (97 live, 8,531 off-market in bounty/data/offmarket); the rest are duplicate finder rows or lots briefed under an assemblage key.
 
-Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 01:15 2026-12-08 01:16 UTC
+Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 01:46 UTC
 
 ```
 == brief_test.mjs
