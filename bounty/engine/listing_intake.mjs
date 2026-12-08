@@ -3,6 +3,7 @@
 // Adds / refreshes columns: bbl_resolved, fittable_sf, bsf_governing, price_per_bsf, screen, fit_verdict, intake_note.
 // Every other cell is written back exactly as it was (blank lines included). Non-Bronx rows are left untouched.
 //   node bounty/engine/listing_intake.mjs
+import { SNAP, ADDR_INDEX, TOWN_RE, ADDR_SUFFIX_RE, BBL_PREFIX, PACK } from "../rules/pack.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,8 +16,8 @@ const ROOT = path.join(HERE, "..");
 const FILE = process.env.LISTINGS_CSV || path.join(ROOT, "inbox", "listings.csv");
 const NEW = ["bbl_resolved", "fittable_sf", "bsf_governing", "price_per_bsf", "screen", "fit_verdict", "intake_note"];
 const LINE = 120, LINE_APPROVALS = 125;
-const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
-const ADDR = JSON.parse(fs.readFileSync(path.join(ROOT, "..", "site", "bx", "addr.json"), "utf8"));
+const S = await loadSnapshotNode(path.dirname(SNAP), path.basename(SNAP));
+const ADDR = JSON.parse(fs.readFileSync(ADDR_INDEX, "utf8"));
 const CLEARED = new Map((() => { try { return parsePlain(fs.readFileSync(path.join(ROOT, "inbox", "church_cleared.csv"), "utf8")).map((r) => [r.bbl, r]); } catch { return []; } })());
 const rel = `MapPLUTO ${S.manifest.datasets.pluto?.publisher_release} extracted ${String(S.manifest.datasets.pluto?.extracted_utc).slice(0, 10)}`;
 
@@ -50,7 +51,7 @@ function resolve(rec) {
   }
   const a = String(rec.address || "").replace(/\(.*?\)/g, " ").toUpperCase();
   const mm = a.match(/^\s*((?:\d+[A-Z]?\s*(?:-|–|&|,|AND)\s*)*\d+)[A-Z]?\s+([^,]*)/); if (!mm) return null;
-  const street = mm[2].replace(/\b(BRONX|NY|NEW YORK)\b.*$/, "").replace(/[^A-Z0-9 ]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").split(/\s+/).filter(Boolean).map((t) => AB[t] || t).join(" ")
+  const street = mm[2].replace(ADDR_SUFFIX_RE, "").replace(/[^A-Z0-9 ]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").split(/\s+/).filter(Boolean).map((t) => AB[t] || t).join(" ")
     .replace(/\b([A-Z]{3,})S\b(?= (AVE|ST|PL|RD)$)/, "$1");
   const nums = (mm[1].match(/\d+/g) || []).map(Number);
   for (const n of nums) { const b = ADDR.exact[`${n}|${street}`]; if (b) return { bbls: [b], how: "exact address" }; }
@@ -69,7 +70,7 @@ for (const r of rows.slice(1)) {
   if (r.every((c) => c.raw === "")) continue;
   while (r.length < header.length) r.push({ v: "", raw: "" });            // every row keeps the header's field count
   const rec = Object.fromEntries(header.map((h, i) => [h, r[i]?.v ?? ""]));
-  if (!/^(the )?bronx$/i.test((rec.town || "").trim())) continue;
+  if (!TOWN_RE.test((rec.town || "").trim())) continue;
   const set = (vals) => { for (const k of NEW) r[col[k]] = { v: String(vals[k] ?? ""), raw: enc(String(vals[k] ?? "")) }; };
   const res = resolve(rec);
   if (!res) { failed++; set({ screen: "UNRESOLVED", intake_note: "address does not resolve to a Bronx BBL in the snapshot: add the BBL to url or notes" }); console.log(`✗ ${rec.address}`); continue; }

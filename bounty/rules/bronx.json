@@ -1,0 +1,78 @@
+{
+  "id": "bronx",
+  "name": "The Bronx (NYC borough 2)",
+  "status": "LIVE",
+  "scope_rule": "Bronx only until Nikko opens a second geography (Westchester next, by his call)",
+  "parcel_layer": {
+    "source": "NYC DCP MapPLUTO (borough 2 rows)",
+    "snapshot_dir": "bounty/snapshot/bx",
+    "bbl_prefix": "2",
+    "address_index": "site/bx/addr.json",
+    "town_regex": "^(the )?bronx$",
+    "address_suffix_regex": "\\b(BRONX|NY|NEW YORK)\\b.*$",
+    "town_contains": "bronx"
+  },
+  "zoning": {
+    "authority": "NYC Zoning Resolution (City of Yes for Housing Opportunity, Dec 2024)",
+    "rules_module": "site/envelope/rules_nyc.js",
+    "district_layer": "DCP zoning districts (snapshot zoning_districts.json.gz)",
+    "street_width_source": "DCP Digital City Map street widths (snapshot dcm_streets.json.gz); unresolved width = narrow (conservative)",
+    "far_invariants": "R6 reads 2.20 standard / 3.90 qualifying affordable; never PLUTO residfar 2.43",
+    "inclusionary": [
+      "UAP (ZR 27-11)",
+      "MIH (ZR 27-131)"
+    ],
+    "parking": "ZR 25-21x / 25-22x by transit zone (MapPLUTO TrnstZone)"
+  },
+  "rents": {
+    "schedule": "bounty/inbox/rent_schedule.csv",
+    "market_leg": "HPD Section 8 payment standard at the lot's ZIP (EPS ZIP or Metro base)",
+    "affordable_leg": [
+      "HPD HOME/LIHTC 2026",
+      "HPD Affordable Monthly Rents 2025 (30-130% AMI)"
+    ],
+    "market_check": "bounty/inbox/market_rents.csv (Muse, observed and dated)",
+    "area": "HUD New York, NY HUD Metro FMR Area"
+  },
+  "programs": {
+    "params": "bounty/engine/subsidy_params.json",
+    "set": [
+      "485x",
+      "uap",
+      "mih",
+      "lihtc4",
+      "lihtc9",
+      "hdc_nc",
+      "ncf",
+      "haf",
+      "htf",
+      "cif",
+      "nys_home",
+      "ahp",
+      "pbv",
+      "nycaf",
+      "nyserda",
+      "bcp"
+    ],
+    "jurisdiction": "NYC (HPD, HDC) + NYS (HCR, NYSERDA, DEC) + federal (HUD, IRS)"
+  },
+  "screen": {
+    "config": "bounty/engine/brief_config.json",
+    "screen_line_psf": 120,
+    "screen_line_with_approvals_psf": 125,
+    "build_floor_psf": 200,
+    "unit_divisor_sf": 680,
+    "planning_divisor_sf": 795
+  },
+  "flood": {
+    "source": "FEMA NFHL (snapshot fema_zones.json.gz, fema_panels.json.gz)"
+  },
+  "environmental": [
+    "NYC OER (E) designations (snapshot e_designations.csv.gz)",
+    "NYS DEC remediation sites (dec_remediation.csv.gz)",
+    "NYS DEC spill incidents (dec_spills.csv.gz)"
+  ],
+  "tax_credit_designations": "HUD QCT / Small DDA 2026 (hud_qct_dda.csv.gz)",
+  "ownership": "ACRIS (snapshot acris_*.csv.gz), DOF assessment roll",
+  "lanes": "SOLO / MICHAEL (Bronx deep subsidy, 40-100 units) / JOHN (B2 outside the Bronx, 100+ units, oversized loans)"
+}

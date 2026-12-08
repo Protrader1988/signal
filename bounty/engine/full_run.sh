@@ -51,7 +51,7 @@ print(f'Briefs coverage (finder, {len(R):,} candidates): {sum(1 for r in real if
   echo
   [ -n "$BRIEF_CRASH" ] && echo "FAIL  brief generation crashed: $(grep -h -m1 -E '^(ReferenceError|TypeError|SyntaxError|Error)' /tmp/full_top.log /tmp/full_keys.log | head -1) (no silent failures)"
   echo '```'
-  for t in brief_test.mjs job9_test.mjs job10_test.mjs job11_test.mjs acceptance.test.mjs snapshot.test.mjs; do echo "== $t"; node bounty/envelope/$t 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|ACCEPTANCE|PASS$|FAILED" ; done
+  for t in brief_test.mjs job9_test.mjs job10_test.mjs job11_test.mjs job13_test.mjs acceptance.test.mjs snapshot.test.mjs; do echo "== $t"; node bounty/envelope/$t 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|ACCEPTANCE|PASS$|FAILED" ; done
   for t in letter_gate_test ledger_test finder_test watcher_test; do echo "== $t.py"; python3 bounty/envelope/$t.py 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED" | tail -12; done
   echo '```'
 } > $OUT

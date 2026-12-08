@@ -28,6 +28,8 @@ on:
       - "site/envelope/**"
       - "bounty/engine/envelope_batch.mjs"
       - "bounty/envelope/**"
+      - "bounty/engine/portfolio.mjs"
+      - "bounty/rules/**"
       - "bounty/snapshot/bx/**"
   schedule:
     - cron: "17 13 * * *"

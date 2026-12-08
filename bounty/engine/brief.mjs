@@ -7,6 +7,7 @@
 //   node bounty/engine/brief.mjs --top 20                   the finder's top candidates
 // Bronx snapshot + inbox CSVs only; no network. A missing input prints MISSING with its blocker, never a guess or a zero.
 // The system never contacts anyone and never sends a letter.
+import { SNAP, ADDR_INDEX, TOWN_RE, ADDR_SUFFIX_RE, BBL_PREFIX, PACK } from "../rules/pack.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -24,12 +25,12 @@ import { subsidyRoute, subsidyLines, inventoryLines, updateLines, scaleMix, date
 const COST = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "cost_params.json"), "utf8"));
 export { CFG, proforma, recycleBreakeven, route2Max };
 export const _data = () => ({ S, M, parties, docsByBBL, status, EDES, inbox });
-const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
-const QD = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "hud_qct_dda.csv.gz"))).toString("utf8"))) m.set(r.bbl, r); return m; } catch { return null; } })();
-const DECS = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "dec_spills.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
-const DECR = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "dec_remediation.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
-const EDES = (() => { try { return new Map(parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", "e_designations.csv.gz"))).toString("utf8")).map((r) => [String(r.BBL), r.DESCRIPTION])); } catch { return new Map(); } })();
-const gz = (f) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", f))).toString("utf8"));
+const S = await loadSnapshotNode(path.dirname(SNAP), path.basename(SNAP));
+const QD = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "hud_qct_dda.csv.gz"))).toString("utf8"))) m.set(r.bbl, r); return m; } catch { return null; } })();
+const DECS = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "dec_spills.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
+const DECR = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "dec_remediation.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
+const EDES = (() => { try { return new Map(parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "e_designations.csv.gz"))).toString("utf8")).map((r) => [String(r.BBL), r.DESCRIPTION])); } catch { return new Map(); } })();
+const gz = (f) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, f))).toString("utf8"));
 const inbox = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
 const num = (x) => { const v = +String(x ?? "").replace(/[^\d.-]/g, ""); return isFinite(v) ? v : 0; };
 const $ = (n, d = 0) => n == null || !isFinite(n) ? "MISSING" : (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -38,6 +39,8 @@ const MISSING = (what, blocker) => `MISSING: ${what} (${blocker})`;
 
 // ---------------------------------------------------------------- reference data (loaded once)
 const M = S.manifest.datasets;
+export const DATA_AS_OF = (() => { const ex = Object.values(M).map((d) => String(d.extracted_utc || "").slice(0, 10)).filter(Boolean).sort(); const ac = /good through (\d{4}-\d{2}-\d{2})/.exec(M.acris_master?.publisher_release || "")?.[1];
+  return `**Data as of:** city snapshot ${ex[ex.length - 1] || "n/a"} (oldest layer ${ex[0] || "n/a"}) · ACRIS recordings through ${ac || "n/a"} · rents per rent_schedule.csv vintages printed in block 5`; })();
 const vint = (k) => `${M[k]?.publisher_release || "?"}${M[k]?.layer_vintage ? ` (layer vintage ${M[k].layer_vintage})` : ""}, extracted ${String(M[k]?.extracted_utc || "?").slice(0, 10)}`;
 const SNAP_LINE = [`MapPLUTO ${vint("pluto")}`, `DCP zoning districts ${vint("zoning_districts")}`, `DCM street widths ${vint("dcm_streets")}`,
   `ACRIS ${vint("acris_master")}`, `DOB ${vint("dob")}`, `DOF ${vint("dof")}`, `FEMA NFHL ${vint("fema_zones")}`, `(E) ${vint("e_designations")}`];
@@ -45,7 +48,7 @@ const legals = gz("acris_legals.csv.gz"), master = new Map(gz("acris_master.csv.
 const parties = new Map(); for (const p of gz("acris_parties.csv.gz")) { if (!parties.has(p.document_id)) parties.set(p.document_id, []); parties.get(p.document_id).push(p); }
 const docsByBBL = new Map(); for (const l of legals) { if (!docsByBBL.has(l.bbl)) docsByBBL.set(l.bbl, []); const m = master.get(l.document_id); if (m) docsByBBL.get(l.bbl).push(m); }
 const dobByBBL = new Map(); for (const r of gz("dob_filings.csv.gz")) { if (!dobByBBL.has(r.bbl)) dobByBBL.set(r.bbl, []); dobByBBL.get(r.bbl).push(r); }
-const ADDR = JSON.parse(fs.readFileSync(path.join(ROOT, "..", "site", "bx", "addr.json"), "utf8"));
+const ADDR = JSON.parse(fs.readFileSync(ADDR_INDEX, "utf8"));
 const status = new Map(inbox("status.csv").map((r) => [r.bbl, r]));
 const cleared = new Map(inbox("church_cleared.csv").map((r) => [r.bbl, r]));
 const priceUpdates = (() => { try { return inbox("price_updates.csv"); } catch { return []; } })();
@@ -57,7 +60,7 @@ const AB = { AVENUE: "AVE", AV: "AVE", STREET: "ST", BOULEVARD: "BLVD", BLV: "BL
 function resolveAddr(a) {
   a = String(a || "").replace(/\(.*?\)/g, " ").toUpperCase();
   const m = a.match(/^\s*((?:\d+[A-Z]?\s*(?:-|–|&|,|AND)\s*)*\d+)[A-Z]?\s+([^,]*)/); if (!m) return null;
-  const street = m[2].replace(/\b(BRONX|NY|NEW YORK)\b.*$/, "").replace(/[^A-Z0-9 ]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").split(/\s+/).filter(Boolean)
+  const street = m[2].replace(ADDR_SUFFIX_RE, "").replace(/[^A-Z0-9 ]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").split(/\s+/).filter(Boolean)
     .map((t) => AB[t] || t).join(" ").replace(/\b([A-Z]{3,})S\b(?= (AVE|ST|PL|RD)$)/, "$1");
   const nums = (m[1].match(/\d+/g) || []).map(Number);
   for (const n of nums) { const b = ADDR.exact[`${n}|${street}`]; if (b) return b; }
@@ -68,7 +71,7 @@ const rowBBLs = (r, cols) => [...new Set(cols.flatMap((c) => String(r[c] || "").
 function rowsFor(bbl, rows, cols, addrCol = "address", bronxOnly = true) {
   return rows.filter((r) => {
     const b = rowBBLs(r, cols); if (b.length) return b.includes(bbl);
-    if (bronxOnly && r.town && !/bronx/i.test(r.town)) return false;
+    if (bronxOnly && r.town && !new RegExp(PACK.parcel_layer.town_contains, "i").test(r.town)) return false;
     return String(r[addrCol] || "").split(";").some((a) => resolveAddr(a) === bbl);
   });
 }
@@ -317,7 +320,7 @@ export function brief(bbls) {
       ...(refStd.length ? ["Sourced voucher payment standards at this ZIP (reference, not yet applied):", ...refStd] : [MISSING("ZIP", "no ZIP on the lot record")]),
       `Program reference: ${u680(std)} units legal max @680, ${u795(std)} planning @795`]]);
     blocks.push(["6. Cost ladder and break-evens", [MISSING("ladder and break-evens", "rent inputs missing (see block 5)")]]);
-    blocks.push(["7. Routes", ["SUBSIDY: subsidy route not modeled yet", MISSING("FINANCING route", "rent inputs missing"), MISSING("RECYCLE route", "rent inputs missing")]]);
+    blocks.push(["7. Routes", [MISSING("SUBSIDY route", "rent inputs missing"), MISSING("FINANCING route", "rent inputs missing"), MISSING("RECYCLE route", "rent inputs missing")]]);
   } else {
     modeled = true;
     const runs = CFG.hard_cost_run_psf.map((h) => proforma({ ...D, hard: h })); r200 = runs[0]; Object.assign(row, { cash_in_200: Math.round(r200.cashIn), trapped_200: Math.round(r200.trapped), cash_out_200: Math.round(r200.cashOutAtRefi) });
@@ -377,7 +380,7 @@ export function brief(bbls) {
   const u = u795(std);
   const oversized = r200 && r200.loan > CFG.lanes.oversized_loan_flag;
   const lane = u >= 100 ? ["JOHN", `${u} planning units (100+)`]
-    : ["SOLO", `${u} planning units, market-rate / light-affordable bank or private loan` + (u >= 40 ? "; MICHAEL instead if the deal goes deep-subsidy (B2) in the Bronx, which is not modeled yet" : "")];
+    : ["SOLO", `${u} planning units, market-rate / light-affordable bank or private loan` + (u >= 40 ? "; MICHAEL instead if Nikko takes a deep-subsidy (B2) route in the Bronx: priced in section 7 as the NCF / 4% / 9% scenarios, outside this verdict" : "")];
   blocks.push(["8. Lane", [`${lane[0]}: ${lane[1]}`, ...(oversized ? [`Flag: construction loan ${$(r200.loan)} is over the $${(CFG.lanes.oversized_loan_flag / 1e6).toFixed(0)}M oversized proxy (JOHN may take it)`] : []), "Lane rule: route and geography first, then size (signed off by Nikko 2026-12-06)."]]);
   Object.assign(row, { lane: lane[0] });
 
@@ -428,10 +431,10 @@ export function brief(bbls) {
   const terms = (v) => v <= CFG.cash_terms_max_price ? "cash" : "financed";
   let rec, recWord;
   if (sold) { recWord = "PASS"; rec = `Under contract per the ledger: not available.`; }
-  else if (conflicted) { recWord = "HOLD"; rec = `The record conflicts (${st.some((s) => s.status === "CONFLICTED") ? "status" : "price"}); settle it at deed / broker level before deciding.`; }
+  else if (conflicted) { recWord = "HOLD"; rec = `The record conflicts (${st.some((s) => s.status === "CONFLICTED") ? "status" : "price"}); settle it at deed / broker level before deciding.${qual && rent != null && qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
   else if (rent == null) { recWord = "NO RECOMMENDATION"; rec = `The economics need this site's sourced rent inputs (block 5). Screen alone: ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF.`; }
-  else if (screen(basis.v) === "FAIL") { recWord = headline === "BELOW BUILD FLOOR" ? "PASS" : "HOLD"; rec = `${basis.kind} ${$(basis.v)} is ${$(psf(basis.v), 2)}/BSF, over the $${CFG.screen_line_psf} line; it recycles up to ${rbe == null ? "no" : $(rbe, 2) + "/SF"} hard cost.`; }
-  else if (headline === "BELOW BUILD FLOOR") { recWord = "HOLD"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF but recycle does not clear at any buildable cost (break-even ${rbe == null ? "none" : $(rbe, 2) + "/SF"}, below the $${CFG.build_floor_psf} floor). Pursue only at or under the walk price.`; }
+  else if (screen(basis.v) === "FAIL") { recWord = headline === "BELOW BUILD FLOOR" ? "PASS" : "HOLD"; rec = `${basis.kind} ${$(basis.v)} is ${$(psf(basis.v), 2)}/BSF, over the $${CFG.screen_line_psf} line; it recycles up to ${rbe == null ? "no" : $(rbe, 2) + "/SF"} hard cost.${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
+  else if (headline === "BELOW BUILD FLOOR") { recWord = "HOLD"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF but recycle does not clear at any buildable cost (break-even ${rbe == null ? "none" : $(rbe, 2) + "/SF"}, below the $${CFG.build_floor_psf} floor). Pursue only at or under the walk price.${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
   else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.${row.units_econ >= 100 ? ` 100+ units: the 485-x wage requirement is unpriced.` : ""}${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}${stressFragile ? " STRESS-FRAGILE." : ""}`; }
   const ladderLine = walk == null ? `Offer ladder: ${MISSING("open / settle / walk", "rent inputs missing")}` : walk > 0
     ? `Offer ladder (capped at the $${CFG.screen_line_psf}/BSF ceiling ${$(ceiling)}; cash terms at or under ${$(CFG.cash_terms_max_price)}, financed above): open ${$(open)} · settle ${$(settle)} (break-even $${CFG.strong_recycle_breakeven_psf}) · walk ${$(walk)} (break-even $${CFG.working_recycle_breakeven_psf})`
@@ -452,7 +455,7 @@ function finish(b) {
   const unmodeled = b.kind === "full" && !b.row.ladder_verdict;
   const banner = acceptanceBanner().trim() || (unmodeled ? "> NOT DECISION-GRADE: the economics are not modeled for this site (rent inputs MISSING, block 5). Read the numbers, do not decide on them." : "");
   const head = [`# BOUNTY decision brief — ${b.row.address || b.key}`, "", banner, "",
-    `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC · data snapshot: ${SNAP_LINE.join(" · ")}`, ""];
+    `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC · data snapshot: ${SNAP_LINE.join(" · ")}`, "", DATA_AS_OF, "", ""];
   b.md = head.join("\n") + b.blocks.map(([h, lines]) => `## ${h}\n\n` + lines.map((l) => `- ${l}`).join("\n")).join("\n\n") +
     `\n\n## Assumptions (Muse Job 8 completion package, 2026-12-06)\n\n- Rents only from bounty/inbox/rent_schedule.csv at the property's ZIP and finest published granularity; bedroom mix, administrator and affordable band from bounty/inbox/deal_inputs.csv; no estimated or interpolated cell\n- Base case: every unit at the voucher standard; vacancy ${CFG.vacancy * 100}% on all income; opex $${CFG.opex_per_unit}/unit; taxes $${CFG.taxes_per_unit_base}/unit\n- Stacked case: ${CFG.stacked.affordable_share * 100}% of units at the AMI-band limit, the rest at the voucher standard; RUBS $${CFG.stacked.rubs_per_unit_year}/unit/yr; CityFHEPS +$${CFG.stacked.cityfheps_bump_month}/mo add-on OFF in briefs (calibration only); taxes $${CFG.taxes_per_unit_stacked}/unit (485-x)\n- Rent case (Nikko 2026-12-06): HPD Section 8 at the lot's ZIP for the market leg; HPD HOME/LIHTC 60% AMI for the affordable leg; default mix 20% studio / 50% 1BR / 30% 2BR on the legal-max units; HPD's payment-standard schedule was last published 2024-01-01\n- Value = NOI / ${(CFG.exit_cap * 100).toFixed(2)}%; refinance = lesser of ${Math.round(CFG.refi.ltv_of_stacked_value * 100)}% of stacked value and the DSCR-sized perm (bank rule, Muse/Nikko 2026-12-06); perm ${CFG.refi.perm_rate * 100}% / ${CFG.refi.amort_years} yr, ${CFG.refi.dscr.toFixed(2)}x DSCR\n- Construction loan: lesser of ${Math.round(CFG.construction_loan.max_ltv_of_base_value * 100)}% of base value and ${Math.round(CFG.construction_loan.max_ltc_of_total_uses * 100)}% of total uses; ${CFG.construction_loan.rate * 100}% + ${CFG.construction_loan.origination * 100}% origination; interest reserve inside the loan (${Math.round(CFG.construction_loan.avg_drawn * 100)}% average drawn, ${CFG.construction_loan.build_months}-month build)\n- Soft ${Math.round(CFG.soft_pct_of_hard * 100)}% of hard; closing ${Math.round(CFG.closing_pct_of_price * 100)}% of price; carry ${CFG.carry_pct_of_hard * 100}% of hard; ${CFG.gsf_basis}\n- Hard cost floor $${CFG.build_floor_psf}/SF; recycle: trapped cash = total uses - governing refi, clears at <= $0\n- ${CFG.offer_ladder}\n`;
   b.row.generated_utc = new Date().toISOString();

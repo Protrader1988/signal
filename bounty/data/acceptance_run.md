@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-07T21:10:41Z · finished 2026-12-07T21:11:13Z · code f821df1
+Started 2026-12-08T00:39:54Z · finished 2026-12-08T00:40:23Z · code 55a2ec3 + uncommitted engine changes
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -12,12 +12,12 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json d6e40af45590
+- bounty/engine/subsidy_params.json f5e7c8046adf
 - bounty/snapshot/manifest.json b45b8e567945
 
 Briefs coverage (finder, 12,019 candidates): 15 of 15 screen-passing candidates with a real price (listing ask, letter, off-market) carry a brief. 8,628 more pass only on the DOF market-value proxy: no seller price exists, so they are target rows for outreach, not decision briefs (36 of them already carry one).
 
-Briefs generated in this run: 44 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-07 21:11 UTC
+Briefs generated in this run: 44 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 00:40 UTC
 
 ```
 == brief_test.mjs
@@ -152,6 +152,15 @@ PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NATIONAL equ
 PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 251.37 vs bank 243.45
 PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NATIONAL equity label and need vs capacity  — need $3855862 vs capacity $33180000
 JOB 11 ACCEPTANCE PASS
+== job13_test.mjs
+PASS  C1. verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and screen PASS; HOLD below floor: break-even < $200)
+PASS  C2. offer ladder ordered open <= settle <= walk <= the $120/BSF ceiling (lower governs)
+PASS  C3. every subsidy-route line that prints the standard- or affordable-tier unit count carries its [unit basis] label
+PASS  C4. every brief prints its price basis and its status provenance (a SOLD lot prints its deed evidence; a held lot its owner of record and class)
+PASS  C5. parking shortfall and (E)-designation qualifiers appear in the verdict wherever they bind
+PASS  C6. no stale template language ('not modeled yet', 'read not done' where a read exists, 'not pulled' for a pulled item); superseded figures only inside superseded notes
+PASS  C7. every brief prints a data-as-of line
+PASS  C8. the DOF market-value proxy never prints as a price basis (finder filter only)
 == acceptance.test.mjs
 PASS  1. 1337 Inwood Ave standard ZFA = 76,430 BSF  — 76430 BSF
 PASS  1. 1337 Inwood Ave ~96 units @795  — 96 units @795, 112 legal max @680

@@ -49,9 +49,9 @@ export function lotFromSnapshot(p, c = {}) {
 }
 
 /** Node only: load the Bronx snapshot into memory. Returns { pluto: Map, context: Map, manifest, byAddress(q) }. */
-export async function loadSnapshotNode(dir) {
+export async function loadSnapshotNode(dir, sub = "bx") {   // sub: the geography pack's snapshot folder (bounty/rules/<id>.json)
   const fs = await import("node:fs"), zlib = await import("node:zlib"), path = await import("node:path");
-  const csv = (name) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(dir, "bx", name))).toString("utf8"));
+  const csv = (name) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(dir, sub, name))).toString("utf8"));
   const pluto = new Map(csv("pluto.csv.gz").map((r) => [String(r.BBL), r]));
   const context = new Map(csv("lot_context.csv.gz").map((r) => [String(r.bbl), r]));
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));

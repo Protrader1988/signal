@@ -1,0 +1,56 @@
+name: bounty-offmarket
+
+# Job 13, item 7: decision briefs for every off-market finder candidate that passes the $120/BSF screen on the DOF
+# proxy (our computed offer on each). Weekly, and on demand. Ranks 1-500 and index.csv are committed; every rank is
+# published as the release asset offmarket-briefs.tar.gz (kept out of git history: about 250 MB of briefs a run).
+on:
+  schedule:
+    - cron: "17 9 * * 0"        # Sundays 09:17 UTC (05:17 New York), after the daily scan
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "max candidates (blank = all)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bounty-write
+  cancel-in-progress: false
+
+jobs:
+  offmarket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Brief every off-market candidate (ranked by the economics)
+        env:
+          OFFMARKET_ALL_DIR: ${{ runner.temp }}/offmarket_all
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          LIMIT="${{ github.event.inputs.limit }}"
+          node bounty/engine/offmarket_batch.mjs ${LIMIT:+--limit $LIMIT} --top 500 2>&1 | tail -25
+          node bounty/engine/portfolio.mjs
+          node bounty/envelope/job13_test.mjs | tail -3 || true
+      - name: Publish every brief as the release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tar -C "${{ runner.temp }}" -czf "${{ runner.temp }}/offmarket-briefs.tar.gz" offmarket_all
+          ls -la "${{ runner.temp }}/offmarket-briefs.tar.gz"
+          gh release view offmarket-briefs >/dev/null 2>&1 || gh release create offmarket-briefs --title "BOUNTY off-market briefs" --notes "Full decision briefs for every off-market finder candidate, rebuilt weekly by bounty-offmarket. See bounty/data/offmarket/README.md."
+          gh release upload offmarket-briefs "${{ runner.temp }}/offmarket-briefs.tar.gz" --clobber
+          gh release edit offmarket-briefs --notes "Rebuilt $(date -u +%Y-%m-%d) by run ${{ github.run_id }}: $(($(wc -l < bounty/data/offmarket/index.csv) - 1)) briefs, ranked (see bounty/data/offmarket/index.csv). Nothing here feeds a letter until Muse verifies it."
+      - name: Commit index, top 500 and portfolio
+        run: |
+          git config user.name "bounty-bot"
+          git config user.email "bounty-bot@users.noreply.github.com"
+          git add bounty/data/offmarket bounty/data/portfolio.md site/bounty-portfolio.html
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "bounty: off-market briefs $(date -u +%Y-%m-%d) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done

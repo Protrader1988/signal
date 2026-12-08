@@ -10,6 +10,7 @@
 //   bounty/data/finder_candidates.csv  ranked by units and by distance under the $120 line
 //   bounty/data/finder.md              top 50 + coverage stats + snapshot dates
 // Run: node bounty/engine/finder.mjs        (snapshot only; no network)
+import { SNAP, ADDR_INDEX, TOWN_RE, ADDR_SUFFIX_RE, BBL_PREFIX, PACK } from "../rules/pack.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -23,8 +24,8 @@ import { churchState } from "../../site/envelope/church.js";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
 const LINE = 120;
-const S = await loadSnapshotNode(path.join(ROOT, "snapshot"));
-const gz = (f) => zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "snapshot", "bx", f))).toString("utf8");
+const S = await loadSnapshotNode(path.dirname(SNAP), path.basename(SNAP));
+const gz = (f) => zlib.gunzipSync(fs.readFileSync(path.join(SNAP, f))).toString("utf8");
 const csvIn0 = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
 const CLEARED = new Map(csvIn0("church_cleared.csv").map((r) => [r.bbl, r]));
 const csvIn = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
@@ -174,8 +175,8 @@ for (const [, lots] of byBlock) {
 
 // ---------- on-market: every Bronx listing
 const zoningRows = csvIn("zoning.csv");
-const ADDR = JSON.parse(fs.readFileSync(path.join(ROOT, "..", "site", "bx", "addr.json"), "utf8"));
-const listingRows = csvIn("listings.csv").filter((r) => /^(the )?bronx$/i.test((r.town || "").trim()));
+const ADDR = JSON.parse(fs.readFileSync(ADDR_INDEX, "utf8"));
+const listingRows = csvIn("listings.csv").filter((r) => TOWN_RE.test((r.town || "").trim()));
 let listed = 0; const listingMiss = [];
 for (const r of listingRows) {
   const m = (r.url + " " + r.notes).match(/(?<!\d)2\d{9}(?!\d)/g);
@@ -208,7 +209,7 @@ function splitAddr(a) {
   const m = a.match(/^\s*((?:\d+[A-Z]?\s*(?:-|–|&|,|AND)\s*)*\d+)[A-Z]?\s+([^,]*)/); if (!m) return null;
   const AB = { AVENUE: "AVE", AV: "AVE", STREET: "ST", BOULEVARD: "BLVD", BLV: "BLVD", PLACE: "PL", ROAD: "RD", PARKWAY: "PKWY", PY: "PKWY", PKY: "PKWY", TERRACE: "TER", COURT: "CT", DRIVE: "DR",
     LANE: "LN", EXPRESSWAY: "EXPY", SQUARE: "SQ", EAST: "E", WEST: "W", NORTH: "N", SOUTH: "S", SAINT: "ST", CONCOURSE: "CONC", CONCOURS: "CONC", HIGHWAY: "HWY" };
-  const street = m[2].replace(/\b(BRONX|NY|NEW YORK)\b.*$/, "").replace(/[^A-Z0-9 ]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").split(/\s+/).filter(Boolean).map((t) => AB[t] || t).join(" ")
+  const street = m[2].replace(ADDR_SUFFIX_RE, "").replace(/[^A-Z0-9 ]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").split(/\s+/).filter(Boolean).map((t) => AB[t] || t).join(" ")
     .replace(/\b([A-Z]{3,})S\b(?= (AVE|ST|PL|RD)$)/, "$1");
   return { nums: (m[1].match(/\d+/g) || []).map(Number), street };
 }

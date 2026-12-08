@@ -1,0 +1,58 @@
+# New geography checklist
+
+A geography goes live when its rule pack (`bounty/rules/<id>.json`) is complete, every item below is sourced and dated, and its acceptance suite passes. The engine reads paths, filters and screens from the pack through `bounty/rules/pack.mjs` (select with `BOUNTY_GEO=<id>`). A pack whose `status` is not `LIVE` refuses to load unless `BOUNTY_ALLOW_DRAFT=1` is set. The Bronx pack (`bronx.json`) is the reference. The Yonkers draft (`yonkers_draft.json`) is the worked non-NYC example.
+
+No geography opens without Nikko's go. Nothing from a new pack feeds a letter until Muse verifies it against its test.
+
+## 1. Parcel layer
+
+- [ ] Official parcel source named and dated: NYC MapPLUTO, or a county tax-parcel service (Westchester County GIS for Yonkers).
+- [ ] Parcel ID scheme: BBL for NYC; print key (SBL) for NYS municipalities. Set `bbl_prefix` or its equivalent filter.
+- [ ] Lot area, frontage and geometry for each parcel. Frontage is measured edge by edge where no lot-width field exists.
+- [ ] Address index built (`address_index`), with town match and address-suffix patterns set.
+- [ ] Ownership and recording source: ACRIS in NYC; the county clerk elsewhere. If the clerk has no open bulk API, name the gap.
+- [ ] Snapshot step added to `bounty/snapshot/build.py`, with a cadence and a manifest entry.
+
+## 2. Official zoning source
+
+- [ ] The governing code, with its amendment date (for example, Yonkers Code Ch. 43, Table 43-3 through Ord. 4-2025).
+- [ ] District layer from the municipality, or a district per parcel from the county service. A parcel with no district reads MISSING.
+- [ ] For each district: FAR, lot area per unit, minimum lot area and width, height and coverage. These go in a rules module like `rules_nyc.js`, with every value cited to its table.
+- [ ] Inclusionary rules: the local affordable set-aside and any density bonus. NYC's UAP and MIH do not carry over.
+- [ ] Parking requirement table computed from the actual bedroom mix. Never an averaged ratio: the Yonkers draft's 1.4 spaces/unit is an average and must be replaced by Table 43-4 applied per bedroom.
+- [ ] Street-width or height rules that depend on the fronting street, and their data source.
+- [ ] Invariant tests, like the Bronx R6 2.20 / 3.90 test, for each district the finder targets.
+
+## 3. Rent schedule sources
+
+- [ ] Market leg: the voucher payment standard of the local PHA, sourced and dated. For Yonkers that is MHACY or the Westchester County PHA, not HPD.
+- [ ] HUD area: the Westchester County HUD Metro FMR Area, not the New York HMFA.
+- [ ] Affordable leg: the program rent tables that apply locally (HCR / HUD income and rent limits for the county).
+- [ ] An observed, dated market check (Muse's market_rents.csv rows for the local ZIPs).
+- [ ] Every cell missing for a ZIP reads MISSING. Nothing is interpolated from a neighbouring area.
+
+## 4. Program differences
+
+- [ ] City programs drop out. 485-x, HPD (NCF, NCP), HDC and NYCAF are NYC only.
+- [ ] Local tax exemptions sourced: RPTL 421-series as adopted locally, a PILOT through the local IDA, and any local abatement.
+- [ ] State programs that carry over: HCR 9% / 4% (bonds through HFA), HTF, HAF, CIF, NYS HOME, NYSERDA, DEC BCP. Re-check each for geographic set-asides.
+- [ ] Federal programs that carry over: LIHTC, QCT / DDA (Westchester tracts), HOME, FHA 221(d)(4), FHLBNY AHP.
+- [ ] Wage rules: no 485-x wage floor. Prevailing wage under NYS Labor Law §224-a and Davis-Bacon still bind where their triggers are met.
+- [ ] Borrower gates and developer-fee caps per program, from the governing documents.
+
+## 5. Flood and environmental
+
+- [ ] FEMA NFHL zones and panels for the county.
+- [ ] NYS DEC remediation sites and spill incidents (statewide datasets: change the county filter).
+- [ ] The local equivalent of NYC (E) designations, if any. Yonkers has none on an open dataset; name the gap.
+
+## 6. Screen and lanes
+
+- [ ] $/BSF screen, build floor and unit divisors confirmed by Nikko for the geography. The Bronx values do not carry over by default.
+- [ ] Partner-lane rules restated for the geography. JOHN covers B2 outside the Bronx under the current rule.
+
+## 7. Go-live gate
+
+- [ ] Pack `status` set to `LIVE` by Nikko's decision.
+- [ ] Acceptance suites pass on the new geography's briefs: the envelope invariants, the Job 13 consistency audit, and a cold brief.
+- [ ] The portfolio view shows the geography's briefs separately, with their own data-as-of date.

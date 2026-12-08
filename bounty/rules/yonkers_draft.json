@@ -1,0 +1,19 @@
+{
+  "id": "yonkers_draft",
+  "name": "City of Yonkers, Westchester County (worked non-NYC example)",
+  "status": "DRAFT",
+  "scope_rule": "Not live: Bronx only until Nikko opens a second geography",
+  "parcel_layer": { "source": "Westchester County GIS tax parcels (ArcGIS layer 483)", "snapshot_dir": "bounty/snapshot/yonkers", "id_field": "PRINTKEY", "bbl_prefix": null, "address_index": null, "town_regex": "^yonkers$", "town_contains": "yonkers", "address_suffix_regex": "\\b(YONKERS|NY)\\b.*$", "gaps": ["no snapshot step yet", "no address index yet", "Westchester County Clerk recordings: no open bulk API named"] },
+  "zoning": {
+    "authority": "Yonkers Code Ch. 43, Table 43-3 (through Ord. 4-2025); parking Table 43-4",
+    "rules_module": "bounty/engine/hidden_potential.py MUNIS['YON'] (to be ported to a rules_yonkers.js)",
+    "districts": { "A": { "far": 3.0, "per_unit": null, "height": "1.5 x width of fronting street" }, "BA": { "far": 3.0, "per_unit": null, "height": "1.5 x width of fronting street" }, "M": { "far": 1.25, "per_unit": 800, "height": "65 ft" }, "MG": { "far": 1.2, "per_unit": 1000, "height": "3 stories / 35 ft" } },
+    "coverage_multifamily": 0.4,
+    "parking": "Table 43-4: 1 space per unit + 0.33 per bedroom; DEFECT to fix when porting: the current module averages it to 1.4/unit"
+  },
+  "rents": { "market_leg": "MISSING: MHACY / Westchester County PHA payment standards (not pulled)", "area": "Westchester County, NY HUD Metro FMR Area", "affordable_leg": "MISSING: HCR / HUD Westchester income and rent limits (not pulled)" },
+  "programs": { "drop": ["485x", "ncf", "ncp", "hdc_nc", "nycaf", "uap", "mih"], "carry": ["lihtc4", "lihtc9", "htf", "haf", "cif", "nys_home", "ahp", "nyserda", "bcp", "fha221d4"], "add": ["MISSING: Yonkers IDA PILOT policy", "MISSING: local inclusionary rule"] },
+  "screen": { "screen_line_psf": null, "build_floor_psf": null, "note": "MISSING: Nikko sets the Yonkers screen; the Bronx $120 / $200 do not carry over by default" },
+  "flood": { "source": "FEMA NFHL Westchester (not yet in a snapshot)" },
+  "environmental": ["NYS DEC remediation sites and spills (county filter Westchester)", "no open (E)-designation equivalent named"]
+}
