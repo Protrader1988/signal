@@ -1,7 +1,7 @@
 {
   "id": "yonkers_draft",
   "name": "City of Yonkers, Westchester County (worked non-NYC example)",
-  "status": "DRAFT",
+  "status": "UNBUILT",
   "scope_rule": "Not live: Bronx only until Nikko opens a second geography",
   "parcel_layer": {
     "source": "Westchester County GIS tax parcels (ArcGIS layer 483)",
@@ -45,7 +45,7 @@
     },
     "coverage_multifamily": 0.4,
     "parking": "Table 43-4: 1 space per unit + 0.33 per bedroom; DEFECT to fix when porting: the current module averages it to 1.4/unit",
-    "as_of_right_20_plus": "UNVERIFIED: FAR is cited from Table 43-3; the use table / section permitting 20+ unit multifamily as-of-right in A and BA is not yet cited (expansion zoning rule, 2026-12-08)"
+    "as_of_right_20_plus": "UNVERIFIED (Job 17): Table 43-1 not yet read from the official publication"
   },
   "rents": {
     "market_leg": "MISSING: MHACY / Westchester County PHA payment standards (not pulled)",
@@ -90,5 +90,43 @@
   "environmental": [
     "NYS DEC remediation sites and spills (county filter Westchester)",
     "no open (E)-designation equivalent named"
-  ]
+  ],
+  "acceptance_job17": {
+    "read": "2026-12-08",
+    "a_code_source": {
+      "met": "PARTIAL",
+      "detail": "Zoning Ordinance of the City of Yonkers (Ch. 43), read on eCode360 (the City's codifier; codified through Supp 34, Dec 2022). Laws adopted after Supp 34 sit in eCode's 'New Laws' list uncodified (e.g. the downtown D-MX map and height amendment, LF1967311) and must be read and applied on top.",
+      "url": "https://ecode360.com/15113784"
+    },
+    "b_district_rules": {
+      "met": false,
+      "detail": "Districts read: \u00a7 43-11 establishes 32 district classes, including MG (apartment houses, low density), M (apartment houses, medium density) and A (apartment houses, high density), plus B/BA/CB/DW/GC/C/CM/OL/BR business, IP/I (residences excluded), PMD, SB (South Broadway), D-MX and the downtown UR districts under Art. XVIII (\u00a7\u00a7 43-219 to 43-227). Uses are governed by Table 43-1 (Schedule of Use Regulations), which controls over Table 43-2 (\u00a7 43-25 text: 'any use not specifically listed as being permitted shall be deemed to be prohibited'). Table 43-1 and Table 43-3 are code attachments that could not be retrieved from the official publication with the tools available; copies found online are broker-hosted and do not count. So no district yet has its as-of-right 20+ unit multifamily permission cited.",
+      "sections": [
+        "\u00a7 43-11",
+        "\u00a7 43-12",
+        "\u00a7 43-25",
+        "Table 43-1",
+        "Table 43-3",
+        "Art. XVIII \u00a7\u00a7 43-219 to 43-227"
+      ]
+    },
+    "b_south_broadway": "South Broadway District (SB), \u00a7 43-47, Core subdistrict: carried in as verified per Muse (2026-12-08); the verified citation text is not yet in this repo and is to be attached",
+    "c_zoning_map": {
+      "met": false,
+      "detail": "\u00a7 43-12: the adopted 'Zoning Map, City of Yonkers' (approved July 3, 1968, as amended) is, per the codifier's editor's note, on file in the City offices; it is not published online and no City GIS zoning layer was found. The county DataHub layer 207 is a 2011-2016 compilation 'for general reference purposes only' and is excluded by rule."
+    },
+    "d_program_layer": {
+      "met": true,
+      "detail": "bounty/rules/expansion/westchester_programs.json (Job 15) plus the NYS HCR state layer"
+    },
+    "e_flood_parcel": {
+      "met": "PARTIAL",
+      "detail": "Parcels: Westchester County tax parcels (MunicipalTaxParcels layer 483) named as the parcel geometry and assessment source. Flood: FEMA NFHL named, not yet snapshotted."
+    },
+    "unblock": [
+      "the City's adopted Zoning Map in a readable form (digital file or scanned sheets) from the Yonkers Planning Bureau / City Clerk (\u00a7 43-14 copies) - Nikko's call, the system contacts no one",
+      "Table 43-1 and 43-3 from the official eCode360 attachment (retrievable through a browser session)",
+      "the post-Supp 34 zoning laws in eCode's New Laws list"
+    ]
+  }
 }
