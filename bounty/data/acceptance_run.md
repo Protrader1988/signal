@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-08T19:05:13Z · finished 2026-12-08T19:05:47Z · code 5fa1cc2
+Started 2026-12-08T19:58:05Z · finished 2026-12-08T19:58:28Z · code fc207ae
 
 coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 11,971 candidate lot sets): 15 of 15 screen-passing lot sets with a real price carry a live brief. 8,589 lot sets pass on the DOF proxy: 82 carry a live brief + 8,507 an off-market brief = 8,589 (0 without). The off-market index holds 8,507 rows (0 not in the current finder).
 Brief count reconciliation: 104 brief files = 104 briefs.csv rows = 100 with a verdict (57 PURSUE, 34 HOLD, 9 PASS) + 4 without (KILLED, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 103 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 19:05 UTC
+Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-08 19:58 UTC
 
 ```
 == brief_test.mjs
@@ -229,6 +229,8 @@ PASS  4. 458 Southern 42,120 SF std (±0.5%)  — 42189
 PASS  6. E 180th lots found in snapshot  — 2030960009, 2030960008, 2030960006
 PASS  6. E 180th assemblage 31,358 SF std  — 31358 · 2030960009 10453, 2030960008 10453, 2030960006 10453 · East 180 Street: 80 ft mapped (DCM snapshot)
 JOB 1 ACCEPTANCE PASS: manifest complete; Phase 1 values reproduced from the snapshot with the network off
+== expansion zoning rule
+PASS  X1. expansion zoning rule: every town counted 20+ unit capable cites its own code's district, section and official source — 0 towns counted
 == input_register.mjs (Job 16)
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 368 inputs, 0 violations
 REGISTER: 21 LOCAL OBSERVED · 270 PUBLISHED TERMS · 52 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
