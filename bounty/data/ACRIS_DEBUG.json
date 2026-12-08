@@ -1,64 +1,27 @@
 {
   "stages": {
-    "legals_sample": {
-      "document_id": [
-        "str",
-        "FT_3520005834952"
-      ],
-      "record_type": [
-        "str",
-        "L"
-      ],
-      "borough": [
-        "str",
-        "3"
-      ],
-      "block": [
-        "str",
-        "4077"
-      ],
-      "lot": [
-        "str",
-        "10"
-      ],
-      "easement": [
-        "str",
-        "N"
-      ],
-      "partial_lot": [
-        "str",
-        "E"
-      ],
-      "air_rights": [
-        "str",
-        "N"
-      ],
-      "subterranean_rights": [
-        "str",
-        "N"
-      ],
-      "property_type": [
-        "str",
-        "PA"
-      ],
-      "good_through_date": [
-        "str",
-        "2026-10-31T00:00:00.000"
-      ]
-    },
+    "legals_probe_error": "The read operation timed out",
     "legals_types": {
-      "borough": false,
-      "block": false,
-      "lot": false
+      "borough": true,
+      "block": true,
+      "lot": true
     },
-    "legals_rows": 200000,
-    "parcels_matched": 338,
-    "doc_ids": 2750,
-    "master_rows": 2750,
-    "grantee_rows": 242,
-    "owner_mailing_hits": 277,
-    "motivated": 168,
-    "free_and_clear": 178,
-    "with_tenure": 277
+    "legals_errors": [
+      "The read operation timed out",
+      "The read operation timed out",
+      "HTTP Error 503: Service Unavailable"
+    ],
+    "legals_rows": 50000,
+    "parcels_matched": 42,
+    "doc_ids": 489,
+    "master_rows": 360,
+    "parties_errors": [
+      "HTTP Error 503: Service Unavailable"
+    ],
+    "grantee_rows": 0,
+    "owner_mailing_hits": 0,
+    "motivated": 26,
+    "free_and_clear": 18,
+    "with_tenure": 39
   }
 }
