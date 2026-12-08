@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-07T17:54:39Z",
+ "generated_utc": "2026-12-08T00:48:46Z",
  "verdict": "CONFLICTS",
- "count": 22,
+ "count": 21,
  "acris_good_through": "2026-10-31",
  "by_check": {
   "schema": 6,
@@ -9,8 +9,7 @@
   "status": 1,
   "sale-price": 8,
   "church": 1,
-  "board": 3,
-  "snapshot": 1
+  "board": 3
  },
  "conflicts": [
   {
@@ -201,15 +200,6 @@
    "address": "4638 White Plains Rd: both file gaps closed in the deal's favor",
    "detail": "matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed",
    "fix": "confirm the BBL on the next verification pass"
-  },
-  {
-   "check": "snapshot",
-   "file": "manifest.json",
-   "row": null,
-   "bbl": "",
-   "address": "",
-   "detail": "acris FAILED: https://data.cityofnewyork.us/resource/636b-3b5g.json?%24where=document_id+in%28%272026091600317001%27%2C%272026091600317003%27%2C%272026091600317005%27%2C%2720",
-   "fix": "see snapshot run log"
   }
  ]
 }

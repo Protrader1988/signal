@@ -1,7 +1,7 @@
-# BOUNTY integrity — 2026-12-07T17:54:39Z
+# BOUNTY integrity — 2026-12-08T00:48:46Z
 
-**CONFLICTS**: 22 named conflicts
-ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T03:41:50Z.
+**CONFLICTS**: 21 named conflicts
+ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20:32:31Z.
 
 ## board (3)
 - **board_export.csv** line 10 · 4638 White Plains Rd · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
@@ -32,9 +32,6 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T03
 - **offmarket.csv** line 195 · 3428 Jerome Avenue: line 195 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 196 · 305 East Kingsbridge Road: line 196 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 197 · 233 East 204 Street: line 197 has 13 fields, header has 14 → quote any value containing a comma
-
-## snapshot (1)
-- **manifest.json**: acris FAILED: https://data.cityofnewyork.us/resource/636b-3b5g.json?%24where=document_id+in%28%272026091600317001%27%2C%272026091600317003%27%2C%272026091600317005%27%2C%2720 → see snapshot run log
 
 ## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
