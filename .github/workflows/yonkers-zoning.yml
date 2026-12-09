@@ -1,0 +1,26 @@
+name: yonkers-zoning
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull the City of Yonkers zoning layer
+        run: python bounty/snapshot/yonkers_zoning.py
+      - name: Commit
+        run: |
+          git config user.name "bounty-bot"
+          git config user.email "bounty-bot@users.noreply.github.com"
+          git add bounty/snapshot/yonkers
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "Yonkers zoning layer snapshot (City of Yonkers GIS)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
