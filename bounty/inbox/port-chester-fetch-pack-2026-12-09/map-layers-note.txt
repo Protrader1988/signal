@@ -1,0 +1,73 @@
+PORT CHESTER, NY — ZONING MAP AND GIS LAYERS NOTE (Part 2, item d)
+Fetched / verified 2026-12-09. Official sources only.
+
+1. VILLAGE OF PORT CHESTER ArcGIS LAYER — NOT FOUND
+No Village of Port Chester ArcGIS Online organization, hosted zoning FeatureServer, or
+village GIS portal was located (web searches run 2026-12-09 for a village layer and for
+services.arcgis.com Port Chester zoning returned only Westchester County services).
+Consistent with the code itself: §345-201 provides that the Zoning Map is adopted by the
+Board of Trustees, kept on file in the Village offices, and that the Planning and Economic
+Development Zoning Administrator "shall maintain a digital copy of the Zoning Map on the
+Village's website." The official map product is therefore the adopted map (PDF / website
+digital copy), not a GIS service. If a village layer is ever published, the finish route is
+the Village Planning and Economic Development Department page on portchesterny.gov.
+
+2. OFFICIAL ADOPTED ZONING MAP — 2020 MAP IN PACK; CURRENT (2023) MAP NOT SAVED
+(a) Adopted May 20, 2020 map: SAVED. It is annexed to L.L. No. 4 of 2020 (Section 3 of the
+law replaces the former map with "the proposed new Official Zoning Map ... attached
+hereto") and appears as the final sheet of laws/LL-4-2020-form-based-code-adoption.pdf in
+this pack (sheet headed "The Zoning Map Update — Adopted May 20, 2020"; legend: CD-3,
+CD-3.R20, CD-3.R7, CD-3.R5, CD-4, CD-5, CD-5W, CD-6, CV, SD-PMU, SD-PRD, thoroughfares and
+special requirements). This 2020 map predates CD-6T refinements, CD-5T, C1, CD-4MU and R2F.
+(b) Current Official Zoning Map: annexed to L.L. No. 10 of 2023 (adopted April 3, 2023;
+companion text amendments in L.L. No. 9 of 2023, saved in this pack). Village
+DocumentCenter: View/1598 ("LOCAL LAW No. 10 of 2023 — CD4 AND RELATED ZONING MAP
+CHANGES"). NOT SAVED in this pack: on 2026-12-09 portchesterny.gov was unreachable from
+this environment (shell/curl connection failure; page fetcher network error), and the
+Wayback Machine availability API returned no archived snapshot of the View/255, View/1597
+or View/1598 DocumentCenter URLs.
+FINISH ROUTE: download DocumentCenter View/1598 from any network that can reach
+portchesterny.gov (the two companion PDFs, View/255 and View/1597, are already in this
+pack's laws/ folder, obtained for Part 1); failing that, a certified copy of the Official
+Zoning Map from the Village Clerk, or the Zoning Administrator's website digital copy
+maintained under §345-201.
+
+3. WESTCHESTER COUNTY PARCEL LAYER COVERING PORT CHESTER — RECORDED
+Service: MunicipalTaxParcels_Query (MapServer), Westchester County GIS
+URL: https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer
+Layer: "Port Chester Parcels" — Layer ID 450
+URL: https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/450
+Type: polygon feature layer; supported query formats JSON, geoJSON, PBF (openly queryable).
+Fields include: MUNNAME, SWIS, SBL, PRINTKEY, PROPADDRESS, PROPAPT, PROPCITY, PROPZIP,
+OWNERNAME, OWNERADDRESS, OWNERCITY, OWNERSTATE, OWNERZIP, PROPERTYCLASS, LOC_ST_NBR,
+LOC_STREET, SCHOOL_CODE, SCHOOL_NAME, SWISSBL, SHAPE.AREA, SHAPE.LEN.
+Vintage: the service's Document Info states "Data last updated: April 2025" (same vintage
+as the New Rochelle (Layer 400) and White Plains (Layer 465) parcel layers recorded in
+their packs). County disclaimer (service description): parcel data are provided by each
+municipality for general information and planning purposes only; boundaries are
+approximate and are NOT a survey or a definitive municipal tax map; authoritative tax maps
+reside with the local assessor.
+
+4. COUNTY "GENERALIZED ZONING" LAYER — EXISTS; EXPRESSLY NOT OFFICIAL
+Layer: "Generalized Zoning" — Layer ID 10, in the same county service:
+https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/10
+The county's own layer description states, verbatim in substance: the layer "represents a
+compilation of local zoning districts ... compiled and digitized from each of Westchester's
+43 municipalities between 2011 and 2024. It is important to note that it is not an
+officially adopted map of local zoning, but rather a depiction — or 'snapshot' — of local
+zoning at the time of compilation ... intended to be used for general reference purposes
+only," and directs inquiries to the local planning or municipal clerk's office.
+PORT CHESTER CURRENCY INSIDE THIS LAYER: selected updates were completed in 2015 and 2016
+for Port Chester (among Rye City, North Castle, Mamaroneck). The 2022/2023 county update
+round (Ardsley, Dobbs Ferry, Greenburgh, Lewisboro, Mount Pleasant, North Salem, New
+Castle, Village of Ossining, Peekskill) and the 2024 updates (Briarcliff Manor, Buchanan)
+did NOT include Port Chester. The Port Chester polygons in this layer therefore predate the
+2020 form-based code in substance (2015/2016 Euclidean districts) and MUST NOT be used as
+Port Chester zoning.
+Hosted copies of the same county compilation on ArcGIS Online (Westchester County org
+XKEHpOulfycN9cGC) carry the same not-official disclaimer: "wczoneupdate22" FeatureServer
+(layer 0; last edit November 17, 2022), "Zoning_ecode" FeatureServer, and "TUC_ZoneeCode"
+FeatureServer (last edit July 1, 2021). None is a Village of Port Chester product and none
+is official.
+
+CORRECTION Dec 9, 2026 (live browser read): the CURRENT official zoning map is the one adopted October 7, 2024, DocumentCenter View/2048 ("Official Zoning Map October 2024", 720 KB, listed Feb 27, 2025): https://www.portchesterny.gov/DocumentCenter/View/2048/Official-Zoning-Map-October-2024 — the date "Adopted October 7, 2024" is printed on the map itself. View/1598 is NOT the current map; it is the L.L. No. 10-2023 CD-4 map-change document (adopted April 3, 2023). The map PDF itself is not yet saved in this pack: portchesterny.gov is unreachable from the fetch shell (curl failed Dec 9, 2026, same as the fetcher's attempts); the browser network reaches it, so the finish route is a browser-side download or the Village Clerk certified copy.
