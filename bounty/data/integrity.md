@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-09T13:09:11Z
+# BOUNTY integrity — 2026-12-09T13:15:32Z
 
-**CONFLICTS**: 28 named conflicts
+**CONFLICTS**: 27 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20:32:31Z.
 
 ## board (3)
@@ -25,9 +25,8 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20
 - **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (13)
+## schema (12)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
-- **listings.csv** line 73 · 365 E 197th Street: line 73 has 11 fields, header has 18 → quote any value containing a comma
 - **market.csv** line 42: blank line at line 42 → delete the blank line
 - **offmarket.csv** line 193 · 3509 Webster Avenue: line 193 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 194 · 205 West Fordham Road: line 194 has 13 fields, header has 14 → quote any value containing a comma
