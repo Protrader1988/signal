@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-09T14:46:33Z
+# BOUNTY integrity — 2026-12-09T14:48:08Z
 
-**CONFLICTS**: 33 named conflicts
+**CONFLICTS**: 32 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20:32:31Z.
 
 ## board (3)
@@ -25,10 +25,9 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20
 - **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (18)
+## schema (17)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
-- **offmarket.csv** line 203: blank line at line 203 → delete the blank line
 - **offmarket.csv** line 193 · 3509 Webster Avenue: line 193 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 194 · 205 West Fordham Road: line 194 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 195 · 3428 Jerome Avenue: line 195 has 13 fields, header has 14 → quote any value containing a comma
@@ -39,11 +38,11 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20
 - **offmarket.csv** line 200 · 5235 Broadway: line 200 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 201 · 5564 Broadway: line 201 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 202 · 5645 Broadway: line 202 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 204 · 1240 Edward L Grant Highway: line 204 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 205 · 1370 Jerome Avenue: line 205 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 206 · 1392 Ogden Avenue: line 206 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 207 · 1165 Ogden Avenue: line 207 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 208 · 1427 Webster Avenue: line 208 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 203 · 1240 Edward L Grant Highway: line 203 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 204 · 1370 Jerome Avenue: line 204 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 205 · 1392 Ogden Avenue: line 205 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 206 · 1165 Ogden Avenue: line 206 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 207 · 1427 Webster Avenue: line 207 has 13 fields, header has 14 → quote any value containing a comma
 
 ## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
