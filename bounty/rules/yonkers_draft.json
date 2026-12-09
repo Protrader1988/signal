@@ -1,7 +1,7 @@
 {
   "id": "yonkers_draft",
   "name": "City of Yonkers, Westchester County (worked non-NYC example)",
-  "status": "UNBUILT",
+  "status": "PACK COMPLETE: awaiting Muse verification (no briefs, finder rows or letter supply until verified)",
   "scope_rule": "Not live: Bronx only until Nikko opens a second geography",
   "parcel_layer": {
     "source": "Westchester County GIS tax parcels (ArcGIS layer 483)",
@@ -20,7 +20,7 @@
   },
   "zoning": {
     "authority": "Zoning Ordinance of the City of Yonkers, Code Ch. 43 (eCode360, the City's codifier)",
-    "parking": "Table 43-4 (bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-4.pdf): apartments 1 per dwelling unit plus 0.33 per bedroom; senior citizen apartment house 0.5 per dwelling; applied per bedroom, never averaged. Downtown districts use Table 43-10 (UNREAD). Apartments within 1/4 mile of an active train station: \u00a7 43-130B / \u00a7 43-138 (UNREAD)",
+    "parking": "Table 43-4: apartments 1 per dwelling unit plus 0.33 per bedroom; senior citizen apartment house 0.5 per unit (per bedroom, never averaged). Downtown districts: Table 43-10 (bounty/inbox/yonkers-fetch-pack-2-2026-12-08/table-43-10.pdf; through 9-24-2024 by Ord. No. 10-2024): apartments within 0.25 mile of a train station 1 per unit, beyond it 1 per unit plus 0.33 per bedroom; senior 0.5 per unit. Citywide: \u00a7 43-138 (bounty/inbox/yonkers-fetch-pack-2-2026-12-08/sections-43-130-and-43-138-train-station-parking.txt; through 6-25-2013 by G.O. No. 5-2013): new apartment construction within 1/4 mile by pedestrian routing of an active passenger train station, 1 space per unit, measured lot line to station entrance. AASS: 4 per 1,000 SF GFA (\u00a7 43-48E(3)).",
     "as_of_right_20_plus": "not stated for any district until the pack passes (standing standard, 2026-12-08)",
     "districts_pending": [
       "PMD",
@@ -33,7 +33,9 @@
       "L.L. No. 4-2026 (3-24-2026)",
       "Ord. No. 10-2026 (9-15-2026)"
     ],
-    "districts": "see district_ledger"
+    "districts": "see district_ledger",
+    "affordable_housing": "Art. XV as replaced by L.L. No. 4-2026 (adopted as amended 3-24-2026; bounty/inbox/yonkers-fetch-pack-2-2026-12-08/article-xv-affordable-housing-current.txt, eCode node 52098612; the publisher prints no supplement line, currency established from the amended text: \u00a7 43-191B 40%-120% AMI, applicability to site plans submitted after March 17, 2026). Overlay to D-MX, UR-LD, UR-MD, UR-HD, SBD, M, MG, B, A and BA. Applies to multifamily developments that require zoning changes, variances, special exceptions or other discretionary approvals; developments under 20 units exempt. Large multifamily rental: 10% of the maximum authorized units affordable (40% of them at 40-65% AMI, 20% at 66-80%, 40% at 81-100%); ownership: 10% at 80-120% AMI. An as-of-right project is not subject.",
+    "height_maps": "Map B (43 Attachment 14, through 1-27-2026 by Ord. No. 1-2026: bounty/inbox/yonkers-fetch-pack-2-2026-12-08/map-b-height-district-map.pdf) and Map G (43 Attachment 19, Ord. No. 12-2022: bounty/inbox/yonkers-fetch-pack-2-2026-12-08/map-g-lmx-heights-district-map.pdf); Map F L-MX district map (bounty/inbox/yonkers-fetch-pack-3-2026-12-08/map-f-lmx-district-map.pdf). No City GIS layer carries height districts, so a parcel's height tier above the 66 ft / 65 ft base is read from the map per parcel at brief time and the read is recorded; until read, the base height applies."
   },
   "rents": {
     "market_leg": "MISSING: MHACY / Westchester County PHA payment standards (not pulled)",
@@ -80,18 +82,9 @@
     "no open (E)-designation equivalent named"
   ],
   "status_block": {
-    "UNREAD (blocks the town)": [
-      "AASS: \u00a7 43-48 (not in the fetch pack)",
-      "Table 43-10, downtown parking and loading (not in the fetch pack)",
-      "\u00a7 43-130B and \u00a7 43-138, train-station parking rule",
-      "Art. XV Affordable Housing as replaced by L.L. No. 4-2026 (final text on eCode360)",
-      "Map G (L-MX height districts) and Map B (downtown height districts) as map files, to place parcels in height tiers",
-      "SB Center subdistrict height: item (g) missing from the fetched rendering of \u00a7 43-47C(1)"
-    ],
-    "MISSING": [
-      "Ord. No. 1-2026 as filed by the City Clerk (the five-lot list is taken from the adopted-meeting agenda; adoption confirmed by the Map D amendment line)"
-    ],
-    "currency": "Tables 43-1/43-3 through Ord. No. 4-2025; Table 43-8 through Ord. No. 4-2023; \u00a7 43-45 through Ord. No. 13-2024; Map D through Ord. No. 1-2026; 2026 amendments: Ord. No. 1-2026 applied, Ord. No. 10-2026 read, L.L. No. 4-2026 UNREAD"
+    "UNREAD (blocks the town)": [],
+    "MISSING": [],
+    "currency": "Tables 43-1/43-3 through Ord. No. 4-2025; Table 43-8 through Ord. No. 4-2023; Table 43-10 through Ord. No. 10-2024; \u00a7 43-45 through Ord. No. 13-2024; Maps B and D through Ord. No. 1-2026; Art. XV per L.L. No. 4-2026 (text-established); Ord. No. 10-2026 read. No later Ch. 43 amendment is known."
   },
   "district_ledger": {
     "read_and_cited": {
@@ -126,14 +119,13 @@
       "DW": "Apartment houses not in the permitted lists (Table 43-2 (bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-2.pdf), DW District) or Table 43-1 (through Ord. No. 4-2025); former downtown district: no polygon in the City layer",
       "GC": "Apartment houses not in the permitted lists (Table 43-2 (bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-2.pdf), GC District) or Table 43-1 (through Ord. No. 4-2025); former district (Art. XVIII refers to the 'former GC District'); no polygon in the City layer",
       "C": "Apartment houses not in the permitted lists (Table 43-2 (bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-2.pdf), C District) or Table 43-1 (through Ord. No. 4-2025); the \u00a7 43-11 description's residential wording is not carried into either use table, which govern",
-      "CB": "Former district: Art. XVIII refers to the 'former CB District' (its designated development sites now carry 400 ft / FAR 6.0 within the downtown districts); no polygon in the City layer. Table 43-1 / 43-3 CB rules are not applied to any mapped parcel. Prior read: Apartment houses P (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025)); multifamily FAR 5.00, coverage 90%, 50 ft; designated development site FAR 6.00, coverage 100%, 25 ft min to 400 ft max (note 4), min apartment 350 SF (Table 43-3 (43 Attachment 3:1-3:3, amended through 3-11-2025 by Ord. No. 4-2025))"
+      "CB": "Former district: Art. XVIII refers to the 'former CB District' (its designated development sites now carry 400 ft / FAR 6.0 within the downtown districts); no polygon in the City layer. Table 43-1 / 43-3 CB rules are not applied to any mapped parcel. Prior read: Apartment houses P (Table 43-1 (43 Attachment 1:1, amended through 3-11-2025 by Ord. No. 4-2025)); multifamily FAR 5.00, coverage 90%, 50 ft; designated development site FAR 6.00, coverage 100%, 25 ft min to 400 ft max (note 4), min apartment 350 SF (Table 43-3 (43 Attachment 3:1-3:3, amended through 3-11-2025 by Ord. No. 4-2025))",
+      "AASS": "Apartment houses not a permitted use: \u00a7 43-48C(1) (bounty/inbox/yonkers-fetch-pack-2-2026-12-08/section-43-48-aass.txt; added 6-14-2016 by G.O. No. 10-2016) lists commercial principal uses, and Table 43-1 carries no AASS residential column (Table 43-1 governs; unlisted uses are prohibited). Publisher rendering drops five item letters in \u00a7 43-48C(1); the exclusion rests on Table 43-1. No official map geometry published (round 3 check)."
     },
     "verified_by_muse": {
-      "SB": "Apartment houses permitted in the Core, North and South subdistricts only (\u00a7 43-47, bounty/inbox/yonkers-fetch-pack-2026-12-08/section-43-47.txt); Core: FAR 3.0, 50 ft base / 80 ft total, 15 ft tower setback above 50 ft, rear yard 25 ft residential; North and South: FAR 10.0, 120 ft; Center (Central): FAR 4.0, coverage 90%, apartments not permitted, height MISSING (item (g) absent in the fetched rendering). Subdistrict polygons: City layer Zones_Shape (4 SB subdistricts)"
+      "SB": "Apartment houses permitted in the Core, North and South subdistricts only (\u00a7 43-47, bounty/inbox/yonkers-fetch-pack-2026-12-08/section-43-47.txt); Core: FAR 3.0, 50 ft base / 80 ft total, 15 ft tower setback above 50 ft, rear yard 25 ft residential; North and South: FAR 10.0, 120 ft; Center (Central): FAR 4.0, coverage 90%, apartments not permitted, height 40 ft (adopting ordinance G.O. No. 4-2011, item (g); the codified renderings drop the item: bounty/inbox/yonkers-fetch-pack-2-2026-12-08/section-43-47c1g-center-height-findings.md). Subdistrict polygons: City layer Zones_Shape (4 SB subdistricts)"
     },
-    "unread": [
-      "AASS (\u00a7 43-48)"
-    ],
+    "unread": [],
     "map_codes_not_in_43_11": {
       "PEP": "Planned Executive Park District created site by site under \u00a7 43-74D (Council designation of a 30+ acre OL/CM/IP site; FAR 1.0; 4 stories / 55 ft up to 8 stories / 105 ft); apartments not among its uses: excluded (bounty/inbox/yonkers-fetch-pack-2026-12-08/pdr-pep.md)",
       "PDR": "No PDR district exists in Ch. 43; the map code corresponds to a Planned Urban Redevelopment approval under \u00a7 43-72C / \u00a7 43-74F (special use permit, project-specific Council resolution): not as of right, excluded (bounty/inbox/yonkers-fetch-pack-2026-12-08/pdr-pep.md)"
@@ -148,15 +140,15 @@
   },
   "acceptance": {
     "a_code_source": "MET",
-    "b_district_rules": "NOT MET: UNREAD list above",
-    "c_parcel_district_source": "MET: City of Yonkers zoning layer ingested (bounty/snapshot/yonkers/zoning.geojson) and reconciled with Ord. No. 1-2026 by SBL override",
+    "b_district_rules": "MET: 32 of 32 districts accounted for (10 cited, 21 excluded, SB), plus PDR and PEP",
+    "c_parcel_district_source": "MET: City of Yonkers zoning layer + Ord. No. 1-2026 SBL overrides; IMO person cross-check per parcel",
     "d_program_layer": "MET",
     "e_flood_parcel": "MET (named)",
-    "count": "4 of 5"
+    "count": "5 of 5"
   },
   "layer_reconciliation": {
     "layer": "bounty/snapshot/yonkers/zoning.geojson (322 features, 28 codes; layer edited 2025-07-18; fetched 2026-12-09 02:55 UTC)",
-    "Ord. No. 1-2026": "Adopted 1-27-2026 (Map D header in the code reads 'Amended ... 1-27-2026 by Ord. No. 1-2026'). Rezones Block 621 Lot 25, Block 622 Lot 11, Block 621 Lot 1, Block 625 Lot 1 and Block 625 Lot 100 from I to D-MX and amends Maps A to D incl. a 150 ft maximum height clarification. Applied as an SBL override: these five lots are D-MX whatever the layer shows. Lot list is from the Jan 27, 2026 Council agenda text; the City Clerk's filed ordinance is the remaining confirmation.",
+    "Ord. No. 1-2026": "Adopted 1-27-2026 (Legistar annotated agenda, GO.1-2026) and codified: Map D and Map B history lines read 'Amended ... 1-27-2026 by Ord. No. 1-2026'. The five lots (Block 621 Lots 1 and 25, Block 622 Lot 11, Block 625 Lots 1 and 100) are applied as D-MX by SBL override. No standalone filed copy is published (bounty/inbox/yonkers-fetch-pack-2-2026-12-08/ord-1-2026-filed-copy-check.md); the codified maps carry the change.",
     "L.L. No. 4-2026": "Replaces Art. XV (Affordable Housing) in full; adopted as amended 3-24-2026; no map change. Final text = current Art. XV on eCode360: UNREAD",
     "Ord. No. 10-2026": "\u00a7 43-33J(2) through-lot front yards; no map change; read (bounty/inbox/yonkers-fetch-pack-2026-12-08/ord-10-2026.txt)",
     "overrides": [
@@ -186,5 +178,29 @@
         "district": "D-MX"
       }
     ]
+  },
+  "per_parcel_conditions": [
+    "District from the City layer, with the Ord. No. 1-2026 SBL overrides",
+    "A&I, CA and AASS have no published geometry and the layer has no codes for them (round 3 check): every Yonkers parcel that reaches a brief is cross-checked against its City IMO zoning field by a person (Muse), and a mismatch flags the parcel",
+    "Height tier above base read from Map B / Map G for that parcel and recorded",
+    "Art. XV applies only where a discretionary approval is sought"
+  ],
+  "zoning_record": {
+    "official_source_url": "https://ecode360.com/15113784",
+    "district": [
+      "MG",
+      "M",
+      "A",
+      "B",
+      "BA",
+      "PMD",
+      "L-MX",
+      "D-MX",
+      "UR-MD",
+      "UR-HD",
+      "SB (Core, North, South)"
+    ],
+    "code_section": "Table 43-1; Table 43-3; Table 43-6; Tables 43-8, 43-9; \u00a7 43-45; \u00a7\u00a7 43-236 to 43-245; \u00a7 43-47",
+    "read_date": "2026-12-09"
   }
 }
