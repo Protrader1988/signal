@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-09T13:31:56Z",
+ "generated_utc": "2026-12-09T14:46:33Z",
  "verdict": "CONFLICTS",
- "count": 27,
+ "count": 33,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 12,
+  "schema": 18,
   "duplicate": 2,
   "status": 1,
   "sale-price": 8,
@@ -28,6 +28,15 @@
    "bbl": "",
    "address": "",
    "detail": "blank line at line 42",
+   "fix": "delete the blank line"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 203,
+   "bbl": "",
+   "address": "",
+   "detail": "blank line at line 203",
    "fix": "delete the blank line"
   },
   {
@@ -118,6 +127,51 @@
    "bbl": "",
    "address": "5645 Broadway",
    "detail": "line 202 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 204,
+   "bbl": "",
+   "address": "1240 Edward L Grant Highway",
+   "detail": "line 204 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 205,
+   "bbl": "",
+   "address": "1370 Jerome Avenue",
+   "detail": "line 205 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 206,
+   "bbl": "",
+   "address": "1392 Ogden Avenue",
+   "detail": "line 206 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 207,
+   "bbl": "",
+   "address": "1165 Ogden Avenue",
+   "detail": "line 207 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 208,
+   "bbl": "",
+   "address": "1427 Webster Avenue",
+   "detail": "line 208 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
   {
