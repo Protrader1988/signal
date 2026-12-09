@@ -1,0 +1,53 @@
+WHITE PLAINS MAP / GIS LAYERS — Part 2 note (fetched 2026-12-09)
+
+ADOPTED ZONING MAP (legal source)
+- Zoning Ordinance §3.2: district boundaries are established on the map entitled
+  "Zoning Map, City of White Plains, New York," dated June 1, 1981, as amended and
+  certified by the City Clerk; the Official Copy is kept by the City Clerk, with copies
+  in the Departments of Planning and Building. Reduced-scale copies are included with
+  copies of the Ordinance.
+- A standalone official adopted-map PDF was NOT FOUND on the City website this round
+  (the City's Maps, Plans & Zoning page routes users to the ArcGIS apps below).
+  Finish route: live-browser session on cityofwhiteplains.com DocumentCenter
+  (the site returns empty replies to shell downloads) or Planning Department copy.
+
+CITY GIS — WP Planning Department ArcGIS org (org id JF5Jl1feo5zKtyZI;
+portal wp-planning.maps.arcgis.com; host services8.arcgis.com/JF5Jl1feo5zKtyZI)
+1. "Zoning" Feature Service (item 44f0bab80fb54f1994ba424da0f7668e) — the service
+   behind the City's public "Zoning" web mapping application:
+   https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services/Zoning_full/FeatureServer
+   Layer 0 "Zone_Lines_Complete" (polygons), 124 features.
+   Fields include Layer (district code), DistrictClassification, DistrictDetail, CPA,
+   R_FAR / N_FAR / C_FAR, LAPDU, Res_Pkng, Pk_p_DU, Pl_p_BDM.
+   editingInfo lastEditDate 1700514462437 = 2023-11-20. District codes present include
+   TD-1, PCD, PRD, PSRDD — but NOT TD-2 (created Dec 1, 2025) or PHCDD: this service
+   predates both mappings.
+   Exported: city-gis-zoning-full-zone-lines-complete.geojson (124 features).
+2. "ZoningWPcurrent" Feature Service (item 28e5992d19de444aa26fd854514fb1f5):
+   https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services/ZoningWPcurrent/FeatureServer
+   Layer 0 "ZoningWPcurrent" (polygons), 117 features. CAD-derived fields only
+   (Entity, Layer, Color, Handle...); no curated district attributes.
+   editingInfo lastEditDate 1770934202968 = 2026-02-12. District codes DO include
+   TD-2 and PHCDD. A companion web map in the same org is titled
+   "Zoning WP Current unofficial" — the City does not label this service the official map.
+   Exported: city-gis-zoningwp-current.geojson (117 features).
+3. "DensityBonusZones" Feature Service (item bb752b148750473eb66be6aad31f4c84):
+   https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services/DensityBonusZones/FeatureServer
+   Layer 0, 5 features (B-1, BR-1, BR-2, RM-0.7, RM-1) with MaxHeight / Stories /
+   SPHeight / DU fields — the §5.3 dimensional-schedule density-bonus areas.
+   editingInfo lastEditDate 1546618270475 = 2019-01-04 (stale; treat as reference only).
+   Exported: city-gis-density-bonus-zones.geojson (5 features).
+Also in the org: "S Zones" / "Special S Zones complete" services (§3.6 former special
+zones), "Special Setbacks" service, and a public "Zoning" Web Mapping Application
+(item 6213a8504207477087174339e14cdb62).
+
+WESTCHESTER COUNTY PARCELS
+- Service: MunicipalTaxParcels_Query (MapServer), Westchester County GIS:
+  https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer
+- Layer 465 "White Plains Parcels" (polygon Feature Layer; fields include SBL,
+  PRINTKEY, PROPADDRESS, OWNERNAME, PROPERTYCLASS). Service description states the
+  parcel data are provided by each municipality and "Data last updated: April 2025";
+  boundaries are approximate and authoritative tax maps reside with the local assessor.
+- Layer 10 "Generalized Zoning" EXISTS in the same county service. It is a county
+  composite/generalization across 43 municipalities and is NOT the City of White Plains'
+  official zoning — do not use it as the district source. (Express note per standard.)
