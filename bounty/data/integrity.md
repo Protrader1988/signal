@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-09T16:35:52Z
+# BOUNTY integrity — 2026-12-09T16:50:53Z
 
-**CONFLICTS**: 32 named conflicts
+**CONFLICTS**: 37 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20:32:31Z.
 
 ## board (3)
@@ -8,7 +8,8 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20
 - **board_export.csv** line 11 · 4638 White Plains Rd (Rank 2, Bronx B1) · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
 - **board_export.csv** line 130 · 4638 White Plains Rd: both file gaps closed in the deal's favor · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
 
-## church (1)
+## church (2)
+- **listings.csv** line 77 · 690 & 698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
 - **zoning.csv** line 46 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
 
 ## duplicate (2)
@@ -25,8 +26,12 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20
 - **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (17)
+## schema (21)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
+- **listings.csv** line 74: blank line at line 74 → delete the blank line
+- **listings.csv** line 75 · 1328 University Ave: line 75 has 11 fields, header has 18 → quote any value containing a comma
+- **listings.csv** line 76 · 215 E 179th St: line 76 has 11 fields, header has 18 → quote any value containing a comma
+- **listings.csv** line 77 · 690 & 698 E 166th St: line 77 has 11 fields, header has 18 → quote any value containing a comma
 - **market.csv** line 42: blank line at line 42 → delete the blank line
 - **offmarket.csv** line 193 · 3509 Webster Avenue: line 193 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 194 · 205 West Fordham Road: line 194 has 13 fields, header has 14 → quote any value containing a comma

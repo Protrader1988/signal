@@ -1,14 +1,14 @@
 {
- "generated_utc": "2026-12-09T16:35:52Z",
+ "generated_utc": "2026-12-09T16:50:53Z",
  "verdict": "CONFLICTS",
- "count": 32,
+ "count": 37,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 17,
+  "schema": 21,
   "duplicate": 2,
   "status": 1,
   "sale-price": 8,
-  "church": 1,
+  "church": 2,
   "board": 3
  },
  "conflicts": [
@@ -20,6 +20,42 @@
    "address": "",
    "detail": "blank line at line 72",
    "fix": "delete the blank line"
+  },
+  {
+   "check": "schema",
+   "file": "listings.csv",
+   "row": 74,
+   "bbl": "",
+   "address": "",
+   "detail": "blank line at line 74",
+   "fix": "delete the blank line"
+  },
+  {
+   "check": "schema",
+   "file": "listings.csv",
+   "row": 75,
+   "bbl": "",
+   "address": "1328 University Ave",
+   "detail": "line 75 has 11 fields, header has 18",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "listings.csv",
+   "row": 76,
+   "bbl": "",
+   "address": "215 E 179th St",
+   "detail": "line 76 has 11 fields, header has 18",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "listings.csv",
+   "row": 77,
+   "bbl": "",
+   "address": "690 & 698 E 166th St",
+   "detail": "line 77 has 11 fields, header has 18",
+   "fix": "quote any value containing a comma"
   },
   {
    "check": "schema",
@@ -263,6 +299,15 @@
    "address": "457 Willis Avenue",
    "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
    "fix": ""
+  },
+  {
+   "check": "church",
+   "file": "listings.csv",
+   "row": 77,
+   "bbl": "2026400024",
+   "address": "690 & 698 E 166th St",
+   "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD",
+   "fix": "hold out of targets unless buildability AND availability are verified in church_cleared.csv"
   },
   {
    "check": "church",
