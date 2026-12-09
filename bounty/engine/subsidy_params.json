@@ -306,7 +306,7 @@
    "source": "IRC §42; P.L. 119-21",
    "read": "2026-12-07",
    "params": {},
-   "reason": "does not price: 4% LIHTC equity price MISSING (no NYC 4% closing documents both equity and credits; national averages removed under the Job 16 rule); HDC 2026 Series G/H terms, 80% LTV, COI, MIP, reserves, 25% bond test and the $525,000 / $675,000 basis caps stay sourced",
+   "reason": "priced as a SCENARIO: 4% equity at $0.92 NYC OBSERVED (HFA Board Book Nov 12, 2026: Alafia Phase 4 and Atlantic West at $0.92; low point $0.88); HDC 2026 Series G/H terms, 80% LTV, COI, MIP, reserves, 25% bond test and the $525,000 / $675,000 basis caps",
    "applies": {},
    "borrower_gate": "for-profit and nonprofit both eligible; HPD sponsor review / adverse-findings threshold (QAP §VIII.A.9); application fee $3,000 for-profit / $2,000 nonprofit"
   },
@@ -924,11 +924,11 @@
  },
  "lihtc_equity": {
   "price_9pct": 0.9999,
-  "price_4pct": null,
+  "price_4pct": 0.92,
   "class_9pct": "LOCAL OBSERVED",
-  "class_4pct": "MISSING",
+  "class_4pct": "LOCAL OBSERVED",
   "rule": "Job 16 (Nikko standing rule 2026-12-08): NYC-observed deal prices only; the Novogradac / CohnReznick national averages ($0.81 / $0.82 / $0.827) are removed and never price",
-  "source": "NYC observed: Walker & Dunlop closed-deal notice Dec 2, 2025 (Melrose Concourse, $12,598,740 LIHTC equity) + HPD Credits Awarded, 2024 round ($1,260,000 annual credits reserved)",
+  "source": "NYC observed: Walker & Dunlop closed-deal notice Dec 2, 2025 (Melrose Concourse, $12,598,740 LIHTC equity) + HPD Credits Awarded, 2024 round ($1,260,000 annual credits reserved); 4%: NYS HFA Board Book, November 12, 2026 (hcr.ny.gov/november-12-2026-board-book), Finance & Program Committee project memo, Financial Partners block (Alafia Phase 4 and Atlantic West at $0.92, Innovative Urban Village Phase 2 at $0.88)",
   "observations_9pct": [
    {
     "deal": "Melrose Concourse (404 Claremont Pkwy, 1169 Washington Ave, 12 Gouverneur Pl, Bronx; 72 units, 60 LIHTC; Settlement Housing Fund / Beechwood)",
@@ -946,7 +946,6 @@
   ],
   "observation_count_9pct": 1,
   "setting_9pct": "conservative end of the observed range; one documented NYC 9% closing, so the range is that deal",
-  "missing_4pct": "No NYC 4% closing found that discloses both the equity amount and the credit amount: HDC board memos (Mar 20 and May 28, 2026) name syndicators and investors but no equity or credits; the Series G/H and 2026 J official statements and the Nostrand PACT POS publish no LIHTC equity; HCR / HPD press releases give equity without the credit amount. 4% scenarios print MISSING until one is documented.",
   "removed": {
    "price_9pct_national": "$0.81 (removed 2026-12-08, never prices)",
    "price_4pct_national": "$0.82 (removed 2026-12-08, never prices)",
@@ -960,8 +959,85 @@
    "2026-12-08: HDC board memos (Mar 20, May 28, 2026), 2026 Series G/H and J OS, Nostrand PACT POS: no equity or credit amounts",
    "2026-12-08: syndicator / lender closing notices (Walker & Dunlop, Merchants, Greystone, Novogradac deal briefs Sept-Dec 2026): NYC 4% notices give equity or bond amounts but no credit amount",
    "2026-12-08: Greystone Kittay House closing (Aug 2025) is a $40M bridge loan, no equity figure",
-   "LEAD: NYS HFA / HTFC board books publish each NYC project's estimated annual 4% allocation (e.g. Feb 13, 2025 book: $7,244,886 annual, $29,692/unit; May 2022 HTFC book: $2,586,836 and $3,372,348 annual). A pair needs a syndicator, lender or HCR equity figure for the same project."
-  ]
+   "LEAD: NYS HFA / HTFC board books publish each NYC project's estimated annual 4% allocation (e.g. Feb 13, 2025 book: $7,244,886 annual, $29,692/unit; May 2022 HTFC book: $2,586,836 and $3,372,348 annual). A pair needs a syndicator, lender or HCR equity figure for the same project.",
+   "2026-12-09: CLOSED by Muse: HFA Board Book Nov 12, 2026 prints committed investor prices (bounty/inbox/four-pct-equity-hunt-2026-12-09/)"
+  ],
+  "observations_4pct": [
+   {
+    "deal": "Vital Brooklyn Alafia Phase 4 (960 & 1000 Fountain Ave, Brooklyn; 536 units)",
+    "investor": "Wells Fargo Bank, N.A.",
+    "price_per_credit_dollar": 0.92,
+    "equity": 148201208,
+    "annual_credit": 16110438,
+    "equity_source": "NYS HFA Board Book, November 12, 2026 (hcr.ny.gov/november-12-2026-board-book), Finance & Program Committee project memo, Financial Partners block: 'LIHTC at $0.92' (approved Nov 12, 2026)",
+    "credit_source": "NYS HFA Board Book, November 12, 2026 (hcr.ny.gov/november-12-2026-board-book), Finance & Program Committee project memo, Financial Partners block (annual credit stated as approximate; 16,110,438 x 10 x 0.92 = 148,216,030 vs 148,201,208 stated)"
+   },
+   {
+    "deal": "Atlantic West (141 Van Siclen Ave, Brooklyn; 158 units)",
+    "investor": "Hudson Housing Capital",
+    "price_per_credit_dollar": 0.92,
+    "equity": 44900351,
+    "annual_credit": null,
+    "equity_source": "NYS HFA Board Book, November 12, 2026 (hcr.ny.gov/november-12-2026-board-book), Finance & Program Committee project memo, Financial Partners block: 'LIHTC at $0.92' (approved Nov 12, 2026)",
+    "credit_source": "price stated directly in the memo"
+   },
+   {
+    "deal": "Innovative Urban Village Phase 2 (Flatlands / Louisiana Aves, East New York, Brooklyn; 599 units)",
+    "investor": "Red Stone Equity Partners",
+    "price_per_credit_dollar": 0.88,
+    "equity": 157593119,
+    "annual_credit": null,
+    "equity_source": "NYS HFA Board Book, November 12, 2026 (hcr.ny.gov/november-12-2026-board-book), Finance & Program Committee project memo, Financial Partners block: 'LIHTC at $0.88' (approved Nov 12, 2026)",
+    "credit_source": "price stated directly in the memo"
+   }
+  ],
+  "observed_range_4pct": [
+   0.88,
+   0.92
+  ],
+  "low_point_4pct": 0.88,
+  "setting_4pct": "Nikko decision 2026-12-09 (via Muse): register $0.92, carried by two independent NYC deals at $0.92; $0.88 (Innovative Urban Village Phase 2) recorded as the observed low point, not the price. Note: the Job 16 instruction set the input at the conservative end of the observed range; this decision departs from it for 4%.",
+  "westchester_observations_4pct": [
+   {
+    "deal": "The Parker (South Broadway at Caryl Ave, Yonkers; 160 units)",
+    "investor": "Regions Affordable Housing",
+    "price_per_credit_dollar": 0.875,
+    "source": "NYS HFA Board Book, November 12, 2026 (hcr.ny.gov/november-12-2026-board-book), Finance & Program Committee project memo, Financial Partners block",
+    "use": "held for the Westchester packs' register; not used by the Bronx engine"
+   }
+  ],
+  "out_of_geography_record_only": [
+   {
+    "deal": "Haverstraw",
+    "price": 0.87
+   },
+   {
+    "deal": "Ithaca",
+    "price": 0.86
+   },
+   {
+    "deal": "Brentwood",
+    "price": 0.85
+   }
+  ],
+  "slihc_prices": {
+   "status": "AVAILABLE, NOT MODELED: the engine does not model the NYS State Low-Income Housing Credit",
+   "observations": [
+    {
+     "deal": "Alafia Phase 4",
+     "price": 0.67
+    },
+    {
+     "deal": "Atlantic West",
+     "price": 0.68
+    },
+    {
+     "deal": "The Parker (Yonkers)",
+     "price": 0.74
+    }
+   ],
+   "source": "NYS HFA Board Book, November 12, 2026 (hcr.ny.gov/november-12-2026-board-book), Finance & Program Committee project memo, Financial Partners block"
+  }
  },
  "hcr_9pct_2026": {
   "source": "HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",

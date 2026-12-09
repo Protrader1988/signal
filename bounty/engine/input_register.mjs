@@ -48,7 +48,7 @@ const tables = C.tables.map((t) => {
 });
 { const E = FILES.subsidy_params.lihtc_equity, o = E.observations_9pct || [];
   if (E.price_9pct != null && (!o.length || E.price_9pct !== Math.min(...o.map((d) => d.price_per_credit_dollar)))) fails.push("lihtc_equity.price_9pct is not the low end of its NYC observations");
-  if (E.price_4pct != null && !(E.observations_4pct || []).length) fails.push("lihtc_equity.price_4pct carries a number with no NYC 4% observation"); }
+  if (E.price_4pct != null && !(E.observations_4pct || []).some((o) => o.price_per_credit_dollar === E.price_4pct)) fails.push("lihtc_equity.price_4pct is not one of its documented NYC 4% observations"); }
 // outputs
 const by = (c) => rows.filter((r) => r.class === c).length + C.literals.filter((l) => l.class === c).length;
 const esc = (s) => String(s ?? "").replace(/\|/g, "/").replace(/\n/g, " ");

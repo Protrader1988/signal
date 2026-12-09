@@ -1,6 +1,6 @@
 # BOUNTY program coverage (Job 11)
 
-Generated 2026-12-09 16:51 UTC from bounty/engine/subsidy_params.json. 52 programs: 10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING. The table is the deliverable, not a claim of completeness: a program that cannot be sourced stays here as MISSING with its reason.
+Generated 2026-12-09 16:59 UTC from bounty/engine/subsidy_params.json. 52 programs: 10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING. The table is the deliverable, not a claim of completeness: a program that cannot be sourced stays here as MISSING with its reason.
 
 Status key: PRICED = enters the stack math from sourced parameters. STRUCTURE-ONLY = sourced rules, but a needed input is MISSING or the program is not confirmed current. FLAGGED = belongs to a lane no current brief is in, or is expired / terminated / VERIFY. MISSING = the program's own terms were not sourced.
 
@@ -26,7 +26,7 @@ Status key: PRICED = enters the stack math from sourced parameters. STRUCTURE-ON
 
 | Program | Status | Lane | Borrower gate | Key parameters | Source | Read | Reason |
 |---|---|---|---|---|---|---|---|
-| 4% LIHTC + tax-exempt bonds | PRICED | B2 / JOHN | for-profit and nonprofit both eligible; HPD sponsor review / adverse-findings threshold (QAP §VIII.A.9); application fee $3,000 for-profit / $2,000 nonprofit | - | IRC §42; P.L. 119-21 | 2026-12-07 | does not price: 4% LIHTC equity price MISSING (no NYC 4% closing documents both equity and credits; national averages removed under the Job 16 rule); HDC 2026 Series G/H terms, 80% LTV, COI, MIP, reserves, 25% bond test and the $525,000 / $675,000 basis caps stay sourced |
+| 4% LIHTC + tax-exempt bonds | PRICED | B2 / JOHN | for-profit and nonprofit both eligible; HPD sponsor review / adverse-findings threshold (QAP §VIII.A.9); application fee $3,000 for-profit / $2,000 nonprofit | - | IRC §42; P.L. 119-21 | 2026-12-07 | priced as a SCENARIO: 4% equity at $0.92 NYC OBSERVED (HFA Board Book Nov 12, 2026: Alafia Phase 4 and Atlantic West at $0.92; low point $0.88); HDC 2026 Series G/H terms, 80% LTV, COI, MIP, reserves, 25% bond test and the $525,000 / $675,000 basis caps |
 | 9% LIHTC (HCR / HPD rounds) | PRICED | B2 / MICHAEL | for-profit and nonprofit both eligible; competitive; experience scored, no numeric track-record gate published | hcr_slihc_per_unit_nyc: 31500 | NYC observed: Walker & Dunlop closed-deal notice Dec 2, 2025 + HPD Credits Awarded (2024 round); HCR: https://hcr.ny.gov/2026-multifamily-finance-9-rfp (pulled 2026-12-06) | 2026-12-08 | priced as a calendar-gated SCENARIO only (if awarded): equity at $0.9999 NYC OBSERVED (Melrose Concourse, Bronx: $12,598,740 equity on $1,260,000 annual HPD credits, closed Dec 2025); HCR NYC caps $35,000/unit and $2.8M/project annual; 2027 round dates MISSING, so never an assumed award |
 | NYS State LIHC | MISSING | 9% lane | NOT PUBLISHED / not read | per_unit_max_nyc: 31500 | HCR 2025 9% LIHTC term sheet (per residential unit maximum, NYC: up to $31,500) | 2026-12-07 | credit pricing MISSING; awarded only through the competitive round |
 | Brownfield Cleanup Program credits | MISSING | flagged lots | NOT PUBLISHED / not read | - | NYS DEC Environmental Remediation Sites (data.ny.gov c6ci-rzpg) | 2026-12-07 | snapshot step added to build.py; until it lands no lot can be flagged, and credit amounts are site-specific |

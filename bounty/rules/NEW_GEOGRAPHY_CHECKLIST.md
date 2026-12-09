@@ -59,3 +59,9 @@ No geography opens without Nikko's go. Nothing from a new pack feeds a letter un
 - [ ] Pack `status` set to `LIVE` by Nikko's decision.
 - [ ] Acceptance suites pass on the new geography's briefs: the envelope invariants, the Job 13 consistency audit, and a cold brief.
 - [ ] The portfolio view shows the geography's briefs separately, with their own data-as-of date.
+
+## Gaps and needs lists: digital routes only (Nikko standing rule, 2026-12-09, via Muse)
+- No needs list, gap note or report proposes buying a document, a City Clerk certified copy, or a FOIL request. Not as a finish route, not as a fallback.
+- A source that blocks Claude goes on the needs list as a FETCH PROBLEM for Muse, with the exact URL or portal named.
+- No gap is written as unobtainable until an online exhaustion log is attached: publisher portal, DocumentCenter, the municipality's full ArcGIS org, DOS local-law filings, agenda packets, archive copies (Wayback). A tool that fails to render a page is a tool limit: name the tool and how it failed.
+- "Not found" is written only after a second wave with different angles also comes back empty.
