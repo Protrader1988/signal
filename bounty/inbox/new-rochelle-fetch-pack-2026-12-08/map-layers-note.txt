@@ -1,0 +1,38 @@
+# MAP LAYERS — New Rochelle (verified 2026-12-09)
+
+## 1. City of New Rochelle zoning GIS layer
+NOT FOUND as a City-published ArcGIS Online feature layer. Searches of ArcGIS Online and the web
+returned no zoning feature service published by a City of New Rochelle organization. The City posts a
+GIS page and an Open Data catalog on its website (newrochelleny.com/gis; /open-data — the GIS page
+itself could not be fetched in this run), but no public zoning layer endpoint was located.
+The only ArcGIS zoning service surfaced by search (services.arcgis.com org RjTKod25O4b8SbZx,
+"M_Zoning_12232021") belongs to a different municipality (EDC district names) — NOT New Rochelle.
+
+## 2. Official adopted Zoning Map (fallback, saved in this pack)
+File: zoning-map-official-city-documentcenter-55.pdf (6,678,064 bytes, 1 page)
+Source: City of New Rochelle DocumentCenter, View/55 ("Zoning Map"),
+https://www.newrochelleny.gov/DocumentCenter/View/55/Zoning-Map?bidId=
+Face of map: "ZONING MAP — CITY OF NEW ROCHELLE NEW YORK — Adopted: 05/19/2005", with a printed
+"Revision Dates" table of City Council ordinances. Dates legible in the PDF text layer run from
+10/19/2005 (Ord. 234-2005) through 8/25/2020 — i.e., the published map's revision table does not
+show post-2020 amendments (e.g., Vanguard Overlay 2024/2025, Fifth Avenue cannabis 2025). Treat
+district boundaries for recently amended areas as UNVERIFIED against this map.
+The DOZ district map (§ 331-175.08) is inside doz-code-city-documentcenter-23172.pdf in this pack.
+
+## 3. Westchester County tax parcels — New Rochelle layer identity (CONFIRMED via REST)
+Service: MunicipalTaxParcels_Query (MapServer), Westchester County GIS,
+https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer
+Layer: 400 — "New Rochelle Parcels" (esriGeometryPolygon; capabilities Map, Query, Data;
+maxRecordCount 2000; spatial reference WKID 102715 / EPSG:2260 NY Long Island ft).
+Fields include: MUNNAME, SWIS, SBL, PRINTKEY, PROPADDRESS, PROPAPT, PROPCITY, PROPZIP, OWNERNAME,
+OWNERADDRESS, OWNERCITY, OWNERSTATE, OWNERZIP, PROPERTYCLASS, LOC_ST_NBR, LOC_STREET, SCHOOL_CODE,
+SCHOOL_NAME, CITYTOWN_NAME, CITYTOWN_SWIS, SWISSBL, SHAPE.AREA, SHAPE.LEN.
+Service description states: parcel data provided by each municipality for all 43 Westchester
+municipalities; data last updated April 2025; boundaries are approximate, NOT a survey substitute;
+authoritative and approved tax maps reside ONLY with the local (municipal) assessor.
+
+## 4. Westchester County generalized zoning (reference only — NOT official)
+Same county service, Layer 10 — "Generalized Zoning": a compilation of local zoning districts
+digitized from the 43 municipalities between 2011 and 2024. Its own description states it is
+"not an officially adopted map of local zoning" and is a snapshot for general reference only;
+current designations must be verified with the municipality. Do NOT use as the zoning of record.
