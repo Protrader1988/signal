@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-09T18:44:29Z
+# BOUNTY integrity — 2026-12-09T20:14:03Z
 
-**CONFLICTS**: 34 named conflicts
+**CONFLICTS**: 35 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20:32:31Z.
 
 ## board (3)
@@ -16,7 +16,7 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20
 - **zoning.csv** line 44 · 1074 University Ave · BBL 2025260048: BBL 2025260048 appears on lines 42 and 44 → merge the rows or mark one superseded
 - **zoning.csv** line 70 · 1331-1343 Intervale Ave · BBL 2029650225: BBL 2029650225 appears on lines 39 and 70 → merge the rows or mark one superseded
 
-## sale-price (8)
+## sale-price (9)
 - **comps.csv** line 4 · 2302 Andrews Avenue North · BBL 2032180022: sale 2026-11-10 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 5 · 1077 Intervale Avenue · BBL 2027000048: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 - **comps.csv** line 16 · 721 Saint Ouen Street · BBL 2051130011: no ACRIS deed within 120 days of 2026-10-30 (last deed 2002-03-08) → verify the sale or drop the comp
@@ -25,6 +25,7 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20
 - **comps.csv** line 20 · 2923 Bruckner Boulevard · BBL 2053090047: sale 2026-11-23 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 
 ## schema (18)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line

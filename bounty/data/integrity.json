@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-09T18:44:29Z",
+ "generated_utc": "2026-12-09T20:14:03Z",
  "verdict": "CONFLICTS",
- "count": 34,
+ "count": 35,
  "acris_good_through": "2026-10-31",
  "by_check": {
   "schema": 18,
   "duplicate": 2,
   "status": 1,
-  "sale-price": 8,
+  "sale-price": 9,
   "church": 2,
   "board": 3
  },
@@ -271,6 +271,15 @@
    "bbl": "2023070016",
    "address": "457 Willis Avenue",
    "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
+  },
+  {
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 27,
+   "bbl": "2033180051",
+   "address": "2789 Morris Avenue",
+   "detail": "sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published",
    "fix": ""
   },
   {
