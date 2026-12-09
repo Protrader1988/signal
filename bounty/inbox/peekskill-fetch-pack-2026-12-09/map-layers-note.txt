@@ -1,0 +1,236 @@
+PEEKSKILL GIS / MAP LAYERS NOTE — fetched December 9, 2026
+BOUNTY fetch pack, Part 2, item (d). Official sources only.
+
+================================================================
+1. CITY OF PEEKSKILL ARCGIS LAYER (city org) — EXISTS
+================================================================
+Web map: "Peekskill Zoning Map" (ArcGIS Online item d9008cdbbdd54589833d6b74bb7d0cb8)
+  Owner: petererwin. Source credited: City of Peekskill Department of
+  Planning & Development. Item created 2026-01-05; item modified 2026-06-30.
+
+Zoning layer in that web map: "Zoning_Districts_polygons"
+  Service URL: https://services.arcgis.com/JkJtWZlydMmt6KMo/arcgis/rest/services/Zoning_Districts/FeatureServer/0
+  serviceItemId: b8389423c6874593910d5b726d63a26d
+  Web-map definition expression: MUN = 'PKS'
+  editingInfo: lastEditDate = dataLastEditDate = 1768320933456 (2026-01-13);
+               schemaLastEditDate = 1767899637112 (2026-01-08)
+  Feature count, MUN='PKS': 73 polygons (count query + export agree)
+  All 73 features: YEARUPDATED = 2023
+  District tally (ZONING): R-4 x9, R-1A x8, C-4 x6, R-1B x5, R-1C x5,
+    R-6 x5, R-2 x5, C-3 x4, PRD x3, C-1 x3, M-1 x3, R-3 x3, M-2 x2,
+    W-F3 x2, PCD x2, W-F PRD x1, W-F1 x1, R-5 x1, M-2A x1, M-3 x1,
+    C-2 x1, W-F2 x1, M-2B x1
+  GeoJSON export saved in this pack: peekskill-zoning-city-layer.geojson
+    (516,167 bytes; where MUN='PKS', outFields=*, f=geojson)
+
+LINEAGE CAVEAT: the layer schema (STORIES, BLDG_COVER, TOT_COVERA, MUN,
+GENCODE, ZONE_NAME, GENZDESC, ZONING, YEARUPDATED, MAX_FAR, MAX_HGHT,
+MAX_UNITS, MIN_LOT) is the Westchester County Generalized Zoning schema,
+and every Peekskill polygon carries the county's 2023 update stamp.
+Nothing in the service or web map states this layer is the officially
+adopted zoning map. Treat as the county-derived depiction hosted by the
+City — NOT the adopted map.
+
+Other layers in the City's web map (same org JkJtWZlydMmt6KMo):
+  LWRP Boundary (LWRP_Boundary/FeatureServer/0); National Register of
+  Historic Places Listings; Local Historic District & Properties
+  (Downtown_Historic_District/FeatureServer/0); Garbage Collection Map.
+
+================================================================
+2. OFFICIAL ADOPTED ZONING MAP — NOT POSTED ONLINE
+================================================================
+The official Zoning Map is the map established by City Code §575-4 and
+referenced throughout Ch. 575 (Table of Zoning Map Amendments at the end
+of the chapter), kept at the City Clerk. No official adopted map PDF is
+posted by the City. See section 5 (ONLINE EXHAUSTION — Dec 9, 2026) for
+the full online hunt record; no offline route is named there, per
+Nikko's Dec 9, 2026 rule.
+
+City-posted map PDFs (DocumentCenter) are BOTH the Westchester County GIS
+product, expressly not the adopted map:
+  - View/481  "Zoning Map 2023"
+  - View/2939 "Zoning Map - 11x17"
+  Produced by Westchester County GIS (Michaelian Office Building,
+  148 Martine Ave Rm 214, White Plains, NY); map dated January 2026.
+  Map text states the Peekskill zoning data was last updated in 2023
+  (View/481 printing: 2022) and that the map "is not an officially adopted
+  map of local zoning, but rather a depiction - or 'snapshot' - of local
+  zoning at the time of compilation... for general reference purposes only."
+  Download update (Dec 9, 2026): shell curl DID reach the City
+  DocumentCenter binary endpoints later the same day. View/481 was
+  downloaded live (HTTP 200, 4,928,796 bytes) and its text re-verified:
+  "The Zoning District data for the City of Peekskill was last updated
+  in 2022. It is important to note that it is not an officially adopted
+  map of local zoning, but rather a depiction - or "snapshot"..." with
+  the Westchester County GIS credit (Michaelian Office Building).
+  View/2939's binary download still fails from the shell (connection
+  reset after the ?bidId= redirect); its identity as the same county
+  product (11x17 print, map dated January 2026) stands on the earlier
+  fetch read recorded above. Neither PDF was saved into this pack —
+  both are the county depiction, not zoning sources.
+
+================================================================
+3. WESTCHESTER COUNTY PARCEL LAYER — PEEKSKILL
+================================================================
+Service: MunicipalTaxParcels_Query (MapServer)
+  https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer
+Layer: 429, "Peekskill Parcels" (Feature Layer, polygon)
+  Service item id: e66ae8dfd26b46339f3b07d5584be804
+  ArcGIS Server 11.5; capabilities Map/Query/Data; supported query
+  formats include geoJSON; maxRecordCount 2000.
+  Fields include: PRINTKEY, SBL, SWIS, PROPADDRESS, OWNERNAME,
+  PROPERTYCLASS.
+Vintage: the layer pjson as fetched exposes NO editingInfo / last-edit
+block — no per-layer vintage date is published in the metadata.
+Recorded as not exposed.
+
+================================================================
+4. COUNTY "GENERALIZED ZONING" — EXISTS, EXPRESSLY NOT OFFICIAL
+================================================================
+Layer 10, "Generalized Zoning," MunicipalTaxParcels_Query service (same
+service as above). Also published by Westchester County GIS as the
+ArcGIS Online feature service "Zoning Districts" (owner datahub_wcgis;
+DataHub_EnvironmentandPlanning MapServer layer 207) and surfaced in the
+county's "City of Peekskill Land Use and Zoning Districts" web app
+(items 30e32e96525449af9e0f8d32f4d8e1f9 and a9054b2b1a68442f9859d948d69e829d).
+Fields: OBJECTID, STORIES, BLDG_COVER, TOT_COVERA, MUN, GENCODE, ACRES,
+OVERLAY, ZONE_NAME, GENZDESC, ZONING, YEARUPDATED. maxRecordCount 2000;
+supportedQueryFormats JSON, geoJSON, PBF.
+
+Layer description, VERBATIM (from the layer pjson):
+"This data layer represents a compilation of local zoning districts and
+is based on zoning information compiled and digitized from each of
+Westchester's 43 municipalities between 2011 and 2024. It is important
+to note that it is not an officially adopted map of local zoning, but
+rather a depiction - or "snapshot" - of local zoning at the time of
+compilation. As such, this data layer is intended to be used for general
+reference purposes only. Since local zoning is constantly subject to
+change, inquiries regarding current status of local zoning districts,
+zoning designations of specific parcels, and exact use and bulk
+requirements should be verified at the local level by contacting the
+local planning or municipal clerk's office. Selected updates were
+completed for this data layer in 2015 and 2016 for the municipalities of
+Rye City, Town of North Castle, Village of Mamaroneck and Port Chester.
+Updates for the City of Mount Vernon were completed in April 2021. In
+2022/2023 Westchester County conducted an outreach project to obtain
+updated data. The following municipalities were updated during this
+time: Ardsley, Dobbs Ferry, Greenburgh, Lewisboro, Mount Pleasant,
+North Salem, New Castle, Village of Ossining, and Peekskill. Updates
+for Briarcliff Manor and Buchanan were made in 2024. Buchanan has one
+overlay district which is an exception because no other polygons should
+be overlapping."
+
+DO NOT USE this layer (or prints of it) as a zoning source for the
+platform. The City-posted zoning map PDFs in section 2 are prints of
+this same county depiction.
+
+================================================================
+5. ONLINE EXHAUSTION — Dec 9, 2026 (supersedes the "City Clerk /
+   FOIL" finish routes printed in section 2 above)
+================================================================
+Per Nikko's Dec 9, 2026 rule, no Clerk/FOIL route is named for a gap
+until the online routes are exhausted and logged. An exhaustive online
+hunt for the ADOPTED Zoning Map (the map established by §575-4) was run
+Dec 9, 2026. Result: EXHAUSTED — no public online source carries the
+adopted map. Routes tried and results:
+
+(1) NYS DEPARTMENT OF STATE LOCAL LAWS DATABASE
+    (dos.ny.gov/local-law-search; app at locallaws.dos.ny.gov).
+    Form-driven multi-step application (Law Type → Municipality Type →
+    Name) that the text-fetch environment cannot drive; scope finding
+    stands regardless: the database holds only local laws filed on or
+    after Jan 1, 1998. Peekskill's zoning, including the §575-4 map, was
+    established by the ORDINANCE of 2-25-1991 — an ordinance, not a
+    local law, and pre-1998 — so the adopting instrument and its map are
+    outside the database by design. Post-1998 Peekskill zoning local
+    laws in the database (e.g. L.L. 12-2015, L.L. 8-2023, L.L. 13-2025)
+    are text amendments; their codified text is already captured via
+    eCode360; none re-adopts or republishes the full §575-4 map.
+
+(2) CITY DOCUMENTCENTER / AGENDACENTER SWEEP
+    City host (cityofpeekskillny.gov) is unreachable via the text
+    fetcher (browser.open network errors on DocumentCenter/Search and
+    AgendaCenter/Search URLs); the sweep was completed via the
+    search-engine index of the DocumentCenter plus Wayback CDX domain
+    sweeps (see route 3), and shell curl DID reach the DocumentCenter
+    binary endpoints directly — View/763 and View/481 were downloaded
+    live Dec 9, 2026 (see the View/763 finding below and the section 2
+    download update). The
+    only zoning-map documents posted are View/481 and View/2939 (county
+    prints, section 2 above) and View/763 "Zoning Map — Updated PDF"
+    (see below). City pages presenting maps: /214 "City's Zoning Map"
+    (presents the county map / city ArcGIS app), /731 "Zoning Code and
+    Maps," /612 "Code-Zoning-Information." The TOD RFEI (DocumentCenter
+    View/2211, March 2024) contains WF zoning TEXT and an "LWRP Central
+    Planning Area Map" — planning-area maps, not the adopted map. The
+    base map's adopting ordinance (1991) predates the online
+    AgendaCenter, so no adopting agenda packet can exist there; later
+    map amendments are text-geography amendments.
+    NEW FINDING — View/763 "Zoning Map — Updated PDF": retrieved live
+    from the City DocumentCenter Dec 9, 2026 (HTTP 200). PDF metadata:
+    created in Esri ArcMap 10.5.0.6491, authored Jan 24, 2020, modified
+    Feb 7, 2020; one page, 36"×24" sheet. Rendered and inspected: a raw
+    ArcMap data-frame export — parcel linework and district boundary
+    lines with NO title block, NO legend, NO district labels, NO
+    adoption date and NO certification. It is the City's Feb 2020 GIS
+    working depiction behind the /214 page, NOT the adopted §575-4 map.
+    (The live file also renders with xref/stream errors; archived
+    Wayback copies of the same item, digest LRVDE67HIL3AI2XJXAFJNFAENSVQ3YE3,
+    run ~6.6 MB.)
+
+(3) WAYBACK MACHINE (CDX domain sweeps, statuscode 200)
+    Swept cityofpeekskillny.gov, cityofpeekskill.com and
+    ny-peekskill.civicplus.com for zoning/map URLs. Archived map PDFs:
+    Indian Point EPZ map (View/1055), downtown historic district map
+    (View/1180), garbage maps, winter parking maps, parade/event maps —
+    NO adopted zoning map PDF. Archived pages include /214 City's Zoning
+    Map (snapshots 20251107005406 "February-2020" slug and
+    20260215062032) and /731 Zoning Code and Maps (20251220183316) —
+    both present the county depiction / ArcGIS app. (Two browser.open
+    attempts on the Wayback snapshots returned HTTP 403; the CDX index
+    evidence stands. A 2014-era Assessor page, "zoning-map-42009,"
+    appears in the cityofpeekskill.com sweep as an HTML page capture —
+    an assessor reference page, not an adopted-map instrument.)
+
+(4) COMPREHENSIVE PLAN / DRI / LWRP DOCUMENTS
+    The Peekskill LWRP is hosted by NYS DOS at
+    docs.dos.ny.gov/opd-lwrp/LWRP/Peekskil_Cl/Original/ (folder
+    enumerated via Wayback CDX): full LWRP (City of Peekskill.pdf,
+    10,174,713 bytes), PeekskillAppA1.pdf (Appendix A-I = adopted zoning
+    ordinance TEXT, Waterfront District — text, not the map), AppA2–A4,
+    Sections I–VIII, PeekskillPN2005.pdf, and PeekskillMaps.pdf.
+    PeekskillMaps.pdf was downloaded via its Wayback snapshot
+    (20161220052302id_, 1,140,020 bytes, 6 pp., OmniPage OCR scan,
+    Sasaki Associates) and inspected page by page Dec 9, 2026: Map No. 1
+    Coastal Boundary; page 4 = "MAP NO. 4 — EXISTING ZONING" (visually
+    verified from the rendered page: legend Coastal Boundary / City
+    Boundary / Zone Boundary; source of data City of Peekskill Planning
+    Department; title block reads "THIS MAP WAS DEVELOPED FOR USE AS A
+    PLANNING DOCUMENT. DELINEATIONS MAY NOT BE EXACT"). It depicts only
+    two waterfront subareas (WF-1, WF-PRD) and predates the 1991
+    recodification and all later amendments (WF-3 added 2015; C-3
+    residential 2023). It is an LWRP planning figure, NOT the adopted
+    §575-4 Zoning Map, and was NOT saved into this pack as a zoning
+    source. The LWRP Section IV text confirms the LWRP rests on the 1967
+    Land Use Plan + 1981 supplement + 1990 Waterfront supplement.
+
+(5) WESTCHESTER COUNTY PLANNING / GIS
+    The County Planning Department does not adopt or host municipal
+    adopted maps. Its only zoning product is the Generalized Zoning
+    compilation (ArcGIS service wczoneupdate22,
+    services.arcgis.com/XKEHpOulfycN9cGC), whose own description
+    expressly states it "is not an officially adopted map of local
+    zoning" and directs inquiries to the municipality (see section 4).
+    County planning base studies are land-use inventories, not adopted
+    zoning.
+
+CONCLUSION: The adopted §575-4 Zoning Map is not published in any
+public online source found by the five routes above. Every online
+Peekskill zoning depiction traces to the Westchester County Generalized
+Zoning compilation (expressly unofficial) or to City GIS working
+exports (View/763, the city ArcGIS layer) that carry no adoption
+instrument. The pack therefore rests on the codified Ch. 575 TEXT
+(district list §575-3, per-district sections, and the Table of Zoning
+Map Amendments) for district law, and treats all map depictions as
+reference only. Any further route is an offline one and is NOT named
+here, per the Dec 9, 2026 rule.
