@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-09T16:53:08Z",
+ "generated_utc": "2026-12-09T16:54:21Z",
  "verdict": "CONFLICTS",
- "count": 37,
+ "count": 34,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 21,
+  "schema": 18,
   "duplicate": 2,
   "status": 1,
   "sale-price": 8,
@@ -29,33 +29,6 @@
    "address": "",
    "detail": "blank line at line 74",
    "fix": "delete the blank line"
-  },
-  {
-   "check": "schema",
-   "file": "listings.csv",
-   "row": 75,
-   "bbl": "",
-   "address": "1328 University Ave",
-   "detail": "line 75 has 11 fields, header has 18",
-   "fix": "quote any value containing a comma"
-  },
-  {
-   "check": "schema",
-   "file": "listings.csv",
-   "row": 76,
-   "bbl": "",
-   "address": "215 E 179th St",
-   "detail": "line 76 has 11 fields, header has 18",
-   "fix": "quote any value containing a comma"
-  },
-  {
-   "check": "schema",
-   "file": "listings.csv",
-   "row": 77,
-   "bbl": "",
-   "address": "690 & 698 E 166th St",
-   "detail": "line 77 has 11 fields, header has 18",
-   "fix": "quote any value containing a comma"
   },
   {
    "check": "schema",
