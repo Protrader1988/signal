@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-09T13:08:24Z",
+ "generated_utc": "2026-12-09T13:09:11Z",
  "verdict": "CONFLICTS",
- "count": 26,
+ "count": 28,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 11,
+  "schema": 13,
   "duplicate": 2,
   "status": 1,
   "sale-price": 8,
@@ -12,6 +12,24 @@
   "board": 3
  },
  "conflicts": [
+  {
+   "check": "schema",
+   "file": "listings.csv",
+   "row": 72,
+   "bbl": "",
+   "address": "",
+   "detail": "blank line at line 72",
+   "fix": "delete the blank line"
+  },
+  {
+   "check": "schema",
+   "file": "listings.csv",
+   "row": 73,
+   "bbl": "",
+   "address": "365 E 197th Street",
+   "detail": "line 73 has 11 fields, header has 18",
+   "fix": "quote any value containing a comma"
+  },
   {
    "check": "schema",
    "file": "market.csv",
