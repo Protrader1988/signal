@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-09T13:21:53Z · finished 2026-12-09T13:22:28Z · code 0dae3f1
+Started 2026-12-09T15:29:24Z · finished 2026-12-09T15:29:58Z · code d9ee6c0
 
 coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 11,971 candidate lot sets): 15 of 15 screen-passing lot sets with a real price carry a live brief. 8,588 lot sets pass on the DOF proxy: 82 carry a live brief + 8,506 an off-market brief = 8,588 (0 without). The off-market index holds 8,507 rows (1 not in the current finder).
 Brief count reconciliation: 104 brief files = 104 briefs.csv rows = 100 with a verdict (57 PURSUE, 34 HOLD, 9 PASS) + 4 without (KILLED, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 103 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-09 13:22 UTC
+Briefs generated in this run: 104 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-09 15:29 UTC
 
 ```
 == brief_test.mjs
@@ -256,7 +256,7 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 119/121 = 98.3%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 124/126 = 98.4%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  every Bronx listing carries an envelope at intake  — 31 of 31 listings evaluated (17 in qualifying districts); unresolvable rows are named in finder.md
 PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
 PASS  top-20: no pure-manufacturing parcel
