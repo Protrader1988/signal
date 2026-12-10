@@ -1,23 +1,25 @@
 {
  "id": "yonkers_draft",
  "name": "City of Yonkers, Westchester County (worked non-NYC example)",
- "status": "PACK COMPLETE: awaiting Muse verification (no briefs, finder rows or letter supply until verified)",
+ "status": "VERIFIED by Muse 2026-12-09 at de24815; citywide parcel snapshot and address index built 2026-12-10",
  "scope_rule": "Not live: Bronx only until Nikko opens a second geography",
  "parcel_layer": {
   "source": "Westchester County GIS tax parcels (ArcGIS layer 483)",
   "snapshot_dir": "bounty/snapshot/yonkers",
   "id_field": "PRINTKEY",
   "bbl_prefix": null,
-  "address_index": null,
+  "address_index": "bounty/snapshot/yonkers/address_index.json (33,645 normalized addresses to PRINTKEY)",
   "town_regex": "^yonkers$",
   "town_contains": "yonkers",
   "address_suffix_regex": "\\b(YONKERS|NY)\\b.*$",
   "gaps": [
-   "Zoning layer snapshot: built (bounty/snapshot/yonkers_zoning.py; City Yonkers_Zoning_Map, 322 features, 28 codes, layer edited 2025-07-18)",
-   "County parcel snapshot: built for the override parcels only (bounty/snapshot/yonkers_parcels.py: A&I, AASS, CA and the Ord. No. 1-2026 lots); a citywide parcel snapshot is not built yet",
-   "Address index: not built (needed before Yonkers briefs or finder rows, which stay off until verification)",
+   "Zoning layer snapshot: built (bounty/snapshot/yonkers_zoning.py; 322 features, 28 codes, layer edited 2025-07-18)",
+   "Citywide parcel snapshot: built (bounty/snapshot/yonkers_parcels_city.py; 36,463 parcels, all assigned a district except 2 with no City polygon at the point: 6.-6312-1 and 1.-189-21, which never reach a brief without a person check)",
+   "Address index: built (33,645 addresses)",
+   "SB parcels (174) carry the SB code only; the Core / North / South / Center subdistrict is read per parcel from § 43-47 / Map E before any SB brief",
    "Ownership/recordings: Westchester County Clerk recordings, no open bulk API named"
-  ]
+  ],
+  "parcels": "bounty/snapshot/yonkers/parcels.csv (36,463 parcels, Westchester County Layer 483, fetched 2026-12-10; district from the City layer at a representative point, then the pack overrides)"
  },
  "zoning": {
   "authority": "Zoning Ordinance of the City of Yonkers, Code Ch. 43 (eCode360, the City's codifier)",

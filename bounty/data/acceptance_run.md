@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-10T01:09:02Z · finished 2026-12-10T01:09:42Z · code de24815
+Started 2026-12-10T01:28:58Z · finished 2026-12-10T01:29:31Z · code 4895266 + uncommitted engine changes
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -12,13 +12,13 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json ca453bc657a1
+- bounty/engine/subsidy_params.json 58bead2f4cc7
 - bounty/snapshot/manifest.json b45b8e567945
 
 Briefs coverage (finder, 11,972 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 8,586 lot sets pass on the DOF proxy: 82 carry a live brief + 8,504 an off-market brief = 8,586 (0 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 107 brief files = 107 briefs.csv rows = 102 with a verdict (57 PURSUE, 36 HOLD, 9 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 106 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-10 01:09 UTC
+Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-10 01:29 UTC
 
 ```
 == brief_test.mjs
@@ -72,6 +72,7 @@ PASS  0. params wage_485x carries a source  — HPD 485-x page; Muse program dee
 PASS  0. params developer_fee carries a source  — HPD QAP Feb 23, 2026 §IX; HDC NC sheet (Nov 2024 / Jan 2025) §7; NCF J
 PASS  0. params bcp_treatment carries a source  — HPD NCF / HDC NC sheets (Muse read 2026-12-08)
 PASS  0. params ih_studio_rents carries a source  — https://www.nyc.gov/site/hpd/services-and-information/inclusionary-hou
+PASS  0. params federal_entitlements_nyc_2026 carries a source  — NYC 2026-2030 Consolidated Plan / 2026 Annual Action Plan (June 25, 20
 PASS  0. 485-x wage floor rate escalated to 2026-12-07: $40 x 1.025^2 = $42.025
 PASS  1. 1720 Boone: 485-x-only and UAP+485-x stacks price; UAP applies the 20%-at-40% deep band (AFA 10,000 SF+)
 PASS  1. 1720 Boone: LIHTC stacks list blockers and do not price (no 4% HPD line under 120 units; equity price MISSING)
@@ -232,8 +233,8 @@ JOB 1 ACCEPTANCE PASS: manifest complete; Phase 1 values reproduced from the sna
 == expansion zoning rule
 PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 0 towns counted
 == input_register.mjs (Job 16)
-PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 386 inputs, 0 violations
-REGISTER: 39 LOCAL OBSERVED · 270 PUBLISHED TERMS · 52 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
+PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 417 inputs, 0 violations
+REGISTER: 39 LOCAL OBSERVED · 301 PUBLISHED TERMS · 52 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
 == letter_gate_test.py
 PASS  planted post-letter deed caught (2301 Grand Concourse)  — new deed 2026-06-10 (doc 2026060800646001) GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC; new DOB filing 2026-09-02: DOB NOW Construction Fence X0144
 PASS  unchanged letter returns GO (742 E 214th)

@@ -1,130 +1,190 @@
 {
-  "id": "westchester_programs",
-  "geography": "Westchester County, NY (county layer)",
-  "kind": "PROGRAM_INVENTORY",
-  "status": "REFERENCE",
-  "scope_rule": "Reference data under the Job 13 rule-pack on-ramp. Not live: no parcels, briefs or verdicts. Bronx only until Nikko opens a geography.",
-  "inventory_date": "2026-12-08",
-  "hub": {
-    "url": "https://homes.westchestercountyny.gov/developers/overview",
-    "read": "BLOCKED: the hub refuses automated fetches (robots). Inventory built from the hub's own Funding Sources page (homes.westchestergov.com/developers/funding-sources) and the program documents it links, each cited below.",
-    "funding_sources_listed": ["New Multifamily Affordable Housing Construction Program (NHLA, HIF, HOME)", "Housing Flex Fund", "Landlord Tenant Assistance Program Public Housing Authority (LTAP-PHA)", "Westchester County IDA", "NYS Homes and Community Renewal", "HUD"]
-  },
-  "county_requirements": {
-    "universal_design": { "rule": "At least 50% of new housing units assisted with NHLA or HIF must incorporate Universal Design features; case-by-case waivers", "source": "Westchester County Act 126-2011; HIF Term Sheet Rev. 2/6/26; NHLA Program Guidelines (nhlaguide221.pdf)", "read": "2026-12-08" },
-    "affirmative_marketing": { "rule": "Sale or rental under the County-approved Affirmative Fair Housing Marketing Plan (AFHMP), prepared with a County-selected marketing consultant; County Planning monitors implementation", "source": "HIF Guidelines (hifguide221.pdf); homes.westchestergov.com/209-developers; NHLA Guidelines", "read": "2026-12-08" }
-  },
-  "stack_with_nys_hcr": [
-    "HIF defers to NYS HCR for the developer fee: LIHTC projects use the HCR QAP calculation; mixed-income projects use the HFA Affordable Rental Housing Term Sheet and Program Guide (HIF Term Sheet Rev. 2/6/26).",
-    "HIF affordability for LIHTC rentals (average 60% AMI, 10% at 50%, 10% at 30%) sits inside the HCR LIHTC set-aside; mixed-income rentals carry 20% at 50% AMI.",
-    "The Housing Flex Fund NOFA expects applicants to combine HFF with County, State and Federal programs (hffnofa.pdf).",
-    "State layer carries over from the Bronx inventory as reference: HCR 9% / 4% (bonds via HFA, not HDC), HTF, HAF, CIF, NYS HOME, NYSERDA, DEC BCP, FHLBNY AHP, FHA 221(d)(4). NYC-only programs (485-x, NCF, NCP, HDC, NYCAF, UAP, MIH) do not carry.",
-    "Wage rules: no 485-x wage floor; NYS Labor Law 224-a and Davis-Bacon bind where their triggers are met."
-  ],
-  "programs": [
-    {
-      "program": "Housing Implementation Fund (HIF)",
-      "agency": "Westchester County Department of Planning",
-      "status": "STRUCTURE-ONLY",
-      "key_terms": [
-        "Uses: municipally owned infrastructure for the development (sewer, water, roads, parking, utilities, sidewalks, stormwater, related design and engineering); inclusionary units, impact fees and carrying costs ineligible",
-        "Max award $5,000,000 per project (larger for higher-impact projects); no per-unit maximum published",
-        "Funds go to the municipality, which passes a resolution authorizing an Inter-Municipal Developer Agreement",
-        "Rental LIHTC: average <= 60% AMI, 10% of units <= 50%, 10% <= 30%; rental mixed-income: average <= 60% AMI, 20% <= 50%; 50-year covenant minimum (99 preferred); ownership up to 100% AMI",
-        "Fees: $250 application; commitment fee 2% (LIHTC) / 1% (mixed-income) at closing; monitoring $100 per affordable unit at closing",
-        "Developer fee: per NYS HCR (QAP for LIHTC; HFA term sheet for mixed-income)"
-      ],
-      "sponsor_gates": "Applicant is the municipality on the developer's behalf; municipal resolution required",
-      "not_published": "Loan or grant form, rate and term; per-unit amount; application requirements list (referenced, not on the term sheet)",
-      "source": "https://homes.westchestercountyny.gov/images/stories/pdfs/HIFTermSheet.pdf (Rev. 2/6/26)",
-      "read": "2026-12-08",
-      "reason": "cap sourced but award is discretionary, infrastructure-only and paid to the municipality: no per-unit figure to price"
-    },
-    {
-      "program": "New Homes Land Acquisition (NHLA)",
-      "agency": "Westchester County Department of Planning",
-      "status": "STRUCTURE-ONLY",
-      "key_terms": [
-        "County assists acquisition of property for new affordable housing",
-        "At least 50% of NHLA-assisted units accessible / Universal Design (Act 126-2011); exemptions may be applied for",
-        "Marketing plan required; developers send information to the County's interest list; Planning monitors the plan"
-      ],
-      "sponsor_gates": "Developer with site; County Planning review; County Board of Acquisition and Contract approval",
-      "not_published": "Award size (per unit or per project), loan/grant form, term, current term sheet date: the hub's current NHLA term sheet was not reachable; guideline read is the archived nhlaguide221.pdf",
-      "source": "https://homes.westchestercountyny.gov/images/archive/stories/pdfs/nhlaguide221.pdf (archived guideline)",
-      "read": "2026-12-08",
-      "reason": "rules sourced from an archived guideline; amounts not published there. Label: confirm current term sheet"
-    },
-    {
-      "program": "Westchester County HOME (HUD HOME Investment Partnerships, county allocation)",
-      "agency": "Westchester County Department of Planning",
-      "status": "MISSING",
-      "key_terms": ["Listed under the New Multifamily Affordable Housing Construction Program"],
-      "sponsor_gates": "NOT READ",
-      "not_published": "County HOME award limits, rents (HOME rent limits apply federally), maximum per-unit subsidy: the county's own HOME terms were not sourced",
-      "source": "homes.westchestergov.com/developers/funding-sources (listing only)",
-      "read": "2026-12-08",
-      "reason": "the county's own HOME terms were not sourced"
-    },
-    {
-      "program": "Westchester County CDBG (Urban County Consortium)",
-      "agency": "Westchester County Department of Planning",
-      "status": "MISSING",
-      "key_terms": [],
-      "sponsor_gates": "NOT READ",
-      "not_published": "Not listed on the developer Funding Sources page; any capital use for housing development not sourced",
-      "source": "none read",
-      "read": "2026-12-08",
-      "reason": "named in the Job 15 scope; no developer-facing CDBG terms found on the County hub"
-    },
-    {
-      "program": "Housing Flex Fund (HFF)",
-      "agency": "Westchester County Department of Planning",
-      "status": "STRUCTURE-ONLY",
-      "key_terms": [
-        "Established 2023; capitalized from the County's ARPA SLFRF award",
-        "Construction-to-permanent financing; uses include gap closing for developments under construction or recently completed (cost / interest increases) and acquisition of land or buildings",
-        "Expected to combine with NHLA, HIF, HOME, IDA and State / Federal programs; awards at the County's sole and absolute discretion (Board of Acquisition and Contract)",
-        "Can bridge acquisition ahead of an NHLA take-out (HFF FAQ item 14)"
-      ],
-      "sponsor_gates": "NOT READ in full (NOFA eligibility section not extracted)",
-      "not_published": "Rate, term, maximum award per unit / project, remaining capacity (ARPA-funded, so the fund is finite): confirm availability",
-      "source": "https://homes.westchestercountyny.gov/images/archive/stories/pdfs/hffnofa.pdf; homes.westchestergov.com/209-developers/2829-housing-flex-fund",
-      "read": "2026-12-08",
-      "reason": "structure sourced; numbers not extracted and remaining ARPA capacity unknown"
-    },
-    {
-      "program": "Westchester County IDA (tax-exempt financing, sales / mortgage recording tax exemptions, PILOT)",
-      "agency": "Westchester County Industrial Development Agency",
-      "status": "MISSING",
-      "key_terms": ["Listed as a County funding source; HFF NOFA cites IDA lending and tax incentive programs"],
-      "sponsor_gates": "NOT READ",
-      "not_published": "IDA uniform tax exemption policy, PILOT schedule for housing: not sourced",
-      "source": "homes.westchestergov.com/developers/funding-sources (listing only)",
-      "read": "2026-12-08",
-      "reason": "IDA policy document not read"
-    },
-    {
-      "program": "Landlord Tenant Assistance Program, Public Housing Authority (LTAP-PHA)",
-      "agency": "Westchester County",
-      "status": "FLAGGED",
-      "key_terms": ["Listed on the Funding Sources page"],
-      "sponsor_gates": "NOT READ",
-      "not_published": "terms not read",
-      "source": "homes.westchestergov.com/developers/funding-sources (listing only)",
-      "read": "2026-12-08",
-      "reason": "tenant / landlord assistance, not a capital source for new construction"
-    },
-    {
-      "program": "NYS HCR / HFA (9% and 4% LIHTC, HTF, CIF, SHOP, MIIP and related term sheets)",
-      "agency": "NYS Homes and Community Renewal",
-      "status": "STRUCTURE-ONLY",
-      "key_terms": ["Carries from the Bronx inventory (bounty/data/program_coverage.md, sections C-D) as the State layer; 4% bonds through HFA, not HDC"],
-      "sponsor_gates": "per the Bronx inventory rows",
-      "not_published": "Westchester-specific set-asides and HFA (not HDC) bond rates: not re-read for this geography",
-      "source": "bounty/data/program_coverage.md (Job 11-14 reads)",
-      "read": "2026-12-08",
-      "reason": "State terms sourced for NYC; the Westchester re-read of set-asides and HFA rates is a go-live item"
-    }
+ "id": "westchester_programs",
+ "geography": "Westchester County, NY (county layer)",
+ "kind": "PROGRAM_INVENTORY",
+ "status": "REFERENCE",
+ "scope_rule": "Reference data under the Job 13 rule-pack on-ramp. Not live: no parcels, briefs or verdicts. Bronx only until Nikko opens a geography.",
+ "inventory_date": "2026-12-10",
+ "hub": {
+  "url": "https://homes.westchestercountyny.gov/developers/overview",
+  "read": "BLOCKED: the hub refuses automated fetches (robots). Inventory built from the hub's own Funding Sources page (homes.westchestergov.com/developers/funding-sources) and the program documents it links, each cited below.",
+  "funding_sources_listed": [
+   "New Multifamily Affordable Housing Construction Program (NHLA, HIF, HOME)",
+   "Housing Flex Fund",
+   "Landlord Tenant Assistance Program Public Housing Authority (LTAP-PHA)",
+   "Westchester County IDA",
+   "NYS Homes and Community Renewal",
+   "HUD"
   ]
+ },
+ "county_requirements": {
+  "universal_design": {
+   "rule": "At least 50% of new housing units assisted with NHLA or HIF must incorporate Universal Design features; case-by-case waivers",
+   "source": "Westchester County Act 126-2011; HIF Term Sheet Rev. 2/6/26; NHLA Program Guidelines (nhlaguide221.pdf)",
+   "read": "2026-12-08"
+  },
+  "affirmative_marketing": {
+   "rule": "Sale or rental under the County-approved Affirmative Fair Housing Marketing Plan (AFHMP), prepared with a County-selected marketing consultant; County Planning monitors implementation",
+   "source": "HIF Guidelines (hifguide221.pdf); homes.westchestergov.com/209-developers; NHLA Guidelines",
+   "read": "2026-12-08"
+  }
+ },
+ "stack_with_nys_hcr": [
+  "HIF defers to NYS HCR for the developer fee: LIHTC projects use the HCR QAP calculation; mixed-income projects use the HFA Affordable Rental Housing Term Sheet and Program Guide (HIF Term Sheet Rev. 2/6/26).",
+  "HIF affordability for LIHTC rentals (average 60% AMI, 10% at 50%, 10% at 30%) sits inside the HCR LIHTC set-aside; mixed-income rentals carry 20% at 50% AMI.",
+  "The Housing Flex Fund NOFA expects applicants to combine HFF with County, State and Federal programs (hffnofa.pdf).",
+  "State layer carries over from the Bronx inventory as reference: HCR 9% / 4% (bonds via HFA, not HDC), HTF, HAF, CIF, NYS HOME, NYSERDA, DEC BCP, FHLBNY AHP, FHA 221(d)(4). NYC-only programs (485-x, NCF, NCP, HDC, NYCAF, UAP, MIH) do not carry.",
+  "Wage rules: no 485-x wage floor; NYS Labor Law 224-a and Davis-Bacon bind where their triggers are met."
+ ],
+ "programs": [
+  {
+   "program": "Housing Implementation Fund (HIF)",
+   "agency": "Westchester County Department of Planning",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Uses: municipally owned infrastructure for the development (sewer, water, roads, parking, utilities, sidewalks, stormwater, related design and engineering); inclusionary units, impact fees and carrying costs ineligible",
+    "Max award $5,000,000 per project (larger for higher-impact projects); no per-unit maximum published",
+    "Funds go to the municipality, which passes a resolution authorizing an Inter-Municipal Developer Agreement",
+    "Rental LIHTC: average <= 60% AMI, 10% of units <= 50%, 10% <= 30%; rental mixed-income: average <= 60% AMI, 20% <= 50%; 50-year covenant minimum (99 preferred); ownership up to 100% AMI",
+    "Fees: $250 application; commitment fee 2% (LIHTC) / 1% (mixed-income) at closing; monitoring $100 per affordable unit at closing",
+    "Developer fee: per NYS HCR (QAP for LIHTC; HFA term sheet for mixed-income)",
+    "Infrastructure within 0.25 mile (waivable for water/sewer); costs prorated by affordable share; award on estimated costs, final on actual bids plus municipal and County admin fees",
+    "An application for both NHLA and HIF may not receive the maximum from each"
+   ],
+   "sponsor_gates": "Applicant is the municipality on the developer's behalf; municipal resolution required",
+   "not_published": "Loan or grant form, rate and term; per-unit amount; application requirements list (referenced, not on the term sheet)",
+   "source": "HIF Term Sheet Rev. 6/8/26 (county file hiftermsheet71626.pdf; Wayback copy, cross-checked): bounty/inbox/funding-memos-2026-12-08/hif-term-sheet-2026-06-08.pdf; bounty/inbox/funding-memos-2026-12-08/westchester-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "PUBLISHED TERMS, but the award is the site's own infrastructure cost: structure only until a site has an infrastructure scope"
+  },
+  {
+   "program": "New Homes Land Acquisition (NHLA)",
+   "agency": "Westchester County Department of Planning",
+   "status": "PRICED",
+   "key_terms": [
+    "Award: lesser of $5,000,000 or 75% of acquisition cost at the County-directed MAI appraised value; purchase price capped at that appraisal; larger awards possible for higher-impact projects or nonprofit owners (Commissioner's discretion)",
+    "Eligible: acquisition of the affordable residential portion, acquisition-related predevelopment costs; ineligible: carrying costs, construction, financing fees, impact fees, required inclusionary units",
+    "Match: 30% of award from non-County funds; minimum equity 10% for-profit / 5% nonprofit (deferred developer fee counts)",
+    "Rental LIHTC: average <=60% AMI, 10% of units <=50%, 10% <=30% (income averaging up to 80% allowed); mixed-income: average <=60%, 20% <=50%; 50-year covenant minimum (99 preferred); ownership <=100% AMI",
+    ">=50% of new units Universal Design (Act 126-2011)",
+    "Construction start: LIHTC within 36 months of award, mixed-income within 24 months; up to 2-year extension",
+    "Priority geography: HCR Pro-Housing Communities; HCR Well-Resourced Areas in Tier 1 tracts",
+    "An application for both NHLA and HIF may not receive the maximum from each"
+   ],
+   "sponsor_gates": "Experienced for-profit and nonprofit developers/sponsors; County may cap awards per developer across projects",
+   "not_published": "Loan or grant form, rate and term: not stated on the term sheet",
+   "source": "NHLA Term Sheet Rev. 6/8/26 (county file nhlatermsheet71626.pdf; Wayback copy of the county URL, Aug 9, 2026, cross-checked to live county text): bounty/inbox/funding-memos-2026-12-08/nhla-term-sheet-2026-06-08.pdf; bounty/inbox/funding-memos-2026-12-08/westchester-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "PUBLISHED TERMS: prices as an IF-AWARDED acquisition source (min of $5M or 75% of appraised acquisition) once a town pack passes; loan form not published"
+  },
+  {
+   "program": "Westchester County HOME (HUD HOME Investment Partnerships, county allocation)",
+   "agency": "Westchester County Department of Planning",
+   "status": "MISSING",
+   "key_terms": [
+    "Listed under the New Multifamily Affordable Housing Construction Program"
+   ],
+   "sponsor_gates": "NOT READ",
+   "not_published": "County HOME award limits, rents (HOME rent limits apply federally), maximum per-unit subsidy: the county's own HOME terms were not sourced",
+   "source": "homes.westchestergov.com/developers/funding-sources (listing only)",
+   "read": "2026-12-08",
+   "reason": "the county's own HOME terms were not sourced; the Dec 8 funding memo lists it without terms, so it stays MISSING (needs list item for Muse: the county's own HOME / CDBG / IDA policy documents)"
+  },
+  {
+   "program": "Westchester County CDBG (Urban County Consortium)",
+   "agency": "Westchester County Department of Planning",
+   "status": "MISSING",
+   "key_terms": [],
+   "sponsor_gates": "NOT READ",
+   "not_published": "Not listed on the developer Funding Sources page; any capital use for housing development not sourced",
+   "source": "none read",
+   "read": "2026-12-08",
+   "reason": "named in the Job 15 scope; no developer-facing CDBG terms found on the County hub; the Dec 8 funding memo lists it without terms, so it stays MISSING (needs list item for Muse: the county's own HOME / CDBG / IDA policy documents)"
+  },
+  {
+   "program": "Housing Flex Fund II (Westchester Affordable Housing Investment Fund 2, BPL49)",
+   "agency": "Westchester County Department of Planning",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Gap financing to move affordable developments into construction; $25M fund",
+    "2026 round opened early summer and closed Aug 27, 2026 (19 applications, $100M+ requested); 2027 capital request: another $25M",
+    "Earlier HFF (2023, ARPA SLFRF) terms: construction-to-permanent, gap closing and acquisition; can bridge ahead of an NHLA take-out (HFF FAQ item 14)"
+   ],
+   "sponsor_gates": "NOT READ in full (NOFA eligibility section not extracted)",
+   "not_published": "Rate, term, maximum award per unit / project for Fund II; 2027 round dates: confirm availability before relying",
+   "source": "bounty/inbox/funding-memos-2026-12-08/westchester-funding-sources-memo.md; HousingFlexFund2026@westchestercountyny.gov; earlier HFF NOFA/FAQ (Job 15 read)",
+   "read": "2026-12-10",
+   "reason": "live unpriced option: 2026 round closed, 2027 round funding requested, terms not published"
+  },
+  {
+   "program": "Preservation and Rehabilitation Program (PRP)",
+   "agency": "Westchester County Department of Planning",
+   "status": "FLAGGED",
+   "key_terms": [
+    "Up to $10M (2026 capital budget) for capital improvements to EXISTING income-restricted multifamily (units primarily <=80% AMI)",
+    "Up to 3 projects per applicant; $250 application fee; 50-year affordability extension required",
+    "2026 round: applications due Dec 1, 2026, 5 PM; county page reads 'Applications are no longer being accepted'"
+   ],
+   "sponsor_gates": "Nonprofit or for-profit owners of existing income-restricted multifamily",
+   "not_published": "Per-project maximum; 2027 round",
+   "source": "bounty/inbox/funding-memos-2026-12-08/westchester-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "preservation of existing regulated buildings only, not a new-development source; round closed Dec 1, 2026"
+  },
+  {
+   "program": "Affordable Housing Predevelopment Revolving Loan Fund",
+   "agency": "Westchester County, administered by Community Capital New York (CDFI)",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Launched Jul 30, 2026; loans generally capped at $50,000 per project",
+    "Predevelopment soft costs: feasibility, A&E, environmental, survey/appraisal, legal and zoning, site-control deposits, permitting/entitlement, financial modeling",
+    "Borrowers: affordable developers, nonprofits, faith-based institutions, emerging and MWBE developers; technical assistance included; revolving"
+   ],
+   "sponsor_gates": "CCNY underwriting",
+   "not_published": "Rate and term",
+   "source": "bounty/inbox/funding-memos-2026-12-08/westchester-funding-sources-memo.md; communitycapitalny.org/affordable-housing-predevelopment-revolving-loan-fund",
+   "read": "2026-12-10",
+   "reason": "predevelopment loan, not part of the capital stack at closing; rate and term not published"
+  },
+  {
+   "program": "Westchester County IDA (tax-exempt financing, sales / mortgage recording tax exemptions, PILOT)",
+   "agency": "Westchester County Industrial Development Agency",
+   "status": "MISSING",
+   "key_terms": [
+    "Listed as a County funding source; HFF NOFA cites IDA lending and tax incentive programs"
+   ],
+   "sponsor_gates": "NOT READ",
+   "not_published": "IDA uniform tax exemption policy, PILOT schedule for housing: not sourced",
+   "source": "homes.westchestergov.com/developers/funding-sources (listing only)",
+   "read": "2026-12-08",
+   "reason": "IDA policy document not read; the Dec 8 funding memo lists it without terms, so it stays MISSING (needs list item for Muse: the county's own HOME / CDBG / IDA policy documents)"
+  },
+  {
+   "program": "Landlord Tenant Assistance Program, Public Housing Authority (LTAP-PHA)",
+   "agency": "Westchester County",
+   "status": "FLAGGED",
+   "key_terms": [
+    "Listed on the Funding Sources page"
+   ],
+   "sponsor_gates": "NOT READ",
+   "not_published": "terms not read",
+   "source": "homes.westchestergov.com/developers/funding-sources (listing only)",
+   "read": "2026-12-08",
+   "reason": "tenant / landlord assistance, not a capital source for new construction"
+  },
+  {
+   "program": "NYS HCR / HFA (9% and 4% LIHTC, HTF, CIF, SHOP, MIIP and related term sheets)",
+   "agency": "NYS Homes and Community Renewal",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Carries from the Bronx inventory (bounty/data/program_coverage.md, sections C-D) as the State layer; 4% bonds through HFA, not HDC",
+    "Westchester 4% equity observation held for the town packs: The Parker, Yonkers, $0.875 per credit (Regions Affordable Housing), NYS HFA Board Book Nov 12, 2026; SLIHC $0.74 (available, not modeled)"
+   ],
+   "sponsor_gates": "per the Bronx inventory rows",
+   "not_published": "Westchester-specific set-asides and HFA (not HDC) bond rates: not re-read for this geography",
+   "source": "bounty/data/program_coverage.md (Job 11-14 reads)",
+   "read": "2026-12-08",
+   "reason": "State terms sourced for NYC; the Westchester re-read of set-asides and HFA rates is a go-live item"
+  }
+ ]
 }

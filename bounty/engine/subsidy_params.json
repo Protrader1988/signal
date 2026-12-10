@@ -738,36 +738,56 @@
    "id": "cpc",
    "family": "I",
    "name": "CPC construction / perm",
-   "status": "MISSING",
+   "status": "STRUCTURE-ONLY",
    "lane": "construction debt",
-   "source": "CPC / CPC Mortgage Company: https://communityp.com/news-cpc/housing-acceleration-fund/ (pulled 2026-12-06; via bounty/inbox/program_params_update_2026-12-06.csv)",
-   "read": "2026-12-06",
-   "params": {},
-   "reason": "product sheets published (Freddie TEL: 1.15x DCR, 85% LTV); note rates not published: MISSING",
+   "source": "CPC Construction Financing term sheet (communityp.com, dated September 2017, the latest construction sheet CPC publishes; vintage flagged); CPC Mortgage Company Optigo sheets (2023); bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "read": "2026-12-10",
+   "params": {
+    "construction_max_term_months": 24,
+    "dscr": 1.25,
+    "max_ltv": 0.8,
+    "max_loan": 15000000,
+    "equity_min_tdc_for_profit": 0.1,
+    "equity_min_tdc_nonprofit": 0.02,
+    "rate": null,
+    "vintage": "Sept 2017 sheet"
+   },
+   "reason": "structure sourced (24 months, 1.25x DSCR, 80% LTV, up to $15M, 10% for-profit / 2% nonprofit equity, guarantee required); note rate 'competitive': NOT PUBLISHED, so not priced",
    "applies": {}
   },
   {
    "id": "enterprise_lisc",
    "family": "I",
    "name": "Enterprise / LISC loan funds",
-   "status": "MISSING",
+   "status": "STRUCTURE-ONLY",
    "lane": "acquisition / predevelopment",
-   "source": "program pages",
-   "read": "2026-12-07",
-   "params": {},
-   "reason": "terms not pulled",
+   "source": "LISC NYC published lending grid (lisc.org, May 2021, the latest grid LISC publishes; vintage flagged); bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "read": "2026-12-10",
+   "params": {
+    "predev_max": 1500000,
+    "acq_max": 8000000,
+    "construction_max": 8000000,
+    "bridge_max": 5000000,
+    "perm_max": 8000000,
+    "rates_2021": "predev 5-7%, acquisition 5.75-7.5%, construction 6.25-8%, bridge 6-10% (2021; stale, not used)",
+    "rate": null
+   },
+   "reason": "LISC product sizes sourced from the May 2021 grid; 2021 rates are stale and the 2026 rate sheet is NOT PUBLISHED, so not priced. Enterprise loan fund terms: not published",
    "applies": {}
   },
   {
    "id": "nyceec",
    "family": "I",
    "name": "NYCEEC (incl. Multifamily Express Green Loan)",
-   "status": "MISSING",
+   "status": "STRUCTURE-ONLY",
    "lane": "energy / construction debt",
-   "source": "NYCEEC",
-   "read": "2026-12-07",
-   "params": {},
-   "reason": "terms not pulled",
+   "source": "NYCEEC product terms as quoted by the Habitat / Windels Marx Decarbonize NY guide (Nov 10, 2026), a secondary quotation of nyceec.org; bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "read": "2026-12-10",
+   "params": {
+    "rate": null,
+    "secondary_quote": "MEG: min $200,000, 7.00-8.00%, up to 90% of eligible cost; PACE: min $500,000, 7.50-8.50%, up to 100%; direct loans up to 100% of cost for affordable housing"
+   },
+   "reason": "product structure sourced; rate bands are a secondary quotation, not used for pricing until read from nyceec.org itself (FETCH PROBLEM for Muse: nyceec.org product sheets)",
    "applies": {}
   },
   {
@@ -788,24 +808,42 @@
    "name": "NYC PACE (C-PACE)",
    "status": "STRUCTURE-ONLY",
    "lane": "energy financing layer",
-   "source": "NYC PACE Program Guidelines v4.0 (rev. June 26, 2026; NYCEEC administrator); accelerator.nyc (new construction now eligible)",
-   "read": "2026-12-07",
+   "source": "NYC Accelerator PACE Financing Program Guidelines v4.0 (rev. June 26, 2026), NYCEEC administrator, MOCEJ; bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "read": "2026-12-10",
    "params": {
-    "rate": null
+    "rate": null,
+    "new_construction_cap_share_of_stabilized_value": 0.35,
+    "low_carbon_materials_max_share_of_financing": 0.5,
+    "acquisition_plus_low_carbon_max_share": 0.65
    },
-   "reason": "private-lender rate MISSING; the leverage limit under the 2026 guidelines was read only from trade press: VERIFY in the guidelines",
+   "reason": "leverage limit VERIFIED in Guidelines v4.0: new construction, major renovation and adaptive reuse capped at 35% of stabilized value (accredited appraisal), generally all-electric; embodied-carbon materials now eligible. Rate is set by the private capital provider: NOT PUBLISHED, so not priced",
    "applies": {}
   },
   {
    "id": "utility",
    "family": "J",
    "name": "Utility (Con Edison) incentives",
-   "status": "MISSING",
+   "status": "STRUCTURE-ONLY",
    "lane": "energy",
-   "source": "Con Edison program pages",
-   "read": "2026-12-07",
-   "params": {},
-   "reason": "not pulled",
+   "source": "Con Edison 2026 Multifamily Incentive Fact Sheet (effective October 2026) and electrification schedule page (coned.com); bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "read": "2026-12-10",
+   "params": {
+    "ameep_e_space_heat_per_unit": [
+     12000,
+     14000
+    ],
+    "ameep_e_space_plus_water_per_unit": [
+     14400,
+     18400
+    ],
+    "ameep_e_cap": "lesser of $1,000,000 or 85% of project cost",
+    "mfeep_e_space_heat_per_unit": 5000,
+    "mfeep_e_dhw_per_unit": 1000,
+    "mfeep_e_cap": "lesser of $1,000,000 or 50% of project cost",
+    "ameep_tier1_per_unit": 1500,
+    "ameep_tier2_per_unit": 2000
+   },
+   "reason": "published per-unit schedule sourced, but every program is retrofit / electrification of EXISTING 5+ unit buildings on a Con Ed account: not a ground-up source, so not priced in BOUNTY briefs (relevant only to an occupied or adjacent acquisition)",
    "applies": {}
   },
   {
@@ -909,6 +947,89 @@
    "params": {},
    "reason": "FLAGGED: lane mismatch (hotel-to-residential conversion; the briefs are ground-up sites); HPD's hub publishes no term sheet, subsidy figure or eligibility for it",
    "borrower_gate": "NOT PUBLISHED on the hub page"
+  },
+  {
+   "id": "discretionary_capital",
+   "family": "I",
+   "name": "City Council and Borough President discretionary capital (formerly Reso A)",
+   "status": "STRUCTURE-ONLY",
+   "lane": "capital grant (discretionary)",
+   "source": "Bronx Borough President, FY2028 Capital Budget Process page (bronxboropres.nyc.gov/services/budget.php); BP FY2026 capital release Jul 30, 2025; NYC Council capital funding pages; bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "params": {
+    "bronx_bp_min_request": 500000,
+    "bronx_bp_min_per_unit": 35000,
+    "bronx_bp_deadline": "2027-01-29 17:00",
+    "admin_fee_in_tdc": 0.025,
+    "contingency_in_tdc": 0.15,
+    "council_fy2028_deadline": null
+   },
+   "reason": "PUBLISHED TERMS for the application, but every award is discretionary and needs an elected-official sponsor: never an assumed award. Housing is open to for-profit developers under HPD's carve-out; City takes a first lien; green certification required. Bronx BP FY2028 LOI + form due Jan 29, 2027, 5 PM; Council FY2028 deadline NOT PUBLISHED",
+   "applies": {},
+   "read": "2026-12-10"
+  },
+  {
+   "id": "oz",
+   "family": "A",
+   "name": "Opportunity Zones (OZ 1.0 and OZ 2.0)",
+   "status": "FLAGGED",
+   "lane": "equity structuring (investor tax)",
+   "source": "Treasury / CDFI Fund OZ 2.0 designation list, Nov 5, 2026 (effective Jan 1, 2027): NYC 210 tracts, Bronx 57; OZ 1.0: 306 NYC tracts through Dec 31, 2028; bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "params": {
+    "bronx_oz2_tracts": 57,
+    "oz2_effective": "2027-01-01",
+    "oz1_sunset": "2028-12-31"
+   },
+   "reason": "an investor-side tax benefit, not deal financing; planned as a brief flag from Jan 1, 2027. MISSING: the Bronx tract list itself is not in the snapshot (needs list: the CDFI Fund designation file); no official registry of NYC OZ funds exists",
+   "applies": {},
+   "read": "2026-12-10"
+  },
+  {
+   "id": "nmtc",
+   "family": "I",
+   "name": "New Markets Tax Credits (Bronx-active CDEs)",
+   "status": "FLAGGED",
+   "lane": "non-residential component only",
+   "source": "NYC Regional Community Development (CY allocation $75M, Jan 20, 2026); Empire State New Market Corporation board materials Mar 16, 2026; bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "params": {},
+   "reason": "QLICIs cannot finance residential rental property (80%+ dwelling rent): usable only on a mixed-use deal's commercial or community-facility component, never the housing",
+   "applies": {},
+   "read": "2026-12-10"
+  },
+  {
+   "id": "section108",
+   "family": "G",
+   "name": "HUD Section 108 loan guarantees",
+   "status": "FLAGGED",
+   "lane": "city-gated",
+   "source": "HUD Section 108 page (Housing Opportunities Focus, up to $250M of $400M authority); bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "params": {},
+   "reason": "the City (via NYCEDC) is the borrower; no NYC developer application route, NOFA or housing pipeline is published",
+   "applies": {},
+   "read": "2026-12-10"
+  },
+  {
+   "id": "ctap",
+   "family": "I",
+   "name": "HDFC Cooperative Technical Assistance Program (CTAP)",
+   "status": "FLAGGED",
+   "lane": "preservation (HDFC co-ops)",
+   "source": "Mayor / Attorney General / HPD announcement Sep 16, 2025 ($750,000, UHAB); bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "params": {},
+   "reason": "technical assistance to selected at-risk HDFC co-ops plus an HPD / Enterprise financing fund whose size is NOT PUBLISHED: not a new-construction source",
+   "applies": {},
+   "read": "2026-12-10"
+  },
+  {
+   "id": "bipoc_dev_capital",
+   "family": "I",
+   "name": "HPD-listed BIPOC developer capital (CPC ACCESS, Enterprise Equitable Path Forward, Community Solutions RACE)",
+   "status": "FLAGGED",
+   "lane": "developer capital (BIPOC-led sponsors)",
+   "source": "HPD 'Resources for M/WBEs in Affordable Housing' page (nyc.gov, read Dec 8, 2026); bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+   "params": {},
+   "reason": "eligibility is BIPOC-led developer organizations; per-deal terms NOT PUBLISHED; relevant to partner structuring, not to a direct borrower",
+   "applies": {},
+   "read": "2026-12-10"
   }
  ],
  "fha221d4": {
@@ -1471,5 +1592,13 @@
  "ih_studio_rents": {
   "rule": "HPD IH: studio max rents use the 2026 AMI at a 0.6 household factor, or by election the 2025 AMI at 0.7 until the 2027 AMI is adopted",
   "source": "https://www.nyc.gov/site/hpd/services-and-information/inclusionary-housing.page (read 2026-12-08)"
+ },
+ "federal_entitlements_nyc_2026": {
+  "source": "NYC 2026-2030 Consolidated Plan / 2026 Annual Action Plan (June 25, 2026 notice); bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md (Muse, Dec 8, 2026)",
+  "cdbg": 168563914,
+  "home": 66159023.34,
+  "esg": 14943371,
+  "hopwa": 52005804,
+  "note": "reach a Bronx deal only inside an HPD program; no standalone developer application"
  }
 }
