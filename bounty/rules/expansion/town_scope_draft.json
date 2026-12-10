@@ -15,7 +15,7 @@
      "town": "Yonkers",
      "order": 1,
      "pack": "bounty/rules/yonkers_draft.json",
-     "zoning": "PACK COMPLETE 5 of 5 (2026-12-09), awaiting Muse verification; see yonkers_draft.json",
+     "zoning": "VERIFIED by Muse 2026-12-09 (de24815); citywide parcels and address index built 2026-12-10",
      "zoning_record": {
       "official_source_url": "https://ecode360.com/15113784",
       "district": [
@@ -33,19 +33,50 @@
       ],
       "code_section": "Table 43-1; Table 43-3; Table 43-6; Tables 43-8, 43-9; § 43-45; §§ 43-236 to 43-245; § 43-47",
       "read_date": "2026-12-09"
-     }
+     },
+     "as_of_right_20_plus": true,
+     "as_of_right_6_plus": true
     },
     {
      "town": "New Rochelle",
      "order": 2,
      "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "UNBUILT: use regulations (Arts. VI-XI) not yet saved verbatim; no digital per-parcel district source (official map PDF 2005, revisions to 2020 only); needs list sent to Muse 2026-12-10"
     },
     {
      "town": "White Plains",
      "order": 3,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/white-plains_pack.json",
+     "zoning": "PACK COMPLETE except one UNREAD item (Ch. 9-7 codified text); awaiting Muse fetch and verification",
+     "as_of_right_20_plus": true,
+     "as_of_right_6_plus": true,
+     "zoning_record": {
+      "official_source_url": "https://www.cityofwhiteplains.com/DocumentCenter/View/8865",
+      "district": [
+       "RM-2.5",
+       "RM-2",
+       "RM-1.5",
+       "RM-1.5T",
+       "RM-1",
+       "RM-0.7",
+       "RM-0.4",
+       "RM-0.35",
+       "O-R",
+       "B-1",
+       "B-2",
+       "B-3",
+       "BR-1",
+       "BR-2",
+       "CB-1",
+       "CB-2",
+       "CB-3",
+       "CB-4",
+       "UR-4",
+       "LI-M2"
+      ],
+      "code_section": "Zoning Ordinance §5.2 (List of Use Regulations), §5.3 (Schedules of Dimensional Regulations)",
+      "read_date": "2026-12-10"
+     }
     },
     {
      "town": "Port Chester (village)",
