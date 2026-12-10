@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-10T14:31:15Z",
+ "generated_utc": "2026-12-10T14:33:15Z",
  "verdict": "CONFLICTS",
- "count": 41,
+ "count": 40,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 24,
+  "schema": 23,
   "duplicate": 2,
   "status": 1,
   "sale-price": 9,
@@ -37,15 +37,6 @@
    "bbl": "",
    "address": "",
    "detail": "blank line at line 42",
-   "fix": "delete the blank line"
-  },
-  {
-   "check": "schema",
-   "file": "offmarket.csv",
-   "row": 208,
-   "bbl": "",
-   "address": "",
-   "detail": "blank line at line 208",
    "fix": "delete the blank line"
   },
   {
@@ -186,9 +177,18 @@
   {
    "check": "schema",
    "file": "offmarket.csv",
-   "row": 209,
+   "row": 208,
    "bbl": "",
    "address": "453 East Tremont Avenue",
+   "detail": "line 208 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 209,
+   "bbl": "",
+   "address": "4226 3 Avenue",
    "detail": "line 209 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
@@ -197,7 +197,7 @@
    "file": "offmarket.csv",
    "row": 210,
    "bbl": "",
-   "address": "4226 3 Avenue",
+   "address": "2633 East Tremont Avenue",
    "detail": "line 210 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
@@ -206,7 +206,7 @@
    "file": "offmarket.csv",
    "row": 211,
    "bbl": "",
-   "address": "2633 East Tremont Avenue",
+   "address": "2460 East Tremont Avenue",
    "detail": "line 211 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
@@ -215,17 +215,8 @@
    "file": "offmarket.csv",
    "row": 212,
    "bbl": "",
-   "address": "2460 East Tremont Avenue",
-   "detail": "line 212 has 13 fields, header has 14",
-   "fix": "quote any value containing a comma"
-  },
-  {
-   "check": "schema",
-   "file": "offmarket.csv",
-   "row": 213,
-   "bbl": "",
    "address": "2703 East Tremont Avenue",
-   "detail": "line 213 has 13 fields, header has 14",
+   "detail": "line 212 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
   {
