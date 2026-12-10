@@ -1,79 +1,97 @@
 {
  "id": "peekskill",
  "name": "City of Peekskill, NY",
- "status": "UNBUILT: per-parcel district source not met (see status_block); district reading complete 24 of 24 with named partial captures",
+ "status": "PACK COMPLETE (5 of 5) on a DERIVED district layer: awaiting Muse verification",
  "scope_rule": "Expansion zoning rule (Nikko 2026-12-08, 6+ test)",
  "town_test": {
   "as_of_right_6_plus": true,
   "as_of_right_20_plus": true,
-  "basis": "R-6: 4+ family dwellings permitted (§575-27A(1) via §575-25A(2)), 2,000 SF land per DU, 100 ft / 10 stories (§575-27D-F)"
+  "basis": "R-6: 4+ family dwellings permitted (\u00a7575-27A(1) via \u00a7575-25A(2)), 2,000 SF land per DU, 100 ft / 10 stories (\u00a7575-27D-F)"
  },
  "status_block": {
   "UNREAD (blocks the town)": [
-   "Official Zoning Map (§575-4, Attachment 1) is not published online. The City-hosted ArcGIS layer (services.arcgis.com/JkJtWZlydMmt6KMo Zoning_Districts) carries the Westchester County Generalized Zoning schema and 2023 stamp, and the City's map PDFs (DocumentCenter View/481, View/2939) state they are 'not an officially adopted map': neither may be used. Muse's online exhaustion log is in bounty/inbox/peekskill-fetch-pack-2026-12-09/map-layers-note.txt; per the standing rule no offline route is named. FETCH PROBLEM for Muse (second wave): the eCode360 'Attachment 1' node for Ch. 575, Common Council map-amendment local laws with map exhibits (Table of Zoning Map Amendments), Planning Department comprehensive plan / LWRP map appendices"
+   "Official Zoning Map (\u00a7575-4, Attachment 1) is not published online. The City-hosted ArcGIS layer (services.arcgis.com/JkJtWZlydMmt6KMo Zoning_Districts) carries the Westchester County Generalized Zoning schema and 2023 stamp, and the City's map PDFs (DocumentCenter View/481, View/2939) state they are 'not an officially adopted map': neither may be used. Muse's online exhaustion log is in bounty/inbox/peekskill-fetch-pack-2026-12-09/map-layers-note.txt; per the standing rule no offline route is named. FETCH PROBLEM for Muse (second wave): the eCode360 'Attachment 1' node for Ch. 575, Common Council map-amendment local laws with map exhibits (Table of Zoning Map Amendments), Planning Department comprehensive plan / LWRP map appendices"
   ],
   "MISSING": [
-   "WF-2 FAR and land area per DU: not printed in §575-43E(3), recorded as absent (no estimate)",
-   "PILOP fee figures ($15K / $30K / $200) under §§575-12.1/12.2 (L.L. 13-2025): unconfirmed, not used"
+   "WF-2 FAR and land area per DU: not printed in \u00a7575-43E(3), recorded as absent (no estimate)",
+   "PILOP fee figures ($15K / $30K / $200) under \u00a7\u00a7575-12.1/12.2 (L.L. 13-2025): unconfirmed, not used"
   ],
   "partial_captures": [
-   "§575-27B(1) R-6 townhouse bonus block (fragments: 65% coverage, unit minimums 900/1,100/1,300 SF)",
-   "§575-41A opening lines (M-3)",
-   "§575-43D(1) WF-1 permitted-use list",
-   "§575-43H(2)(b)[3] WF parking payment-in-lieu text",
-   "C-4 section number attribution (§575-35) by sequence"
+   "\u00a7575-27B(1) R-6 townhouse bonus block (fragments: 65% coverage, unit minimums 900/1,100/1,300 SF)",
+   "\u00a7575-41A opening lines (M-3)",
+   "\u00a7575-43D(1) WF-1 permitted-use list",
+   "\u00a7575-43H(2)(b)[3] WF parking payment-in-lieu text",
+   "C-4 section number attribution (\u00a7575-35) by sequence"
   ],
   "currency": "Ch. 575 and Ch. 155 on eCode360 PE0161: 'Includes legislation through 10-26-2026' (uploaded 11-17-2026); New Laws page lists none"
  },
  "code_source": {
-  "publication": "City of Peekskill Code Ch. 575 Zoning (§§575-1 to 575-61) and Ch. 155 Affordable and Workforce Housing, General Code eCode360 PE0161",
+  "publication": "City of Peekskill Code Ch. 575 Zoning (\u00a7\u00a7575-1 to 575-61) and Ch. 155 Affordable and Workforce Housing, General Code eCode360 PE0161",
   "url": "https://ecode360.com/PE0161",
   "file": "bounty/inbox/peekskill-fetch-pack-2026-12-09/"
  },
  "district_ledger": {
   "read_and_cited": {
-   "R-4": "'Dwelling for four or more families' permitted, §575-25A(2) (lot held in single ownership) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). §575-25D-J: 5,000 SF land per DU; front 30 ft, side 20 ft, rear 30 ft; 35 ft; usable open space 400 SF/DU; coverage 25%; FAR 0.6; max building length 200 ft; parking 1.5 (<=1BR) / 1.75 (2BR) / 2.0 (3BR+) per DU + 0.5 guest per DU",
-   "R-5": "Any R-4 principal use permitted, §575-26A(1) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). §575-26D: land per DU 4,000 SF (parcel >5 acres) / 6,000 SF (parcel <5 acres), net of 20% ROW, water, rock >200 SF and >20% slopes; front 25 ft; side 1/2 wall height (min 12 ft); rear 30 ft; 45 ft; §575-25E-J apply except FAR <=1.5",
-   "R-6": "Any R-4 principal use permitted, §575-27A(1) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). §575-27D-F: 2,000 SF land per DU; min development parcel 20,000 SF; depth 100 ft; front 25 ft or 1/3 height; side 1/2 height (min 12 ft; 25 ft + 1/4 height above 36 ft); rear 30 ft or 1/3 height; 100 ft / 10 stories; coverage 25% (+5% ZBA garages; +10% if 80% of dwellings are in <=4 stories); FAR 1.5; parking as R-4. §575-27B(1) townhouse bonus block only partly captured (see status_block)"
+   "R-4": "'Dwelling for four or more families' permitted, \u00a7575-25A(2) (lot held in single ownership) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). \u00a7575-25D-J: 5,000 SF land per DU; front 30 ft, side 20 ft, rear 30 ft; 35 ft; usable open space 400 SF/DU; coverage 25%; FAR 0.6; max building length 200 ft; parking 1.5 (<=1BR) / 1.75 (2BR) / 2.0 (3BR+) per DU + 0.5 guest per DU",
+   "R-5": "Any R-4 principal use permitted, \u00a7575-26A(1) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). \u00a7575-26D: land per DU 4,000 SF (parcel >5 acres) / 6,000 SF (parcel <5 acres), net of 20% ROW, water, rock >200 SF and >20% slopes; front 25 ft; side 1/2 wall height (min 12 ft); rear 30 ft; 45 ft; \u00a7575-25E-J apply except FAR <=1.5",
+   "R-6": "Any R-4 principal use permitted, \u00a7575-27A(1) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). \u00a7575-27D-F: 2,000 SF land per DU; min development parcel 20,000 SF; depth 100 ft; front 25 ft or 1/3 height; side 1/2 height (min 12 ft; 25 ft + 1/4 height above 36 ft); rear 30 ft or 1/3 height; 100 ft / 10 stories; coverage 25% (+5% ZBA garages; +10% if 80% of dwellings are in <=4 stories); FAR 1.5; parking as R-4. \u00a7575-27B(1) townhouse bonus block only partly captured (see status_block)"
   },
   "read_and_excluded": {
-   "R-1A": "One-family only; apartments prohibited; senior housing only by Common Council special permit (§575-22A, B(6))",
-   "R-1B": "Same as R-1A (§575-22)",
-   "R-1C": "Same as R-1A (§575-22)",
-   "R-2": "Multifamily prohibited; two-family only by Planning Commission special permit (§575-23B(1))",
-   "R-3": "4+ units prohibited; two- and three-family by Planning Commission special permit only (§575-24B(1)-(2))",
-   "PRD": "As-of-right: one-family and clustered dwellings; apartments only by Common Council special permit for increased density (§575-28E(1))",
-   "C-1": "'No residential development would be permitted' (§575-31A); no dwelling use in §575-32A/B",
-   "C-1A": "Same section and lists as C-1 (§575-32)",
-   "C-2": "Residential only by special permit: upper floors of existing buildings (§575-33B(10)), new mixed-use buildings (B(11)), senior housing (B(2)); artist lofts up to 4 per building as-of-right (A(16)) are not general multifamily",
-   "C-3": "Mixed-use residential only by Common Council special permit with at least 3 bonus points (§575-34B(1)(n)-(o), B(2)(i)[11][ii])",
-   "C-4": "Residential as-of-right only 'in accordance with the provisions of the R-3 Residence District' (A(7)): one- to three-family, not 4+ units. Section number §575-35 is attributed by Article V sequence (the publisher rendering prints no title): FLAGGED",
-   "M-1": "'New residential development is excluded' (Article VI purpose); no dwelling use in §575-38A/B",
-   "M-2": "'No new residences' (purpose); no dwelling use in §575-39A/B",
-   "M-2A": "No dwelling use in §575-40A/B",
-   "M-2B": "Residential only inside a Diversified Use Development by Common Council special permit (§575-40.1B(5))",
-   "M-3": "'No new residences'; one security-manager unit by special permit only (§575-41). §575-41A opening lines partly captured, not affecting the exclusion",
-   "PCD": "Floating district: office and research; no dwelling use (§575-42)",
-   "WF-1": "Residential prohibited; 'The residential use of marinas is strictly prohibited' (§575-43D(4)(a)[2]). §575-43D(1) list partly captured, not affecting the exclusion",
-   "WF-2": "Dwelling units only by Common Council special permit (§575-43E(2)(b)[1]); no FAR or land-per-DU standard printed in §575-43E(3), recorded as absent",
-   "WF-3": "All WF-2 uses and special permits (§575-43E.1)",
-   "WF-PRD": "One-family per R-1B as-of-right; apartments only by Common Council special permit (§575-43F(2)[1])"
+   "R-1A": "One-family only; apartments prohibited; senior housing only by Common Council special permit (\u00a7575-22A, B(6))",
+   "R-1B": "Same as R-1A (\u00a7575-22)",
+   "R-1C": "Same as R-1A (\u00a7575-22)",
+   "R-2": "Multifamily prohibited; two-family only by Planning Commission special permit (\u00a7575-23B(1))",
+   "R-3": "4+ units prohibited; two- and three-family by Planning Commission special permit only (\u00a7575-24B(1)-(2))",
+   "PRD": "As-of-right: one-family and clustered dwellings; apartments only by Common Council special permit for increased density (\u00a7575-28E(1))",
+   "C-1": "'No residential development would be permitted' (\u00a7575-31A); no dwelling use in \u00a7575-32A/B",
+   "C-1A": "Same section and lists as C-1 (\u00a7575-32)",
+   "C-2": "Residential only by special permit: upper floors of existing buildings (\u00a7575-33B(10)), new mixed-use buildings (B(11)), senior housing (B(2)); artist lofts up to 4 per building as-of-right (A(16)) are not general multifamily",
+   "C-3": "Mixed-use residential only by Common Council special permit with at least 3 bonus points (\u00a7575-34B(1)(n)-(o), B(2)(i)[11][ii])",
+   "C-4": "Residential as-of-right only 'in accordance with the provisions of the R-3 Residence District' (A(7)): one- to three-family, not 4+ units. Section number \u00a7575-35 is attributed by Article V sequence (the publisher rendering prints no title): FLAGGED",
+   "M-1": "'New residential development is excluded' (Article VI purpose); no dwelling use in \u00a7575-38A/B",
+   "M-2": "'No new residences' (purpose); no dwelling use in \u00a7575-39A/B",
+   "M-2A": "No dwelling use in \u00a7575-40A/B",
+   "M-2B": "Residential only inside a Diversified Use Development by Common Council special permit (\u00a7575-40.1B(5))",
+   "M-3": "'No new residences'; one security-manager unit by special permit only (\u00a7575-41). \u00a7575-41A opening lines partly captured, not affecting the exclusion",
+   "PCD": "Floating district: office and research; no dwelling use (\u00a7575-42)",
+   "WF-1": "Residential prohibited; 'The residential use of marinas is strictly prohibited' (\u00a7575-43D(4)(a)[2]). \u00a7575-43D(1) list partly captured, not affecting the exclusion",
+   "WF-2": "Dwelling units only by Common Council special permit (\u00a7575-43E(2)(b)[1]); no FAR or land-per-DU standard printed in \u00a7575-43E(3), recorded as absent",
+   "WF-3": "All WF-2 uses and special permits (\u00a7575-43E.1)",
+   "WF-PRD": "One-family per R-1B as-of-right; apartments only by Common Council special permit (\u00a7575-43F(2)[1])"
   },
-  "count": "24 of 24 (§575-3 list with WF divided into WF-1, WF-2, WF-3, WF-PRD by §575-43C): 3 cited, 21 excluded, 0 unread"
+  "count": "24 of 24 (\u00a7575-3 list with WF divided into WF-1, WF-2, WF-3, WF-PRD by \u00a7575-43C): 3 cited, 21 excluded, 0 unread"
  },
  "inclusionary": {
-  "rule": "Ch. 155 (L.L. No. 1-2022), §155-2A: residential or mixed-use developments of 10+ units (new construction, conversion, substantial renovation of vacant structures): rental >=5% affordable (40-60% AMI) + >=5% workforce (61-80% AMI); for-sale >=10% workforce (61-80%); nearest whole number, .5 up; 50-year affordability (§155-4); five-year residency preference (§155-3)",
-  "fee_in_lieu": "§155-2B: 1.5 x AMI for a household of four (Council-discretionary); Attachment 1 §A.2 prints 1.0 x AMI; the codified chapter controls. Not underwritten as an exit",
+  "rule": "Ch. 155 (L.L. No. 1-2022), \u00a7155-2A: residential or mixed-use developments of 10+ units (new construction, conversion, substantial renovation of vacant structures): rental >=5% affordable (40-60% AMI) + >=5% workforce (61-80% AMI); for-sale >=10% workforce (61-80%); nearest whole number, .5 up; 50-year affordability (\u00a7155-4); five-year residency preference (\u00a7155-3)",
+  "fee_in_lieu": "\u00a7155-2B: 1.5 x AMI for a household of four (Council-discretionary); Attachment 1 \u00a7A.2 prints 1.0 x AMI; the codified chapter controls. Not underwritten as an exit",
   "source": "bounty/inbox/peekskill-fetch-pack-2026-12-09/chapter-155-affordable-housing.md",
   "bonus": "R-6 affordable townhouse bonus up to +8 units/acre by Council special permit (site-restricted); C-3 North Division: 15% affordable/workforce = 6 bonus points"
  },
  "parking": {
-  "multifamily": "R-4/R-6: 1.5 (<=1BR) / 1.75 (2BR) / 2.0 (3BR+) per DU + 0.5 guest per DU (§575-25); C-2 upper floors 1.25 / 1.5 / 2.0 (§575-33G); WF 1.0 / 1.25 / 1.5 / 2.0 by bedroom (§575-43H(2)(a))",
+  "multifamily": "R-4/R-6: 1.5 (<=1BR) / 1.75 (2BR) / 2.0 (3BR+) per DU + 0.5 guest per DU (\u00a7575-25); C-2 upper floors 1.25 / 1.5 / 2.0 (\u00a7575-33G); WF 1.0 / 1.25 / 1.5 / 2.0 by bedroom (\u00a7575-43H(2)(a))",
   "source": "bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md"
  },
  "parcel_source": {
-  "parcels": "Westchester County GIS 'Peekskill Parcels' layer (county MunicipalTaxParcels_Query)",
-  "district": "NOT MET (see status_block)"
+  "parcels": "Westchester County GIS 'Peekskill Parcels' (MunicipalTaxParcels_Query Layer 429), 6,449 parcels (snapshot/peekskill/layers/county_parcels.geojson)",
+  "basis": "DERIVED (Nikko decision 2026-12-09). Legal record: Zoning Map, City of Peekskill, dated October 17, 1977, as amended (\u00a7575-4, kept by the City Clerk). Derived basis: City April 2009 zoning map sheet (wave-3 scan, bounty/inbox/peekskill-map-hunt-wave3-2026-12-09) as the base depiction, with the nine DOS-filed map amendments (L.L. 2-2006 through L.L. 3-2022) applied by parcel",
+  "layer": "bounty/snapshot/peekskill/parcels_derived.csv",
+  "method": [
+   "Scan rotated 180 degrees and georeferenced to EPSG:2260 by fitting its parcel lines to the county parcels (affine, about 3.51 ft per scan pixel, median residual about 2.5 px); scripts and affine in snapshot/peekskill/derive/",
+   "Each parcel, inset 8 ft, takes the legend swatch nearest its median fill colour (dark linework and text dropped)",
+   "Where the two nearest swatches are within 6 RGB units (close pairs R-1B/R-1C, R-1A/R-3, R-1C/R-6, R-4/R-5), the district area the parcel sits in (bounded by the sheet's thick district lines) decides when >=80% of its confidently coloured parcels agree and the result is one of the parcel's two nearest swatches; otherwise PERSON CHECK",
+   "Amendments applied last, by Section-Block-Lot, overriding the sheet (log: derive/amendment_log.json)"
+  ],
+  "result": "5332 parcels DERIVED (82.8%); 1107 PERSON CHECK (close colours not resolved by area majority, or no map fill at the parcel: water, sheet edge, unmapped); 32.8-5-12 PERSON CHECK (L.L. 15-2015 rezones only its portion south of the Annsville Preserve entrance)",
+  "consistency_check": "The sheet already shows L.L. 2-2006 and L.L. 8-2009 as adopted (R-6 and R-1C), confirming it postdates them. For the seven post-2009 laws, the sheet shows the stated prior district on every parcel except 5 of the 17 L.L. 3-2022 parcels (33.22-8-5, -22, -23, -24, -25 read PRD or R-6 where the law states R-1C): colour error in a mixed block, overridden by the law",
+  "amendment_keys_not_in_county_layer": [
+   "33.37-1-2, 33.37-1-3 (L.L. 2-2006; merged, 33.37-1-1 carries R-6 on the sheet)",
+   "32.12-9-4./1-/6 (L.L. 8-2009; condo units not in layer, sheet shows R-1C)",
+   "32.20-1-8 (L.L. 15-2015)",
+   "23.14-1-3 (L.L. 4-2018)",
+   "32.8-4-21 (L.L. 5-2018, R-6 to WF-2): PERSON CHECK item, lot not found by number; needs location to apply"
+  ],
+  "named_gap": "Pre-1998 waterfront delineation: WF subarea boundaries rest on Schedule C annexed to the ordinance of Nov 13, 1990, which has no online adoption instrument (DOS database starts 1998). WF-1/WF-2/WF-PRD parcels are depicted per the 2009 sheet and carry this note",
+  "not_used": "County Generalized Zoning (Layer 10 / DataHub 207) and the City's 2023 / 11x17 prints of that compilation: reference only"
  },
  "programs": "bounty/rules/expansion/westchester_programs.json",
  "flood_parcel": {
