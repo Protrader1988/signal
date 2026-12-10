@@ -1,8 +1,8 @@
-panel 104 tickers x 1002 sessions, through 2026-12-08
+panel 104 tickers x 1002 sessions, through 2026-12-09
 purged 3 phantom day-records across all books
-lab: 13 books, 39 live days, allocator sharpe -12.24 vs equal-weight -12.25 vs SPY -1.66
-  mom_12_1         w=0.08 live_sharpe=-4.94 hindsight_sharpe=1.0 status=live
-  lowvol           w=0.08 live_sharpe=-0.12 hindsight_sharpe=0.14 status=live
-  near_high        w=0.08 live_sharpe=-1.99 hindsight_sharpe=0.29 status=live
-  dip_in_uptrend   w=0.08 live_sharpe=-3.84 hindsight_sharpe=0.35 status=live
-  rev_5d           w=0.08 live_sharpe=-3.85 hindsight_sharpe=0.46 status=live
+lab: 13 books, 40 live days, allocator sharpe -12.07 vs equal-weight -12.07 vs SPY -1.63
+  mom_12_1         w=0.08 live_sharpe=-4.35 hindsight_sharpe=1.04 status=live
+  lowvol           w=0.08 live_sharpe=-0.28 hindsight_sharpe=0.11 status=live
+  near_high        w=0.08 live_sharpe=-2.11 hindsight_sharpe=0.28 status=live
+  flow_rotation    w=0.08 live_sharpe=-3.2 hindsight_sharpe=0.6 status=live
+  invvol_mom       w=0.08 live_sharpe=-3.66 hindsight_sharpe=0.98 status=live
