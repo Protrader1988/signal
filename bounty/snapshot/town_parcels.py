@@ -44,7 +44,7 @@ def main(slug):
         if L.get("discover"):  # find a service in an ArcGIS org by name
             svc = get(L["org_services"], {"f": "json"}).get("services", [])
             hit = [s for s in svc if re.search(L["discover"], s["name"], re.I)]
-            meta["layers"][L["name"] + "_discovery"] = [s["name"] for s in svc]
+            meta["layers"][L["name"] + "_discovery"] = [s["name"] for s in hit]
             if not hit: meta["layers"][L["name"]] = "NOT FOUND in org"; continue
             url = hit[0]["url"] + "/0"
         f, led = pull(url)

@@ -2,10 +2,38 @@
  "town": "City of White Plains, NY",
  "county_layer": 465,
  "zoning_layers": [
-  {"name": "zone_lines_complete", "url": "https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services/Zoning_full/FeatureServer/0", "code_field": "Layer"},
-  {"name": "zoningwp_current", "url": "https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services/ZoningWPcurrent/FeatureServer/0", "code_field": "Layer"},
-  {"name": "density_bonus_zones", "url": "https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services/DensityBonusZones/FeatureServer/0", "code_field": "Layer"},
-  {"name": "s_zones", "discover": "S_?Zone", "org_services": "https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services", "url": "", "code_field": "Layer"}
+  {
+   "name": "zone_lines_complete",
+   "url": "https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services/Zoning_full/FeatureServer/0",
+   "code_field": "Layer"
+  },
+  {
+   "name": "zoningwp_current",
+   "url": "https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services/ZoningWPcurrent/FeatureServer/0",
+   "code_field": "Layer"
+  },
+  {
+   "name": "density_bonus_zones",
+   "url": "https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services/DensityBonusZones/FeatureServer/0",
+   "code_field": "Layer"
+  },
+  {
+   "name": "s_zones",
+   "discover": "^Special_S_Zones_complete$",
+   "org_services": "https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services",
+   "url": "",
+   "code_field": "Layer"
+  },
+  {
+   "name": "central_parking_area",
+   "discover": "^CentralParkingArea$",
+   "org_services": "https://services8.arcgis.com/JF5Jl1feo5zKtyZI/arcgis/rest/services",
+   "url": "",
+   "code_field": "FID"
+  }
  ],
- "compare": ["zone_lines_complete", "zoningwp_current"]
+ "compare": [
+  "zone_lines_complete",
+  "zoningwp_current"
+ ]
 }
