@@ -16,6 +16,8 @@ jobs:
           python-version: "3.12"
       - name: Pull the City of Yonkers zoning layer
         run: python bounty/snapshot/yonkers_zoning.py
+      - name: Pull Westchester County parcels for the code-defined districts
+        run: python bounty/snapshot/yonkers_parcels.py
       - name: Commit
         run: |
           git config user.name "bounty-bot"
