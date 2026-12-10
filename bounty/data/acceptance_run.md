@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-10T01:59:56Z · finished 2026-12-10T02:00:32Z · code 1135392
+Started 2026-12-10T02:00:18Z · finished 2026-12-10T02:00:57Z · code edc9382
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
