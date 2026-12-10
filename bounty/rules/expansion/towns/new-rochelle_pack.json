@@ -1,0 +1,36 @@
+{
+ "id": "new-rochelle",
+ "name": "City of New Rochelle, NY",
+ "status": "UNBUILT: use regulations not in the pack and no digital per-parcel district source; no district is counted yet",
+ "status_block": {
+  "UNREAD (blocks the town)": [
+   "Ch. 331 Articles VI-XI use lists (§§331-30 to 331-85.x; New Rochelle has no single use table, §331-29: unlisted uses prohibited). Read on eCode360 by the fetcher but not saved verbatim (headings and list items dropped). FETCH PROBLEM for Muse: ecode360.com/NE0964 Ch. 331 print/PDF export (nodes in bounty/inbox/new-rochelle-fetch-pack-2026-12-08/INVENTORY-part1.md); without them no district can be cited for multifamily as-of-right",
+   "Per-parcel district source: no City zoning GIS layer found (ArcGIS Online search 2026-12-10 also returned none); the official map PDF (DocumentCenter View/55, adopted 5-19-2005) shows revisions only through 8-25-2020, so the 2024/2025 Vanguard overlay and later map changes are not on it. FETCH PROBLEM for Muse: newrochelleny.com/gis and /open-data (not fetched), City DocumentCenter for a post-2020 map, map exhibits of post-2020 rezoning ordinances",
+   "§331-152 operative subsections: reconstructed from City-adopted ordinance texts (2006 base, Ord. 96-2016, 2019); eCode360 renders only through Subsection B; adoption of the 2021 amendment (hearing 4-13-2021) unconfirmed",
+   "Vanguard Overlay §331-85.5B added-use list truncated (use permissions come from the underlying districts, so non-blocking once Arts. VI-VII are in)",
+   "WDB-F (West Downtown Business Floating Zone) named in §331-28D(5) but absent from the §331-5 list: status to be read"
+  ],
+  "MISSING": [],
+  "currency": "Ch. 331 on eCode360 NE0964, Supplement 5, Sep 2026 (Ord. 2026-89 in Art. II); post-currency: Resolutions 2026-157 (§331-119) and 2026-158 (§§331-123, 331-124), both procedural, saved in laws/"
+ },
+ "read_so_far": {
+  "district_list": "§331-5 (Art. III): 17 residence, 11 mixed-use, 9 commercial/industrial, 9 overlay, 4 floating (bounty/inbox/new-rochelle-fetch-pack-2026-12-08/331-5-district-list-article-III.md)",
+  "dimensional": "331 Attachments 1-3 (residence / mixed-use / nonresidence schedules) are in the pack and readable (e.g. RMF-0.4 note 9: not more than four dwelling units per lot; DMU FAR 4 / 20 stories / 240 ft; DMUR FAR 5.5 / 24 stories / 280 ft; DB FAR 2.0 / 6 stories / 70 ft; MUFE FAR 3.0 / 12 stories / 250 ft; LI-H FAR 7.0 / 24 stories / 280 ft)",
+  "special": "DOZ (Art. XXII, DO-1..DO-8, City PDF last revised Jul 21, 2026), PUD-AH and PWDE-5 floating zones, SC / Fifth Avenue / Vanguard overlays read; Cultural District Extension, SFSC, Cabaret, Water View overlays, cluster and INST read-and-excluded; NB-TOD floating district and the Downtown Density Bonus repealed 2015",
+  "parking": "§331-126: multifamily 1.25 per DU + 0.25 per bedroom (CPA1 1.0 per DU); Central Parking Area reductions capped 50% (DO-1/DO-2) / 30% (DO-3..DO-6)",
+  "inclusionary": "§331-152 (as reconstructed): 3+ new units; rental >2 units 10% of rental floor area at <=80% AMI; for-sale >10 units 10% at <=100% AMI; bonus floor area 150% of affordable floor area; DOZ 10% of residential SF at 80% AMI"
+ },
+ "parcel_source": {
+  "parcels": "Westchester County Layer 400 'New Rochelle Parcels' (April 2025)",
+  "district": "NOT MET",
+  "do_not_use": "County Layer 10 Generalized Zoning"
+ },
+ "acceptance": {
+  "a_code_source": "MET (eCode360 NE0964, Supp 5 Sep 2026)",
+  "b_district_rules": "NOT MET: use lists not saved",
+  "c_parcel_district_source": "NOT MET",
+  "d_program_layer": "MET (Westchester layer)",
+  "e_flood_parcel": "MET (named)",
+  "count": "3 of 5"
+ }
+}
