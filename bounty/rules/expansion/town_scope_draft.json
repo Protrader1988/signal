@@ -1,220 +1,220 @@
 {
-  "id": "expansion_town_scope",
-  "status": "DRAFT",
-  "scope_rule": "Not live. Nikko's scope (2026-12-08). Bronx only until Nikko opens a geography; each town becomes its own rule pack (bounty/rules/<id>.json) through NEW_GEOGRAPHY_CHECKLIST.md. The Job 15 inventories are each pack's program layer.",
-  "sequence": [
+ "id": "expansion_town_scope",
+ "status": "DRAFT",
+ "scope_rule": "Not live. Nikko's scope (2026-12-08). Bronx only until Nikko opens a geography; each town becomes its own rule pack (bounty/rules/<id>.json) through NEW_GEOGRAPHY_CHECKLIST.md. The Job 15 inventories are each pack's program layer.",
+ "sequence": [
+  {
+   "geography": "Westchester County, NY",
+   "program_layer": [
+    "bounty/rules/expansion/westchester_programs.json",
+    "NYS HCR state layer (bounty/data/program_coverage.md)"
+   ],
+   "criterion": "Westchester: municipalities whose own code permits 20+ unit multifamily as-of-right (per the zoning rule); single-family-only codes are out. Zoning per the zoning rule; the criterion is met only on a cited district and section.",
+   "towns": [
     {
-      "geography": "Westchester County, NY",
-      "program_layer": [
-        "bounty/rules/expansion/westchester_programs.json",
-        "NYS HCR state layer (bounty/data/program_coverage.md)"
+     "town": "Yonkers",
+     "order": 1,
+     "pack": "bounty/rules/yonkers_draft.json",
+     "zoning": "PACK COMPLETE 5 of 5 (2026-12-09), awaiting Muse verification; see yonkers_draft.json",
+     "zoning_record": {
+      "official_source_url": "https://ecode360.com/15113784",
+      "district": [
+       "MG",
+       "M",
+       "A",
+       "B",
+       "BA",
+       "PMD",
+       "L-MX",
+       "D-MX",
+       "UR-MD",
+       "UR-HD",
+       "SB (Core, North, South)"
       ],
-      "criterion": "Westchester: municipalities whose own code permits 20+ unit multifamily as-of-right (per the zoning rule); single-family-only codes are out. Zoning per the zoning rule; the criterion is met only on a cited district and section.",
-      "towns": [
-        {
-          "town": "Yonkers",
-          "order": 1,
-          "pack": "bounty/rules/yonkers_draft.json",
-          "zoning": "PACK COMPLETE 5 of 5 (2026-12-09), awaiting Muse verification; see yonkers_draft.json",
-          "zoning_record": {
-            "official_source_url": "https://ecode360.com/15113784",
-            "district": [
-              "MG",
-              "M",
-              "A",
-              "B",
-              "BA",
-              "PMD",
-              "L-MX",
-              "D-MX",
-              "UR-MD",
-              "UR-HD",
-              "SB (Core, North, South)"
-            ],
-            "code_section": "Table 43-1; Table 43-3; Table 43-6; Tables 43-8, 43-9; \u00a7 43-45; \u00a7\u00a7 43-236 to 43-245; \u00a7 43-47",
-            "read_date": "2026-12-09"
-          }
-        },
-        {
-          "town": "New Rochelle",
-          "order": 2,
-          "pack": null,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "White Plains",
-          "order": 3,
-          "pack": null,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Port Chester (village)",
-          "order": 4,
-          "pack": null,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Peekskill",
-          "order": 5,
-          "pack": null,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Mount Vernon",
-          "order": 6,
-          "pack": null,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Ossining (village)",
-          "order": 7,
-          "pack": null,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Tarrytown (village)",
-          "order": 8,
-          "pack": null,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Mamaroneck (village)",
-          "order": 9,
-          "pack": null,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "every other Westchester town and village",
-          "order": 10,
-          "pack": null,
-          "zoning": "each town read from its own code; none admitted on a county list"
-        }
-      ]
+      "code_section": "Table 43-1; Table 43-3; Table 43-6; Tables 43-8, 43-9; § 43-45; §§ 43-236 to 43-245; § 43-47",
+      "read_date": "2026-12-09"
+     }
     },
     {
-      "geography": "Fairfield County, CT (county-wide)",
-      "program_layer": [
-        "bounty/rules/expansion/ct_programs.json"
-      ],
-      "criterion": "County-wide. Named towns lead; the rest of the county follows. Zoning per the zoning rule; the criterion is met only on a cited district and section.",
-      "town_program_note": "8-30g appeals route applies in towns under 10% on the latest DOH Affordable Housing Appeals List (see ct_programs.json town_note_8_30g). Zoning route, never priced.",
-      "towns": [
-        {
-          "town": "Stamford",
-          "order": 1,
-          "8_30g": "MISSING: 2025 list not read",
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Bridgeport",
-          "order": 2,
-          "8_30g": "exempt on 2023 list (20.68%); 2025 not read",
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Danbury",
-          "order": 3,
-          "8_30g": "exempt on 2023 list (10.51%); 2025 not read",
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Greenwich",
-          "order": 4,
-          "8_30g": "MISSING: 2025 list not read",
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Westport",
-          "order": 5,
-          "8_30g": "MISSING; has held a moratorium (OLR 2025-R-0143), current status MISSING",
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Darien",
-          "order": 6,
-          "8_30g": "MISSING; has held moratoria, current status MISSING",
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "New Canaan",
-          "order": 7,
-          "8_30g": "MISSING: 2025 list not read",
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Ridgefield",
-          "order": 8,
-          "8_30g": "MISSING; has held a moratorium, current status MISSING",
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "rest of Fairfield County",
-          "order": 9,
-          "8_30g": "per 2025 list",
-          "zoning": "each town read from its own code; none admitted on a county list"
-        }
-      ],
-      "existing_data": "bounty/data/ct_fairfield.json and ct_deals.json predate this scope; untouched"
+     "town": "New Rochelle",
+     "order": 2,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-      "geography": "North New Jersey",
-      "program_layer": [
-        "bounty/rules/expansion/nj_programs.json"
-      ],
-      "criterion": "Named cities near NYC, in Nikko's order. Zoning per the zoning rule; the criterion is met only on a cited district and section.",
-      "towns": [
-        {
-          "town": "Newark",
-          "order": 1,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Elizabeth",
-          "order": 2,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "East Orange",
-          "order": 3,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Jersey City",
-          "order": 4,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Hackensack",
-          "order": 5,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Fort Lee",
-          "order": 6,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        },
-        {
-          "town": "Edgewater",
-          "order": 7,
-          "zoning": "UNBUILT: own code not yet read district by district"
-        }
-      ]
+     "town": "White Plains",
+     "order": 3,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Port Chester (village)",
+     "order": 4,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Peekskill",
+     "order": 5,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Mount Vernon",
+     "order": 6,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Ossining (village)",
+     "order": 7,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Tarrytown (village)",
+     "order": 8,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Mamaroneck (village)",
+     "order": 9,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "every other Westchester town and village",
+     "order": 10,
+     "pack": null,
+     "zoning": "each town read from its own code; none admitted on a county list"
     }
-  ],
-  "go_live_items_common": [
-    "parcel layer and snapshot step",
-    "zoning tables per town",
-    "local PHA payment standards and HUD area rents",
-    "Nikko's screen and build floor per geography (Bronx $120 / $200 do not carry by default)",
-    "acceptance suite on the geography's briefs"
-  ],
-  "zoning_rule": "Expansion zoning rule (Nikko, 2026-12-08; all three geographies): every town pack is built per town from that town's own adopted zoning code, read district by district from the official municipal source. A town counts as 20+ unit capable only where its own code permits 20+ unit multifamily as-of-right, with the district and section cited. No county-level or regional zoning generalizations and no assumed or typical district rules anywhere in the expansion packs. Where a town's code cannot be read from an official source, the town stays unbuilt and the gap is named.",
-  "town_record_required": [
-    "district",
-    "code_section",
-    "as_of_right_multifamily_20_plus (true only with the cited section)",
-    "official_source_url",
-    "code_amendment_date",
-    "read_date"
-  ]
+   ]
+  },
+  {
+   "geography": "Fairfield County, CT (county-wide)",
+   "program_layer": [
+    "bounty/rules/expansion/ct_programs.json"
+   ],
+   "criterion": "County-wide. Named towns lead; the rest of the county follows. Zoning per the zoning rule; the criterion is met only on a cited district and section.",
+   "town_program_note": "8-30g appeals route applies in towns under 10% on the latest DOH Affordable Housing Appeals List (see ct_programs.json town_note_8_30g). Zoning route, never priced.",
+   "towns": [
+    {
+     "town": "Stamford",
+     "order": 1,
+     "8_30g": "MISSING: 2025 list not read",
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Bridgeport",
+     "order": 2,
+     "8_30g": "exempt on 2023 list (20.68%); 2025 not read",
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Danbury",
+     "order": 3,
+     "8_30g": "exempt on 2023 list (10.51%); 2025 not read",
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Greenwich",
+     "order": 4,
+     "8_30g": "MISSING: 2025 list not read",
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Westport",
+     "order": 5,
+     "8_30g": "MISSING; has held a moratorium (OLR 2025-R-0143), current status MISSING",
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Darien",
+     "order": 6,
+     "8_30g": "MISSING; has held moratoria, current status MISSING",
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "New Canaan",
+     "order": 7,
+     "8_30g": "MISSING: 2025 list not read",
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Ridgefield",
+     "order": 8,
+     "8_30g": "MISSING; has held a moratorium, current status MISSING",
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "rest of Fairfield County",
+     "order": 9,
+     "8_30g": "per 2025 list",
+     "zoning": "each town read from its own code; none admitted on a county list"
+    }
+   ],
+   "existing_data": "bounty/data/ct_fairfield.json and ct_deals.json predate this scope; untouched"
+  },
+  {
+   "geography": "North New Jersey",
+   "program_layer": [
+    "bounty/rules/expansion/nj_programs.json"
+   ],
+   "criterion": "Named cities near NYC, in Nikko's order. Zoning per the zoning rule; the criterion is met only on a cited district and section.",
+   "towns": [
+    {
+     "town": "Newark",
+     "order": 1,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Elizabeth",
+     "order": 2,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "East Orange",
+     "order": 3,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Jersey City",
+     "order": 4,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Hackensack",
+     "order": 5,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Fort Lee",
+     "order": 6,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Edgewater",
+     "order": 7,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    }
+   ]
+  }
+ ],
+ "go_live_items_common": [
+  "parcel layer and snapshot step",
+  "zoning tables per town",
+  "local PHA payment standards and HUD area rents",
+  "Nikko's screen and build floor per geography (Bronx $120 / $200 do not carry by default)",
+  "acceptance suite on the geography's briefs"
+ ],
+ "zoning_rule": "Expansion zoning rule (Nikko, 2026-12-08, amended 2026-12-08 23:26 EST to the 6+ test, relayed by Muse 2026-12-09; Westchester, Fairfield and North NJ only): every town pack is built per town from that town's own adopted zoning code, read district by district from the official municipal source. A town counts as capable where its own code permits 6+ unit multifamily as-of-right, with the district and section cited. Build order: towns whose code permits 20+ units as-of-right build first; 6+ towns queue behind them. No county-level or regional zoning generalizations and no assumed or typical district rules anywhere in the expansion packs. Where a town's code cannot be read from an official source, the town stays unbuilt and the gap is named. Bronx and all deal screens are untouched.",
+ "town_record_required": [
+  "district",
+  "code_section",
+  "as_of_right_multifamily_20_plus (true only with the cited section)",
+  "official_source_url",
+  "code_amendment_date",
+  "read_date"
+ ]
 }

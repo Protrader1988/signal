@@ -1,6 +1,6 @@
 # BOUNTY input register (Job 16)
 
-Generated 2026-12-09 17:04 UTC by bounty/engine/input_register.mjs from subsidy_params.json, cost_params.json, brief_config.json, the code literals and the input tables listed in input_classes.json.
+Generated 2026-12-10 01:07 UTC by bounty/engine/input_register.mjs from subsidy_params.json, cost_params.json, brief_config.json, the code literals and the input tables listed in input_classes.json.
 
 Standing rule (Nikko, 2026-12-08): every numeric input is local to what is actually priced, a published term, Nikko's own convention, or a genuinely national figure verified current. Anything unsourced, stale or survey-blended where a local actual exists is MISSING, never estimated. A number that cannot be entered here with a source does not stay in the engine; the acceptance run fails on one.
 
@@ -31,7 +31,7 @@ Null params (MISSING, they do not price) are listed in each program's own record
 |---|---|---|---|---|---|
 | bounty/inbox/rent_schedule.csv | PUBLISHED TERMS | 904 | source, effective_date | 0 | HPD / HCR / NYCHA published rent and payment-standard schedules |
 | bounty/inbox/market_rents.csv | LOCAL OBSERVED | 27 | source, pull_date | 0 | observed, dated median asking rents by ZIP (market check) |
-| bounty/inbox/comps.csv | LOCAL OBSERVED | 25 | source, date | 0 | recorded land sales |
+| bounty/inbox/comps.csv | LOCAL OBSERVED | 30 | source, date | 0 | recorded land sales |
 | bounty/inbox/price_updates.csv | LOCAL OBSERVED | 1 | source, date | 0 | broker-confirmed price basis |
 | bounty/inbox/deal_inputs.csv | LOCAL OBSERVED | 5 | source | 0 | per-deal units, mix and price from the listing or broker |
 

@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-09T17:03:06Z · finished 2026-12-09T17:03:45Z · code d68df50
+Started 2026-12-10T01:06:25Z · finished 2026-12-10T01:07:03Z · code 919e898 + uncommitted engine changes
 
-coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 52 programs (10 PRICED, 14 STRUCTURE-ONLY, 20 FLAGGED, 8 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 11,972 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 8,586 lot sets pass on the DOF proxy: 82 carry a live brief + 8,504 an off-market brief = 8,586 (0 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 107 brief files = 107 briefs.csv rows = 102 with a verdict (57 PURSUE, 36 HOLD, 9 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 106 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-09 17:03 UTC
+Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-10 01:06 2026-12-10 01:07 UTC
 
 ```
 == brief_test.mjs
@@ -230,7 +230,7 @@ PASS  6. E 180th lots found in snapshot  — 2030960009, 2030960008, 2030960006
 PASS  6. E 180th assemblage 31,358 SF std  — 31358 · 2030960009 10453, 2030960008 10453, 2030960006 10453 · East 180 Street: 80 ft mapped (DCM snapshot)
 JOB 1 ACCEPTANCE PASS: manifest complete; Phase 1 values reproduced from the snapshot with the network off
 == expansion zoning rule
-PASS  X1. expansion zoning rule: every town counted 20+ unit capable cites its own code's district, section and official source — 0 towns counted
+PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 0 towns counted
 == input_register.mjs (Job 16)
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 386 inputs, 0 violations
 REGISTER: 39 LOCAL OBSERVED · 270 PUBLISHED TERMS · 52 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
