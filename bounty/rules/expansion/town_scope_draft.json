@@ -1,7 +1,7 @@
 {
  "id": "expansion_town_scope",
  "status": "DRAFT",
- "scope_rule": "Not live. Nikko's scope (2026-12-08). Bronx only until Nikko opens a geography; each town becomes its own rule pack (bounty/rules/<id>.json) through NEW_GEOGRAPHY_CHECKLIST.md. The Job 15 inventories are each pack's program layer.",
+ "scope_rule": "Not live. Nikko's scope (2026-12-08). Bronx only until Nikko opens a geography; each town becomes its own rule pack (bounty/rules/<id>.json) through NEW_GEOGRAPHY_CHECKLIST.md. The Job 15 inventories are each pack's program layer. Scope decisions of 2026-12-08 (Muse 2026-12-09 04:43 UTC) supersede the earlier town lists: towns not listed are out and get no pack.",
  "sequence": [
   {
    "geography": "Westchester County, NY",
@@ -148,33 +148,187 @@
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "Ossining (village)",
+     "town": "Rye",
      "order": 7,
      "pack": null,
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "Tarrytown (village)",
+     "town": "Ossining",
      "order": 8,
      "pack": null,
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "Mamaroneck (village)",
+     "town": "Tarrytown",
      "order": 9,
      "pack": null,
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "every other Westchester town and village",
+     "town": "Sleepy Hollow",
      "order": 10,
      "pack": null,
-     "zoning": "each town read from its own code; none admitted on a county list"
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Mamaroneck",
+     "order": 11,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Harrison",
+     "order": 12,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Greenburgh",
+     "order": 13,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Elmsford",
+     "order": 14,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Dobbs Ferry",
+     "order": 15,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Hastings-on-Hudson",
+     "order": 16,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Irvington",
+     "order": 17,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Mount Kisco",
+     "order": 18,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Briarcliff Manor",
+     "order": 19,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Pleasantville",
+     "order": 20,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Croton-on-Hudson",
+     "order": 21,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Cortlandt",
+     "order": 22,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Yorktown",
+     "order": 23,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Mount Pleasant",
+     "order": 24,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "New Castle",
+     "order": 25,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Bedford",
+     "order": 26,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Somers",
+     "order": 27,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "North Castle",
+     "order": 28,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Eastchester",
+     "order": 29,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Scarsdale",
+     "order": 30,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Bronxville",
+     "order": 31,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Tuckahoe",
+     "order": 32,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Pelham",
+     "order": 33,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Larchmont",
+     "order": 34,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Ardsley",
+     "order": 35,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
     }
-   ]
+   ],
+   "removed": [
+    "Buchanan"
+   ],
+   "order_note": "Order within a geography: towns whose own code permits 20+ units as-of-right build first; 6+ towns queue behind them (Nikko, 2026-12-08)"
   },
   {
-   "geography": "Fairfield County, CT (county-wide)",
+   "geography": "Fairfield County, CT (final 10)",
    "program_layer": [
     "bounty/rules/expansion/ct_programs.json"
    ],
@@ -230,16 +384,39 @@
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "rest of Fairfield County",
+     "town": "Norwalk",
      "order": 9,
-     "8_30g": "per 2025 list",
-     "zoning": "each town read from its own code; none admitted on a county list"
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Fairfield",
+     "order": 10,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
     }
    ],
-   "existing_data": "bounty/data/ct_fairfield.json and ct_deals.json predate this scope; untouched"
+   "existing_data": "bounty/data/ct_fairfield.json and ct_deals.json predate this scope; untouched",
+   "removed": [
+    "Stratford",
+    "Shelton",
+    "Trumbull",
+    "Wilton",
+    "Weston",
+    "Easton",
+    "Redding",
+    "Monroe",
+    "Newtown",
+    "Bethel",
+    "Brookfield",
+    "New Fairfield",
+    "Sherman",
+    "rest of Fairfield County"
+   ],
+   "order_note": "Order within a geography: towns whose own code permits 20+ units as-of-right build first; 6+ towns queue behind them (Nikko, 2026-12-08)"
   },
   {
-   "geography": "North New Jersey",
+   "geography": "North New Jersey (final 8)",
    "program_layer": [
     "bounty/rules/expansion/nj_programs.json"
    ],
@@ -251,36 +428,64 @@
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "Elizabeth",
+     "town": "Jersey City",
      "order": 2,
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "East Orange",
+     "town": "Fort Lee",
      "order": 3,
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "Jersey City",
+     "town": "Edgewater",
      "order": 4,
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "Hackensack",
+     "town": "Hoboken",
      "order": 5,
+     "pack": null,
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "Fort Lee",
+     "town": "Weehawken",
      "order": 6,
+     "pack": null,
      "zoning": "UNBUILT: own code not yet read district by district"
     },
     {
-     "town": "Edgewater",
+     "town": "Montclair",
      "order": 7,
+     "pack": null,
+     "zoning": "UNBUILT: own code not yet read district by district"
+    },
+    {
+     "town": "Clifton",
+     "order": 8,
+     "pack": null,
      "zoning": "UNBUILT: own code not yet read district by district"
     }
-   ]
+   ],
+   "removed": [
+    "Elizabeth",
+    "East Orange",
+    "Hackensack",
+    "Union City",
+    "West New York",
+    "North Bergen",
+    "Bayonne",
+    "Harrison",
+    "Kearny",
+    "Secaucus",
+    "Irvington",
+    "Orange",
+    "Bloomfield",
+    "Belleville",
+    "Passaic",
+    "Paterson"
+   ],
+   "order_note": "Order within a geography: towns whose own code permits 20+ units as-of-right build first; 6+ towns queue behind them (Nikko, 2026-12-08)"
   }
  ],
  "go_live_items_common": [
@@ -298,5 +503,18 @@
   "official_source_url",
   "code_amendment_date",
   "read_date"
- ]
+ ],
+ "nyc_scope": {
+  "decided": "Nikko, 2026-12-08 (relayed by Muse 2026-12-09)",
+  "Bronx": "live",
+  "Brooklyn": "IN for DUMBO and Williamsburg only",
+  "Queens": "IN for Astoria and Whitestone only",
+  "OUT": [
+   "Staten Island",
+   "Long Island City",
+   "the rest of Brooklyn and Queens",
+   "Long Island"
+  ],
+  "note": "NYC neighborhoods use the NYC engine, but each needs its official boundary source named before any row (e.g. NYC DCP Neighborhood Tabulation Areas), and none goes live until Nikko opens it"
+ }
 }

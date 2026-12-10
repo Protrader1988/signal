@@ -66,3 +66,10 @@ No geography opens without Nikko's go. Nothing from a new pack feeds a letter un
 - A source that blocks Claude goes on the needs list as a FETCH PROBLEM for Muse, with the exact URL or portal named.
 - No gap is written as unobtainable until an online exhaustion log is attached: publisher portal, DocumentCenter, the municipality's full ArcGIS org, DOS local-law filings, agenda packets, archive copies (Wayback). A tool that fails to render a page is a tool limit: name the tool and how it failed.
 - "Not found" is written only after a second wave with different angles also comes back empty.
+
+## Scope (Nikko, 2026-12-08; relayed by Muse 2026-12-09). Towns not listed are out: no pack.
+- NYC: Bronx live; Brooklyn IN for DUMBO and Williamsburg only; Queens IN for Astoria and Whitestone only. Staten Island, LIC, the rest of Brooklyn and Queens, and Long Island OUT.
+- Westchester: Yonkers, New Rochelle, White Plains, Mount Vernon, Peekskill, Rye, Port Chester, Ossining, Tarrytown, Sleepy Hollow, Mamaroneck, Harrison, Greenburgh, Elmsford, Dobbs Ferry, Hastings-on-Hudson, Irvington, Mount Kisco, Briarcliff Manor, Pleasantville, Croton-on-Hudson, Cortlandt, Yorktown, Mount Pleasant, New Castle, Bedford, Somers, North Castle, Eastchester, Scarsdale, Bronxville, Tuckahoe, Pelham, Larchmont, Ardsley. Removed: Buchanan.
+- Fairfield County (final 10): Bridgeport, Stamford, Norwalk, Danbury, Greenwich, Fairfield, Westport, Darien, New Canaan, Ridgefield.
+- North Jersey (final 8): Newark, Jersey City, Fort Lee, Edgewater, Hoboken, Weehawken, Montclair, Clifton.
+- Derived district basis (Nikko, 2026-12-09): where a town has no digital official map, a per-parcel layer may be derived from the town's own adopted or official map depiction plus its filed amendments, labeled DERIVED, with method, accuracy checks and person-check parcels stated; the adopted map stays the legal record (New Rochelle, Peekskill).
