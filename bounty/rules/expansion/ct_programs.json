@@ -1,177 +1,452 @@
 {
-  "id": "ct_programs",
-  "geography": "Connecticut (state layer for Fairfield County)",
-  "kind": "PROGRAM_INVENTORY",
-  "status": "REFERENCE",
-  "scope_rule": "Reference data under the Job 13 rule-pack on-ramp. Not live: no parcels, briefs or verdicts. Bronx only until Nikko opens a geography.",
-  "inventory_date": "2026-12-08",
-  "hub": {
-    "url": "https://portal.ct.gov/doh/knowledge-base/articles/all-programs/developer-affordable-housing-programs",
-    "read": "2026-12-08 (page dated Aug 14, 2026)"
+ "id": "ct_programs",
+ "geography": "Connecticut (state layer for Fairfield County)",
+ "kind": "PROGRAM_INVENTORY",
+ "status": "REFERENCE",
+ "scope_rule": "Reference data under the Job 13 rule-pack on-ramp. Not live: no parcels, briefs or verdicts. Bronx only until Nikko opens a geography.",
+ "inventory_date": "2026-12-10",
+ "hub": {
+  "url": "https://portal.ct.gov/doh/knowledge-base/articles/all-programs/developer-affordable-housing-programs",
+  "read": "2026-12-08 (page dated Aug 14, 2026)"
+ },
+ "funding_gate": {
+  "name": "Development Engagement Process (DEP), DOH with CHFA",
+  "rule": "One intake for State and federal subsidy and CHFA LIHTC; twice a year (fall and spring). A project not in the DEP pipeline cannot be awarded DOH funds or 9% credits. Every CT funding scenario is calendar-gated on the next DEP window.",
+  "windows": [
+   {
+    "round": "Spring 2026",
+    "closed": "2026-05-22",
+    "source": "portal.ct.gov/doh/doh-1/housing/development-engagement-process"
+   },
+   {
+    "round": "Fall 2026",
+    "closed": "2026-11-30 5:00 PM",
+    "next_step": "ConApp target printed on the page as '4/31/2027', not a valid date: MISSING",
+    "source": "portal.ct.gov/doh/doh-1/housing/dep-requirements-and-instructions"
+   },
+   {
+    "round": "Spring 2027",
+    "opens": "MISSING: not announced"
+   }
+  ],
+  "per_unit_targets_fall_2026": {
+   "0-30% AMI": 180000,
+   "30-50% AMI": 150000,
+   "50-80% AMI": 130000,
+   "80-100% AMI": 80000,
+   "note": "DOH subordinate financing per DOH-assisted unit; up to $2,000,000 more for extraordinary costs (infrastructure, demolition, remediation, adaptive reuse)",
+   "source": "DEP Requirements and Instructions, Fall 2026",
+   "read": "2026-12-08"
   },
-  "funding_gate": {
-    "name": "Development Engagement Process (DEP), DOH with CHFA",
-    "rule": "One intake for State and federal subsidy and CHFA LIHTC; twice a year (fall and spring). A project not in the DEP pipeline cannot be awarded DOH funds or 9% credits. Every CT funding scenario is calendar-gated on the next DEP window.",
-    "windows": [
-      { "round": "Spring 2026", "closed": "2026-05-22", "source": "portal.ct.gov/doh/doh-1/housing/development-engagement-process" },
-      { "round": "Fall 2026", "closed": "2026-11-30 5:00 PM", "next_step": "ConApp target printed on the page as '4/31/2027', not a valid date: MISSING", "source": "portal.ct.gov/doh/doh-1/housing/dep-requirements-and-instructions" },
-      { "round": "Spring 2027", "opens": "MISSING: not announced" }
-    ],
-    "per_unit_targets_fall_2026": { "0-30% AMI": 180000, "30-50% AMI": 150000, "50-80% AMI": 130000, "80-100% AMI": 80000, "note": "DOH subordinate financing per DOH-assisted unit; up to $2,000,000 more for extraordinary costs (infrastructure, demolition, remediation, adaptive reuse)", "source": "DEP Requirements and Instructions, Fall 2026", "read": "2026-12-08" },
-    "per_development_cap": "Hub states per-unit and per-development caps exist; the Fall 2026 instructions publish per-unit targets and the $2M extraordinary add-on only. Earlier rounds capped state bond funds at $100,000/unit and $4,000,000/project (Fall 2022, Spring 2024): superseded, not carried.",
-    "developer_fee": "DOH may cap at 12% case by case and require up to 60% deferred (Fall 2026)",
-    "thresholds": "Eligible under CGS 8-37pp; well-established sponsor with audited financials; site control (active option minimum); max three DEP submissions per organization; no more than three pipeline deals that will not close by the deadline; CEPA / NEPA before award; 90% drawings if invited to ConApp; relocation plan; key-team procurement per DOH. Middle-income / Build for CT proposals are excluded from the DEP.",
-    "nine_percent_round_2026": "CHFA 2026 9% round: pre-applications through the DEP closed Jan 14, 2026; QAP caps credits at $30,000 per qualified unit (2026 9% FAQ, Feb 11, 2026); DOH soft funds with 9%: $100,000 per LIHTC unit or $150,000 per unit at or below 50% AMI, two projects per sponsor, prior-closing rule (DOH Funding Parameters 2026, application deadline Mar 4, 2026)"
+  "per_development_cap": "Hub states per-unit and per-development caps exist; the Fall 2026 instructions publish per-unit targets and the $2M extraordinary add-on only. Earlier rounds capped state bond funds at $100,000/unit and $4,000,000/project (Fall 2022, Spring 2024): superseded, not carried.",
+  "developer_fee": "DOH may cap at 12% case by case and require up to 60% deferred (Fall 2026)",
+  "thresholds": "Eligible under CGS 8-37pp; well-established sponsor with audited financials; site control (active option minimum); max three DEP submissions per organization; no more than three pipeline deals that will not close by the deadline; CEPA / NEPA before award; 90% drawings if invited to ConApp; relocation plan; key-team procurement per DOH. Middle-income / Build for CT proposals are excluded from the DEP.",
+  "nine_percent_round_2026": "CHFA 2026 9% round: pre-applications through the DEP closed Jan 14, 2026; QAP caps credits at $30,000 per qualified unit (2026 9% FAQ, Feb 11, 2026); DOH soft funds with 9%: $100,000 per LIHTC unit or $150,000 per unit at or below 50% AMI, two projects per sponsor, prior-closing rule (DOH Funding Parameters 2026, application deadline Mar 4, 2026)"
+ },
+ "town_note_8_30g": {
+  "rule": "CGS 8-30g affordable housing appeals: in a municipality where under 10% of housing units are affordable (DOH Affordable Housing Appeals List, published about Feb 1 each year), a denied affordable application shifts the burden of proof to the town. Program-side note only: it is a zoning route, not a subsidy, and never prices.",
+  "list_read": "2023 list read for Bridgeport 20.68% and Danbury 10.51% (both exempt in 2023). The 2025 list was not read: every other Fairfield town's percentage is MISSING.",
+  "moratoria": "Darien, Ridgefield and Westport have each held a moratorium at some point (OLR 2025-R-0143, Aug 25, 2025); current status per town MISSING",
+  "source": "portal.ct.gov/doh/doh-1/programs/affordable-housing-appeals-listing; cga.ct.gov chap. 126a"
+ },
+ "programs": [
+  {
+   "program": "DOH subordinate financing through the DEP (State bond / CHAMP-type capital)",
+   "agency": "CT DOH with CHFA",
+   "status": "PRICED",
+   "key_terms": [
+    "Per DOH-assisted unit: $180,000 (0-30% AMI), $150,000 (30-50%), $130,000 (50-80%), $80,000 (80-100%)",
+    "Up to $2,000,000 more for extraordinary costs",
+    "Gap = TDC less CHFA-underwritten debt and deferred fee",
+    "9% round pairing (2026 round, DOH parameters on chfa.org): $100,000 per LIHTC unit or $150,000 per unit at <=50% AMI; max 2 projects per sponsor; Prior Closing Requirement (no award with 2+ DOH commitments not closed by May 1, 2026)",
+    "DOH may cap developer fee at 12% and require up to 60% deferred on DOH-financed deals",
+    "Statewide pool behind DEP: $550M including about $14M federal HUD funds (DOH developer programs page)"
+   ],
+   "sponsor_gates": "CGS 8-37pp eligibility, audited financials, three-submission and pipeline limits",
+   "not_published": "Rate and term of the DOH loan; Spring 2027 window",
+   "source": "DOH Fall 2026 DEP Requirements and Instructions (portal.ct.gov/doh); DOH developer affordable housing programs page; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "would price as a calendar-gated IF-AWARDED scenario at the published per-unit targets; next window MISSING"
   },
-  "town_note_8_30g": {
-    "rule": "CGS 8-30g affordable housing appeals: in a municipality where under 10% of housing units are affordable (DOH Affordable Housing Appeals List, published about Feb 1 each year), a denied affordable application shifts the burden of proof to the town. Program-side note only: it is a zoning route, not a subsidy, and never prices.",
-    "list_read": "2023 list read for Bridgeport 20.68% and Danbury 10.51% (both exempt in 2023). The 2025 list was not read: every other Fairfield town's percentage is MISSING.",
-    "moratoria": "Darien, Ridgefield and Westport have each held a moratorium at some point (OLR 2025-R-0143, Aug 25, 2025); current status per town MISSING",
-    "source": "portal.ct.gov/doh/doh-1/programs/affordable-housing-appeals-listing; cga.ct.gov chap. 126a"
+  {
+   "program": "Affordable Housing Program (AHP / FLEX)",
+   "agency": "CT DOH",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Grants, loans, loan guarantees, deferred loans; uses: acquisition, rehab, new construction, demolition, homeownership, multifamily rental, adaptive reuse of historic structures, special needs, vacant-property redevelopment, infrastructure; up to 100% AMI",
+    "Intake only through DEP; no separate window",
+    "Statewide functional equivalent of Westchester NHLA (acquisition) and HIF (infrastructure)"
+   ],
+   "sponsor_gates": "Municipalities, nonprofits, local housing authorities and for-profit developers (no nonprofit requirement)",
+   "not_published": "Current per-unit / per-project caps: the only published caps ($100,000/unit, $4,000,000/project) are from the Fall 2022 DEP instructions and the current page does not restate them, so they are recorded with that vintage and not used for pricing",
+   "source": "DOH FLEX program page portal.ct.gov/doh/doh-1/programs/flex (read 2026-12-08); DOH DEP Fall 2022 Requirements and Instructions (caps, 2022 vintage); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "structure and eligibility sourced from the live page; caps are 2022-vintage, not current: not priced"
   },
-  "programs": [
-    {
-      "program": "DOH subordinate financing through the DEP (State bond / CHAMP-type capital)",
-      "agency": "CT DOH with CHFA",
-      "status": "PRICED",
-      "key_terms": ["Per DOH-assisted unit: $180,000 (0-30% AMI), $150,000 (30-50%), $130,000 (50-80%), $80,000 (80-100%)", "Up to $2,000,000 more for extraordinary costs", "Gap = TDC less CHFA-underwritten debt and deferred fee"],
-      "sponsor_gates": "CGS 8-37pp eligibility, audited financials, three-submission and pipeline limits",
-      "not_published": "Rate and term of the DOH loan; Spring 2027 window",
-      "source": "portal.ct.gov/doh/doh-1/housing/dep-requirements-and-instructions (Fall 2026)",
-      "read": "2026-12-08",
-      "reason": "would price as a calendar-gated IF-AWARDED scenario at the published per-unit targets; next window MISSING"
-    },
-    {
-      "program": "Affordable Housing Program (AHP / FLEX)",
-      "agency": "CT DOH",
-      "status": "MISSING",
-      "key_terms": ["Hub description: developers of very low, low and moderate income housing", "Accessed through the DEP"],
-      "sponsor_gates": "NOT READ",
-      "not_published": "program page portal.ct.gov/doh/doh-1/programs/flex not read",
-      "source": "portal.ct.gov/doh/developers-and-landlords",
-      "read": "2026-12-08",
-      "reason": "FLEX terms not sourced beyond the DEP targets"
-    },
-    {
-      "program": "HOME (state allocation)",
-      "agency": "CT DOH",
-      "status": "STRUCTURE-ONLY",
-      "key_terms": ["Through the DEP / ConApp; DOH publishes 'HOME and NHTF Maximum Per Unit Subsidy' (2023 sheet)"],
-      "sponsor_gates": "HUD HOME rules; CHDO set-aside",
-      "not_published": "The 2023 maximum per-unit subsidy sheet was not read; a newer sheet may supersede",
-      "source": "portal.ct.gov/doh/doh-1/applications/consolidated-application",
-      "read": "2026-12-08",
-      "reason": "limits sheet named but not read"
-    },
-    {
-      "program": "Housing Trust Fund (state) and National Housing Trust Fund",
-      "agency": "CT DOH",
-      "status": "STRUCTURE-ONLY",
-      "key_terms": ["Through the DEP; NHTF per-unit maximum on the same DOH sheet as HOME"],
-      "sponsor_gates": "NOT READ",
-      "not_published": "per-unit limits",
-      "source": "DOH developer hub; ConApp page",
-      "read": "2026-12-08",
-      "reason": "named, limits not read"
-    },
-    {
-      "program": "HUD multifamily (federal resources via DOH)",
-      "agency": "CT DOH",
-      "status": "STRUCTURE-ONLY",
-      "key_terms": ["About $14M of HUD funds within the roughly $550M statewide budget (hub)"],
-      "sponsor_gates": "federal cross-cutters (Davis-Bacon, URA, NEPA)",
-      "not_published": "per-program terms",
-      "source": "DOH developer hub (Aug 14, 2026)",
-      "read": "2026-12-08",
-      "reason": "budget sourced, program terms not"
-    },
-    {
-      "program": "Build for CT",
-      "agency": "CHFA",
-      "status": "STRUCTURE-ONLY",
-      "key_terms": ["Lower-interest loans for 60-120% AMI (middle income)", "Excluded from the DEP (separate CHFA intake)"],
-      "sponsor_gates": "NOT READ",
-      "not_published": "rate, LTV, term",
-      "source": "DOH developer hub; DEP Fall 2026 exclusions",
-      "read": "2026-12-08",
-      "reason": "structure sourced; loan terms not read"
-    },
-    {
-      "program": "CT Homes",
-      "agency": "CT DOH",
-      "status": "FLAGGED",
-      "key_terms": ["1-10 units, 80-120% AMI"],
-      "sponsor_gates": "-",
-      "not_published": "-",
-      "source": "DOH developer hub",
-      "read": "2026-12-08",
-      "reason": "under the 20+ unit scope"
-    },
-    {
-      "program": "CHFA 9% LIHTC",
-      "agency": "CHFA",
-      "status": "STRUCTURE-ONLY",
-      "key_terms": ["Intake through the DEP; 2026 pre-applications closed Jan 14, 2026", "QAP: $30,000 credits per qualified unit (2026 9% FAQ)", "2026 LIHTC Guideline effective 11/1/2025"],
-      "sponsor_gates": "for-profit and nonprofit",
-      "not_published": "CT equity price; 2027 round dates",
-      "source": "chfa.org/assets/1/19/2026_9__FAQ_21.pdf; 2026_LIHTC_Guideline-Final.pdf",
-      "read": "2026-12-08",
-      "reason": "caps sourced; equity price and next round MISSING"
-    },
-    {
-      "program": "CHFA 4% LIHTC with tax-exempt bonds",
-      "agency": "CHFA",
-      "status": "MISSING",
-      "key_terms": [],
-      "sponsor_gates": "NOT READ",
-      "not_published": "CHFA bond rates, LTV, DSCR",
-      "source": "none read",
-      "read": "2026-12-08",
-      "reason": "CHFA multifamily term sheet not read"
-    },
-    {
-      "program": "Housing Tax Credit Contribution (HTCC)",
-      "agency": "CHFA",
-      "status": "FLAGGED",
-      "key_terms": ["Up to $10M a year in state credits sold to businesses"],
-      "sponsor_gates": "nonprofit developers only",
-      "not_published": "-",
-      "source": "DOH developer hub",
-      "read": "2026-12-08",
-      "reason": "nonprofit-only; prints only on a nonprofit-partner route"
-    },
-    {
-      "program": "Land Bank / Land Trust grants",
-      "agency": "CT DOH",
-      "status": "FLAGGED",
-      "key_terms": [],
-      "sponsor_gates": "land bank / land trust entities",
-      "not_published": "-",
-      "source": "DOH developer hub",
-      "read": "2026-12-08",
-      "reason": "entity-restricted"
-    },
-    {
-      "program": "Section 8 New Construction / Substantial Rehab",
-      "agency": "CT DOH",
-      "status": "FLAGGED",
-      "key_terms": ["Closed"],
-      "sponsor_gates": "-",
-      "not_published": "-",
-      "source": "DOH developer hub",
-      "read": "2026-12-08",
-      "reason": "closed"
-    },
-    {
-      "program": "State-Sponsored Housing Portfolio",
-      "agency": "CT DOH",
-      "status": "FLAGGED",
-      "key_terms": ["Closed"],
-      "sponsor_gates": "-",
-      "not_published": "-",
-      "source": "DOH developer hub",
-      "read": "2026-12-08",
-      "reason": "closed; existing-portfolio program"
-    }
-  ]
+  {
+   "program": "HOME (state allocation)",
+   "agency": "CT DOH",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Through the DEP / ConApp; DOH publishes 'HOME and NHTF Maximum Per Unit Subsidy' (2023 sheet)",
+    "State HOME is for use outside entitlement cities (Bridgeport and Stamford receive their own); PY2023-24 HOME resources $11,932,147 (DOH CAPER); per-unit subsidy per DOH's HOME / NHTF Compliance Manual"
+   ],
+   "sponsor_gates": "HUD HOME rules; CHDO set-aside",
+   "not_published": "The 2023 maximum per-unit subsidy sheet was not read; a newer sheet may supersede",
+   "source": "DOH 2026-2027 Draft Action Plan; DOH PY2023-24 CAPER; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "limits sheet named but not read"
+  },
+  {
+   "program": "Housing Trust Fund (state) and National Housing Trust Fund",
+   "agency": "CT DOH",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "State HTF: CGS §§8-336m to 8-336q; no-interest and low-interest loans, guarantees, grants, appraisal-gap; up to 120% AMI; DOH must offer funds at least semiannually on a competitive basis (§8-336p(c))",
+    "For-profit entities eligible under the statute",
+    "NHTF: state-administered federal funds, available in all 169 towns (DOH PY2023-24 CAPER)"
+   ],
+   "sponsor_gates": "NOT READ",
+   "not_published": "Current per-unit and per-project caps",
+   "source": "CGS §§8-336m-8-336q (cga.ct.gov); DOH 2026-2027 Draft Action Plan; DOH PY2023-24 CAPER; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "statutory structure sourced; current caps NOT PUBLISHED"
+  },
+  {
+   "program": "HUD multifamily (federal resources via DOH)",
+   "agency": "CT DOH",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "About $14M of HUD funds within the roughly $550M statewide budget (hub)"
+   ],
+   "sponsor_gates": "federal cross-cutters (Davis-Bacon, URA, NEPA)",
+   "not_published": "per-program terms",
+   "source": "DOH developer hub (Aug 14, 2026)",
+   "read": "2026-12-08",
+   "reason": "budget sourced, program terms not"
+  },
+  {
+   "program": "Build for CT",
+   "agency": "CHFA",
+   "status": "PRICED",
+   "key_terms": [
+    "Subordinate loan for middle-income units inside market-rate multifamily, in participation with an approved senior lender (the developer's entry point is the senior lender; excluded from DEP)",
+    "Rate 1-3% fixed, set by CHFA on the rent discount",
+    "Up to $125,000 per middle-income unit (Commissioner may raise); max 80% combined LTV; min 1.15x amortizing DSCR",
+    "Construction up to 36 months interest-only; permanent 20-year term on 40-year amortization",
+    "Min 50 units (exceptions case by case); >=20% of units at 60-120% AMI at discounted rents; affordability >=6 years from CO and while the loan is outstanding",
+    "Fee 75 bp; prepayment with min 1% yield maintenance (2024 overview: any time; 2023 notice: after 6 years, both published)"
+   ],
+   "sponsor_gates": "Market-rate multifamily without existing restrictions; principally low-income projects ineligible; Build for CT participating senior lender",
+   "not_published": "The exact rate within 1-3% (set per deal); 2026 funding remaining",
+   "source": "CHFA Build for CT Program Overview (updated Apr 15, 2024), Build for CT FAQ, DOH/CHFA Notice of Funding (Aug 18, 2023), chfa.org; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "PUBLISHED TERMS: prices as an IF-AWARDED middle-income slice on a 50+ unit market-rate stack (per-unit cap, CLTV, DSCR, term); the rate is a 1-3% band, so the brief must run both ends"
+  },
+  {
+   "program": "CT Homes",
+   "agency": "CT DOH",
+   "status": "FLAGGED",
+   "key_terms": [
+    "1-10 units, 80-120% AMI"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "-",
+   "source": "DOH developer hub",
+   "read": "2026-12-10",
+   "reason": "homeownership program; was flagged under the 20+ unit scope. Under the 6+ town test (Dec 8) it stays FLAGGED: it is a for-sale lane the engine does not model"
+  },
+  {
+   "program": "CHFA 9% LIHTC",
+   "agency": "CHFA",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Intake through the DEP; 2026 pre-applications closed Jan 14, 2026",
+    "QAP: $30,000 credits per qualified unit (2026 9% FAQ)",
+    "2026 LIHTC Guideline effective 11/1/2025",
+    "2027-2028 QAP adopted Jul 23, 2026, approved Jul 28, 2026; no minimum score; Preservation vs New Construction classes; nonprofit set-aside",
+    "2027 round deadline Jan 20, 2027, 4:00 PM (as reported by NH&RA Nov 11, 2026): gated shut for any sponsor without a 2026 DEP submission"
+   ],
+   "sponsor_gates": "for-profit and nonprofit",
+   "not_published": "CT equity price; 2027 round dates",
+   "source": "CHFA 2027-2028 QAP; CHFA LIHTC Program Guideline (eff. Nov 1, 2025); NH&RA report Nov 11, 2026 (deadline, secondary); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "caps sourced; equity price and next round MISSING"
+  },
+  {
+   "program": "CHFA 4% LIHTC with tax-exempt bonds",
+   "agency": "CHFA",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "No prior DOH commitment required; CHFA weighs DEP engagement and readiness",
+    "CHFA debt: construction-only; construction/permanent two-note (tax-exempt or taxable); TETOP single note at completion, up to 40-year amortization",
+    "Fixed rates, terms to 40 years, at least 20% affordable (Multifamily Rental Housing Program Guideline)"
+   ],
+   "sponsor_gates": "NOT READ",
+   "not_published": "Rate sheet (CHFA prices each transaction; one May 2026 board approval at <=6.35% is a single deal, not a term); CT 4% equity price",
+   "source": "CHFA multifamily financing products pages and Multifamily Rental Housing Program Guideline (chfa.org); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "structure sourced; CHFA rate and CT equity price NOT PUBLISHED: not priced"
+  },
+  {
+   "program": "Housing Tax Credit Contribution (HTCC)",
+   "agency": "CHFA",
+   "status": "FLAGGED",
+   "key_terms": [
+    "$10M state credits per year: $1M workforce, $2M supportive, $7M other; max $500,000 per applicant per year, $1.5M per development over 3 years",
+    "2026 round closed Jun 3, 2026; next round NOT PUBLISHED"
+   ],
+   "sponsor_gates": "nonprofit developers only",
+   "not_published": "-",
+   "source": "CGS §8-395; CHFA HTCC pages and 2026 round materials; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "nonprofit-only; prints only on a nonprofit-partner route"
+  },
+  {
+   "program": "Land Bank / Land Trust grants",
+   "agency": "CT DOH",
+   "status": "FLAGGED",
+   "key_terms": [
+    "CGS §§8-214b-8-214e; guidelines rev. Jan 2025; grants, loans, deferred loans for land acquisition and holding (Land Bank: hold up to 2 years; Land Trust: develop now, land held in trust)",
+    "Open application through ConApp; GO bond funded; deed covenants on income and resale"
+   ],
+   "sponsor_gates": "Nonprofits and limited equity cooperatives only",
+   "not_published": "Per-project / per-unit caps",
+   "source": "DOH Land Bank Land Trust page and guideline (Rev. 01/2025); DOH developer index (lists it under closed or historic programs); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "nonprofit-only and dormant in practice: DOH files it under closed or historic programs and steers land acquisition to FLEX"
+  },
+  {
+   "program": "Section 8 New Construction / Substantial Rehab",
+   "agency": "CT DOH",
+   "status": "FLAGGED",
+   "key_terms": [
+    "Closed"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "-",
+   "source": "DOH developer hub",
+   "read": "2026-12-08",
+   "reason": "closed"
+  },
+  {
+   "program": "State-Sponsored Housing Portfolio",
+   "agency": "CT DOH",
+   "status": "FLAGGED",
+   "key_terms": [
+    "Closed"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "-",
+   "source": "DOH Fall 2026 DEP Requirements and Instructions; CHFA SSHP pages; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "closed; existing-portfolio program"
+  },
+  {
+   "program": "DOH Homeownership Developer Subsidy Initiative (HTF-funded)",
+   "agency": "CT DOH",
+   "status": "FLAGGED",
+   "key_terms": [
+    "Forgivable developer loans for for-sale homes at 100% AMI; buyers 80-120% AMI first-time; projects of 6+ homes selling 4+ a year; up to 3-year agreements; through DEP"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "Per-home subsidy; outline is a Mar 21, 2024 draft on its face",
+   "source": "DOH Homeownership Developer Subsidy Initiative outline (Mar 21, 2024 draft); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "for-sale lane the engine does not model; the outline is marked draft"
+  },
+  {
+   "program": "DOH Predevelopment Cost Revolving Loan Fund and §8-411 assistance",
+   "agency": "CT DOH",
+   "status": "FLAGGED",
+   "key_terms": [
+    "Interest-free or deferred predevelopment loans and §8-411 grants-in-aid for feasibility, design, legal, permits, land options, appraisals"
+   ],
+   "sponsor_gates": "Nonprofits, housing authorities, municipal developers, or partnerships including one; a for-profit alone is ineligible",
+   "not_published": "Dollar caps",
+   "source": "CGS §§8-410, 8-411; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "nonprofit-only; prints only on a nonprofit-partner route"
+  },
+  {
+   "program": "Small Cities CDBG (state-administered)",
+   "agency": "CT DOH",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Federal route for the non-entitlement towns: Greenwich, Westport, Darien, New Canaan, Ridgefield (Bridgeport and Stamford are entitlement cities)"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "Project caps and cycle dates",
+   "source": "DOH 2026-2027 Draft Action Plan; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "municipal applicant program; caps NOT PUBLISHED"
+  },
+  {
+   "program": "CHFA multifamily mortgage financing",
+   "agency": "CHFA",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Construction-only; construction/permanent two-note; TETOP; fixed rates; up to 40 years; >=20% affordable"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "Rate sheet (priced per transaction)",
+   "source": "CHFA developers / financing products (chfa.org); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "structure sourced; rate NOT PUBLISHED"
+  },
+  {
+   "program": "CMDA gap financing (Connecticut Municipal Development Authority)",
+   "agency": "CMDA (CGS §§8-169hh-8-169vv; expanded by Nov. Sp. Sess. P.A. 25-1)",
+   "status": "PRICED",
+   "key_terms": [
+    "Subordinate low-interest loans for market-rate and mixed-income multifamily and related infrastructure inside a member town's certified development district",
+    "No more than 20% of the capital stack; $50,000-$100,000 per unit; 3-5% fixed; up to 10 years; senior debt secured and near shovel-ready",
+    "Rolling, two-stage application; CMDA states parameters are guidance",
+    "$90M capital authorization; 32 towns opted in by Dec 2025; districts certified for 11 towns by Feb 2026"
+   ],
+   "sponsor_gates": "Private or nonprofit developers, only inside a certified development district (downtown or within 1/2 mile of a transit station) of a member municipality",
+   "not_published": "Membership and district status for Danbury, Bridgeport, Greenwich, Westport, Darien, New Canaan and Ridgefield (Stamford opted in Dec 17, 2025; its districts not yet confirmed)",
+   "source": "CMDA 'Gap Financing for Transit-oriented or Downtown Development' (wearecmda.com/finance-loan-application); CMDA testimony Apr 3, 2025; Stamford Board of Representatives record Dec 17, 2025; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "PUBLISHED TERMS: prices as an IF-AWARDED band ($50K-$100K/unit, <=20% of stack, both rate ends) only on a parcel inside a confirmed CMDA development district; district status per town is MISSING"
+  },
+  {
+   "program": "Housing Growth Program (CGS §8-13jj, P.A. 25-1)",
+   "agency": "CT OPM with the Council on Housing Development",
+   "status": "FLAGGED",
+   "key_terms": [
+    "Grants to municipalities for water, sewer, roads, bike/ped and transit infrastructure tied to new units; to be established by Jul 1, 2028",
+    "Western CT and Greater Bridgeport towns' housing growth plans due Jun 1, 2028 to Jun 1, 2029"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "Criteria, caps, appropriation",
+   "source": "Nov. Sp. Sess. P.A. 25-1; CGS ch. 124b §§8-13bb, 8-13jj; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "not yet established (statutory deadline Jul 1, 2028); municipal applicant"
+  },
+  {
+   "program": "DECD Brownfield programs (Round 24)",
+   "agency": "CT DECD Office of Brownfield Remediation and Development",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Municipal grants up to $6,000,000 (min $200,000), municipal / COG / land bank applicants",
+    "Targeted Brownfield Development Loan (§32-765): $500,000-$6,000,000 to purchasers or owners without liability, for-profit eligible, min 10% equity; Round 24 loans closed Sep 9, 2026",
+    "Assessment grants $100,000-$200,000; roughly semiannual rounds; next round NOT PUBLISHED"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "Loan rate; next round dates",
+   "source": "DECD Brownfield Round 24 NOFAs (Jul 15, 2026); CGS §§32-760, 32-763, 32-765; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "site-specific (contaminated sites only); loan rate NOT PUBLISHED; DEEP liability-relief programs not yet read"
+  },
+  {
+   "program": "Community Investment Fund 2030 (CIF)",
+   "agency": "CT DECD",
+   "status": "FLAGGED",
+   "key_terms": [
+    "Capital and planning grants incl. affordable housing; Round 8 closed Dec 5, 2025; Round 9 NOT PUBLISHED",
+    "DECD prints two authorization figures ($676M through 2027 in the NOFA; $767M over five years on the About page)"
+   ],
+   "sponsor_gates": "Distressed Municipality / Public Investment Community / Alliance District towns, or CDCs and nonprofits serving them; no direct for-profit application",
+   "not_published": "Town designations other than Bridgeport (Distressed Municipality)",
+   "source": "CGS §32-285a; CIF Round 8 NOFA (Oct 27, 2025); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "municipal / CDC / nonprofit applicant only"
+  },
+  {
+   "program": "Greyfield Revitalization Program",
+   "agency": "CT DECD",
+   "status": "FLAGGED",
+   "key_terms": [
+    "$50M authorization (FY26 $20M, FY27 $30M); Round 1 planning grants $100,000-$250,000 (closed Aug 5, 2026); implementation NOFA NOT PUBLISHED",
+    "Sites: former commercial / retail / office, >25% vacant, >7,500 SF, no significant remediation"
+   ],
+   "sponsor_gates": "Municipalities, municipal agencies, COGs, CMDA, CRDA; developers only as partners",
+   "not_published": "Implementation terms",
+   "source": "DECD Greyfield Round 1 NOFA (Jun 3, 2026); CGS §§32-9y, 32-9z; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "planning round only so far; municipal applicant"
+  },
+  {
+   "program": "C-PACE (Connecticut Green Bank)",
+   "agency": "Connecticut Green Bank",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Up to 100% of eligible improvement costs; 5-25 years; SIR >1; senior assessment lien on the tax bill",
+    "New construction may finance 20-35% of eligible construction costs; rolling; the town must have opted in"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "Rate schedule (published by the Green Bank, not yet captured: FETCH item); per-town opt-in",
+   "source": "Connecticut Green Bank C-PACE pages and FAQ (ctgreenbank.com); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "structure sourced; rates not captured"
+  },
+  {
+   "program": "Connecticut Historic Rehabilitation Tax Credit (CGS §10-416c)",
+   "agency": "CT DECD with SHPO",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "25% of QREs; 30% in an Opportunity Zone or with >=20% affordable rental units; max $4,500,000 per project; 5+ residential units; QREs >25% of assessed value"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "Credit pricing",
+   "source": "CGS §10-416c; CT DRS Historic Rehabilitation Credit guide; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "certified historic structures only; credit price NOT PUBLISHED"
+  },
+  {
+   "program": "Housing Development Fund (HDF) developer lending",
+   "agency": "Housing Development Fund, Inc. (Stamford CDFI)",
+   "status": "STRUCTURE-ONLY",
+   "key_terms": [
+    "Predevelopment 1-2 yrs; construction up to 2 yrs; permanent up to 30 yrs; bridge up to 2 yrs; energy loans",
+    "HDF Homeownership Construction Program with DOH: grants up to $150,000 per unit, projects up to 10 units"
+   ],
+   "sponsor_gates": "Nonprofits, housing authorities and private developers of all sizes (for-profit eligible)",
+   "not_published": "Rates and loan caps",
+   "source": "HDF multifamily developer page (hdfconnects.org); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "structure sourced; rates NOT PUBLISHED"
+  },
+  {
+   "program": "FHA Section 221(d)(4)",
+   "agency": "HUD / FHA via MAP lenders",
+   "status": "FLAGGED",
+   "key_terms": [
+    "87% LTC / 1.15x market-rate; 90% / 1.11x affordable; up to 40-year amortization; Davis-Bacon applies"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "Note rate (market at lock)",
+   "source": "Greystone and JLL 221(d)(4) term sheets (lender restatements of HUD terms, secondary); bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "federal program already in the Bronx layer; the CT figures here are lender restatements, so the Bronx layer's HUD read governs and nothing is priced from these sheets"
+  },
+  {
+   "program": "Municipal tax tools: CGS §8-215 abatement and §12-65b / §12-65 fixed assessment",
+   "agency": "Each of the eight towns",
+   "status": "FLAGGED",
+   "key_terms": [
+    "§8-215: abatement by contract if >=20% of units low/moderate income; abated amounts go to rents or quality",
+    "§12-65b: fixed assessment up to 10 years; §12-65: up to 15 years for 3+ unit structures in redevelopment areas"
+   ],
+   "sponsor_gates": "-",
+   "not_published": "Any standard schedule (none of the eight towns publishes one)",
+   "source": "CGS §§8-215, 12-65, 12-65b; bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md",
+   "read": "2026-12-10",
+   "reason": "negotiated per deal; no published schedule"
+  }
+ ],
+ "municipal_layer": {
+  "note": "Town-level requirements and funds belong in each town pack (zoning side); recorded here with their sourcing. Secondary-sourced items are not used until read from the town's own code.",
+  "Stamford": "Zoning Regs §7.4: 6-12% BMR units; fee-in-lieu per forgone unit 240% / 145% / 110% of SMSA median family income (25% / 50% / 60% levels) per City Law Dept opinion Apr 21, 2020 (percentages via the Coventry plan appendix: SECONDARY); Affordable Housing Trust Fund; HUD entitlement PY2025: CDBG $989,095, HOME $502,967.44; CMDA opt-in approved Dec 17, 2025",
+  "Darien": "14% of units at <=80% AMI, 40-year restriction, fee-in-lieu allowed (SECONDARY: Coventry plan appendix); formula NOT PUBLISHED",
+  "Westport": "Inclusionary Zoning Fee 0.5% of construction cost into the Affordable Housing Trust Fund (SECONDARY: 06880 news)",
+  "Greenwich": "BEX-50R overlay (§6-116): fee-in-lieu $250,000 x 15% of residential units sold into the Affordable Housing Trust Fund (town zoning text)",
+  "New Canaan": "1% of construction cost into the affordable housing fund (SECONDARY: 06880 news)",
+  "Ridgefield": "Mixed-Use Housing Overlay: up to 16 units/acre with 30% at <=80% AMI, 40-year restriction (SECONDARY: Coventry plan appendix); trust fund not confirmed",
+  "Bridgeport": "HUD entitlement city (CDBG, HOME, HOPWA, ESG); allocations NOT captured; Distressed Municipality (CIF eligible); MetroCOG brownfield assessment grant ($500,000, EPA 2023)",
+  "Danbury": "10.5% affordable (above the §8-30g 10% threshold, WestCOG May 2024); CDBG status, trust fund and fee-in-lieu NOT captured",
+  "8_30g_shares": "WestCOG Affordable Housing Finance Study (May 2024): Danbury 10.5%, Greenwich 5.7%, Darien 4.1%, New Canaan 3.9%, Ridgefield 3.0%",
+  "no_county_layer": "Connecticut has no county government; WestCOG and MetroCOG are planning bodies, not funders"
+ }
 }
