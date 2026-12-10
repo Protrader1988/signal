@@ -1,6 +1,6 @@
 # BOUNTY program coverage (Job 11)
 
-Generated 2026-12-10 04:36 UTC from bounty/engine/subsidy_params.json. 58 programs: 10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING. The table is the deliverable, not a claim of completeness: a program that cannot be sourced stays here as MISSING with its reason.
+Generated 2026-12-10 15:28 UTC from bounty/engine/subsidy_params.json. 58 programs: 10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING. The table is the deliverable, not a claim of completeness: a program that cannot be sourced stays here as MISSING with its reason.
 
 Status key: PRICED = enters the stack math from sourced parameters. STRUCTURE-ONLY = sourced rules, but a needed input is MISSING or the program is not confirmed current. FLAGGED = belongs to a lane no current brief is in, or is expired / terminated / VERIFY. MISSING = the program's own terms were not sourced.
 
