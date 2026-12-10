@@ -1,7 +1,7 @@
 {
  "id": "port-chester",
  "name": "Village of Port Chester, NY",
- "status": "UNBUILT: two blocking items (see status_block). District reading is complete for 16 of 16 districts except CD-6T's lot-occupation rows",
+ "status": "PACK COMPLETE (5 of 5): awaiting Muse verification (including the provenance of the Village ArcGIS account). No briefs, finder rows or letter supply until verified",
  "scope_rule": "Expansion zoning rule (Nikko 2026-12-08, 6+ test)",
  "town_test": {
   "as_of_right_6_plus": true,
@@ -9,17 +9,13 @@
   "basis": "CD-6 / CD-6T / CD-5T: Multifamily P (K-1) with heights to 12 / 15 / 9 stories and no lot-area-per-unit or FAR limit (A-8, A-9, A-15)"
  },
  "status_block": {
-  "UNREAD (blocks the town)": [
-   "Per-parcel district source: the only official map is the adopted Official Zoning Map PDF (Oct 7, 2024, bounty/inbox/port-chester-fetch-pack-2026-12-09/official-zoning-map-2024-10-07.pdf); there is no digital district layer, so no parcel can be assigned a district by the platform. FETCH PROBLEM for Muse: the 'digital copy of the Zoning Map on the Village's website' that §345-201 requires the Zoning Administrator to maintain (portchesterny.gov Planning and Economic Development pages), or any Village / consultant GIS (form-based code consultant deliverables, agenda packets)",
-   "Table 345.405.A-9 (CD-6T) lot-occupation rows: FETCH PROBLEM for Muse, ecode360.com/45360926 or the L.L. 4-2020 / L.L. 6-2024 texts",
-   "Map amendment status after Oct 7, 2024: 101 Midland Ave zoning map amendment (hearings May-June 2026) adoption UNCONFIRMED; if adopted, the 2024 map PDF is stale for that parcel"
-  ],
+  "UNREAD (blocks the town)": [],
   "MISSING": [
-   "'Transit-oriented parking district' boundary/definition (Table N-1 parking turns on it): needed before any brief"
+   "'Transit-oriented parking district' boundary: Table N-1 (read 2026-12-10) prices multifamily parking at 1 per DU + 1/4 per bedroom in excess of 1 inside it, and 1 per unit + 1/4 per bedroom outside it. Briefs use the outside (higher) ratio until the boundary is read"
   ],
   "currency": "Ch. 345 on eCode360 PO0100: 'Includes legislation through 09-08-2026' (uploaded 10-27-2026). Post-currency laws read: L.L. 18-2026 (site plan extension, no rule change) and L.L. 21-2026 (SD-PMU nonresidential FAR floor 25% to 8%, applied). Watch, not law: §345-805G(4) Fair Share Mitigation Payments",
   "flags": [
-   "K-1 footnote numbering points notes 2/3 to Tables A-9/A-10 while the headers are A-10 = SD-PRD, A-11 = SD-PMU (K-2 agrees with the headers): carried as printed; it does not change any P/NP cell",
+   "K-1 header prints 'SD-PRD2' and 'SD-PMU3' with notes 2 = Table A-9 and 3 = Table A-10, while A-10 is SD-PRD and A-11 is SD-PMU (confirmed on eCode360 2026-12-10): carried as printed; no P/NP cell is affected",
    "Two as-printed table defects carried uncorrected: R7 lot size (7,000 vs 7,500 SF) and the R5 row labeled 'R3'"
   ]
  },
@@ -35,7 +31,7 @@
    "CD-5W": "Multifamily P (Table 345.405.K-1 (§345-405K: uses not shown P or SE are prohibited; bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md)); Multifamily building type permitted in Table 345.405.A-7: lot width 18 ft; impervious 80%; side 12-24 ft; waterfront setback 25 ft; height 6 stories max, 4 along the Byram River waterfront; no FAR",
    "CD-5T": "Multifamily P (Table 345.405.K-1 (§345-405K: uses not shown P or SE are prohibited; bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md)); Multifamily building type permitted in Table 345.405.A-15 (§345-405A(15)): lot width 18-180 ft; impervious 100%; front 0-15 ft; side 0-24 ft; height 3-9 stories; block perimeter 2,000 ft (3,000 with a parking structure); no FAR",
    "CD-6": "Multifamily P (Table 345.405.K-1 (§345-405K: uses not shown P or SE are prohibited; bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md)); Multifamily building type permitted in Table 345.405.A-8: lot width 18 ft; impervious 100%; front 0-15 ft (0 at corners); side 0-24 ft; height 6-12 stories; no FAR",
-   "CD-6T": "Multifamily P (Table 345.405.K-1 (§345-405K: uses not shown P or SE are prohibited; bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md)); Multifamily building type permitted in Table 345.405.A-9: height 6-15 stories. Lot-occupation rows of A-9 (width, impervious, setbacks) NOT YET READ: see status_block",
+   "CD-6T": "Multifamily P (Table 345.405.K-1, read on eCode360 2026-12-10 with the P/NP icons resolved); Table 345.405.A-9 (read 2026-12-10, ecode360.com/45360926): lot width 18 ft min / 250 ft max; lot area not regulated; impervious 100%; front 0-15 ft (0 at corners); side 0-24 ft; rear not regulated; principal building 6-15 stories; Multifamily, Mid-Rise and High-Rise building types P; block perimeter 2,000 ft (3,000 with a parking structure), development parcels only",
    "CD-4MU": "Multifamily P (Table 345.405.K-1 (§345-405K: uses not shown P or SE are prohibited; bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md)); Multifamily building type permitted in Table 345.405.A-13: lot width 18 ft; impervious 80%; front block-face average else 0-20 ft; side 0; rear 3 ft (15 ft if depth >120 ft); height 1-3 stories; no FAR",
    "SD-PMU": "Multifamily P (Table 345.405.K-1 (§345-405K: uses not shown P or SE are prohibited; bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md)); Multifamily building type permitted in Table 345.405.A-11: SITE-SPECIFIC: only the former United Hospital site (406 Boston Post Rd / 999 High St, Section 141.052 Block 1 Lots 2, 2.4, 2.1; ~15 acres); §345-303C bars new SD-PMU designations. Max FAR 0.81 (+0.8 for a $3,000,000 Community Planning and Rehabilitation Fund contribution, cap 1.60); minimum nonresidential FAR 8% (L.L. No. 21-2026, adopted 10-5-2026, amending A-11(C)(1) from 25%); site coverage 90%; 8 stories; UOS 100 SF/DU; Board of Trustees site plan approval"
   },
@@ -49,21 +45,26 @@
    "C1": "Multifamily NP (K-1); Table A-12 does not permit the Multifamily type; FAR 1.0 (0.35 at 1 story); 2 stories / 35 ft",
    "R2F": "Multifamily NP (K-1); two-family district, Table A-14: FAR 0.70, 2 stories / 30 ft"
   },
-  "count": "16 of 16 (§345-304): 8 cited, 8 excluded, 0 unread (CD-6T dimensional rows partly unread, in status_block)"
+  "count": "16 of 16 (§345-304): 8 cited, 8 excluded, 0 unread"
  },
  "inclusionary": {
   "rule": "§345-405U (verbatim, bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part2.md §10): new Development of 10+ Dwelling Units sets aside >=10% as Affordable AFFH units, partial units rounded up; rental <=60% Westchester AMI (rent+utilities <=30% of 60% AMI), for-purchase <=80% AMI (PITI <=33% of 80% AMI); 50-year recorded covenant; county affirmative marketing plan; no preferences",
   "bonus": "No density, FAR or height bonus attaches to AFFH units. Only codified bonuses: SD-PMU(E) +0.8 FAR for $3M, and §345-405X +2 stories (8 max) for municipal parking"
  },
  "parking": {
-  "multifamily": "Table 345.405.N-1 (§345-405N): 1 per DU plus 1/4 per bedroom over 1 (inside and outside the transit-oriented parking district per the extract; clause structure to be confirmed against the chapter PDF); 2 per DU in SD-PRD; §345-405X qualifying CD-5 lots 1.0 per DU",
+  "multifamily": "Table 345.405.N-1 (read 2026-12-10): 2 per DU in SD-PRD; within the transit-oriented parking district 1 per DU plus 1/4 space per bedroom in excess of 1; outside it 1 space per unit plus 1/4 space per bedroom; §345-405X qualifying CD-5 lots 1.0 per DU",
   "fee_in_lieu": "§345-405N(1)(h): $45,000 per space on lots over 12,000 SF (floor 1.0 per unit); $30,000 per space on lots of 12,000 SF or less, up to 100%",
   "source": "bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md"
  },
  "parcel_source": {
-  "parcels": "Westchester County GIS Layer 450 'Port Chester Parcels' (data April 2025)",
-  "district": "NOT MET: official map PDF only (see status_block)",
-  "do_not_use": "County Layer 10 Generalized Zoning: 2015/16 vintage for Port Chester, predates the form-based code, expressly not official"
+  "layer": "bounty/snapshot/port-chester/parcels.csv: Westchester County Layer 450 (5,437 parcels) joined to the Village's own ArcGIS layer 'Zoning Districts March 2025' (services6.arcgis.com/SZ6B2wePtax7kUFx, account CAI_PortChesterNY, the Village's GIS account maintained by CAI Technologies and also holding 'Port Chester Parcels Accela' and 'AxisGISDataSync'), edited 2025-03-21; cross-checked to the same account's 'Zoning Districts May 20 2024' layer",
+  "reconciliation": "The March 2025 layer carries exactly the 15 legend classes and colors of the adopted Official Zoning Map (Oct 7, 2024 PDF), including the hatched 'CD-4MU/ CD-5T' class. Against the May 20, 2024 layer, 36 parcels differ, all matching the Oct 2024 map: 23 Pearl St / William St / New Broad St lots CD-4MU to 'CD-4MU/ CD-5T' (CD-5T, L.L. 6-2024) and 13 Beech St / Grace Church St / Don Bosco Pl lots R2F to CD-4MU",
+  "caveats": [
+   "The Village website links only the PDF map (DocumentCenter View/2048); the ArcGIS account is the Village's vendor-hosted GIS, not linked from the site: Muse to verify the account's provenance",
+   "21 parcels have no polygon at their point: person check before any brief",
+   "23 parcels coded 'CD-4MU/ CD-5T' (Pearl St / William St / New Broad St): the map legend combines both; both permit Multifamily, but which dimensional table governs (A-13 or A-15) is read per parcel before any brief",
+   "101 Midland Ave (142.54-1-14, R2F on both layers): a 2026 map amendment was heard May-June 2026; adoption not found on eCode New Laws (only L.L. 18-2026 and 21-2026 listed); the parcel stays out of the finder until its status is confirmed"
+  ]
  },
  "programs": "bounty/rules/expansion/westchester_programs.json",
  "flood_parcel": {
@@ -72,10 +73,10 @@
  },
  "acceptance": {
   "a_code_source": "MET (eCode360 PO0100 through 09-08-2026; post-currency laws read)",
-  "b_district_rules": "MET for 16 of 16 districts except CD-6T lot-occupation rows (UNREAD)",
-  "c_parcel_district_source": "NOT MET: no digital district layer",
+  "b_district_rules": "MET: 16 of 16",
+  "c_parcel_district_source": "MET on the Village ArcGIS layer reconciled to the Oct 7, 2024 adopted map (provenance to verify)",
   "d_program_layer": "MET (Westchester layer)",
   "e_flood_parcel": "MET (named)",
-  "count": "3 of 5 (b partial, c not met)"
+  "count": "5 of 5"
  }
 }

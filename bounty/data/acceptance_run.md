@@ -2,7 +2,7 @@
 
 Started 2026-12-10T03:37:26Z · finished 2026-12-10T03:37:53Z · code 0c16912
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -231,7 +231,7 @@ PASS  6. E 180th lots found in snapshot  — 2030960009, 2030960008, 2030960006
 PASS  6. E 180th assemblage 31,358 SF std  — 31358 · 2030960009 10453, 2030960008 10453, 2030960006 10453 · East 180 Street: 80 ft mapped (DCM snapshot)
 JOB 1 ACCEPTANCE PASS: manifest complete; Phase 1 values reproduced from the snapshot with the network off
 == expansion zoning rule
-PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 4 towns counted
+PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 5 towns counted
 == input_register.mjs (Job 16)
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 417 inputs, 0 violations
 REGISTER: 39 LOCAL OBSERVED · 301 PUBLISHED TERMS · 52 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING

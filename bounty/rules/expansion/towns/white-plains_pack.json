@@ -1,7 +1,7 @@
 {
  "id": "white-plains",
  "name": "City of White Plains, NY",
- "status": "PACK COMPLETE except one UNREAD item (Municipal Code Ch. 9-7 codified text); awaiting Muse fetch and verification. No briefs, finder rows or letter supply until verified",
+ "status": "PACK COMPLETE (5 of 5): awaiting Muse verification. No briefs, finder rows or letter supply until verified",
  "scope_rule": "Expansion zoning rule (Nikko 2026-12-08, 6+ test): 6+ unit multifamily as-of-right in its own code, district and section cited; 20+ towns build first",
  "town_test": {
   "as_of_right_6_plus": true,
@@ -9,11 +9,10 @@
   "basis": "e.g. CB-4: multi-family PP (§5.2), no per-DU minimum, FAR 5.00, 230 ft (§5.3); RM-0.4: PP, 400 SF/DU, 12 stories (§5.3)"
  },
  "status_block": {
-  "UNREAD (blocks the town)": [
-   "Municipal Code Ch. 9-7 as codified on Municode (supplement/currency line and any non-ARHP articles): FETCH PROBLEM for Muse, library.municode.com White Plains Title IX Ch. 9-7 (Cloudflare check rejected the cloud browser; the 2025 ARHP ordinance itself is read)"
-  ],
+  "UNREAD (blocks the town)": [],
   "MISSING": [],
-  "currency": "Zoning Ordinance through Aug 3, 2026 (Change 179); Council meetings Aug 4 - Dec 9, 2026 read: no zoning amendment adopted (fetch pack part 1 addendum). ARHP regulations effective Sept 15, 2025 read. Watch items, not law: PCD-2 / Platinum Row petition (referred Dec 7, 2026); Westchester Avenue rezoning review"
+  "currency": "Zoning Ordinance through Aug 3, 2026 (Change 179); Council meetings Aug 4 - Dec 9, 2026 read: no zoning amendment adopted (fetch pack part 1 addendum). ARHP regulations effective Sept 15, 2025 read. Watch items, not law: PCD-2 / Platinum Row petition (referred Dec 7, 2026); Westchester Avenue rezoning review",
+  "closed_2026_12_10": "Ch. 9-7 codified text read on Municode in the built-in browser (version Oct 20, 2026, current): Chapter 9-7 contains Article I (Affordable Rental Housing Regulations) only; §9-7-3 history 'Ord. of 3-4-19; 4-1-19; 5-6-19; 8-4-25(1)'; terms identical to the Sept 15, 2025 ARHP ordinance (10-14 units 1 at 60% AMI; 15+ units 12% at 60% or 8% at 40%; perpetuity; fee-in-lieu up to 35 units at 1.30 x 4-person AMI; full buy-out at 12%; 8% option needs >=5 built units)"
  },
  "code_source": {
   "publication": "White Plains Zoning Ordinance (adopted June 1, 1981, amendments through Aug 3, 2026; City DocumentCenter item 8865)",
@@ -69,7 +68,8 @@
   "rule": "Zoning §4.4.29: affordable units required in any multi-family or mixed-use development of 10+ units per Municipal Code §9-7",
   "current_terms": "ARHP regulations effective Sept 15, 2025 (Common Council ordinance amending Ch. 9-7, City DocumentCenter View/11293; bounty/inbox/white-plains-fetch-pack-2026-12-09/arhp-regulations-2025-09-15.pdf): 1-9 units none; 10-14 units 1 unit at 60% AMI; 15+ units choose 12% at 60% AMI or 8% at 40% AMI; round 0.5 up; affordable in perpetuity; on-site, proportional by unit size; fee-in-lieu up to 35 units at 1.30 x HUD Westchester 4-person AMI per unit (full buy-out computed at 12%; the 8% option needs >=5 units built); program band 40-110% AMI",
   "note": "The fetch inventory's §9-7 terms (12% at 80% / 8% split 60/50, 1.25x fee, 25-unit cap) are the 2019 adopted text and are superseded for projects approved after Sept 15, 2025",
-  "density_bonus": "RM-1 fn (s) 500 SF/DU with >=20% affordable; B-3 fn (w) 500 SF/DU outside the CPA on >30,000 SF lots with >=50% affordable; TD-2 +0.5 FAR for >=25% affordable (§5.13.1.2)"
+  "density_bonus": "RM-1 fn (s) 500 SF/DU with >=20% affordable; B-3 fn (w) 500 SF/DU outside the CPA on >30,000 SF lots with >=50% affordable; TD-2 +0.5 FAR for >=25% affordable (§5.13.1.2)",
+  "source": "Municipal Code Ch. 9-7 Art. I §§9-7-1 to 9-7-5 (Municode, version Oct 20, 2026), https://library.municode.com/ny/white_plains/codes/code_of_ordinances?nodeId=TITIXZOPLBUST_CH9-7AFHORE"
  },
  "parking": {
   "multifamily": "§8.3: 1 per DU + 1/2 per bedroom generally; 1 + 1/3 per bedroom in RM-1, RM-1.5, O-R, BR-1, BR-2, PCD; 1 + 1/4 per bedroom in RM-0.7, RM-0.4, RM-0.35, B-1, B-3, CB-1..CB-4, LI-M2 (outside the CPA); 1 per DU in the Central Parking Area for buildings over 3 stories; UR-4 1 per DU; senior assisted 0.4",
@@ -98,6 +98,6 @@
   "c_parcel_district_source": "MET: City layer reconciled to Appendix A (see parcel_source); adopted-map PDF a named fetch problem",
   "d_program_layer": "MET (Westchester layer)",
   "e_flood_parcel": "MET (named)",
-  "count": "5 of 5, with one UNREAD item (Ch. 9-7 codified text) that keeps the pack from PASS until closed"
+  "count": "5 of 5"
  }
 }
