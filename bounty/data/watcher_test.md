@@ -1,4 +1,4 @@
-# Job 4 watcher replay record — 2026-12-10T01:08:10Z
+# Job 4 watcher replay record — 2026-12-10T01:11:04Z
 
 Legs: 2301 Grand Concourse June 2026 deed · 288 Walton developer transfer · 288 Walton construction loan.
 State of the construction-loan leg: NOT YET TESTABLE, not failed (accepted by Muse 2026-12-06): the $135M loan is sourced only from trade press, which ties it to 261 and 315 Grand Concourse; ACRIS is watched on all three lots (bounty/inbox/watch_extra.csv); the 288 Walton kill rests on the DOB and development evidence. The leg is re-run on every ACRIS refresh.

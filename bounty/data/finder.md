@@ -1,4 +1,4 @@
-# BOUNTY finder — 2026-12-09
+# BOUNTY finder — 2026-12-10
 
 Snapshot: MapPLUTO 26v3 (extracted 2026-12-06); ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published); DOF roll 2027; updated 2026-09-14
 
