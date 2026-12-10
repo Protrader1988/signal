@@ -1,7 +1,7 @@
 {
  "id": "peekskill",
  "name": "City of Peekskill, NY",
- "status": "PACK COMPLETE (5 of 5) on a DERIVED district layer: awaiting Muse verification",
+ "status": "PACK COMPLETE (5 of 5) on a DERIVED district layer; 1,108 of 6,440 parcels held for PERSON CHECK: awaiting Muse verification",
  "scope_rule": "Expansion zoning rule (Nikko 2026-12-08, 6+ test)",
  "town_test": {
   "as_of_right_6_plus": true,
@@ -9,9 +9,8 @@
   "basis": "R-6: 4+ family dwellings permitted (\u00a7575-27A(1) via \u00a7575-25A(2)), 2,000 SF land per DU, 100 ft / 10 stories (\u00a7575-27D-F)"
  },
  "status_block": {
-  "UNREAD (blocks the town)": [
-   "Official Zoning Map (\u00a7575-4, Attachment 1) is not published online. The City-hosted ArcGIS layer (services.arcgis.com/JkJtWZlydMmt6KMo Zoning_Districts) carries the Westchester County Generalized Zoning schema and 2023 stamp, and the City's map PDFs (DocumentCenter View/481, View/2939) state they are 'not an officially adopted map': neither may be used. Muse's online exhaustion log is in bounty/inbox/peekskill-fetch-pack-2026-12-09/map-layers-note.txt; per the standing rule no offline route is named. FETCH PROBLEM for Muse (second wave): the eCode360 'Attachment 1' node for Ch. 575, Common Council map-amendment local laws with map exhibits (Table of Zoning Map Amendments), Planning Department comprehensive plan / LWRP map appendices"
-  ],
+  "UNREAD (blocks the town)": [],
+  "provenance_note": "Official Zoning Map (\u00a7575-4, Attachment 1) is not published online; the legal record is the October 17, 1977 map, as amended, kept by the City Clerk. This is a fact about the record, not a blocker: under Nikko's 2026-12-09 decision the DERIVED layer (City April 2009 sheet + nine DOS-filed amendments, L.L. 2-2006 through L.L. 3-2022) is the approved treatment for check (c). The City-hosted ArcGIS layer (County Generalized Zoning schema, 2023) and DocumentCenter View/481 and View/2939 ('not an officially adopted map') are not used. Online exhaustion log: bounty/inbox/peekskill-fetch-pack-2026-12-09/map-layers-note.txt",
   "MISSING": [
    "WF-2 FAR and land area per DU: not printed in \u00a7575-43E(3), recorded as absent (no estimate)",
    "PILOP fee figures ($15K / $30K / $200) under \u00a7\u00a7575-12.1/12.2 (L.L. 13-2025): unconfirmed, not used"
@@ -101,9 +100,9 @@
  "acceptance": {
   "a_code_source": "MET (eCode360 PE0161 through 10-26-2026)",
   "b_district_rules": "MET for 24 of 24, with five named partial captures",
-  "c_parcel_district_source": "NOT MET: no official digital map",
+  "c_parcel_district_source": "MET on the DERIVED layer (Nikko decision 2026-12-09), labeled as derived: bounty/snapshot/peekskill/parcels_derived.csv; 5,332 parcels DERIVED, 1,108 PERSON CHECK (incl. 32.8-5-12) held",
   "d_program_layer": "MET (Westchester layer)",
   "e_flood_parcel": "MET (named)",
-  "count": "4 of 5 (c not met)"
+  "count": "5 of 5 (c met by the derived layer)"
  }
 }

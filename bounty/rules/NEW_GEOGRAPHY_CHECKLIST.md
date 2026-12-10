@@ -4,6 +4,8 @@ A geography goes live when its rule pack (`bounty/rules/<id>.json`) is complete,
 
 No geography opens without Nikko's go. Nothing from a new pack feeds a letter until Muse verifies it against its test.
 
+Status discipline: a pack's `status` line and its `acceptance` block must say the same thing, and any open `MISSING` or `UNREAD` item is carried in the status line (no unqualified "5 of 5" while items are open). The builder never writes "VERIFIED" into its own pack, scope entry or commit: the furthest a builder's status goes is "awaiting Muse verification". The verification stamp is Muse's to apply after a live check.
+
 ## 1. Parcel layer
 
 - [ ] Official parcel source named and dated: NYC MapPLUTO, or a county tax-parcel service (Westchester County GIS for Yonkers).
