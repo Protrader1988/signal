@@ -52,6 +52,10 @@ def main(slug):
         geoms = [(shape(x["geometry"]), x["properties"].get(L["code_field"])) for x in f if x.get("geometry")]
         trees[L["name"]] = (STRtree([g for g, _ in geoms]), geoms)
         meta["layers"][L["name"]] = {"url": url, "features": len(f), "last_edit": led, "codes": sorted({str(c) for _, c in geoms})}
+    if isinstance(cfg["county_layer"], str):
+        lyr = [l for l in get(COUNTY, {"f": "json"})["layers"] if l["name"].lower() == cfg["county_layer"].lower()]
+        if not lyr: raise RuntimeError("county layer not found: " + cfg["county_layer"])
+        cfg["county_layer"] = lyr[0]["id"]
     parcels, led = pull(f"{COUNTY}/{cfg['county_layer']}", fields="PRINTKEY,SBL,PROPADDRESS,PROPZIP,PROPERTYCLASS,OWNERNAME,SHAPE.AREA")
     meta["county_parcels"] = {"url": f"{COUNTY}/{cfg['county_layer']}", "parcels": len(parcels)}
     if cfg.get("save_parcel_geometry"):
