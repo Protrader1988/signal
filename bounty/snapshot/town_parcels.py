@@ -54,6 +54,8 @@ def main(slug):
         meta["layers"][L["name"]] = {"url": url, "features": len(f), "last_edit": led, "codes": sorted({str(c) for _, c in geoms})}
     parcels, led = pull(f"{COUNTY}/{cfg['county_layer']}", fields="PRINTKEY,SBL,PROPADDRESS,PROPZIP,PROPERTYCLASS,OWNERNAME,SHAPE.AREA")
     meta["county_parcels"] = {"url": f"{COUNTY}/{cfg['county_layer']}", "parcels": len(parcels)}
+    if cfg.get("save_parcel_geometry"):
+        json.dump({"type": "FeatureCollection", "features": parcels}, open(os.path.join(out, "layers", "county_parcels.geojson"), "w"))
     rows, idx, agree = [], {}, Counter()
     names = [L["name"] for L in cfg["zoning_layers"] if L["name"] in trees]
     for x in parcels:
