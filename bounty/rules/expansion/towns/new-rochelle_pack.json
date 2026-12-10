@@ -1,13 +1,13 @@
 {
  "id": "new-rochelle",
  "name": "City of New Rochelle, NY",
- "status": "UNBUILT 4 of 5: districts read 37 of 37 (13 cited); per-parcel district source not met",
+ "status": "PACK COMPLETE (5 of 5) on a DERIVED district layer: awaiting Muse verification",
  "status_block": {
-  "UNREAD (blocks the town)": [
-   "Per-parcel district source: no New Rochelle zoning GIS layer exists online (ArcGIS Online searched in the built-in browser 2026-12-10: no City-owned zoning layer; newrochelleny.gov/gis returns 404; the City's Zoning page links only the map PDF, DocumentView DID=55, adopted 5-19-2005, revisions through 8-25-2020). The PDF does not show the Vanguard overlay or any post-2020 map change. FETCH PROBLEM for Muse: a post-2020 City map (Planning / Development department, DocumentCenter), map exhibits of post-2020 rezoning ordinances (Adopted Legislation page /1127), or the City's GIS vendor account"
-  ],
+  "UNREAD (blocks the town)": [],
   "MISSING": [
-   "Ch. 133 affordable housing fee-in-lieu schedule (needed only for a fee-in-lieu exit)"
+   "Ch. 133 affordable housing fee-in-lieu schedule (needed only for a fee-in-lieu exit)",
+   "Ord. No. 2024-193 map exhibit (Lincoln Ave / Brook St): 106 parcels held",
+   "CR-1 appears on the 2020 map (one parcel) but not in the §331-5 list: status to be read"
   ],
   "currency": "Ch. 331 on eCode360 NE0964, Supplement 5, Sep 2026 (Ord. 2026-89 in Art. II); post-currency: Resolutions 2026-157 (§331-119) and 2026-158 (§§331-123, 331-124), both procedural, saved in laws/",
   "closed_2026_12_10": "Use lists for Arts. VI, VII, VIII, X, XI and §331-152 read on eCode360 in the built-in browser (claude-reads file); §331-152 2021 amendment (Ord. No. 2021-58) confirmed codified; Vanguard B list complete"
@@ -20,17 +20,30 @@
   "inclusionary": "§331-152 (as reconstructed): 3+ new units; rental >2 units 10% of rental floor area at <=80% AMI; for-sale >10 units 10% at <=100% AMI; bonus floor area 150% of affordable floor area; DOZ 10% of residential SF at 80% AMI"
  },
  "parcel_source": {
-  "parcels": "Westchester County Layer 400 'New Rochelle Parcels' (April 2025)",
-  "district": "NOT MET",
-  "do_not_use": "County Layer 10 Generalized Zoning"
+  "basis": "DERIVED (Nikko decision 2026-12-09): per-parcel district layer derived from the adopted map PDF (DocumentCenter View/55, 'Adopted 05/19/2005', creation date 8/25/2020). The PDF remains the official record; §331-7: the official map is kept by the Building Official and amended by ordinance",
+  "layer": "bounty/snapshot/new-rochelle/parcels_derived.csv (15,944 parcels of Westchester County Layer 400)",
+  "method": [
+   "Zoning boundaries = the map's red 0.96-pt strokes, polygonized into 1,233 faces; each face takes the base-district label printed inside it (Arial-Bold, map colour 23782); overlay labels (DO-x, CPA, CAB, AIR RIGHTS, SFSC, SC, WV, FA) ignored for the base district",
+   "PDF georeferenced to EPSG:2260 by fitting the map's parcel lines to the county parcels (scale search by cross-correlation, then iterative least squares): scale 8.31 ft per PDF point; visual overlay check saved (derive/check-alignment-overlay.png), alignment within about 1-2 map pixels (roughly 5-10 ft)",
+   "Each parcel, inset 10 ft to absorb alignment error, takes the district covering >=95% of its labeled area with >=60% of the parcel inside labeled faces",
+   "Scripts and georeference in bounty/snapshot/new-rochelle/derive/"
+  ],
+  "result": "14,177 parcels DERIVED (88.9%); 1,767 PERSON CHECK: split by a printed district line (genuine split lots, e.g. Gail Dr rear lots on the R1-10 / ROS line, derive/check-gail-dr-split-lots.png), no labeled face (rights-of-way, water edges, unlabeled pockets), faces carrying two base labels, the single CR-1 parcel, and the 106 Lincoln Ave / Brook St parcels",
+  "patches": {
+   "Vanguard Overlay": "Ord. No. 2024-165 (10-15-2024), expanded by Ord. No. 2025-135 (7-15-2025; exhibit in bounty/inbox/new-rochelle-map-hunt-2026-12-09/). The overlay allows only the underlying DB/DMU/DMUR/MUFE uses plus seven non-residential uses (§331-85.5B), so it changes no multifamily eligibility; its footprint is not digitized yet (exhibit is an image) and is carried as a flag to add",
+   "DO-8 / Lincoln Ave": "Ord. No. 2024-191 (DOZ map, 12-10-2024) and Ord. No. 2024-193 (§331-7 map amendment for Lincoln Avenue and Brook Street, 12-10-2024). The 2024-193 exhibit is not in hand, so every Lincoln Ave / Brook St parcel (106) is PERSON CHECK until it is read. FETCH item: the Dec 2024 Council packet exhibit for Ord. 2024-193",
+   "watch": "City 2026 DOZ map proposal (not law)"
+  },
+  "accuracy_statement": "Derived, not official. A parcel marked DERIVED sits wholly (>=95%) inside one labeled face of the adopted map after a 10 ft inset; every other parcel is withheld for a person check against the PDF",
+  "parcels": "Westchester County Layer 400 'New Rochelle Parcels' (April 2025)"
  },
  "acceptance": {
   "a_code_source": "MET (eCode360 NE0964, Supp 5 Sep 2026)",
   "b_district_rules": "MET: 37 of 37",
-  "c_parcel_district_source": "NOT MET",
+  "c_parcel_district_source": "MET on the DERIVED layer (Nikko decision 2026-12-09), labeled as derived",
   "d_program_layer": "MET (Westchester layer)",
   "e_flood_parcel": "MET (named)",
-  "count": "4 of 5"
+  "count": "5 of 5"
  },
  "district_ledger": {
   "read_and_cited": {
