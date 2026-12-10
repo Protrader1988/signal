@@ -1,4 +1,60 @@
 {
- "failed_utc": "2026-12-10T03:34:51.742999+00:00",
- "error": "{'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']}"
+ "town": "Village of Port Chester, NY",
+ "fetched_utc": "2026-12-10T03:35:54.946685+00:00",
+ "layers": {
+  "village_zoning_2025_03": {
+   "url": "https://services6.arcgis.com/SZ6B2wePtax7kUFx/arcgis/rest/services/Zoning_Districts_March_2025/FeatureServer/0",
+   "features": 20,
+   "last_edit": "2025-03-21",
+   "codes": [
+    "C1",
+    "CD-3.R20",
+    "CD-3.R5",
+    "CD-3.R7",
+    "CD-4",
+    "CD-4MU",
+    "CD-4MU/ CD-5T",
+    "CD-5",
+    "CD-5W",
+    "CD-6",
+    "CD-6T",
+    "CV",
+    "R2F",
+    "SD-PMU",
+    "SD-PRD"
+   ]
+  },
+  "village_zoning_2024_05": {
+   "url": "https://services6.arcgis.com/SZ6B2wePtax7kUFx/arcgis/rest/services/Zoning_Districts_May_20_2024/FeatureServer/170",
+   "features": 15,
+   "last_edit": "2025-03-21",
+   "codes": [
+    "C1",
+    "CD-3.R20",
+    "CD-3.R5",
+    "CD-3.R7",
+    "CD-4",
+    "CD-4MU",
+    "CD-5",
+    "CD-5T",
+    "CD-5W",
+    "CD-6",
+    "CD-6T",
+    "CV",
+    "R2F",
+    "SD-PMU",
+    "SD-PRD"
+   ]
+  }
+ },
+ "county_parcels": {
+  "url": "https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/450",
+  "parcels": 5437
+ },
+ "parcels": 5437,
+ "addresses_indexed": 5147,
+ "layers_agree_counts": {
+  "Y": 5401,
+  "N": 36
+ }
 }
