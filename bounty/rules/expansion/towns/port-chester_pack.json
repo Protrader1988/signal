@@ -1,7 +1,7 @@
 {
  "id": "port-chester",
  "name": "Village of Port Chester, NY",
- "status": "5 of 5, verified by Muse 2026-12-10 subject to two open checks (CAI_PortChesterNY account provenance; 101 Midland Ave 2026 amendment). Briefs held until both report back",
+ "status": "VERIFIED by Muse 2026-12-10 (5 of 5). Briefs and finder rows may proceed under the standing gates once their own inputs are sourced",
  "scope_rule": "Expansion zoning rule (Nikko 2026-12-08, 6+ test)",
  "town_test": {
   "as_of_right_6_plus": true,
@@ -60,10 +60,17 @@
   "layer": "bounty/snapshot/port-chester/parcels.csv: Westchester County Layer 450 (5,437 parcels) joined to the Village's own ArcGIS layer 'Zoning Districts March 2025' (services6.arcgis.com/SZ6B2wePtax7kUFx, account CAI_PortChesterNY, the Village's GIS account maintained by CAI Technologies and also holding 'Port Chester Parcels Accela' and 'AxisGISDataSync'), edited 2025-03-21; cross-checked to the same account's 'Zoning Districts May 20 2024' layer",
   "reconciliation": "The March 2025 layer carries exactly the 15 legend classes and colors of the adopted Official Zoning Map (Oct 7, 2024 PDF), including the hatched 'CD-4MU/ CD-5T' class. Against the May 20, 2024 layer, 36 parcels differ, all matching the Oct 2024 map: 23 Pearl St / William St / New Broad St lots CD-4MU to 'CD-4MU/ CD-5T' (CD-5T, L.L. 6-2024) and 13 Beech St / Grace Church St / Don Bosco Pl lots R2F to CD-4MU",
   "caveats": [
-   "The Village website links only the PDF map (DocumentCenter View/2048); the ArcGIS account is the Village's vendor-hosted GIS, not linked from the site: Muse to verify the account's provenance",
    "21 parcels have no polygon at their point: person check before any brief",
-   "23 parcels coded 'CD-4MU/ CD-5T' (Pearl St / William St / New Broad St): the map legend combines both; both permit Multifamily, but which dimensional table governs (A-13 or A-15) is read per parcel before any brief",
-   "101 Midland Ave (142.54-1-14, R2F on both layers): a 2026 map amendment was heard May-June 2026; adoption not found on eCode New Laws (only L.L. 18-2026 and 21-2026 listed); the parcel stays out of the finder until its status is confirmed"
+   "23 parcels coded 'CD-4MU/ CD-5T' (Pearl St / William St / New Broad St): the map legend combines both; both permit Multifamily, but which dimensional table governs (A-13 or A-15) is read per parcel before any brief"
+  ],
+  "provenance": "Confirmed by Muse 2026-12-10: CAI Technologies' project page states the Village contracted CAI for its ArcGIS Online portal and CAI maintains the Village's zoning data there. The account is the Village's portal, vendor-administered. The adopted Oct 7, 2024 map remains the legal instrument; the March 2025 layer is the working layer reconciled to it",
+  "parcel_overrides": [
+   {
+    "printkey": "142.54-1-14",
+    "address": "101 Midland Ave",
+    "district": "CD-4",
+    "basis": "Local Law I-13 of 2026, adopted June 15, 2026 (7-0), rezoning R2F to CD-4 (Muse, 2026-12-10); both Village layers predate it and still show R2F"
+   }
   ]
  },
  "programs": "bounty/rules/expansion/westchester_programs.json",
