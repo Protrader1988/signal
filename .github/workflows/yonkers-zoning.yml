@@ -18,6 +18,8 @@ jobs:
         run: python bounty/snapshot/yonkers_zoning.py
       - name: Pull Westchester County parcels for the code-defined districts
         run: python bounty/snapshot/yonkers_parcels.py
+      - name: Pull the citywide Yonkers parcel layer and build the address index
+        run: pip install -q shapely && python bounty/snapshot/yonkers_parcels_city.py
       - name: Commit
         run: |
           git config user.name "bounty-bot"
