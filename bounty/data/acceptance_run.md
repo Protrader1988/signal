@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 11,972 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 8,586 lot sets pass on the DOF proxy: 82 carry a live brief + 8,504 an off-market brief = 8,586 (0 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 107 brief files = 107 briefs.csv rows = 102 with a verdict (57 PURSUE, 36 HOLD, 9 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 106 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-10 02:00 UTC
+Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-10 02:03 UTC
 
 ```
 == brief_test.mjs
@@ -231,7 +231,7 @@ PASS  6. E 180th lots found in snapshot  — 2030960009, 2030960008, 2030960006
 PASS  6. E 180th assemblage 31,358 SF std  — 31358 · 2030960009 10453, 2030960008 10453, 2030960006 10453 · East 180 Street: 80 ft mapped (DCM snapshot)
 JOB 1 ACCEPTANCE PASS: manifest complete; Phase 1 values reproduced from the snapshot with the network off
 == expansion zoning rule
-PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 2 towns counted
+PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 4 towns counted
 == input_register.mjs (Job 16)
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 417 inputs, 0 violations
 REGISTER: 39 LOCAL OBSERVED · 301 PUBLISHED TERMS · 52 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING

@@ -81,14 +81,43 @@
     {
      "town": "Port Chester (village)",
      "order": 4,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/port-chester_pack.json",
+     "zoning": "UNBUILT 3 of 5: no official digital district map; CD-6T A-9 rows unread; 101 Midland map amendment status unconfirmed",
+     "as_of_right_6_plus": true,
+     "as_of_right_20_plus": true,
+     "zoning_record": {
+      "official_source_url": "https://ecode360.com/PO0100",
+      "district": [
+       "CD-4",
+       "CD-5",
+       "CD-5W",
+       "CD-5T",
+       "CD-6",
+       "CD-6T",
+       "CD-4MU",
+       "SD-PMU (site-specific)"
+      ],
+      "code_section": "Table 345.405.K-1; Tables 345.405.A-5 to A-9, A-11, A-13, A-15",
+      "read_date": "2026-12-10"
+     }
     },
     {
      "town": "Peekskill",
      "order": 5,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/peekskill_pack.json",
+     "zoning": "UNBUILT 4 of 5: no official digital district map (fetch problem with Muse)",
+     "as_of_right_6_plus": true,
+     "as_of_right_20_plus": true,
+     "zoning_record": {
+      "official_source_url": "https://ecode360.com/PE0161",
+      "district": [
+       "R-4",
+       "R-5",
+       "R-6"
+      ],
+      "code_section": "§575-25A(2), §575-26A(1), §575-27A(1); dimensions §§575-25D-J, 575-26D, 575-27D-F",
+      "read_date": "2026-12-10"
+     }
     },
     {
      "town": "Mount Vernon",
