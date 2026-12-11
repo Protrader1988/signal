@@ -1,0 +1,50 @@
+CAPTURE 04 — GIS / per-parcel sources (all queries run live Dec 10, 2026)
+
+A. COUNTY PARCELS — SOLVED
+Service: MunicipalTaxParcels_Query (MapServer), Westchester County GIS
+Host: https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer
+Layer 381 = "Mount Pleasant Parcels"
+- Feature count (returnCountOnly, where=1=1): 9,299 parcels.
+- Distinct SWIS/MUNNAME/CITYTOWN_SWIS query returns exactly one combination:
+  SWIS 553489 / MUNNAME "Mount Pleasant" / CITYTOWN_SWIS 553400 — the layer is the unincorporated
+  town only (the villages have their own layers in the same service). This pack's scope exactly.
+- Fields: SWIS, MUNNAME, SBL, PROPADDRESS, PROPAPT, PROPCITY, PROPZIP, OWNERNAME, OWNERADDRESS,
+  OWNERCITY, OWNERSTATE, OWNERZIP, PROPERTYCLASS, PRINTKEY, SWISSBL, CITYTOWN_NAME, CITYTOWN_SWIS,
+  LOC_ST_NBR, LOC_STREET, SCHOOL_CODE, SCHOOL_NAME, MUN, SHAPE.AREA, SHAPE.LEN.
+- NO ZONING FIELD — district assignment is by spatial join against the zoning depiction.
+- Service description (county): parcel data provided by each municipality; for general
+  information/planning only; boundaries approximate, not a survey; authoritative tax maps reside
+  with the local assessor.
+
+B. COUNTY ZONING DEPICTION — SOLVED WITH NAMED DEFECTS
+Service: Zoning_ecode (FeatureServer), Westchester County AGOL org XKEHpOulfycN9cGC
+URL: https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0
+- Query MUN='MTP': 74 polygons; 31 distinct ZONING/ZONE_NAME pairs:
+  C-GC General Commercial; C-NR Neighborhood Retail; C-PS Planned Shopping; C-RB "Rural Business"
+  (name conflicts with the code/EIS reading "Highway Commercial" — county names are not code text);
+  M-1 Planned Light Industry; M-2 Light Industry; MO-T Medical Office Transitional;
+  OB-1 General Office Building; OB-2 Public Utility Office Building; OB-3 Research Office Building;
+  OB-5 Office Business; OB-6 Office Building, Distribution, Limited Fabrication;
+  OB-CE Corporate Office Education; OBT-1 / OBT-2 / OBT-3 / OBT-7 Office Business Transitional;
+  PRDH-T1 Planned Residential Historic Dev. Transitional; PRDT-1 / PRDT-2 / PRDT-5 / PRDT-6 /
+  PRDT-7 / PRDT-8 Planned Residential Development Transitional;
+  R-10 / R-20 / R-40 One-Family Residential; R-5A / R-3A / R-3AU Multifamily Residential.
+- Lineage/vintage: county compilation of local zoning districts digitized 2011-2020 (service
+  description language carried on the twin wczoneupdate22 layer); a depiction for general
+  reference, NOT an officially adopted map.
+- DEFECTS for Mount Pleasant: (1) predates the 2022 hamlet rezoning — no VH/HH/TH polygons;
+  hamlet parcels must be re-based onto the FBC §2 regulating plans. (2) Predates / omits the 2022
+  OB-MP district — the North 80 site must be re-based onto OB-MP. (3) Cannot show the Dec 12, 2023
+  OB-1 -> R-3A rezoning (district code unchanged in kind) — those ~96 acres re-base from the
+  rezoning's parcel list at build.
+- TWIN SERVICE WARNING: wczoneupdate22 (same org) was queried Dec 10, 2026 and is TRUNCATED —
+  a distinct-MUN query returns only "NSM" features (its layer metadata still shows
+  lastEditDate 2022-11-17). Do not build on wczoneupdate22. Use Zoning_ecode.
+
+C. TOWN'S OWN GIS — NOT FOUND (routes logged)
+- Town website links residents to "Westchester County GIS" (Assessor / department pages; town
+  sitemap). No Town of Mount Pleasant ArcGIS Online org, hosted zoning service, or vendor
+  (CAI/AxisGIS-style) parcel viewer was identified in the county AGOL org enumeration or web
+  search. The Conservation Advisory Council page lists an "NRI Map Tool" whose link target was not
+  identified in the fetch shell. Remainder is memo gap G-8 (one live-browser pass); the county
+  route in A+B fully solves the build without it.
