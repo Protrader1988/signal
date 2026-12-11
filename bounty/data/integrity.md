@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-11T14:29:07Z
+# BOUNTY integrity — 2026-12-11T14:31:51Z
 
-**CONFLICTS**: 40 named conflicts
+**CONFLICTS**: 46 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20:32:31Z.
 
 ## board (3)
@@ -27,10 +27,11 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 
-## schema (23)
+## schema (29)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
+- **offmarket.csv** line 213: blank line at line 213 → delete the blank line
 - **offmarket.csv** line 193 · 3509 Webster Avenue: line 193 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 194 · 205 West Fordham Road: line 194 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 195 · 3428 Jerome Avenue: line 195 has 13 fields, header has 14 → quote any value containing a comma
@@ -51,6 +52,11 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20
 - **offmarket.csv** line 210 · 2633 East Tremont Avenue: line 210 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 211 · 2460 East Tremont Avenue: line 211 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 212 · 2703 East Tremont Avenue: line 212 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 214 · 1603 Unionport Road: line 214 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 215 · 1428 Edgewater Road: line 215 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 216 · 4387 White Plains Road: line 216 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 217 · 4275 White Plains Road: line 217 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 218 · 815 Burke Avenue: line 218 has 13 fields, header has 14 → quote any value containing a comma
 
 ## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
