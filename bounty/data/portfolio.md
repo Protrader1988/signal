@@ -1,8 +1,8 @@
 # BOUNTY portfolio view
 
-**Data as of:** briefs regenerated 2026-12-10; each brief prints its own city-snapshot and ACRIS dates (ACRIS recordings through 2026-10-31).
+**Data as of:** briefs regenerated 2026-12-11; each brief prints its own city-snapshot and ACRIS dates (ACRIS recordings through 2026-10-31).
 
-Generated 2026-12-10 from bounty/data/briefs/briefs.csv (same regeneration as the briefs; acceptance run bounty/data/acceptance_run.md). 106 live briefs; KILLED briefs excluded. Sequenced PURSUE, then HOLD, then PASS; within each, by the best market-route break-even, highest first.
+Generated 2026-12-11 from bounty/data/briefs/briefs.csv (same regeneration as the briefs; acceptance run bounty/data/acceptance_run.md). 106 live briefs; KILLED briefs excluded. Sequenced PURSUE, then HOLD, then PASS; within each, by the best market-route break-even, highest first.
 
 Cash columns are the base case at the $200/SF build floor (bank rule). "Trapped" is cash left in after the refinance; a negative figure is cash out. Affordable routes (4%, NCF, 9%) are scenarios outside the verdict and print here as the hard cost each covers.
 
