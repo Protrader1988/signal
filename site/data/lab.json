@@ -9,15 +9,15 @@
         "MU": 0.1,
         "AMD": 0.1,
         "VLO": 0.1,
-        "TGT": 0.1,
-        "PSX": 0.1,
         "TXN": 0.1,
+        "PSX": 0.1,
+        "TGT": 0.1,
         "MRK": 0.1,
         "COP": 0.1,
-        "INTC": 0.1,
+        "LLY": 0.1,
         "ABNB": 0.1
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -206,41 +206,48 @@
           "spread": 0.018171,
           "ic": 0.1633,
           "cost": 0.0001
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.035027,
+          "spread": -0.008663,
+          "ic": -0.1221,
+          "cost": 0.0001
         }
       ],
       "retired_reason": null,
       "turnover": 0.2,
       "stats": {
-        "days": 27,
-        "cum_pct": -18.68,
-        "ann_pct": -85.48,
-        "vol_pct": 42.19,
-        "sharpe": -4.35,
+        "days": 28,
+        "cum_pct": -21.53,
+        "ann_pct": -88.72,
+        "vol_pct": 42.23,
+        "sharpe": -4.94,
         "max_dd_pct": -22.99,
-        "hit_pct": 33.3,
-        "t_stat": -1.42,
-        "years_to_prove": 0.5,
+        "hit_pct": 32.1,
+        "t_stat": -1.65,
+        "years_to_prove": 0.4,
         "proven": false
       },
       "signal": {
-        "days": 27,
+        "days": 28,
         "kind": "spread vs universe",
-        "mean": -0.00366,
-        "t_stat": -1.01,
-        "hit_pct": 40.7,
-        "days_for_proof": 227,
-        "days_remaining": 200,
+        "mean": -0.00384,
+        "t_stat": -1.1,
+        "hit_pct": 39.3,
+        "days_for_proof": 199,
+        "days_remaining": 171,
         "would_prove": false,
         "beyond_horizon": false
       },
       "ic": {
-        "days": 26,
+        "days": 27,
         "kind": "rank IC",
-        "mean": -0.02764,
-        "t_stat": -0.63,
-        "hit_pct": 42.3,
-        "days_for_proof": 574,
-        "days_remaining": 548,
+        "mean": -0.03114,
+        "t_stat": -0.73,
+        "hit_pct": 40.7,
+        "days_for_proof": 438,
+        "days_remaining": 411,
         "would_prove": false,
         "beyond_horizon": false
       }
@@ -251,17 +258,17 @@
       "status": "live",
       "positions": {
         "TMO": 0.1,
-        "ABBV": 0.1,
         "LLY": 0.1,
         "PSX": 0.1,
+        "ABBV": 0.1,
         "VLO": 0.1,
         "AMGN": 0.1,
+        "ABNB": 0.1,
         "TGT": 0.1,
         "MDT": 0.1,
-        "ABNB": 0.1,
-        "MRK": 0.1
+        "MMM": 0.1
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -492,41 +499,48 @@
           "spread": -0.001933,
           "ic": -0.0206,
           "cost": 0.0001
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.021747,
+          "spread": 0.004617,
+          "ic": 0.0559,
+          "cost": 0.0001
         }
       ],
       "retired_reason": null,
       "turnover": 0.2,
       "stats": {
-        "days": 34,
-        "cum_pct": -21.04,
-        "ann_pct": -82.63,
-        "vol_pct": 39.01,
-        "sharpe": -4.28,
+        "days": 35,
+        "cum_pct": -22.75,
+        "ann_pct": -84.42,
+        "vol_pct": 38.64,
+        "sharpe": -4.6,
         "max_dd_pct": -23.91,
-        "hit_pct": 26.5,
-        "t_stat": -1.57,
-        "years_to_prove": 0.5,
+        "hit_pct": 25.7,
+        "t_stat": -1.71,
+        "years_to_prove": 0.4,
         "proven": false
       },
       "signal": {
-        "days": 34,
+        "days": 35,
         "kind": "spread vs universe",
-        "mean": -0.00369,
-        "t_stat": -1.26,
-        "hit_pct": 29.4,
-        "days_for_proof": 184,
-        "days_remaining": 150,
+        "mean": -0.00345,
+        "t_stat": -1.21,
+        "hit_pct": 31.4,
+        "days_for_proof": 205,
+        "days_remaining": 170,
         "would_prove": false,
         "beyond_horizon": false
       },
       "ic": {
-        "days": 26,
+        "days": 27,
         "kind": "rank IC",
-        "mean": -0.04079,
-        "t_stat": -0.95,
-        "hit_pct": 42.3,
-        "days_for_proof": 247,
-        "days_remaining": 221,
+        "mean": -0.03721,
+        "t_stat": -0.9,
+        "hit_pct": 44.4,
+        "days_for_proof": 288,
+        "days_remaining": 261,
         "would_prove": false,
         "beyond_horizon": false
       }
@@ -536,18 +550,18 @@
       "why": "Weekly losers inside long-term uptrends.",
       "status": "live",
       "positions": {
-        "MSFT": 0.1,
         "EMR": 0.1,
-        "PYPL": 0.1,
+        "TXN": 0.1,
         "UPS": 0.1,
-        "COP": 0.1,
-        "VLO": 0.1,
         "TGT": 0.1,
-        "EOG": 0.1,
+        "PYPL": 0.1,
         "BLK": 0.1,
-        "AMZN": 0.1
+        "SBUX": 0.1,
+        "DE": 0.1,
+        "HON": 0.1,
+        "LOW": 0.1
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -814,43 +828,50 @@
           "spread": 0.003418,
           "ic": 0.0824,
           "cost": 0.0004
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.031396,
+          "spread": -0.004632,
+          "ic": -0.1427,
+          "cost": 0.0005
         }
       ],
       "retired_reason": null,
-      "turnover": 0.8,
+      "turnover": 1.0,
       "stats": {
-        "days": 40,
-        "cum_pct": -12.07,
-        "ann_pct": -55.53,
-        "vol_pct": 21.35,
-        "sharpe": -3.68,
+        "days": 41,
+        "cum_pct": -14.83,
+        "ann_pct": -62.72,
+        "vol_pct": 22.22,
+        "sharpe": -4.32,
         "max_dd_pct": -14.13,
-        "hit_pct": 27.5,
-        "t_stat": -1.47,
-        "years_to_prove": 0.6,
+        "hit_pct": 26.8,
+        "t_stat": -1.74,
+        "years_to_prove": 0.5,
         "proven": false
       },
       "signal": {
-        "days": 40,
+        "days": 41,
         "kind": "spread vs universe",
-        "mean": -0.0003,
-        "t_stat": -0.2,
-        "hit_pct": 40.0,
-        "days_for_proof": 8609,
-        "days_remaining": 8569,
+        "mean": -0.00041,
+        "t_stat": -0.28,
+        "hit_pct": 39.0,
+        "days_for_proof": 4627,
+        "days_remaining": 4586,
         "would_prove": false,
         "beyond_horizon": true
       },
       "ic": {
-        "days": 26,
+        "days": 27,
         "kind": "rank IC",
-        "mean": 0.01403,
-        "t_stat": 0.36,
-        "hit_pct": 57.7,
-        "days_for_proof": 1760,
-        "days_remaining": 1734,
+        "mean": 0.00822,
+        "t_stat": 0.22,
+        "hit_pct": 55.6,
+        "days_for_proof": 5041,
+        "days_remaining": 5014,
         "would_prove": true,
-        "beyond_horizon": false
+        "beyond_horizon": true
       }
     },
     "lowvol": {
@@ -860,16 +881,16 @@
       "positions": {
         "KO": 0.1,
         "COST": 0.1,
-        "PG": 0.1,
-        "AAPL": 0.1,
-        "PFE": 0.1,
         "ABBV": 0.1,
+        "PG": 0.1,
+        "PFE": 0.1,
+        "AAPL": 0.1,
         "COF": 0.1,
-        "AXP": 0.1,
         "V": 0.1,
-        "JPM": 0.1
+        "MO": 0.1,
+        "AXP": 0.1
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -1094,41 +1115,48 @@
           "spread": -0.003803,
           "ic": -0.0809,
           "cost": 0.0
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.017998,
+          "spread": 0.008366,
+          "ic": 0.1706,
+          "cost": 0.0001
         }
       ],
       "retired_reason": null,
-      "turnover": 0.0,
+      "turnover": 0.2,
       "stats": {
-        "days": 33,
-        "cum_pct": -0.71,
-        "ann_pct": -5.33,
-        "vol_pct": 15.54,
-        "sharpe": -0.28,
-        "max_dd_pct": -6.02,
-        "hit_pct": 42.4,
-        "t_stat": -0.1,
-        "years_to_prove": 110.2,
+        "days": 34,
+        "cum_pct": -2.5,
+        "ann_pct": -17.12,
+        "vol_pct": 16.05,
+        "sharpe": -1.09,
+        "max_dd_pct": -7.1,
+        "hit_pct": 41.2,
+        "t_stat": -0.4,
+        "years_to_prove": 7.3,
         "proven": false
       },
       "signal": {
-        "days": 33,
+        "days": 34,
         "kind": "spread vs universe",
-        "mean": 0.00282,
-        "t_stat": 1.56,
-        "hit_pct": 48.5,
-        "days_for_proof": 117,
-        "days_remaining": 84,
+        "mean": 0.00298,
+        "t_stat": 1.7,
+        "hit_pct": 50.0,
+        "days_for_proof": 102,
+        "days_remaining": 68,
         "would_prove": true,
         "beyond_horizon": false
       },
       "ic": {
-        "days": 26,
+        "days": 27,
         "kind": "rank IC",
-        "mean": 0.02798,
-        "t_stat": 0.88,
-        "hit_pct": 57.7,
-        "days_for_proof": 288,
-        "days_remaining": 262,
+        "mean": 0.03326,
+        "t_stat": 1.08,
+        "hit_pct": 59.3,
+        "days_for_proof": 201,
+        "days_remaining": 174,
         "would_prove": true,
         "beyond_horizon": false
       }
@@ -1138,7 +1166,7 @@
       "why": "Momentum, flat while SPY is below its 200-day.",
       "status": "live",
       "positions": {},
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -1278,7 +1306,7 @@
           "cost": 0.0005
         },
         {
-          "date": "2026-12-09",
+          "date": "2026-12-10",
           "ret": 0.0,
           "cost": 0.0
         }
@@ -1322,15 +1350,15 @@
         "MU": 0.1,
         "AMD": 0.1,
         "VLO": 0.1,
-        "TGT": 0.1,
-        "PSX": 0.1,
         "TXN": 0.1,
+        "PSX": 0.1,
+        "TGT": 0.1,
         "MRK": 0.1,
         "COP": 0.1,
-        "INTC": 0.1,
+        "LLY": 0.1,
         "ABNB": 0.1
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -1519,41 +1547,48 @@
           "spread": 0.018171,
           "ic": 0.1633,
           "cost": 0.0001
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.035027,
+          "spread": -0.008663,
+          "ic": -0.1221,
+          "cost": 0.0001
         }
       ],
       "retired_reason": null,
       "turnover": 0.2,
       "stats": {
-        "days": 27,
-        "cum_pct": -18.68,
-        "ann_pct": -85.48,
-        "vol_pct": 42.19,
-        "sharpe": -4.35,
+        "days": 28,
+        "cum_pct": -21.53,
+        "ann_pct": -88.72,
+        "vol_pct": 42.23,
+        "sharpe": -4.94,
         "max_dd_pct": -22.99,
-        "hit_pct": 33.3,
-        "t_stat": -1.42,
-        "years_to_prove": 0.5,
+        "hit_pct": 32.1,
+        "t_stat": -1.65,
+        "years_to_prove": 0.4,
         "proven": false
       },
       "signal": {
-        "days": 27,
+        "days": 28,
         "kind": "spread vs universe",
-        "mean": -0.00366,
-        "t_stat": -1.01,
-        "hit_pct": 40.7,
-        "days_for_proof": 227,
-        "days_remaining": 200,
+        "mean": -0.00384,
+        "t_stat": -1.1,
+        "hit_pct": 39.3,
+        "days_for_proof": 199,
+        "days_remaining": 171,
         "would_prove": false,
         "beyond_horizon": false
       },
       "ic": {
-        "days": 26,
+        "days": 27,
         "kind": "rank IC",
-        "mean": -0.02764,
-        "t_stat": -0.63,
-        "hit_pct": 42.3,
-        "days_for_proof": 574,
-        "days_remaining": 548,
+        "mean": -0.03114,
+        "t_stat": -0.73,
+        "hit_pct": 40.7,
+        "days_for_proof": 438,
+        "days_remaining": 411,
         "would_prove": false,
         "beyond_horizon": false
       }
@@ -1563,7 +1598,7 @@
       "why": "Momentum only while breadth is expanding.",
       "status": "warming up",
       "positions": {},
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -1683,7 +1718,7 @@
           "cost": 0.0005
         },
         {
-          "date": "2026-12-09",
+          "date": "2026-12-10",
           "ret": 0.0,
           "cost": 0.0
         }
@@ -1718,18 +1753,18 @@
       "why": "Pullbacks within names above their 200-day.",
       "status": "live",
       "positions": {
-        "MSFT": 0.1,
         "MDT": 0.1,
-        "JNJ": 0.1,
-        "BLK": 0.1,
-        "PYPL": 0.1,
-        "WMT": 0.1,
         "TXN": 0.1,
-        "GM": 0.1,
-        "COP": 0.1,
-        "EMR": 0.1
+        "EMR": 0.1,
+        "BLK": 0.1,
+        "JNJ": 0.1,
+        "PYPL": 0.1,
+        "SBUX": 0.1,
+        "AMZN": 0.1,
+        "UPS": 0.1,
+        "AAPL": 0.1
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -1990,41 +2025,48 @@
           "spread": -0.001275,
           "ic": 0.0235,
           "cost": 0.0003
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.033153,
+          "spread": -0.006489,
+          "ic": -0.1735,
+          "cost": 0.0004
         }
       ],
       "retired_reason": null,
-      "turnover": 0.6,
+      "turnover": 0.8,
       "stats": {
-        "days": 39,
-        "cum_pct": -13.4,
-        "ann_pct": -60.54,
-        "vol_pct": 23.57,
-        "sharpe": -3.82,
+        "days": 40,
+        "cum_pct": -16.28,
+        "ann_pct": -67.34,
+        "vol_pct": 24.42,
+        "sharpe": -4.45,
         "max_dd_pct": -17.33,
-        "hit_pct": 33.3,
-        "t_stat": -1.5,
-        "years_to_prove": 0.6,
+        "hit_pct": 32.5,
+        "t_stat": -1.77,
+        "years_to_prove": 0.4,
         "proven": false
       },
       "signal": {
-        "days": 39,
+        "days": 40,
         "kind": "spread vs universe",
-        "mean": -0.00084,
-        "t_stat": -0.64,
-        "hit_pct": 38.5,
-        "days_for_proof": 831,
-        "days_remaining": 792,
+        "mean": -0.00098,
+        "t_stat": -0.76,
+        "hit_pct": 37.5,
+        "days_for_proof": 601,
+        "days_remaining": 561,
         "would_prove": false,
         "beyond_horizon": false
       },
       "ic": {
-        "days": 26,
+        "days": 27,
         "kind": "rank IC",
-        "mean": 0.03304,
-        "t_stat": 1.06,
-        "hit_pct": 69.2,
-        "days_for_proof": 202,
-        "days_remaining": 176,
+        "mean": 0.02539,
+        "t_stat": 0.82,
+        "hit_pct": 66.7,
+        "days_for_proof": 350,
+        "days_remaining": 323,
         "would_prove": true,
         "beyond_horizon": false
       }
@@ -2035,17 +2077,17 @@
       "status": "live",
       "positions": {
         "DIS": 0.1,
-        "V": 0.1,
-        "MA": 0.1,
-        "MMM": 0.1,
         "PG": 0.1,
-        "ABNB": 0.1,
-        "AMGN": 0.1,
+        "MA": 0.1,
+        "V": 0.1,
+        "ABBV": 0.1,
         "MO": 0.1,
         "CL": 0.1,
-        "AAPL": 0.1
+        "AMGN": 0.1,
+        "ABNB": 0.1,
+        "COST": 0.1
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -2300,43 +2342,50 @@
           "spread": -0.003515,
           "ic": -0.0309,
           "cost": 0.0002
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.021702,
+          "spread": 0.004762,
+          "ic": 0.0824,
+          "cost": 0.0002
         }
       ],
       "retired_reason": null,
       "turnover": 0.4,
       "stats": {
-        "days": 38,
-        "cum_pct": -4.6,
-        "ann_pct": -26.84,
-        "vol_pct": 14.34,
-        "sharpe": -2.11,
-        "max_dd_pct": -6.89,
-        "hit_pct": 23.7,
-        "t_stat": -0.82,
-        "years_to_prove": 1.9,
+        "days": 39,
+        "cum_pct": -6.67,
+        "ann_pct": -36.0,
+        "vol_pct": 15.08,
+        "sharpe": -2.88,
+        "max_dd_pct": -7.74,
+        "hit_pct": 23.1,
+        "t_stat": -1.13,
+        "years_to_prove": 1.0,
         "proven": false
       },
       "signal": {
-        "days": 38,
+        "days": 39,
         "kind": "spread vs universe",
-        "mean": 0.00161,
-        "t_stat": 1.08,
-        "hit_pct": 36.8,
-        "days_for_proof": 281,
-        "days_remaining": 243,
+        "mean": 0.00169,
+        "t_stat": 1.16,
+        "hit_pct": 38.5,
+        "days_for_proof": 249,
+        "days_remaining": 210,
         "would_prove": true,
         "beyond_horizon": false
       },
       "ic": {
-        "days": 26,
+        "days": 27,
         "kind": "rank IC",
-        "mean": 0.00864,
-        "t_stat": 0.27,
-        "hit_pct": 53.8,
-        "days_for_proof": 3134,
-        "days_remaining": 3108,
+        "mean": 0.01137,
+        "t_stat": 0.36,
+        "hit_pct": 55.6,
+        "days_for_proof": 1753,
+        "days_remaining": 1726,
         "would_prove": true,
-        "beyond_horizon": true
+        "beyond_horizon": false
       }
     },
     "invvol_mom": {
@@ -2344,18 +2393,18 @@
       "why": "Momentum names sized inverse to volatility.",
       "status": "live",
       "positions": {
-        "MU": 0.0481,
-        "AMD": 0.0488,
-        "VLO": 0.1014,
-        "TGT": 0.143,
-        "PSX": 0.1281,
-        "TXN": 0.0809,
-        "MRK": 0.1551,
-        "COP": 0.1431,
-        "INTC": 0.0458,
-        "ABNB": 0.1057
+        "MU": 0.0438,
+        "AMD": 0.0442,
+        "VLO": 0.0929,
+        "TXN": 0.0732,
+        "PSX": 0.1167,
+        "TGT": 0.1264,
+        "MRK": 0.1409,
+        "COP": 0.1306,
+        "LLY": 0.1354,
+        "ABNB": 0.0958
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -2622,41 +2671,48 @@
           "spread": 0.007225,
           "ic": 0.1396,
           "cost": 0.00016
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.027957,
+          "spread": -0.001558,
+          "ic": -0.1033,
+          "cost": 0.000135
         }
       ],
       "retired_reason": null,
-      "turnover": 0.321,
+      "turnover": 0.271,
       "stats": {
-        "days": 40,
-        "cum_pct": -14.85,
-        "ann_pct": -63.67,
-        "vol_pct": 26.63,
-        "sharpe": -3.66,
+        "days": 41,
+        "cum_pct": -17.23,
+        "ann_pct": -68.72,
+        "vol_pct": 26.96,
+        "sharpe": -4.17,
         "max_dd_pct": -17.34,
-        "hit_pct": 22.5,
-        "t_stat": -1.46,
-        "years_to_prove": 0.6,
+        "hit_pct": 22.0,
+        "t_stat": -1.68,
+        "years_to_prove": 0.5,
         "proven": false
       },
       "signal": {
-        "days": 40,
+        "days": 41,
         "kind": "spread vs universe",
         "mean": -0.0014,
-        "t_stat": -0.89,
-        "hit_pct": 30.0,
-        "days_for_proof": 435,
-        "days_remaining": 395,
+        "t_stat": -0.92,
+        "hit_pct": 29.3,
+        "days_for_proof": 422,
+        "days_remaining": 381,
         "would_prove": false,
         "beyond_horizon": false
       },
       "ic": {
-        "days": 26,
+        "days": 27,
         "kind": "rank IC",
-        "mean": -0.02517,
-        "t_stat": -0.6,
-        "hit_pct": 50.0,
-        "days_for_proof": 634,
-        "days_remaining": 608,
+        "mean": -0.02807,
+        "t_stat": -0.69,
+        "hit_pct": 48.1,
+        "days_for_proof": 493,
+        "days_remaining": 466,
         "would_prove": false,
         "beyond_horizon": false
       }
@@ -2666,18 +2722,18 @@
       "why": "Momentum tilted toward names with real federal obligations.",
       "status": "live",
       "positions": {
-        "MU": 0.0952,
-        "AMD": 0.0952,
-        "VLO": 0.0952,
-        "TGT": 0.0952,
-        "PSX": 0.0952,
-        "TXN": 0.0952,
-        "MRK": 0.0952,
-        "COP": 0.0952,
-        "INTC": 0.1429,
-        "ABNB": 0.0952
+        "MU": 0.1,
+        "AMD": 0.1,
+        "VLO": 0.1,
+        "TXN": 0.1,
+        "PSX": 0.1,
+        "TGT": 0.1,
+        "MRK": 0.1,
+        "COP": 0.1,
+        "LLY": 0.1,
+        "ABNB": 0.1
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -2872,41 +2928,48 @@
           "spread": 0.018171,
           "ic": 0.1633,
           "cost": 0.000143
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.036933,
+          "spread": -0.010526,
+          "ic": -0.1275,
+          "cost": 0.000143
         }
       ],
       "retired_reason": null,
       "turnover": 0.286,
       "stats": {
-        "days": 28,
-        "cum_pct": -20.21,
-        "ann_pct": -86.89,
-        "vol_pct": 43.59,
-        "sharpe": -4.43,
+        "days": 29,
+        "cum_pct": -23.16,
+        "ann_pct": -89.86,
+        "vol_pct": 43.67,
+        "sharpe": -5.0,
         "max_dd_pct": -24.55,
-        "hit_pct": 32.1,
-        "t_stat": -1.48,
-        "years_to_prove": 0.4,
+        "hit_pct": 31.0,
+        "t_stat": -1.7,
+        "years_to_prove": 0.3,
         "proven": false
       },
       "signal": {
-        "days": 28,
+        "days": 29,
         "kind": "spread vs universe",
-        "mean": -0.00416,
-        "t_stat": -1.1,
-        "hit_pct": 39.3,
-        "days_for_proof": 199,
-        "days_remaining": 171,
+        "mean": -0.00438,
+        "t_stat": -1.2,
+        "hit_pct": 37.9,
+        "days_for_proof": 174,
+        "days_remaining": 145,
         "would_prove": false,
         "beyond_horizon": false
       },
       "ic": {
-        "days": 26,
+        "days": 27,
         "kind": "rank IC",
-        "mean": -0.02848,
-        "t_stat": -0.64,
-        "hit_pct": 42.3,
-        "days_for_proof": 549,
-        "days_remaining": 523,
+        "mean": -0.03215,
+        "t_stat": -0.75,
+        "hit_pct": 40.7,
+        "days_for_proof": 417,
+        "days_remaining": 390,
         "would_prove": false,
         "beyond_horizon": false
       }
@@ -2919,7 +2982,7 @@
         "XLB": 0.5,
         "XLI": 0.5
       },
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
           "date": "2026-10-08",
@@ -3076,30 +3139,36 @@
           "ret": 0.011783,
           "spread": 0.011198,
           "cost": 0.0
+        },
+        {
+          "date": "2026-12-10",
+          "ret": -0.037754,
+          "spread": -0.01149,
+          "cost": 0.0
         }
       ],
       "retired_reason": null,
       "turnover": 0.0,
       "stats": {
-        "days": 26,
-        "cum_pct": -6.92,
-        "ann_pct": -50.11,
-        "vol_pct": 21.03,
-        "sharpe": -3.2,
-        "max_dd_pct": -12.05,
-        "hit_pct": 46.2,
-        "t_stat": -1.03,
-        "years_to_prove": 0.8,
+        "days": 27,
+        "cum_pct": -10.44,
+        "ann_pct": -64.26,
+        "vol_pct": 23.24,
+        "sharpe": -4.31,
+        "max_dd_pct": -12.27,
+        "hit_pct": 44.4,
+        "t_stat": -1.41,
+        "years_to_prove": 0.5,
         "proven": false
       },
       "signal": {
-        "days": 26,
+        "days": 27,
         "kind": "spread vs universe",
-        "mean": 0.00109,
-        "t_stat": 0.57,
-        "hit_pct": 42.3,
-        "days_for_proof": 689,
-        "days_remaining": 663,
+        "mean": 0.00062,
+        "t_stat": 0.33,
+        "hit_pct": 40.7,
+        "days_for_proof": 2165,
+        "days_remaining": 2138,
         "would_prove": true,
         "beyond_horizon": false
       },
@@ -3113,10 +3182,10 @@
       "why": "Holds nothing. The null hypothesis.",
       "status": "warming up",
       "positions": {},
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "live": [
         {
-          "date": "2026-12-09",
+          "date": "2026-12-10",
           "ret": 0.0,
           "cost": 0.0
         }
@@ -3243,8 +3312,12 @@
         "ret": -0.007463
       },
       {
-        "date": "2026-12-08",
-        "ret": -0.001834
+        "date": "2026-12-10",
+        "ret": -0.004978
+      },
+      {
+        "date": "2026-12-09",
+        "ret": -0.007951
       }
     ],
     "weights": {
@@ -3264,6 +3337,6 @@
   },
   "phantom_purge": {
     "removed": 3,
-    "on": "2026-12-10"
+    "on": "2026-12-11"
   }
 }
