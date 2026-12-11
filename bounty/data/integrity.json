@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-11T14:31:51Z",
+ "generated_utc": "2026-12-11T14:33:08Z",
  "verdict": "CONFLICTS",
- "count": 46,
+ "count": 45,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 29,
+  "schema": 28,
   "duplicate": 2,
   "status": 1,
   "sale-price": 9,
@@ -37,15 +37,6 @@
    "bbl": "",
    "address": "",
    "detail": "blank line at line 42",
-   "fix": "delete the blank line"
-  },
-  {
-   "check": "schema",
-   "file": "offmarket.csv",
-   "row": 213,
-   "bbl": "",
-   "address": "",
-   "detail": "blank line at line 213",
    "fix": "delete the blank line"
   },
   {
@@ -231,9 +222,18 @@
   {
    "check": "schema",
    "file": "offmarket.csv",
-   "row": 214,
+   "row": 213,
    "bbl": "",
    "address": "1603 Unionport Road",
+   "detail": "line 213 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 214,
+   "bbl": "",
+   "address": "1428 Edgewater Road",
    "detail": "line 214 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
@@ -242,7 +242,7 @@
    "file": "offmarket.csv",
    "row": 215,
    "bbl": "",
-   "address": "1428 Edgewater Road",
+   "address": "4387 White Plains Road",
    "detail": "line 215 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
@@ -251,7 +251,7 @@
    "file": "offmarket.csv",
    "row": 216,
    "bbl": "",
-   "address": "4387 White Plains Road",
+   "address": "4275 White Plains Road",
    "detail": "line 216 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
@@ -260,17 +260,8 @@
    "file": "offmarket.csv",
    "row": 217,
    "bbl": "",
-   "address": "4275 White Plains Road",
-   "detail": "line 217 has 13 fields, header has 14",
-   "fix": "quote any value containing a comma"
-  },
-  {
-   "check": "schema",
-   "file": "offmarket.csv",
-   "row": 218,
-   "bbl": "",
    "address": "815 Burke Avenue",
-   "detail": "line 218 has 13 fields, header has 14",
+   "detail": "line 217 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
   {
