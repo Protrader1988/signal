@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-12T12:42:47Z · finished 2026-12-12T12:43:19Z · code a123b7c
+Started 2026-12-12T12:54:05Z · finished 2026-12-12T12:54:34Z · code 76fa3f8
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 11,972 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 8,586 lot sets pass on the DOF proxy: 82 carry a live brief + 8,504 an off-market brief = 8,586 (0 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 107 brief files = 107 briefs.csv rows = 102 with a verdict (55 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 106 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 12:43 UTC
+Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 12:54 UTC
 
 ```
 == brief_test.mjs
@@ -257,7 +257,7 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 134/136 = 98.5%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 138/144 = 95.8%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; 26 Bruckner Boulevard 2023080015 M1-5/R8A O5; 3914 Laconia Avenue 2049000024 R5D B1; 4231 Byron Avenue 2049980089 R5 A1; 845 East 219 Street 2046780016 R5 B3; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  every Bronx listing carries an envelope at intake  — 34 of 34 listings evaluated (19 in qualifying districts); unresolvable rows are named in finder.md
 PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
 PASS  top-20: no pure-manufacturing parcel
@@ -274,4 +274,4 @@ PASS  SC1 SC-2026-11-23-intervale-1331: 1 listings row(s), 1 site record(s) carr
 
 ## Aggregate
 
-TOTAL: 223 PASS / 0 FAIL (counted from the lines above; code a123b7c, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 223 PASS / 0 FAIL (counted from the lines above; code 76fa3f8, clean committed tree for engine, envelope and rules at run start)
