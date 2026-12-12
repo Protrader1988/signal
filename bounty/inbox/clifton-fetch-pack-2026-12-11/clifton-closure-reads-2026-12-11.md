@@ -1,0 +1,25 @@
+# Clifton, NJ — eCode360 live browser closure reads, 2026-12-11 (Muse)
+
+Closure read for pack open item O-1 (Schedule of Regulations, Attachment 1 to §461-13) plus the Article V standards. Read visually and in text on eCode360, City of Clifton, library CL0966, Ch. 461. Edition stamp: "Code 2026-10-20" / legislation through 10-20-2026; the schedule PDFs themselves are stamped 08-01-2012. Status: awaiting Muse verification.
+
+## O-1 SUBSTANTIALLY CLOSED — the schedule exists and was read; Column 8 does not
+Attachment 1 (Residential Zones, CL0966-461a, 1 p., ecode360.com/attachment/339317/) was read visually. It prints **Columns 1–6 only**. All four schedule attachments (461a Residential, 461b Business, 461c Industrial, 461d Planned Development) end at Column 6 — **there is no Column 7 or Column 8 in the published attachments**, even though the code text repeatedly cites "Schedule of Regulations, Column 8" (§461-13J(3), K(2), L(1)(b)[1], P(10)(c)). That is a codification gap, recorded as such — not a failed read. The operative general parking rule is in the text at §461-60.1A (below).
+
+## Firm-district bulk (schedule Col. 3 SF/DU / min lot / height / coverage)
+- **R-B2 garden apartments (dwelling groups): 2,904 SF/DU; min lot 60,000 SF; width/depth a single printed "200"; yards F35/R40/S20-45/SS25; height 2 st / 30 ft; coverage "See §461-19"** → §461-19C: principal buildings 25%, accessory +10%, parking/drives ≤30%; §461-19 density cap **15 DU/acre** (consistent with 2,904 SF/DU); open space ≥40%; **parking 2.0/DU + 1 visitor space per 2 DU (§461-19)**.
+- **R-B2 townhouse groups: 3,351 SF/DU** (confirms the pack's single recovered figure); min lot 60,000; 150 W / 200 D; **3 st / 35 ft**; coverage via §461-21: 25% principal (+10% accessory, parking ≤30%); §461-21 density cap **13 TH/acre**; groups of 4–8 units, max 160 ft long, min unit width 20 ft; **parking 2.0/townhouse**.
+- **R-B3 multifamily apartments: 2,178 SF/DU (≈20 DU/ac); min lot 10,000 SF (100 W / 150 D); yards F25/R45/S10-22/SS15; coverage 25%; 3 st / 35 ft.** (R-B3 also carries R-B2 uses at R-B2 density.)
+- **R-HR high-rise: 726 SF/DU; min lot 4 acres (500 W / 200 D); yards = ½ building height but not less than R-A1; coverage via §461-20: principal 15% (+15% for a ≤2-story parking structure; parking/drives ≤50%).** §461-20 density cap **60 DU/acre**; high-rise = 6+ stories with elevators; **the schedule's height cell reads "Minimum Height 6 / 60" and §461-20 states NO maximum height** — R-HR is bound by the 726 SF/DU + 60 DU/ac + 15% coverage envelope, not a height cap. Pack wording ("6+ story elevator buildings") stands, with this no-max-height note added. No numeric parking ratio in §461-20.
+- **RA-B2: NO schedule row exists** (checked all four attachments). §461-13.1Z(1): RA-B2 takes "any use permitted in an R-B2 District, subject to the assessment of affordable housing developer's fees" — RA-B2 prices on the R-B2 figures above.
+
+## Parking — the operative rules (replaces the pack's "ratio lives in the unread Schedule")
+- General districts (R-B3 and any MF use without a district-specific standard): **§461-60.1A lists every dwelling type — Multi-Family, Garden Apartment, Mid-Rise, High-Rise, Townhouse — as "As per the Residential Site Improvement Standards (RSIS)."** Clifton therefore DOES incorporate RSIS by reference for general MF parking (N.J.A.C. 5:21-4.14 table), contrary to the pack's open-item framing. RSIS ratios are the state-published standard and price from there.
+- District-specific text ratios control where stated: garden apts 2.0/DU + 0.5 visitor/DU (§461-19); townhouses 2.0/unit (§461-21); PCRD residential 2.0/DU + 1 visitor per 2 DU (§461-13L(2), density ≤13 DU/ac, principal coverage 25%); PD-3 residential 1.5/DU market, 1.0/DU Mt. Laurel, +0.5/DU reserve (§461-13O; density ≤8 DU/ac, 10-acre min tract); PRC 2.0/DU (§461-13S(15)(a); ≤15 DU/ac gross, 30-acre min); PSRC 1.0/DU (§461-13T(7); ≤25 DU/ac, 6-acre min, coverage 15%, 4 st/45 ft).
+
+## Bonus captures — Attachment 4 (Planned Development Zones) + text districts
+- PD-2 garden apts: 2,178 SF/DU, 5-acre min, coverage 20%, 3 st/40 ft. PD-2 senior: 778 SF/DU, 3.5 ac, 30%, 4 st/50 ft.
+- PCRD residential row: 3,350 SF/DU, 5-acre tract, coverage per footnote 25% principal +10% accessory +30% parking, 3 st/35 ft (text cap 13 DU/ac governs — §461-13L(2)).
+- PCD office/hotel: 30% coverage, 10 st/110 ft (no residential row).
+
+## Status after this read
+O-1 CLOSED for pricing: Clifton's four firm districts (R-B3 general; R-B2 garden/townhouse forms; R-HR; RA-B2 via R-B2) now carry schedule bulk + Article V caps + parking (RSIS or district text). Remaining Clifton items: O-2 (map currency — code now through 10-20-2026 per the library stamp, newer than the pack's 2026-10-20 edition note; reconcile), O-3 (AHO codified text, the unread 47-page DJ-filing PDF + the ON3 nullification suit — STILL OPEN, nothing in this read touches it; do not price the 20%/10+ AHO until O-3 closes), O-4–O-10 as listed in the memo.
