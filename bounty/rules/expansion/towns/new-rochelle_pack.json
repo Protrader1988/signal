@@ -1,16 +1,18 @@
 {
  "id": "new-rochelle",
  "name": "City of New Rochelle, NY",
- "status": "PACK 5 of 5 on a DERIVED district layer, with 3 MISSING items open: Ord. No. 2024-193 map exhibit (Lincoln Ave / Brook St, 106 parcels held until the DO-8 exhibit is in hand), CR-1 status unread (1 parcel held), Ch. 133 fee-in-lieu schedule (fee-in-lieu exit only); 1,767 of 15,944 parcels held for PERSON CHECK: awaiting Muse verification",
+ "status": "PACK 5 of 5 on a DERIVED district layer; 15,944 parcels: 14,176 DERIVED, 1,266 EVIDENCE, 139 COUNTY DEPICTION, 73 INFERENCE, 290 REMAINDER (named fetch items; Muse's wave 4 cuts these to 42 when its CSV lands); the three MISSING items are closed (2026-12-12); open: DO-8 overlay membership digitization from \u00a7331-175.08G; awaiting Muse verification",
  "status_block": {
   "UNREAD (blocks the town)": [],
-  "MISSING": [
-   "Ch. 133 affordable housing fee-in-lieu schedule (needed only for a fee-in-lieu exit)",
-   "Ord. No. 2024-193 map exhibit (Lincoln Ave / Brook St): 106 parcels held",
-   "CR-1 appears on the 2020 map (one parcel) but not in the \u00a7331-5 list: status to be read"
-  ],
+  "MISSING": [],
   "currency": "Ch. 331 on eCode360 NE0964, Supplement 5, Sep 2026 (Ord. 2026-89 in Art. II); post-currency: Resolutions 2026-157 (\u00a7331-119) and 2026-158 (\u00a7\u00a7331-123, 331-124), both procedural, saved in laws/",
-  "closed_2026_12_10": "Use lists for Arts. VI, VII, VIII, X, XI and \u00a7331-152 read on eCode360 in the built-in browser (claude-reads file); \u00a7331-152 2021 amendment (Ord. No. 2021-58) confirmed codified; Vanguard B list complete"
+  "closed_2026_12_10": "Use lists for Arts. VI, VII, VIII, X, XI and \u00a7331-152 read on eCode360 in the built-in browser (claude-reads file); \u00a7331-152 2021 amendment (Ord. No. 2021-58) confirmed codified; Vanguard B list complete",
+  "closed_2026_12_12": {
+   "Ord. 2024-193": "Exhibit in hand (bounty/inbox/new-rochelle-leftovers-2026-12-10/ord-2024-193-item-packet-pp96-98-104.pdf): Block 1401 Lots 23-25 R2-7.0 to NB, adopted 12-10-2024. It is not the DO-8 map. The 106 formerly held parcels: 3 carry NB; the rest keep their 2020-map districts",
+   "DO-8": "Boundary codified at \u00a7331-175.08G (Ord. 2024-191), map in hand (doz-district-map-331-175.08G-from-2024-12-03-packet.pdf). Overlay membership by parcel not yet digitized: OPEN (Claude)",
+   "CR-1": "Live district, \u00a7331-69 (College and College Related Uses; by-right only on Council rezoning; FAR set by Council). Parcel 5-1556-0158 released as CR-1; not a 6+ as-of-right route",
+   "Ch. 133": "\u00a7133-1 schedule (Ord. 2026-108, effective 7-1-2026) read: rental 3-19 units, $33.33/SF of unmet moderate-income obligation below 50% of the requirement and $66.67/SF at 50% or more; 20+ units, per unmet unit 1.5x (studio), 1.6x (1BR), 1.7x (2BR), 1.8x (3BR) AMI for a family of 4"
+  }
  },
  "read_so_far": {
   "district_list": "\u00a7331-5 (Art. III): 17 residence, 11 mixed-use, 9 commercial/industrial, 9 overlay, 4 floating (bounty/inbox/new-rochelle-fetch-pack-2026-12-08/331-5-district-list-article-III.md)",
@@ -28,7 +30,7 @@
    "Each parcel, inset 10 ft to absorb alignment error, takes the district covering >=95% of its labeled area with >=60% of the parcel inside labeled faces",
    "Scripts and georeference in bounty/snapshot/new-rochelle/derive/"
   ],
-  "result": "14,177 parcels DERIVED (88.9%); 1,767 PERSON CHECK: split by a printed district line (genuine split lots, e.g. Gail Dr rear lots on the R1-10 / ROS line, derive/check-gail-dr-split-lots.png), no labeled face (rights-of-way, water edges, unlabeled pockets), faces carrying two base labels, the single CR-1 parcel, and the 106 Lincoln Ave / Brook St parcels",
+  "result": "AT DERIVATION (2026-12-10, superseded by the status line and resolution_2026_12_10): 14,177 parcels DERIVED (88.9%); 1,767 PERSON CHECK: split by a printed district line (genuine split lots, e.g. Gail Dr rear lots on the R1-10 / ROS line, derive/check-gail-dr-split-lots.png), no labeled face (rights-of-way, water edges, unlabeled pockets), faces carrying two base labels, the single CR-1 parcel, and the 106 Lincoln Ave / Brook St parcels",
   "patches": {
    "Vanguard Overlay": "Ord. No. 2024-165 (10-15-2024), expanded by Ord. No. 2025-135 (7-15-2025; exhibit in bounty/inbox/new-rochelle-map-hunt-2026-12-09/). The overlay allows only the underlying DB/DMU/DMUR/MUFE uses plus seven non-residential uses (\u00a7331-85.5B), so it changes no multifamily eligibility; its footprint is not digitized yet (exhibit is an image) and is carried as a flag to add",
    "DO-8 / Lincoln Ave": "Ord. No. 2024-191 (DOZ map, 12-10-2024) and Ord. No. 2024-193 (\u00a7331-7 map amendment for Lincoln Avenue and Brook Street, 12-10-2024). The 2024-193 exhibit is not in hand, so every Lincoln Ave / Brook St parcel (106) is PERSON CHECK until it is read. FETCH item: the Dec 2024 Council packet exhibit for Ord. 2024-193",
@@ -46,7 +48,8 @@
   "resolution_2026_12_10": {
    "source": "bounty/inbox/person-check-resolution-2026-12-10 (b4b0b3b), labels unchanged",
    "counts_wave2": "1,767 queued = 1,266 EVIDENCE + 139 COUNTY DEPICTION + 72 INFERENCE (99.74% leave-one-out) + 290 REMAINDER",
-   "wave4": "Muse reports wave 4 cuts the 290 to 42 (24 absent from the city layer, 18 third-value disputes); its CSV is not yet in the repo, so the layer prints 290 REMAINDER until it lands"
+   "wave4": "Muse reports wave 4 cuts the 290 to 42 (24 absent from the city layer, 18 third-value disputes); its CSV is not yet in the repo, so the layer prints 290 REMAINDER until it lands",
+   "reconciliation": "Layer after the fold: 14,176 DERIVED / 73 INFERENCE against the memo's 14,177 / 72: the resolution CSV reclassified one parcel that was DERIVED at derivation; label kept as delivered"
   }
  },
  "acceptance": {
@@ -109,5 +112,5 @@
    "WDB-F": "named in \u00a7331-28D(5) but not in \u00a7331-5; no use section found in Art. X: carried as named, not mapped"
   }
  },
- "inclusionary": "\u00a7331-152 as codified (eCode360, includes Ord. No. 2021-58 of 4-20-2021), read 2026-12-10: Residential Development = 3+ new units; rental (more than two units): 10% set-aside at 70% AMI, met by credits (80% AMI 0.5, 70% 1, 60% 1.5, 50% 2, 40% 2.5); covenant term set by the Commissioner, not less than 30 years; fee-in-lieu per the Ch. 133 fee schedule (amount not read: MISSING); for-sale: median-income (<=100% AMI) floor area >=10% of market-rate purchase floor area; bonus floor area 150% of the affordable floor area"
+ "inclusionary": "\u00a7331-152 as codified (eCode360, includes Ord. No. 2021-58 of 4-20-2021), read 2026-12-10: Residential Development = 3+ new units; rental (more than two units): 10% set-aside at 70% AMI, met by credits (80% AMI 0.5, 70% 1, 60% 1.5, 50% 2, 40% 2.5); covenant term set by the Commissioner, not less than 30 years; fee-in-lieu per Ch. 133 \u00a7133-1 (read 2026-12-10): 3-19 units $33.33 / $66.67 per SF of unmet obligation; 20+ units 1.5x to 1.8x AMI (family of 4) per unmet unit by bedroom; for-sale: median-income (<=100% AMI) floor area >=10% of market-rate purchase floor area; bonus floor area 150% of the affordable floor area"
 }
