@@ -1,14 +1,17 @@
-MapPLUTO live version 26v3; snapshot 26v3
-datasets this run: ['gtz']
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shapely/measurement.py:72: RuntimeWarning: invalid value encountered in distance
+  return lib.distance(a, b, **kwargs)
+datasets this run: ['gtz', 'context']
 gtz: 15 polygons
-  gtz: 2s
+  gtz: 1s
+context: 89169 lots (1 without geometry), 5277 split, 1544 church-flagged
+  context: 1639s
 
 SNAPSHOT STATUS
   acris              OK      extracted 2026-12-07 (5d)  rows -  release: -
   acris_legals       OK      extracted 2026-12-07 (5d)  rows 22350  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
   acris_master       OK      extracted 2026-12-07 (5d)  rows 20120  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
   acris_parties      OK      extracted 2026-12-07 (5d)  rows 52838  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
-  context            OK      extracted 2026-12-06 (6d)  rows 89169  release: derived
+  context            OK      extracted 2026-12-12 (0d)  rows 89169  release: derived
   dcm_streets        OK      extracted 2026-12-06 (6d)  rows 4803  release: service data last edited 2025-12-01
   dcp_layers         OK      extracted 2026-12-06 (6d)  rows -  release: -
   dec_remediation    OK      extracted 2026-12-07 (5d)  rows 9276  release: updated 2026-12-06

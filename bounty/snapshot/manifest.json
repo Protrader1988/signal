@@ -46,9 +46,9 @@
       "status": "OK"
     },
     "context": {
-      "bytes": 1261731,
+      "bytes": 1246824,
       "dataset": "Per-lot context (derived): split portions, street widths, MIH, transit zone, flood zone/panel, (E), church flag",
-      "extracted_utc": "2026-12-06T16:07:22Z",
+      "extracted_utc": "2026-12-12T18:29:24Z",
       "file": "bounty/snapshot/bx/lot_context.csv.gz",
       "inputs": {
         "dcm_streets": "service data last edited 2025-12-01",
@@ -63,7 +63,7 @@
       "publisher": "BOUNTY (derived from the snapshot files listed in inputs)",
       "publisher_release": "derived",
       "rows": 89169,
-      "sha256": "14ebd2d1186717959fd281edaf7e46ff97e53c030a9b08417ec6bf71414c6b03",
+      "sha256": "f7e545ccf1c2749bb3076b1b53b20f501516bebab84a4e89101ebc3df1f2c2cb",
       "source": "bounty/snapshot/build.py ds_context",
       "status": "OK"
     },
@@ -181,7 +181,7 @@
     "gtz": {
       "bytes": 408912,
       "dataset": "Greater Transit Zone",
-      "extracted_utc": "2026-12-12T17:58:59Z",
+      "extracted_utc": "2026-12-12T18:29:24Z",
       "file": "bounty/snapshot/bx/gtz.json.gz",
       "publisher": "Department of City Planning (DCP)",
       "publisher_release": "updated 2025-12-09",
@@ -282,5 +282,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-12T17:58:59Z"
+  "updated_utc": "2026-12-12T18:29:24Z"
 }
