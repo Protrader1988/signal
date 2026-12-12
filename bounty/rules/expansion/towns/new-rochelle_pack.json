@@ -1,7 +1,7 @@
 {
  "id": "new-rochelle",
  "name": "City of New Rochelle, NY",
- "status": "PACK 5 of 5 on a DERIVED district layer; 15,944 parcels: 14,176 DERIVED, 1,266 EVIDENCE, 139 COUNTY DEPICTION, 73 INFERENCE, 290 REMAINDER (named fetch items; Muse's wave 4 cuts these to 42 when its CSV lands); the three MISSING items are closed (2026-12-12); open: DO-8 overlay membership digitization from \u00a7331-175.08G; awaiting Muse verification",
+ "status": "PACK 5 of 5 on a DERIVED district layer; 15,944 parcels: 14,176 DERIVED, 1,266 EVIDENCE, 248 CITY DEPICTION, 139 COUNTY DEPICTION, 73 INFERENCE, 42 REMAINDER (named fetch items); MISSING items closed 2026-12-12; open: DO-8 overlay membership digitization from \u00a7331-175.08G; awaiting Muse verification",
  "status_block": {
   "UNREAD (blocks the town)": [],
   "MISSING": [],
@@ -48,7 +48,7 @@
   "resolution_2026_12_10": {
    "source": "bounty/inbox/person-check-resolution-2026-12-10 (b4b0b3b), labels unchanged",
    "counts_wave2": "1,767 queued = 1,266 EVIDENCE + 139 COUNTY DEPICTION + 72 INFERENCE (99.74% leave-one-out) + 290 REMAINDER",
-   "wave4": "Muse reports wave 4 cuts the 290 to 42 (24 absent from the city layer, 18 third-value disputes); its CSV is not yet in the repo, so the layer prints 290 REMAINDER until it lands",
+   "wave4": "Applied 2026-12-12 from fa11304: 245 RESOLVED-CITY + 3 CITY-ONLY labeled CITY DEPICTION (LiRo cnr service; on 131 of the conflicts the city sided with the county and the code formats suggest shared lineage: one lineage counted twice, per Muse); 42 STILL-OPEN remain REMAINDER (24 absent from the city layer, 18 third-value disputes)",
    "reconciliation": "Layer after the fold: 14,176 DERIVED / 73 INFERENCE against the memo's 14,177 / 72: the resolution CSV reclassified one parcel that was DERIVED at derivation; label kept as delivered"
   }
  },
