@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-12T04:32:54Z",
+ "generated_utc": "2026-12-12T12:46:02Z",
  "verdict": "CONFLICTS",
- "count": 45,
+ "count": 53,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 28,
+  "schema": 36,
   "duplicate": 2,
   "status": 1,
   "sale-price": 9,
@@ -262,6 +262,78 @@
    "bbl": "",
    "address": "815 Burke Avenue",
    "detail": "line 217 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 218,
+   "bbl": "",
+   "address": "500 Gerard Avenue",
+   "detail": "line 218 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 219,
+   "bbl": "",
+   "address": "3706 3 Avenue",
+   "detail": "line 219 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 220,
+   "bbl": "",
+   "address": "26 Bruckner Boulevard",
+   "detail": "line 220 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 221,
+   "bbl": "",
+   "address": "1007 Prospect Avenue",
+   "detail": "line 221 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 222,
+   "bbl": "",
+   "address": "499 East 163 Street",
+   "detail": "line 222 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 223,
+   "bbl": "",
+   "address": "3914 Laconia Avenue",
+   "detail": "line 223 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 224,
+   "bbl": "",
+   "address": "4231 Byron Avenue",
+   "detail": "line 224 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 225,
+   "bbl": "",
+   "address": "845 East 219 Street",
+   "detail": "line 225 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
   {
