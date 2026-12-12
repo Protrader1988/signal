@@ -17,6 +17,7 @@ for r in csv.DictReader(open('bounty/data/finder_candidates.csv')):
 # brief keys on record = files on disk + files in the last commit (a crashed run that deleted the folder cannot shrink the set)
 keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD bounty/data/briefs/ 2>/dev/null | grep '\.md$') | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC $FINDER $(cat bounty/data/offmarket/promote.txt 2>/dev/null); do echo $k; done) | sort -u | tr '\n' ' ')
 started=$(date -u +%FT%TZ)
+CODE=$(git rev-parse --short HEAD); TREE=$(git diff --quiet HEAD -- bounty/engine bounty/envelope bounty/rules site/envelope && echo "clean committed tree for engine, envelope and rules" || echo "UNCOMMITTED engine/rules changes present")
 node bounty/envelope/brief_test.mjs > bounty/data/briefs_test.log 2>&1   # the Job 8 gate first: it writes acceptance.json, which sets the banner
 rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv
 node bounty/engine/coverage.mjs > /tmp/full_cov.log 2>&1
@@ -67,6 +68,6 @@ print(f'Brief count reconciliation: {len(have)} brief files = {len(B)} briefs.cs
   for t in letter_gate_test ledger_test finder_test watcher_test; do echo "== $t.py"; python3 bounty/envelope/$t.py 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED" | tail -12; done
   echo '```'
 } > $OUT
-np=$(grep -c "^PASS" $OUT); nf=$(grep -c "^FAIL" $OUT); dirty=$(git diff --quiet -- bounty site/envelope && echo "clean tree" || echo "UNCOMMITTED CHANGES PRESENT")
-printf '\n## Aggregate\n\nTOTAL: %s PASS / %s FAIL (counted from the lines above; code %s, %s)\n' "$np" "$nf" "$(git rev-parse --short HEAD)" "$dirty" >> $OUT
+np=$(grep -c "^PASS" $OUT); nf=$(grep -c "^FAIL" $OUT)
+printf '\n## Aggregate\n\nTOTAL: %s PASS / %s FAIL (counted from the lines above; code %s, %s at run start)\n' "$np" "$nf" "$CODE" "$TREE" >> $OUT
 grep -c "^FAIL" $OUT | xargs -I{} echo "acceptance run written: $OUT ({} FAIL lines)"
