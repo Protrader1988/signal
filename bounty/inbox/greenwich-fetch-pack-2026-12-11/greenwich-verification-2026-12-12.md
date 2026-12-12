@@ -1,0 +1,125 @@
+# GREENWICH, CT — MUSE VERIFICATION MEMO
+
+**Town:** Greenwich, Connecticut (Fairfield County)
+**Pack verified:** GREENWICH_FETCH_MEMO.md / district-ledger.md / source-captures.md (pack date December 11, 2026)
+**Verification date:** December 12, 2026
+**Verifier:** Muse verification pass — every load-bearing claim re-read from the Town's own published sources on the verification date (see §1). Pack files were not edited.
+
+---
+
+## 0. Bottom line
+
+**The pack's central negative is CONFIRMED, and no as-of-right district was missed.** On the Town of Greenwich Building Zone Regulations as published (August 2023 edition, revisions through July 14, 2023) plus the adopted amendments in force today, Greenwich permits **no** general multifamily housing of 6+ units as-of-right anywhere in town. The only buildable universe is the two amendment routes the pack identified:
+
+- **Route A — Transit Community Middle Housing (TCMH), 6–9 units per building, by Summary Review** in the six business zones where §6-110(c)(1) permits dwelling units: **LB, LBR-2, CGB, CGBR, GB, GBO** (PLPZ 2026 00190, approved June 23, 2026, eff. July 1, 2026, implementing CGS §8-2s under Special Session Public Act 25-1).
+- **Route B — Conversion of an existing, vacant nursing home to multifamily by Summary Review** in **RA-4, RA-2, RA-1, R-20, R-12** (PLPZ 2025 00177, approved June 3, 2025, eff. June 11, 2025; CGS §8-2r). Existing structures only; no unit cap in the text; no new-construction yield.
+
+**Readiness: YES — Greenwich is ready for Claude to build** on exactly those two routes, with the C-1/C-2 flags carried on every TCMH brief (see §8). Everything else in the ledger is correctly excluded. One ledger citation is corrected (§3, Correction 1) with no verdict change.
+
+CGS §8-30g was treated as context only throughout, per the platform guardrail — it is not counted as a route anywhere in this memo.
+
+---
+
+## 1. Sources read for this verification (all Town-published, read December 12, 2026)
+
+1. **Building Zone Regulations — Full Version August 2023** (DocumentCenter/View/37847), downloaded fresh and read at section level. The file is the same document the pack used: 15,113 lines of extracted text, "Revisions through July 14, 2023."
+2. **Town regulations page** (greenwichct.gov/442/Building-Zone-Regulations), read live in full — including the standing list "Text Amendments approved since last Building Zone Regulations publication" (the currency bridge).
+3. **PLPZ 2026 00190 adopted amendment copy** (DocumentCenter/View/56696), downloaded and read in full (711 lines extracted).
+4. **PLPZ 2023 00303 (BEX-50R) decision letter** (DocumentCenter/View/39961), downloaded and read.
+5. **Town GIS** (services2.arcgis.com/cYiUUgMhu4YB7W9G): Parcels_PZ, Zone_Boundaries, ZoneBoundaries_ArcGIS, ImpactOverlayZones and CTMD layers re-queried live (counts + last-edit dates).
+6. **Town Affordable Housing Trust Fund FAQ** (greenwichct.gov/2269) — context items only.
+
+---
+
+## 2. The central negative — CONFIRMED, section by section
+
+Each of the pack's load-bearing exclusion reads was re-read verbatim in the August 2023 text:
+
+- **§6-93(a)** (RA-4, RA-2, RA-1, R-20, R-12): "The following principal uses are permitted in RA-4, RA-2, RA-1, R-20 and R-12 Zones and **all other principal uses are expressly excluded**" — single-family only. CONFIRMED.
+- **§6-101(d)**: "Except as otherwise provided under Section 6-99 hereof, **in all residential zones a special permit shall be required for two (2) or more dwelling units on a lot**." CONFIRMED (restated eff. 7/1/2026 with the exception widened to "Sections 6-98 through 6-99" — pack Conflict C-6 confirmed as recorded).
+- **§6-98.1(a)(2)(A)** (R-MF): "The building of a two family dwelling, conversion… **addition or alteration to one or more multi-family dwellings or a combination of single family, two-family and/or multi-family dwellings on a lot**" is a **Special Permit use**. CONFIRMED — the district named Multi-Family permits no new multifamily as-of-right. §6-98.1(a)(2)(C) also confirmed verbatim: total ground floor area ≤30% of gross lot area; total lot coverage ≤50%.
+- **§6-110(F)(2)**: "**A special permit and site plan are required when the development proposal is five (5) units or more**, or the building's size is at or over the threshold that triggers a special permit pursuant to Section 6-101, and/or any of the incentives outlined in Section 6-110(c) [sic] are used." CONFIRMED — this is the provision that caps the business-zone as-of-right answer at the TCMH form (see Conflict C-1, §7).
+- **§6-107(b)/(e)** (WB): Use Group 7b and 7c "(special permit required)"; multifamily is UG 7c. §6-107(e) conditions confirmed: UG 7c building coverage ≤15% of gross lot area; minimum lot 20,000 SF; net density ≤1 DU per 4,200 SF; developments of more than 5 units → 15% deed-restricted moderate-income. CONFIRMED.
+- **§6-98(a)(3)/(a)(4)** (R-6): new two-family on lots ≥7,500 SF by administrative site plan (2 units max); multifamily construction/conversion is a Special Permit use under (a)(4). CONFIRMED.
+- **Completeness sweep:** §6-2 establishes **33 classes of zones**; all 33 are carried in the ledger (with the LBR-1/LBR-2 and H-1/H-2 splits itemized). The Division 10 section run was checked: §6-116 and §6-117 are "Reserved" in the published text (BEX-50R and OGVDO exist only as adopted amendments, as the pack treats them), §6-118 is Reserved, §6-118.1 is railroad right-of-way, §6-119 is restoration of unsafe buildings. **No unledgered residential route exists in the published text.** The §6-13(b) Summary Review list as amended contains exactly two items — TCMH/Mixed-Use and Nursing Home Conversion — and no third route.
+
+**Verdict on Task 1: CONFIRMED. No missed district, no missed route in the town's own text.**
+
+---
+
+## 3. Corrections
+
+**Correction 1 — Ledger row 31 (FHOZ) is wrong on name, section, and character; verdict unchanged.**
+The ledger carries "FHOZ / FHODZ (First Height [Limit] Overlay Zone) — §6-118.2 (titled FHODZ in the text; listed FHOZ in §6-2): height overlay only; no use rights." In the August 2023 codified text: **§6-118 is Reserved; no §6-118.2 exists; the phrase "First Height" and any height overlay appear nowhere in the text** (full-text search, zero hits). Per §6-2's own class list and the operative section, **FHOZ is the Flood Hazard Overlay Zone, §6-139.1** (the section body also styles it the "FHO zone"). §6-139.1(a) states the zone "is not intended to remove existing permitted uses" — so the row's grading (OVERLAY, no independent use rights, underlying district governs) stands, but the row must be corrected to read: **FHOZ — Flood Hazard Overlay Zone (§6-139.1); flood-hazard review overlay; no use rights.** (PLPZ 2026 00190's §6-139.1 amendment — prohibiting placement of manufactured homes/recreational vehicles in VE flood zones — is not multifamily-substantive.)
+
+No other corrections. Every other figure, section cite, and grading spot-checked in this pass reproduced exactly (see §4–§6).
+
+---
+
+## 4. Route A — TCMH (Task 3) — CONFIRMED
+
+Read verbatim in the town-posted adopted amendment (DocumentCenter/View/56696), with approval/effective dates confirmed on the live regulations page (approved June 23, 2026; effective **July 1, 2026**):
+
+- **§6-5(a)**: "Summary Review" definition added, tracking CGS §8-2r — approval "without requiring that a public hearing be held, a variance, special permit or special exception be granted or some other discretionary zoning action be taken, other than a determination that a site plan is in conformance with applicable zoning regulations and that public health and safety will not be substantially impacted." The TCMH definition (residential building of **not less than two nor more than nine dwelling units**, incl. townhouses, duplexes, triplexes, perfect sixes, cottage clusters) is added to §6-5(a). CONFIRMED — ministerial conformance review; counts as as-of-right under the platform standard, procedure named.
+- **§6-100**: Use Group 3 amended to add "Transit Community Middle Housing Development." CONFIRMED.
+- **§6-13(b)(1)**: "(1) Transit Community Middle Housing Development or Mixed-Use Development — (A) Construction, addition, or alteration, including exterior alteration, of a Transit Community Middle Housing Development **(2-9 units) in a commercial zone**" requires Summary Review rather than full Site Plan approval. CONFIRMED.
+- **§6-101**: "Transit Community Middle Housing developments (2-9 units) in commercial zones **shall not be subject to special permit, even if above these volume number, but Summary Review per Sec. 6-13**." CONFIRMED — this also displaces the §6-101(a) 40,000 cu ft special-permit volume threshold for TCMH.
+- **District set**: §6-110(c)(1) read verbatim: "Dwelling units are permitted within residential or mixed-use development in the **LB, LBR-2, CGB, CBGR [sic], GB and GBO** zones." Six districts — CONFIRMED. **LBR-1 is not in the list** (see O-4).
+- **Envelope (§6-205(b))**, read figure-for-figure from the schedule: LB 2½ st/35 ft, FAR 0.5, building area 30%, coverage 75%; LBR-2 identical; CGB 3 st/40 ft, FAR 0.3 (0.9 per the *** footnote class — qualifying historic structures / pre-1982 UG 2a filings, as packed), 30%, 75%; CGBR 3 st/40 ft, FAR 0.3** (0.9 for non-2a/2b uses per the pack's reading of the ** note and §6-103.1), 30%, 75%; GB 3 st/40 ft, FAR 0.5, 25%, 60%; GBO identical. All CONFIRMED as packed. §6-110(c)(1)(B) also confirmed: in LBR-2 and CGBR, dwelling units are allowed only above the ground floor.
+- **§6-110(f)(1)** read verbatim: the §6-110 regime applies to "the LB, LBR-2, CGB, GB and GBO zones only" (CGBR omitted as printed — pack recorded this accurately) and "**There are not limits on the number of dwelling units permitted within those structures**" [sic]. Yield inside a TCMH building is therefore FAR/bulk-governed; the 9-unit cap comes from the TCMH definition itself. CONFIRMED.
+
+**One observation folded into C-1/O-1 (not a correction):** CGS §8-2s(a)(1) as quoted in the amendment document requires that a "mixed-use development" also be allowed on commercial/mixed-use lots "subject only to summary review," with no unit cap stated in that clause. Greenwich's §6-13(b)(1) heading names Mixed-Use Development, but operative subparagraph (A) grants summary review only to a TCMH (2–9 units). On the town's adopted text, a 10+-unit mixed-use building still requires special permit + site plan under §6-110(F)(2). **Not counted as a route.** The PLPZ 2026 00190 decision letter (O-1) is the closing route for whether the town reads its own (b)(1) more broadly.
+
+## 5. Route B — Nursing-home conversion (Task 4) — CONFIRMED
+
+- The live amendments list (read December 12, 2026) carries PLPZ 2025 00177 verbatim: amendment of §§6-5(a), 6-13 and 6-93 "to permit the conversion of an existing, vacant Nursing Home into multifamily housing subject to summary review as defined in CT General Statutes Section 8-2r," **approved June 3, 2025, effective June 11, 2025**. CONFIRMED.
+- Operative conditions read verbatim at §6-13(b)(2) as restated in the adopted PLPZ 2026 00190 text: (i) freestanding structure; (ii) not a nonconforming use; (iii) no substantial alteration of the footprint; (iv) no total demolition; (v) vacant at least 90 days before application, certified in writing. §6-13(b)(2)(B): if the conversion would substantially alter the footprint or demolish the structure, the Commission **may** require a public hearing, variance, or special permit. §6-13(b)(2)(C): decision **not later than 65 days** after receipt, extensions only with applicant consent. CONFIRMED.
+- **Character:** as-of-right (ministerial summary review) **within its conditions**; the route falls out of summary review only when the footprint/demolition conditions fail. It attaches to §6-93's five zones (RA-4, RA-2, RA-1, R-20, R-12) and to existing structures only — no unit cap appears in the text read, and no new-construction yield exists. CONFIRMED as packed. It is a site-specific conversion screen, not a district yield, and briefs must carry it that way.
+
+## 6. Overlays, inclusionary, parking, moratorium (Task 5) — CONFIRMED as packed
+
+- **No townwide inclusionary ordinance** — CONFIRMED. The requirements are route/district-specific, all re-read:
+  - **§6-110 BMR regime**: MID income caps are multiples of **median annual Town paid wages** of Greenwich municipal + Board of Education full-time employees (§6-110(b), read verbatim); AHU at ≤80% of Stamford-Norwalk HUD Metro FMR median family income per §8-30g-8. **Table One** (GB/GBO/CGB) and **Table Two** (LBR-2/LB) read verbatim and reproduce the pack's §4 exactly — incl. 11–24 units: 15% AHU → FAR 0.75 + 1,000 SF per AHU up to 0.9, 47'5", 4 stories; 25+: 20% BMR split equally MID/AHU → same envelope; Table Two 5+: 15% MID → FAR 0.75 / 40 ft / 3½ stories. Restrictions run **in perpetuity from the Certificate of Occupancy** (§6-110(G) material, read verbatim). **No fee-in-lieu exists in §6-110** — CONFIRMED on a full read of the section.
+  - **§6-98(e) / §6-98.1(e)**: developments of more than 5 units → **15% deed-restricted moderate-income**, §6-110(g) procedures, §8-30g assisted housing excepted. CONFIRMED verbatim.
+  - **§6-107(e)(4)** (WB): 15% moderate-income at >5 units. CONFIRMED.
+  - **§6-116 BEX-50R** (decision letter read in full): **20% AHU or, at the applicant's election, a cash contribution of $250,000 × 20% of total residential units** to the Affordable Housing Trust Fund, paid 30% ($15,000) on CO of each market-rate unit / 70% ($35,000) on initial sale; AHU requirements **in perpetuity**; residential FAR 0.13, total site FAR ≤0.22, office FAR ≤0.09; residential lot coverage ≤25%; setbacks ≥50 ft; height 3½ stories / 46 ft from grade plane; **max 3 units per building**; procedure requires simultaneous overlay designation + zoning map amendment + special permit with site plan, and **any proposed use in a BEX-50R zone requires a Special Permit**. All CONFIRMED verbatim — the overlay is discretionary end-to-end and correctly excluded.
+- **Parking (Division 15, as amended eff. July 1, 2026)** — read verbatim in the adopted amendment: §6-155(a) **no minimum parking for residential-only developments under 16 units** (health/safety finding exception as packed); §6-155(b) CTMD least-of formula (1/studio-1BR, 2/2+BR, or parking-needs-assessment number); §6-155(d)–(f) same least-of for 16+ units; §6-155(g) mixed-use 1 space/DU unless the Commission deems otherwise. The pre-amendment §6-155 table (1 garage + 1 outdoor per 1–2BR DU, etc.) confirmed as the superseded Aug 2023 text. **Parking fee-in-lieu: none adopted** — the amendment document quotes CGS §8-2c as enabling authority only, with no Greenwich fee regulation or schedule (see O-6). All CONFIRMED as packed.
+- **Moratorium**: the live amendments list (through PLPZ 2026 00273, eff. August 12, 2026) contains **no moratorium instrument**, and none exists in the published text. The pack's searched-and-not-found stands — CONFIRMED as a negative on the routes the pack names. The July 2026 officials' call for a *state-level* moratorium is a political request, not an adopted Greenwich measure (watch item only, as packed).
+- **§8-30g context** (context only, never a route): the Town AHT FAQ reports Greenwich at approximately **5.93%** affordable (about 1,523 units, 2025), below the 10% threshold, with **no active §8-30g moratorium** and none likely in the foreseeable future. CONFIRMED as context.
+
+## 7. Conflicts — disposition
+
+- **C-1 (§6-110(F)(2) vs. 2026 TCMH provisions): CONFIRMED as recorded.** (F)(2) was not amended; §§6-101/6-13(b)(1) as amended are later and specific, and implement §8-2s's "subject only to summary review" mandate. The pack's treatment (TCMH-form buildings follow the 2026 provisions; (F)(2) flagged, not silently harmonized) is correct. The mixed-use observation in §4 above rides on this conflict and on O-1.
+- **C-2 (§6-110(d) BMR tables vs. TCMH): OPEN, with textual support for the pack's caution.** §6-110(d) frames the tables as modifications the Commission "may allow" *provided* the development includes the requisite BMR units, and (F)(2) triggers special permit when "any of the incentives… are used" — both support reading the tables as the price of the bonus envelope rather than a condition of base-FAR development. But no text read states expressly whether a summary-review TCMH at base §6-205 FAR must meet the table counts. Stays open on the O-2 route (PLPZ 2026 00080 text + the 00190 decision letter). Briefs carry the flag; no BMR count is priced into a TCMH brief until it closes.
+- **C-3 (00190 provenance; §6-110(e)(3) alternatives): NARROWED.** The posted View/56696 copy is the copy the Commission's own June 9, 2026 meeting record designates as "a complete copy of the adopted text amendment… on the Town of Greenwich's website" at that URL, and the regulations page confirms approval (June 23, 2026) and the July 1, 2026 effective date — so the operative §§6-13/6-101/6-155 text read in this pass **is** the adopted text. The document does print two alternative drafts of amended §6-110(e)(3) (one without, one with the CTMD exception), confirmed on re-read; which alternative was adopted is resolvable only by the signed decision letter (O-1). The §6-155(a) no-minimum rule is unaffected by the ambiguity.
+- **C-4 (§6-104 cross-reference defect): CONFIRMED as recorded** (operative LB height 35 ft confirmed independently in §6-205(b)).
+- **C-5 (§6-110 lettering drift): CONFIRMED as recorded** — the extracted §6-110 mixes (f)/(F)/(G) material exactly as the pack describes (e.g., (F)(2) cites the incentives as "Section 6-110(c)"; the no-unit-limit rule sits at (f)(1) under a "developments including Below Market Rate Units" heading). Cites follow the printed text.
+- **C-6 (§6-101(d) vs. §6-98(a)(3)): CONFIRMED as recorded** — the 2026 restatement's "Except as otherwise provided under Sections 6-98 through 6-99" resolves it in §6-98's favor; no 6+ effect.
+- **C-7 (GIS code defects): CONFIRMED** — see §8.
+
+## 8. Map, GIS, currency (Tasks 2 and 6)
+
+- **Adopted map instrument**: §6-3 capture re-verified against the text — "Building Zone Regulation Map, Greenwich, Connecticut," dated **September 30, 1947**, and all amendments thereto; displayed in Town Hall. CONFIRMED.
+- **GIS re-queried live December 12, 2026** — every count and vintage in the pack's §7 reproduces **exactly**: Parcels_PZ **19,357** parcels (last edited 2026-02-19); Zone_Boundaries **285** polygons (2026-02-17); ZoneBoundaries_ArcGIS **54** (2026-02-18); ImpactOverlayZones **12** (2026-07-23); CTMD **2** polygons, West/East (2026-07-23). The named defects (16 NULL/blank ZONING parcels, "zz" value, no BEX-50R / R-PHD-TH / R-PHD-N / CCRC / MRCO values in Parcels_PZ, spelling inconsistencies, CTMD AreaSF = 0) stand as recorded — per-parcel district assignment joins on Parcels_PZ.ZONING, and BEX-50R status must be confirmed per-parcel from the decision record. The third-party "Zones" service warning is endorsed: its codes (CD-1L, CD-4, CV…) are not Greenwich codes.
+- **Currency**: the live amendments list was read in full on December 12, 2026 and is **identical in content to the pack's December 11, 2026 observation** — 16 items, the newest being PLPZ 2026 00273 (coastal, eff. August 12, 2026). **No amendment has been adopted since the pack was built, and no multifamily-relevant amendment on the list is unaccounted for** (PLPZ 2025 00176 energy narrative, PLPZ 2023 00394/00415/00291 are not multifamily-substantive). The pack's code-through statement — published text through July 14, 2023, bridged by the amendments list through August 2026 — is CONFIRMED.
+
+## 9. Open items — disposition (Task 7)
+
+- **O-1 (PLPZ 2026 00190 signed decision letter): NARROWED, still open.** The posted copy is confirmed as the Town-designated adopted text (see C-3), so the TCMH and parking rules priced from it stand. What remains open is only the §6-110(e)(3) alternative and any condition in the signed letter that differs from the posted copy. Route (unchanged): the Commission's decision letter for PLPZ 2026 00190 in the P&Z decision records on greenwichct.gov (AgendaCenter/DocumentCenter).
+- **O-2 (§6-110(d) BMR tables vs. TCMH): OPEN** — see C-2. Route unchanged: PLPZ 2026 00080 decision text + the 00190 decision letter (O-1); failing those, the first TCMH summary-review approvals in the P&Z decision record.
+- **O-3 (CTMD adopted descriptions): OPEN.** The GIS depiction is confirmed live (2 polygons, West/East, edited 2026-07-23); the adopted descriptions and effective date remain unread. Route as packed: P&Z agenda/decision records July–September 2026 and the description filed with the Secretary of OPM under PA 25-1 §19(d). CTMD geography affects parking only (§6-155(b)); it does not gate the TCMH district set.
+- **O-4 (LBR-1): OPEN as a statutory question; the exclusion is CONFIRMED on the town text.** §6-110(c)(1) omits LBR-1 (read verbatim); §6-205(b) carries LBR-1 at FAR 0.3 / 2½ st / 35 ft. Whether CGS §8-2s reaches LBR-1 lots despite the omission is not answered by the town text. **Do not count LBR-1.** Route as packed: 00190 decision letter (O-1) + §6-103/§6-110 as republished in the next BZR edition.
+- **O-5 (PLPZ 2023 00312 full text): OPEN; substance CONFIRMED.** The live amendments list confirms the amendment permits ground-floor residential use in LBR-2 and references waiver standards for the LB/LBR-2 ground-floor prohibition (approved November 2, 2023, eff. November 10, 2023). The full text remains unread; it affects ground-floor unit placement in LBR-2/LB only, not the 6+ count. Route as packed: the amendment document / P&Z decision record for PLPZ 2023 00312 on greenwichct.gov.
+- **O-6 (parking fee-in-lieu): CONFIRMED NEGATIVE.** No Greenwich fee-in-lieu-of-parking regulation exists in Division 15 or in the PA 25-1 package; CGS §8-2c is enabling only. Downgraded from open item to a watch item: check the next republished Division 15 PDF / amendments list.
+- **O-7 (complete map-amendment chain): OPEN as packed.** No consolidated list is published online. Digital route stands: successive vintages of the town GIS Zone_Boundaries layer + the Commission's map-amendment decision record. The adopted map itself is the §6-3 instrument displayed in Town Hall — named as the instrument's location, not a fetch route.
+- **O-8 (PLPZ 2024 00358 full text): OPEN; substance CONFIRMED** from the live amendments list (payment-timing clarification to §6-116(f)(2); §6-116(f)(3)(F) amended to permit up to 3% of units as attached clusters of four or five units). BEX-50R is special-permit in any event — no effect on the as-of-right count. Route as packed: P&Z decision record for PLPZ 2024 00358.
+- **O-9 (PLPZ 2026 00080 full text): OPEN; substance CONFIRMED** from the live amendments list (§6-110 BMR standards / Affordability Plan administration clarified; approved April 28, 2026, eff. May 6, 2026). Route as packed: P&Z decision record for PLPZ 2026 00080. Also feeds O-2.
+- **O-10 (R-MF schedule extraction): CLOSED by this verification.** The §6-205(a) multi-family row is legible in the full-text PDF: **4 stories / 40 ft; minimum lot area 2,400 SF per family; lot width 60 ft; yards 50/50/50 ft; lot coverage 50% for dwellings of three or more families; no FAR is printed on the multi-family row** — the 0.60 FAR sits on the R-MF (single, two-family) row (3,600 SF minimum lot). The pack's ledger row 8 figures are CONFIRMED as printed. (R-MF remains special-permit; nothing in the verdict turned on this.)
+
+**Counts:** Ledger rows 41 — FIRM 6+ confirmed: **6 districts** (Route A) + **5 districts** carrying the site-specific Route B. Provisional 6+: **0** (as packed). Excluded/overlay rows: **35**, all confirmed as graded, **1 with a corrected citation** (row 31, FHOZ — Correction 1). Open items: 10 packed → **1 closed** (O-10), **1 confirmed negative** (O-6), **1 narrowed** (O-1), **7 open** as restated above, each with its digital closing route. Corrections: **1**.
+
+## 10. Build instruction for Claude
+
+Build the Greenwich universe on: (a) TCMH 6–9 units in LB, LBR-2, CGB, CGBR, GB, GBO at the base §6-205(b) envelopes in §4, Summary Review procedure named on every brief, C-1 and C-2 flags carried, no BMR count priced into TCMH briefs until O-2 closes, parking per amended §6-155 (no minimum under 16 units; CTMD least-of inside the two CTMD polygons); (b) the nursing-home conversion screen in RA-4, RA-2, RA-1, R-20, R-12 as a site-specific existing-structure route with the §6-13(b)(2) conditions printed. Per-parcel districts join on Parcels_PZ.ZONING (never the Zone_Boundaries prose names, never the third-party "Zones" service); BEX-50R parcels are confirmed from the decision record before any BEX-50 brief. LBR-1 is not counted. §8-30g prints as context only.
+
+*Verification status: VERIFIED by Muse, December 12, 2026 — with Correction 1 and the open items at §9 carried.*
