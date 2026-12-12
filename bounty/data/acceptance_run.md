@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-11T06:37:02Z · finished 2026-12-11T06:37:35Z · code 63e9775
+Started 2026-12-12T03:17:40Z · finished 2026-12-12T03:18:14Z · code 692d462
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 11,972 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 8,586 lot sets pass on the DOF proxy: 82 carry a live brief + 8,504 an off-market brief = 8,586 (0 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 107 brief files = 107 briefs.csv rows = 102 with a verdict (55 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 106 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-11 06:37 UTC
+Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 03:18 UTC
 
 ```
 == brief_test.mjs
@@ -257,7 +257,7 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 129/131 = 98.5%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 134/136 = 98.5%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  every Bronx listing carries an envelope at intake  — 34 of 34 listings evaluated (19 in qualifying districts); unresolvable rows are named in finder.md
 PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
 PASS  top-20: no pure-manufacturing parcel
@@ -269,3 +269,7 @@ PASS  288 Walton deed to WALTON STREET GC DEVELOPMENTS LLC flagged  — 2025-01-
 PASS  288 Walton development construction-loan recording flagged  — 261 Grand Concourse 2025-08-14 MTGE $20,000,000 (doc 2025081200191004)
 JOB 4 REPLAY PASS
 ```
+
+## Aggregate
+
+TOTAL: 222 PASS / 0 FAIL (counted from the lines above; code 692d462, UNCOMMITTED CHANGES PRESENT)
