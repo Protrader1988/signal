@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-12T06:33:50Z · finished 2026-12-12T06:34:17Z · code cb4fa03
+Started 2026-12-12T12:42:47Z · finished 2026-12-12T12:43:19Z · code a123b7c
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 11,972 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 8,586 lot sets pass on the DOF proxy: 82 carry a live brief + 8,504 an off-market brief = 8,586 (0 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 107 brief files = 107 briefs.csv rows = 102 with a verdict (55 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 106 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 06:34 UTC
+Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 12:43 UTC
 
 ```
 == brief_test.mjs
@@ -268,8 +268,10 @@ PASS  2301 Grand Concourse June 2026 deed flagged  — 2026-06-10 DEED GRAND CON
 PASS  288 Walton deed to WALTON STREET GC DEVELOPMENTS LLC flagged  — 2025-01-06 $1,030,250 → WALTON STREET GC DEVELOPMENTS LLC
 PASS  288 Walton development construction-loan recording flagged  — 261 Grand Concourse 2025-08-14 MTGE $20,000,000 (doc 2025081200191004)
 JOB 4 REPLAY PASS
+== corrections_test.py
+PASS  SC1 SC-2026-11-23-intervale-1331: 1 listings row(s), 1 site record(s) carry the correction
 ```
 
 ## Aggregate
 
-TOTAL: 222 PASS / 0 FAIL (counted from the lines above; code cb4fa03, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 223 PASS / 0 FAIL (counted from the lines above; code a123b7c, clean committed tree for engine, envelope and rules at run start)
