@@ -1,31 +1,98 @@
 {
  "_rule": "Corrections to Muse-verified town fetch packs that change build inputs. A pack built for any town here must apply every entry before its first brief; acceptance for that pack checks each entry. Ingested 2026-12-12 from Muse's consolidated relay (via Nikko).",
  "Hoboken": {
-  "sources": ["bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-supplement-2026-12-12.md (d596cc4)", "bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-supplement-2-2026-12-12.md (b137ca2)"],
-  "firm_set": ["R-1", "R-2", "R-3", "C-2 (mixed-use form only)", "C-3"],
-  "out": {"C-4": "hospital district; residential not permitted", "R-CP": "lot area / 2,000 (§196-14F(8)(b)); not a 6+ route"},
-  "conditional_only": ["C-1 (density 'in accordance with use conditions', §196-19D)"],
-  "density": {"R-1": "lot area / 660 SF per DU (§196-14F(8)(a)); flag lifted", "C-2": "lot area / 330 (§196-19D; Court Street adds one unit)", "C-3": "lot area / 500 plus commercial unit(s) (§196-19D)", "FAR": "none exists in §196-19; the pack's C-district FAR figures are withdrawn"},
-  "heights": {"C-1": "60 ft and/or 5 stories (§196-19D(1)(d))", "C-2": "5 stories, max 52 ft above average grade (§196-19D(2)(d))"},
-  "residential_location": "§196-19F(4): commercial may occupy basement, first and second floors; no residential below commercial",
-  "parking": {"citywide": "none for first 5 units, then 1 space per DU (§196-44); no fee-in-lieu, waiver or reduction in Article XI", "R-1": "none permitted or required for residential (§196-14G(1)(a))", "withdrawn": "the '0.5/unit in C districts (§196-19H)' figure"},
-  "development_fees": {"residential": "1.5% of EAV (§65B-4A(1))", "d_variance": "6% of EAV per additional unit (§65B-4A(4))", "nonresidential": "2.5% (§65B-5A(1))", "cite": "the codified sections, not the Spending Plan"},
-  "set_aside": "Ch. 65A as restructured by Ord. J-25 (Apr 22, 2026): no blanket 20% redevelopment set-aside; 10% where the chapter attaches (§65A-2C(1)); 20% only with Urban Transit Hub Tax Credit financing (§65A-2C(5)); permitted-use builds exempt (§65A-2B(5))"
+  "sources": [
+   "bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-supplement-2026-12-12.md (d596cc4)",
+   "bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-supplement-2-2026-12-12.md (b137ca2)",
+   "bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-supplement-3-2026-12-12.md (6ccde742)"
+  ],
+  "firm_set": [
+   "R-1",
+   "R-2",
+   "R-3",
+   "C-2 (mixed-use form only)",
+   "C-3"
+  ],
+  "out": {
+   "C-4": "hospital district; residential not permitted",
+   "R-CP": "lot area / 2,000 (\u00a7196-14F(8)(b)); not a 6+ route",
+   "I-2": "no residential use (\u00a7196-18); the dataset's 'multifamily by right' claim is refuted on codified text (O-8/C-3 closed)",
+   "W(H) / W(N)": "no residential in the operative use lists (\u00a7196-20); purpose-clause residential language is not a route"
+  },
+  "conditional_only": [
+   "C-1 (density 'in accordance with use conditions', \u00a7196-19D)"
+  ],
+  "density": {
+   "R-1": "lot area / 660 SF per DU (\u00a7196-14F(8)(a)); flag lifted",
+   "C-2": "lot area / 330 (\u00a7196-19D; Court Street adds one unit)",
+   "C-3": "lot area / 500 plus commercial unit(s) (\u00a7196-19D)",
+   "FAR": "none exists in \u00a7196-19; the pack's C-district FAR figures are withdrawn"
+  },
+  "heights": {
+   "C-1": "60 ft and/or 5 stories (\u00a7196-19D(1)(d))",
+   "C-2": "5 stories, max 52 ft above average grade (\u00a7196-19D(2)(d))"
+  },
+  "residential_location": "\u00a7196-19F(4): commercial may occupy basement, first and second floors; no residential below commercial",
+  "parking": {
+   "citywide": "none for first 5 units, then 1 space per DU (\u00a7196-44); no fee-in-lieu, waiver or reduction in Article XI",
+   "R-1": "none permitted or required for residential (\u00a7196-14G(1)(a))",
+   "withdrawn": "the '0.5/unit in C districts (\u00a7196-19H)' figure"
+  },
+  "development_fees": {
+   "residential": "1.5% of EAV (\u00a765B-4A(1))",
+   "d_variance": "6% of EAV per additional unit (\u00a765B-4A(4))",
+   "nonresidential": "2.5% (\u00a765B-5A(1))",
+   "cite": "the codified sections, not the Spending Plan"
+  },
+  "set_aside": "Ch. 65A as restructured by Ord. J-25 (Apr 22, 2026): no blanket 20% redevelopment set-aside; 10% where the chapter attaches (\u00a765A-2C(1)); 20% only with Urban Transit Hub Tax Credit financing (\u00a765A-2C(5)); permitted-use builds exempt (\u00a765A-2B(5))",
+  "W(RDV)": "stays under the 1989 South Waterfront Redevelopment Plan as amended",
+  "site_plan": "10+ units full site plan review; 3-9 units minor (\u00a7196-26)",
+  "residuals": "zero (2026-12-12)"
  },
  "Fort Lee": {
-  "sources": ["bounty/inbox/fort-lee-fetch-pack-2026-12-11/fort-lee-supplement-2026-12-12.md (47bc854)"],
-  "set_aside": "Price 10% on every 5+ unit brief: §410-86E(1) names 'Planning Board approval' as a trigger. At least 50% of affordable units low/very-low income, 13% of rental units very-low income (E(2)(a)). Payment-in-lieu for fractional units only (E(2)(c), E(3)(d)); off-site at Borough discretion (E(3))",
-  "R-10A": "price at the §410-86E 10% floor; carry §410-18D's 20% as a FLAGGED UNRESOLVED provision (internal conflict, neither settled at 20% nor at 0%)",
-  "development_fee": "residential fee repealed (§410-93B); only the nonresidential Ch. 261 Art. VII fee survives"
+  "sources": [
+   "bounty/inbox/fort-lee-fetch-pack-2026-12-11/fort-lee-supplement-2026-12-12.md (47bc854)"
+  ],
+  "set_aside": "Price 10% on every 5+ unit brief: \u00a7410-86E(1) names 'Planning Board approval' as a trigger. At least 50% of affordable units low/very-low income, 13% of rental units very-low income (E(2)(a)). Payment-in-lieu for fractional units only (E(2)(c), E(3)(d)); off-site at Borough discretion (E(3))",
+  "R-10A": "price at the \u00a7410-86E 10% floor; carry \u00a7410-18D's 20% as a FLAGGED UNRESOLVED provision (internal conflict, neither settled at 20% nor at 0%)",
+  "development_fee": "residential fee repealed (\u00a7410-93B); only the nonresidential Ch. 261 Art. VII fee survives"
  },
  "Edgewater": {
-  "sources": ["bounty/inbox/edgewater-fetch-pack-2026-12-11/edgewater-supplement-2026-12-12.md (9d0f1a0)"],
-  "confirmed": {"MCRD": "Block 91 Lot 1 only; 25 DU/ac; residential max 5 stories / 55 ft measured from parking-deck roof (§240-123)", "B-2 Shadyside": "multifamily above first story only; 35 DU/ac; 4 stories / 45 ft (§240-130)"},
-  "flags": {"R-5_density": "§240-147D(1) prints 35/105 DU/ac against Schedule X-2's 30/100: X-2 governs; print the flag on R-5 briefs", "residential_fee": "codified 1.5% (§240-153) predates Ord. 2026-003 §W, which has no residential rate: price NO residential fee and print the codification-lag flag"},
-  "set_aside_triggers": "§240-147D(2) use variance or rezoning 5+ units, D(3) redevelopment plans at 6+ DU/ac: 15% rental / 20% for-sale; fractional at fraction x $200,000"
+  "sources": [
+   "bounty/inbox/edgewater-fetch-pack-2026-12-11/edgewater-supplement-2026-12-12.md (9d0f1a0)"
+  ],
+  "confirmed": {
+   "MCRD": "Block 91 Lot 1 only; 25 DU/ac; residential max 5 stories / 55 ft measured from parking-deck roof (\u00a7240-123)",
+   "B-2 Shadyside": "multifamily above first story only; 35 DU/ac; 4 stories / 45 ft (\u00a7240-130)"
+  },
+  "flags": {
+   "R-5_density": "\u00a7240-147D(1) prints 35/105 DU/ac against Schedule X-2's 30/100: X-2 governs; print the flag on R-5 briefs",
+   "residential_fee": "codified 1.5% (\u00a7240-153) predates Ord. 2026-003 \u00a7W, which has no residential rate: price NO residential fee and print the codification-lag flag"
+  },
+  "set_aside_triggers": "\u00a7240-147D(2) use variance or rezoning 5+ units, D(3) redevelopment plans at 6+ DU/ac: 15% rental / 20% for-sale; fractional at fraction x $200,000"
  },
  "New Canaan": {
-  "sources": ["bounty/inbox/new-canaan-fetch-pack-2026-12-11/new-canaan-supplement-2026-12-12.md (df6b3fb)"],
+  "sources": [
+   "bounty/inbox/new-canaan-fetch-pack-2026-12-11/new-canaan-supplement-2026-12-12.md (df6b3fb)"
+  ],
   "O-2": "CLOSED: adopted Downtown Zoning Map effective July 1, 2026 shows exactly Business and Retail; capped set confirmed on the adopted map; FIRM remains 0. One parcel south of Cherry Street (between Cherry and Maple) is uncoloured: parcel-level note"
+ },
+ "Norwalk": {
+  "sources": [
+   "bounty/inbox/norwalk-fetch-pack-2026-12-11/norwalk-supplement-2-2026-12-12.md (67149b31)"
+  ],
+  "overlays": "Read in the Rev. 12/11/26 regulations: no overlay creates or removes a 6+ route",
+  "corrections": [
+   "O-MSVD is Merritt Station Village District, not Main Street",
+   "six village overlays, not four: add O-RAVD (Rowayton) and the WS-Overlay (Wall Street)",
+   "no East Norwalk TOD density or height bonus exists in the regulations: never print one"
+  ],
+  "brief_time_conditions": [
+   "CD-4 inside O-MSVD: Large Multifamily needs townhouse-stoop frontage or at least 50% non-residential frontage buildout (\u00a74.3.9.BF(2)(a))",
+   "Flood Hazard overlay: emergency access/egress applies to ALL multifamily; only the evacuation plan is 10+ units (\u00a76.12.4)",
+   "Coastal overlay: site plan review only, no use change",
+   "Aquifer standards sit in City Code Ch. 17: UNREAD"
+  ],
+  "held": "WS-Overlay operative standards open: Wall Street parcels stay held; all other overlay parcels brief on base terms with these flags"
  }
 }
