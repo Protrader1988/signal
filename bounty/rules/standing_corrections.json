@@ -1,0 +1,11 @@
+{
+ "_rule": "User-confirmed price bases and verdicts. Every writer of listing data applies these after it regenerates (listing_intake.mjs before evaluation, listing_hunter.py on every run), and acceptance test SC1 fails if any copy disagrees. Add a row for every correction Nikko confirms; never delete one without his say.",
+ "corrections": [
+  {"id": "SC-2026-11-23-intervale-1331",
+   "match": {"address": "1331-1343 Intervale Ave", "town": "Bronx"},
+   "set": {"price": "7945000"},
+   "verdict": "FAIL",
+   "basis": "Seller prices per house; package total about $7,945,000 (seven houses), about $151 per BSF: FAIL at the $120 screen. The $1,135,000 figure is one house, not the package.",
+   "confirmed_by": "Nikko, 2026-11-23 (re-stated Nov 27; re-corrected in 790023d on 2026-12-10)"}
+ ]
+}

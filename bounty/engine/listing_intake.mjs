@@ -19,6 +19,8 @@ const LINE = 120, LINE_APPROVALS = 125;
 const S = await loadSnapshotNode(path.dirname(SNAP), path.basename(SNAP));
 const ADDR = JSON.parse(fs.readFileSync(ADDR_INDEX, "utf8"));
 const CLEARED = new Map((() => { try { return parsePlain(fs.readFileSync(path.join(ROOT, "inbox", "church_cleared.csv"), "utf8")).map((r) => [r.bbl, r]); } catch { return []; } })());
+const CORR = JSON.parse(fs.readFileSync(path.join(ROOT, "rules", "standing_corrections.json"), "utf8")).corrections;
+const corrFor = (rec) => CORR.find((c) => Object.entries(c.match).every(([k, v]) => String(rec[k] || "").trim().toUpperCase() === String(v).toUpperCase()));
 const rel = `MapPLUTO ${S.manifest.datasets.pluto?.publisher_release} extracted ${String(S.manifest.datasets.pluto?.extracted_utc).slice(0, 10)}`;
 
 function parseCSV(text) {
@@ -69,6 +71,8 @@ let done = 0, failed = 0;
 for (const r of rows.slice(1)) {
   if (r.every((c) => c.raw === "")) continue;
   while (r.length < header.length) r.push({ v: "", raw: "" });            // every row keeps the header's field count
+  const corr0 = corrFor(Object.fromEntries(header.map((h, i) => [h, r[i]?.v ?? ""])));
+  if (corr0) for (const [k, v] of Object.entries(corr0.set)) if (k in col) r[col[k]] = { v: String(v), raw: enc(String(v)) };   // standing correction wins over any regenerated value
   const rec = Object.fromEntries(header.map((h, i) => [h, r[i]?.v ?? ""]));
   if (!TOWN_RE.test((rec.town || "").trim())) continue;
   const set = (vals) => { for (const k of NEW) r[col[k]] = { v: String(vals[k] ?? ""), raw: enc(String(vals[k] ?? "")) }; };
@@ -82,7 +86,7 @@ for (const r of rows.slice(1)) {
   const cs = lots.map((l) => churchState(l.bbl, l.church, CLEARED)).find((c) => c.state !== "none");
   set({ bbl_resolved: res.bbls.join("+"), fittable_sf: t.fittable ?? "", bsf_governing: t.governing, price_per_bsf: psf ? psf.toFixed(2) : "",
         screen: cs && !cs.target ? "CHURCH-HELD" : cs ? `${screen} (CHURCH-CLEARED)` : screen, fit_verdict: site.result.verdict,
-        intake_note: `${res.how}; standard tier ${t.governingUnitsPlanning} u @795 / ${t.governingUnitsDUF} @680; affordable ${site.result.tiers.uap.governing} BSF; ${lots[0].wideSource}; ${rel}` });
+        intake_note: `${corr0 ? `standing correction ${corr0.id} (${corr0.confirmed_by}): ${corr0.basis}; ` : ""}${res.how}; standard tier ${t.governingUnitsPlanning} u @795 / ${t.governingUnitsDUF} @680; affordable ${site.result.tiers.uap.governing} BSF; ${lots[0].wideSource}; ${rel}` });
   done++;
   console.log(`✓ ${rec.address} ${res.bbls.join("+")} ${screen} ${psf ? "$" + psf.toFixed(2) : ""}`);
 }

@@ -196,6 +196,15 @@ def main():
         sites["sites"].append(site)
         return 1
 
+    # Standing corrections (bounty/rules/standing_corrections.json): user-confirmed values override every stored copy, every run.
+    corr = json.load(open(os.path.join(ROOT, "rules", "standing_corrections.json")))["corrections"]
+    for c in corr:
+        ck = norm(c["match"]["address"], c["match"].get("town", ""))
+        for s in sites["sites"]:
+            if norm(s["address"], s.get("muni", "")) == ck:
+                if "price" in c["set"]:
+                    s["ask"] = float(c["set"]["price"])
+                s["standing_correction"] = {"id": c["id"], "verdict": c.get("verdict"), "basis": c["basis"], "confirmed_by": c["confirmed_by"]}
     sh, has_cfg = sheet_hits()
     n_sheet = sum(add(h, "sheet") for h in sh)
     status["sheet"] = {"configured": has_cfg, "rows": len(sh), "new": n_sheet}

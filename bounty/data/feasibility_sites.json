@@ -966,7 +966,7 @@
    "muni": "Bronx",
    "state": "NY",
    "jurisdiction": "NYC",
-   "ask": 1135000.0,
+   "ask": 7945000.0,
    "status": "Listed (Redfin, 2026-11-22); via Muse, verify",
    "listing_url": "https://www.redfin.com/NY/Bronx/1331-Intervale-Ave-10459/home/44726803",
    "headline": "existing: seven 1-family houses (1989) offered as one package, MLS 1072823; PLUTO-verified 7 lots totaling 13217 sf, all R7-1, wide street; computed max ~53 units at FAR 3.44 (~64 with UAP); broker states ~45000-52000 buildable sf; ANNEX - price above $1M main band",
@@ -977,7 +977,13 @@
    "issues": [
     "Listing details come from the listing page; confirm lot, zoning and status with the broker"
    ],
-   "borough": "BX"
+   "borough": "BX",
+   "standing_correction": {
+    "id": "SC-2026-11-23-intervale-1331",
+    "verdict": "FAIL",
+    "basis": "Seller prices per house; package total about $7,945,000",
+    "confirmed_by": "Nikko, 2026-11-23"
+   }
   },
   {
    "id": "hunt-408-e-154th-st-bronx",

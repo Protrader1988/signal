@@ -65,7 +65,7 @@ print(f'Brief count reconciliation: {len(have)} brief files = {len(B)} briefs.cs
   for t in brief_test.mjs job9_test.mjs job10_test.mjs job11_test.mjs job13_test.mjs job14_test.mjs acceptance.test.mjs snapshot.test.mjs; do echo "== $t"; node bounty/envelope/$t 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|ACCEPTANCE|PASS$|FAILED" ; done
   echo "== expansion zoning rule"; node bounty/engine/expansion_coverage.mjs 2>&1 | grep -E "^(PASS|FAIL)"
   echo "== input_register.mjs (Job 16)"; node bounty/engine/input_register.mjs 2>&1 | grep -E "^(PASS|FAIL)|^REGISTER"
-  for t in letter_gate_test ledger_test finder_test watcher_test; do echo "== $t.py"; python3 bounty/envelope/$t.py 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED" | tail -12; done
+  for t in letter_gate_test ledger_test finder_test watcher_test corrections_test; do echo "== $t.py"; python3 bounty/envelope/$t.py 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED" | tail -12; done
   echo '```'
 } > $OUT
 np=$(grep -c "^PASS" $OUT); nf=$(grep -c "^FAIL" $OUT)
