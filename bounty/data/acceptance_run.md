@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-12T13:00:00Z · finished 2026-12-12T13:00:40Z · code 7f66b7b9
+Started 2026-12-12T13:00:23Z · finished 2026-12-12T13:00:54Z · code 7f66b7b
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -274,4 +274,4 @@ PASS  SC1 SC-2026-11-23-intervale-1331: 1 listings row(s), 1 site record(s) carr
 
 ## Aggregate
 
-TOTAL: 223 PASS / 0 FAIL (counted from the lines above; code 7f66b7b9, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 223 PASS / 0 FAIL (counted from the lines above; code 7f66b7b, clean committed tree for engine, envelope and rules at run start)
