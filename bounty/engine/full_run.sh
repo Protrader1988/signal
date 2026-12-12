@@ -67,4 +67,6 @@ print(f'Brief count reconciliation: {len(have)} brief files = {len(B)} briefs.cs
   for t in letter_gate_test ledger_test finder_test watcher_test; do echo "== $t.py"; python3 bounty/envelope/$t.py 2>&1 | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED" | tail -12; done
   echo '```'
 } > $OUT
+np=$(grep -c "^PASS" $OUT); nf=$(grep -c "^FAIL" $OUT); dirty=$(git diff --quiet -- bounty site/envelope && echo "clean tree" || echo "UNCOMMITTED CHANGES PRESENT")
+printf '\n## Aggregate\n\nTOTAL: %s PASS / %s FAIL (counted from the lines above; code %s, %s)\n' "$np" "$nf" "$(git rev-parse --short HEAD)" "$dirty" >> $OUT
 grep -c "^FAIL" $OUT | xargs -I{} echo "acceptance run written: $OUT ({} FAIL lines)"

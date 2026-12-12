@@ -1,7 +1,7 @@
 {
  "id": "peekskill",
  "name": "City of Peekskill, NY",
- "status": "PACK COMPLETE (5 of 5) on a DERIVED district layer; 1,108 of 6,440 parcels held for PERSON CHECK: awaiting Muse verification",
+ "status": "PACK COMPLETE (5 of 5) on a DERIVED district layer: 6,449 county features = 6,438 tax lots + 11 ROW polygons; 84 tax lots REMAINDER (named fetch items) after the Dec 10 person-check resolution; awaiting Muse verification",
  "scope_rule": "Expansion zoning rule (Nikko 2026-12-08, 6+ test)",
  "town_test": {
   "as_of_right_6_plus": true,
@@ -28,7 +28,7 @@
   "read_and_cited": {
    "R-4": "'Dwelling for four or more families' permitted, \u00a7575-25A(2) (lot held in single ownership) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). \u00a7575-25D-J: 5,000 SF land per DU; front 30 ft, side 20 ft, rear 30 ft; 35 ft; usable open space 400 SF/DU; coverage 25%; FAR 0.6; max building length 200 ft; parking 1.5 (<=1BR) / 1.75 (2BR) / 2.0 (3BR+) per DU + 0.5 guest per DU",
    "R-5": "Any R-4 principal use permitted, \u00a7575-26A(1) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). \u00a7575-26D: land per DU 4,000 SF (parcel >5 acres) / 6,000 SF (parcel <5 acres), net of 20% ROW, water, rock >200 SF and >20% slopes; front 25 ft; side 1/2 wall height (min 12 ft); rear 30 ft; 45 ft; \u00a7575-25E-J apply except FAR <=1.5",
-   "R-6": "Any R-4 principal use permitted, \u00a7575-27A(1) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). \u00a7575-27D-F: 2,000 SF land per DU; min development parcel 20,000 SF; depth 100 ft; front 25 ft or 1/3 height; side 1/2 height (min 12 ft; 25 ft + 1/4 height above 36 ft); rear 30 ft or 1/3 height; 100 ft / 10 stories; coverage 25% (+5% ZBA garages; +10% if 80% of dwellings are in <=4 stories); FAR 1.5; parking as R-4. \u00a7575-27B(1) townhouse bonus block only partly captured (see status_block)"
+   "R-6": "Any R-4 principal use permitted, \u00a7575-27A(1) (bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md). \u00a7575-27D-F: 2,000 SF land per DU; min development parcel 20,000 SF; depth 100 ft; front 25 ft or 1/3 height; side 1/2 height (min 12 ft; 25 ft + 1/4 height above 36 ft); rear 30 ft or 1/3 height; 100 ft / 10 stories; coverage 25% (+5% ZBA garages; +10% if 80% of dwellings are in <=4 stories); FAR 1.5; parking as R-4. \u00a7575-27B(1)(h) townhouse bonus read in full: SPECIAL PERMIT, excluded from the as-of-right envelope (see scoring_rules)"
   },
   "read_and_excluded": {
    "R-1A": "One-family only; apartments prohibited; senior housing only by Common Council special permit (\u00a7575-22A, B(6))",
@@ -46,9 +46,9 @@
    "M-2": "'No new residences' (purpose); no dwelling use in \u00a7575-39A/B",
    "M-2A": "No dwelling use in \u00a7575-40A/B",
    "M-2B": "Residential only inside a Diversified Use Development by Common Council special permit (\u00a7575-40.1B(5))",
-   "M-3": "'No new residences'; one security-manager unit by special permit only (\u00a7575-41). \u00a7575-41A opening lines partly captured, not affecting the exclusion",
+   "M-3": "'No new residences'; one security-manager unit by special permit only (\u00a7575-41). \u00a7575-41A opening read in full (bounty/inbox/peekskill-partial-captures-2026-12-10)",
    "PCD": "Floating district: office and research; no dwelling use (\u00a7575-42)",
-   "WF-1": "Residential prohibited; 'The residential use of marinas is strictly prohibited' (\u00a7575-43D(4)(a)[2]). \u00a7575-43D(1) list partly captured, not affecting the exclusion",
+   "WF-1": "Residential prohibited; 'The residential use of marinas is strictly prohibited' (\u00a7575-43D(4)(a)[2]). \u00a7575-43D(1) read in full: only as-of-right use is municipal parks; D(2) uses are special permit (bounty/inbox/peekskill-partial-captures-2026-12-10)",
    "WF-2": "Dwelling units only by Common Council special permit (\u00a7575-43E(2)(b)[1]); no FAR or land-per-DU standard printed in \u00a7575-43E(3), recorded as absent",
    "WF-3": "All WF-2 uses and special permits (\u00a7575-43E.1)",
    "WF-PRD": "One-family per R-1B as-of-right; apartments only by Common Council special permit (\u00a7575-43F(2)[1])"
@@ -85,7 +85,13 @@
    "23.14-1-3 (L.L. 4-2018): absorbed into 23.14-1-4.1 (1004 Division St N) per the same memo; carries C-4"
   ],
   "named_gap": "Pre-1998 waterfront delineation: WF subarea boundaries rest on Schedule C annexed to the ordinance of Nov 13, 1990, which has no online adoption instrument (DOS database starts 1998). WF-1/WF-2/WF-PRD parcels are depicted per the 2009 sheet and carry this note",
-  "not_used": "County Generalized Zoning (Layer 10 / DataHub 207) and the City's 2023 / 11x17 prints of that compilation: reference only"
+  "not_used": "County Generalized Zoning (Layer 10 / DataHub 207) and the City's 2023 / 11x17 prints of that compilation: reference only",
+  "resolution_2026_12_10": {
+   "source": "bounty/inbox/person-check-resolution-2026-12-10 (b4b0b3b), folded with basis labels unchanged",
+   "counts": "6,438 tax lots: 5,331 DERIVED + 692 EVIDENCE (county depiction agrees with one of the sheet's two reads; shared lineage, agreement of depictions) + 312 COUNTY DEPICTION + 19 INFERENCE (contiguity, 98.29% leave-one-out) + 84 REMAINDER (83 three-way conflicts + 1 margin parcel; named fetch items)",
+   "proposal_83_declined": "Not adopted as 'ADOPTED-MAP READ, chain-corroborated'. The complete chain proves no filed law rezoned these lots, but it does not choose between the sheet's two close-colour candidates, and the county depiction matches neither. The legally stronger record is the sheet, but the sheet read itself is the unresolved part. They stay named fetch items.",
+   "standing_rule_flag": "COUNTY DEPICTION / EVIDENCE rows rest on the county Zoning_ecode service; the pack's standing rule keeps county generalized zoning reference-only. Labels kept; whether these rows are letter-grade is Nikko's call"
+  }
  },
  "programs": "bounty/rules/expansion/westchester_programs.json",
  "flood_parcel": {

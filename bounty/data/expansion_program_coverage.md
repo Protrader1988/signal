@@ -30,7 +30,7 @@ Hub: https://homes.westchestercountyny.gov/developers/overview (BLOCKED: the hub
 
 ## New Jersey (state layer for North NJ towns)
 
-Hub: https://business.nj.gov/housingprograms (FAILED: the hub returned a client error on every fetch attempt (2026-12-08). The 18 rows below are built from the agencies' own pages (NJHMFA, NJEDA, DCA) and business.nj.gov's NJEDA program listing. Reconciling these rows one-for-one against the hub's 18 items is an open item, not assumed done.). Inventory date 2026-12-10. 27 programs: 2 PRICED, 11 STRUCTURE-ONLY, 14 FLAGGED, 0 MISSING.
+Hub: https://business.nj.gov/housingprograms (FAILED: the hub returned a client error on every fetch attempt (2026-12-08). The 27 rows below are built from the agencies' own pages (NJHMFA, NJEDA, DCA) and business.nj.gov's NJEDA program listing. Reconciling these rows one-for-one against the hub's 18 items is an open item, not assumed done.). Inventory date 2026-12-10. 27 programs: 2 PRICED, 11 STRUCTURE-ONLY, 14 FLAGGED, 0 MISSING.
 
 | Program | Agency | Status | Key terms | Sponsor gates | Not published | Source | Read | Reason |
 |---|---|---|---|---|---|---|---|---|

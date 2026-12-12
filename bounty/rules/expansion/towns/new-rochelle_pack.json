@@ -7,20 +7,20 @@
   "MISSING": [
    "Ch. 133 affordable housing fee-in-lieu schedule (needed only for a fee-in-lieu exit)",
    "Ord. No. 2024-193 map exhibit (Lincoln Ave / Brook St): 106 parcels held",
-   "CR-1 appears on the 2020 map (one parcel) but not in the §331-5 list: status to be read"
+   "CR-1 appears on the 2020 map (one parcel) but not in the \u00a7331-5 list: status to be read"
   ],
-  "currency": "Ch. 331 on eCode360 NE0964, Supplement 5, Sep 2026 (Ord. 2026-89 in Art. II); post-currency: Resolutions 2026-157 (§331-119) and 2026-158 (§§331-123, 331-124), both procedural, saved in laws/",
-  "closed_2026_12_10": "Use lists for Arts. VI, VII, VIII, X, XI and §331-152 read on eCode360 in the built-in browser (claude-reads file); §331-152 2021 amendment (Ord. No. 2021-58) confirmed codified; Vanguard B list complete"
+  "currency": "Ch. 331 on eCode360 NE0964, Supplement 5, Sep 2026 (Ord. 2026-89 in Art. II); post-currency: Resolutions 2026-157 (\u00a7331-119) and 2026-158 (\u00a7\u00a7331-123, 331-124), both procedural, saved in laws/",
+  "closed_2026_12_10": "Use lists for Arts. VI, VII, VIII, X, XI and \u00a7331-152 read on eCode360 in the built-in browser (claude-reads file); \u00a7331-152 2021 amendment (Ord. No. 2021-58) confirmed codified; Vanguard B list complete"
  },
  "read_so_far": {
-  "district_list": "§331-5 (Art. III): 17 residence, 11 mixed-use, 9 commercial/industrial, 9 overlay, 4 floating (bounty/inbox/new-rochelle-fetch-pack-2026-12-08/331-5-district-list-article-III.md)",
+  "district_list": "\u00a7331-5 (Art. III): 17 residence, 11 mixed-use, 9 commercial/industrial, 9 overlay, 4 floating (bounty/inbox/new-rochelle-fetch-pack-2026-12-08/331-5-district-list-article-III.md)",
   "dimensional": "331 Attachments 1-3 (residence / mixed-use / nonresidence schedules) are in the pack and readable (e.g. RMF-0.4 note 9: not more than four dwelling units per lot; DMU FAR 4 / 20 stories / 240 ft; DMUR FAR 5.5 / 24 stories / 280 ft; DB FAR 2.0 / 6 stories / 70 ft; MUFE FAR 3.0 / 12 stories / 250 ft; LI-H FAR 7.0 / 24 stories / 280 ft)",
   "special": "DOZ (Art. XXII, DO-1..DO-8, City PDF last revised Jul 21, 2026), PUD-AH and PWDE-5 floating zones, SC / Fifth Avenue / Vanguard overlays read; Cultural District Extension, SFSC, Cabaret, Water View overlays, cluster and INST read-and-excluded; NB-TOD floating district and the Downtown Density Bonus repealed 2015",
-  "parking": "§331-126: multifamily 1.25 per DU + 0.25 per bedroom (CPA1 1.0 per DU); Central Parking Area reductions capped 50% (DO-1/DO-2) / 30% (DO-3..DO-6)",
-  "inclusionary": "§331-152 (as reconstructed): 3+ new units; rental >2 units 10% of rental floor area at <=80% AMI; for-sale >10 units 10% at <=100% AMI; bonus floor area 150% of affordable floor area; DOZ 10% of residential SF at 80% AMI"
+  "parking": "\u00a7331-126: multifamily 1.25 per DU + 0.25 per bedroom (CPA1 1.0 per DU); Central Parking Area reductions capped 50% (DO-1/DO-2) / 30% (DO-3..DO-6)",
+  "inclusionary": "\u00a7331-152 (as reconstructed): 3+ new units; rental >2 units 10% of rental floor area at <=80% AMI; for-sale >10 units 10% at <=100% AMI; bonus floor area 150% of affordable floor area; DOZ 10% of residential SF at 80% AMI"
  },
  "parcel_source": {
-  "basis": "DERIVED (Nikko decision 2026-12-09): per-parcel district layer derived from the adopted map PDF (DocumentCenter View/55, 'Adopted 05/19/2005', creation date 8/25/2020). The PDF remains the official record; §331-7: the official map is kept by the Building Official and amended by ordinance",
+  "basis": "DERIVED (Nikko decision 2026-12-09): per-parcel district layer derived from the adopted map PDF (DocumentCenter View/55, 'Adopted 05/19/2005', creation date 8/25/2020). The PDF remains the official record; \u00a7331-7: the official map is kept by the Building Official and amended by ordinance",
   "layer": "bounty/snapshot/new-rochelle/parcels_derived.csv (15,944 parcels of Westchester County Layer 400)",
   "method": [
    "Zoning boundaries = the map's red 0.96-pt strokes, polygonized into 1,233 faces; each face takes the base-district label printed inside it (Arial-Bold, map colour 23782); overlay labels (DO-x, CPA, CAB, AIR RIGHTS, SFSC, SC, WV, FA) ignored for the base district",
@@ -30,12 +30,24 @@
   ],
   "result": "14,177 parcels DERIVED (88.9%); 1,767 PERSON CHECK: split by a printed district line (genuine split lots, e.g. Gail Dr rear lots on the R1-10 / ROS line, derive/check-gail-dr-split-lots.png), no labeled face (rights-of-way, water edges, unlabeled pockets), faces carrying two base labels, the single CR-1 parcel, and the 106 Lincoln Ave / Brook St parcels",
   "patches": {
-   "Vanguard Overlay": "Ord. No. 2024-165 (10-15-2024), expanded by Ord. No. 2025-135 (7-15-2025; exhibit in bounty/inbox/new-rochelle-map-hunt-2026-12-09/). The overlay allows only the underlying DB/DMU/DMUR/MUFE uses plus seven non-residential uses (§331-85.5B), so it changes no multifamily eligibility; its footprint is not digitized yet (exhibit is an image) and is carried as a flag to add",
-   "DO-8 / Lincoln Ave": "Ord. No. 2024-191 (DOZ map, 12-10-2024) and Ord. No. 2024-193 (§331-7 map amendment for Lincoln Avenue and Brook Street, 12-10-2024). The 2024-193 exhibit is not in hand, so every Lincoln Ave / Brook St parcel (106) is PERSON CHECK until it is read. FETCH item: the Dec 2024 Council packet exhibit for Ord. 2024-193",
+   "Vanguard Overlay": "Ord. No. 2024-165 (10-15-2024), expanded by Ord. No. 2025-135 (7-15-2025; exhibit in bounty/inbox/new-rochelle-map-hunt-2026-12-09/). The overlay allows only the underlying DB/DMU/DMUR/MUFE uses plus seven non-residential uses (\u00a7331-85.5B), so it changes no multifamily eligibility; its footprint is not digitized yet (exhibit is an image) and is carried as a flag to add",
+   "DO-8 / Lincoln Ave": "Ord. No. 2024-191 (DOZ map, 12-10-2024) and Ord. No. 2024-193 (\u00a7331-7 map amendment for Lincoln Avenue and Brook Street, 12-10-2024). The 2024-193 exhibit is not in hand, so every Lincoln Ave / Brook St parcel (106) is PERSON CHECK until it is read. FETCH item: the Dec 2024 Council packet exhibit for Ord. 2024-193",
    "watch": "City 2026 DOZ map proposal (not law)"
   },
   "accuracy_statement": "Derived, not official. A parcel marked DERIVED sits wholly (>=95%) inside one labeled face of the adopted map after a 10 ft inset; every other parcel is withheld for a person check against the PDF",
-  "parcels": "Westchester County Layer 400 'New Rochelle Parcels' (April 2025)"
+  "parcels": "Westchester County Layer 400 'New Rochelle Parcels' (April 2025)",
+  "city_depiction_source": {
+   "source": "City of New Rochelle 'cnr' ArcGIS service hosted by the City's GIS vendor LiRo: newrochellegis.liro.com/arcgis/rest/services/cnr/MapServer (layer 3 Zoning polygons; layer 6 Parcels with ZONE_CODE)",
+   "class": "CITY DEPICTION (about 2020 vintage). The \u00a7331-7 paper map remains the legal record",
+   "correction": "Corrects the pack's earlier position that the City publishes no digital zoning layer: the service exists; the City site stopped linking it in the .com to .gov migration (Muse wave 4, 2026-12-10)",
+   "limits": "Does not carry DO-8 (Ord. 2024-191), the Vanguard expansion (Ord. 2025-135) or the Ord. 2024-193 NB lots (still R2-7.0): codified values govern on all three. Carries CR-1 exactly",
+   "agreement": "98.53% raw / 99.58% scheme-adjusted with the derived layer (Muse wave 4)"
+  },
+  "resolution_2026_12_10": {
+   "source": "bounty/inbox/person-check-resolution-2026-12-10 (b4b0b3b), labels unchanged",
+   "counts_wave2": "1,767 queued = 1,266 EVIDENCE + 139 COUNTY DEPICTION + 72 INFERENCE (99.74% leave-one-out) + 290 REMAINDER",
+   "wave4": "Muse reports wave 4 cuts the 290 to 42 (24 absent from the city layer, 18 third-value disputes); its CSV is not yet in the repo, so the layer prints 290 REMAINDER until it lands"
+  }
  },
  "acceptance": {
   "a_code_source": "MET (eCode360 NE0964, Supp 5 Sep 2026)",
@@ -47,55 +59,55 @@
  },
  "district_ledger": {
   "read_and_cited": {
-   "RMF-0.5": "§331-39A(3) 'Multifamily dwellings.' (bounty/inbox/new-rochelle-fetch-pack-2026-12-08/claude-reads/ch331-use-lists-2026-12-10.md); 331 Attachment 1 (Residence schedule): FAR 0.50, 3 stories / 35 ft, coverage 30% / 60% impervious, lot 7,000 SF, 3,500 SF per unit (as printed 'same as above'), floor area 400 + 200 per bedroom",
-   "RMF-0.7": "§331-40A(3); 331 Attachment 1 (Residence schedule): FAR 0.70, 3 stories / 40 ft, coverage 35% / 60%, lot 7,000 SF",
-   "RMF-1.0": "§331-41A(3); 331 Attachment 1 (Residence schedule): FAR 1.0, 70 ft, coverage 35% / 65%, lot 7,000 SF",
-   "RMF-1.3": "§331-42A(3); 331 Attachment 1 (Residence schedule): FAR 1.3, 70 ft, coverage 40% / 65% (notes 6-8), lot 7,000 SF",
-   "RMF-2.0": "§331-43A(3); 331 Attachment 1 (Residence schedule): FAR 2.0, 140 ft, coverage 50% / 65%, lot 40,000 SF",
-   "RMF-SC-4.0": "§331-44A(3) (and A(4) subsidized senior housing); 331 Attachment 1 (Residence schedule): FAR 4.0, 120 ft, coverage 50% / 80%, lot 20,000 SF, 250 SF per unit",
-   "DMU": "§331-47A(2) 'Multifamily apartment buildings.' and A(3) mixed use with dwellings on the second floor and above (bounty/inbox/new-rochelle-fetch-pack-2026-12-08/claude-reads/ch331-use-lists-2026-12-10.md); 331 Attachment 2 (Mixed-Use schedule, Supp 61 Mar 2025) and §331-62B: FAR 4.0, 20 stories / 240 ft (390 ft only on >75,000 SF LDA parcels), coverage 100%, building length 300 ft; FAR/height bonus only by City Council (DDB, note 13)",
-   "DMUR": "§331-48A(1) 'Multifamily dwellings.'; 331 Attachment 2 (Mixed-Use schedule, Supp 61 Mar 2025): FAR 5.5, 24 stories / 280 ft (39 stories / 390 ft on Block 416, note 9), coverage 100%",
-   "NB-H": "§331-54.2A(11)-(12) mixed use with multifamily above commercial; 'Multifamily Dwelling, including Senior Citizen Housing'; §331-73.2A: 7 stories / 75 ft, FAR 4.0, coverage 70% / 90%, front 5 ft, 20 ft side / 30 ft rear to residential parcels",
-   "North Avenue Zone (NA)": "§331-54.1A(1) dwelling units on the second floor and above only; 331 Attachment 3 (Nonresidence schedule, Supp 61 Mar 2025): FAR 2.0, 3 stories / 40 ft, coverage 70% / 90%, rear 30 ft",
-   "NB": "§331-56A(13) dwelling units on the second floor and above only; 331 Attachment 3 (Nonresidence schedule, Supp 61 Mar 2025): FAR 0.5, 2 stories / 30 ft, coverage 50% / 95%",
-   "NB-2.0": "§331-56.1A(13) dwelling units on the second floor and above only; 331 Attachment 3 (Nonresidence schedule, Supp 61 Mar 2025): FAR 2.0, 3 stories / 40 ft, coverage 100%",
-   "DB": "§331-57A(2) dwelling units on the second floor and above only; 331 Attachment 3 (Nonresidence schedule, Supp 61 Mar 2025): FAR 2.0, 6 stories / 70 ft (City Council DDB bonus, note 2), coverage 90% / 100%"
+   "RMF-0.5": "\u00a7331-39A(3) 'Multifamily dwellings.' (bounty/inbox/new-rochelle-fetch-pack-2026-12-08/claude-reads/ch331-use-lists-2026-12-10.md); 331 Attachment 1 (Residence schedule): FAR 0.50, 3 stories / 35 ft, coverage 30% / 60% impervious, lot 7,000 SF, 3,500 SF per unit (as printed 'same as above'), floor area 400 + 200 per bedroom",
+   "RMF-0.7": "\u00a7331-40A(3); 331 Attachment 1 (Residence schedule): FAR 0.70, 3 stories / 40 ft, coverage 35% / 60%, lot 7,000 SF",
+   "RMF-1.0": "\u00a7331-41A(3); 331 Attachment 1 (Residence schedule): FAR 1.0, 70 ft, coverage 35% / 65%, lot 7,000 SF",
+   "RMF-1.3": "\u00a7331-42A(3); 331 Attachment 1 (Residence schedule): FAR 1.3, 70 ft, coverage 40% / 65% (notes 6-8), lot 7,000 SF",
+   "RMF-2.0": "\u00a7331-43A(3); 331 Attachment 1 (Residence schedule): FAR 2.0, 140 ft, coverage 50% / 65%, lot 40,000 SF",
+   "RMF-SC-4.0": "\u00a7331-44A(3) (and A(4) subsidized senior housing); 331 Attachment 1 (Residence schedule): FAR 4.0, 120 ft, coverage 50% / 80%, lot 20,000 SF, 250 SF per unit",
+   "DMU": "\u00a7331-47A(2) 'Multifamily apartment buildings.' and A(3) mixed use with dwellings on the second floor and above (bounty/inbox/new-rochelle-fetch-pack-2026-12-08/claude-reads/ch331-use-lists-2026-12-10.md); 331 Attachment 2 (Mixed-Use schedule, Supp 61 Mar 2025) and \u00a7331-62B: FAR 4.0, 20 stories / 240 ft (390 ft only on >75,000 SF LDA parcels), coverage 100%, building length 300 ft; FAR/height bonus only by City Council (DDB, note 13)",
+   "DMUR": "\u00a7331-48A(1) 'Multifamily dwellings.'; 331 Attachment 2 (Mixed-Use schedule, Supp 61 Mar 2025): FAR 5.5, 24 stories / 280 ft (39 stories / 390 ft on Block 416, note 9), coverage 100%",
+   "NB-H": "\u00a7331-54.2A(11)-(12) mixed use with multifamily above commercial; 'Multifamily Dwelling, including Senior Citizen Housing'; \u00a7331-73.2A: 7 stories / 75 ft, FAR 4.0, coverage 70% / 90%, front 5 ft, 20 ft side / 30 ft rear to residential parcels",
+   "North Avenue Zone (NA)": "\u00a7331-54.1A(1) dwelling units on the second floor and above only; 331 Attachment 3 (Nonresidence schedule, Supp 61 Mar 2025): FAR 2.0, 3 stories / 40 ft, coverage 70% / 90%, rear 30 ft",
+   "NB": "\u00a7331-56A(13) dwelling units on the second floor and above only; 331 Attachment 3 (Nonresidence schedule, Supp 61 Mar 2025): FAR 0.5, 2 stories / 30 ft, coverage 50% / 95%",
+   "NB-2.0": "\u00a7331-56.1A(13) dwelling units on the second floor and above only; 331 Attachment 3 (Nonresidence schedule, Supp 61 Mar 2025): FAR 2.0, 3 stories / 40 ft, coverage 100%",
+   "DB": "\u00a7331-57A(2) dwelling units on the second floor and above only; 331 Attachment 3 (Nonresidence schedule, Supp 61 Mar 2025): FAR 2.0, 6 stories / 70 ft (City Council DDB bonus, note 2), coverage 90% / 100%"
   },
   "read_and_excluded": {
-   "R1-20": "§331-30A(1) one-family only",
-   "R1-15": "§331-30.1A(1) one-family only",
-   "R1-10A": "§331-30.2A(1) one-family only",
-   "R1-10": "§331-31A(1) one-family only",
-   "R1-HIST": "§331-32A(1) one-family only",
-   "R1-WF-10": "§331-33A(1) one-family; multifamily only by special permit, §331-33C(1)",
-   "R1-CH": "§331-34A(1) one-family and attached units (§331-45G: buildings of up to four attached units)",
-   "R1-7.5": "§331-35A(1) one-family only",
-   "R2-7.0": "§331-36A one- and two-family",
-   "R-URTH": "§331-37A(1) one-family and attached units (townhouse)",
-   "RMF-0.4": "§331-38A(3) 'Multifamily dwellings, not to exceed four dwelling units per lot': fails the 6+ test",
-   "H": "§331-46A(5) multifamily only 'as permitted and regulated in the RMF-0.4 Residence District' (four units per lot); hospital-housing conversion by special permit (C(7))",
-   "ROS": "§331-49: no dwelling use (caretaker dwellings at cemeteries by special permit only)",
-   "WR": "§331-50C(2): multifamily only by City Council special permit (0.25 FAR, 10 DU/acre)",
-   "PWD-3": "§331-51C(2): residential only by City Council special permit (15 DU/acre)",
-   "PWD-5": "§331-52C(2): residential only by City Council special permit (30 DU/acre)",
-   "PWD-8": "§331-53C(2): residential only by City Council special permit (22 DU/acre)",
-   "MUFE": "§331-54: no dwelling use in A, B or C",
-   "C-1M": "§331-55: no dwelling use",
-   "LSR": "§331-58: no dwelling use",
-   "LSR-1": "§331-58.1: no dwelling use",
-   "LI": "§331-59: no dwelling use (see Fifth Avenue Overlay)",
-   "LI-H": "§331-59.1: no dwelling use",
-   "I": "§331-60: no dwelling use"
+   "R1-20": "\u00a7331-30A(1) one-family only",
+   "R1-15": "\u00a7331-30.1A(1) one-family only",
+   "R1-10A": "\u00a7331-30.2A(1) one-family only",
+   "R1-10": "\u00a7331-31A(1) one-family only",
+   "R1-HIST": "\u00a7331-32A(1) one-family only",
+   "R1-WF-10": "\u00a7331-33A(1) one-family; multifamily only by special permit, \u00a7331-33C(1)",
+   "R1-CH": "\u00a7331-34A(1) one-family and attached units (\u00a7331-45G: buildings of up to four attached units)",
+   "R1-7.5": "\u00a7331-35A(1) one-family only",
+   "R2-7.0": "\u00a7331-36A one- and two-family",
+   "R-URTH": "\u00a7331-37A(1) one-family and attached units (townhouse)",
+   "RMF-0.4": "\u00a7331-38A(3) 'Multifamily dwellings, not to exceed four dwelling units per lot': fails the 6+ test",
+   "H": "\u00a7331-46A(5) multifamily only 'as permitted and regulated in the RMF-0.4 Residence District' (four units per lot); hospital-housing conversion by special permit (C(7))",
+   "ROS": "\u00a7331-49: no dwelling use (caretaker dwellings at cemeteries by special permit only)",
+   "WR": "\u00a7331-50C(2): multifamily only by City Council special permit (0.25 FAR, 10 DU/acre)",
+   "PWD-3": "\u00a7331-51C(2): residential only by City Council special permit (15 DU/acre)",
+   "PWD-5": "\u00a7331-52C(2): residential only by City Council special permit (30 DU/acre)",
+   "PWD-8": "\u00a7331-53C(2): residential only by City Council special permit (22 DU/acre)",
+   "MUFE": "\u00a7331-54: no dwelling use in A, B or C",
+   "C-1M": "\u00a7331-55: no dwelling use",
+   "LSR": "\u00a7331-58: no dwelling use",
+   "LSR-1": "\u00a7331-58.1: no dwelling use",
+   "LI": "\u00a7331-59: no dwelling use (see Fifth Avenue Overlay)",
+   "LI-H": "\u00a7331-59.1: no dwelling use",
+   "I": "\u00a7331-60: no dwelling use"
   },
-  "count": "37 of 37 base districts (§331-5: 17 residence, 11 mixed-use, 9 commercial/industrial): 13 cited, 24 excluded, 0 unread",
+  "count": "37 of 37 base districts (\u00a7331-5: 17 residence, 11 mixed-use, 9 commercial/industrial): 13 cited, 24 excluded, 0 unread",
   "overlays_and_floating": {
-   "Fifth Avenue Overlay (over LI)": "§331-85.1C(7)-(8): multifamily apartment buildings and upper-floor dwellings by right on lots fronting Fifth Avenue; H(1): 35 ft / 3 stories, FAR 1.0, coverage 35%, 400 SF + 200 SF/bedroom per DU",
-   "Vanguard Overlay": "§331-85.5B: underlying DB, DMU, DMUR, MUFE uses plus seven listed non-residential uses (complete list read)",
+   "Fifth Avenue Overlay (over LI)": "\u00a7331-85.1C(7)-(8): multifamily apartment buildings and upper-floor dwellings by right on lots fronting Fifth Avenue; H(1): 35 ft / 3 stories, FAR 1.0, coverage 35%, 400 SF + 200 SF/bedroom per DU",
+   "Vanguard Overlay": "\u00a7331-85.5B: underlying DB, DMU, DMUR, MUFE uses plus seven listed non-residential uses (complete list read)",
    "Downtown Overlay Zone (Art. XXII, DO-1 to DO-8)": "opt-in overlay over downtown districts (City PDF, last revised Jul 21, 2026, in the pack)",
    "PUD-AH / PWDE-5 / SFCH / INST": "floating zones fixed only by City Council map amendment or Planning Board procedure: discretionary",
    "SC / SFSC / Cabaret / Water View / Cultural District Extension / CPA": "read; none creates an as-of-right multifamily right",
-   "WDB-F": "named in §331-28D(5) but not in §331-5; no use section found in Art. X: carried as named, not mapped"
+   "WDB-F": "named in \u00a7331-28D(5) but not in \u00a7331-5; no use section found in Art. X: carried as named, not mapped"
   }
  },
- "inclusionary": "§331-152 as codified (eCode360, includes Ord. No. 2021-58 of 4-20-2021), read 2026-12-10: Residential Development = 3+ new units; rental (more than two units): 10% set-aside at 70% AMI, met by credits (80% AMI 0.5, 70% 1, 60% 1.5, 50% 2, 40% 2.5); covenant term set by the Commissioner, not less than 30 years; fee-in-lieu per the Ch. 133 fee schedule (amount not read: MISSING); for-sale: median-income (<=100% AMI) floor area >=10% of market-rate purchase floor area; bonus floor area 150% of the affordable floor area"
+ "inclusionary": "\u00a7331-152 as codified (eCode360, includes Ord. No. 2021-58 of 4-20-2021), read 2026-12-10: Residential Development = 3+ new units; rental (more than two units): 10% set-aside at 70% AMI, met by credits (80% AMI 0.5, 70% 1, 60% 1.5, 50% 2, 40% 2.5); covenant term set by the Commissioner, not less than 30 years; fee-in-lieu per the Ch. 133 fee schedule (amount not read: MISSING); for-sale: median-income (<=100% AMI) floor area >=10% of market-rate purchase floor area; bonus floor area 150% of the affordable floor area"
 }
