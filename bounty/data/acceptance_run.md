@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-12T17:45:01Z · finished 2026-12-12T17:45:41Z · code 3e70794
+Started 2026-12-12T17:50:02Z · finished 2026-12-12T17:50:53Z · code 5bc0e9c5
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 17:45 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 17:50 UTC
 
 ```
 == brief_test.mjs
@@ -270,8 +270,17 @@ PASS  288 Walton development construction-loan recording flagged  — 261 Grand 
 JOB 4 REPLAY PASS
 == corrections_test.py
 PASS  SC1 SC-2026-11-23-intervale-1331: 1 listings row(s), 1 site record(s) carry the correction
+== lowdensity_test.py
+PASS  LD1 3914 Laconia Ave R5D: standard 23 (want 23), QRS none (want none); n/a (R5D)
+PASS  LD2 4231 Byron Ave R5: standard 23 (want 23), QRS 31 (want 31); conditional (GTZ and frontage unverified)
+PASS  LD3 845 E 219th St R5: standard 14 (want 14), QRS 19 (want 19); conditional (GTZ and frontage unverified)
+PASS  LD4 X01497503 (R4A): filed FAR 1.48 vs cap 1.5: within cap; printed as claimed, not verified
+PASS  LD4 X01446133 (R5): filed FAR 1.92 vs cap 2: within cap; printed as claimed, not verified
+PASS  LD4 X01493821 (R5): filed FAR 1.86 vs cap 2: within cap; printed as claimed, not verified
+PASS  LD5 no R5D row carries a QRS uplift (0 found)
+PASS  LD6 no assembly-flagged row is letter-ready; 13726 rows print 'assembly-flagged — zoning lot not assembled'
 ```
 
 ## Aggregate
 
-TOTAL: 223 PASS / 0 FAIL (counted from the lines above; code 3e70794, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 231 PASS / 0 FAIL (counted from the lines above; code 5bc0e9c5, clean committed tree for engine, envelope and rules at run start)
