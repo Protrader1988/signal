@@ -422,6 +422,27 @@ def ds_hud_qct_dda(m):
           rows=len(rows), qct_tracts=len(qct), dda_zctas=len({a["ZCTA5"] for a in attrs}), **e)
     print(f"hud_qct_dda: {len(qct)} Bronx QCTs, {len({a['ZCTA5'] for a in attrs})} DDA ZCTAs in the Bronx extent, {sum(1 for r in rows if r['qct']=='Y')} QCT lots, {sum(1 for r in rows if r['dda']=='Y')} DDA lots")
 
+def ds_gtz(m):
+    """DCP Greater Transit Zone (City of Yes, ZR §12-10): NYC Open Data vhqf-adkz. Used only for the QRS GTZ prong; never the parking transit zone."""
+    md = soda_meta("vhqf-adkz")
+    gj = None
+    for url in (f"{SODA}/resource/vhqf-adkz.geojson?$limit=50000", f"{SODA}/api/geospatial/vhqf-adkz?method=export&format=GeoJSON"):
+        try:
+            gj = get(url); break
+        except Exception as e:
+            print(f"gtz: {url} failed: {e}")
+    if not gj: raise RuntimeError("gtz: no GeoJSON export available")
+    items = []
+    for f in gj.get("features", []):
+        g = f.get("geometry") or {}
+        polys = [g["coordinates"]] if g.get("type") == "Polygon" else g.get("coordinates", []) if g.get("type") == "MultiPolygon" else []
+        for p in polys:
+            items.append({"properties": {k: v for k, v in (f.get("properties") or {}).items() if not str(k).startswith(":")}, "rings": p})
+    e = write_json_gz("gtz.json.gz", items)
+    entry(m, "gtz", dataset=md["name"], publisher=md["publisher"] or "NYC Department of City Planning", source=f"{SODA}/resource/vhqf-adkz",
+          publisher_release=f"updated {md['rows_updated']}", rows=len(items), **e)
+    print(f"gtz: {len(items)} polygons")
+
 def ds_dcp_layers(m):
     """DCP layers the engine needs offline: zoning districts, special districts, E-designations, street centerline widths."""
     out = {}
@@ -521,6 +542,10 @@ def ds_context(m):
     st, sg, sp = index("dcm_streets", "paths")
     ft, fg, fp = index("fema_zones", "rings")
     pt, pg, pp = index("fema_panels", "rings")
+    try:
+        gt, gg, _ = index("gtz", "rings")
+    except Exception:
+        gt = None
     edes = {}
     for r in read_csv_gz("e_designations.csv.gz"): edes.setdefault(r["BBL"], []).append(r["ENUMBER"])
 
@@ -561,6 +586,8 @@ def ds_context(m):
             pan = [pp[i] for i in pt.query(ip) if pg[i].contains(ip)]
             row["firm_panel"] = pan[0].get("FIRM_PAN") if pan else ""
             row["firm_panel_effective"] = pan[0].get("EFF_DATE") if pan else ""
+            # Greater Transit Zone (DCP, vhqf-adkz): Y if the lot touches the zone, blank if the layer is absent
+            row["gtz"] = ("Y" if any(gg[i].intersects(g) for i in gt.query(g)) else "N") if gt is not None else ""
         row["mih"] = ", ".join(f"Option {k}" for k in (1, 2, 3, 4)
                                if str(r.get(f"MIHOption{k}") or "").strip().lower() not in ("", "none", "null", "0", "n", "0.0"))
         row["transit_zone"] = r.get("TrnstZone") or ""
@@ -572,7 +599,7 @@ def ds_context(m):
         out.append(row)
     fields = ["bbl", "address", "has_geometry", "gis_area_sf", "portions", "front_street", "front_width_ft", "cross_street", "cross_width_ft",
               "mih", "transit_zone", "special_district", "e_designation", "flood_zone", "flood_sfha_on_lot", "firm_panel",
-              "firm_panel_effective", "pfirm15", "church"]
+              "firm_panel_effective", "pfirm15", "church", "gtz"]
     e = write_csv_gz("lot_context.csv.gz", out, fields)
     inputs = {k: m["datasets"].get(k, {}).get("publisher_release") for k in ("pluto", "zoning_districts", "dcm_streets", "fema_zones", "fema_panels", "e_designations")}
     entry(m, "context", dataset="Per-lot context (derived): split portions, street widths, MIH, transit zone, flood zone/panel, (E), church flag",
@@ -584,7 +611,7 @@ def ds_context(m):
 
 
 DATASETS = {"pluto": ds_pluto, "ztld": ds_ztld, "dcp_layers": ds_dcp_layers, "fema": ds_fema, "dof": ds_dof, "dob": ds_dob,
-            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "hud_qct_dda": ds_hud_qct_dda, "context": ds_context}
+            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "hud_qct_dda": ds_hud_qct_dda, "gtz": ds_gtz, "context": ds_context}
 
 def pluto_release_changed(m):
     try:

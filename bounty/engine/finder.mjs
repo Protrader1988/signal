@@ -237,7 +237,8 @@ const ldRows = [];
 {
   const ldDist = (p) => [p.ZoneDist1, p.ZoneDist2].filter(Boolean).map((d) => residentialDistrict(d).district).find((d) => d in LD);
   // ZR §12-10 qualifying residential site (R1-R5): lot area >= 5,000 SF; within the Greater Transit Zone (DCP GTZ dataset, NOT the parking transit zone); frontage prong. Only the lot-area prong is machine-read here.
-  const qrsNote = (d, la) => d === "R5D" ? "R5D: no QRS uplift" : la < 5000 ? `QRS tier unavailable: zoning lot ${Math.round(la)} SF is under the §12-10 5,000 SF minimum` : `QRS tier ${LD[d][1].toFixed(2)} CONDITIONAL (§12-10): lot area prong met; Greater Transit Zone membership and frontage prong unverified, not automatic`;
+  const gtzOf = (lots) => { const v = lots.map((x) => (S.context.get(x.b) || {}).gtz || ""); return v.includes("Y") ? "Y" : v.every((x) => x === "N") ? "N" : ""; };   // DCP GTZ (vhqf-adkz) via lot_context; never the parking transit zone
+  const qrsNote = (d, la, gz) => d === "R5D" ? "R5D: no QRS uplift" : la < 5000 ? `QRS tier unavailable: zoning lot ${Math.round(la)} SF is under the §12-10 5,000 SF minimum` : gz === "N" ? "QRS tier unavailable: outside the Greater Transit Zone (DCP layer)" : `QRS tier ${LD[d][1].toFixed(2)} CONDITIONAL (§12-10): lot area prong met; ${gz === "Y" ? "inside the Greater Transit Zone (DCP layer)" : "Greater Transit Zone membership unverified"}; frontage prong unverified; not automatic`;
   const row = (lots, shape, note) => {
     const d = ldDist(lots[0].p); if (!lots.every((x) => ldDist(x.p) === d)) return null;
     const la = lots.reduce((t, x) => t + num(x.p.LotArea), 0); if (!la) return null;
@@ -245,12 +246,13 @@ const ldRows = [];
     const u = (far, div) => Math.floor((la * far) / div);
     const dofTot = lots.reduce((t, x) => t + (dof.get(x.b) || 0), 0);
     const owners = [...new Set(lots.map((x) => x.p.OwnerName))];
+    const gz = gtzOf(lots), qOK = d !== "R5D" && la >= 5000 && gz !== "N";
     return { kind: "off-market (R4A/R5 screen)", shape, bbls: lots.map((x) => x.b).join("+"), address: lots.map((x) => x.p.Address).join(" + "), district: d, lot_sf: la,
-      far_std: fs, far_qrs: d === "R5D" ? "" : fq, units_std_795: u(fs, 795), units_std_680: u(fs, 680), units_qrs_795: d === "R5D" || la < 5000 ? "" : u(fq, 795), units_qrs_680: d === "R5D" || la < 5000 ? "" : u(fq, 680),
-      qrs_status: d === "R5D" ? "n/a (R5D)" : la < 5000 ? "unavailable (under 5,000 SF)" : "conditional (GTZ and frontage unverified)",
-      dof_value: dofTot || "", land_per_unit_std: dofTot ? Math.round(dofTot / Math.max(1, u(fs, 795))) : "", land_per_unit_qrs: dofTot && d !== "R5D" && la >= 5000 ? Math.round(dofTot / Math.max(1, u(fq, 795))) : "",
+      far_std: fs, far_qrs: d === "R5D" ? "" : fq, units_std_795: u(fs, 795), units_std_680: u(fs, 680), units_qrs_795: qOK ? u(fq, 795) : "", units_qrs_680: qOK ? u(fq, 680) : "",
+      qrs_status: d === "R5D" ? "n/a (R5D)" : la < 5000 ? "unavailable (under 5,000 SF)" : gz === "N" ? "unavailable (outside GTZ)" : gz === "Y" ? "conditional (GTZ met; frontage unverified)" : "conditional (GTZ and frontage unverified)",
+      dof_value: dofTot || "", land_per_unit_std: dofTot ? Math.round(dofTot / Math.max(1, u(fs, 795))) : "", land_per_unit_qrs: dofTot && qOK ? Math.round(dofTot / Math.max(1, u(fq, 795))) : "",
       under_1m: dofTot && dofTot < 1e6 ? "Y" : "N", owner: owners.join("; "),
-      letter_ready: "N", flags: [note, qrsNote(d, la), owners.length > 1 ? "assembly-flagged — zoning lot not assembled" : ""].filter(Boolean).join("; ") };
+      letter_ready: "N", flags: [note, qrsNote(d, la, gz), owners.length > 1 ? "assembly-flagged — zoning lot not assembled" : ""].filter(Boolean).join("; ") };
   };
   const byBlk = new Map();
   for (const [b, p] of S.pluto) {

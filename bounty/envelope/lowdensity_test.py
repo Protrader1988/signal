@@ -4,7 +4,8 @@ R = list(csv.DictReader(open(os.path.join(os.path.dirname(__file__), "..", "data
 single = {r["bbls"]: r for r in R if r["shape"] == "house lot (single)"}
 def chk(tag, bbl, addr, std, qrs):
     r = single.get(bbl)
-    ok = r and int(r["units_std_795"]) == std and (r["units_qrs_795"] == "" if qrs is None else int(r["units_qrs_795"] or -1) == qrs)
+    gtz_out = r and "outside GTZ" in r["qrs_status"]   # once the DCP GTZ layer is joined, a lot outside it correctly loses the QRS tier
+    ok = r and int(r["units_std_795"]) == std and (r["units_qrs_795"] == "" if (qrs is None or gtz_out) else int(r["units_qrs_795"] or -1) == qrs)
     print(f"{'PASS' if ok else 'FAIL'}  {tag} {addr}: standard {r and r['units_std_795']} (want {std}), QRS {r and (r['units_qrs_795'] or 'none')} (want {qrs if qrs is not None else 'none'}){'; ' + r['qrs_status'] if r else ' (row missing)'}")
 chk("LD1", "2049000024", "3914 Laconia Ave R5D", 23, None)
 chk("LD2", "2049980089", "4231 Byron Ave R5", 23, 31)
