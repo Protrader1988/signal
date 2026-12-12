@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-12T12:54:05Z · finished 2026-12-12T12:54:34Z · code 76fa3f8
+Started 2026-12-12T13:00:00Z · finished 2026-12-12T13:00:40Z · code 7f66b7b9
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 12:54 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 13:00 UTC
 
 ```
 == brief_test.mjs
@@ -274,4 +274,4 @@ PASS  SC1 SC-2026-11-23-intervale-1331: 1 listings row(s), 1 site record(s) carr
 
 ## Aggregate
 
-TOTAL: 223 PASS / 0 FAIL (counted from the lines above; code 76fa3f8, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 223 PASS / 0 FAIL (counted from the lines above; code 7f66b7b9, clean committed tree for engine, envelope and rules at run start)
