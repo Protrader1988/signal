@@ -229,6 +229,77 @@ try {
 // E2 (Muse amendment 2026-12-11): a cluster that spans owners is an assembly the market has not made; print it flagged, never as assembled.
 for (const r of cand) if (r.kind === "off-market" && /assemblage|cluster/.test(r.shape) && r.owner.includes("; ")) r.flags = ["assembly-flagged: zoning lot not assembled (owners differ)", r.flags].filter(Boolean).join("; ");
 
+// ---------- E1 lifted (Nikko, 2026-12-12): R4A / R5 / R5D house-lot screen, in the engine.
+// Current-law tiers, ZR §§23-21/23-22 as amended 12-5-2024: R4A 1.00 standard / 1.50 QRS; R5 1.50 / 2.00; R5D 2.00 / 2.00 (no QRS uplift).
+// Units = floor(lot area x FAR / divisor) at 795 (planning) and 680 (DUF), the E4 core. QRS rows are conditional, never automatic.
+const LD = { R4A: [1.0, 1.5], R5: [1.5, 2.0], R5D: [2.0, 2.0] };
+const ldRows = [];
+{
+  const ldDist = (p) => [p.ZoneDist1, p.ZoneDist2].filter(Boolean).map((d) => residentialDistrict(d).district).find((d) => d in LD);
+  // ZR §12-10 qualifying residential site (R1-R5): lot area >= 5,000 SF; within the Greater Transit Zone (DCP GTZ dataset, NOT the parking transit zone); frontage prong. Only the lot-area prong is machine-read here.
+  const qrsNote = (d, la) => d === "R5D" ? "R5D: no QRS uplift" : la < 5000 ? `QRS tier unavailable: zoning lot ${Math.round(la)} SF is under the §12-10 5,000 SF minimum` : `QRS tier ${LD[d][1].toFixed(2)} CONDITIONAL (§12-10): lot area prong met; Greater Transit Zone membership and frontage prong unverified, not automatic`;
+  const row = (lots, shape, note) => {
+    const d = ldDist(lots[0].p); if (!lots.every((x) => ldDist(x.p) === d)) return null;
+    const la = lots.reduce((t, x) => t + num(x.p.LotArea), 0); if (!la) return null;
+    const [fs, fq] = LD[d];
+    const u = (far, div) => Math.floor((la * far) / div);
+    const dofTot = lots.reduce((t, x) => t + (dof.get(x.b) || 0), 0);
+    const owners = [...new Set(lots.map((x) => x.p.OwnerName))];
+    return { kind: "off-market (R4A/R5 screen)", shape, bbls: lots.map((x) => x.b).join("+"), address: lots.map((x) => x.p.Address).join(" + "), district: d, lot_sf: la,
+      far_std: fs, far_qrs: d === "R5D" ? "" : fq, units_std_795: u(fs, 795), units_std_680: u(fs, 680), units_qrs_795: d === "R5D" || la < 5000 ? "" : u(fq, 795), units_qrs_680: d === "R5D" || la < 5000 ? "" : u(fq, 680),
+      qrs_status: d === "R5D" ? "n/a (R5D)" : la < 5000 ? "unavailable (under 5,000 SF)" : "conditional (GTZ and frontage unverified)",
+      dof_value: dofTot || "", land_per_unit_std: dofTot ? Math.round(dofTot / Math.max(1, u(fs, 795))) : "", land_per_unit_qrs: dofTot && d !== "R5D" && la >= 5000 ? Math.round(dofTot / Math.max(1, u(fq, 795))) : "",
+      under_1m: dofTot && dofTot < 1e6 ? "Y" : "N", owner: owners.join("; "),
+      letter_ready: "N", flags: [note, qrsNote(d, la), owners.length > 1 ? "assembly-flagged — zoning lot not assembled" : ""].filter(Boolean).join("; ") };
+  };
+  const byBlk = new Map();
+  for (const [b, p] of S.pluto) {
+    if (!ldDist(p)) continue;
+    const c = S.context.get(b) || {};
+    if (exclusion(p, c) || closed.has(b)) continue;
+    const blk = b.slice(1, 6); if (!byBlk.has(blk)) byBlk.set(blk, []); byBlk.get(blk).push({ b, p });
+  }
+  const house = (p) => /^[ABV]|^C0|^G/.test(p.BldgClass || "");
+  for (const [, lots] of byBlk) {
+    lots.sort((x, y) => +x.b.slice(6) - +y.b.slice(6));
+    for (const x of lots) {
+      if (!house(x.p)) continue;
+      const r = row([x], "house lot (single)", ""); if (r && r.units_std_795 >= 5) ldRows.push(r);
+    }
+    // same-owner zoning lots (adjacent, owner-matched; vacant and garage lots included)
+    const used = new Set();
+    for (let i = 0; i < lots.length; i++) {
+      if (used.has(i)) continue;
+      const g = [lots[i]];
+      for (let j = i + 1; j < lots.length; j++) if (sameOwner(lots[j].p.OwnerName, lots[i].p.OwnerName) && touch(g[g.length - 1].b, lots[j].b)) { g.push(lots[j]); used.add(j); }
+      if (g.length > 1) { const r = row(g, `same-owner zoning lot (${g.length} lots)`, ""); if (r && r.units_std_795 >= 5) ldRows.push(r); }
+    }
+    // assembly potential: each house lot with each adjacent house lot of a different owner (pairs), never priced as assembled
+    for (let i = 0; i < lots.length; i++) for (let j = i + 1; j < lots.length; j++) {
+      const a = lots[i], b = lots[j];
+      if (!house(a.p) || !house(b.p) || sameOwner(a.p.OwnerName, b.p.OwnerName) || !touch(a.b, b.b)) continue;
+      const r = row([a, b], "assembly potential (2 lots)", ""); if (r && r.units_std_795 >= 10) ldRows.push(r);
+    }
+  }
+  // filed zoning lots in these districts (claimed layer), priced on the filed lot area at the tier caps for comparison
+  try {
+    const CZ = JSON.parse(fs.readFileSync(path.join(ROOT, "rules", "claimed_zoning_lots.json"), "utf8")).lots;
+    for (const z of CZ) if (z.district in LD) {
+      const [fs0, fq] = LD[z.district];
+      ldRows.push({ kind: "filed (DOB NOW, claimed)", shape: `filed zoning lot ${z.job}`, bbls: z.lots.map((l) => `2${z.block}${l}`).join("+"), address: z.address, district: z.district, lot_sf: z.lot_area_sf,
+        far_std: fs0, far_qrs: z.district === "R5D" ? "" : fq, units_std_795: Math.floor(z.lot_area_sf * fs0 / 795), units_std_680: Math.floor(z.lot_area_sf * fs0 / 680),
+        units_qrs_795: z.district === "R5D" ? "" : Math.floor(z.lot_area_sf * fq / 795), units_qrs_680: z.district === "R5D" ? "" : Math.floor(z.lot_area_sf * fq / 680),
+        qrs_status: `filed FAR ${z.filed_far} vs cap ${z.district === "R5D" ? fs0 : fq}: ${z.filed_far <= (z.district === "R5D" ? fs0 : fq) ? "within cap" : "ABOVE cap"}`, dof_value: "", land_per_unit_std: "", land_per_unit_qrs: "", under_1m: "", owner: "",
+        letter_ready: "N", flags: `CLAIMED, not verified: ${z.posture}; certification ${z.certification}; ${z.filed_units} units filed` });
+    }
+  } catch {}
+  ldRows.sort((a, b) => (a.land_per_unit_std === "" ? 1e12 : a.land_per_unit_std) - (b.land_per_unit_std === "" ? 1e12 : b.land_per_unit_std));
+  ldRows.forEach((r, i) => (r.rank = i + 1));
+  const cols = ["rank", "kind", "shape", "bbls", "address", "district", "lot_sf", "far_std", "far_qrs", "units_std_795", "units_std_680", "units_qrs_795", "units_qrs_680", "qrs_status", "dof_value", "land_per_unit_std", "land_per_unit_qrs", "under_1m", "owner", "letter_ready", "flags"];
+  const e = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  fs.writeFileSync(path.join(ROOT, "data", "finder_lowdensity.csv"), [cols.join(","), ...ldRows.map((r) => cols.map((k) => e(r[k] ?? "")).join(","))].join("\n") + "\n");
+}
+
 // ---------- on-market: every Bronx listing
 const zoningRows = csvIn("zoning.csv");
 const ADDR = JSON.parse(fs.readFileSync(ADDR_INDEX, "utf8"));
@@ -292,7 +363,7 @@ fs.writeFileSync(path.join(ROOT, "data", "finder_candidates.csv"), [cols.join(",
 const snap = `MapPLUTO ${S.manifest.datasets.pluto?.publisher_release} (extracted ${String(S.manifest.datasets.pluto?.extracted_utc).slice(0, 10)}); ${acrisGood}; DOF ${S.manifest.datasets.dof?.publisher_release}`;
 const md = [`# BOUNTY finder — ${new Date().toISOString().slice(0, 10)}`, "", `Snapshot: ${snap}`, "",
   `${stats.lots.toLocaleString()} Bronx lots scanned · ${stats.qualifying.toLocaleString()} in R6+ / C-equivalent / MX districts · excluded ${JSON.stringify(stats.excluded)} · ${stats.underbuilt.toLocaleString()} underbuilt`,
-  `${cand.length.toLocaleString()} candidates: ${cand.filter((r) => r.kind === "off-market" && !/assemblage|cluster/.test(r.shape)).length} single lots, ${asmCount} assemblages / clusters, ${soCount} same-owner zoning lots, ${claimedCount} filed zoning lots (DOB NOW, claimed), ${listed} listings` + (listingMiss.length ? ` (${listingMiss.length} listings did not resolve: ${listingMiss.join("; ")})` : ""),
+  `${cand.length.toLocaleString()} candidates: ${cand.filter((r) => r.kind === "off-market" && !/assemblage|cluster/.test(r.shape)).length} single lots, ${asmCount} assemblages / clusters, ${soCount} same-owner zoning lots, ${claimedCount} filed zoning lots (DOB NOW, claimed), ${ldRows.length} R4A/R5 screen rows (finder_lowdensity.csv), ${listed} listings` + (listingMiss.length ? ` (${listingMiss.length} listings did not resolve: ${listingMiss.join("; ")})` : ""),
   `Ranking: the pipeline band (${BAND[0]}-${BAND[1]} units @795) first, by units weighted by distance under the $${LINE} line; then every listing; then larger and smaller sites.`,
   `Price basis for off-market rows is DOF market value (a proxy, not an ask). Letter-ready requires an ACRIS owner match; mailing addresses only where a deed states one.`, "",
   "| # | band | kind | address | district | units @795 | BSF std | ceiling @$120 | $/BSF | owner check |", "|---|---|---|---|---|---|---|---|---|---|",
