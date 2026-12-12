@@ -1,4 +1,4 @@
-# BOUNTY integrity — 2026-12-12T17:15:16Z
+# BOUNTY integrity — 2026-12-12T17:28:26Z
 
 **CONFLICTS**: 53 named conflicts
 ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-07T20:32:31Z.
