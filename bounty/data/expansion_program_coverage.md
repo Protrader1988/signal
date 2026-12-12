@@ -1,5 +1,5 @@
 # BOUNTY expansion program inventories (Job 15)
-Generated 2026-12-10 22:42 UTC from bounty/rules/expansion/*.json. Reference data only: no geography is live, no parcels, briefs or verdicts. Status key as in program_coverage.md; PRICED here means the published figure would enter the stack as an IF-AWARDED scenario once the geography opens.
+Generated 2026-12-12 03:20 UTC from bounty/rules/expansion/*.json. Reference data only: no geography is live, no parcels, briefs or verdicts. Status key as in program_coverage.md; PRICED here means the published figure would enter the stack as an IF-AWARDED scenario once the geography opens.
 
 ## Westchester County, NY (county layer)
 
