@@ -181,6 +181,54 @@ for (const [, lots] of byBlock) {
   }
 }
 
+// ---------- E2: same-owner zoning lots (owner-matched adjacent lots on a block, vacant and garage lots included), printed beside any wider cluster
+let soCount = 0;
+{
+  const ownerLots = new Map();
+  for (const [b, p] of S.pluto) {
+    if (!qualifies(p)) continue;
+    const c = S.context.get(b) || {};
+    if (exclusion(p, c)) continue;
+    const blk = b.slice(1, 6);
+    if (!ownerLots.has(blk)) ownerLots.set(blk, []);
+    ownerLots.get(blk).push({ b, p });
+  }
+  const done = new Set(cand.map((r) => r.bbls));
+  for (const [, lots] of ownerLots) {
+    lots.sort((x, y) => +x.b.slice(6) - +y.b.slice(6));
+    const used = new Set();
+    for (let i = 0; i < lots.length; i++) {
+      if (used.has(i)) continue;
+      const grp = [lots[i]];
+      for (let j = i + 1; j < lots.length; j++) {
+        const last = grp[grp.length - 1];
+        if (sameOwner(lots[j].p.OwnerName, lots[i].p.OwnerName) && touch(last.b, lots[j].b)) { grp.push(lots[j]); used.add(j); }
+      }
+      if (grp.length < 2) continue;
+      const key = grp.map((x) => x.b).join("+");
+      if (done.has(key) || grp.some((x) => closed.has(x.b))) continue;
+      if (!grp.some((x) => underbuilt(x.p, qualifies(x.p)) || /^[VG]/.test(x.p.BldgClass || ""))) continue;
+      const r = evaluate(grp.map((x) => x.b), "off-market", `same-owner zoning lot (${grp.length} lots, owner-matched; vacant/garage lots included)`);
+      if (r.units_795 >= 5) { cand.push(r); done.add(key); soCount++; }
+    }
+  }
+}
+// ---------- E2: zoning lots as filed in DOB NOW (claimed, with review posture; never a verdict)
+let claimedCount = 0;
+try {
+  const CZ = JSON.parse(fs.readFileSync(path.join(ROOT, "rules", "claimed_zoning_lots.json"), "utf8")).lots;
+  for (const z of CZ) {
+    const bbls = z.lots.map((l) => `2${z.block}${l}`).filter((b) => S.pluto.has(b));
+    if (!bbls.length) continue;
+    const r = evaluate(bbls, "filed", `filed zoning lot (DOB NOW ${z.job}): ${z.lots.length} tax lots, ${z.lot_area_sf} SF as filed, FAR ${z.filed_far} (${z.tier}), ${z.filed_units} units filed`,
+      { note: `CLAIMED, not verified: ${z.posture}; certification ${z.certification}; engine prices the standard tier only on PLUTO areas` });
+    cand.push(r); claimedCount++;
+  }
+} catch {}
+
+// E2 (Muse amendment 2026-12-11): a cluster that spans owners is an assembly the market has not made; print it flagged, never as assembled.
+for (const r of cand) if (r.kind === "off-market" && /assemblage|cluster/.test(r.shape) && r.owner.includes("; ")) r.flags = ["assembly-flagged: zoning lot not assembled (owners differ)", r.flags].filter(Boolean).join("; ");
+
 // ---------- on-market: every Bronx listing
 const zoningRows = csvIn("zoning.csv");
 const ADDR = JSON.parse(fs.readFileSync(ADDR_INDEX, "utf8"));
@@ -244,7 +292,7 @@ fs.writeFileSync(path.join(ROOT, "data", "finder_candidates.csv"), [cols.join(",
 const snap = `MapPLUTO ${S.manifest.datasets.pluto?.publisher_release} (extracted ${String(S.manifest.datasets.pluto?.extracted_utc).slice(0, 10)}); ${acrisGood}; DOF ${S.manifest.datasets.dof?.publisher_release}`;
 const md = [`# BOUNTY finder — ${new Date().toISOString().slice(0, 10)}`, "", `Snapshot: ${snap}`, "",
   `${stats.lots.toLocaleString()} Bronx lots scanned · ${stats.qualifying.toLocaleString()} in R6+ / C-equivalent / MX districts · excluded ${JSON.stringify(stats.excluded)} · ${stats.underbuilt.toLocaleString()} underbuilt`,
-  `${cand.length.toLocaleString()} candidates: ${cand.filter((r) => r.kind === "off-market" && !/assemblage|cluster/.test(r.shape)).length} single lots, ${asmCount} assemblages / clusters, ${listed} listings` + (listingMiss.length ? ` (${listingMiss.length} listings did not resolve: ${listingMiss.join("; ")})` : ""),
+  `${cand.length.toLocaleString()} candidates: ${cand.filter((r) => r.kind === "off-market" && !/assemblage|cluster/.test(r.shape)).length} single lots, ${asmCount} assemblages / clusters, ${soCount} same-owner zoning lots, ${claimedCount} filed zoning lots (DOB NOW, claimed), ${listed} listings` + (listingMiss.length ? ` (${listingMiss.length} listings did not resolve: ${listingMiss.join("; ")})` : ""),
   `Ranking: the pipeline band (${BAND[0]}-${BAND[1]} units @795) first, by units weighted by distance under the $${LINE} line; then every listing; then larger and smaller sites.`,
   `Price basis for off-market rows is DOF market value (a proxy, not an ask). Letter-ready requires an ACRIS owner match; mailing addresses only where a deed states one.`, "",
   "| # | band | kind | address | district | units @795 | BSF std | ceiling @$120 | $/BSF | owner check |", "|---|---|---|---|---|---|---|---|---|---|",
