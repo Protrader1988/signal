@@ -2,7 +2,7 @@
 
 Started 2026-12-12T12:54:05Z · finished 2026-12-12T12:54:34Z · code 76fa3f8
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -15,8 +15,8 @@ Inputs (sha256, first 12):
 - bounty/engine/subsidy_params.json 58bead2f4cc7
 - bounty/snapshot/manifest.json b45b8e567945
 
-Briefs coverage (finder, 11,972 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 8,586 lot sets pass on the DOF proxy: 82 carry a live brief + 8,504 an off-market brief = 8,586 (0 without). The off-market index holds 8,507 rows (3 not in the current finder).
-Brief count reconciliation: 107 brief files = 107 briefs.csv rows = 102 with a verdict (55 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 106 live briefs: all but the 1 KILLED.
+Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
+Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
 Briefs generated in this run: 107 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-12 12:54 UTC
 
@@ -124,24 +124,24 @@ PASS  5. LIHTC equity is NYC observed or MISSING (Job 16): 9% at the low end of 
 PASS  5. HDC NC second mortgage $65,000/unit capped at $20,000,000/project (visible on the coverage table)
 PASS  5. HTF $140,000/unit, $10.5M/project; CIF $150,000/unit, $2M; HAF $15M / $30M / 80% LTC / 3% / 50+ units; AHP member agreement Jan 8, 2027
 PASS  5. NCF Table 2 settled by the audit; 2027 HCR dates, FHA note rate, HDC construction rate stay MISSING; HDC perm rate carries its sale vintage
-PASS  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate; with the 4% equity price MISSING (Job 16) every 4% scenario line says it does not price and names the blocker  — 102 priced lines
-PASS  5d. every NCF route line names its Table 2 column and prints the other cell as NOT PUBLISHED  — 204 lines
+PASS  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate; with the 4% equity price MISSING (Job 16) every 4% scenario line says it does not price and names the blocker  — 103 priced lines
+PASS  5d. every NCF route line names its Table 2 column and prints the other cell as NOT PUBLISHED  — 206 lines
 PASS  5e. no brief prints the unpublished NYSERDA per-unit figures; PBV is out of every proforma
 PASS  5f. NCF Table 2 per the audit: ELLA 100% $160,000 (4%/>=120) / $380,000 (9%/<120); Mixed Income $205,000 / $420,000
 PASS  5g. HDC NC per the audit: 80% LTV, 1.50% COI, 50 bp first-year MIP, $1,000/unit operating reserve, $400/unit/yr replacement reserve
 PASS  5h. QAP Feb 23, 2026: 25% bond test; basis caps $300,000 (9%), $525,000 / $675,000 (4% without / with prevailing wage)
 PASS  5i. SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP flagged unusable
 PASS  5j. gaps register worked: all 129 rows carry a status (CLOSED, RECORDED or MISSING with its reason)  — 129 rows
-PASS  5k. every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without  — 408 fee lines / 408 routes
-PASS  5l. every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks  — 102 briefs with a subsidy block (KILLED briefs carry none)
-PASS  R1. readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label  — 204 lines
+PASS  5k. every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without  — 412 fee lines / 412 routes
+PASS  5l. every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks  — 103 briefs with a subsidy block (KILLED briefs carry none)
+PASS  R1. readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label  — 206 lines
 PASS  R1b. readiness 1: University NCP line states the 30-vs-45 cap conflict at 36 affordable-tier units (25 standard-tier), unresolved  — -   NCP (terms per HPD's published sheet dated 06/21/2016; not on the agency's current index: confirm availability befor
 PASS  R4. readiness 4: 1720 Boone prices on $5,900,000, broker-confirmed (Charles Wong, by phone to Nikko, 2026-12-07)
-PASS  P5. portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates  — 106 rows / 106 live briefs
-PASS  B10. block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10  — 102 briefs
+PASS  P5. portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates  — 107 rows / 107 live briefs
+PASS  B10. block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10  — 103 briefs
 PASS  D6. DEC remediation (BCP) and spill reads are real on every brief (no 'read not done'); spill flags carry no cost
 PASS  J2a. Job 12 2a: Boone's $5,600,000 ask is a superseded note; the verdict computes on $5,900,000 (no 'record conflicts' hold)
-PASS  J2b. Job 12 2b: every brief with a subsidy route labels the unit-count basis (tier and divisor) on its subsidy lines  — 102 briefs
+PASS  J2b. Job 12 2b: every brief with a subsidy route labels the unit-count basis (tier and divisor) on its subsidy lines  — 103 briefs
 PASS  J4. Job 12 4: every subsidy brief prints its QCT / DDA status (HUD 2026) or a named MISSING; the HDC construction rate is stated NOT PUBLISHED; NYC equity search recorded
 PASS  J1b. Job 12 1b: no brief says the DEC / BCP read is not done; the routes section's BCP line matches the DEC read in block 9
 PASS  5b. HOME per-unit caps are HUD's published 2025 schedule (FR 2026-06926), labeled with their vintage
@@ -169,14 +169,14 @@ PASS  C9. off-market index: every row has a verdict, and open <= settle <= walk 
 PASS  C10. committed off-market briefs price on our off-market ceiling (or a letter / ask on record), print data-as-of, never the DOF proxy
 == job14_test.mjs
 PASS  K1. NCF Table 2 confirmed in the text layer (caveat closed); 4% column >= 120 units, 9% column < 120
-PASS  K2. every NCF route line prints the sponsor-equity field (0.25% of TDC per point over 60% AMI; land discount up to 50%) — 204 lines
+PASS  K2. every NCF route line prints the sponsor-equity field (0.25% of TDC per point over 60% AMI; land discount up to 50%) — 206 lines
 PASS  K3. every NCF route line prints HPD's acquisition rule (lesser of price and appraisal, no rezoning uplift) with appraisal MISSING
 PASS  K4. HDC second caps print where the HDC second prices ($65,000/unit, $20M, 1% paid in perm)
 PASS  K5. NCF paid fee schedule tiered ($50K to 100 units, $20K to 250, $10K beyond); deferred fee capped at 15 years of net cash flow
 PASS  K6. BCP treatment note carried (capitalized remediation; credits syndicated or bought at conversion; excess 50/50); flag only, no cost
 PASS  K7. SHLP $100K / $210K and SARA $75K / $235K confirmed at July 2025 vintage
-PASS  K8. every subsidy brief prints its IH studio-rent basis (2025 AMI at 0.7 HHF election, or 2026 at 0.6) — 102 briefs
-PASS  K9. finder emits one row per lot set (no duplicate assemblage rows) — 11972 rows, 0 duplicates
+PASS  K8. every subsidy brief prints its IH studio-rent basis (2025 AMI at 0.7 HHF election, or 2026 at 0.6) — 103 briefs
+PASS  K9. finder emits one row per lot set (no duplicate assemblage rows) — 12665 rows, 0 duplicates
 PASS  K10. acceptance run prints the brief-count and off-market reconciliations
 PASS  K11. every 4% route under 120 units names NCF subsidy as an unpriced case-by-case option (standing rule, Muse 2026-12-08); no brief says the NCF columns are unverified or the subsidy is excluded — 60 sub-120 4% lines
 == acceptance.test.mjs
