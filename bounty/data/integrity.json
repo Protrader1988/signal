@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-12T13:22:47Z",
+ "generated_utc": "2026-12-12T13:23:45Z",
  "verdict": "CONFLICTS",
- "count": 53,
+ "count": 54,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 36,
+  "schema": 37,
   "duplicate": 2,
   "status": 1,
   "sale-price": 9,
@@ -334,6 +334,15 @@
    "bbl": "",
    "address": "845 East 219 Street",
    "detail": "line 225 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "zoning.csv",
+   "row": 70,
+   "bbl": "",
+   "address": "1331-1343 Intervale Ave",
+   "detail": "line 70 has 31 fields, header has 30",
    "fix": "quote any value containing a comma"
   },
   {
