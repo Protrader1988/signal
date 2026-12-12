@@ -125,23 +125,31 @@ function evaluate(bbls, kind, shape, extra = {}) {
 // ---------- single lots
 const cand = [], seen = new Set(), stats = { lots: 0, qualifying: 0, excluded: {}, underbuilt: 0 };
 const byBlock = new Map();
+// E3 universe exception report: every lot in an R6+ district that does not become a single-lot candidate gets the named filter that stopped it.
+const EXC = [];
+const exc = (b, p, filter, detail) => EXC.push({ bbl: b, address: p.Address || "", district: [p.ZoneDist1, p.ZoneDist2].filter(Boolean).join("/"), bldgclass: p.BldgClass || "", lot_sf: p.LotArea || "", built_far: p.BuiltFAR || "", filter, detail });
 for (const [b, p] of S.pluto) {
   stats.lots++;
   const c = S.context.get(b) || {};
   const res = qualifies(p); if (!res) continue;
   stats.qualifying++;
   const ex = exclusion(p, c);
-  if (ex) { stats.excluded[ex.split(" (")[0]] = (stats.excluded[ex.split(" (")[0]] || 0) + 1; continue; }
+  if (ex) { stats.excluded[ex.split(" (")[0]] = (stats.excluded[ex.split(" (")[0]] || 0) + 1; exc(b, p, "F2 exclusion", ex); continue; }
   const why = underbuilt(p, res);
   const blk = b.slice(1, 6);
   if (!byBlock.has(blk)) byBlock.set(blk, []);
   byBlock.get(blk).push({ b, p, why, oneFamily: /^A/.test(p.BldgClass || "") });
-  if (!why) continue;
+  if (!why) { const far = Math.max(...res.map(stdFAR)); exc(b, p, "F3 not underbuilt", num(p.BuiltFAR) > 0.5 * far ? `built FAR ${p.BuiltFAR} > half of standard ${far}` : `built FAR ${p.BuiltFAR} <= half of ${far} but no trigger: not vacant, coverage ${num(p.LotArea) ? Math.round(num(p.BldgFront) * num(p.BldgDepth) / num(p.LotArea) * 100) : "?"}% > 30%, built ${p.YearBuilt || "?"}, ${p.NumFloors || "?"} floors`); continue; }
   stats.underbuilt++;
-  if (closed.has(b)) continue;
+  if (closed.has(b)) { exc(b, p, "F4 closed", closed.get(b)); continue; }
   const r = evaluate([b], "off-market", why);
-  if (r.units_795 < 5) continue;
+  if (r.units_795 < 5) { exc(b, p, "F5 under 5 units", `${r.units_795} units @795 on ${r.lot_sf} SF (single lot; assemblage pass may still pick it up)`); continue; }
   cand.push(r); seen.add(b);
+}
+{
+  const cols = ["bbl", "address", "district", "bldgclass", "lot_sf", "built_far", "filter", "detail"];
+  const e = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  fs.writeFileSync(path.join(ROOT, "data", "universe_exceptions.csv"), [cols.join(","), ...EXC.map((r) => cols.map((k) => e(r[k])).join(","))].join("\n") + "\n");
 }
 
 // ---------- assemblages: consecutive tax lots on a block that touch, combined >= 7,500 SF

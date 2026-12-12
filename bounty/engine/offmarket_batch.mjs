@@ -24,6 +24,17 @@ const parse = (t) => { const rows = []; let row = [], f = "", q = false;
 const cand = parse(fs.readFileSync(path.join(ROOT, "data", "finder_candidates.csv"), "utf8"));
 const live = new Set(fs.readdirSync(path.join(ROOT, "data", "briefs")).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3).replace(/_/g, "+")));
 const seen = new Set();
+// E3: name the filter that keeps each finder candidate out of the off-market index (appended to the finder's universe_exceptions.csv).
+{
+  const why = (r) => r.price_basis !== "DOF market value (proxy)" ? `OM1 price basis is ${r.price_basis || "none"} (not the DOF proxy)` : r.price_per_bsf === "" ? "OM2 no price per BSF" : +r.price_per_bsf > 120 ? `OM3 price screen: DOF proxy $${(+r.price_per_bsf).toFixed(2)}/BSF > $120 at ${r.units_680} units (standard tier, single-lot or finder cluster as built)` : live.has(r.bbls) ? "OM4 live brief governs" : null;
+  const ef = path.join(ROOT, "data", "universe_exceptions.csv");
+  try {
+    const keep = fs.readFileSync(ef, "utf8").split("\n").filter((l) => l && !/,OM\d /.test(l));
+    const e = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+    const add = cand.filter((r) => r.kind === "off-market").map((r) => [r.bbls, r.address, r.district, "", r.lot_sf, "", why(r)?.split(" ")[0] + " " + "offmarket index", why(r)]).filter((x) => x[7]);
+    fs.writeFileSync(ef, [...keep, ...add.map((x) => x.map(e).join(","))].join("\n") + "\n");
+  } catch {}
+}
 const pick = cand.filter((r) => !seen.has(r.bbls) && seen.add(r.bbls)).filter((r) => r.price_basis === "DOF market value (proxy)" && r.price_per_bsf !== "" && +r.price_per_bsf <= 120 && !live.has(r.bbls))
   .sort((a, b) => +a.rank - +b.rank)
   .slice(0, LIMIT);
