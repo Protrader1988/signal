@@ -229,6 +229,24 @@
       "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nycmih/FeatureServer/0",
       "status": "OK"
     },
+    "nys_roll_mount-vernon": {
+      "dataset": "Property Assessment Data from Local Assessment Rolls",
+      "extracted_utc": "2026-12-13T14:00:34Z",
+      "publisher": "NYS Department of Taxation and Finance",
+      "publisher_release": "roll year 2025",
+      "rows": 11174,
+      "source": "https://data.ny.gov/resource/7vem-aaz7 (SWIS 550800 Mt Vernon, roll year 2025)",
+      "status": "OK"
+    },
+    "nys_roll_white-plains": {
+      "dataset": "Property Assessment Data from Local Assessment Rolls",
+      "extracted_utc": "2026-12-13T14:00:34Z",
+      "publisher": "NYS Department of Taxation and Finance",
+      "publisher_release": "roll year 2025",
+      "rows": 14044,
+      "source": "https://data.ny.gov/resource/7vem-aaz7 (SWIS 551700 White Plains, roll year 2025)",
+      "status": "OK"
+    },
     "pluto": {
       "bytes": 5803478,
       "cross_check": "NYC Open Data 64uk-42ks: 89384 Bronx rows, version 26v3",
@@ -253,6 +271,14 @@
       "rows": 80,
       "sha256": "70fef400b9a6afe84fd83a8e5c2742c49d849e857f96c91f3c144db34e679d17",
       "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nysp_sd/FeatureServer/0",
+      "status": "OK"
+    },
+    "westchester_equalization": {
+      "dataset": "Equalization Rates",
+      "extracted_utc": "2026-12-13T14:00:34Z",
+      "publisher": "NYS ORPTS",
+      "rows": 62,
+      "source": "https://data.ny.gov/resource/e6pv-77bh",
       "status": "OK"
     },
     "zola": {
@@ -295,5 +321,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-13T13:39:25Z"
+  "updated_utc": "2026-12-13T14:00:34Z"
 }

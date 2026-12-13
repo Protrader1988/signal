@@ -1,7 +1,8 @@
-MapPLUTO live version 26v3; snapshot 26v3
-datasets this run: ['dob']
-dob: 225318 filings (62536 BIS NB/A1/DM, 210169 BIS board-history rows, 96797 DOB NOW)
-  dob: 284s
+datasets this run: ['nys_roll']
+nys_roll white-plains: roll 2025, 14044 parcels
+nys_roll mount-vernon: roll 2025, 11174 parcels
+equalization: 62 Westchester rows; columns ['county_name', 'equalization_rate', 'municipality_name', 'rate_year', 'swis_code', 'type']
+  nys_roll: 47s
 
 SNAPSHOT STATUS
   acris              OK      extracted 2026-12-07 (5d)  rows -  release: -
@@ -23,8 +24,11 @@ SNAPSHOT STATUS
   hud_qct_dda        OK      extracted 2026-12-07 (5d)  rows 89169  release: 2026 designations, effective 2026-01-01 (FR 2025-09-30)
   lot_geom           OK      extracted 2026-12-06 (6d)  rows 89169  release: 26v3
   mih_areas          OK      extracted 2026-12-06 (6d)  rows 55  release: service data last edited 2026-11-23
+  nys_roll_mount-vernon OK      extracted 2026-12-13 (0d)  rows 11174  release: roll year 2025
+  nys_roll_white-plains OK      extracted 2026-12-13 (0d)  rows 14044  release: roll year 2025
   pluto              OK      extracted 2026-12-06 (6d)  rows 89169  release: 26v3
   special_districts  OK      extracted 2026-12-06 (6d)  rows 80  release: service data last edited 2026-11-23
+  westchester_equalization OK      extracted 2026-12-13 (0d)  rows 62  release: -
   zola               OK      extracted 2026-12-13 (0d)  rows 89169  release: per source
   zoning_districts   OK      extracted 2026-12-06 (6d)  rows 1053  release: service data last edited 2022-12-14
   ztld               OK      extracted 2026-12-06 (6d)  rows 89301  release: 2026-11-05
