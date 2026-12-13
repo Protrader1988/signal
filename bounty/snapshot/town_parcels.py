@@ -26,7 +26,15 @@ def pull(layer_url, where="1=1", fields="*"):
     ids = get(layer_url + "/query", {"where": where, "returnIdsOnly": "true", "f": "json"}).get("objectIds") or []
     ids.sort(); feats = []
     for i in range(0, len(ids), 500):
-        feats += get(layer_url + "/query", {"objectIds": ",".join(map(str, ids[i:i + 500])), "outFields": fields, "returnGeometry": "true", "outSR": 4326, "geometryPrecision": 6, "f": "geojson"}).get("features", [])
+        q = {"objectIds": ",".join(map(str, ids[i:i + 500])), "outFields": fields, "returnGeometry": "true", "outSR": 4326, "geometryPrecision": 6}
+        try:
+            feats += get(layer_url + "/query", dict(q, f="geojson")).get("features", [])
+        except Exception:   # some ArcGIS Server instances refuse f=geojson (HTTP 500): fall back to Esri JSON and convert
+            ej = get(layer_url + "/query", dict(q, f="json"))
+            for ft in ej.get("features", []):
+                g = ft.get("geometry") or {}
+                geo = {"type": "Polygon", "coordinates": g["rings"]} if g.get("rings") else ({"type": "Point", "coordinates": [g["x"], g["y"]]} if "x" in g else None)
+                feats.append({"type": "Feature", "properties": ft.get("attributes", {}), "geometry": geo})
     info = get(layer_url, {"f": "json"}); led = (info.get("editingInfo") or {}).get("lastEditDate")
     return feats, (datetime.fromtimestamp(led / 1000, timezone.utc).date().isoformat() if led else None)
 def norm(a):

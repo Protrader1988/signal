@@ -1,0 +1,27 @@
+{
+ "_source": "White Plains Zoning Ordinance §5.3 Schedules of Dimensional Regulations (pp. 5-64, 5-65), as read into white-plains_pack.json district_ledger (Muse-verified 2026-12-09/10). As-of-right base only: every footnote bonus (affordable density, special permit height, CPA FAR) is printed as a flag, never priced.",
+ "_reading": "'FAR N-x' is the non-residential FAR column; residential density in those districts is governed by SF per dwelling unit, height and coverage. Districts with no per-DU minimum carry a combined R/N/C FAR, which governs residential floor area.",
+ "unit_divisor_sf": 795,
+ "districts": {
+  "RM-2.5":  {"min_lot": 5000,  "sf_per_du": 2500, "stories": 3,   "height_ft": 35,  "coverage": 0.30},
+  "RM-2":    {"min_lot": 20000, "sf_per_du": 2000, "stories": 3,   "height_ft": 35,  "coverage": 0.40},
+  "RM-1.5":  {"min_lot": 5000,  "sf_per_du": 1500, "stories": 3,   "height_ft": 35,  "coverage": 0.35},
+  "RM-1.5T": {"min_lot": 5000,  "sf_per_du": 1500, "stories": 3.5, "height_ft": 35,  "coverage": 0.50, "flag": "townhouse rules §5.4.5 (fn (r))"},
+  "RM-1":    {"min_lot": 5000,  "sf_per_du": 1000, "stories": 3,   "height_ft": 35,  "coverage": 0.50, "flag": "fn (s) 500 SF/DU where >=20% affordable under Municipal Code §9-7; fn (t) lots >15,000 SF to 6 stories / 65 ft by Council special permit: neither priced"},
+  "RM-0.7":  {"min_lot": 0,     "sf_per_du": 700,  "stories": 3,   "height_ft": 35,  "coverage": 0.70},
+  "RM-0.4":  {"min_lot": 15000, "sf_per_du": 400,  "stories": 12,  "height_ft": 125, "coverage": 0.30},
+  "RM-0.35": {"min_lot": 10000, "sf_per_du": 350,  "stories": 6,   "height_ft": 125, "coverage": 0.60, "flag": "fn (n) more stories by Council special permit: not priced"},
+  "O-R":     {"min_lot": 5000,  "sf_per_du": 1500, "stories": 3,   "height_ft": 40,  "coverage": 0.40},
+  "B-1":     {"min_lot": 0,     "sf_per_du": 800,  "stories": 4,   "height_ft": 50,  "coverage": 0.80},
+  "B-2":     {"min_lot": 0,     "sf_per_du": 2500, "stories": 2,   "height_ft": 25,  "coverage": 0.50},
+  "B-3":     {"min_lot": 0,     "sf_per_du": 800,  "stories": 4,   "height_ft": 50,  "coverage": 0.80, "flag": "fn (w) 400 SF/DU in the Central Parking Area and 600/500 outside on lots >30,000 SF; fn (i) CPA FAR 2.6 by special permit: base 800 priced; CPA 400 printed when the parcel reads CPA"},
+  "BR-1":    {"min_lot": 0,     "sf_per_du": 700,  "stories": null, "height_ft": 35, "coverage": 0.70, "flag": "fn (k) +15 ft for a qualifying ground floor; fn (m) 500 SF/DU for §5.5.1.6 units: not priced"},
+  "BR-2":    {"min_lot": 0,     "sf_per_du": 700,  "stories": null, "height_ft": 75, "coverage": 0.70},
+  "CB-1":    {"min_lot": 0,     "sf_per_du": 500,  "stories": null, "height_ft": 30, "coverage": 0.80},
+  "CB-2":    {"min_lot": 0,     "far": 2.0, "height_ft": 30,  "coverage": 0.85, "flag": "fns (l),(o),(oo): lots >=35,000 SF FAR 3.0 / 85 ft"},
+  "CB-3":    {"min_lot": 0,     "far": 3.0, "height_ft": 125, "coverage": 0.85},
+  "CB-4":    {"min_lot": 0,     "far": 5.0, "height_ft": 230, "coverage": 0.80},
+  "UR-4":    {"min_lot": 0,     "far": 3.0, "height_ft": 150, "coverage": 0.85, "flag": "fn (h) development-site rule"},
+  "LI-M2":   {"min_lot": 5000,  "sf_per_du": 350,  "stories": 4,   "height_ft": 50,  "coverage": 0.80}
+ }
+}

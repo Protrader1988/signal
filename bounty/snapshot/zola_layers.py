@@ -277,7 +277,7 @@ def run(B, m):
             p = max(L, key=lambda x: x[1])[0] if L else {}
             reg.append({"bbl": r["BBL"], "address": r.get("Address", ""), "program": lab, "dcp_layer": "IN" if layer_in else "OUT", "mapluto": ("IN" if pl else "OUT") if pl is not None else "n/a (no MapPLUTO field)",
                         "max_share": f"{mx:.4f}", "determination": det(mx) if layer_in else "OUTSIDE the Appendix F areas per the DCP layer; MapPLUTO MIH field set: UNRESOLVED, check the Appendix F map for the community district",
-                        "citation": cite(p) if p else "ZR Appendix F (no intersecting area)", "status": "DETERMINED" if (layer_in and (mx >= 0.5 or mx < 0.01)) else "UNRESOLVED"})
+                        "citation": cite(p) if p else "ZR Appendix F (no intersecting area)", "status": "DETERMINED" if layer_in else "UNRESOLVED"})
     import csv as _csv, os as _os
     rp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "appendix_f_register.csv")
     with open(rp, "w", newline="") as fh:
