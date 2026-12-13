@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T14:03:19Z · finished 2026-12-13T14:04:34Z · code c17b839f
+Started 2026-12-13T14:53:19Z · finished 2026-12-13T14:54:33Z · code fa9cc61e
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 14:04 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 14:54 UTC
 
 ```
 == brief_test.mjs
@@ -275,7 +275,7 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 138/144 = 95.8%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; 26 Bruckner Boulevard 2023080015 M1-5/R8A O5; 3914 Laconia Avenue 2049000024 R5D B1; 4231 Byron Avenue 2049980089 R5 A1; 845 East 219 Street 2046780016 R5 B3; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 144/153 = 94.1%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; 26 Bruckner Boulevard 2023080015 M1-5/R8A O5; 3914 Laconia Avenue 2049000024 R5D B1; 4231 Byron Avenue 2049980089 R5 A1; 845 East 219 Street 2046780016 R5 B3; 4315 Martha Avenue 2033860037 R4A A1; 4306 Vireo Avenue 2033980011 R4A B1; 1454 Needham Avenue 2047250055 R5 B3; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  every Bronx listing carries an envelope at intake  — 34 of 34 listings evaluated (19 in qualifying districts); unresolvable rows are named in finder.md
 PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
 PASS  top-20: no pure-manufacturing parcel
@@ -306,9 +306,10 @@ PASS  TP5 residuals as delivered: 6 unassigned edge parcels, DTOAD 40 of 41 (165
 PASS  TP6 RMF-SC overlay prints flagged wherever carried (15 briefs)
 PASS  TP7 every screen line agrees with its $/BSF against $120 / $125
 PASS  TP8 owner filter and condominium set-aside applied; every acquisition cites roll and equalization (WP 513 briefs)
-PASS  TP9 every town brief and finder row is HELD for Muse's verification
+PASS  TP9 release (Nikko, Dec 13): every town brief and finder row is LIVE, none HELD
+PASS  TP10 MX-1 and MVW stay unpriced after release: no briefs, no finder rows
 ```
 
 ## Aggregate
 
-TOTAL: 257 PASS / 0 FAIL (counted from the lines above; code c17b839f, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 258 PASS / 0 FAIL (counted from the lines above; code fa9cc61e, clean committed tree for engine, envelope and rules at run start)
