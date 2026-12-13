@@ -449,11 +449,11 @@ def ds_nys_roll(m):
     import csv as _c, gzip as _g
     NY = "https://data.ny.gov"
     here = os.path.dirname(os.path.abspath(__file__))
-    for town, muni in (("white-plains", "White Plains"), ("mount-vernon", "Mount Vernon")):
-        yr = get(f"{NY}/resource/7vem-aaz7.json", {"$select": "max(roll_year) as y", "$where": f"county_name='Westchester' and municipality_name='{muni}'"})[0]["y"]
+    for town, muni, swis in (("white-plains", "White Plains", "551700"), ("mount-vernon", "Mt Vernon", "550800")):
+        yr = get(f"{NY}/resource/7vem-aaz7.json", {"$select": "roll_year", "$where": f"swis_code='{swis}'", "$order": "roll_year DESC", "$limit": 1}, tries=3)[0]["roll_year"]
         rows, off = [], 0
         while True:
-            b = get(f"{NY}/resource/7vem-aaz7.json", {"$where": f"county_name='Westchester' and municipality_name='{muni}' and roll_year='{yr}'", "$limit": 50000, "$offset": off, "$order": ":id"})
+            b = get(f"{NY}/resource/7vem-aaz7.json", {"$where": f"swis_code='{swis}' and roll_year='{yr}'", "$limit": 50000, "$offset": off, "$order": ":id"}, tries=3)
             rows += b; off += 50000
             if len(b) < 50000: break
         fl = sorted({k for r in rows for k in r})
@@ -461,9 +461,10 @@ def ds_nys_roll(m):
         with _g.open(os.path.join(here, town, "roll.csv.gz"), "wt", newline="") as fh:
             w = _c.DictWriter(fh, fl); w.writeheader(); w.writerows(rows)
         entry(m, f"nys_roll_{town}", dataset="Property Assessment Data from Local Assessment Rolls", publisher="NYS Department of Taxation and Finance",
-              source=f"{NY}/resource/7vem-aaz7 (municipality {muni}, roll year {yr})", publisher_release=f"roll year {yr}", rows=len(rows))
+              source=f"{NY}/resource/7vem-aaz7 (SWIS {swis} {muni}, roll year {yr})", publisher_release=f"roll year {yr}", rows=len(rows))
         print(f"nys_roll {town}: roll {yr}, {len(rows)} parcels")
-    eq = get(f"{NY}/resource/e6pv-77bh.json", {"$where": "county_name='Westchester'", "$limit": 50000})
+    eq = get(f"{NY}/resource/e6pv-77bh.json", {"$limit": 50000}, tries=3)
+    eq = [r for r in eq if any(str(v).startswith(("551700", "550800")) or str(v).strip().lower() in ("white plains", "mount vernon", "mt vernon") for v in r.values())]
     fl = sorted({k for r in eq for k in r})
     with open(os.path.join(here, "westchester_equalization.csv"), "w", newline="") as fh:
         w = _c.DictWriter(fh, fl); w.writeheader(); w.writerows(eq)
