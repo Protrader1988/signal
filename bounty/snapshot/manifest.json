@@ -256,15 +256,15 @@
       "status": "OK"
     },
     "zola": {
-      "bytes": 347093,
+      "bytes": 350624,
       "dataset": "ZoLa layer join (per-lot intersecting layers + context tables)",
-      "extracted_utc": "2026-12-13T04:21:20Z",
+      "extracted_utc": "2026-12-13T04:25:27Z",
       "file": "bounty/snapshot/bx/zola_layers.csv.gz",
       "gaps": [],
       "publisher": "DCP / NYC Open Data (sources per layer)",
       "publisher_release": "per source",
       "rows": 89169,
-      "sha256": "ebe91cccf4ad446954ea5b40d97f64384fd79fe9170e4416b8e6be7faff15eca",
+      "sha256": "041eda247fa50a37fa568180ecade1c7960f23fd81b80e2a44cb50c136f904a4",
       "source": "mih: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_mandatory_inclusionary_housing (ZoLa's own table) (55 polygons); ihda: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_inclusionary_housing (ZoLa's own table) (9 polygons); fresh: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_fresh_zones (ZoLa's own table) (3 polygons); coastal: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_coastal_zone_boundary (ZoLa's own table) (1 polygons); ldgma: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_lower_density_growth_management_areas (ZoLa's own table) (1 polygons); wap: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_waterfront_access_plan (ZoLa's own table) (4 polygons); appj: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_appendixj_designated_mdistricts (ZoLa's own table) (6 polygons); transit: https://data.cityofnewyork.us/resource/6ztr-wgff.geojson?$limit=200000 (5 polygons); appi: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_appendixi_transit_zones (ZoLa's own table) (1 polygons); edes: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_e_designations (ZoLa's own table) (1783 polygons); scrd: special_districts.json.gz (DCP nysp_sd): 0 Special Coastal Risk polygons in the Bronx extent; edes_detail: https://data.cityofnewyork.us/resource/hxm3-23vy (2014 rows); zap_bbl: https://data.cityofnewyork.us/resource/2iga-a6mk (5928 Bronx BBL rows); zap: https://data.cityofnewyork.us/resource/hgx4-8ukb (2205 Bronx projects); dobnow: https://data.cityofnewyork.us/resource/w9ak-ipjd (11894 Bronx NB/DM filings)",
       "status": "OK"
     },
@@ -295,5 +295,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-13T04:21:20Z"
+  "updated_utc": "2026-12-13T04:25:27Z"
 }
