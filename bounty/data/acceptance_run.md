@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T13:27:50Z · finished 2026-12-13T13:28:46Z · code 9993645
+Started 2026-12-13T14:04:05Z · finished 2026-12-13T14:04:48Z · code c17b839
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -13,12 +13,12 @@ Inputs (sha256, first 12):
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
 - bounty/engine/subsidy_params.json 58bead2f4cc7
-- bounty/snapshot/manifest.json ba63223cec3f
+- bounty/snapshot/manifest.json c80045dcbbc0
 
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 13:28 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 14:04 UTC
 
 ```
 == brief_test.mjs
@@ -204,7 +204,7 @@ ALL ACCEPTANCE TESTS PASS (spec 1-6, plus 7: Jerome height regression)
 PASS  0. manifest: pluto  — OK · 89169 rows · release 26v3 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: lot_geom  — OK · 89169 rows · release 26v3 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: ztld  — OK · 89301 rows · release 2026-11-05 · extracted 2026-12-06T16:07:22Z
-PASS  0. manifest: dob  — OK · 149860 rows · release BIS updated 2026-12-06; DOB NOW updated 2026-12-05 · extracted 2026-12-06T17:30:46Z
+PASS  0. manifest: dob  — OK · 225318 rows · release BIS updated 2026-12-12; DOB NOW updated 2026-12-12 · extracted 2026-12-13T13:39:25Z
 PASS  0. manifest: acris_legals  — OK · 22350 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-07T17:54:34Z
 PASS  0. manifest: acris_master  — OK · 20120 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-07T17:54:34Z
 PASS  0. manifest: acris_parties  — OK · 52838 rows · release ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published) · extracted 2026-12-07T17:54:34Z
@@ -254,7 +254,7 @@ PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 417 inputs, 0 violations
 REGISTER: 39 LOCAL OBSERVED · 301 PUBLISHED TERMS · 52 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
 == letter_gate_test.py
-PASS  planted post-letter deed caught (2301 Grand Concourse)  — new deed 2026-06-10 (doc 2026060800646001) GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC; new DOB filing 2026-09-02: DOB NOW Construction Fence X0144
+PASS  planted post-letter deed caught (2301 Grand Concourse)  — new deed 2026-06-10 (doc 2026060800646001) GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC; new DOB filing 2026-08-24: DOB NOW Alteration X01448337-I1 
 PASS  unchanged letter returns GO (742 E 214th)
 PASS  owner mismatch caught (742 E 214th to prior owner)  — owner mismatch: letter addressed to 'LETTERA, DIANA M', latest ACRIS deed shows 'ABREU, STALIN'
 PASS  unchanged letter returns GO (747 E 180th)  — owner of record COSME, GERARDO; COSME, JULIA
@@ -297,8 +297,18 @@ PASS  LD4 X01446133 (R5): filed FAR 1.92 vs cap 2: within cap; printed as claime
 PASS  LD4 X01493821 (R5): filed FAR 1.86 vs cap 2: within cap; printed as claimed, not verified
 PASS  LD5 no R5D row carries a QRS uplift (0 found)
 PASS  LD6 no assembly-flagged row is letter-ready; 13726 rows print 'assembly-flagged — zoning lot not assembled'
+== town_price_test.py
+PASS  TP1 Mount Vernon: 120 briefs, all in the firm set, each printing its district basis
+PASS  TP2 basis labels as delivered (COUNTY DEPICTION flagged on base districts; ADOPTED LAW on TOD-1/DTOAD/MX-1), none upgraded
+PASS  TP3 Mount Vernon: parking in spaces only, no parking dollars (240 parking lines); no inclusionary; in-lieu window printed as a fact
+PASS  TP4 MX-1: 65 parcels carry the §267-19.A(10)(g) 50%-market-rate condition; 65 unpriced (frontage MISSING: the 2025 roll prints front = 0)
+PASS  TP5 residuals as delivered: 6 unassigned edge parcels, DTOAD 40 of 41 (165.70-3123-11 not in the 2021 county data)
+PASS  TP6 RMF-SC overlay prints flagged wherever carried (15 briefs)
+PASS  TP7 every screen line agrees with its $/BSF against $120 / $125
+PASS  TP8 owner filter and condominium set-aside applied; every acquisition cites roll and equalization (WP 513 briefs)
+PASS  TP9 every town brief and finder row is HELD for Muse's verification
 ```
 
 ## Aggregate
 
-TOTAL: 248 PASS / 0 FAIL (counted from the lines above; code 9993645, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 257 PASS / 0 FAIL (counted from the lines above; code c17b839, clean committed tree for engine, envelope and rules at run start)
