@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOUNTY Finder</title>
+<meta name="claude:search" content="A private search-first finder over a development-site platform: type an address, town, district or developer, or ask a plain question, and it opens the matching lot, town list or developer record. Cobalt title strip with dense datasheet panels for decide, waiting and watch lists. Works like a site-selection dashboard or a parcel finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#e8ecf8);--mut:light-dark(#4a5162,#9aa3bd);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dcf2,#232b47);--cob:#1240e0;--ok:light-dark(#0f7a3d,#5fd48f);--warn:light-dark(#a14a00,#ffb15c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:var(--cob)}:root[data-theme=dark] a{color:#8fa8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#8fa8ff}}
+button,input{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.strip{background:var(--cob);color:#fff}.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:14px}
+.strip h1{font-size:32px}.strip a{color:#fff;text-decoration:none}.held{font-size:13px;background:#fff;color:var(--cob);border-radius:4px;padding:2px 8px;font-weight:600}
+.ask{background:var(--zone);border-bottom:1px solid var(--line)}.ask form{display:flex;gap:8px;padding-block:18px}
+.ask input{flex:1;height:52px;border:2px solid var(--cob);border-radius:8px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.ask button{height:52px;padding:0 20px;border:0;border-radius:8px;background:var(--cob);color:#fff;font-weight:600}
+.hint{font-size:14px;color:var(--mut);padding-bottom:14px}.hint button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;font-size:14px;min-height:44px}
+</style>
+<header class="strip"><div class="wrap"><h1><a href="#home">BOUNTY Finder</a></h1><span class="held">Review build: held for Muse's review</span></div></header>
+<section class="ask"><div class="wrap"><form id="f"><input id="q" placeholder="Find a lot, address, town, developer, or ask a question" aria-label="Search or ask" autocomplete="off"><button>Find</button></form>
+<div class="hint" id="hint">Try: <button data-q="passing sites in Mount Vernon">passing sites in Mount Vernon</button><button data-q="most units in New Rochelle DMU">most units in New Rochelle DMU</button><button data-q="Bronx not read">Bronx lots awaiting a live map read</button><button data-q="60 So Broadway">60 So Broadway</button></div></div></section>
+<style>
+main{padding-block:20px 40px}.say{font-size:15px;color:var(--mut);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:16px}.card h2{font-size:22px;margin-bottom:6px}
+.big{font-family:"Space Grotesk",sans-serif;font-size:44px;line-height:1;color:var(--cob)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.row b{font-weight:600}.row small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--warn);font-weight:600}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-right:4px}
+.lothead{display:grid;gap:8px;margin-bottom:14px}.lothead h2{font-size:36px}.status{font-size:18px;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--cob);margin:12px 0}.tabs button{border:0;background:var(--zone);color:var(--ink);padding:10px 14px;border-radius:8px 8px 0 0;min-height:44px}.tabs button[aria-selected=true]{background:var(--cob);color:#fff}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 14px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.more{margin-top:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 16px;min-height:44px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filters input,.filters select{height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:16px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mut);padding:14px 0 28px}
+</style>
+<main class="wrap" id="v"><p class="say">Loading the platform's data…</p></main>
+<footer><div class="wrap" id="foot">Data: the platform's own outputs only.</div></footer>
+<script>
+{
+let D=null;const $=s=>document.querySelector(s);const V=$('#v');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=x=>x==null?'—':'$'+Math.round(x).toLocaleString('en-US');const n=x=>x==null?'—':Math.round(x).toLocaleString('en-US');
+const norm=s=>String(s||'').toUpperCase().replace(/\bSOUTH\b/g,'SO').replace(/\bNORTH\b/g,'NO').replace(/\bAVENUE\b/g,'AVE').replace(/\bSTREET\b/g,'ST').replace(/[^A-Z0-9]+/g,' ').trim();
+const passing=l=>/^PASS/.test(l.screen);
+function status(l){
+  if(l.tk==='bronx'){const g=l.gate==='NOT READ'?' · live map read required before deciding':l.gate?` · live map ${l.gate.toLowerCase()}`:'';return `${l.rec}${l.psf!=null?` at $${Math.round(l.psf)}/BSF`:''}${g}`}
+  if(l.psf!=null)return `${passing(l)?'Passes':'Fails'} at $${Math.round(l.psf)}/BSF on a recorded sale`;
+  return `No price yet: worth up to ${m(l.ceil)} of land at $125/BSF`}
+const cls=l=>l.psf==null?'':passing(l)?'pass':'fail';
+const rowH=(l,i)=>`<a class="row" href="#lot-${i}"><span><b>${esc(l.addr)}</b> <span class="tag">${esc(l.town)}</span><span class="tag">${esc(l.dist)}</span></span><span class="${cls(l)}">${n(l.units)} units</span><small>${esc(status(l))}${/HELD/.test(l.status)?' · HELD':''}</small></a>`;
+function list(rows,say,limit=60){let k=limit;const draw=()=>{V.innerHTML=`<p class="say">${esc(say)}</p><div>${rows.slice(0,k).map(([l,i])=>rowH(l,i)).join('')}</div>${rows.length>k?`<button class="more" id="more">Show ${Math.min(60,rows.length-k)} more of ${rows.length-k}</button>`:''}`;const b=$('#more');if(b)b.onclick=()=>{k+=60;draw()}};draw()}
+const L=()=>D.lots.map((l,i)=>[l,i]);
+function home(){
+  const dec=L().filter(([l])=>(l.tk==='bronx'&&l.rec==='PURSUE'&&/^READ/.test(l.gate||''))||(l.tk!=='bronx'&&l.psf!=null&&passing(l)&&!/HELD/.test(l.status))).sort((a,b)=>a[0].psf-b[0].psf);
+  V.innerHTML=`<div class="cards">
+  <section class="card"><h2>Decide</h2><div class="big">${dec.length}</div><p class="say">Bronx PURSUE lots past the live map gate, and town sites that pass on a recorded sale. Cheapest first.</p>${dec.slice(0,6).map(([l,i])=>rowH(l,i)).join('')}${dec.length>6?`<button class="more" data-q="passing sites">All ${dec.length}</button>`:''}</section>
+  <section class="card"><h2>Waiting on you</h2>${D.waiting.map(w=>`<div class="row"><span>${esc(w.what)}</span></div>`).join('')}</section>
+  <section class="card"><h2>Watch</h2><div class="big">${D.leads.length}</div><p class="say">New York YIMBY leads. Leads only: never on a lot as fact.</p>${D.leads.slice(0,6).map(x=>`<a class="row" href="${esc(x.link)}"><span><b>${esc(x.address||x.title)}</b> <span class="tag">${esc(x.borough||'—')}</span></span><span>${esc(x.units_reported||x.units_dob||'')}</span><small>${esc(x.verification)}${x.developer_reported?' · '+esc(x.developer_reported):''}</small></a>`).join('')}</section></div>
+  <h2 style="font-size:24px;margin:26px 0 8px">Towns</h2><div class="cards">${Object.entries(D.towns).map(([t,o])=>`<a class="card" style="text-decoration:none;color:inherit" href="#town-${t.toLowerCase().replace(/ /g,'-')}"><h3 style="font-size:22px">${esc(t)}</h3><div class="big">${n(o.n)}</div><span class="say">priced sites</span></a>`).join('')}</div>`;
+  V.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q))}
+function lot(i){const l=D.lots[i];if(!l)return home();let tab='site';
+  const tabs={site:()=>`<dl><dt>Town</dt><dd>${esc(l.town)}</dd><dt>Print key / BBL</dt><dd>${esc(l.key)}</dd><dt>District</dt><dd>${esc(l.dist)}</dd><dt>District basis</dt><dd>${esc(l.basis||'—')}</dd><dt>Lot</dt><dd>${l.lot?n(l.lot)+' SF':'—'}</dd><dt>Owner of record</dt><dd>${esc(l.owner||'—')}</dd>${l.cls?`<dt>Property class</dt><dd>${esc(l.cls)}</dd>`:''}</dl>`,
+   envelope:()=>`<dl><dt>Units</dt><dd>${n(l.units)}</dd><dt>Buildable SF</dt><dd>${n(l.bsf)}</dd><dt>Governing rule</dt><dd>${esc(l.env||'—')}</dd><dt>Flags</dt><dd>${esc(l.flags||'—')}</dd></dl>`,
+   price:()=>`<dl><dt>Acquisition</dt><dd>${l.acq!=null?m(l.acq)+' · '+esc(l.acqb):'No actual price in hand'}</dd><dt>Per buildable SF</dt><dd>${l.psf!=null?'$'+Math.round(l.psf):'—'}</dd><dt>Ceiling at $125/BSF</dt><dd>${m(l.ceil??l.bsf*125)}</dd><dt>Screen</dt><dd>${esc(l.screen)}</dd><dt>Hard cost</dt><dd>${m(l.bsf*200)} to ${m(l.bsf*250)} ($200 to $250/SF; $200 is a floor)</dd><dt>TDC</dt><dd>${m(l.bsf*350)} to ${m(l.bsf*400)}</dd></dl>`,
+   gate:()=>l.tk==='bronx'?`<p>${l.gate==='NOT READ'?'<b>Not read.</b> A worked ZoLa session is required before deciding.':esc(l.gate||'Not a decision-stage brief')}</p>`:'<p>The live map gate applies to NYC lots only.</p>',
+   sources:()=>`<p>Every source line is in the full brief.</p><p><a href="${esc(l.brief)}">Open full brief on GitHub</a></p>`};
+  const draw=()=>{V.innerHTML=`<div class="lothead"><a href="#town-${l.town.toLowerCase().replace(/ /g,'-')}">← ${esc(l.town)}</a><h2>${esc(l.addr)}</h2><div class="status ${cls(l)}">${esc(status(l))}</div><div><span class="tag">${esc(l.dist)}</span><span class="tag">${esc(l.status)}</span></div></div>
+  <div class="tabs" role="tablist">${Object.keys(tabs).map(k=>`<button role="tab" aria-selected="${k===tab}" data-t="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div><div>${tabs[tab]()}</div><p><a href="${esc(l.brief)}">Open full brief</a></p>`;
+   V.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()})};draw()}
+function town(slug){const t=Object.keys(D.towns).find(x=>x.toLowerCase().replace(/ /g,'-')===slug);if(!t)return home();
+  const all=L().filter(([l])=>l.town===t);const ds=[...new Set(all.map(([l])=>l.dist))].sort();
+  V.innerHTML=`<h2 style="font-size:36px">${esc(t)}</h2><p class="say">${n(all.length)} priced sites · ${all.filter(([l])=>l.psf!=null).length} with a recorded price · ${all.filter(([l])=>/HELD/.test(l.status)).length} held</p>
+  <div class="filters"><select id="fd" aria-label="District"><option value="">All districts</option>${ds.map(d=>`<option>${esc(d)}</option>`).join('')}</select><select id="fp" aria-label="Price"><option value="">Any price basis</option><option value="pass">Passes on a recorded sale</option><option value="sale">Has a recorded sale</option><option value="none">No price yet</option></select><select id="fs" aria-label="Sort"><option value="units">Most units</option><option value="psf">Lowest $/BSF</option><option value="ceil">Largest ceiling</option></select></div><div id="tl"></div>`;
+  const go=()=>{const d=$('#fd').value,p=$('#fp').value,s=$('#fs').value;let r=all.filter(([l])=>(!d||l.dist===d)&&(!p||(p==='pass'?l.psf!=null&&passing(l):p==='sale'?l.psf!=null:l.psf==null)));
+   r.sort((a,b)=>s==='psf'?((a[0].psf??1e9)-(b[0].psf??1e9)):s==='ceil'?(b[0].ceil??0)-(a[0].ceil??0):b[0].units-a[0].units);
+   const box=$('#tl');let k=60;const dr=()=>{box.innerHTML=r.slice(0,k).map(([l,i])=>rowH(l,i)).join('')+(r.length>k?`<button class="more" id="tm">Show more (${r.length-k} left)</button>`:'');const b=$('#tm');if(b)b.onclick=()=>{k+=60;dr()}};dr()};
+  ['#fd','#fp','#fs'].forEach(s=>$(s).onchange=go);go()}
+function dev(name){const it=D.devs[name];if(!it)return home();V.innerHTML=`<h2 style="font-size:36px">${esc(name)}</h2><p class="say">From New York YIMBY, as reported. Each item carries its DOB NOW / ZAP verification state.</p>${it.map(x=>`<a class="row" href="${esc(x.link)}"><span><b>${esc(x.addr)}</b> <span class="tag">${esc(x.boro||'—')}</span><span class="tag">${esc(x.role)}</span></span><span>${esc(x.units||'')}</span><small>${esc(x.date)} · ${esc(x.state)}</small></a>`).join('')}`}
+const TOWNW=()=>Object.keys(D.towns);
+function ask(q){$('#q').value=q;q=q.trim();if(!q)return home();const Q=q.toLowerCase(),N=norm(q);
+  const key=D.lots.findIndex(l=>l.key.toLowerCase()===Q);if(key>=0)return go('lot-'+key);
+  const dv=Object.keys(D.devs).find(d=>Q.length>3&&d.toLowerCase().includes(Q));if(dv&&!/ in /.test(Q))return go('dev-'+encodeURIComponent(dv).replace(/[^A-Za-z0-9-]/g,''));
+  const town=TOWNW().find(t=>Q.includes(t.toLowerCase()));
+  const dists=[...new Set(D.lots.map(l=>l.dist))].filter(d=>d&&new RegExp('(^|[^a-z0-9-])'+d.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9-])').test(Q));
+  const wantPass=/\bpass|passing|cheap|under \$?12[05]/.test(Q),wantHeld=/\bheld\b/.test(Q),wantGate=/not read|live map|gate/.test(Q),wantSale=/recorded|sold|sale/.test(Q),wantNone=/no price|unpriced|ceiling/.test(Q);
+  const rec=/\bpursue\b/.test(Q)?'PURSUE':/\bhold\b/.test(Q)?'HOLD':'';
+  const sort=/most units|largest|biggest/.test(Q)?'units':/cheapest|lowest/.test(Q)?'psf':'';
+  const known=town||dists.length||wantPass||wantHeld||wantGate||wantSale||wantNone||rec||sort;
+  if(!known){const hit=L().filter(([l])=>N.length>2&&norm(l.addr).includes(N));if(hit.length===1)return go('lot-'+hit[0][1]);
+    if(hit.length)return list(hit,`${hit.length} lots match the address "${q}".`);
+    return V.innerHTML=`<p class="say">Not in the platform: nothing in the finder files, briefs, release record or leads matches "${esc(q)}".</p><p class="say">The helper reads only the platform's own files. Try an address, a print key or BBL, a town, a district code, a developer name, or a question such as "passing sites in Yonkers".</p>`}
+  let r=L().filter(([l])=>(!town||l.town===town)&&(!dists.length||dists.includes(l.dist))&&(!wantPass||(l.psf!=null&&passing(l)))&&(!wantHeld||/HELD/.test(l.status))&&(!wantGate||(l.tk==='bronx'&&l.gate==='NOT READ'))&&(!wantSale||l.psf!=null)&&(!wantNone||l.psf==null)&&(!rec||l.rec===rec));
+  r.sort((a,b)=>sort==='psf'||wantPass?((a[0].psf??1e9)-(b[0].psf??1e9)):b[0].units-a[0].units);
+  const parts=[town||'all towns',dists.length?dists.join(', '):'',wantPass?'passing on a recorded sale':'',wantSale&&!wantPass?'with a recorded sale':'',wantNone?'with no price yet':'',wantHeld?'held':'',wantGate?'awaiting a live map read':'',rec].filter(Boolean);
+  list(r,`Showing ${r.length.toLocaleString('en-US')} sites: ${parts.join(' · ')}; sorted by ${sort==='psf'||wantPass?'lowest $/BSF':'most units'}.`)}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function route(){if(!D)return;const h=location.hash.slice(1);window.scrollTo(0,0);
+  if(h.startsWith('lot-'))return lot(+h.slice(4));if(h.startsWith('town-'))return town(h.slice(5));
+  if(h.startsWith('dev-')){const d=Object.keys(D.devs).find(x=>encodeURIComponent(x).replace(/[^A-Za-z0-9-]/g,'')===h.slice(4));return d?dev(d):home()}
+  home()}
+$('#f').onsubmit=e=>{e.preventDefault();ask($('#q').value)};
+document.querySelectorAll('#hint [data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+window.addEventListener('hashchange',route);
+fetch('data.json').then(async r=>{const tot=+r.headers.get('content-length')||0;const rd=r.body.getReader();let got=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;V.innerHTML=`<p class="say">Loading the platform's data… ${(got/1e6).toFixed(1)} MB${tot?' of '+(tot/1e6).toFixed(1)+' MB':''}</p>`}
+  const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}D=JSON.parse(new TextDecoder().decode(b));
+  $('#foot').textContent=`Built from the platform's own outputs. ${D.built}`;route()}).catch(e=>{V.innerHTML='<p class="say">The data file did not load.</p>'});
+}
+</script>
+</body></html>
