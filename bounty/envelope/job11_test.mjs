@@ -69,11 +69,11 @@ for (const [k, haf] of [["2030150019", true], ["2026000096+2026000099+2026000100
   check(6, `${b.row.address.slice(0, 22)}: HAF ${haf ? "prices on 50+ unit stacks" : "does not reach 50 units"}`, haf ? /HAF construction layer on .*recycle break-even \$/.test(md) : /HAF: no priced stack reaches its 50-unit minimum/.test(md), haf ? `HAF best ${b.row.haf_best_be} vs bank ${b.row.subsidy_best_be}` : "");
   check(6, `${b.row.address.slice(0, 22)}: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity`, /9% LIHTC SCENARIO \(IF AWARDED/.test(md) && /x 10 at \$[\d.]+ NYC OBSERVED \(/.test(md) && !/NATIONAL average/.test(md) && /leaves a subsidy need of/.test(md), `need $${b.row.nine_need_200} vs capacity $${b.row.nine_capacity_200}`);
 }
-console.log(fails ? `JOB 11: ${fails} FAILED` : "JOB 11 ACCEPTANCE PASS");
-process.exit(fails ? 1 : 0);
 // HDC swap (Nikko via Muse, Dec 13: now, not Dec 16): every brief that prices the HDC route prints the swap line
 { const _fs = await import("node:fs"), _p = await import("node:path"), _u = await import("node:url");
   const D = _p.join(_p.dirname(_u.fileURLToPath(import.meta.url)), "..", "data", "briefs");
   const fl = _fs.readdirSync(D).filter((f) => f.endsWith(".md")).map((f) => _fs.readFileSync(_p.join(D, f), "utf8"));
   const hdc = fl.filter((t) => /HDC BOND SCENARIO|4% LIHTC \+ HDC: first/.test(t)); const sw = hdc.filter((t) => /Series K\/L\/M swap executed 2026-12-13/.test(t));
   console.log(`${hdc.length && sw.length === hdc.length ? "PASS" : "FAIL"}  HDC1 Series K/L/M swap executed Dec 13: ${sw.length} of ${hdc.length} briefs pricing the HDC route print it (K/L/M Preliminary OS, Dec 2, 2026)`); }
+console.log(fails ? `JOB 11: ${fails} FAILED` : "JOB 11 ACCEPTANCE PASS");
+process.exit(fails ? 1 : 0);
