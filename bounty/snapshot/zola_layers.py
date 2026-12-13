@@ -87,7 +87,8 @@ def run(B, m):
         for f in feats:
             try:
                 g = make_valid(shape(f["geometry"]))
-                if not g.is_empty: gs.append(g); ps.append({k: v for k, v in (f.get("properties") or {}).items() if not str(k).startswith(":")})
+                if not g.is_empty: gs.append(g); ps.append({k: (str(v)[:120] if v is not None else v) for k, v in (f.get("properties") or {}).items()
+                               if not str(k).startswith(":") and not re.search(r"the_geom|shape|objectid|globalid|cartodb_id", str(k), re.I)})   # carto ships the_geom_webmercator as a huge hex string
             except Exception:
                 pass
         from shapely.prepared import prep   # prepared geometries: the one-polygon layers (coastal, Appendix I, LDGMA) are huge
