@@ -17,7 +17,13 @@ dist = lambda x: re.search(r"District (.+?); basis", x).group(1)
 incited = lambda t, d: d in CITED[t] or any(re.search(rf"\({re.escape(d)}\)$", k) for k in CITED[t])
 ok(all(B[t] for t in T) and all(incited(t, dist(x)) for t, x in allb), "TB1 every brief sits in a district the town's verified ledger reads and cites (" + ", ".join(f"{t} {len(B[t])}" for t in T) + ")")
 ok(all(re.search(r"(§\s?\d|Table 3?4?5?\.?\d|Table 43-|331 Att\.)", x.split("## 2.")[1].split("## 3.")[0]) for t, x in allb), "TB2 every envelope line is section-cited to the town's own code")
-ok(all("Ceiling the site can pay" in x and "lawful BSF x $125" in x and "screen:" not in x for t, x in allb) and not any(re.search("equaliz", x, re.I) for t, x in allb) and all("$200 is a floor" in x and "($350 to $400/SF)" in x for t, x in allb), "TB3 Nikko's pricing only: no actual prices in hand for these towns, so ceiling math on every brief, no verdict, no equalization; cost conventions printed")
+def _acc(x):
+    m = re.search(r"Acquisition per buildable SF: \$([\d,]+)/BSF; screen: (.+)", x)
+    if m: return "Acquisition (actual): $" in x and "recorded arm's-length sale" in x
+    return "Ceiling the site can pay" in x and "lawful BSF x $125" in x and "screen:" not in x
+ok(all(_acc(x) for t, x in allb) and not any(re.search("equaliz", x, re.I) for t, x in allb) and all("$200 is a floor" in x and "($350 to $400/SF)" in x for t, x in allb), f"TB3 Nikko's pricing only: verdicts only on recorded arm's-length sales ({sum('Acquisition (actual)' in x for t, x in allb)}), ceiling math elsewhere; no equalization; cost conventions printed")
+X = json.load(open(os.path.join(R, "data", "town_exclusions.json")))
+ok(all(not re.search(r"property class 411;", x) for t, x in allb) and all(t in X and "existing_apartment_buildings_411" in X[t] for t in T + ("white-plains", "mount-vernon")), "TB7 existing apartment buildings (class 411) excluded from every town universe (Nikko, Dec 13); excluded count per town: " + ", ".join(f"{t} {X[t]['existing_apartment_buildings_411']}" for t in ("white-plains", "mount-vernon") + T if t in X))
 ok(all("**HELD: not live until Muse verifies.**" in x for t, x in allb) and all(r["status"].startswith("HELD") for t in T for r in F[t]), "TB4 every new town brief and finder row HELD for Muse's verification")
 ok(all(re.search(r"- Parking: .*in spaces", x) and "$" not in [l for l in x.splitlines() if l.startswith("- Parking:")][0] for t, x in allb) and all("Inclusionary:" in x for t, x in allb), "TB5 parking in spaces only (no dollars); inclusionary rule (or its MISSING) printed")
 env = {t: list(csv.DictReader(open(os.path.join(R, "data", f"{t}_envelope.csv")))) for t in T}

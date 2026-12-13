@@ -47,20 +47,33 @@ TOWN_LINES = {
  "yonkers": ["Inclusionary: MISSING (no local inclusionary rule named in the verified Yonkers pack); Yonkers IDA PILOT policy MISSING"],
  "port-chester": ["Inclusionary: §345-405U: 10+ units set aside at least 10% as Affordable AFFH units; rental at or below 60% Westchester AMI; a rule, not priced here"],
 }
+SWIS_TOWN = {"551700": "white-plains", "550800": "mount-vernon", "551000": "new-rochelle", "551200": "peekskill", "554801": "port-chester", "551800": "yonkers"}
 def actual_prices(town):
-    """Recorded arm's-length sales by print key (latest per parcel). White Plains: Muse's ORPTS Sales Web pull (08-orpts-sales-web-comps.txt).
-    Partial-parcel sales are kept out (they do not price the parcel)."""
+    """Recorded arm's-length sales by print key (latest per parcel).
+    1) NYS ORPTS Sales Web county file, Westchester County 2023-Current (pulled 2026-12-13 with Nikko's approval):
+       arms-length, whole-parcel rows; a sale that covers more than one parcel, or a condominium unit, does not price the parcel and is skipped.
+    2) White Plains: Muse's ORPTS Sales Web pull (08-orpts-sales-web-comps.txt), partial-parcel sales kept out."""
     out = {}
-    if town != "white-plains": return out
-    p = os.path.join(ROOT, "inbox", "white-plains-inputs", "08-orpts-sales-web-comps.txt")
-    if not os.path.exists(p): return out
-    for line in open(p):
-        if re.search(r"part of parcel|P/O", line, re.I): continue
-        m = re.search(r"(?:SBL )?(\d{3}\.\d{2}-\d+-[\d.]+)\s+—\s+(?:class \d+\s+—\s+)?(\d{2}/\d{2}/\d{4})\s+—\s+\$([\d,]+)", line)
-        if not m: continue
-        k, dt, pr = m.group(1), m.group(2), float(m.group(3).replace(",", ""))
-        iso = f"{dt[6:]}-{dt[:2]}-{dt[3:5]}"
-        if k not in out or iso > out[k][1]: out[k] = (pr, iso, line.split("—")[0].lstrip("0123456789. ").strip())
+    p = os.path.join(ROOT, "inbox", "orpts-sales-2026-12-13", "westchester_sales_2023_current_filtered.psv")
+    if os.path.exists(p):
+        for r in csv.DictReader(open(p), delimiter="|"):
+            if SWIS_TOWN.get(r["swis"]) != town: continue
+            if (r.get("nbr_of_parcels") or "1").strip() not in ("1", "") or (r.get("condo_flag") or "0").strip() not in ("0", "", "N"): continue
+            k = (r["vlg_print_key"] if town == "port-chester" and r.get("vlg_print_key") else r["print_key"]).strip()
+            try: pr = float(r["sale_price"])
+            except ValueError: continue
+            if pr <= 0: continue
+            if k not in out or r["sale_date"] > out[k][1]: out[k] = (pr, r["sale_date"], "ORPTS Sales Web county file (Westchester 2023-Current, pulled 2026-12-13)")
+    if town == "white-plains":
+        p = os.path.join(ROOT, "inbox", "white-plains-inputs", "08-orpts-sales-web-comps.txt")
+        if os.path.exists(p):
+            for line in open(p):
+                if re.search(r"part of parcel|P/O", line, re.I): continue
+                m = re.search(r"(?:SBL )?(\d{3}\.\d{2}-\d+-[\d.]+)\s+—\s+(?:class \d+\s+—\s+)?(\d{2}/\d{2}/\d{4})\s+—\s+\$([\d,]+)", line)
+                if not m: continue
+                k, dt, pr = m.group(1), m.group(2), float(m.group(3).replace(",", ""))
+                iso = f"{dt[6:]}-{dt[:2]}-{dt[3:5]}"
+                if k not in out or iso > out[k][1]: out[k] = (pr, iso, "NYS ORPTS Sales Web, pulled 2026-12-10 (Muse)")
     return out
 def run(town):
     rel_t = REL.get(town, {})
@@ -77,7 +90,7 @@ def run(town):
     rel = meta.get("publisher_release", "roll year unread")
     out_dir = os.path.join(ROOT, "data", "town_briefs", town); os.makedirs(out_dir, exist_ok=True)
     for f in os.listdir(out_dir): os.remove(os.path.join(out_dir, f))
-    finder, set_aside, missing, condo = [], 0, 0, 0
+    finder, set_aside, missing, condo, existing_apts = [], 0, 0, 0, 0
     seen = set()
     for e in sorted(env, key=lambda x: -float(x.get("lot_sf") or 0)):   # one brief per print key (largest polygon kept)
         if e["printkey"] in seen: continue
@@ -92,6 +105,8 @@ def run(town):
                 condo += 1; continue   # condominium unit parcel on the roll (WP '..N', MV '/N'): an existing building, not a site
         owner = (r or {}).get("primary_owner_last_name") or e.get("owner") or ""
         cls = str((r or {}).get("property_class") or e.get("class") or "")
+        if cls.startswith("411"):
+            existing_apts += 1; continue   # Nikko, Dec 13: existing apartment buildings are out (too expensive to buy, will not pencil after redevelopment)
         if PUBLIC.search(owner) or re.fullmatch(r"\s*(THE )?(CITY|WHITE PLAINS|MOUNT VERNON|MT VERNON|WESTCHESTER)( CITY| COUNTY)?\s*", owner, re.I) or cls[:1] in ("6", "7", "8", "9") or str((r or {}).get("roll_section") or "").strip() == "8":
             set_aside += 1; continue
         bsf = float(e["bsf"])
@@ -127,7 +142,7 @@ def run(town):
             lines.append("- Parking fee-in-lieu: 50% reduction applies to approvals Nov 1, 2025 to Jan 31, 2027 (Zoning Amendment 2026-05-27); stated as a fact, not priced")
         lines += [f"- Parking: {pk_txt}, in spaces ({pk_src}); bedroom mix not set, so the per-bedroom term prints as a rule; no parking cost",
                   "## 3. Price",
-                  (f"- Acquisition (actual): ${acq:,.0f}, recorded arm's-length sale {sale[1]} (NYS ORPTS Sales Web, pulled 2026-12-10; LOCAL OBSERVED)" if acq is not None else "- Acquisition: NO ACTUAL PRICE in hand (no recorded sale, listing or contract)"),
+                  (f"- Acquisition (actual): ${acq:,.0f}, recorded arm's-length sale {sale[1]} ({sale[2]}; LOCAL OBSERVED)" if acq is not None else "- Acquisition: NO ACTUAL PRICE in hand (no recorded sale, listing or contract)"),
                   (f"- Acquisition per buildable SF: ${psf:,.0f}/BSF; screen: {screen}" if psf is not None else f"- Ceiling the site can pay: {int(bsf):,} lawful BSF x $125 = ${ceil125:,.0f} maximum land (${ceil120:,.0f} at the $120 as-of-right screen); no verdict without an actual price"),
                   f"- Assessed value: {av_ref}",
                   f"- Hard cost: ${bsf * 200:,.0f} to ${bsf * 250:,.0f} ($200 to $250/SF; $200 is a floor)",
@@ -145,9 +160,16 @@ def run(town):
         finder.append({"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"],
                        "acq": "" if acq is None else round(acq), "acq_basis": f"recorded sale {sale[1]}" if sale else "NO ACTUAL PRICE", "acq_per_bsf": "" if psf is None else round(psf, 1), "max_land_125": round(ceil125), "screen": screen, "owner": owner, "class": cls, "status": row_status})
     finder.sort(key=lambda x: (x["acq_per_bsf"] == "", x["acq_per_bsf"] if x["acq_per_bsf"] != "" else 0))
+    EXCL[town] = {"existing_apartment_buildings_411": existing_apts, "public_institutional": set_aside, "condominium_units": condo}
     with open(os.path.join(ROOT, "data", f"town_finder_{town}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(finder[0].keys())); w.writeheader(); w.writerows(finder)
     from collections import Counter
     c = Counter(x["screen"] for x in finder)
-    print(f"{town}: {len(finder)} priced briefs ({status}); owner filter set aside {set_aside}; condominium unit parcels set aside {condo}; acquisition MISSING {missing}; screen {dict(c)}; actual prices in hand {len(SALES)}")
+    print(f"{town}: {len(finder)} priced briefs ({status}); owner filter set aside {set_aside}; condominium unit parcels set aside {condo}; existing apartment buildings (class 411) excluded {existing_apts}; acquisition MISSING {missing}; screen {dict(c)}; actual prices in hand {len(SALES)}")
+EXCL = {}
 for t in (sys.argv[1:] or ["white-plains", "mount-vernon", "new-rochelle", "peekskill", "port-chester", "yonkers"]): run(t)
+_xp = os.path.join(ROOT, "data", "town_exclusions.json")
+try: _x = json.load(open(_xp))
+except Exception: _x = {}
+_x.update(EXCL); _x["_rule"] = "Nikko, Dec 13: existing large apartment buildings (property class 411) are out of the town universe: too expensive to buy and they do not pencil after redevelopment. Vacant land and small teardowns stay in."
+json.dump(_x, open(_xp, "w"), indent=1)
