@@ -1,0 +1,11 @@
+{
+ "town": "City of Mount Vernon, NY",
+ "county_layer": "Mount Vernon Parcels",
+ "zoning_layers": [
+  {"name": "city_zoning_2025", "url": "https://gis.cmvny.com/server/rest/services/Planning_ZoningDistricts2025/FeatureServer/10", "code_field": "ZONING"},
+  {"name": "city_zoning_2025_overlay", "url": "https://gis.cmvny.com/server/rest/services/Planning_ZoningDistricts2025/FeatureServer/10", "code_field": "OVERLAY"},
+  {"name": "city_zoning_2025_subzone", "url": "https://gis.cmvny.com/server/rest/services/Planning_ZoningDistricts2025/FeatureServer/10", "code_field": "SUBZONE"}
+ ],
+ "compare": [],
+ "_source": "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/MOUNT_VERNON_FETCH_MEMO.md: City's own layer for district identity only; standards from Ch. 267 and Attachments 1-3"
+}
