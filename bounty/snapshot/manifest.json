@@ -255,6 +255,23 @@
       "source": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nysp_sd/FeatureServer/0",
       "status": "OK"
     },
+    "zola": {
+      "bytes": 333920,
+      "dataset": "ZoLa layer join (per-lot intersecting layers + context tables)",
+      "extracted_utc": "2026-12-13T00:36:29Z",
+      "file": "bounty/snapshot/bx/zola_layers.csv.gz",
+      "gaps": [
+        "Coastal Zone: no source reachable (Socrata none; DCP FeatureServer /^czb$|coastal.?zone.?bound/; Bytes of the Big Apple is a manual download)",
+        "Appendix J Designated M District: no source reachable (Socrata none; DCP FeatureServer /appendixj|designated.?areas.?m/; Bytes of the Big Apple is a manual download)",
+        "ZAP hgx4-8ukb / 2iga-a6mk unreachable (https://data.cityofnewyork.us/resource/2iga-a6mk.json?%24where=starts_with%28bbl)"
+      ],
+      "publisher": "DCP / NYC Open Data (sources per layer)",
+      "publisher_release": "per source",
+      "rows": 89169,
+      "sha256": "bfa3d5f9d8826fc7df21c7fee7b26ab6e4e190a4217303e3fac03fc33a4052a4",
+      "source": "mih: https://data.cityofnewyork.us/resource/m79g-k9r4.geojson?$limit=200000 (291 polygons); ihda: https://data.cityofnewyork.us/resource/w83z-2kf9.geojson?$limit=200000 (0 polygons); fresh: https://data.cityofnewyork.us/resource/cgn7-aehz.geojson?$limit=200000 (3 polygons); ldgma: https://data.cityofnewyork.us/resource/ke4t-kbpi.geojson?$limit=200000 (2 polygons); wap: https://data.cityofnewyork.us/resource/mtfi-jmfv.geojson?$limit=200000 (9 polygons); transit: https://data.cityofnewyork.us/resource/6ztr-wgff.geojson?$limit=200000 (5 polygons); appi: https://data.cityofnewyork.us/resource/dpnc-b2hd.geojson?$limit=200000 (1 polygons); scrd: special_districts.json.gz (DCP nysp_sd): 0 Special Coastal Risk polygons in the Bronx extent; edes_detail: https://data.cityofnewyork.us/resource/hxm3-23vy (14019 rows read, 2014 Bronx); dobnow: https://data.cityofnewyork.us/resource/w9ak-ipjd (0 Bronx NB/DM filings)",
+      "status": "OK"
+    },
     "zoning_districts": {
       "bytes": 609610,
       "dataset": "DCP ZoningDistricts (Bronx extent)",
@@ -282,5 +299,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-12T18:29:24Z"
+  "updated_utc": "2026-12-13T00:36:29Z"
 }

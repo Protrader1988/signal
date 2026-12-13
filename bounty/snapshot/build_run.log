@@ -1,10 +1,14 @@
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shapely/measurement.py:72: RuntimeWarning: invalid value encountered in distance
-  return lib.distance(a, b, **kwargs)
-datasets this run: ['gtz', 'context']
-gtz: 15 polygons
-  gtz: 1s
-context: 89169 lots (1 without geometry), 5277 split, 1544 church-flagged
-  context: 1639s
+MapPLUTO live version 26v3; snapshot 26v3
+datasets this run: ['zola']
+zola: mih <- https://data.cityofnewyork.us/resource/m79g-k9r4.geojson?$limit=200000: 291
+zola: ihda <- https://data.cityofnewyork.us/resource/w83z-2kf9.geojson?$limit=200000: 0
+zola: fresh <- https://data.cityofnewyork.us/resource/cgn7-aehz.geojson?$limit=200000: 3
+zola: ldgma <- https://data.cityofnewyork.us/resource/ke4t-kbpi.geojson?$limit=200000: 2
+zola: wap <- https://data.cityofnewyork.us/resource/mtfi-jmfv.geojson?$limit=200000: 9
+zola: transit <- https://data.cityofnewyork.us/resource/6ztr-wgff.geojson?$limit=200000: 5
+zola: appi <- https://data.cityofnewyork.us/resource/dpnc-b2hd.geojson?$limit=200000: 1
+zola: 89169 lots; 89114 with at least one layer; gaps: ['Coastal Zone: no source reachable (Socrata none; DCP FeatureServer /^czb$|coastal.?zone.?bound/; Bytes of the Big Apple is a manual download)', 'Appendix J Designated M District: no source reachable (Socrata none; DCP FeatureServer /appendixj|designated.?areas.?m/; Bytes of the Big Apple is a manual download)', 'ZAP hgx4-8ukb / 2iga-a6mk unreachable (https://data.cityofnewyork.us/resource/2iga-a6mk.json?%24where=starts_with%28bbl)']
+  zola: 1038s
 
 SNAPSHOT STATUS
   acris              OK      extracted 2026-12-07 (5d)  rows -  release: -
@@ -23,10 +27,11 @@ SNAPSHOT STATUS
   fema_panels        OK      extracted 2026-12-06 (6d)  rows 52  release: effective 2007-09-05 to 2019-08-28
   fema_zones         OK      extracted 2026-12-06 (6d)  rows 799  release: DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28
   gtz                OK      extracted 2026-12-12 (0d)  rows 15  release: updated 2025-12-09
-  hud_qct_dda        OK      extracted 2026-12-07 (4d)  rows 89169  release: 2026 designations, effective 2026-01-01 (FR 2025-09-30)
+  hud_qct_dda        OK      extracted 2026-12-07 (5d)  rows 89169  release: 2026 designations, effective 2026-01-01 (FR 2025-09-30)
   lot_geom           OK      extracted 2026-12-06 (6d)  rows 89169  release: 26v3
   mih_areas          OK      extracted 2026-12-06 (6d)  rows 55  release: service data last edited 2026-11-23
   pluto              OK      extracted 2026-12-06 (6d)  rows 89169  release: 26v3
   special_districts  OK      extracted 2026-12-06 (6d)  rows 80  release: service data last edited 2026-11-23
+  zola               OK      extracted 2026-12-13 (0d)  rows 89169  release: per source
   zoning_districts   OK      extracted 2026-12-06 (6d)  rows 1053  release: service data last edited 2022-12-14
   ztld               OK      extracted 2026-12-06 (6d)  rows 89301  release: 2026-11-05
