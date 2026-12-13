@@ -1,7 +1,7 @@
-# BOUNTY integrity — 2026-12-13T13:35:20Z
+# BOUNTY integrity — 2026-12-13T14:31:48Z
 
-**CONFLICTS**: 53 named conflicts
-ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-13T13:22:20Z.
+**CONFLICTS**: 62 named conflicts
+ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-13T14:00:34Z.
 
 ## board (3)
 - **board_export.csv** line 10 · 4638 White Plains Rd · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
@@ -27,7 +27,7 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-13T13
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 
-## schema (36)
+## schema (45)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
@@ -64,6 +64,15 @@ ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-13T13
 - **offmarket.csv** line 223 · 3914 Laconia Avenue: line 223 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 224 · 4231 Byron Avenue: line 224 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 225 · 845 East 219 Street: line 225 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 226 · 68 East Burnside Avenue: line 226 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 227 · 6 East Burnside Avenue: line 227 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 228 · 2111 Clinton Avenue: line 228 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 229 · 2241 Southern Boulevard: line 229 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 230 · 681 East Tremont Avenue: line 230 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 231 · 668 Crescent Avenue: line 231 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 232 · 4315 Martha Avenue: line 232 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 233 · 4306 Vireo Avenue: line 233 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 234 · 1454 Needham Avenue: line 234 has 13 fields, header has 14 → quote any value containing a comma
 
 ## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
