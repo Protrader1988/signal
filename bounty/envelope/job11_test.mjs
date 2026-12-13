@@ -71,3 +71,9 @@ for (const [k, haf] of [["2030150019", true], ["2026000096+2026000099+2026000100
 }
 console.log(fails ? `JOB 11: ${fails} FAILED` : "JOB 11 ACCEPTANCE PASS");
 process.exit(fails ? 1 : 0);
+// HDC swap (Nikko via Muse, Dec 13: now, not Dec 16): every brief that prices the HDC route prints the swap line
+{ const _fs = await import("node:fs"), _p = await import("node:path"), _u = await import("node:url");
+  const D = _p.join(_p.dirname(_u.fileURLToPath(import.meta.url)), "..", "data", "briefs");
+  const fl = _fs.readdirSync(D).filter((f) => f.endsWith(".md")).map((f) => _fs.readFileSync(_p.join(D, f), "utf8"));
+  const hdc = fl.filter((t) => /HDC BOND SCENARIO|4% LIHTC \+ HDC: first/.test(t)); const sw = hdc.filter((t) => /Series K\/L\/M swap executed 2026-12-13/.test(t));
+  console.log(`${hdc.length && sw.length === hdc.length ? "PASS" : "FAIL"}  HDC1 Series K/L/M swap executed Dec 13: ${sw.length} of ${hdc.length} briefs pricing the HDC route print it (priced on the latest terms in hand, 2026 Series G/H)`); }
