@@ -24,9 +24,9 @@ def run(B, m):
         return None, None
 
     CARTO = "https://carto.nycplanningdigital.com/api/v2/sql"
-    def carto_geo(table):
+    def carto_geo(table, extra=""):
         if not table: return None, None
-        q = (f"SELECT * FROM {table} WHERE ST_Intersects(the_geom, ST_MakeEnvelope({BX_ENV['xmin']},{BX_ENV['ymin']},{BX_ENV['xmax']},{BX_ENV['ymax']},4326))")
+        q = (f"SELECT * FROM {table} WHERE ST_Intersects(the_geom, ST_MakeEnvelope({BX_ENV['xmin']},{BX_ENV['ymin']},{BX_ENV['xmax']},{BX_ENV['ymax']},4326)){extra}")
         try:
             log(f"carto {table} ..."); gj = get(CARTO, {"q": q, "format": "GeoJSON"}, tries=2, timeout=120); log(f"carto {table}: {len(gj.get('features') or [])} features")
             if gj.get("features"): return gj["features"], f"{CARTO}?q=SELECT * FROM {table} (ZoLa's own table)"
@@ -73,7 +73,7 @@ def run(B, m):
     from shapely.ops import transform
     from pyproj import Transformer
     tf = Transformer.from_crs(4326, 2263, always_xy=True).transform
-    idx = {}
+    idx, RAW = {}, {}
     for key, disp, table, ids, rx in LAYERS:
         feats, src = carto_geo(table)
         if not feats and ids: feats, src = soda_geo(ids)
@@ -97,6 +97,7 @@ def run(B, m):
             for q in (getattr(x, "geoms", None) or [x]):
                 if q.geom_type in ("Polygon", "MultiPolygon") and not q.is_empty:
                     for qq in (getattr(q, "geoms", None) or [q]): parts.append(qq); owner.append(j)
+        RAW[key] = gs
         idx[key] = (disp, STRtree(parts), owner, ps); used[key] = f"{src} ({len(gs)} polygons)"
         log(f"{key} <- {src}: {len(gs)}")
     # special districts already in the snapshot (DCP nysp_sd): Special Coastal Risk Districts by name
@@ -176,6 +177,42 @@ def run(B, m):
         d = {}
         for a, bq in zip(li, pi): d.setdefault(valid[a], set()).add(owner[bq])
         HIT[key] = d; log(f"bulk {key}: {len(d)} lots")
+    # ---- (a) DCP zoning geodatabase cross-check (ZoLa's carto copies of the mm69-vrje classes) ----
+    from shapely.ops import transform as _tr
+    to_ft = lambda g0: _tr(tf, g0)
+    GDB = {}
+    for gk, table, extra, lab in (("zd", "dcp_zoning_districts", "", "zonedist"), ("co", "dcp_commercial_overlays", "", "overlay"),
+                                   ("lh", "dcp_limited_height_districts", "", "lhlbl"), ("am", "dcp_zoning_map_amendments", " AND status = 'Adopted'", None)):
+        feats, src = carto_geo(table, extra)
+        if feats is None:
+            if gk == "lh":
+                used["gdb_lh"] = f"carto {table}: 0 polygons intersect the Bronx extent"; GDB[gk] = ([], [], None); continue
+            gaps.append(f"geodatabase {table}: unreachable on ZoLa carto"); continue
+        gs2, ps2 = [], []
+        for f in feats:
+            try:
+                g0 = make_valid(shape(f["geometry"]))
+                if not g0.is_empty: gs2.append(g0); ps2.append({k: v for k, v in (f.get("properties") or {}).items() if not re.search(r"the_geom|shape|cartodb", str(k), re.I)})
+            except Exception: pass
+        GDB[gk] = (gs2, ps2, STRtree(gs2)); used[f"gdb_{gk}"] = f"{src} ({len(gs2)} polygons)"; log(f"gdb {gk}: {len(gs2)}")
+    GSH = {}   # (gk, lot index) -> list of (props, share)
+    for gk, (gs2, ps2, t2) in GDB.items():
+        if t2 is None: continue
+        li, pi = t2.query(arr, predicate="intersects")
+        for a, bq in zip(li, pi):
+            n0 = valid[a]; lg = lotg[n0]
+            try:
+                la = to_ft(lg).area; sh = to_ft(lg.intersection(gs2[bq])).area / la if la else 0
+            except Exception: sh = 0
+            GSH.setdefault((gk, n0), []).append((ps2[bq], sh))
+        log(f"gdb shares {gk}: {sum(1 for k in GSH if k[0] == gk)} lots")
+    # MIH / IHDA shares for the Appendix F determination
+    for key in ("mih", "ihda"):
+        if key not in idx: continue
+        disp, tree, owner, ps = idx[key]
+        for n0, js in HIT[key].items():
+            lg = lotg[n0]; la = to_ft(lg).area or 1
+            GSH[(key, n0)] = [(ps[j], to_ft(lg.intersection(RAW[key][j])).area / la) for j in js]
     sdt = STRtree([x for x, _ in sd]) if sd else None
     SDH = {}
     if sdt is not None:
@@ -185,7 +222,7 @@ def run(B, m):
         if n % 10000 == 0: log(f"join {n}")
         b = r["BBL"]; rings = geom.get(b) or []
         row = {"bbl": b, "layers": "", "mih_detail": "", "ihda_detail": "", "fresh_detail": "", "coastal": "", "scrd": "", "ldgma": "", "wap": "", "appj": "",
-               "transit_zone": "", "appendix_i": "", "gtz": (ctxp.get(b) or {}).get("gtz", ""), "edes_geo": "", "edes_detail": "", "zfa": "ZFA not evaluated: no published dataset"}
+               "transit_zone": "", "appendix_i": "", "gtz": (ctxp.get(b) or {}).get("gtz", ""), "edes_geo": "", "edes_detail": "", "gdb_districts": "", "gdb_overlays": "", "gdb_limited_height": "", "gdb_amendments": "", "mih_share": "", "ihda_share": "", "hist_district": "", "zfa": "ZFA not evaluated: no published dataset"}
         hits = []
         if lotg[n] is not None:
             for key, (disp, tree, owner, ps) in idx.items():
@@ -196,6 +233,15 @@ def run(B, m):
                 col = {"mih": "mih_detail", "ihda": "ihda_detail", "fresh": "fresh_detail", "coastal": "coastal", "ldgma": "ldgma", "wap": "wap", "appj": "appj", "transit": "transit_zone", "appi": "appendix_i", "edes": "edes_geo"}[key]
                 row[col] = det or "Y"
             if n in SDH: hits.append("Special Coastal Risk District"); row["scrd"] = SDH[n]
+        fmt = lambda L, lab: "; ".join(f"{p.get(lab)} {sh:.1%}" for p, sh in sorted(L, key=lambda x: -x[1]) if sh >= 0.001)
+        row["gdb_districts"] = fmt(GSH.get(("zd", n), []), "zonedist")
+        row["gdb_overlays"] = fmt(GSH.get(("co", n), []), "overlay")
+        row["gdb_limited_height"] = fmt(GSH.get(("lh", n), []), "lhlbl")
+        row["gdb_amendments"] = "; ".join(f"{p.get('project_na')} (ULURP {p.get('ulurpno')}, effective {str(p.get('effective') or 'n/a')[:10]}, {sh:.1%} of lot)" for p, sh in sorted(GSH.get(("am", n), []), key=lambda x: str(x[0].get('effective') or ''), reverse=True) if sh >= 0.001)
+        row["mih_share"] = "; ".join(f"{p.get('projectna') or p.get('projectnam') or p.get('project_na') or '?'} {sh:.2%}" for p, sh in GSH.get(("mih", n), []))
+        row["ihda_share"] = "; ".join(f"{p.get('projectnam') or p.get('projectna') or '?'} {sh:.2%}" for p, sh in GSH.get(("ihda", n), []))
+        if (r.get("HistDist") or "").strip():
+            hits.insert(0, "Historic District"); row["hist_district"] = r["HistDist"].strip()
         e = ed.get(b, [])
         if e or (r.get("EDesigNum") or "").strip() or row["edes_geo"]:
             hits.append("Environmental Designation")
@@ -205,10 +251,45 @@ def run(B, m):
             row["edes_detail"] = "; ".join(sorted({_e(x) for x in e}))[:700] or f"PLUTO EDesigNum {r.get('EDesigNum')} (hxm3-23vy detail not found for this BBL)"
         # ZoLa's own list order, from hand reads 2026-12-13 (Boone, Gerard, Revere, Westchester Ave, Park Ave). Transit Zone and GTZ are
         # standing fields, not list entries: ZoLa does not show them in INTERSECTING MAP LAYERS.
-        order = ["Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Special Coastal Risk District", "Lower Density Growth Management Zone", "Mandatory Inclusionary Housing Area", "Waterfront Access Plan", "Appendix J Designated M District", "Environmental Designation", "Appendix I"]
+        order = ["Historic District", "Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Special Coastal Risk District", "Lower Density Growth Management Zone", "Mandatory Inclusionary Housing Area", "Waterfront Access Plan", "Appendix J Designated M District", "Environmental Designation", "Appendix I"]
         hits = list(dict.fromkeys(hits))
         row["layers"] = "; ".join(x for x in order if x in hits)
         out.append(row)
+    # ---- (b) Appendix F determination register: DCP MIH/IHDA layer vs MapPLUTO, decided by the lot's share of the Appendix F area ----
+    def det(share):
+        if share >= 0.5: return "WITHIN: the Appendix F area covers the lot; the DCP layer is supported"
+        if share < 0.01: return "BOUNDARY CONTACT ONLY: the Appendix F area touches the lot edge; the lot is outside; MapPLUTO is supported"
+        return f"PARTIALLY WITHIN ({share:.1%}): the program applies to the portion of the zoning lot inside the Appendix F area"
+    def cite(p):
+        nm = p.get("projectnam") or p.get("projectna") or p.get("project_na") or p.get("name") or "?"
+        dt = str(p.get("dateadopte") or p.get("dateadopted") or p.get("date_adopted") or "")[:10]
+        cd = p.get("cd") or p.get("communitydistrict") or ""
+        return f"ZR Appendix F, Bronx{(' Community District ' + str(cd)) if cd else ''}: {nm}{(' (adopted ' + dt + ')') if dt else ''}"
+    reg = []
+    for n0, r in enumerate(pluto):
+        pm = any(str(r.get(k) or "").strip().lower() not in ("", "none", "null", "0", "n", "0.0") for k in ("MIHOption1", "MIHOption2", "MIHOption3", "MIHOption4"))
+        for key, lab in (("mih", "MIH"), ("ihda", "IHDA")):
+            L = GSH.get((key, n0), [])
+            mx = max((sh for _, sh in L), default=0.0)
+            layer_in = bool(L); pl = pm if key == "mih" else None
+            if key == "mih" and layer_in == pm and (not layer_in or mx >= 0.5): continue
+            if key == "ihda" and (not layer_in or mx >= 0.5): continue
+            p = max(L, key=lambda x: x[1])[0] if L else {}
+            reg.append({"bbl": r["BBL"], "address": r.get("Address", ""), "program": lab, "dcp_layer": "IN" if layer_in else "OUT", "mapluto": ("IN" if pl else "OUT") if pl is not None else "n/a (no MapPLUTO field)",
+                        "max_share": f"{mx:.4f}", "determination": det(mx) if layer_in else "OUTSIDE the Appendix F areas per the DCP layer; MapPLUTO MIH field set: UNRESOLVED, check the Appendix F map for the community district",
+                        "citation": cite(p) if p else "ZR Appendix F (no intersecting area)", "status": "DETERMINED" if (layer_in and (mx >= 0.5 or mx < 0.01)) else "UNRESOLVED"})
+    import csv as _csv, os as _os
+    rp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "appendix_f_register.csv")
+    with open(rp, "w", newline="") as fh:
+        w0 = _csv.DictWriter(fh, ["bbl", "address", "program", "dcp_layer", "mapluto", "max_share", "determination", "citation", "status"]); w0.writeheader(); w0.writerows(reg)
+    used["appendix_f_register"] = f"bounty/snapshot/appendix_f_register.csv ({len(reg)} rows: {sum(1 for x in reg if x['status'] == 'UNRESOLVED')} UNRESOLVED)"
+    log(used["appendix_f_register"])
+    try:
+        cc = soda_rows("7isb-wh4c", "1=1")
+        cf = sorted({k for c0 in cc for k in c0 if not k.startswith(":")})
+        B.write_csv_gz("acris_doc_types.csv.gz", cc, cf); used["acris_doc_types"] = f"{SODA}/resource/7isb-wh4c ({len(cc)} codes)"
+    except Exception as e:
+        gaps.append(f"ACRIS document control codes 7isb-wh4c unreachable ({str(e)[:80]})")
     F = list(out[0].keys())
     e1 = B.write_csv_gz("zola_layers.csv.gz", out, F)
     zf = ["project_id", "project_name", "project_status", "public_status", "ulurp_non", "actions", "project_brief", "certified_referred", "approval_date", "completed_date", "dcp_units", "proposed_units"]
