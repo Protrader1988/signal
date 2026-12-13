@@ -112,16 +112,16 @@
       "status": "OK"
     },
     "dob": {
-      "board_bbls": 414,
-      "bytes": 7007864,
+      "board_bbls": 31799,
+      "bytes": 11386429,
       "dataset": "DOB job filings, Bronx (BIS NB/A1/DM all lots + full BIS history for board BBLs + all DOB NOW filings)",
-      "extracted_utc": "2026-12-06T17:30:46Z",
+      "extracted_utc": "2026-12-13T13:39:25Z",
       "file": "bounty/snapshot/bx/dob_filings.csv.gz",
-      "note": "DOB NOW job filings (w9ak-ipjd) publish no Bronx rows (boroughs present: ['Brooklyn', 'Manhattan', 'Queens']); DOB NOW approved permits (rbx6-tga4, updated 2026-12-04) used for the Bronx The watcher is therefore PERMITS-BASED for DOB NOW (a filing shows when a permit issues, not when it is filed). The new-filings feed is re-checked for Bronx rows on every DOB refresh (weekly, so at least monthly); when Bronx rows appear it is used automatically.",
+      "note": "",
       "publisher": "NYC Department of Buildings",
-      "publisher_release": "BIS updated 2026-12-06; DOB NOW updated 2026-12-05",
-      "rows": 149860,
-      "sha256": "01cf3c3f55113226db1f155faeacb4d46adb74baf2d240d2aeaaef5dec8033e3",
+      "publisher_release": "BIS updated 2026-12-12; DOB NOW updated 2026-12-12",
+      "rows": 225318,
+      "sha256": "eea77be8b1d17ce26013a5fab17de67c7a980c085772aba2d61d63f47f0a6e37",
       "source": "https://data.cityofnewyork.us/resource/ic3t-wcy2 ; https://data.cityofnewyork.us/resource/w9ak-ipjd",
       "status": "OK"
     },
@@ -295,5 +295,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-13T13:22:20Z"
+  "updated_utc": "2026-12-13T13:39:25Z"
 }
