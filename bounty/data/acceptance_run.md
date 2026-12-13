@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T17:29:23Z · finished 2026-12-13T17:30:09Z · code 8da79ce
+Started 2026-12-13T17:42:37Z · finished 2026-12-13T17:43:41Z · code 75fe26ec
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 17:29 2026-12-13 17:30 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 17:43 UTC
 
 ```
 == brief_test.mjs
@@ -307,11 +307,11 @@ PASS  TP6 RMF-SC overlay prints flagged wherever carried (15 briefs)
 PASS  TP7 pricing on Nikko's numbers only: verdicts only on actual recorded prices (11), ceiling math (lawful BSF x $125) on the rest (693); no equalization proxy; assessed value a labeled reference line only
 PASS  TP7b hard cost $200-250/SF with the $200 floor and TDC $350-400/SF on every brief
 PASS  TP8 owner filter and condominium set-aside applied (WP 513 briefs)
-PASS  TP9 towns' release stands (666 briefs LIVE) and the re-pricing is marked HELD for Muse on every one
+PASS  TP9 full release (Nikko, Dec 13): re-pricing hold cleared; every town brief (704) and finder row LIVE, none HELD
 PASS  TP10 MX-1 release recorded and standing (33 briefs, 33 rows LIVE)
-PASS  TP11 MVW Option 3: MVW-C mixed-use form, MVW-H/T conservative apartment form (13 tower-qualifying parcels priced on the apartment form, tower unpriced); 38 briefs and rows HELD for Muse; §267-19.B(8) parking in spaces
+PASS  TP11 MVW Option 3: MVW-C mixed-use form, MVW-H/T conservative apartment form (13 tower-qualifying parcels priced on the apartment form, tower unpriced); 38 briefs and rows released LIVE; §267-19.B(8) parking in spaces
 ```
 
 ## Aggregate
 
-TOTAL: 260 PASS / 0 FAIL (counted from the lines above; code 8da79ce, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 260 PASS / 0 FAIL (counted from the lines above; code 75fe26ec, clean committed tree for engine, envelope and rules at run start)
