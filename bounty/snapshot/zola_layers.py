@@ -3,7 +3,10 @@ Fetches each ZoLa layer from its published source with alternates, joins per Bro
 zola_layers.csv.gz (per-lot intersecting layers, ZoLa display names, plus detail) and the context tables
 zap_projects.csv.gz, zap_bbls.csv.gz, dobnow_nb_dm.csv.gz, edes_detail.csv.gz. Any source that cannot be
 reached after its alternates is carried as a named GAP in the manifest entry, never silently dropped."""
-import json, re
+import json, re, time, sys
+T0 = time.time()
+def log(msg):
+    print(f"zola [{time.time() - T0:6.0f}s] {msg}", flush=True)
 
 def run(B, m):
     get, SODA, FS, BX_ENV = B.get, B.SODA, B.FS, B.BX_ENV
@@ -13,7 +16,7 @@ def run(B, m):
         for ds in ids:
             for url in (f"{SODA}/resource/{ds}.geojson?$limit=200000", f"{SODA}/api/geospatial/{ds}?method=export&format=GeoJSON"):
                 try:
-                    gj = get(url, tries=3)
+                    log(f"soda {url}"); gj = get(url, tries=2, timeout=120)
                     if gj.get("features"):
                         return gj["features"], url
                 except Exception as e:
@@ -25,7 +28,7 @@ def run(B, m):
         if not table: return None, None
         q = (f"SELECT * FROM {table} WHERE ST_Intersects(the_geom, ST_MakeEnvelope({BX_ENV['xmin']},{BX_ENV['ymin']},{BX_ENV['xmax']},{BX_ENV['ymax']},4326))")
         try:
-            gj = get(CARTO, {"q": q, "format": "GeoJSON"}, tries=3)
+            log(f"carto {table} ..."); gj = get(CARTO, {"q": q, "format": "GeoJSON"}, tries=2, timeout=120); log(f"carto {table}: {len(gj.get('features') or [])} features")
             if gj.get("features"): return gj["features"], f"{CARTO}?q=SELECT * FROM {table} (ZoLa's own table)"
         except Exception as e:
             print(f"zola: carto {table} failed: {str(e)[:120]}")
@@ -88,7 +91,7 @@ def run(B, m):
             except Exception:
                 pass
         idx[key] = (disp, STRtree(gs), gs, ps); used[key] = f"{src} ({len(gs)} polygons)"
-        print(f"zola: {key} <- {src}: {len(gs)}")
+        log(f"{key} <- {src}: {len(gs)}")
     # special districts already in the snapshot (DCP nysp_sd): Special Coastal Risk Districts by name
     sd = []
     try:
@@ -99,37 +102,60 @@ def run(B, m):
         used["scrd"] = f"special_districts.json.gz (DCP nysp_sd): {len(sd)} Special Coastal Risk polygons in the Bronx extent"
     except Exception as e:
         gaps.append(f"Special Coastal Risk District: special_districts snapshot unreadable ({e})")
+    def soda_rows(ds, where, page=50000):
+        rows, off = [], 0
+        while True:
+            chunk = get(f"{SODA}/resource/{ds}.json", {"$where": where, "$limit": page, "$offset": off, "$order": ":id"}, tries=2, timeout=120)
+            rows += chunk
+            if len(chunk) < page: return rows
+            off += page
+    def cols(ds):
+        try: return set(B.soda_meta(ds)["columns"])
+        except Exception as e: log(f"meta {ds} failed {e}"); return set()
+    def pick(c, *names):
+        return next((n for n in names if n in c), None)
     # E-designation detail (hxm3-23vy)
-    ed = {}
+    ed, rows = {}, []
+    c = cols("hxm3-23vy"); log(f"hxm3-23vy columns: {sorted(c)}")
+    k = pick(c, "bbl", "bbl_number"); bo = pick(c, "borocode", "boro", "borough")
     try:
-        rows = B.soda_all("hxm3-23vy", "borocode='2' OR borough='BX' OR bbl like '2%'")
-    except Exception:
-        try: rows = B.soda_all("hxm3-23vy", "1=1")
-        except Exception as e: rows = []; gaps.append(f"E-designation detail hxm3-23vy unreachable ({str(e)[:80]})")
+        rows = soda_rows("hxm3-23vy", f"starts_with({k},'2')" if k else (f"{bo} in('2','BX','BRONX','Bronx')" if bo else "1=1"))
+        used["edes_detail"] = f"{SODA}/resource/hxm3-23vy ({len(rows)} rows)"
+    except Exception as e:
+        gaps.append(f"E-designation detail hxm3-23vy unreachable ({str(e)[:80]})")
     for r in rows:
-        b = str(r.get("bbl") or "").split(".")[0]
-        if not b.startswith("2"): continue
-        ed.setdefault(b, []).append(r)
-    if rows: used["edes_detail"] = f"{SODA}/resource/hxm3-23vy ({len(rows)} rows read, {sum(len(v) for v in ed.values())} Bronx)"
-    # ZAP projects and BBLs (pending / adopted actions), DOB NOW NB/DM filings
+        b = str(r.get(k or "bbl") or "").split(".")[0]
+        if b.startswith("2"): ed.setdefault(b, []).append(r)
+    log(f"edes detail: {len(rows)} rows, {len(ed)} Bronx BBLs")
+    # ZAP projects and BBLs, DOB NOW NB/DM filings
     zap, zbbl, dob = [], [], []
     try:
-        zbbl = B.soda_all("2iga-a6mk", "starts_with(bbl,'2')")
+        c = cols("2iga-a6mk"); k = pick(c, "bbl"); log(f"2iga-a6mk columns: {sorted(c)}")
+        zbbl = soda_rows("2iga-a6mk", f"starts_with({k},'2')" if k else "1=1")
+        zbbl = [z for z in zbbl if str(z.get(k or "bbl", "")).startswith("2")]
         used["zap_bbl"] = f"{SODA}/resource/2iga-a6mk ({len(zbbl)} Bronx BBL rows)"
-        zap = B.soda_all("hgx4-8ukb", "borough='Bronx'")
+        c = cols("hgx4-8ukb"); bo = pick(c, "borough", "primary_borough"); log(f"hgx4-8ukb columns: {sorted(c)}")
+        ids = {z.get("project_id") for z in zbbl}
+        zap = [z for z in soda_rows("hgx4-8ukb", f"upper({bo})='BRONX'" if bo else "1=1") if z.get("project_id") in ids or not ids]
         used["zap"] = f"{SODA}/resource/hgx4-8ukb ({len(zap)} Bronx projects)"
     except Exception as e:
         gaps.append(f"ZAP hgx4-8ukb / 2iga-a6mk unreachable ({str(e)[:80]})")
+    log(f"zap: {len(zap)} projects, {len(zbbl)} bbl rows")
     try:
-        dob = B.soda_all("w9ak-ipjd", "borough='BRONX' AND job_type in('New Building','Full Demolition')")
+        c = cols("w9ak-ipjd"); bo = pick(c, "borough"); jt = pick(c, "job_type"); log(f"w9ak-ipjd columns: {sorted(c)[:60]}")
+        w = " AND ".join(x for x in [f"upper({bo})='BRONX'" if bo else "", f"{jt} in('New Building','Full Demolition')" if jt else ""] if x) or "1=0"
+        dob = soda_rows("w9ak-ipjd", w)
         used["dobnow"] = f"{SODA}/resource/w9ak-ipjd ({len(dob)} Bronx NB/DM filings)"
     except Exception as e:
         gaps.append(f"DOB NOW filings w9ak-ipjd unreachable ({str(e)[:80]})")
+    log(f"dob: {len(dob)} filings")
     # per-lot join
     pluto = B.read_csv_gz("pluto.csv.gz"); geom = B.read_json_gz("lot_geom.json.gz")
     ctxp = {r["bbl"]: r for r in B.read_csv_gz("lot_context.csv.gz")}
     out = []
-    for r in pluto:
+    log(f"join start: {len(pluto)} lots")
+    for n, r in enumerate(pluto):
+        if n % 10000 == 0: log(f"join {n}")
         b = r["BBL"]; rings = geom.get(b) or []
         row = {"bbl": b, "layers": "", "mih_detail": "", "ihda_detail": "", "fresh_detail": "", "coastal": "", "scrd": "", "ldgma": "", "wap": "", "appj": "",
                "transit_zone": "", "appendix_i": "", "gtz": (ctxp.get(b) or {}).get("gtz", ""), "edes_geo": "", "edes_detail": "", "zfa": "ZFA not evaluated: no published dataset"}
@@ -163,7 +189,7 @@ def run(B, m):
     zf = ["project_id", "project_name", "project_status", "public_status", "ulurp_non", "actions", "project_brief", "certified_referred", "approval_date", "completed_date", "dcp_units", "proposed_units"]
     B.write_csv_gz("zap_projects.csv.gz", [{k: z.get(k, "") for k in zf} | {"raw_keys": ",".join(sorted(z))[:300]} for z in zap], zf + ["raw_keys"])
     B.write_csv_gz("zap_bbls.csv.gz", [{"project_id": z.get("project_id", ""), "bbl": str(z.get("bbl", "")).split(".")[0]} for z in zbbl], ["project_id", "bbl"])
-    df = ["job_filing_number", "filing_status", "job_type", "house_no", "street_name", "block", "lot", "bin", "proposed_dwelling_units", "filing_date", "current_status_date"]
+    df = sorted({k for d in dob[:500] for k in d if not k.startswith(":")})[:40] or ["job_filing_number"]
     B.write_csv_gz("dobnow_nb_dm.csv.gz", [{k: d.get(k, "") for k in df} for d in dob], df)
     B.entry(m, "zola", dataset="ZoLa layer join (per-lot intersecting layers + context tables)", publisher="DCP / NYC Open Data (sources per layer)",
             source="; ".join(f"{k}: {v}" for k, v in used.items()), publisher_release="per source", rows=len(out), gaps=gaps, **e1)
