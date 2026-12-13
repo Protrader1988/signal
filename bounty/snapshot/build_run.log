@@ -1,5 +1,12 @@
-MapPLUTO live version 26v3; snapshot 26v3
-datasets this run: []
+datasets this run: ['nys_roll']
+nys_roll white-plains: roll 2025, 14044 parcels
+nys_roll mount-vernon: roll 2025, 11174 parcels
+nys_roll new-rochelle: roll 2025, 16051 parcels
+nys_roll peekskill: roll 2025, 6423 parcels
+nys_roll port-chester: roll 2025, 5061 parcels
+nys_roll yonkers: roll 2025, 36446 parcels
+equalization: 1495 Westchester rows; columns ['county_name', 'equalization_rate', 'municipality_name', 'rate_year', 'swis_code', 'type', 'village_name']
+  nys_roll: 127s
 
 SNAPSHOT STATUS
   acris              OK      extracted 2026-12-07 (6d)  rows -  release: -
@@ -26,6 +33,7 @@ SNAPSHOT STATUS
   nys_roll_peekskill OK      extracted 2026-12-13 (0d)  rows 6423  release: roll year 2025
   nys_roll_port-chester OK      extracted 2026-12-13 (0d)  rows 5061  release: roll year 2025
   nys_roll_white-plains OK      extracted 2026-12-13 (0d)  rows 14044  release: roll year 2025
+  nys_roll_yonkers   OK      extracted 2026-12-13 (0d)  rows 36446  release: roll year 2025
   pluto              OK      extracted 2026-12-06 (7d)  rows 89169  release: 26v3
   special_districts  OK      extracted 2026-12-06 (7d)  rows 80  release: service data last edited 2026-11-23
   westchester_equalization OK      extracted 2026-12-13 (0d)  rows 1495  release: -
