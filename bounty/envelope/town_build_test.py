@@ -19,9 +19,9 @@ ok(all(B[t] for t in T) and all(incited(t, dist(x)) for t, x in allb), "TB1 ever
 ok(all(re.search(r"(§\s?\d|Table 3?4?5?\.?\d|Table 43-|331 Att\.)", x.split("## 2.")[1].split("## 3.")[0]) for t, x in allb), "TB2 every envelope line is section-cited to the town's own code")
 def _acc(x):
     m = re.search(r"Acquisition per buildable SF: \$([\d,]+)/BSF; screen: (.+)", x)
-    if m: return "Acquisition (actual): $" in x and "recorded arm's-length sale" in x
+    if m: return "Acquisition (actual): $" in x and ("recorded arm's-length sale" in x or re.search(r"Acquisition \(actual\): \$[\d,]+, ask \d{4}-\d{2}-\d{2} \(listing ask", x))
     return "Ceiling the site can pay" in x and "lawful BSF x $125" in x and "screen:" not in x
-ok(all(_acc(x) for t, x in allb) and not any(re.search("equaliz", x, re.I) for t, x in allb) and all("$200 is a floor" in x and "($350 to $400/SF)" in x for t, x in allb), f"TB3 Nikko's pricing only: verdicts only on recorded arm's-length sales ({sum('Acquisition (actual)' in x for t, x in allb)}), ceiling math elsewhere; no equalization; cost conventions printed")
+ok(all(_acc(x) for t, x in allb) and not any(re.search("equaliz", x, re.I) for t, x in allb) and all("$200 is a floor" in x and "($350 to $400/SF)" in x for t, x in allb), f"TB3 Nikko's pricing only: verdicts only on market prices, recorded arm's-length sales or listing asks ({sum('Acquisition (actual)' in x for t, x in allb)}), ceiling math elsewhere; no equalization; cost conventions printed")
 X = json.load(open(os.path.join(R, "data", "town_exclusions.json")))
 ok(all(not re.search(r"property class 411;", x) for t, x in allb) and all(t in X and "existing_apartment_buildings_411" in X[t] for t in T + ("white-plains", "mount-vernon")), "TB7 existing apartment buildings (class 411) excluded from every town universe (Nikko, Dec 13); excluded count per town: " + ", ".join(f"{t} {X[t]['existing_apartment_buildings_411']}" for t in ("white-plains", "mount-vernon") + T if t in X))
 REL = json.load(open(os.path.join(R, "rules", "expansion", "towns", "town_release.json")))

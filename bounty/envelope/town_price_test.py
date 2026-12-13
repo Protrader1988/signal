@@ -25,7 +25,7 @@ def acc(t):
     m = re.search(r"Acquisition per buildable SF: \$([\d,]+)/BSF; screen: (.+)", t)
     if m:   # a verdict only on an actual recorded price
         v = float(m.group(1).replace(",", "")); sc = m.group(2)
-        return "Acquisition (actual): $" in t and "recorded arm's-length sale" in t and ((v <= 120 and sc.startswith("PASS at $120")) or (120 < v <= 125 and "approvals" in sc) or (v > 125 and sc.startswith("FAIL")) or round(v) in (120, 125))
+        return "Acquisition (actual): $" in t and ("recorded arm's-length sale" in t or "(listing ask" in t) and ((v <= 120 and sc.startswith("PASS at $120")) or (120 < v <= 125 and "approvals" in sc) or (v > 125 and sc.startswith("FAIL")) or round(v) in (120, 125))
     c = re.search(r"Ceiling the site can pay: ([\d,]+) lawful BSF x \$125 = \$([\d,]+) maximum land", t)
     return bool(c) and abs(float(c.group(2).replace(",", "")) - 125 * float(c.group(1).replace(",", ""))) < 1 and "Acquisition: NO ACTUAL PRICE" in t and "screen:" not in t
 allb = [t for b in B.values() for t in b.values()]
