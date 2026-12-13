@@ -20,7 +20,7 @@ export function makeZola(SNAP, S, M) {
     if (!r.edes_components) return `E-designation satisfaction: NOT DETERMINED: no component read for BBL ${b} in this snapshot`;
     const comps = r.edes_components.split(" | ").map((x) => `E-designation satisfaction (per component): ${x} (DCP hxm3-23vy, dataset as of ${r.edes_vintage})`);
     comps.push(`E-designation satisfaction cross-check: OER SPEED ${r.oer_fnos}`);
-    const dcpAll = !/NOT SATISFIED/.test(r.edes_components) && /SATISFIED/.test(r.edes_components), oerF = /Final NOS \d/.test(r.oer_fnos || "");
+    const dcpAll = !/NOT SATISFIED/.test(r.edes_components) && /SATISFIED/.test(r.edes_components), oerF = /Final NOS \d/.test(r.oer_fnos || "") && !/no Final NOS/.test(r.oer_fnos || "");
     if (/SATISFIED|NOT SATISFIED/.test(r.edes_components) && /Final NOS|no Final NOS/.test(r.oer_fnos || "") && dcpAll !== oerF) comps.push("E-designation satisfaction: DCP and OER DISAGREE on completion; both printed above");
     return comps.join("\n  ");
   };

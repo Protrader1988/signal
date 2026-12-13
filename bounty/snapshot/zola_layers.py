@@ -144,7 +144,7 @@ def run(B, m):
     # OER SPEED backend cross-check: nycoer1.carto.com table edesignations, remediationfnosdate = Final Notice of Satisfaction date
     OER = "https://nycoer1.carto.com/api/v2/sql"; oer = {}
     try:
-        orows = get(OER, {"q": "SELECT bbl, number, ishazmat, isair, isnoise, remediationfnosdate FROM edesignations WHERE borocode = 2"}, tries=3, timeout=120).get("rows") or []
+        orows = get(OER, {"q": "SELECT bbl, number, type, ishazmat, isair, isnoise, remediationfnosdate FROM edesignations WHERE borocode = 2"}, tries=3, timeout=120).get("rows") or []
         for o in orows: oer.setdefault(str(o.get("bbl") or "").split(".")[0], []).append(o)
         used["oer_speed"] = f"{OER}?q=SELECT ... FROM edesignations WHERE borocode = 2 ({len(orows)} rows)"; log(used["oer_speed"])
     except Exception as e:
@@ -273,7 +273,7 @@ def run(B, m):
             row["edes_components"] = " | ".join(sorted({_comp(x) for x in e})) if e else "NOT IN hxm3-23vy for this BBL"
             row["edes_vintage"] = ED_VINTAGE
             ob = oer.get(b, [])
-            row["oer_fnos"] = ("; ".join(sorted({f"{o.get('number')}: Final NOS {str(o.get('remediationfnosdate'))[:10]}" if o.get("remediationfnosdate") else f"{o.get('number')}: no Final NOS date" for o in ob})) if ob else ("NOT IN OER SPEED for this BBL" if "oer_speed" in used else "OER SPEED unreachable"))
+            row["oer_fnos"] = ("; ".join(sorted({f"{o.get('number')}{' ' + o['type'] if o.get('type') else ''}: Final NOS {str(o.get('remediationfnosdate'))[:10]}" if o.get("remediationfnosdate") else f"{o.get('number')}{' ' + o['type'] if o.get('type') else ''}: no Final NOS date" for o in ob})) if ob else ("NOT IN OER SPEED for this BBL" if "oer_speed" in used else "OER SPEED unreachable"))
         # ZoLa's own list order, from hand reads 2026-12-13 (Boone, Gerard, Revere, Westchester Ave, Park Ave). Transit Zone and GTZ are
         # standing fields, not list entries: ZoLa does not show them in INTERSECTING MAP LAYERS.
         order = ["Historic District", "Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Special Coastal Risk District", "Lower Density Growth Management Zone", "Mandatory Inclusionary Housing Area", "Waterfront Access Plan", "Appendix J Designated M District", "Environmental Designation", "Appendix I"]
