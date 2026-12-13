@@ -1,0 +1,17 @@
+{
+ "_rule": "Live map read gate (Nikko, Dec 13; the Jarvis rule). Any NYC lot reaching decision stage (a PURSUE or HOLD verdict) needs a worked, interactive ZoLa session before anyone decides on it: navigate by BBL, reconcile the highlighted lot and its lines against the tax-map polygon, toggle each intersecting layer, read the surrounding context, Show Owner. Not a screenshot and not a profile scrape. Dataset computation stays the bulk engine; this read is the gate. One lot at a time (CAPTCHA). Every field below is what the reader saw on the live map, never copied from the dataset.",
+ "_schema": {"date": "YYYY-MM-DD of the session", "reader": "who worked the session", "method": "how it was worked", "zola_url": "the lot URL navigated to", "zoning_seen": "zoning district(s) and overlays seen on the map over this lot", "lot_lines": "MATCH, or what disagrees between the highlighted lot and the tax-map polygon", "layers_seen": "INTERSECTING MAP LAYERS as displayed", "owner_as_displayed": "Show Owner text", "context": "what borders the lot on the map", "notes": "anything else seen"},
+ "reads": {
+  "2030150019": {
+   "date": "2026-12-13", "reader": "Claude (built-in browser, Nikko's computer)",
+   "method": "live interactive ZoLa session: navigated by BBL, closed the panel and read the map at zoom 19 with zoning districts and commercial overlays on, expanded INTERSECTING MAP LAYERS, clicked Show Owner",
+   "zola_url": "https://zola.planning.nyc.gov/l/lot/2/3015/19",
+   "zoning_seen": "R7A with C2-4 over the whole lot; the R7A / R7X district line crosses the east end of the lot",
+   "lot_lines": "lot 19 at the Boone Ave / E 174 St corner draws as the tax-map polygon; no neighbor bleeds into it; the R7A / R7X boundary cuts its east end",
+   "layers_seen": ["Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Environmental Designation", "Appendix I"],
+   "owner_as_displayed": "70 KISSENA CORP",
+   "context": "C2-4 runs along the E 174 St frontage; R7X across the boundary line to the east (lots 25, 26); lots 17 and 18 to the south",
+   "notes": "Profile panel: R7A, C2-4, zoning map 3d, lot area 13,209 SF, frontage 111.29 ft"
+  }
+ }
+}

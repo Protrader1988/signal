@@ -26,7 +26,7 @@ BX_ENV = {"xmin": -73.935, "ymin": 40.784, "xmax": -73.747, "ymax": 40.918, "spa
 NOW = datetime.now(timezone.utc)
 
 # days between refreshes; pluto/geom refresh when DCP publishes a new version (checked every run)
-CADENCE = {"pluto": "release", "ztld": 30, "dob": 7, "acris": 7, "fema": 30, "dof": 30, "dcp_layers": 30, "context": "after inputs", "dec_remediation": 30, "dec_spills": 30, "hud_qct_dda": 30}
+CADENCE = {"pluto": "release", "ztld": 30, "dob": 7, "acris": 7, "fema": 30, "dof": 30, "dcp_layers": 30, "context": "after inputs", "dec_remediation": 30, "dec_spills": 30, "hud_qct_dda": 30, "yimby": 7}
 
 
 # ---------------------------------------------------------------- http
@@ -471,6 +471,12 @@ def ds_nys_roll(m):
     entry(m, "westchester_equalization", dataset="Equalization Rates", publisher="NYS ORPTS", source=f"{NY}/resource/e6pv-77bh", rows=len(eq))
     print(f"equalization: {len(eq)} Westchester rows; columns {fl}")
 
+def ds_yimby(m):
+    import importlib.util, sys
+    spec = importlib.util.spec_from_file_location("yimby", os.path.join(os.path.dirname(os.path.abspath(__file__)), "yimby.py"))
+    y = importlib.util.module_from_spec(spec); spec.loader.exec_module(y)
+    y.run(sys.modules[__name__], m, days=int(os.environ.get("YIMBY_DAYS", "8")))
+
 def ds_zola(m):
     import importlib.util, sys
     spec = importlib.util.spec_from_file_location("zola_layers", os.path.join(os.path.dirname(os.path.abspath(__file__)), "zola_layers.py"))
@@ -645,7 +651,7 @@ def ds_context(m):
 
 
 DATASETS = {"pluto": ds_pluto, "ztld": ds_ztld, "dcp_layers": ds_dcp_layers, "fema": ds_fema, "dof": ds_dof, "dob": ds_dob,
-            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "hud_qct_dda": ds_hud_qct_dda, "gtz": ds_gtz, "context": ds_context, "zola": ds_zola, "nys_roll": ds_nys_roll}
+            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "hud_qct_dda": ds_hud_qct_dda, "gtz": ds_gtz, "context": ds_context, "zola": ds_zola, "nys_roll": ds_nys_roll, "yimby": ds_yimby}
 
 def pluto_release_changed(m):
     try:

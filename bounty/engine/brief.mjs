@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { analyze } from "../../site/envelope/engine.js";
 import { loadSnapshotNode, parseCSV } from "../../site/envelope/snapshot_nyc.js";
 import { churchState } from "../../site/envelope/church.js";
+import { makeLiveMap } from "./livemap.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
@@ -455,9 +456,22 @@ function acceptanceBanner() {
   } catch { return "> NOT DECISION-GRADE: Job 8 acceptance has not run.\n\n"; }
 }
 
+let LIVE = null;
+function liveGate(b) {
+  if (!["PURSUE", "HOLD"].includes(b.row.recommendation)) return null;
+  if (!LIVE) LIVE = makeLiveMap((x) => { try { const l = ZOLA.layers([x])[0] || ""; return l.split(": ").slice(1).join(": ").split("; ").filter((y) => y && y !== "none"); } catch { return null; } });
+  const zd = {}, ow = {};
+  const owners = String(b.row.deed_owner || "").split(/;\s*/);
+  b.bbls.forEach((x, i) => { const r = S.pluto?.get ? S.pluto.get(String(x)) : null; if (r && (r.ZoneDist1 || r.zonedist1)) zd[x] = r.ZoneDist1 || r.zonedist1; if (owners[i]) ow[x] = owners[i]; });
+  return LIVE.gate(b.bbls, { zonedist: zd, owner: ow });
+}
 function finish(b) {
+  const g = liveGate(b);
+  if (g) { b.blocks.unshift(["0. Live map read (decision gate)", g.lines]); b.row.live_map_read = g.passed ? (g.disagree.length ? `READ; ${g.disagree.length} disagreement(s)` : "READ") : "NOT READ"; }
+  else b.row.live_map_read = "";
   const unmodeled = b.kind === "full" && !b.row.ladder_verdict;
-  const banner = acceptanceBanner().trim() || (unmodeled ? "> NOT DECISION-GRADE: the economics are not modeled for this site (rent inputs MISSING, block 5). Read the numbers, do not decide on them." : "");
+  const gateBanner = g && !g.passed ? `> DECISION GATE: live map read required before deciding (${g.missing.join(", ")} not read on ZoLa). The ${b.row.recommendation} verdict is computed from data only.` : "";
+  const banner = [acceptanceBanner().trim(), gateBanner].filter(Boolean).join("\n\n") || (unmodeled ? "> NOT DECISION-GRADE: the economics are not modeled for this site (rent inputs MISSING, block 5). Read the numbers, do not decide on them." : "");
   const head = [`# BOUNTY decision brief — ${b.row.address || b.key}`, "", banner, "",
     `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC · data snapshot: ${SNAP_LINE.join(" · ")}`, "", DATA_AS_OF, "", ""];
   b.md = head.join("\n") + b.blocks.map(([h, lines]) => `## ${h}\n\n` + lines.map((l) => `- ${l}`).join("\n")).join("\n\n") +
