@@ -1,7 +1,7 @@
 {
  "id": "new-rochelle",
  "name": "City of New Rochelle, NY",
- "status": "PACK 5 of 5 on a DERIVED district layer; 15,944 parcels: 14,176 DERIVED, 1,266 EVIDENCE, 248 CITY DEPICTION, 139 COUNTY DEPICTION, 73 INFERENCE, 42 REMAINDER (named fetch items); MISSING items closed 2026-12-12; open: DO-8 overlay membership digitization from \u00a7331-175.08G; awaiting Muse verification",
+ "status": "PACK 5 of 5 on a DERIVED district layer; 15,944 parcels: 14,176 DERIVED, 1,266 EVIDENCE, 248 CITY DEPICTION, 139 COUNTY DEPICTION, 73 INFERENCE, 42 REMAINDER (named fetch items); DOZ overlay membership digitized from \u00a7331-175.08G (2026-12-13): 56 DO-1, 375 DO-2, 113 DO-3, 21 DO-4, 76 DO-5, 65 DO-6, 159 DO-8, 481 DOZ REMAINDER (boundary parcels); awaiting Muse verification",
  "status_block": {
   "UNREAD (blocks the town)": [],
   "MISSING": [],
@@ -9,10 +9,13 @@
   "closed_2026_12_10": "Use lists for Arts. VI, VII, VIII, X, XI and \u00a7331-152 read on eCode360 in the built-in browser (claude-reads file); \u00a7331-152 2021 amendment (Ord. No. 2021-58) confirmed codified; Vanguard B list complete",
   "closed_2026_12_12": {
    "Ord. 2024-193": "Exhibit in hand (bounty/inbox/new-rochelle-leftovers-2026-12-10/ord-2024-193-item-packet-pp96-98-104.pdf): Block 1401 Lots 23-25 R2-7.0 to NB, adopted 12-10-2024. It is not the DO-8 map. The 106 formerly held parcels: 3 carry NB; the rest keep their 2020-map districts",
-   "DO-8": "Boundary codified at \u00a7331-175.08G (Ord. 2024-191), map in hand (doz-district-map-331-175.08G-from-2024-12-03-packet.pdf). Overlay membership by parcel not yet digitized: OPEN (Claude)",
+   "DO-8": "Digitized 2026-12-13: the \u00a7331-175.08G map (a 944 x 1,292 px raster in the Dec 3, 2024 packet) georeferenced to County Layer 400 (affine from 10 street-label control points, ICP refined: 6.20 ft/px, rotation -1.5 deg, median edge residual 3.3 px); each parcel takes the DO colour covering at least 35% of it (hatch and linework dropped). DO-8: 159 parcels. 481 boundary parcels between 15% and 35% are DOZ REMAINDER (named). DO-7 falls outside the map's extent. Scripts, affine and check image in snapshot/new-rochelle/derive/ (doz_*). Columns doz and doz_basis in parcels_derived.csv",
    "CR-1": "Live district, \u00a7331-69 (College and College Related Uses; by-right only on Council rezoning; FAR set by Council). Parcel 5-1556-0158 released as CR-1; not a 6+ as-of-right route",
    "Ch. 133": "\u00a7133-1 schedule (Ord. 2026-108, effective 7-1-2026) read: rental 3-19 units, $33.33/SF of unmet moderate-income obligation below 50% of the requirement and $66.67/SF at 50% or more; 20+ units, per unmet unit 1.5x (studio), 1.6x (1BR), 1.7x (2BR), 1.8x (3BR) AMI for a family of 4"
-  }
+  },
+  "open": [
+   "DOZ REMAINDER: 481 boundary parcels (doz ending '?')"
+  ]
  },
  "read_so_far": {
   "district_list": "\u00a7331-5 (Art. III): 17 residence, 11 mixed-use, 9 commercial/industrial, 9 overlay, 4 floating (bounty/inbox/new-rochelle-fetch-pack-2026-12-08/331-5-district-list-article-III.md)",
