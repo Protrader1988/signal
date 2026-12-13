@@ -20,6 +20,17 @@ def run(B, m):
                     print(f"zola: {url} failed: {str(e)[:120]}")
         return None, None
 
+    CARTO = "https://carto.nycplanningdigital.com/api/v2/sql"
+    def carto_geo(table):
+        if not table: return None, None
+        q = (f"SELECT * FROM {table} WHERE ST_Intersects(the_geom, ST_MakeEnvelope({BX_ENV['xmin']},{BX_ENV['ymin']},{BX_ENV['xmax']},{BX_ENV['ymax']},4326))")
+        try:
+            gj = get(CARTO, {"q": q, "format": "GeoJSON"}, tries=3)
+            if gj.get("features"): return gj["features"], f"{CARTO}?q=SELECT * FROM {table} (ZoLa's own table)"
+        except Exception as e:
+            print(f"zola: carto {table} failed: {str(e)[:120]}")
+        return None, None
+
     fs_names = None
     def fs_find(rx):
         nonlocal fs_names
@@ -41,16 +52,17 @@ def run(B, m):
                 print(f"zola: {url} failed: {str(e)[:120]}")
         return None, None
 
-    LAYERS = [  # key, ZoLa display name, Socrata ids, ArcGIS name regex
-        ("mih", "Mandatory Inclusionary Housing Area", ["m79g-k9r4", "bw8v-wzdr"], r"^nycmih$|mandatory.?inclusionary"),
-        ("ihda", "Inclusionary Housing Zone", ["w83z-2kf9"], r"nycidha|inclusionary.?housing.?designated|^ihda"),
-        ("fresh", "FRESH Zone", ["cgn7-aehz"], r"fresh"),
-        ("coastal", "Coastal Zone", [], r"^czb$|coastal.?zone.?bound"),
-        ("ldgma", "Lower Density Growth Management Zone", ["ke4t-kbpi"], r"ldgma|lower.?density"),
-        ("wap", "Waterfront Access Plan", ["mtfi-jmfv"], r"waterfront.?access|^wap"),
-        ("appj", "Appendix J Designated M District", [], r"appendixj|designated.?areas.?m"),
-        ("transit", "Transit Zone", ["6ztr-wgff"], r"transit.?zone"),
-        ("appi", "Appendix I", ["dpnc-b2hd"], r"appendix.?i\b|appendixi"),
+    LAYERS = [  # key, ZoLa display name, ZoLa carto table (primary, exact ZoLa parity), Socrata ids, ArcGIS name regex (alternates)
+        ("mih", "Mandatory Inclusionary Housing Area", "dcp_mandatory_inclusionary_housing", ["m79g-k9r4", "bw8v-wzdr"], r"^nycmih$|mandatory.?inclusionary"),
+        ("ihda", "Inclusionary Housing Zone", "dcp_inclusionary_housing", ["w83z-2kf9"], r"nycidha|inclusionary.?housing.?designated|^ihda"),
+        ("fresh", "FRESH Zone", "dcp_fresh_zones", ["cgn7-aehz"], r"^fresh$|fresh.?zone"),
+        ("coastal", "Coastal Zone", "dcp_coastal_zone_boundary", [], r"^czb$|coastal.?zone.?bound|^WRP_Final$"),
+        ("ldgma", "Lower Density Growth Management Zone", "dcp_lower_density_growth_management_areas", ["ke4t-kbpi"], r"ldgma|lower.?density"),
+        ("wap", "Waterfront Access Plan", "dcp_waterfront_access_plan", ["mtfi-jmfv"], r"waterfront.?access.?plan|^wap"),
+        ("appj", "Appendix J Designated M District", "dcp_appendixj_designated_mdistricts", [], r"appendixj|designated.?areas.?m"),
+        ("transit", "Transit Zone", None, ["6ztr-wgff"], r"^Transit_Zones$|nyctransitzones"),
+        ("appi", "Appendix I", "dcp_appendixi_transit_zones", ["dpnc-b2hd"], r"appendix.?i\b|appendixi"),
+        ("edes", "Environmental Designation", "dcp_e_designations", [], r"^$"),
     ]
     from shapely.geometry import shape
     from shapely.strtree import STRtree
@@ -59,17 +71,19 @@ def run(B, m):
     from pyproj import Transformer
     tf = Transformer.from_crs(4326, 2263, always_xy=True).transform
     idx = {}
-    for key, disp, ids, rx in LAYERS:
-        feats, src = soda_geo(ids) if ids else (None, None)
+    for key, disp, table, ids, rx in LAYERS:
+        feats, src = carto_geo(table)
+        if not feats and ids: feats, src = soda_geo(ids)
+        if feats and not any((f.get("geometry") or {}).get("coordinates") for f in feats): feats = None   # a map view with no geometry is not a source
         if not feats:
             feats, src = fs_geo(rx)
         if not feats:
-            gaps.append(f"{disp}: no source reachable (Socrata {', '.join(ids) or 'none'}; DCP FeatureServer /{rx}/; Bytes of the Big Apple is a manual download)")
+            gaps.append(f"{disp}: no source reachable (ZoLa carto {table}; Socrata {', '.join(ids) or 'none'}; DCP FeatureServer /{rx}/; Bytes of the Big Apple is a manual download)")
             continue
         gs, ps = [], []
         for f in feats:
             try:
-                g = make_valid(transform(tf, shape(f["geometry"])))
+                g = make_valid(shape(f["geometry"]))
                 if not g.is_empty: gs.append(g); ps.append({k: v for k, v in (f.get("properties") or {}).items() if not str(k).startswith(":")})
             except Exception:
                 pass
@@ -81,7 +95,7 @@ def run(B, m):
         for it in B.read_json_gz("special_districts.json.gz"):
             nm = " ".join(str(it["properties"].get(k) or "") for k in ("SDNAME", "SDLBL"))
             if re.search(r"coastal risk", nm, re.I):
-                sd.append((make_valid(transform(tf, shape({"type": "Polygon", "coordinates": it["rings"]}))), nm.strip()))
+                sd.append((make_valid(shape({"type": "Polygon", "coordinates": it["rings"]})), nm.strip()))
         used["scrd"] = f"special_districts.json.gz (DCP nysp_sd): {len(sd)} Special Coastal Risk polygons in the Bronx extent"
     except Exception as e:
         gaps.append(f"Special Coastal Risk District: special_districts snapshot unreadable ({e})")
@@ -118,30 +132,30 @@ def run(B, m):
     for r in pluto:
         b = r["BBL"]; rings = geom.get(b) or []
         row = {"bbl": b, "layers": "", "mih_detail": "", "ihda_detail": "", "fresh_detail": "", "coastal": "", "scrd": "", "ldgma": "", "wap": "", "appj": "",
-               "transit_zone": "", "appendix_i": "", "gtz": (ctxp.get(b) or {}).get("gtz", ""), "edes_detail": "", "zfa": "ZFA not evaluated: no published dataset"}
+               "transit_zone": "", "appendix_i": "", "gtz": (ctxp.get(b) or {}).get("gtz", ""), "edes_geo": "", "edes_detail": "", "zfa": "ZFA not evaluated: no published dataset"}
         try:
-            g = make_valid(transform(tf, shape({"type": "Polygon", "coordinates": rings}))) if rings else None
+            g = make_valid(shape({"type": "Polygon", "coordinates": rings})) if rings else None
         except Exception:
             g = None
         hits = []
         if g is not None and not g.is_empty:
-            a = g.area
             for key, (disp, tree, gs, ps) in idx.items():
-                h = [ps[i] for i in tree.query(g) if gs[i].intersection(g).area >= max(10, 0.01 * a)]
+                h = [ps[i] for i in tree.query(g) if gs[i].intersects(g)]   # ZoLa's rule: ST_Intersects(layer, MapPLUTO lot)
                 if not h: continue
-                hits.append(disp)
+                if key != "transit": hits.append(disp)
                 det = "; ".join(sorted({", ".join(f"{k}={v}" for k, v in p.items() if v not in (None, "") and not re.search(r"shape|objectid|globalid", k, re.I))[:160] for p in h}))
-                col = {"mih": "mih_detail", "ihda": "ihda_detail", "fresh": "fresh_detail", "coastal": "coastal", "ldgma": "ldgma", "wap": "wap", "appj": "appj", "transit": "transit_zone", "appi": "appendix_i"}[key]
+                col = {"mih": "mih_detail", "ihda": "ihda_detail", "fresh": "fresh_detail", "coastal": "coastal", "ldgma": "ldgma", "wap": "wap", "appj": "appj", "transit": "transit_zone", "appi": "appendix_i", "edes": "edes_geo"}[key]
                 row[col] = det or "Y"
             for sg, nm in sd:
-                if sg.intersection(g).area >= max(10, 0.01 * a): hits.append("Special Coastal Risk District"); row["scrd"] = nm
+                if sg.intersects(g): hits.append("Special Coastal Risk District"); row["scrd"] = nm
         e = ed.get(b, [])
-        if e or (r.get("EDesigNum") or "").strip():
+        if e or (r.get("EDesigNum") or "").strip() or row["edes_geo"]:
             hits.append("Environmental Designation")
             row["edes_detail"] = "; ".join(sorted({" ".join(str(x.get(k) or "") for k in ("enumber", "hazmat_code", "air_code", "noise_code", "description", "ceqr_num", "ulurp_num", "effective_date", "satisfaction_status", "satisfaction_date") if x.get(k)) for x in e}))[:600] or f"PLUTO EDesigNum {r.get('EDesigNum')} (hxm3-23vy detail not found for this BBL)"
         # ZoLa's own list order, from hand reads 2026-12-13 (Boone, Gerard, Revere, Westchester Ave, Park Ave). Transit Zone and GTZ are
         # standing fields, not list entries: ZoLa does not show them in INTERSECTING MAP LAYERS.
         order = ["Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Special Coastal Risk District", "Lower Density Growth Management Zone", "Mandatory Inclusionary Housing Area", "Waterfront Access Plan", "Appendix J Designated M District", "Environmental Designation", "Appendix I"]
+        hits = list(dict.fromkeys(hits))
         row["layers"] = "; ".join(x for x in order if x in hits)
         out.append(row)
     F = list(out[0].keys())
