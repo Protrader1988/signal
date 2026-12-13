@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T18:58:34Z · finished 2026-12-13T18:59:26Z · code b1078afc
+Started 2026-12-13T18:59:32Z · finished 2026-12-13T19:00:28Z · code b1078af
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 18:59 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 19:00 UTC
 
 ```
 == brief_test.mjs
@@ -304,18 +304,7 @@ PASS  LD4 X01493821 (R5): filed FAR 1.86 vs cap 2: within cap; printed as claime
 PASS  LD5 no R5D row carries a QRS uplift (0 found)
 PASS  LD6 no assembly-flagged row is letter-ready; 13726 rows print 'assembly-flagged — zoning lot not assembled'
 == town_price_test.py
-PASS  TP1 Mount Vernon: 196 briefs, all in the firm set, each printing its district basis
-PASS  TP2 basis labels as delivered (COUNTY DEPICTION flagged on base districts; ADOPTED LAW on TOD-1/DTOAD/MX-1), none upgraded
-PASS  TP3 Mount Vernon: parking in spaces only, no parking dollars (392 parking lines); no inclusionary; in-lieu window printed as a fact
-PASS  TP4 MX-1 width convention: 65 parcels carry §267-19.A(10)(g) and a GEOMETRY-MEASURED width; 43 tiered and priced (2158 envelope units), 22 under 45 ft assembly-scale unpriced; 13 near a threshold, 5 irregular
-PASS  TP5 residuals as delivered: 6 unassigned edge parcels, DTOAD 40 of 41 (165.70-3123-11 not in the 2021 county data)
-PASS  TP6 RMF-SC overlay prints flagged wherever carried (15 briefs)
-PASS  TP7 pricing on Nikko's numbers only: verdicts only on actual recorded prices (11), ceiling math (lawful BSF x $125) on the rest (698); no equalization proxy; assessed value a labeled reference line only
-PASS  TP7b hard cost $200-250/SF with the $200 floor and TDC $350-400/SF on every brief
-PASS  TP8 owner filter and condominium set-aside applied (WP 513 briefs)
-PASS  TP9 full release (Nikko, Dec 13): re-pricing hold cleared; every non-MVW town brief (666) and finder row LIVE, none HELD
-PASS  TP10 MX-1 release recorded and standing (33 briefs, 33 rows LIVE)
-PASS  TP11 MVW on the §267-19B code text: only permitted forms per district, both caps printed, tower 15 st / 85% / 130 SF open space (11 tower-governed), MFA 6 st, mixed-use 5 st; 43 briefs HELD for Muse
+FAIL  town_price_test.py exited 1:     raise CalledProcessError(retcode, process.args, (no silent failures)
 == town_build_test.py
 PASS  TB1 every brief sits in a district the town's verified ledger reads and cites (new-rochelle 1444, peekskill 34, port-chester 2, yonkers 4755)
 PASS  TB2 every envelope line is section-cited to the town's own code
@@ -331,4 +320,4 @@ PASS  YB3 leads stay leads: no YIMBY item appears in a brief or finder file (0 f
 
 ## Aggregate
 
-TOTAL: 274 PASS / 0 FAIL (counted from the lines above; code b1078afc, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 262 PASS / 1 FAIL (counted from the lines above; code b1078af, clean committed tree for engine, envelope and rules at run start)
