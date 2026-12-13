@@ -58,6 +58,7 @@ const normName=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9&]+/g,' ').replac
 const norm=normAddr;
 const passing=l=>/^PASS/.test(l.screen);
 function status(l){
+  if(l.tk==='bronx'&&l.rec==='NO ACTUAL PRICE')return `No price yet: worth up to ${m(l.ceil)} of land at $125/BSF`+(l.offer?' · offer on file is a reference only':'');
   if(l.tk==='bronx'){const g=l.gate==='NOT READ'?' · live map read required before deciding':l.gate?` · live map ${l.gate.toLowerCase()}`:'';return `${l.rec}${l.psf!=null?` at $${Math.round(l.psf)}/BSF`:''}${g}`}
   if(l.psf!=null)return `${passing(l)?'Passes':'Fails'} at $${Math.round(l.psf)}/BSF on a recorded sale`;
   return `No price yet: worth up to ${m(l.ceil)} of land at $125/BSF`}
@@ -76,7 +77,7 @@ function home(){
 function lot(i){const l=D.lots[i];if(!l)return home();let tab='site';
   const tabs={site:()=>`<dl><dt>Town</dt><dd>${esc(l.town)}</dd><dt>Print key / BBL</dt><dd>${esc(l.key)}</dd><dt>District</dt><dd>${esc(l.dist)}</dd><dt>District basis</dt><dd>${esc(l.basis||'—')}</dd><dt>Lot</dt><dd>${l.lot?n(l.lot)+' SF':'—'}</dd><dt>Owner of record</dt><dd>${esc(l.owner||'—')}</dd>${l.cls||l.cls_bx?`<dt>Property class</dt><dd>${esc(l.cls||l.cls_bx)}</dd>`:''}${l.nosearch?`<dt>Search</dt><dd>${esc(l.nosearch)}</dd>`:''}</dl>`,
    envelope:()=>`<dl><dt>Units</dt><dd>${n(l.units)}</dd><dt>Buildable SF</dt><dd>${n(l.bsf)}</dd><dt>Governing rule</dt><dd>${esc(l.env||'MISSING: no envelope rule text on record for this lot (named gap)')}</dd><dt>Flags</dt><dd>${esc(l.flags||'none')}</dd></dl>`,
-   price:()=>`<dl><dt>Acquisition</dt><dd>${l.acq!=null?m(l.acq)+' · '+esc(l.acqb):'No actual price in hand'}</dd><dt>Per buildable SF</dt><dd>${l.psf!=null?'$'+Math.round(l.psf):'—'}</dd><dt>Ceiling at $125/BSF</dt><dd>${m(l.ceil??l.bsf*125)}</dd><dt>Screen</dt><dd>${esc(l.screen)}</dd><dt>Hard cost</dt><dd>${m(l.bsf*200)} to ${m(l.bsf*250)} ($200 to $250/SF; $200 is a floor)</dd><dt>TDC</dt><dd>${m(l.bsf*350)} to ${m(l.bsf*400)}</dd></dl>`,
+   price:()=>`<dl><dt>Acquisition</dt><dd>${l.acq!=null?m(l.acq)+' · '+esc(l.acqb):'No actual price in hand'}</dd><dt>Per buildable SF</dt><dd>${l.psf!=null?'$'+Math.round(l.psf):'—'}</dd><dt>Ceiling at $125/BSF</dt><dd>${m(l.ceil??l.bsf*125)}</dd><dt>Screen</dt><dd>${esc(l.screen)}</dd>${l.offer?`<dt>Offer on file</dt><dd>${esc(l.offer)}</dd>`:''}<dt>Hard cost</dt><dd>${m(l.bsf*200)} to ${m(l.bsf*250)} ($200 to $250/SF; $200 is a floor)</dd><dt>TDC</dt><dd>${m(l.bsf*350)} to ${m(l.bsf*400)}</dd></dl>`,
    gate:()=>l.tk==='bronx'?`<p>${l.gate==='NOT READ'?'<b>Not read.</b> A worked ZoLa session is required before deciding.':esc(l.gate||'Not a decision-stage brief')}</p>`:'<p>The live map gate applies to NYC lots only.</p>',
    sources:()=>`<p>Every source line is in the full brief.</p><p><a href="${esc(l.brief)}">Open full brief on GitHub</a></p>`};
   const draw=()=>{V.innerHTML=`<div class="lothead"><a href="#town-${l.town.toLowerCase().replace(/ /g,'-')}">← ${esc(l.town)}</a><h2>${esc(l.addr)}</h2><div class="status ${cls(l)}">${esc(status(l))}</div><div><span class="tag">${esc(l.dist)}</span><span class="tag">${esc(l.status)}</span></div></div>

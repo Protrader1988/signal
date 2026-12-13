@@ -35,7 +35,7 @@ for b in idx.values():
     cls = "; ".join(sorted({x.get("BldgClass") for x in pl if x and x.get("BldgClass")}))
     lots.append({"id": f"bronx:{b['key']}", "town": "Bronx", "tk": "bronx", "key": b["key"], "addr": (b.get("address") or "").strip(), "dist": dist, "basis": f"MapPLUTO ({b.get('snapshot', '')}); envelope tier {b.get('tier_basis', '')}",
                  "units": int(num(b.get("units_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "cls_bx": cls, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
-                 "ceil": num(b.get("ceiling_120")), "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": "",
+                 "ceil": num(b.get("max_land_125")) or (num(b.get("ceiling_120")) or 0) * 125 / 120, "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": "", "offer": b.get("offer_reference", ""),
                  "rec": b["recommendation"], "gate": b.get("live_map_read", ""), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
                  "brief": GH + f"data/briefs/{b['key'].replace('+', '_')}.md"})
 for l in lots:

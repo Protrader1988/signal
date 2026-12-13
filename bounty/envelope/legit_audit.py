@@ -93,7 +93,10 @@ circ = [l for l in bx if (l["acqb"] or "").startswith("off-market ceiling")]
 for l in circ: defect("A4 Bronx verdict priced at its own ceiling (off-market ceiling: no actual price, so the screen passes by construction)", f"{l['key']} {l['addr']} {l['rec']}")
 for l in bx:
     if (l["acqb"] or "").startswith("letter"): defect("A4 Bronx verdict priced at Nikko's own offer-letter figure (an offer, not a recorded sale or an ask)", f"{l['key']} {l['addr']} {l['rec']}")
-ok(not circ, f"LA4 Bronx price bases behind verdicts: {dict(pb)}; verdicts resting on no actual price: {len(circ)} (off-market ceiling)")
+nap = [l for l in bx if l.get("rec") == "NO ACTUAL PRICE"]
+bad_nap = [l for l in nap if l["acq"] is not None or l["psf"] is not None or l["screen"] != "NO ACTUAL PRICE (ceiling math)"]
+letter_basis = [l for l in bx if (l["acqb"] or "").startswith("letter")]
+ok(not circ and not letter_basis and not bad_nap, f"LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {dict(pb)}; verdicts on the lot's own ceiling {len(circ)}, on an offer letter {len(letter_basis)}; {len(nap)} lots NO ACTUAL PRICE with ceiling math only, no screen, no price")
 # gates: every READ points at a logged session; every NOT READ has none
 LOG = json.load(open(P("rules", "live_map_reads.json")))["reads"]
 for l in bx:

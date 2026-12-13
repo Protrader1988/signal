@@ -22,7 +22,7 @@ const has = (b, re) => re.test(b.md);
   check(2, "E 169th 30,240 SF / 38 units on the standard wide-street tier", r.bsf_std === 30240 && r.units_795 === 38 && /wide-street row/.test(r.tier_basis), r.tier_basis.slice(0, 40));
   check(2, "E 169th ceiling $3,628,800", r.ceiling_120 === 3628800, `$${r.ceiling_120.toLocaleString()}`);
   const line = (b.md.match(/letter E169-01 \([^\n]*/) || [""])[0];
-  check(2, "E 169th $1,365,336 letter on the corrected basis (1,365,336 / 30,240 = $45.15 exactly; brief text said $45.14)", /\$1,365,336 = \$45\.15\/BSF/.test(line), line); }
+  check(2, "E 169th: the $1,365,336 letter is Nikko's offer, printed as a reference line only; no price basis, no screen (Nikko's LA4 ruling, Dec 13)", /Nikko's offer, [^\n]*\$1,365,336\): not a price basis/.test(b.md) && r.price_basis === "NO ACTUAL PRICE" && r.recommendation === "NO ACTUAL PRICE", r.price_basis); }
 // 3. 742 E 214th
 { const b = brief(["2046610051"]); const r = b.row;
   check(3, "742 E 214th NOT SOLD / live candidate, owner Stalin Abreu, $98.00/BSF at $980,000, ~12 units",
