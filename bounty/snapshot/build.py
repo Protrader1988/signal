@@ -449,7 +449,16 @@ def ds_nys_roll(m):
     import csv as _c, gzip as _g
     NY = "https://data.ny.gov"
     here = os.path.dirname(os.path.abspath(__file__))
-    for town, muni, swis in (("white-plains", "White Plains", "551700"), ("mount-vernon", "Mt Vernon", "550800")):
+    only = [t for t in os.environ.get("ROLL_TOWNS", "").split(",") if t]
+    TOWNS = [("white-plains", "White Plains", "551700"), ("mount-vernon", "Mt Vernon", "550800"), ("new-rochelle", "New Rochelle", "551000"),
+             ("peekskill", "Peekskill", "551200"), ("port-chester", "Port Chester", None)]
+    for town, muni, swis in TOWNS:
+        if only and town not in only: continue
+        if swis is None:   # village parcels are assessed by their town: find the SWIS by name (village first, then the Town of Rye)
+            for nm in (muni, "Rye"):
+                r0 = get(f"{NY}/resource/7vem-aaz7.json", {"$select": "swis_code,municipality_name", "$where": f"county_name='Westchester' and municipality_name='{nm}' and roll_year='2025'", "$limit": 1}, tries=2, timeout=300)
+                if r0: swis = r0[0]["swis_code"]; muni = r0[0]["municipality_name"]; break
+            if swis is None: print(f"nys_roll {town}: no SWIS found by name"); continue
         yr = get(f"{NY}/resource/7vem-aaz7.json", {"$select": "roll_year", "$where": f"swis_code='{swis}'", "$order": "roll_year DESC", "$limit": 1}, tries=3)[0]["roll_year"]
         rows, off = [], 0
         while True:
@@ -464,7 +473,7 @@ def ds_nys_roll(m):
               source=f"{NY}/resource/7vem-aaz7 (SWIS {swis} {muni}, roll year {yr})", publisher_release=f"roll year {yr}", rows=len(rows))
         print(f"nys_roll {town}: roll {yr}, {len(rows)} parcels")
     eq = get(f"{NY}/resource/e6pv-77bh.json", {"$limit": 50000}, tries=3)
-    eq = [r for r in eq if any(str(v).startswith(("551700", "550800")) or str(v).strip().lower() in ("white plains", "mount vernon", "mt vernon") for v in r.values())]
+    eq = [r for r in eq if str(r.get("county_name", "")).strip().lower() == "westchester"]
     fl = sorted({k for r in eq for k in r})
     with open(os.path.join(here, "westchester_equalization.csv"), "w", newline="") as fh:
         w = _c.DictWriter(fh, fl); w.writeheader(); w.writerows(eq)
