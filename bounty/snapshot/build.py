@@ -451,7 +451,7 @@ def ds_nys_roll(m):
     here = os.path.dirname(os.path.abspath(__file__))
     only = [t for t in os.environ.get("ROLL_TOWNS", "").split(",") if t]
     TOWNS = [("white-plains", "White Plains", "551700"), ("mount-vernon", "Mt Vernon", "550800"), ("new-rochelle", "New Rochelle", "551000"),
-             ("peekskill", "Peekskill", "551200"), ("port-chester", "Port Chester", None)]
+             ("peekskill", "Peekskill", "551200"), ("port-chester", "Port Chester", None), ("yonkers", "Yonkers", "551800")]
     for town, muni, swis in TOWNS:
         if only and town not in only: continue
         if swis is None:   # village parcels are assessed by their town: find the SWIS by name (village first, then the Town of Rye)

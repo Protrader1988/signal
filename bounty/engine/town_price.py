@@ -36,6 +36,17 @@ PARK = {"white-plains": lambda d: ("1 per dwelling unit (CPA, over 3 stories)" i
           "MVW-C": "1.0 per unit (2BR or fewer), 1.25 (more than 2BR) (§267-19.B(8))", "MVW-T": "1.5 per unit (2BR or fewer), 2.0 (more than 2BR) (§267-19.B(8))",
           "MVW-T (NC)": "1.5 per unit (2BR or fewer), 2.0 (more than 2BR) (§267-19.B(8))"}.get(d, "2 per dwelling unit (Attachment 3)"), "Mount Vernon City Code ch. 267")}
 REL = json.load(open(os.path.join(ROOT, "rules", "expansion", "towns", "town_release.json")))
+PARK["peekskill"] = lambda d: ("1.5 (1BR or fewer) / 1.75 (2BR) / 2.0 (3BR+) per unit + 0.5 guest per unit (§575-25)", "Peekskill City Code ch. 575")
+PARK["new-rochelle"] = lambda d: ("MISSING: the verified New Rochelle pack carries no parking schedule (fetch item)", "New Rochelle pack")
+PARK["port-chester"] = lambda d: ("2 per unit in SD-PRD; in the transit-oriented parking district 1 per unit + 1/4 per bedroom over 1; elsewhere 1 per unit + 1/4 per bedroom (Table 345.405.N-1)", "Port Chester Village Code ch. 345")
+PARK["yonkers"] = lambda d: ("1 per unit + 0.33 per bedroom (Table 43-4); downtown districts within 1/4 mile of a train station 1 per unit (Table 43-10, §43-138)", "Yonkers City Code ch. 43")
+NAMES = {"white-plains": "White Plains", "mount-vernon": "Mount Vernon", "new-rochelle": "New Rochelle", "peekskill": "Peekskill", "port-chester": "Port Chester", "yonkers": "Yonkers"}
+TOWN_LINES = {
+ "new-rochelle": ["Inclusionary: §331-152 (as codified, Ord. 2021-58): Residential Development of 3+ new units; rental 10% set-aside at 70% AMI (credit equivalents at other bands); a rule, not priced here"],
+ "peekskill": ["Inclusionary: Ch. 155 (L.L. 1-2022) §155-2A: 10+ units; rental at least 5% affordable (40-60% AMI) plus 5% workforce (61-80% AMI); a rule, not priced here"],
+ "yonkers": ["Inclusionary: MISSING (no local inclusionary rule named in the verified Yonkers pack); Yonkers IDA PILOT policy MISSING"],
+ "port-chester": ["Inclusionary: §345-405U: 10+ units set aside at least 10% as Affordable AFFH units; rental at or below 60% Westchester AMI; a rule, not priced here"],
+}
 def actual_prices(town):
     """Recorded arm's-length sales by print key (latest per parcel). White Plains: Muse's ORPTS Sales Web pull (08-orpts-sales-web-comps.txt).
     Partial-parcel sales are kept out (they do not price the parcel)."""
@@ -55,12 +66,12 @@ def run(town):
     rel_t = REL.get(town, {})
     banner = f"**LIVE: released by {rel_t['by']} on {rel_t['date']} after {rel_t['verified_by']}'s verification.**" if rel_t.get("released") else "**HELD: not live until Muse verifies.**"
     status = f"LIVE (released {rel_t['date']})" if rel_t.get("released") else "HELD for Muse verification"
-    env = list(csv.DictReader(open(os.path.join(ROOT, "data", f"{'wp' if town == 'white-plains' else 'mv'}_envelope.csv"))))
+    env = list(csv.DictReader(open(os.path.join(ROOT, "data", {"white-plains": "wp_envelope.csv", "mount-vernon": "mv_envelope.csv"}.get(town, f"{town}_envelope.csv")))))
     rp = os.path.join(SNAP, town, "roll.csv.gz")
     if not os.path.exists(rp): print(f"{town}: roll snapshot MISSING ({rp}); pricing not run"); return
     roll = {r["print_key_code"].strip(): r for r in csv.DictReader(gzip.open(rp, "rt"))}
     SALES = actual_prices(town)
-    swis = "551700" if town == "white-plains" else "550800"
+    swis = {"white-plains": "551700", "mount-vernon": "550800", "new-rochelle": "551000", "peekskill": "551200"}.get(town, "")
     eq = eq_from_file(swis) or EQ.get(town)
     meta = json.load(open(os.path.join(SNAP, "manifest.json"))).get("datasets", {}).get(f"nys_roll_{town}", {})
     rel = meta.get("publisher_release", "roll year unread")
@@ -103,12 +114,13 @@ def run(town):
             if rp.get("held"):
                 row_banner += f"\n\n**Re-pricing {rp['date']} (Nikko's conventions only; no proxy acquisition): HELD for Muse's verification.**"
                 row_status += "; re-pricing HELD for Muse verification"
-        lines = [f"# {e['address']} ({pk}), {'White Plains' if town == 'white-plains' else 'Mount Vernon'}, NY",
+        lines = [f"# {e['address']} ({pk}), {NAMES[town]}, NY",
                  "", row_banner, "",
                  "## 1. Site", f"- Print key {pk}; lot {int(float(e['lot_sf'])):,} SF; property class {cls or 'n/a'}; owner of record {owner or 'n/a'} (NYS {rel})",
                  f"- District {d}; basis: {basis}",
                  "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e.get('envelope_basis') or e.get('basis')}; 795 SF/unit divisor)"]
         if flags: lines.append(f"- Flags (not priced): {flags}")
+        lines += [f"- {x}" for x in TOWN_LINES.get(town, [])]
         if town == "mount-vernon":
             lines.append("- Inclusionary: none citywide (Mount Vernon has no inclusionary mandate)")
             if d == "MX-1": lines.append("- §267-19.A(10)(g): no less than 50% of the residential units shall be market rate")
@@ -138,4 +150,4 @@ def run(town):
     from collections import Counter
     c = Counter(x["screen"] for x in finder)
     print(f"{town}: {len(finder)} priced briefs ({status}); owner filter set aside {set_aside}; condominium unit parcels set aside {condo}; acquisition MISSING {missing}; screen {dict(c)}; actual prices in hand {len(SALES)}")
-for t in (sys.argv[1:] or ["white-plains", "mount-vernon"]): run(t)
+for t in (sys.argv[1:] or ["white-plains", "mount-vernon", "new-rochelle", "peekskill", "port-chester", "yonkers"]): run(t)
