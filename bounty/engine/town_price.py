@@ -83,6 +83,8 @@ def run(town):
     rp = os.path.join(SNAP, town, "roll.csv.gz")
     if not os.path.exists(rp): print(f"{town}: roll snapshot MISSING ({rp}); pricing not run"); return
     roll = {r["print_key_code"].strip(): r for r in csv.DictReader(gzip.open(rp, "rt"))}
+    global ROLLKEYS
+    ROLLKEYS = list(roll)
     SALES = actual_prices(town)
     swis = {"white-plains": "551700", "mount-vernon": "550800", "new-rochelle": "551000", "peekskill": "551200"}.get(town, "")
     eq = eq_from_file(swis) or EQ.get(town)
@@ -101,8 +103,8 @@ def run(town):
         d = e["district"]; pk = e["printkey"]; r = roll.get(pk)
         if r is None:
             alt = re.sub(r"\.(\d+)$", r"..\1", pk) if town == "white-plains" else pk.replace("/", ".")
-            if alt in roll or "/" in pk:
-                condo += 1; continue   # condominium unit parcel on the roll (WP '..N', MV '/N'): an existing building, not a site
+            if alt in roll or "/" in pk or pk.endswith("-COMMON") or sum(1 for k in ROLLKEYS if k.startswith(pk + ".")) >= 3:
+                condo += 1; continue   # condominium unit, condominium common element ('-COMMON') or condominium base parcel (units on the roll as '<key>.N'): an existing building, not a site
         owner = (r or {}).get("primary_owner_last_name") or e.get("owner") or ""
         cls = str((r or {}).get("property_class") or e.get("class") or "")
         if cls.startswith("411"):

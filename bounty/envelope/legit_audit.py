@@ -226,9 +226,21 @@ if not (h and subprocess.run(["git", "-C", REPO, "cat-file", "-e", h.group(1)], 
 for x in rd(P("snapshot", "yimby_leads.csv")):
     if x["verification"].startswith("VERIFIED") and not (x["dob_filings"] or x["zap_projects"]): defect("C3 VERIFIED lead without DOB / ZAP evidence", x["link"])
 ok(not any(n.startswith("C") for n in DEF), "LC every LIVE / HELD / READ / VERIFIED label points at its record (release record, read log, commit or verification file, DOB / ZAP evidence)")
+# ---------------- M. Muse's first traces (Dec 13): each item dispositioned by name ----------------
+wp = [l for l in L if l["tk"] == "white-plains"]; bxl = [l for l in L if l["tk"] == "bronx"]
+m1 = sum(1 for l in wp if not l["env"] or not l["basis"])
+ok(m1 == 0, f"LM-1 White Plains Envelope tab: governing rule and district basis present on {len(wp) - m1} of {len(wp)} lots (was empty on all 361: the builder read the wrong column)")
+m2 = [sum(1 for l in bxl if not l.get("lot")), sum(1 for l in bxl if not l.get("cls_bx")), sum(1 for l in bxl if l["dist"] in ("standard", "", None) or l["dist"].startswith("MISSING"))]
+ok(m2 == [0, 0, 0], f"LM-2 Bronx records: lot size missing {m2[0]}, class missing {m2[1]}, district not a real zoning district {m2[2]} of {len(bxl)} (now read from MapPLUTO per BBL, summed or joined for assemblies)")
+ns = [l for l in L if l.get("nosearch")]
+bad = [l for l in L if l["tk"] in TOWNS and (l["addr"].startswith("Print key") or not l["owner"]) and not l.get("nosearch")]
+ok(not bad, f"LM-3 lots with no address or owner: {len(ns)} flagged 'searchable by print key only' with the reason ({', '.join(sorted(set(l['town'] for l in ns)))}); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged")
+ok(D["built"].startswith("TOTAL:"), f"LM-4 build stamp reads the committed acceptance aggregate: \"{D['built'][:60]}\" (was '== ui_test.py': it read the last line of a file still being written)")
+pg = open(P("ui", "out", "index.html")).read()
+ok("decide_note" in pg and re.match(r"Bronx: \d+ of \d+ PURSUE lots can be decided today", D.get("decide_note", "")), f"LM-5 Decide says plainly: \"{D.get('decide_note', '')}\"")
 # ---------------- D. claims with nothing behind them ----------------
 if not glob.glob(P("**", "*team*extract*"), recursive=True) and not glob.glob(P("**", "*extraction*"), recursive=True):
-    defect("D1 'team extraction' named as a source in the Dec 13 instructions but no such dataset exists in the repo", "developer index rebuilt from DOB filings, ACRIS recordings, owner-of-record rolls and YIMBY instead")
+    defect("D1 the developer extraction (318 firms, per Muse) is not in the repo, so it is not wired in", "developer index built from DOB filings, ACRIS recordings, owner-of-record rolls and YIMBY; the extraction joins it once committed to the repo")
 # ---------------- report ----------------
 for n in [n for n, v in DEF.items() if not v]: del DEF[n]
 out = ["# Legitimacy audit", "", f"Run on the rebuilt Finder data ({D['built'][:70]}). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.", "",

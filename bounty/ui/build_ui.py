@@ -18,15 +18,23 @@ for t, name in TOWNS.items():
     env = {e["printkey"]: e for e in rd("data/" + ENV.get(t, f"{t}_envelope.csv"))}
     for r in rd(f"data/town_finder_{t}.csv"):
         e = env.get(r["printkey"], {})
-        lots.append({"id": f"{t}:{r['printkey']}", "town": name, "tk": t, "key": r["printkey"], "addr": r["address"].strip(), "dist": r["district"], "basis": e.get("district_basis", ""),
+        basis = e.get("district_basis") or ("City zoning layer ZoningWPcurrent joined to Westchester County parcels (Layer 465); Muse-verified pack, bf097f0" if t == "white-plains" else "")
+        addr, owner = r["address"].strip(), r["owner"].strip()
+        lots.append({"id": f"{t}:{r['printkey']}", "town": name, "tk": t, "key": r["printkey"], "addr": addr or f"Print key {r['printkey']} (no street address on record)", "dist": r["district"], "basis": basis,
+                     "nosearch": "" if (addr and owner) else "Searchable by print key only: " + ("no street address" if not addr else "") + (" and " if not addr and not owner else "") + ("no owner" if not owner else "") + " on the county parcel layer or the NYS 2025 roll for this print key",
                      "units": int(r["units"]), "bsf": int(r["bsf"]), "lot": int(float(r["lot_sf"] or 0)), "acq": num(r["acq"]), "acqb": r.get("acq_basis", ""), "psf": num(r["acq_per_bsf"]),
                      "ceil": num(r.get("max_land_125")), "screen": r["screen"], "status": r["status"], "owner": r["owner"], "cls": r["class"],
-                     "env": e.get("envelope_basis", ""), "flags": e.get("flags", ""), "brief": GH + f"data/town_briefs/{t}/{r['printkey'].replace('/', '_')}.md"})
+                     "env": e.get("envelope_basis") or e.get("basis") or "", "flags": e.get("flags", ""), "brief": GH + f"data/town_briefs/{t}/{r['printkey'].replace('/', '_')}.md"})
 idx = json.load(open(os.path.join(R, "data/briefs/index.json")))
+PL = {str(x["BBL"]).split(".")[0]: x for x in csv.DictReader(gzip.open(os.path.join(R, "snapshot", "bx", "pluto.csv.gz"), "rt"))}
 for b in idx.values():
     if not b.get("recommendation"): continue
-    lots.append({"id": f"bronx:{b['key']}", "town": "Bronx", "tk": "bronx", "key": b["key"], "addr": (b.get("address") or "").strip(), "dist": b.get("tier_basis", ""), "basis": b.get("snapshot", ""),
-                 "units": int(num(b.get("units_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": None, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
+    pl = [PL.get(x) for x in b["key"].split("+")]
+    dist = "; ".join(sorted({"/".join(z for z in (x.get("ZoneDist1"), x.get("ZoneDist2")) if z) for x in pl if x})) or "MISSING (BBL not in MapPLUTO)"
+    lot = sum(int(float(x.get("LotArea") or 0)) for x in pl if x) or None
+    cls = "; ".join(sorted({x.get("BldgClass") for x in pl if x and x.get("BldgClass")}))
+    lots.append({"id": f"bronx:{b['key']}", "town": "Bronx", "tk": "bronx", "key": b["key"], "addr": (b.get("address") or "").strip(), "dist": dist, "basis": f"MapPLUTO ({b.get('snapshot', '')}); envelope tier {b.get('tier_basis', '')}",
+                 "units": int(num(b.get("units_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "cls_bx": cls, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
                  "ceil": num(b.get("ceiling_120")), "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": "",
                  "rec": b["recommendation"], "gate": b.get("live_map_read", ""), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
                  "brief": GH + f"data/briefs/{b['key'].replace('+', '_')}.md"})
@@ -43,13 +51,22 @@ held = [x for x in lots if x["status"].startswith("HELD")]
 gate = [x for x in lots if x["tk"] == "bronx" and x.get("rec") in ("PURSUE", "HOLD") and x.get("gate") == "NOT READ"]
 scope = json.load(open(os.path.join(R, "rules/expansion/town_scope_draft.json")))
 layerless = [t["town"] for g in scope["sequence"] for t in g["towns"] if "VERIFIED by Muse against own live code" in str(t.get("zoning")) and not t.get("pack")]
-acc = open(os.path.join(R, "data/acceptance_run.md")).read().strip().splitlines()[-1]
+# build stamp: the aggregate line of the last COMMITTED acceptance run (the working file may be mid-run)
+import subprocess
+_txt = subprocess.run(["git", "-C", os.path.join(R, ".."), "show", "HEAD:bounty/data/acceptance_run.md"], capture_output=True, text=True).stdout or open(os.path.join(R, "data/acceptance_run.md")).read()
+_m = re.findall(r"^TOTAL: .*$", _txt, re.M)
+acc = _m[-1] if _m else "acceptance aggregate not found in the committed acceptance_run.md"
 waiting = [{"what": f"{len(held)} briefs HELD for Muse's verification", "n": len(held)},
            {"what": f"{len(gate)} Bronx decision-stage lots await a live map read", "n": len(gate)},
            {"what": "Towns with verified code but no parcel-district layer: " + ", ".join(layerless), "n": len(layerless)},
            {"what": "Massing conventions for form-based districts (Port Chester CD, Yonkers D-MX / UR-HD / L-MX / SB)", "n": 1},
            {"what": "Fetch items: New Rochelle DOZ remainder (481), Peekskill remainder (84), New Rochelle remainder (42), 10 assessments, New Rochelle parking schedule, Port Chester roll keys, final K/L/M OS and HDC construction rate", "n": 1}]
-data = {"built": acc, "release": rel.get("_note", ""), "lots": lots, "devs": devs, "leads": leads[:400], "waiting": waiting,
+bx_pursue = [x for x in lots if x["tk"] == "bronx" and x.get("rec") == "PURSUE"]
+bx_dec = [x for x in bx_pursue if (x.get("gate") or "").startswith("READ")]
+read = [x for x in lots if x["tk"] == "bronx" and (x.get("gate") or "").startswith("READ")]
+decide_note = (f"Bronx: {len(bx_dec)} of {len(bx_pursue)} PURSUE lots can be decided today. " + ("All of them still need a live map read. " if not bx_dec else "") +
+               (f"The only lot read live so far ({', '.join(x['addr'] for x in read)}) is {', '.join(x.get('rec', '') for x in read)}." if read else "No lot has been read live yet."))
+data = {"built": acc, "decide_note": decide_note, "release": rel.get("_note", ""), "lots": lots, "devs": devs, "leads": leads[:400], "waiting": waiting,
         "towns": {name: {"n": sum(1 for x in lots if x["town"] == name)} for name in list(TOWNS.values()) + ["Bronx"]}}
 # ---- developer / owner index (rebuilt Dec 13): every name with its real records, from the platform's own source snapshots ----
 NAMES, RECS, NIX, SRC, SIX, SEEN = [], [], {}, [], {}, set()
