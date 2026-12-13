@@ -443,6 +443,12 @@ def ds_gtz(m):
           publisher_release=f"updated {md['rows_updated']}", rows=len(items), **e)
     print(f"gtz: {len(items)} polygons")
 
+def ds_zola(m):
+    import importlib.util, sys
+    spec = importlib.util.spec_from_file_location("zola_layers", os.path.join(os.path.dirname(os.path.abspath(__file__)), "zola_layers.py"))
+    z = importlib.util.module_from_spec(spec); spec.loader.exec_module(z)
+    z.run(sys.modules[__name__], m)
+
 def ds_dcp_layers(m):
     """DCP layers the engine needs offline: zoning districts, special districts, E-designations, street centerline widths."""
     out = {}
@@ -611,7 +617,7 @@ def ds_context(m):
 
 
 DATASETS = {"pluto": ds_pluto, "ztld": ds_ztld, "dcp_layers": ds_dcp_layers, "fema": ds_fema, "dof": ds_dof, "dob": ds_dob,
-            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "hud_qct_dda": ds_hud_qct_dda, "gtz": ds_gtz, "context": ds_context}
+            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "hud_qct_dda": ds_hud_qct_dda, "gtz": ds_gtz, "context": ds_context, "zola": ds_zola}
 
 def pluto_release_changed(m):
     try:
