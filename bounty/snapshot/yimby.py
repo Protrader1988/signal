@@ -76,6 +76,15 @@ def verify(B, p):
     state = "VERIFIED DOB+ZAP" if dob and zap else "VERIFIED DOB" if dob else "VERIFIED ZAP" if zap else "NO MATCH (lead only)"
     units_dob = next((r.get("proposed_dwelling_units") for r in nb if r.get("proposed_dwelling_units")), "")
     return state, bbl, dob, zap, units_dob
+CLOSED = re.compile(r"\((Completed|Record Closed|Withdrawn|Terminated|Disapproved)[^)]*\)", re.I)
+def state_of(r):
+    """ZAP counts as verification only for a project still in motion; completed or closed ZAP projects on the BBL are history, printed but not verification."""
+    v = r.get("verification", "")
+    if not v.startswith(("VERIFIED", "NO MATCH")): return v
+    z = [x for x in (r.get("zap_projects") or "").split("; ") if x]
+    live = [x for x in z if not CLOSED.search(x)]
+    d = bool(r.get("dob_filings"))
+    return "VERIFIED DOB+ZAP" if d and live else "VERIFIED DOB" if d else "VERIFIED ZAP" if live else "NO MATCH (lead only)"
 def run(B, m, days=8):
     its, route = items(B, days)
     have = {}
@@ -91,13 +100,14 @@ def run(B, m, days=8):
                             "checked_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
         new += 1
     F = ["date", "title", "link", "address", "borough", "units_reported", "developer_reported", "architect_reported", "verification", "bbl", "units_dob", "dob_filings", "zap_projects", "checked_utc"]
+    for r in have.values(): r["verification"] = state_of(r)
     rows = sorted(have.values(), key=lambda r: r["date"], reverse=True)
     with open(OUTC, "w", newline="") as fh:
         w = csv.DictWriter(fh, F); w.writeheader(); w.writerows(rows)
     from collections import Counter
     c = Counter(r["verification"].split(" (")[0] for r in rows)
     L = ["# New York YIMBY leads", "", f"Source: {SITE} ({route}); swept {datetime.now(timezone.utc):%Y-%m-%d}. Every item is a LEAD: developer, architect and unit counts are AS REPORTED by YIMBY. "
-         "Verification is a match against NYC Open Data DOB NOW job filings (w9ak-ipjd) and ZAP (2iga-a6mk / hgx4-8ukb). Leads never feed a brief or a finder row.", "",
+         "Verification is a match against NYC Open Data DOB NOW job filings (w9ak-ipjd) and ZAP (2iga-a6mk / hgx4-8ukb); a completed or closed ZAP project on the BBL is history, not verification. Leads never feed a brief or a finder row.", "",
          f"{len(rows)} items on record ({new} new this sweep): " + "; ".join(f"{k} {v}" for k, v in c.most_common()), "",
          "| date | address | boro | units (reported / DOB) | developer (reported) | architect (reported) | verification | BBL |", "|---|---|---|---|---|---|---|---|"]
     for r in rows[:300]:
