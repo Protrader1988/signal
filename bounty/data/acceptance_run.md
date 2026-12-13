@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T13:02:00Z · finished 2026-12-13T13:02:36Z · code 933a924
+Started 2026-12-13T13:08:11Z · finished 2026-12-13T13:09:10Z · code 49f2545e
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 13:02 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 13:08 2026-12-13 13:09 UTC
 
 ```
 == brief_test.mjs
@@ -240,6 +240,14 @@ PASS  ZL3 3114 Park Ave (2024180005): FRESH Zone, Appendix I vs ZoLa FRESH Zone,
 PASS  ZL3 1577 Westchester Ave (2037750001): FRESH Zone, Appendix I vs ZoLa FRESH Zone, Appendix I
 PASS  ZL3 Revere Ave (Block 5306 Lot 19) (2053060019): FRESH Zone, Lower Density Growth Management Zone, Mandatory Inclusionary Housing Area, Environmental Designation vs ZoLa FRESH Zone, Lower Density Growth Management Zone, Mandatory Inclusionary Housing Area, Environmental Designation
 PASS  ZL4 ZFA line printed; 0 named source gap(s)
+PASS  ZL5 500 Gerard amendments match ZoLa's dcp_zoning_map_amendments (090303zmx 2009-06-30, 970463zmx, 870498zmx): Adopted zoning map amendments on this lot: LOWER CONCOURSE (ULURP 090303zmx, effective 2009-06-30, 100.0% of lot); HOSTOS COMMUNITY COLLEGE REZONING (ULURP 970463zmx, effective 1997-10-14, 100.0% of l
+PASS  ZL5 1720 Boone amendment 100310zmx (2011-10-05) matches ZoLa's table
+PASS  ZL5 Limited Height: ZoLa's dcp_limited_height_districts has no polygon in the Bronx (hand query 2026-12-13); the Manhattan check lot 36 E 67 St reads LH-1A there, outside this snapshot
+PASS  ZL5 Boone split lot (R7A/R7X in the geodatabase, R7A in MapPLUTO) prints its disagreement
+PASS  ZL6 500 Gerard prints its Appendix F determination (IHDA: within Lower Concourse)
+PASS  ZL6 Appendix F register bounty/snapshot/appendix_f_register.csv: 453 rows, 0 UNRESOLVED
+PASS  ZL7 1720 Boone E-277 prints its satisfaction line
+PASS  ZL8 live briefs with an (E): 32; with a satisfaction line: 32; unsearched: 0
 == expansion zoning rule
 PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 5 towns counted
 == input_register.mjs (Job 16)
@@ -293,4 +301,4 @@ PASS  LD6 no assembly-flagged row is letter-ready; 13726 rows print 'assembly-fl
 
 ## Aggregate
 
-TOTAL: 240 PASS / 0 FAIL (counted from the lines above; code 933a924, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 248 PASS / 0 FAIL (counted from the lines above; code 49f2545e, clean committed tree for engine, envelope and rules at run start)
