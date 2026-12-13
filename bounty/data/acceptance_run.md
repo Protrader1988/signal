@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T18:21:46Z · finished 2026-12-13T18:22:30Z · code 52d656c
+Started 2026-12-13T18:24:40Z · finished 2026-12-13T18:25:50Z · code 62e481d4
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -13,12 +13,12 @@ Inputs (sha256, first 12):
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
 - bounty/engine/subsidy_params.json 58bead2f4cc7
-- bounty/snapshot/manifest.json c80045dcbbc0
+- bounty/snapshot/manifest.json f8921d7b5b00
 
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 18:22 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 18:25 UTC
 
 ```
 == brief_test.mjs
@@ -317,9 +317,11 @@ PASS  TP9 full release (Nikko, Dec 13): re-pricing hold cleared; every town brie
 PASS  TP10 MX-1 release recorded and standing (33 briefs, 33 rows LIVE)
 PASS  TP11 MVW Option 3: MVW-C mixed-use form, MVW-H/T conservative apartment form (13 tower-qualifying parcels priced on the apartment form, tower unpriced); 38 briefs and rows released LIVE; §267-19.B(8) parking in spaces
 == yimby_test.py
-FAIL  YB0 yimby_leads.csv present (weekly snapshot dataset 'yimby')
+PASS  YB1 every YIMBY item carries a verification state (32 items)
+PASS  YB2 every VERIFIED item shows its DOB NOW / ZAP evidence (11 verified)
+PASS  YB3 leads stay leads: no YIMBY item appears in a brief or finder file (0 found)
 ```
 
 ## Aggregate
 
-TOTAL: 265 PASS / 1 FAIL (counted from the lines above; code 52d656c, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 268 PASS / 0 FAIL (counted from the lines above; code 62e481d4, clean committed tree for engine, envelope and rules at run start)
