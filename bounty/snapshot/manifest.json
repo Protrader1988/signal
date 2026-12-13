@@ -256,20 +256,16 @@
       "status": "OK"
     },
     "zola": {
-      "bytes": 333920,
+      "bytes": 347093,
       "dataset": "ZoLa layer join (per-lot intersecting layers + context tables)",
-      "extracted_utc": "2026-12-13T00:36:29Z",
+      "extracted_utc": "2026-12-13T04:21:20Z",
       "file": "bounty/snapshot/bx/zola_layers.csv.gz",
-      "gaps": [
-        "Coastal Zone: no source reachable (Socrata none; DCP FeatureServer /^czb$|coastal.?zone.?bound/; Bytes of the Big Apple is a manual download)",
-        "Appendix J Designated M District: no source reachable (Socrata none; DCP FeatureServer /appendixj|designated.?areas.?m/; Bytes of the Big Apple is a manual download)",
-        "ZAP hgx4-8ukb / 2iga-a6mk unreachable (https://data.cityofnewyork.us/resource/2iga-a6mk.json?%24where=starts_with%28bbl)"
-      ],
+      "gaps": [],
       "publisher": "DCP / NYC Open Data (sources per layer)",
       "publisher_release": "per source",
       "rows": 89169,
-      "sha256": "bfa3d5f9d8826fc7df21c7fee7b26ab6e4e190a4217303e3fac03fc33a4052a4",
-      "source": "mih: https://data.cityofnewyork.us/resource/m79g-k9r4.geojson?$limit=200000 (291 polygons); ihda: https://data.cityofnewyork.us/resource/w83z-2kf9.geojson?$limit=200000 (0 polygons); fresh: https://data.cityofnewyork.us/resource/cgn7-aehz.geojson?$limit=200000 (3 polygons); ldgma: https://data.cityofnewyork.us/resource/ke4t-kbpi.geojson?$limit=200000 (2 polygons); wap: https://data.cityofnewyork.us/resource/mtfi-jmfv.geojson?$limit=200000 (9 polygons); transit: https://data.cityofnewyork.us/resource/6ztr-wgff.geojson?$limit=200000 (5 polygons); appi: https://data.cityofnewyork.us/resource/dpnc-b2hd.geojson?$limit=200000 (1 polygons); scrd: special_districts.json.gz (DCP nysp_sd): 0 Special Coastal Risk polygons in the Bronx extent; edes_detail: https://data.cityofnewyork.us/resource/hxm3-23vy (14019 rows read, 2014 Bronx); dobnow: https://data.cityofnewyork.us/resource/w9ak-ipjd (0 Bronx NB/DM filings)",
+      "sha256": "ebe91cccf4ad446954ea5b40d97f64384fd79fe9170e4416b8e6be7faff15eca",
+      "source": "mih: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_mandatory_inclusionary_housing (ZoLa's own table) (55 polygons); ihda: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_inclusionary_housing (ZoLa's own table) (9 polygons); fresh: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_fresh_zones (ZoLa's own table) (3 polygons); coastal: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_coastal_zone_boundary (ZoLa's own table) (1 polygons); ldgma: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_lower_density_growth_management_areas (ZoLa's own table) (1 polygons); wap: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_waterfront_access_plan (ZoLa's own table) (4 polygons); appj: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_appendixj_designated_mdistricts (ZoLa's own table) (6 polygons); transit: https://data.cityofnewyork.us/resource/6ztr-wgff.geojson?$limit=200000 (5 polygons); appi: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_appendixi_transit_zones (ZoLa's own table) (1 polygons); edes: https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_e_designations (ZoLa's own table) (1783 polygons); scrd: special_districts.json.gz (DCP nysp_sd): 0 Special Coastal Risk polygons in the Bronx extent; edes_detail: https://data.cityofnewyork.us/resource/hxm3-23vy (2014 rows); zap_bbl: https://data.cityofnewyork.us/resource/2iga-a6mk (5928 Bronx BBL rows); zap: https://data.cityofnewyork.us/resource/hgx4-8ukb (2205 Bronx projects); dobnow: https://data.cityofnewyork.us/resource/w9ak-ipjd (11894 Bronx NB/DM filings)",
       "status": "OK"
     },
     "zoning_districts": {
@@ -299,5 +295,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-13T00:36:29Z"
+  "updated_utc": "2026-12-13T04:21:20Z"
 }
