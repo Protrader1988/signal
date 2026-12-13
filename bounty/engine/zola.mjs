@@ -53,11 +53,14 @@ export function makeZola(SNAP, S, M) {
     const blocks = new Set(bbls.map((b) => String(b).slice(1, 6)));
     const cand = [...C.keys()].filter((b) => blocks.has(b.slice(1, 6)) || near(b));
     const zap = new Map(); for (const b of cand) for (const id of zapBy.get(b) || []) zap.set(id, proj.get(id) || { project_id: id });
-    const dob = cand.flatMap((b) => (dobBy.get(b) || []).map((d) => ({ b, d })));
+    // one row per job (DOB NOW lists each filing sequence separately): latest status by current_status_date
+    const byJob = new Map();
+    for (const b of cand) for (const d of dobBy.get(b) || []) { const j = String(d.job_filing_number || "").split("-")[0] || `${b}:${d.job_type}`; const o = byJob.get(j); if (!o || String(d.current_status_date || d.filing_date) > String(o.d.current_status_date || o.d.filing_date)) byJob.set(j, { b, d, j }); }
+    const dob = [...byJob.values()].sort((x, y) => String(y.d.filing_date).localeCompare(String(x.d.filing_date)));
     const zon = new Map(); for (const b of cand) { if (bbls.includes(b)) continue; const p = S.pluto.get(b); if (!p) continue; const z = [p.ZoneDist1, p.ZoneDist2, p.Overlay1, p.SPDist1].filter(Boolean).join("/"); zon.set(z, (zon.get(z) || 0) + 1); }
     const out = [];
     out.push(`ZAP projects on this block and within ~500 ft (PROPOSED or adopted actions, never read as law unless adopted on the map): ${zap.size ? [...zap.values()].map((p) => `${p.project_name || p.project_id} (${p.project_id}; ${p.public_status || p.project_status || "status not carried"}${p.actions ? "; " + p.actions : ""}${p.proposed_units || p.dcp_units ? "; units " + (p.proposed_units || p.dcp_units) : ""})`).join("; ") : "none"} (ZAP hgx4-8ukb / 2iga-a6mk, ${vint("zola")})`);
-    out.push(`DOB NOW NB/DM filings within ~500 ft: ${dob.length ? dob.slice(0, 12).map(({ b, d }) => `${d.house_no || ""} ${d.street_name || ""} (${b}) ${d.job_type} ${d.filing_status || ""}${d.proposed_dwelling_units ? `, ${d.proposed_dwelling_units} units proposed` : ""}${d.filing_date ? ` (filed ${String(d.filing_date).slice(0, 10)})` : ""}`).join("; ") + (dob.length > 12 ? ` (+${dob.length - 12} more)` : "") : "none"} (w9ak-ipjd)`);
+    out.push(`DOB NOW NB/DM filings within ~500 ft: ${dob.length ? dob.slice(0, 12).map(({ b, d, j }) => `${d.house_no || ""} ${d.street_name || ""} (${b}, job ${j}) ${d.job_type} ${d.filing_status || ""}${d.proposed_dwelling_units ? `, ${d.proposed_dwelling_units} units proposed` : ""}${d.filing_date ? ` (filed ${String(d.filing_date).slice(0, 10)})` : ""}`).join("; ") + (dob.length > 12 ? ` (+${dob.length - 12} more)` : "") : "none"} (w9ak-ipjd)`);
     out.push(`Surrounding zoning (lots on this block and within ~500 ft): ${[...zon.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([z, n]) => `${z} ${n} lots`).join(", ") || "none read"}`);
     return out;
   }
