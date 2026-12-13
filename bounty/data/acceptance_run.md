@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T14:53:19Z · finished 2026-12-13T14:54:33Z · code fa9cc61e
+Started 2026-12-13T14:57:14Z · finished 2026-12-13T14:58:06Z · code 366942a
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 14:54 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 14:57 2026-12-13 14:58 UTC
 
 ```
 == brief_test.mjs
@@ -312,4 +312,4 @@ PASS  TP10 MX-1 and MVW stay unpriced after release: no briefs, no finder rows
 
 ## Aggregate
 
-TOTAL: 258 PASS / 0 FAIL (counted from the lines above; code fa9cc61e, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 258 PASS / 0 FAIL (counted from the lines above; code 366942a, clean committed tree for engine, envelope and rules at run start)
