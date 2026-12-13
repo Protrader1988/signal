@@ -1,7 +1,7 @@
-# BOUNTY integrity — 2026-12-13T14:59:38Z
+# BOUNTY integrity — 2026-12-13T19:11:10Z
 
 **CONFLICTS**: 62 named conflicts
-ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-13T14:00:34Z.
+ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-13T18:55:06Z.
 
 ## board (3)
 - **board_export.csv** line 10 · 4638 White Plains Rd · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
