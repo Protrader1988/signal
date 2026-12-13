@@ -1,0 +1,35 @@
+{
+ "id": "mount-vernon",
+ "name": "City of Mount Vernon, NY",
+ "status": "PACK 4 of 5: code, district rules, programs and flood route MET on Muse's verification (2026-12-12); (c) parcel-district source BLOCKED by a City GIS outage (FETCH PROBLEM below); no briefs or finder rows until (c) passes and Muse verifies",
+ "code_source": "City Code Chapter 267 Zoning, eCode360 MO0742, amended in its entirety 3-14-2018; code read through 2-25-2026 (Muse supplement 2026-12-12); post-codification instrument: Zoning Amendment 2026-05-27 (temporary 50% in-lieu parking fee reduction)",
+ "firm_set": {
+  "RMF-10": "1,200 SF/DU, 10,000 SF min lot (Att. 1); multifamily permitted",
+  "RMF-15": "2,250 SF for the first 2 units + 660 SF/DU after, 15,000 SF min lot, 70 ft (Att. 1)",
+  "TOD-1": "\u00a7267-27.2: FAR 8.0, 18 stories / 220 ft base; multifamily permitted (\u00a7267-22F); parking 0.50/studio-1BR, 0.75/2BR+",
+  "DTOAD": "\u00a7267-27.3: multifamily apartments FAR 7.5, 9 stories base; parking within 1/4 mile of the station 0.4/0.4/0.4/0.7 by bedroom",
+  "MVW": "\u00a7267-19.B / \u00a7267-21: apartment buildings by right in MVW-H/T (+NC); tower on podium to 15 stories",
+  "MX-1": "\u00a7267-19.A: FIRM IN MIXED-USE FORM ONLY (residential over commercial). Every MX-1 brief prints the \u00a7267-19.A(10)(g) condition: at least 50% of units market rate"
+ },
+ "excluded": "RMF-6.75 (3 units/building cap), R2-4.5, R1 districts, H, NB, OB, DB (multifamily by special permit only, \u00a7267-20C(l)), CB, LI-7.5/LI-15, I, R1-TH (\u00a7267-23 rezoning-only townhouses), RMF-SC (floating senior overlay by Council action), UR-PUD and PUD-2 (discretionary), PAP (single site), UR-PUD-S4 (overlay)",
+ "inclusionary": "No citywide inclusionary requirement (Muse verification 2026-12-12). Program-specific conditions only (e.g. RMF-SC bonus with >=10% affordable)",
+ "parking": "Prints as spaces required only; NO parking dollar figure ever prints for Mount Vernon. Citywide multifamily 2 spaces/DU (Att. 3); TOD-1 and DTOAD schedules above. Fact printed, never priced: the in-lieu fee 50% reduction window for approvals Nov 1, 2025 to Jan 31, 2027 (Zoning Amendment 2026-05-27; \u00a7267-40E(2) mechanism)",
+ "parcel_source": {
+  "planned": "City of Mount Vernon ArcGIS Server: Planning_ZoningDistricts2025 (137 district polygons, district identity only) joined to Westchester County parcels; config bounty/rules/expansion/towns/mount-vernon_snapshot.json",
+  "fetch_problem": "2026-12-13: every service on https://gis.cmvny.com/server/rest/services returns HTTP 500 'ArcGIS Web Adaptor: This web adaptor is not configured with an ArcGIS Enterprise component' (checked from GitHub Actions twice and from the built-in browser on Nikko's connection). Server-side outage at the City. URL for Muse: https://gis.cmvny.com/server/rest/services/Planning_ZoningDistricts2025/FeatureServer . Not a substitute: the county wczone_2018 compilation lacks TOD-1 and DTOAD and is not the City's layer. The saved attribute dump has no geometry. Retry when the City restores the server"
+ },
+ "sources": [
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/MOUNT_VERNON_FETCH_MEMO.md",
+  "mount-vernon-verification-2026-12-12.md",
+  "mount-vernon-verification-supplement-2026-12-12.md",
+  "district-ledger.md"
+ ],
+ "acceptance": {
+  "a_code_source": "MET (through 2-25-2026)",
+  "b_district_rules": "MET: 24 of 24 districts accounted for (Muse verification + supplement)",
+  "c_parcel_district_source": "BLOCKED: City GIS outage (fetch problem named)",
+  "d_program_layer": "MET (Westchester layer)",
+  "e_flood_parcel": "MET (FEMA NFHL point query route, as for the other Westchester packs)",
+  "count": "4 of 5"
+ }
+}
