@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T19:17:27Z · finished 2026-12-13T19:18:38Z · code f983be6a
+Started 2026-12-13T19:26:02Z · finished 2026-12-13T19:27:22Z · code bc8181cb
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 19:18 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 19:26 2026-12-13 19:27 UTC
 
 ```
 == brief_test.mjs
@@ -314,9 +314,9 @@ PASS  TP6 RMF-SC overlay prints flagged wherever carried (10 briefs)
 PASS  TP7 pricing on Nikko's numbers only: verdicts only on actual recorded prices (38), ceiling math (lawful BSF x $125) on the rest (445); no equalization proxy; assessed value a labeled reference line only
 PASS  TP7b hard cost $200-250/SF with the $200 floor and TDC $350-400/SF on every brief
 PASS  TP8 owner filter and condominium set-aside applied (WP 361 briefs)
-PASS  TP9 towns' release stands (441 non-MVW briefs LIVE); the Dec 13 re-pricing (recorded sales, class-411 exclusion) is marked HELD for Muse where town_release.json holds it
+PASS  TP9 towns' release stands (441 non-MVW briefs LIVE); the Dec 13 re-pricing (recorded sales, class-411 exclusion) follows town_release.json: released LIVE, or marked HELD while held
 PASS  TP10 MX-1 release recorded and standing (32 briefs, 32 rows LIVE)
-PASS  TP11 MVW on the §267-19B code text: only permitted forms per district, both caps printed, tower 15 st / 85% / 130 SF open space (11 tower-governed), MFA 6 st, mixed-use 5 st; 42 briefs HELD for Muse
+PASS  TP11 MVW on the §267-19B code text: only permitted forms per district, both caps printed, tower 15 st / 85% / 130 SF open space (11 tower-governed), MFA 6 st, mixed-use 5 st; 42 briefs released LIVE
 == town_build_test.py
 PASS  TB1 every brief sits in a district the town's verified ledger reads and cites (new-rochelle 576, peekskill 18, port-chester 1, yonkers 2857)
 PASS  TB2 every envelope line is section-cited to the town's own code
@@ -333,4 +333,4 @@ PASS  YB3 leads stay leads: no YIMBY item appears in a brief or finder file (0 f
 
 ## Aggregate
 
-TOTAL: 276 PASS / 0 FAIL (counted from the lines above; code f983be6a, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 276 PASS / 0 FAIL (counted from the lines above; code bc8181cb, clean committed tree for engine, envelope and rules at run start)
