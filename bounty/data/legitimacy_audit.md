@@ -1,6 +1,6 @@
 # Legitimacy audit
 
-Run on the rebuilt Finder data (TOTAL: 280 PASS / 0 FAIL (counted from the lines above; code f0f7f96, ). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
+Run on the rebuilt Finder data (TOTAL: 288 PASS / 2 FAIL (counted from the lines above; code 3d02b41, ). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
 
 ## Checks
 
@@ -15,8 +15,10 @@ Run on the rebuilt Finder data (TOTAL: 280 PASS / 0 FAIL (counted from the lines
 - PASS: LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 - PASS: LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 103 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 - PASS: LM-3 lots with no address or owner: 6 flagged 'searchable by print key only' with the reason (Mount Vernon); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-- PASS: LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 280 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+- PASS: LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 288 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 - PASS: LM-5 Decide says plainly: "Bronx: 0 of 56 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
+- PASS: LN no-blanks gate: every field of all 4031 lots is populated from its source, or is a named open item with its route (12 MISSING items, each with a route); blanks or placeholders: 0
+- FAIL: LD developer extraction (318 firms, per Muse) present in the repo and wired into the index: NOT IN THE REPO (route: Muse commits it to bounty/inbox/; the index joins it on the next build)
 
 ## Defects by name (count, then instances)
 
@@ -94,4 +96,8 @@ Run on the rebuilt Finder data (TOTAL: 280 PASS / 0 FAIL (counted from the lines
 ### C2 town released while its pack status still reads 'awaiting Muse verification': 1
 
 - New Rochelle
+
+### D1 the developer extraction (318 firms, per Muse) is not in the repo, so it is not wired in: 1
+
+- developer index built from DOB filings, ACRIS recordings, owner-of-record rolls and YIMBY; the extraction joins it once committed to the repo
 
