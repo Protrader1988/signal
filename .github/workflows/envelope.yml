@@ -47,6 +47,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the legitimacy audit (LC) resolves verification commits named in the pack status lines
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
