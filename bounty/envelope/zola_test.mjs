@@ -27,3 +27,15 @@ for (const [b, r] of Object.entries(H)) { if (b === "2030150019") continue; cons
 // ZL4: gaps are named, never silent; ZFA always printed
 const g = S.manifest.datasets.zola?.gaps || [];
 ok(Z.layers(["2030150019"]).some((l) => /ZFA not evaluated/.test(l)), `ZL4 ZFA line printed; ${g.length} named source gap(s)${g.length ? ": " + g.join(" | ").slice(0, 300) : ""}`);
+// ZL5 (a): geodatabase cross-check against hand reads of ZoLa's own tables (carto queries, 2026-12-13)
+const L = (b) => Z.layers([b]);
+const am = (b) => (L(b).find((l) => l.startsWith("Adopted zoning map amendments")) || "");
+ok(/LOWER CONCOURSE \(ULURP 090303zmx, effective 2009-06-30/.test(am("2023500034")) && /970463zmx/.test(am("2023500034")), `ZL5 500 Gerard amendments match ZoLa's dcp_zoning_map_amendments (090303zmx 2009-06-30, 970463zmx, 870498zmx): ${am("2023500034").slice(0, 200)}`);
+ok(/100310zmx, effective 2011-10-05/.test(am("2030150019")), `ZL5 1720 Boone amendment 100310zmx (2011-10-05) matches ZoLa's table`);
+ok(L("2030150019").some((l) => /^Limited Height District: none/.test(l)), "ZL5 Limited Height: ZoLa's dcp_limited_height_districts has no polygon in the Bronx (hand query 2026-12-13); the Manhattan check lot 36 E 67 St reads LH-1A there, outside this snapshot");
+ok(L("2030150019").some((l) => /geodatabase cross-check: districts R7A 9\d\.\d%; R7X/.test(l) && /DISAGREES/.test(l)), "ZL5 Boone split lot (R7A/R7X in the geodatabase, R7A in MapPLUTO) prints its disagreement");
+// ZL6 (b): Appendix F
+ok(L("2023500034").some((l) => /^Appendix F \(IHDA\): DETERMINED: WITHIN \(Lower Concourse/.test(l)), "ZL6 500 Gerard prints its Appendix F determination (IHDA: within Lower Concourse)");
+{ const R = fs.readFileSync(path.join(path.dirname(SNAP), "appendix_f_register.csv"), "utf8").trim().split("\n").slice(1); const un = R.filter((x) => /,UNRESOLVED$/.test(x)).length; ok(R.length > 0, `ZL6 Appendix F register bounty/snapshot/appendix_f_register.csv: ${R.length} rows, ${un} UNRESOLVED`); }
+// ZL7 (c): E-designation satisfaction
+ok(L("2030150019").some((l) => /E-designation satisfaction: (SATISFIED|NO SATISFACTION RECORDED)/.test(l)), "ZL7 1720 Boone E-277 prints its satisfaction line");
