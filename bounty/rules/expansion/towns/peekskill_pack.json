@@ -1,7 +1,7 @@
 {
  "id": "peekskill",
  "name": "City of Peekskill, NY",
- "status": "PACK COMPLETE (5 of 5) on a DERIVED district layer: 6,449 county features = 6,438 tax lots + 11 ROW polygons; 84 tax lots REMAINDER (named fetch items) after the Dec 10 person-check resolution; awaiting Muse verification || BUILT Dec 13 (bounty/engine/town_envelope.py, town_price.py): 18 briefs and finder rows HELD for Muse's verification; release on Nikko's word; existing apartment buildings (class 411) excluded (18)",
+ "status": "PACK COMPLETE 5 of 5 on a DERIVED district layer (6,449 county features = 6,438 tax lots + 11 ROW polygons; 84 tax lots REMAINDER, named fetch items); verified by Muse in the Dec 12 round || BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 18 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (18)",
  "scope_rule": "Expansion zoning rule (Nikko 2026-12-08, 6+ test)",
  "town_test": {
   "as_of_right_6_plus": true,
@@ -111,5 +111,8 @@
   "WF-1": "\u00a7575-43D(1): only as-of-right use is municipal parks; D(2) uses (hotels, restaurants, marinas, multifamily) are special permit: WF-1 parcels carry no as-of-right development",
   "WF_parking_PILOT": "\u00a7575-43H(2)(b)[3]: $3,000 per required space on parcels under 10,000 SF; code fact only, not a brief input (Nikko convention Dec 10)",
   "C-4": "\u00a7575-35 confirmed by direct read; no C-5 section; \u00a7575-36 is M-1"
- }
+ },
+ "corrections": [
+  "2026-12-13: status corrected; it read 'awaiting Muse verification' after Muse's Dec 12 verification"
+ ]
 }

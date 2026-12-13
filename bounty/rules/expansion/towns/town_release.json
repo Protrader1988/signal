@@ -1,5 +1,5 @@
 {
- "_note": "Release state for the Westchester town briefs and finder rows, as of 2026-12-13 (second release). White Plains and Mount Vernon: ALL LIVE, released by Nikko after Muse's verification, including MX-1 (mx1_release), MVW on the \u00a7267-19B code text (mvw) and the recorded-sales / class-411 re-pricing (repricing). Nothing held in these two towns. New Rochelle, Peekskill, Port Chester and Yonkers (built Dec 13) are not in this file: their briefs are HELD for Muse until Nikko releases them. Open items printed inside the briefs: actual prices where no recorded sale exists (ceiling math), missing assessments, bedroom mix for parking counts.",
+ "_note": "Release state for the Westchester town briefs and finder rows, as of 2026-12-13 (third release). ALL BUILT TOWNS LIVE, released by Nikko after Muse's verification: White Plains, Mount Vernon (incl. MX-1 and MVW), New Rochelle, Yonkers, Peekskill, Port Chester. Nothing held. Remaining queue: towns with verified code but no parcel-district layer (New Canaan, Norwalk, Fort Lee, Edgewater, Hoboken) and the named fetch items. Open items printed inside the briefs: actual prices where no recorded sale exists (ceiling math), missing assessments, bedroom mix for parking counts.",
  "white-plains": {
   "released": true,
   "by": "Nikko",
@@ -26,7 +26,7 @@
    "date": "2026-12-13",
    "verified_by": "Muse",
    "basis": "Muse's certification of the MX-1 verification on the reconciled run (258 PASS / 0 FAIL, code 3e2ece7); GEOMETRY-MEASURED width convention adopted Dec 13",
-   "scope": "33 MX-1 briefs and finder rows"
+   "scope": "32 MX-1 briefs and finder rows (33 at the first MX-1 release; one dropped under the Dec 13 class-411 exclusion)"
   },
   "repricing": {
    "held": false,
@@ -45,6 +45,66 @@
    "date": "2026-12-13",
    "verified_by": "Muse",
    "scope": "MVW briefs and finder rows on the \u00a7267-19B code text"
+  }
+ },
+ "new-rochelle": {
+  "released": true,
+  "by": "Nikko",
+  "date": "2026-12-13",
+  "verified_by": "Muse",
+  "scope": "576 briefs and finder rows",
+  "repricing": {
+   "held": false,
+   "released": true,
+   "by": "Nikko",
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "basis": "Nikko's conventions only: verdicts only on recorded arm's-length whole-parcel sales (ORPTS Sales Web county file, Westchester 2023-Current), ceiling math (lawful BSF x $125) elsewhere; existing apartment buildings (class 411) excluded"
+  }
+ },
+ "yonkers": {
+  "released": true,
+  "by": "Nikko",
+  "date": "2026-12-13",
+  "verified_by": "Muse",
+  "scope": "2857 briefs and finder rows",
+  "repricing": {
+   "held": false,
+   "released": true,
+   "by": "Nikko",
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "basis": "Nikko's conventions only: verdicts only on recorded arm's-length whole-parcel sales (ORPTS Sales Web county file, Westchester 2023-Current), ceiling math (lawful BSF x $125) elsewhere; existing apartment buildings (class 411) excluded"
+  }
+ },
+ "peekskill": {
+  "released": true,
+  "by": "Nikko",
+  "date": "2026-12-13",
+  "verified_by": "Muse",
+  "scope": "18 briefs and finder rows",
+  "repricing": {
+   "held": false,
+   "released": true,
+   "by": "Nikko",
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "basis": "Nikko's conventions only: verdicts only on recorded arm's-length whole-parcel sales (ORPTS Sales Web county file, Westchester 2023-Current), ceiling math (lawful BSF x $125) elsewhere; existing apartment buildings (class 411) excluded"
+  }
+ },
+ "port-chester": {
+  "released": true,
+  "by": "Nikko",
+  "date": "2026-12-13",
+  "verified_by": "Muse",
+  "scope": "1 briefs and finder rows",
+  "repricing": {
+   "held": false,
+   "released": true,
+   "by": "Nikko",
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "basis": "Nikko's conventions only: verdicts only on recorded arm's-length whole-parcel sales (ORPTS Sales Web county file, Westchester 2023-Current), ceiling math (lawful BSF x $125) elsewhere; existing apartment buildings (class 411) excluded"
   }
  }
 }
