@@ -38,8 +38,9 @@ ok(L("2030150019").some((l) => /geodatabase cross-check: districts R7A 9\d\.\d%;
 ok(L("2023500034").some((l) => /^Appendix F \(IHDA\): DETERMINED: WITHIN \(Lower Concourse/.test(l)), "ZL6 500 Gerard prints its Appendix F determination (IHDA: within Lower Concourse)");
 { const R = fs.readFileSync(path.join(path.dirname(SNAP), "appendix_f_register.csv"), "utf8").trim().split("\n").slice(1); const un = R.filter((x) => /,UNRESOLVED$/.test(x)).length; ok(R.length > 0, `ZL6 Appendix F register bounty/snapshot/appendix_f_register.csv: ${R.length} rows, ${un} UNRESOLVED`); }
 // ZL7 (c): E-designation satisfaction
-ok(L("2030150019").some((l) => /E-designation satisfaction: (SATISFIED|NO SATISFACTION RECORDED)/.test(l)), "ZL7 1720 Boone E-277 prints its satisfaction line");
+{ const t = L("2030150019").join("\n");
+  ok(/E-277: Hazardous Materials NOT SATISFIED, Air Quality NOT SATISFIED, Noise NOT SATISFIED/.test(t) && /OER SPEED E-277: no Final NOS date/.test(t) && !/ACRIS/.test(t.split("E-designation satisfaction")[1] || ""), "ZL7 1720 Boone E-277: hazmat, air and noise NOT SATISFIED; OER Final NOS null; no ACRIS line"); }
 // ZL8 (c): every live brief carrying an (E) prints a satisfaction line, and none is left unsearched
 { const dir = path.join(ROOT, "data", "briefs"); const fl = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => fs.readFileSync(path.join(dir, f), "utf8"));
-  const e = fl.filter((t) => /Environmental Designation/.test(t)); const sat = e.filter((t) => /E-designation satisfaction: (SATISFIED|NO SATISFACTION RECORDED)/.test(t)); const ns = fl.filter((t) => /E-designation satisfaction: NOT SEARCHED/.test(t)).length;
-  ok(e.length > 0 && sat.length === e.length && ns === 0, `ZL8 live briefs with an (E): ${e.length}; with a satisfaction line: ${sat.length}; unsearched: ${ns}`); }
+  const e = fl.filter((t) => /Environmental Designation/.test(t)); const sat = e.filter((t) => /E-designation satisfaction \(per component\): .*(SATISFIED|NOT SATISFIED)/.test(t) && /E-designation satisfaction cross-check: OER SPEED/.test(t)); const ns = fl.filter((t) => /E-designation satisfaction: (NOT SEARCHED|NOT DETERMINED|NO SATISFACTION RECORDED)/.test(t)).length;
+  ok(e.length > 0 && sat.length === e.length && ns === 0, `ZL8 live briefs with an (E): ${e.length}; with per-component lines and OER cross-check: ${sat.length}; undetermined or ACRIS-based: ${ns}`); }

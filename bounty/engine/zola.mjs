@@ -13,17 +13,16 @@ export function makeZola(SNAP, S, M) {
   const zl = new Map((ZL || []).map((r) => [String(r.bbl), r]));
   let REG = []; try { REG = parseCSV(fs.readFileSync(path.join(SNAP, "..", "appendix_f_register.csv"), "utf8")); } catch {}
   const reg = new Map(); for (const x of REG) reg.set(`${x.bbl}|${x.program}`, x);
-  const DT = rd("acris_doc_types.csv.gz") || [];
-  const eTypes = new Map(DT.filter((d) => /E[- ]?DESIG|ENVIRONMENTAL|REMEDIA|HAZARDOUS/i.test(Object.values(d).join(" "))).map((d) => [d.doc__type || d.doc_type || Object.values(d)[0], Object.values(d).join(" ")]));
-  const legals = rd("acris_legals.csv.gz") || [], master = new Map((rd("acris_master.csv.gz") || []).map((m) => [m.document_id, m]));
-  const docsBy = new Map(); for (const l of legals) { const b = String(l.bbl || `${l.borough}${String(l.block).padStart(5, "0")}${String(l.lot).padStart(4, "0")}`); if (!docsBy.has(b)) docsBy.set(b, new Set()); docsBy.get(b).add(l.document_id); }
-  const acrisAsOf = (M.acris_master?.publisher_release || M.acris_master?.extracted_utc || "").toString().slice(0, 40);
+  // E-designation satisfaction, per component: DCP hxm3-23vy hazmat_date / air_date / noise_date (null = not satisfied),
+  // cross-checked against OER SPEED (nycoer1.carto.com edesignations.remediationfnosdate, the Final Notice of Satisfaction date).
   const eSat = (b) => {
-    const ids = [...(docsBy.get(String(b)) || [])].map((i) => master.get(i)).filter(Boolean);
-    const hit = ids.filter((m) => eTypes.has(m.doc_type));
-    if (!eTypes.size) return `E-designation satisfaction: NO SATISFACTION RECORDED: ACRIS carries no E-designation / environmental satisfaction document type in its control-code table (7isb-wh4c), so no such document can be recorded against BBL ${b}${docsBy.has(String(b)) ? ` (its ${ids.length} recorded documents checked)` : ""}; ACRIS copy ${acrisAsOf}. OER Notices of Satisfaction are issued by the Mayor's Office of Environmental Remediation, not recorded in ACRIS`;
-    if (!docsBy.has(String(b))) return `E-designation satisfaction: NOT SEARCHED: BBL ${b} is outside the ACRIS copy (board BBLs only); copy ${acrisAsOf}`;
-    return hit.length ? `E-designation satisfaction: SATISFIED: ${hit.map((m) => `${m.doc_type} ${m.document_id} recorded ${String(m.recorded_datetime).slice(0, 10)}`).join("; ")} (ACRIS copy ${acrisAsOf})` : `E-designation satisfaction: NO SATISFACTION RECORDED in ACRIS against BBL ${b} (${ids.length} documents searched for types ${[...eTypes.keys()].join(", ")}; copy ${acrisAsOf})`;
+    const r = zl.get(String(b)) || {};
+    if (!r.edes_components) return `E-designation satisfaction: NOT DETERMINED: no component read for BBL ${b} in this snapshot`;
+    const comps = r.edes_components.split(" | ").map((x) => `E-designation satisfaction (per component): ${x} (DCP hxm3-23vy, dataset as of ${r.edes_vintage})`);
+    comps.push(`E-designation satisfaction cross-check: OER SPEED ${r.oer_fnos}`);
+    const dcpAll = !/NOT SATISFIED/.test(r.edes_components) && /SATISFIED/.test(r.edes_components), oerF = /Final NOS \d/.test(r.oer_fnos || "");
+    if (/SATISFIED|NOT SATISFIED/.test(r.edes_components) && /Final NOS|no Final NOS/.test(r.oer_fnos || "") && dcpAll !== oerF) comps.push("E-designation satisfaction: DCP and OER DISAGREE on completion; both printed above");
+    return comps.join("\n  ");
   };
   const zapBy = new Map(); for (const r of ZB) { const b = String(r.bbl); if (!zapBy.has(b)) zapBy.set(b, new Set()); zapBy.get(b).add(r.project_id); }
   const proj = new Map(ZP.map((p) => [p.project_id, p]));

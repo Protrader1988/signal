@@ -135,6 +135,20 @@ def run(B, m):
         b = str(r.get(k or "bbl") or "").split(".")[0]
         if b.startswith("2"): ed.setdefault(b, []).append(r)
     log(f"edes detail: {len(rows)} rows, {len(ed)} Bronx BBLs")
+    # Satisfaction is per component: hazmat_date / air_date / noise_date are DCP's satisfaction dates (null = not satisfied).
+    # Socrata omits null fields per row, so the schema (api/views) decides which fields exist, not the rows.
+    try: ED_VINTAGE = B.soda_meta("hxm3-23vy")["rows_updated"]
+    except Exception: ED_VINTAGE = "vintage unread"
+    for need in ("hazmat_date", "air_date", "noise_date"):
+        if need not in c: gaps.append(f"hxm3-23vy schema lacks {need}")
+    # OER SPEED backend cross-check: nycoer1.carto.com table edesignations, remediationfnosdate = Final Notice of Satisfaction date
+    OER = "https://nycoer1.carto.com/api/v2/sql"; oer = {}
+    try:
+        orows = get(OER, {"q": "SELECT bbl, number, ishazmat, isair, isnoise, remediationfnosdate FROM edesignations WHERE borocode = 2"}, tries=3, timeout=120).get("rows") or []
+        for o in orows: oer.setdefault(str(o.get("bbl") or "").split(".")[0], []).append(o)
+        used["oer_speed"] = f"{OER}?q=SELECT ... FROM edesignations WHERE borocode = 2 ({len(orows)} rows)"; log(used["oer_speed"])
+    except Exception as e:
+        gaps.append(f"OER SPEED edesignations unreachable ({str(e)[:80]})")
     # ZAP projects and BBLs, DOB NOW NB/DM filings
     zap, zbbl, dob = [], [], []
     try:
@@ -222,7 +236,7 @@ def run(B, m):
         if n % 10000 == 0: log(f"join {n}")
         b = r["BBL"]; rings = geom.get(b) or []
         row = {"bbl": b, "layers": "", "mih_detail": "", "ihda_detail": "", "fresh_detail": "", "coastal": "", "scrd": "", "ldgma": "", "wap": "", "appj": "",
-               "transit_zone": "", "appendix_i": "", "gtz": (ctxp.get(b) or {}).get("gtz", ""), "edes_geo": "", "edes_detail": "", "gdb_districts": "", "gdb_overlays": "", "gdb_limited_height": "", "gdb_amendments": "", "mih_share": "", "ihda_share": "", "hist_district": "", "zfa": "ZFA not evaluated: no published dataset"}
+               "transit_zone": "", "appendix_i": "", "gtz": (ctxp.get(b) or {}).get("gtz", ""), "edes_geo": "", "edes_detail": "", "edes_components": "", "edes_vintage": "", "oer_fnos": "", "gdb_districts": "", "gdb_overlays": "", "gdb_limited_height": "", "gdb_amendments": "", "mih_share": "", "ihda_share": "", "hist_district": "", "zfa": "ZFA not evaluated: no published dataset"}
         hits = []
         if lotg[n] is not None:
             for key, (disp, tree, owner, ps) in idx.items():
@@ -249,6 +263,17 @@ def run(B, m):
                 kinds = [lbl for c, lbl in (("hazmat_code", "Hazardous Materials"), ("air_code", "Air Quality"), ("noise_code", "Noise")) if str(x.get(c) or "").lower() in ("true", "1", "y", "yes")]
                 return f"{x.get('enumber', '')} ({', '.join(kinds) or 'type not stated'}; effective {str(x.get('effective_date') or '')[:10] or 'n/a'}; CEQR {x.get('ceqr_num') or 'n/a'}; ULURP {x.get('ulurp_num') or 'n/a'}): {str(x.get('description') or '')[:200]}"
             row["edes_detail"] = "; ".join(sorted({_e(x) for x in e}))[:700] or f"PLUTO EDesigNum {r.get('EDesigNum')} (hxm3-23vy detail not found for this BBL)"
+            def _comp(x):
+                parts = []
+                for c0, d0, lbl in (("hazmat_code", "hazmat_date", "Hazardous Materials"), ("air_code", "air_date", "Air Quality"), ("noise_code", "noise_date", "Noise")):
+                    if str(x.get(c0) or "").lower() in ("true", "1", "y", "yes"):
+                        dv = str(x.get(d0) or "")[:10]
+                        parts.append(f"{lbl} SATISFIED {dv}" if dv else f"{lbl} NOT SATISFIED")
+                return f"{x.get('enumber', '')}: " + (", ".join(parts) or "no component flagged")
+            row["edes_components"] = " | ".join(sorted({_comp(x) for x in e})) if e else "NOT IN hxm3-23vy for this BBL"
+            row["edes_vintage"] = ED_VINTAGE
+            ob = oer.get(b, [])
+            row["oer_fnos"] = ("; ".join(sorted({f"{o.get('number')}: Final NOS {str(o.get('remediationfnosdate'))[:10]}" if o.get("remediationfnosdate") else f"{o.get('number')}: no Final NOS date" for o in ob})) if ob else ("NOT IN OER SPEED for this BBL" if "oer_speed" in used else "OER SPEED unreachable"))
         # ZoLa's own list order, from hand reads 2026-12-13 (Boone, Gerard, Revere, Westchester Ave, Park Ave). Transit Zone and GTZ are
         # standing fields, not list entries: ZoLa does not show them in INTERSECTING MAP LAYERS.
         order = ["Historic District", "Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Special Coastal Risk District", "Lower Density Growth Management Zone", "Mandatory Inclusionary Housing Area", "Waterfront Access Plan", "Appendix J Designated M District", "Environmental Designation", "Appendix I"]
@@ -284,12 +309,7 @@ def run(B, m):
         w0 = _csv.DictWriter(fh, ["bbl", "address", "program", "dcp_layer", "mapluto", "max_share", "determination", "citation", "status"]); w0.writeheader(); w0.writerows(reg)
     used["appendix_f_register"] = f"bounty/snapshot/appendix_f_register.csv ({len(reg)} rows: {sum(1 for x in reg if x['status'] == 'UNRESOLVED')} UNRESOLVED)"
     log(used["appendix_f_register"])
-    try:
-        cc = soda_rows("7isb-wh4c", "1=1")
-        cf = sorted({k for c0 in cc for k in c0 if not k.startswith(":")})
-        B.write_csv_gz("acris_doc_types.csv.gz", cc, cf); used["acris_doc_types"] = f"{SODA}/resource/7isb-wh4c ({len(cc)} codes)"
-    except Exception as e:
-        gaps.append(f"ACRIS document control codes 7isb-wh4c unreachable ({str(e)[:80]})")
+    # ACRIS route for E-designation satisfaction withdrawn (Dec 13): ACRIS records no E satisfactions; DCP dates + OER SPEED decide.
     F = list(out[0].keys())
     e1 = B.write_csv_gz("zola_layers.csv.gz", out, F)
     zf = ["project_id", "project_name", "project_status", "public_status", "ulurp_non", "actions", "project_brief", "certified_referred", "approval_date", "completed_date", "dcp_units", "proposed_units"]
