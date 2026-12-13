@@ -90,7 +90,8 @@ def run(B, m):
                 if not g.is_empty: gs.append(g); ps.append({k: v for k, v in (f.get("properties") or {}).items() if not str(k).startswith(":")})
             except Exception:
                 pass
-        idx[key] = (disp, STRtree(gs), gs, ps); used[key] = f"{src} ({len(gs)} polygons)"
+        from shapely.prepared import prep   # prepared geometries: the one-polygon layers (coastal, Appendix I, LDGMA) are huge
+        idx[key] = (disp, STRtree(gs), [prep(x) for x in gs], ps); used[key] = f"{src} ({len(gs)} polygons)"
         log(f"{key} <- {src}: {len(gs)}")
     # special districts already in the snapshot (DCP nysp_sd): Special Coastal Risk Districts by name
     sd = []
@@ -98,7 +99,8 @@ def run(B, m):
         for it in B.read_json_gz("special_districts.json.gz"):
             nm = " ".join(str(it["properties"].get(k) or "") for k in ("SDNAME", "SDLBL"))
             if re.search(r"coastal risk", nm, re.I):
-                sd.append((make_valid(shape({"type": "Polygon", "coordinates": it["rings"]})), nm.strip()))
+                from shapely.prepared import prep
+                sd.append((prep(make_valid(shape({"type": "Polygon", "coordinates": it["rings"]}))), nm.strip()))
         used["scrd"] = f"special_districts.json.gz (DCP nysp_sd): {len(sd)} Special Coastal Risk polygons in the Bronx extent"
     except Exception as e:
         gaps.append(f"Special Coastal Risk District: special_districts snapshot unreadable ({e})")
@@ -119,7 +121,7 @@ def run(B, m):
     c = cols("hxm3-23vy"); log(f"hxm3-23vy columns: {sorted(c)}")
     k = pick(c, "bbl", "bbl_number"); bo = pick(c, "borocode", "boro", "borough")
     try:
-        rows = soda_rows("hxm3-23vy", f"starts_with({k},'2')" if k else (f"{bo} in('2','BX','BRONX','Bronx')" if bo else "1=1"))
+        rows = [r for r in soda_rows("hxm3-23vy", "1=1") if str(r.get(k or "bbl") or "").startswith("2")]   # whole table, filtered here (bbl type varies)
         used["edes_detail"] = f"{SODA}/resource/hxm3-23vy ({len(rows)} rows)"
     except Exception as e:
         gaps.append(f"E-designation detail hxm3-23vy unreachable ({str(e)[:80]})")
@@ -131,7 +133,7 @@ def run(B, m):
     zap, zbbl, dob = [], [], []
     try:
         c = cols("2iga-a6mk"); k = pick(c, "bbl"); log(f"2iga-a6mk columns: {sorted(c)}")
-        zbbl = soda_rows("2iga-a6mk", f"starts_with({k},'2')" if k else "1=1")
+        zbbl = soda_rows("2iga-a6mk", "1=1")
         zbbl = [z for z in zbbl if str(z.get(k or "bbl", "")).startswith("2")]
         used["zap_bbl"] = f"{SODA}/resource/2iga-a6mk ({len(zbbl)} Bronx BBL rows)"
         c = cols("hgx4-8ukb"); bo = pick(c, "borough", "primary_borough"); log(f"hgx4-8ukb columns: {sorted(c)}")
