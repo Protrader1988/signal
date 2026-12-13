@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T22:28:03Z · finished 2026-12-13T22:29:04Z · code e1fd8c4e
+Started 2026-12-13T22:33:18Z · finished 2026-12-13T22:34:08Z · code e1fd8c4e + uncommitted engine changes
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (13 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 22:28 2026-12-13 22:29 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 22:33 2026-12-13 22:34 UTC
 
 ```
 == brief_test.mjs
@@ -336,6 +336,12 @@ PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule 
 PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
 PASS  UI5 owner / developer index: 189,352 names, 319,262 records from 32 sources; the best-known names return records: LUMAJ 295, TINAJ 90, RROKU 11, WESTORCHARD 276
 PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 170 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
+PASS  UI7 address and name matching: 7 address cases ('8 First Ave' finds the roll's '8 FIRST AV ,S'; a wrong house number does not) and 4 name cases ('Marsha Jackson' finds 'JACKSON, MARSHA') give the expected result in the builder and identically in the page's JS
+== finder_helper_test.py
+PASS  FH1 address search: '8 First Ave', the roll form '8 FIRST AV ,S' and '8 First Ave Mount Vernon' each open the 8 First Ave lot page (3/3); '1720 boone avenue bronx' opens the Boone lot (True)
+PASS  FH2 name search is word-order tolerant ('Marsha Jackson' finds 'JACKSON, MARSHA'), and 3914 Laconia Ave returns its tracked-not-briefed Bronx finder rows
+PASS  FH3 127 Downing St opens with no price (ceiling math), its withdrawn ask printed as an OFF-MARKET reference line, and it is gone from 'passing sites in Yonkers'
+PASS  FH4 the not-found answer names exactly what was searched; town cards read 'sites' with the priced count beside it; no page errors (0)
 == legit_audit.py
 PASS  LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {'NO': 70, 'ask': 31, 'broker-confirmed': 2}; verdicts on the lot's own ceiling 0, on an offer letter 0; 70 lots NO ACTUAL PRICE with ceiling math only, no screen, no price
 PASS  LA5 gates: 1 READ labels each point at a logged session in live_map_reads.json; 24 NOT READ have none
@@ -353,4 +359,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 294 PASS / 0 FAIL (counted from the lines above; code e1fd8c4e, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 299 PASS / 0 FAIL (counted from the lines above; code e1fd8c4e, UNCOMMITTED engine/rules changes present at run start)

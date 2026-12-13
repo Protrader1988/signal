@@ -182,7 +182,7 @@ def run(town):
         fn = pk.replace("/", "_") + ".md"
         open(os.path.join(out_dir, fn), "w").write("\n".join(lines) + "\n")
         finder.append({"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"],
-                       "acq": "" if acq is None else round(acq), "acq_basis": (f"ask {sale[1]}" if sale[2].startswith("listing") else f"recorded sale {sale[1]}") if sale else "NO ACTUAL PRICE", "acq_per_bsf": "" if psf is None else round(psf, 1), "max_land_125": round(ceil125), "screen": screen, "owner": owner, "class": cls, "status": row_status})
+                       "acq": "" if acq is None else round(acq), "acq_basis": (f"ask {sale[1]}" if sale[2].startswith("listing") else f"recorded sale {sale[1]}") if sale else "NO ACTUAL PRICE", "acq_per_bsf": "" if psf is None else round(psf, 1), "max_land_125": round(ceil125), "price_reference": WITHDRAWN.get(pk, ""), "screen": screen, "owner": owner, "class": cls, "status": row_status})
     finder.sort(key=lambda x: (x["acq_per_bsf"] == "", x["acq_per_bsf"] if x["acq_per_bsf"] != "" else 0))
     EXCL[town] = {"existing_apartment_buildings_411": existing_apts, "public_institutional": set_aside, "condominium_units": condo}
     with open(os.path.join(ROOT, "data", f"town_finder_{town}.csv"), "w", newline="") as fh:
