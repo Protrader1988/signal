@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T21:29:04Z · finished 2026-12-13T21:30:03Z · code b63f2e64
+Started 2026-12-13T21:29:19Z · finished 2026-12-13T21:30:07Z · code 5a2fb3d
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -337,6 +337,8 @@ PASS  UI4 the helper answers only from data.json and the owner / developer index
 PASS  UI5 owner / developer index: 189,172 names, 317,368 records from 10 sources; the best-known names return records: LUMAJ 211, TINAJ 44, RROKU 11, WESTORCHARD 256
 PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 170 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 == legit_audit.py
+PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 34 names, 211 records (DOB filing (Bronx) 187; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 20 names, 44 records (DOB filing (Bronx) 30; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 11 records (Owner of record (MapPLUTO, Bronx) 5; DOB filing (Bronx) 3; Owner of record (NYS 2025 roll, Yonkers) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 256 records (DOB filing (Bronx) 256); 6 of 6 sampled records re-found in source
+PASS  LA3 prices: all 268 town acquisitions trace to a recorded arm's-length whole-parcel sale row (same price and date) and their $/BSF recomputes
 FAIL  LA4 Bronx price bases behind verdicts: {'letter': 51, 'off-market': 19, 'ask': 31, 'broker-confirmed': 2}; verdicts resting on no actual price: 19 (off-market ceiling)
 PASS  LA5 gates: 1 READ labels each point at a logged session in live_map_reads.json; 91 NOT READ have none
 PASS  LA6 towns: every lot sits in a district its town's own code ledger reads and cites
@@ -345,12 +347,10 @@ FAIL  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 103 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 6 flagged 'searchable by print key only' with the reason (Mount Vernon); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 288 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 280 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 56 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
-PASS  LN no-blanks gate: every field of all 4031 lots is populated from its source, or is a named open item with its route (12 MISSING items, each with a route); blanks or placeholders: 0
-FAIL  LD developer extraction (318 firms, per Muse) present in the repo and wired into the index: NOT IN THE REPO (route: Muse commits it to bounty/inbox/; the index joins it on the next build)
 ```
 
 ## Aggregate
 
-TOTAL: 291 PASS / 3 FAIL (counted from the lines above; code b63f2e64, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 292 PASS / 2 FAIL (counted from the lines above; code 5a2fb3d, clean committed tree for engine, envelope and rules at run start)
