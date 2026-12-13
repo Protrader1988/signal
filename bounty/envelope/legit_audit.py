@@ -1,0 +1,241 @@
+"""Legitimacy audit (Nikko's standing rule, Dec 13: "the whole system has to be legit not a front facing system that looks good but is bullshit").
+Tests substance, not structure: every category the Finder shows is traced to its source rows; a seeded random sample of lots from every town is traced
+UI -> brief -> finder row -> source dataset with each figure recomputed by code independent of the engine; every state label must point at a record.
+Writes bounty/data/legitimacy_audit.md (defects by name, with counts) and prints PASS / FAIL lines. Runs on the rebuilt Finder data (build_ui.py first)."""
+import csv, glob, gzip, json, math, os, random, re, subprocess, sys
+from collections import Counter, defaultdict
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+REPO = os.path.join(R, "..")
+subprocess.run([sys.executable, os.path.join(R, "ui", "build_ui.py")], check=True, capture_output=True)
+sys.path.insert(0, os.path.join(R, "ui"))
+from names_addr import norm_name
+def P(*a): return os.path.join(R, *a)
+def rd(p, **k): return list(csv.DictReader(gzip.open(p, "rt") if p.endswith(".gz") else open(p), **k))
+D = json.load(open(P("ui", "out", "data.json"))); L = D["lots"]
+DEF = defaultdict(list)            # defect name -> list of instances
+CHK = []                           # (ok, line)
+def ok(c, m): CHK.append((c, m)); print(f"{'PASS' if c else 'FAIL'}  {m}")
+def defect(name, inst): DEF[name].append(inst)
+TOWNS = {"white-plains": "White Plains", "mount-vernon": "Mount Vernon", "new-rochelle": "New Rochelle", "yonkers": "Yonkers", "peekskill": "Peekskill", "port-chester": "Port Chester"}
+DIV = 795
+# ---------------- A. every category non-empty against its source ----------------
+FR = {t: rd(P("data", f"town_finder_{t}.csv")) for t in TOWNS}
+for t, rows in FR.items():
+    ui = [l for l in L if l["tk"] == t]
+    if len(ui) != len(rows) or not rows: defect("A1 town lot count differs from its finder file", f"{t}: UI {len(ui)} vs finder {len(rows)}")
+    for r in rows:
+        if not os.path.exists(P("data", "town_briefs", t, r["printkey"].replace("/", "_") + ".md")): defect("A1 finder row without its brief file", f"{t} {r['printkey']}")
+ok(not DEF["A1 town lot count differs from its finder file"] and not DEF["A1 finder row without its brief file"], "LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (" + ", ".join(f"{TOWNS[t]} {len(r)}" for t, r in FR.items()) + ")")
+# developers: the index must hold real records for the best-known names, each re-found in its source file
+names = json.load(open(P("ui", "out", "dev_names.json"))); SRC = names["src"]
+recs = []
+for f in sorted(glob.glob(P("ui", "out", "dev_r*.json"))): recs += json.load(open(f))
+NN = [norm_name(x) for x in names["names"]]
+dob = None; acris = None; pluto = None
+def src_has(r):
+    global dob, acris, pluto
+    s = SRC[r[1]]; nm = NN[r[0]]
+    if s.startswith("DOB filing"):
+        if dob is None:
+            dob = defaultdict(set)
+            for x in rd(P("snapshot", "bx", "dob_filings.csv.gz")):
+                for n in (x.get("owner_s_business_name"), f"{x.get('owner_s_first_name') or ''} {x.get('owner_s_last_name') or ''}"):
+                    if (n or "").strip(): dob[norm_name(n)].add((x.get("bbl") or "").split(".")[0])
+        return r[2] in dob.get(nm, ())
+    if s.startswith("ACRIS"):
+        if acris is None:
+            acris = defaultdict(set)
+            for x in rd(P("snapshot", "bx", "acris_parties.csv.gz")): acris[norm_name(x["name"])].add(x["document_id"])
+        doc = re.search(r"doc (\S+)$", r[5]); return bool(doc) and doc.group(1) in acris.get(nm, ())
+    if s.startswith("Owner of record (MapPLUTO"):
+        if pluto is None: pluto = {str(x["BBL"]).split(".")[0]: norm_name(x["OwnerName"]) for x in rd(P("snapshot", "bx", "pluto.csv.gz"))}
+        return pluto.get(r[2]) == nm
+    m = re.search(r"roll, (.+)\)$", s)
+    if m:
+        t = [k for k, v in TOWNS.items() if v == m.group(1)][0]
+        for x in rd(P("snapshot", t, "roll.csv.gz")):
+            if x["print_key_code"].strip() == r[2]: return norm_name(f"{x.get('primary_owner_first_name') or ''} {x.get('primary_owner_last_name') or ''}") == nm
+        return False
+    if s.startswith("New York YIMBY"):
+        return any(norm_name(x.get("developer_reported")) == nm or norm_name(x.get("architect_reported")) == nm for x in rd(P("snapshot", "yimby_leads.csv")))
+    return False
+KNOWN = ["LUMAJ", "TINAJ", "RROKU", "WESTORCHARD"]
+kn_lines = []
+for k in KNOWN:
+    ix = {i for i, n in enumerate(NN) if k in n}; rr = [r for r in recs if r[0] in ix]
+    by = Counter(SRC[r[1]] for r in rr)
+    rnd = random.Random(f"legit-{k}"); samp = rnd.sample(rr, min(6, len(rr)))
+    miss = [r for r in samp if not src_has(r)]
+    for r in miss: defect("A2 developer-index record not found in its source file", f"{k}: {names['names'][r[0]]} · {SRC[r[1]]} · {r[2]}")
+    if not rr: defect("A2 best-known name returns nothing", k)
+    kn_lines.append(f"{k}: {len(ix)} names, {len(rr)} records ({'; '.join(f'{s} {n}' for s, n in by.most_common())}); {len(samp) - len(miss)} of {len(samp)} sampled records re-found in source")
+ok(not DEF["A2 best-known name returns nothing"] and not DEF["A2 developer-index record not found in its source file"], "LA2 developers: the best-known names return their real records, sampled records re-found in the source files: " + " | ".join(kn_lines))
+# prices: every acquisition shown traces to a recorded sale row with the same price and date
+sales = defaultdict(list)
+SW = {"551700": "white-plains", "550800": "mount-vernon", "551000": "new-rochelle", "551200": "peekskill", "554801": "port-chester", "551800": "yonkers"}
+for x in rd(P("inbox", "orpts-sales-2026-12-13", "westchester_sales_2023_current_filtered.psv"), delimiter="|"):
+    t = SW.get(x["swis"]); k = (x["vlg_print_key"] if t == "port-chester" and x["vlg_print_key"] else x["print_key"]).strip()
+    if t: sales[(t, k)].append((float(x["sale_price"]), x["sale_date"], x["nbr_of_parcels"], x["condo_flag"]))
+muse = {}
+for line in open(P("inbox", "white-plains-inputs", "08-orpts-sales-web-comps.txt")):
+    m = re.search(r"(\d{3}\.\d{2}-\d+-[\d.]+)\s+—\s+(?:class \d+\s+—\s+)?(\d{2}/\d{2}/\d{4})\s+—\s+\$([\d,]+)", line)
+    if m and not re.search(r"part of parcel|P/O", line, re.I): muse.setdefault(m.group(1), []).append((float(m.group(3).replace(",", "")), f"{m.group(2)[6:]}-{m.group(2)[:2]}-{m.group(2)[3:5]}"))
+priced = [l for l in L if l["tk"] in TOWNS and l["acq"] is not None]
+for l in priced:
+    dt = l["acqb"].replace("recorded sale ", "")
+    hit = [s for s in sales.get((l["tk"], l["key"]), []) if s[0] == l["acq"] and s[1] == dt and s[2] in ("1", "") and s[3] in ("0", "", "N")] or [s for s in muse.get(l["key"], []) if s[0] == l["acq"] and s[1] == dt]
+    if not hit: defect("A3 town price not traceable to a recorded sale row", f"{l['town']} {l['key']} {l['acq']} {dt}")
+    if abs(l["acq"] / l["bsf"] - l["psf"]) > 0.06: defect("A3 $/BSF does not recompute", f"{l['town']} {l['key']}")
+ok(priced and not DEF["A3 town price not traceable to a recorded sale row"] and not DEF["A3 $/BSF does not recompute"], f"LA3 prices: all {len(priced)} town acquisitions trace to a recorded arm's-length whole-parcel sale row (same price and date) and their $/BSF recomputes")
+bx = [l for l in L if l["tk"] == "bronx"]
+pb = Counter(re.sub(r"\s.*", "", (l["acqb"] or "none")) for l in bx)
+circ = [l for l in bx if (l["acqb"] or "").startswith("off-market ceiling")]
+for l in circ: defect("A4 Bronx verdict priced at its own ceiling (off-market ceiling: no actual price, so the screen passes by construction)", f"{l['key']} {l['addr']} {l['rec']}")
+for l in bx:
+    if (l["acqb"] or "").startswith("letter"): defect("A4 Bronx verdict priced at Nikko's own offer-letter figure (an offer, not a recorded sale or an ask)", f"{l['key']} {l['addr']} {l['rec']}")
+ok(not circ, f"LA4 Bronx price bases behind verdicts: {dict(pb)}; verdicts resting on no actual price: {len(circ)} (off-market ceiling)")
+# gates: every READ points at a logged session; every NOT READ has none
+LOG = json.load(open(P("rules", "live_map_reads.json")))["reads"]
+for l in bx:
+    keys = l["key"].split("+")
+    if (l.get("gate") or "").startswith("READ") and not all(k in LOG for k in keys): defect("A5 READ label without a logged live map session", l["key"])
+    if l.get("gate") == "NOT READ" and all(k in LOG for k in keys): defect("A5 NOT READ label on a lot with a logged session", l["key"])
+ok(not DEF["A5 READ label without a logged live map session"] and not DEF["A5 NOT READ label on a lot with a logged session"], f"LA5 gates: {sum(1 for l in bx if (l.get('gate') or '').startswith('READ'))} READ labels each point at a logged session in live_map_reads.json; {sum(1 for l in bx if l.get('gate') == 'NOT READ')} NOT READ have none")
+# towns: every district shown is one the town's own code ledger reads and cites
+LED = {t: set(json.load(open(P("rules", "expansion", "towns", f"{t}_pack.json")))["district_ledger"]["read_and_cited"]) for t in ("new-rochelle", "peekskill", "port-chester")}
+LED["yonkers"] = set(json.load(open(P("rules", "yonkers_draft.json")))["district_ledger"]["read_and_cited"])
+LED["white-plains"] = set(json.load(open(P("rules", "expansion", "towns", "white-plains_envelope.json")))["districts"])
+LED["mount-vernon"] = {"RMF-10", "RMF-15", "TOD-1", "DTOAD", "MX-1", "MVW-H", "MVW-H (NC)", "MVW-C", "MVW-T", "MVW-T (NC)"}
+for l in L:
+    if l["tk"] in LED and not (l["dist"] in LED[l["tk"]] or any(k.endswith(f"({l['dist']})") for k in LED[l["tk"]])): defect("A6 lot in a district its town's code ledger does not cite", f"{l['town']} {l['key']} {l['dist']}")
+ok(not DEF["A6 lot in a district its town's code ledger does not cite"], "LA6 towns: every lot sits in a district its town's own code ledger reads and cites")
+# ---------------- B. seeded random sample, traced end to end, figures recomputed independently ----------------
+def shoelace(g):
+    polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]; a = 0
+    for p in polys:
+        for j, ring in enumerate(p):
+            s = abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1])) / 2); a += s if j == 0 else -s
+    return a
+SRCPAR = {"white-plains": {r["printkey"]: r for r in rd(P("snapshot", "white-plains", "parcels.csv"))},
+          "new-rochelle": {r["printkey"]: r for r in rd(P("snapshot", "new-rochelle", "parcels.csv"))}, "peekskill": {r["printkey"]: r for r in rd(P("snapshot", "peekskill", "parcels.csv"))},
+          "port-chester": {r["printkey"]: r for r in rd(P("snapshot", "port-chester", "parcels.csv"))}, "yonkers": {r["printkey"]: r for r in rd(P("snapshot", "yonkers", "parcels.csv"))}}
+SRCDIST = {"white-plains": {k: v["zoningwp_current"] for k, v in SRCPAR["white-plains"].items()}, "yonkers": {k: v["district"] for k, v in SRCPAR["yonkers"].items()},
+           "port-chester": {k: v["village_zoning_2025_03"] for k, v in SRCPAR["port-chester"].items()},
+           "new-rochelle": {r["printkey"]: r["district"] for r in rd(P("snapshot", "new-rochelle", "parcels_derived.csv"))}, "peekskill": {r["printkey"]: r["district"] for r in rd(P("snapshot", "peekskill", "parcels_derived.csv"))}}
+MVG = {f["properties"]["PRINTKEY"]: f for f in json.load(open(P("inbox", "mount-vernon-geography-2026-12-13", "mv_parcel_zoning.geojson")))["features"]}
+MXW = {r["printkey"]: r for r in rd(P("inbox", "mount-vernon-geography-2026-12-13", "mx1-geometry-widths-2026-12-13.csv"))}
+WPE = json.load(open(P("rules", "expansion", "towns", "white-plains_envelope.json")))["districts"]
+FAR = {  # independent rule table from the verified ledgers (not imported from the engine)
+ "yonkers": {"MG": (1.20, .40, 3, 10000, 1000), "M": (1.25, .40, 6, 0, 800), "A": (3.0, .40, 99, 0, 0), "B": (1.25, .40, 3, 0, 0), "BA": (3.0, .40, 99, 0, 0), "UR-MD": (99, .70, 5, 10000, 0)},
+ "new-rochelle": {"RMF-0.5": (.5, .30, 3, 7000, 3500), "RMF-0.7": (.7, .35, 3, 7000, 0), "RMF-1.0": (1.0, .35, 7, 7000, 0), "RMF-1.3": (1.3, .40, 7, 7000, 0), "RMF-2.0": (2.0, .50, 14, 40000, 0),
+                  "RMF-SC-4.0": (4.0, .50, 12, 20000, 250), "DMU": (4.0, 1.0, 20, 0, 0), "DMUR": (5.5, 1.0, 24, 0, 0), "NB-H": (4.0, .70, 7, 0, 0), "NA": (2.0, .70, -3, 0, 0), "NB": (.5, .50, -2, 0, 0), "NB-2.0": (2.0, 1.0, -3, 0, 0), "DB": (2.0, .90, -6, 0, 0)},
+ "peekskill": {"R-4": (.6, .25, 3, 0, 5000), "R-6": (1.5, .25, 10, 20000, 2000)}}
+def recompute(l):
+    t, k = l["tk"], l["key"]
+    if t == "mount-vernon":
+        f = MVG.get(k); lot = shoelace(f["geometry"]) if f else None; dist = f["properties"]["district_final"] if f else None
+        if l["dist"] == "MX-1" and k in MXW: return lot, dist, int(float(MXW[k]["units_795"])), int(float(MXW[k]["res_gsf"]))
+        d = l["dist"]
+        if lot is None: return lot, dist, None, None
+        if d == "RMF-10":
+            u = math.floor(lot / 1200); cap = 0.40 * lot * 3
+            if u * DIV > cap: u = math.floor(cap / DIV)
+            return lot, dist, u, u * DIV
+        if d == "RMF-15":
+            u = 2 + math.floor((lot - 4500) / 660); cap = 0.40 * lot * 7
+            if u * DIV > cap: u = math.floor(cap / DIV)
+            return lot, dist, u, u * DIV
+        if d == "TOD-1": return lot, dist, math.floor(8.0 * lot / DIV), 8.0 * lot
+        if d == "DTOAD": return lot, dist, math.floor(7.5 * lot / DIV), 7.5 * lot
+        if d.startswith("MVW"):      # §267-19B(4)-(5) as read on eCode360: (min lot, min width, coverage, stories, non-residential stories, open space SF/unit)
+            from shapely.geometry import shape
+            c = list(shape(f["geometry"]).minimum_rotated_rectangle.exterior.coords); w = min(math.dist(c[0], c[1]), math.dist(c[1], c[2]))
+            forms = {"mixed": (5000, 50, .60, 5, 1, 200), "mfa": (7500, 75, .60, 6, 0, 200), "tower": (15000, 100, .85, 15, 1, 130)}
+            perm = {"MVW-H": ("mixed", "tower"), "MVW-H (NC)": ("mfa", "tower"), "MVW-C": ("mixed",), "MVW-T": ("mfa",), "MVW-T (NC)": ("mfa", "tower")}[d]
+            best = 0
+            for fm in perm:
+                ml, mw, cov, st, nr, os_ = forms[fm]
+                if lot < ml or w < mw: continue
+                res = st - nr; best_f = 0
+                for F in [cov * lot * i / 2000 for i in range(1, 2001)]:     # brute force over footprints: the most units meeting both caps
+                    best_f = max(best_f, min(math.floor(F * res / DIV), math.floor((lot - F) / os_)))
+                best = max(best, best_f)
+            return lot, dist, best or None, (best * DIV) if best else None
+        return lot, dist, None, None
+    p = SRCPAR[t].get(k); lot = float(p["lot_sf"]) if p else None; dist = SRCDIST[t].get(k)
+    if t == "white-plains" and lot:
+        d = WPE.get(l["dist"], {})
+        if "sf_per_du" in d:
+            u = math.floor(lot / d["sf_per_du"]); cap = d["coverage"] * lot * d["stories"] if d.get("stories") else None
+            if cap and cap < u * DIV: u = math.floor(cap / DIV)
+            return lot, dist, u, (min(u * DIV, cap) if cap else u * DIV)
+        if "far" in d: return lot, dist, math.floor(d["far"] * lot / DIV), d["far"] * lot
+    if t in FAR and lot and l["dist"] in FAR[t]:
+        far, cov, st, mn, per = FAR[t][l["dist"]]
+        if l["dist"] == "R-5": return lot, dist, None, None
+        bsf = min(far * lot, cov * lot * (abs(st) - 1 if st < 0 else st)); u = math.floor(bsf / DIV)
+        if per: u2 = math.floor(lot / per); u, bsf = (u2, u2 * DIV) if u2 < u else (u, bsf)
+        return lot, dist, u, bsf
+    if t == "port-chester" and lot: return lot, dist, math.floor(0.81 * lot / DIV), 0.81 * lot
+    return lot, dist, None, None
+def brief_vals(path):
+    tx = open(path).read()
+    u = re.search(r"- (\d+) units; ([\d,]+) SF buildable", tx); c = re.search(r"= \$([\d,]+) maximum land", tx)
+    a = re.search(r"Acquisition \(actual\): \$([\d,]+)", tx); st = "LIVE" if "**LIVE:" in tx else "HELD" if "**HELD" in tx else "?"
+    return (int(u.group(1)) if u else None, int(u.group(2).replace(",", "")) if u else None, int(c.group(1).replace(",", "")) if c else None, float(a.group(1).replace(",", "")) if a else None, st)
+rnd = random.Random(20261213); traced = 0; recomputed = 0
+SAMPLE = []
+for t in TOWNS:
+    ls = [l for l in L if l["tk"] == t]; SAMPLE += rnd.sample(ls, min(12, len(ls)))
+for l in SAMPLE:
+    t, k = l["tk"], l["key"]; traced += 1
+    fr = next(r for r in FR[t] if r["printkey"] == k)
+    bu, bb, bc, ba, bst = brief_vals(P("data", "town_briefs", t, k.replace("/", "_") + ".md"))
+    if (l["units"], l["bsf"]) != (int(fr["units"]), int(fr["bsf"])) or (bu, bb) != (l["units"], l["bsf"]): defect("B1 UI / brief / finder figures disagree", f"{l['town']} {k}: UI {l['units']}/{l['bsf']} brief {bu}/{bb} finder {fr['units']}/{fr['bsf']}")
+    if bc is not None and abs(bc - l["bsf"] * 125) > 1: defect("B1 ceiling does not recompute (BSF x $125)", f"{l['town']} {k}")
+    if (ba or None) != (l["acq"] or None): defect("B1 brief acquisition differs from the Finder", f"{l['town']} {k}")
+    if not l["status"].startswith(bst): defect("B1 brief release banner differs from the finder status", f"{l['town']} {k}")
+    lot, dist, u, bsf = recompute(l)
+    if lot is None: defect("B2 sampled lot not found in its source parcel layer", f"{l['town']} {k}")
+    elif abs(lot - l["lot"]) > max(2, 0.002 * lot): defect("B2 lot area does not recompute from the source parcel", f"{l['town']} {k}: source {lot:.0f} vs {l['lot']}")
+    if dist is not None and (dist or "").strip() != l["dist"]: defect("B2 district does not match the source layer", f"{l['town']} {k}: source {dist} vs {l['dist']}")
+    if u is not None:
+        recomputed += 1
+        if u != l["units"] or abs(bsf - l["bsf"]) > 1: defect("B3 units / BSF do not recompute from the code rule", f"{l['town']} {k} {l['dist']}: recomputed {u} / {bsf:.0f} vs {l['units']} / {l['bsf']}")
+ok(not any(n.startswith("B") for n in DEF), f"LB sample traced end to end: {traced} lots ({', '.join(f'{TOWNS[t]} {sum(1 for l in SAMPLE if l[chr(116)+chr(107)] == t)}' for t in TOWNS)}); UI = brief = finder row; lot area and district re-read from the source layer; units and BSF recomputed independently on {recomputed} (the rest have no independent recompute: Peekskill R-5, whose land-per-unit is net of unmeasured rock and slope deductions)")
+# ---------------- C. every state label points at the record that proves it ----------------
+REL = json.load(open(P("rules", "expansion", "towns", "town_release.json")))
+for l in L:
+    if l["tk"] in TOWNS and l["status"].startswith("LIVE") and not REL.get(l["tk"], {}).get("released"): defect("C1 LIVE label without a release record", f"{l['town']} {l['key']}")
+    if l["tk"] in TOWNS and l["status"].startswith("HELD") and REL.get(l["tk"], {}).get("released") and not REL[l["tk"]].get("held_districts"): defect("C1 HELD label on a released town", f"{l['town']} {l['key']}")
+slug_of = lambda f: f.replace("_pack.json", "")
+packs = {"White Plains": "white-plains_pack.json", "Port Chester": "port-chester_pack.json", "Peekskill": "peekskill_pack.json", "New Rochelle": "new-rochelle_pack.json", "Mount Vernon": "mount-vernon_pack.json"}
+INBOX = os.listdir(P("inbox"))
+for town, f in packs.items():
+    st = json.load(open(P("rules", "expansion", "towns", f)))["status"]
+    if re.search(r"awaiting Muse verification", st) and REL.get(slug_of(f), {}).get("released"):
+        defect("C2 town released while its pack status still reads 'awaiting Muse verification'", town); continue
+    if not re.search(r"verif", st, re.I): continue
+    h = re.search(r"\bat ([0-9a-f]{7,})|commit ([0-9a-f]{7,})", st)
+    rec = h and subprocess.run(["git", "-C", REPO, "cat-file", "-e", h.group(1) or h.group(2)], capture_output=True).returncode == 0
+    slug = f.replace("_pack.json", "")
+    files = [x for x in INBOX if x.startswith(slug) and re.search(r"verif", " ".join(os.listdir(P("inbox", x))) if os.path.isdir(P("inbox", x)) else x, re.I)]
+    if not rec and not files: defect("C2 VERIFIED label with no verification record in the repo (no commit hash, no verification file)", f"{town}: \"{re.search(r'[^.;|]*verif[^.;|]*', st, re.I).group(0).strip()[:110]}\"")
+yv = json.load(open(P("rules", "yonkers_draft.json")))["status"]; h = re.search(r"at ([0-9a-f]{7,})", yv)
+if not (h and subprocess.run(["git", "-C", REPO, "cat-file", "-e", h.group(1)], capture_output=True).returncode == 0): defect("C2 VERIFIED label with no verification record in the repo (no commit hash, no verification file)", "Yonkers")
+for x in rd(P("snapshot", "yimby_leads.csv")):
+    if x["verification"].startswith("VERIFIED") and not (x["dob_filings"] or x["zap_projects"]): defect("C3 VERIFIED lead without DOB / ZAP evidence", x["link"])
+ok(not any(n.startswith("C") for n in DEF), "LC every LIVE / HELD / READ / VERIFIED label points at its record (release record, read log, commit or verification file, DOB / ZAP evidence)")
+# ---------------- D. claims with nothing behind them ----------------
+if not glob.glob(P("**", "*team*extract*"), recursive=True) and not glob.glob(P("**", "*extraction*"), recursive=True):
+    defect("D1 'team extraction' named as a source in the Dec 13 instructions but no such dataset exists in the repo", "developer index rebuilt from DOB filings, ACRIS recordings, owner-of-record rolls and YIMBY instead")
+# ---------------- report ----------------
+for n in [n for n, v in DEF.items() if not v]: del DEF[n]
+out = ["# Legitimacy audit", "", f"Run on the rebuilt Finder data ({D['built'][:70]}). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.", "",
+       "## Checks", ""] + [f"- {'PASS' if c else 'FAIL'}: {m}" for c, m in CHK] + ["", "## Defects by name (count, then instances)", ""]
+if not DEF: out.append("None.")
+for n, inst in sorted(DEF.items()):
+    out += [f"### {n}: {len(inst)}", ""] + [f"- {x}" for x in inst[:40]] + ([f"- … {len(inst) - 40} more"] if len(inst) > 40 else []) + [""]
+open(P("data", "legitimacy_audit.md"), "w").write("\n".join(out) + "\n")
+for n in [n for n, v in DEF.items() if not v]: del DEF[n]
+print("DEFECTS " + "; ".join(f"{n}: {len(v)}" for n, v in sorted(DEF.items())) if DEF else "DEFECTS none")

@@ -1,7 +1,9 @@
 """BOUNTY Finder v1 (usability build, spec bounty/docs/usability_spec.md; decisions Dec 13: hosted private page, plain search + fixed
 question patterns, audience Nikko and Muse only). Reads only the platform's own outputs and writes bounty/ui/out/data.json for the page.
 No new data paths: every figure comes from a finder file, a brief index, the release record, the YIMBY leads or the acceptance file."""
-import csv, json, os, re
+import csv, gzip, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from names_addr import norm_addr, norm_name
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 GH = "https://github.com/Protrader1988/signal/blob/main/bounty/"
@@ -28,6 +30,7 @@ for b in idx.values():
                  "ceil": num(b.get("ceiling_120")), "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": "",
                  "rec": b["recommendation"], "gate": b.get("live_map_read", ""), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
                  "brief": GH + f"data/briefs/{b['key'].replace('+', '_')}.md"})
+for l in lots: l["na"] = norm_addr(l["addr"])
 leads = rd("snapshot/yimby_leads.csv") if os.path.exists(os.path.join(R, "snapshot/yimby_leads.csv")) else []
 devs = {}
 for l in leads:
@@ -48,6 +51,62 @@ waiting = [{"what": f"{len(held)} briefs HELD for Muse's verification", "n": len
            {"what": "Fetch items: New Rochelle DOZ remainder (481), Peekskill remainder (84), New Rochelle remainder (42), 10 assessments, New Rochelle parking schedule, Port Chester roll keys, final K/L/M OS and HDC construction rate", "n": 1}]
 data = {"built": acc, "release": rel.get("_note", ""), "lots": lots, "devs": devs, "leads": leads[:400], "waiting": waiting,
         "towns": {name: {"n": sum(1 for x in lots if x["town"] == name)} for name in list(TOWNS.values()) + ["Bronx"]}}
+# ---- developer / owner index (rebuilt Dec 13): every name with its real records, from the platform's own source snapshots ----
+NAMES, RECS, NIX, SRC, SIX, SEEN = [], [], {}, [], {}, set()
+def add(name, src, key, addr, date, detail, link=""):
+    nn = norm_name(name)
+    if len(nn) < 3: return
+    if nn not in NIX: NIX[nn] = len(NAMES); NAMES.append(name.strip())
+    if src not in SIX: SIX[src] = len(SRC); SRC.append(src)
+    sig = (NIX[nn], SIX[src], key, detail[:60])
+    if sig in SEEN: return            # one record per name, source, parcel and filing (DOB repeats a job once per document)
+    SEEN.add(sig); RECS.append([NIX[nn], SIX[src], key, addr, date, detail, link])
+BX = os.path.join(R, "snapshot", "bx")
+lotix = {(l["tk"], l["key"]): i for i, l in enumerate(lots)}
+DEVJOB = re.compile(r"^(NB|DM|A1|New Building|Full Demolition|ALT-CO)", re.I)
+for r in csv.DictReader(gzip.open(os.path.join(BX, "dob_filings.csv.gz"), "rt")):
+    if not DEVJOB.match(r.get("job_type") or ""): continue
+    job = r.get("job__") or r.get("job_filing_number") or ""
+    addr = f"{(r.get('house__') or r.get('house_no') or '').strip()} {(r.get('street_name') or '').strip()}".strip()
+    date = (r.get("pre__filing_date") or r.get("filing_date") or r.get("latest_action_date") or "")[:10]
+    det = f"DOB {r.get('system')} {r.get('job_type')} job {job} · {r.get('job_status_descrp') or r.get('filing_status') or ''} · units {r.get('proposed_dwelling_units') or 'n/a'}"
+    bbl = (r.get("bbl") or "").split(".")[0]
+    for nm in {(r.get("owner_s_business_name") or "").strip(), f"{(r.get('owner_s_first_name') or '').strip()} {(r.get('owner_s_last_name') or '').strip()}".strip()}:
+        if nm: add(nm, "DOB filing (Bronx)", bbl, addr, date, det, f"#lot-{lotix[('bronx', bbl)]}" if ("bronx", bbl) in lotix else "")
+mast = {m["document_id"]: m for m in csv.DictReader(gzip.open(os.path.join(BX, "acris_master.csv.gz"), "rt"))}
+legal = {}
+for l in csv.DictReader(gzip.open(os.path.join(BX, "acris_legals.csv.gz"), "rt")): legal.setdefault(l["document_id"], l)
+for p in csv.DictReader(gzip.open(os.path.join(BX, "acris_parties.csv.gz"), "rt")):
+    m = mast.get(p["document_id"]); lg = legal.get(p["document_id"], {})
+    if not m: continue
+    bbl = lg.get("bbl") or ""
+    add(p["name"], "ACRIS recording (Bronx)", bbl, f"{lg.get('street_number', '')} {lg.get('street_name', '')}".strip(), (m.get("document_date") or "")[:10],
+        f"{m.get('doc_type')} {('$' + format(int(float(m['document_amt'])), ',')) if (m.get('document_amt') or '').replace('.', '').isdigit() and float(m['document_amt']) > 0 else ''} · {'party 1 (grantor / mortgagor)' if p['party_type'] == '1' else 'party 2 (grantee / mortgagee)' if p['party_type'] == '2' else 'party ' + p['party_type']} · doc {p['document_id']}")
+for r in csv.DictReader(gzip.open(os.path.join(BX, "pluto.csv.gz"), "rt")):
+    if r.get("OwnerName"):
+        b = str(r.get("BBL", "")).split(".")[0]
+        add(r["OwnerName"], "Owner of record (MapPLUTO, Bronx)", b, r.get("Address", ""), "", f"{r.get('BldgClass')} · lot {r.get('LotArea')} SF · zoning {r.get('ZoneDist1')}", f"#lot-{lotix[('bronx', b)]}" if ("bronx", b) in lotix else "")
+for t, name in TOWNS.items():
+    rp = os.path.join(R, "snapshot", t, "roll.csv.gz")
+    if not os.path.exists(rp): continue
+    for r in csv.DictReader(gzip.open(rp, "rt")):
+        ow = f"{(r.get('primary_owner_first_name') or '').strip()} {(r.get('primary_owner_last_name') or '').strip()}".strip()
+        if not ow: continue
+        k = r["print_key_code"].strip(); addr = f"{(r.get('parcel_address_number') or '').strip()} {(r.get('parcel_address_street') or '').strip()} {(r.get('parcel_address_suff') or '').strip()}".strip()
+        add(ow, f"Owner of record (NYS {r.get('roll_year')} roll, {name})", k, addr, "", f"class {r.get('property_class')} {r.get('property_class_description') or ''}".strip(), f"#lot-{lotix[(t, k)]}" if (t, k) in lotix else "")
+for l in leads:
+    for role, k in (("developer", "developer_reported"), ("architect", "architect_reported")):
+        if (l.get(k) or "").strip(): add(l[k], f"New York YIMBY lead ({role}, as reported)", l.get("bbl") or "", l["address"] or l["title"][:70], l["date"], f"{l['verification']} · units {l['units_reported'] or l['units_dob'] or 'n/a'}", l["link"])
+data["devsrc"] = "dev_names.json"
 os.makedirs(OUT, exist_ok=True)
+NSH = 48   # records sharded by name index, loaded on demand
+for f in os.listdir(OUT):
+    if f.startswith("dev"): os.remove(os.path.join(OUT, f))
+json.dump({"names": NAMES, "src": SRC, "shards": NSH}, open(os.path.join(OUT, "dev_names.json"), "w"), separators=(",", ":"))
+sh = [[] for _ in range(NSH)]
+for r in RECS: sh[r[0] % NSH].append(r)
+for i, x in enumerate(sh): json.dump(x, open(os.path.join(OUT, f"dev_r{i}.json"), "w"), separators=(",", ":"))
+big = max(os.path.getsize(os.path.join(OUT, f"dev_r{i}.json")) for i in range(NSH))
+print(f"developer index: {len(NAMES)} names, {len(RECS)} records; names file {os.path.getsize(os.path.join(OUT, 'dev_names.json')) / 1e6:.1f} MB; {NSH} record shards, largest {big / 1e6:.1f} MB")
 json.dump(data, open(os.path.join(OUT, "data.json"), "w"), separators=(",", ":"))
 print(f"data.json: {len(lots)} lots, {len(devs)} developers/architects, {len(leads)} leads; {os.path.getsize(os.path.join(OUT, 'data.json')) / 1e6:.1f} MB; {acc[:60]}")

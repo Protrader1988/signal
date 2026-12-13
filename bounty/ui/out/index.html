@@ -24,7 +24,7 @@ button,input{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{ou
 </style>
 <header class="strip"><div class="wrap"><h1><a href="#home">BOUNTY Finder</a></h1><span class="held">Review build: held for Muse's review</span></div></header>
 <section class="ask"><div class="wrap"><form id="f"><input id="q" placeholder="Find a lot, address, town, developer, or ask a question" aria-label="Search or ask" autocomplete="off"><button>Find</button></form>
-<div class="hint" id="hint">Try: <button data-q="passing sites in Mount Vernon">passing sites in Mount Vernon</button><button data-q="most units in New Rochelle DMU">most units in New Rochelle DMU</button><button data-q="Bronx not read">Bronx lots awaiting a live map read</button><button data-q="60 So Broadway">60 So Broadway</button></div></div></section>
+<div class="hint" id="hint">Try: <button data-q="passing sites in Mount Vernon">passing sites in Mount Vernon</button><button data-q="most units in New Rochelle DMU">most units in New Rochelle DMU</button><button data-q="Bronx not read">Bronx lots awaiting a live map read</button><button data-q="60 South Broadway">60 South Broadway</button><button data-q="Lumaj">Lumaj</button></div></div></section>
 <style>
 main{padding-block:20px 40px}.say{font-size:15px;color:var(--mut);margin:0 0 14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
@@ -48,7 +48,14 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--mut);padding:
 let D=null;const $=s=>document.querySelector(s);const V=$('#v');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const m=x=>x==null?'—':'$'+Math.round(x).toLocaleString('en-US');const n=x=>x==null?'—':Math.round(x).toLocaleString('en-US');
-const norm=s=>String(s||'').toUpperCase().replace(/\bSOUTH\b/g,'SO').replace(/\bNORTH\b/g,'NO').replace(/\bAVENUE\b/g,'AVE').replace(/\bSTREET\b/g,'ST').replace(/[^A-Z0-9]+/g,' ').trim();
+const ORD={FIRST:'1',SECOND:'2',THIRD:'3',FOURTH:'4',FIFTH:'5',SIXTH:'6',SEVENTH:'7',EIGHTH:'8',NINTH:'9',TENTH:'10',ELEVENTH:'11',TWELFTH:'12',THIRTEENTH:'13',FOURTEENTH:'14',FIFTEENTH:'15',SIXTEENTH:'16',SEVENTEENTH:'17',EIGHTEENTH:'18',NINETEENTH:'19',TWENTIETH:'20'};
+const DIR={EAST:'E',WEST:'W',NORTH:'N',SOUTH:'S',NO:'N',SO:'S'};
+const SUF={AVENUE:'AVE',AV:'AVE',STREET:'ST',ROAD:'RD',PLACE:'PL',BOULEVARD:'BLVD',PARKWAY:'PKWY',PKY:'PKWY',DRIVE:'DR',TERRACE:'TER',COURT:'CT',LANE:'LN',CONCOURSE:'CONC',EXPRESSWAY:'EXPY',HIGHWAY:'HWY',TURNPIKE:'TPKE',SQUARE:'SQ',CIRCLE:'CIR',HEIGHTS:'HTS'};
+function normAddr(x){let s=String(x||'').toUpperCase();const mm=s.match(/^(.*?)\s*,\s*([NSEW])\s*$/);if(mm)s=mm[1];const t=s.replace(/[^A-Z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+  let o=t.map((w,i)=>{w=w.replace(/^(\d+)(ST|ND|RD|TH)$/,'$1');w=ORD[w]||w;if(DIR[w]&&i<t.length-1)w=DIR[w];return SUF[w]||w});
+  if(mm){const num=o.length>1&&/^\d+$/.test(o[0])?o[0]:null;o=(num?[num]:[]).concat([mm[2]],num?o.slice(1):o)}return o.join(' ')}
+const normName=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9&]+/g,' ').replace(/\s+/g,' ').trim();
+const norm=normAddr;
 const passing=l=>/^PASS/.test(l.screen);
 function status(l){
   if(l.tk==='bronx'){const g=l.gate==='NOT READ'?' · live map read required before deciding':l.gate?` · live map ${l.gate.toLowerCase()}`:'';return `${l.rec}${l.psf!=null?` at $${Math.round(l.psf)}/BSF`:''}${g}`}
@@ -87,16 +94,27 @@ function dev(name){const it=D.devs[name];if(!it)return home();V.innerHTML=`<h2 s
 const TOWNW=()=>Object.keys(D.towns);
 function ask(q){$('#q').value=q;q=q.trim();if(!q)return home();const Q=q.toLowerCase(),N=norm(q);
   const key=D.lots.findIndex(l=>l.key.toLowerCase()===Q);if(key>=0)return go('lot-'+key);
-  const dv=Object.keys(D.devs).find(d=>Q.length>3&&d.toLowerCase().includes(Q));if(dv&&!/ in /.test(Q))return go('dev-'+encodeURIComponent(dv).replace(/[^A-Za-z0-9-]/g,''));
+  
   const town=TOWNW().find(t=>Q.includes(t.toLowerCase()));
   const dists=[...new Set(D.lots.map(l=>l.dist))].filter(d=>d&&new RegExp('(^|[^a-z0-9-])'+d.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9-])').test(Q));
   const wantPass=/\bpass|passing|cheap|under \$?12[05]/.test(Q),wantHeld=/\bheld\b/.test(Q),wantGate=/not read|live map|gate/.test(Q),wantSale=/recorded|sold|sale/.test(Q),wantNone=/no price|unpriced|ceiling/.test(Q);
   const rec=/\bpursue\b/.test(Q)?'PURSUE':/\bhold\b/.test(Q)?'HOLD':'';
   const sort=/most units|largest|biggest/.test(Q)?'units':/cheapest|lowest/.test(Q)?'psf':'';
   const known=town||dists.length||wantPass||wantHeld||wantGate||wantSale||wantNone||rec||sort;
-  if(!known){const hit=L().filter(([l])=>N.length>2&&norm(l.addr).includes(N));if(hit.length===1)return go('lot-'+hit[0][1]);
+  if(!known){const hit=L().filter(([l])=>N.length>2&&(l.na===N||l.na.startsWith(N+' ')||(N.includes(' ')&&l.na.includes(N))));if(hit.length===1)return go('lot-'+hit[0][1]);
     if(hit.length)return list(hit,`${hit.length} lots match the address "${q}".`);
-    return V.innerHTML=`<p class="say">Not in the platform: nothing in the finder files, briefs, release record or leads matches "${esc(q)}".</p><p class="say">The helper reads only the platform's own files. Try an address, a print key or BBL, a town, a district code, a developer name, or a question such as "passing sites in Yonkers".</p>`}
+    return names(q)}
+  return search2(q,town,dists,wantPass,wantHeld,wantGate,wantSale,wantNone,rec,sort)}
+let DN=null;const SH={};
+async function loadNames(){if(DN)return DN;V.innerHTML='<p class="say">Loading the owner and developer index (3.9 MB)…</p>';DN=await fetch('dev_names.json').then(r=>r.json());DN.norm=DN.names.map(normName);return DN}
+async function shard(i){if(!SH[i])SH[i]=await fetch(`dev_r${i}.json`).then(r=>r.json());return SH[i]}
+async function names(q){const d=await loadNames();const Q=normName(q);const ix=Q.length<3?[]:d.norm.map((x,i)=>x.includes(Q)?i:-1).filter(i=>i>=0);
+  if(!ix.length)return notFound(q);
+  const top=ix.slice(0,40),set=new Set(top),need=[...new Set(top.map(i=>i%d.shards))];const recs=(await Promise.all(need.map(shard))).flat().filter(r=>set.has(r[0]));
+  const by={};for(const r of recs)(by[r[0]]=by[r[0]]||[]).push(r);
+  V.innerHTML=`<p class="say">${ix.length} names in the owner and developer index match "${esc(q)}"${ix.length>40?' (first 40 shown)':''}: ${recs.length} records from DOB filings, ACRIS recordings, owner-of-record rolls and YIMBY leads.</p>`+top.map(i=>`<section class="card" style="margin-bottom:12px"><h3 style="font-size:20px">${esc(d.names[i])}</h3>${(by[i]||[]).sort((a,b)=>String(b[4]).localeCompare(String(a[4]))).slice(0,30).map(r=>`<${r[6]?'a':'div'} class="row" ${r[6]?`href="${esc(r[6])}"`:''}><span><b>${esc(r[3]||r[2])}</b> <span class="tag">${esc(d.src[r[1]])}</span></span><span>${esc(r[4]||'')}</span><small>${esc(r[5])}${r[2]?' · '+esc(r[2]):''}</small></${r[6]?'a':'div'}>`).join('')}${(by[i]||[]).length>30?`<p class="say">${by[i].length-30} more records</p>`:''}</section>`).join('')}
+function notFound(q){V.innerHTML=`<p class="say">Not in the platform: nothing in the finder files, briefs, owner and developer index, release record or leads matches "${esc(q)}".</p><p class="say">The helper reads only the platform's own files. Try an address, a print key or BBL, a town, a district code, an owner or developer name, or a question such as "passing sites in Yonkers".</p>`}
+function search2(q,town,dists,wantPass,wantHeld,wantGate,wantSale,wantNone,rec,sort){
   let r=L().filter(([l])=>(!town||l.town===town)&&(!dists.length||dists.includes(l.dist))&&(!wantPass||(l.psf!=null&&passing(l)))&&(!wantHeld||/HELD/.test(l.status))&&(!wantGate||(l.tk==='bronx'&&l.gate==='NOT READ'))&&(!wantSale||l.psf!=null)&&(!wantNone||l.psf==null)&&(!rec||l.rec===rec));
   r.sort((a,b)=>sort==='psf'||wantPass?((a[0].psf??1e9)-(b[0].psf??1e9)):b[0].units-a[0].units);
   const parts=[town||'all towns',dists.length?dists.join(', '):'',wantPass?'passing on a recorded sale':'',wantSale&&!wantPass?'with a recorded sale':'',wantNone?'with no price yet':'',wantHeld?'held':'',wantGate?'awaiting a live map read':'',rec].filter(Boolean);
