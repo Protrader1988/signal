@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T21:33:18Z · finished 2026-12-13T21:34:00Z · code b63f2e6
+Started 2026-12-13T21:41:35Z · finished 2026-12-13T21:42:49Z · code a785615d
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -16,9 +16,9 @@ Inputs (sha256, first 12):
 - bounty/snapshot/manifest.json 646d2dfd2bbb
 
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
-Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
+Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (13 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 21:33 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 21:42 UTC
 
 ```
 == brief_test.mjs
@@ -27,7 +27,7 @@ PASS  1. Inwood letter: built, not mailed, $4,127,220 financed  — Letter INW-0
 PASS  1. Inwood E-442 named as a blocker covered by the 45-day diligence  — (E) designation E-442: hazmat / noise / air testing before permits (covered by the 45-day diligence period in the letter terms)
 PASS  2. E 169th 30,240 SF / 38 units on the standard wide-street tier  — standard · wide-street row (ZR §23-22 fn
 PASS  2. E 169th ceiling $3,628,800  — $3,628,800
-PASS  2. E 169th $1,365,336 letter on the corrected basis (1,365,336 / 30,240 = $45.15 exactly; brief text said $45.14)  — letter E169-01 (cash): $1,365,336 = $45.15/BSF → PASS (letters_log.csv 2026-12-05)
+PASS  2. E 169th: the $1,365,336 letter is Nikko's offer, printed as a reference line only; no price basis, no screen (Nikko's LA4 ruling, Dec 13)  — NO ACTUAL PRICE
 PASS  3. 742 E 214th NOT SOLD / live candidate, owner Stalin Abreu, $98.00/BSF at $980,000, ~12 units  — NOT SOLD · ABREU, STALIN · $98/BSF · 12 units
 PASS  4. Poplar traps $201,600 at $200 and $405,037 at $225  — $201,600 / $405,037
 PASS  4. Poplar recycle +$5,302 at $175 (solver check only; restated by Muse 2026-12-06, vacancy on all income)  — clears by $5,302
@@ -36,7 +36,7 @@ PASS  4. Poplar Route 2 max $680,000 @200 / $480,000 @225  — $680,000 (binds (
 PASS  4. Belmont Route 2 max $900,000 / $665,000 / $430,000 @175/200/225  — $900,000 / $665,000 / $430,000
 PASS  4. Belmont recycle traps $435,909 @200  — $435,909
 PASS  4. Morris Route 2 max $645,000 per lot @175  — $645,000 (binds (b) equity in <= 30%)
-PASS  5. cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker  — PURSUE · break-even $255.69
+PASS  5. cold brief, finder #1 771 EAST 182 STREET: every field populated or MISSING with its blocker  — NO ACTUAL PRICE · break-even $185.86
 PASS  6. church-held short-circuit 2032710079  — buildability not verified; availability not verified (status UNDER CONTRACT: not available)
 PASS  6. church-held short-circuit 2026400024+2026400027  — buildability not verified (landmark / historic district: Morris High School Historic District); availability not verified
 PASS  7. dead-lot short-circuit 2023440017 (KILLED)  — KILLED
@@ -84,15 +84,15 @@ PASS  3. 1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80%
 PASS  3. 1074 University: verdict picks the best priced stack
 JOB 9 PART B ACCEPTANCE PASS
 == job10_test.mjs
-PASS  1. 771 E 182 base $255.69 (cold demo $284.45 → $269.50 market-capped studio → $255.69 bank-rule refi; parking moves nothing)  — $255.69
+PASS  1. 771 E 182: offer-letter basis retired (Nikko LA4, Dec 13); economics run at the $120 ceiling as a cap test: recycle break-even 185.86/SF (was $255.69 on the letter price); no verdict  — $185.86
 PASS  1. 771 E 182 requirement block: 44 required, fit at grade and shortfall stated  — BINDS: 44 spaces required on the standard tier (+0 on affordable-tier units at 0%) · 20 fit at grade (open lot 6,000 SF 
 PASS  1. 771 E 182 verdict line carries the parking qualifier in-line
 PASS  1. 771 E 182 no parking cost in uses (no Nikko figure)
-PASS  2. 1337 Inwood base $216.04 (cold demo $277.16 → $228.35 10452 market caps → $216.04 bank-rule refi; the (E) flag moves nothing)  — $216.04
+PASS  2. 1337 Inwood: offer-letter basis retired (Nikko LA4, Dec 13); economics at the $120 ceiling: recycle break-even 153.39/SF (was $216.04 on the letter price); no verdict  — $153.39
 PASS  2. 1337 Inwood E-442 flagged with its requirements and OER fees
 PASS  2. 1337 Inwood remediation range: high-end math or MISSING (no figure invented)
-PASS  3. Poplar base $192.58 (cold demo $286.75 → $203.81 10461 market caps → $192.58 bank-rule refi; the stress band moves nothing)  — $192.58
-PASS  3. Poplar stress band printed (a / b / c) with the floor test  — perm $169.5, cap $184.91, both $169.5
+PASS  3. Poplar: offer-letter basis retired (Nikko LA4, Dec 13); economics at the $120 ceiling: recycle break-even 129.92/SF (was $192.58 on the letter price); no verdict  — $129.92
+PASS  3. Poplar stress band printed (a / b / c) with the floor test  — perm $106.84, cap $122.26, both $106.84
 PASS  3. Poplar STRESS-FRAGILE only when the base clears $200 and (c) breaks it (base now below the floor: not fragile, BELOW BUILD FLOOR)
 PASS  4. terms template reads 'cash terms at or under $2,000,000, financed above'
 PASS  6. 10460 1BR cell flagged MISSING: 771 E 182 1BR rests on the payment standard
@@ -118,7 +118,7 @@ PASS  2. 860 EAST 147 STREET + 868 : inventory block prints FHA 221(d)(4) decidi
 PASS  2. 860 EAST 147 STREET + 868 : best priced stack unchanged by Job 11 (no new program prices): MIH Option 1 + 485-x  — MIH Option 1 + 485-x (MIH tier), built to 99 units
 PASS  3. 1074 UNIVERSITY AVENUE: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 9.43%, on trapped cash at <= never
 PASS  3. 1074 UNIVERSITY AVENUE: best priced stack unchanged by Job 11 (no new program prices): 485-x only  — 485-x only (standard tier)
-PASS  4. 2411 POPLAR STREET: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 8.86%, on trapped cash at <= never
+PASS  4. 2411 POPLAR STREET: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 8.27%, on trapped cash at <= 7.62
 PASS  4. 2411 POPLAR STREET: best priced stack unchanged by Job 11 (no new program prices): MIH Option 2 + 485-x  — MIH Option 2 + 485-x (MIH tier)
 PASS  5. LIHTC equity is NYC observed or MISSING (Job 16): 9% at the low end of the documented NYC 9% closings, 4% MISSING, national averages removed
 PASS  5. HDC NC second mortgage $65,000/unit capped at $20,000,000/project (visible on the coverage table)
@@ -152,9 +152,9 @@ PASS  6. 860 EAST 147 STREET + : 9% scenario prints IF AWARDED with the NYC OBSE
 PASS  6. 1074 UNIVERSITY AVENUE: HAF does not reach 50 units
 PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $926161 vs capacity $13012521
 PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
-PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $363761 vs capacity $5066414
-PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 251.37 vs bank 243.45
-PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $3855862 vs capacity $38497200
+PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $905772 vs capacity $5137394
+PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 127.23 vs bank 119.3
+PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $13511261 vs capacity $38497200
 PASS  HDC1 Series K/L/M swap executed Dec 13: 103 of 103 briefs pricing the HDC route print it (K/L/M Preliminary OS, Dec 2, 2026)
 JOB 11 ACCEPTANCE PASS
 == job13_test.mjs
@@ -252,8 +252,8 @@ PASS  ZL8 live briefs with an (E): 32; with per-component lines and OER cross-ch
 == livemap_test.mjs
 PASS  LM1 read log: 1 worked session(s) logged, every schema field present (date, reader, method, zola_url, zoning_seen, lot_lines, layers_seen, owner_as_displayed, context, notes)
 PASS  LM2 1720 Boone: gate PASSED on the logged session; owner and layers agree; the R7A/R7X line seen across the lot prints as a disagreement with MapPLUTO's single R7A
-PASS  LM3 every decision-stage brief carries the gate: 92 PURSUE/HOLD briefs; 1 read live, 91 flagged DECISION GATE (not read)
-PASS  LM4 no gate block on 16 non-decision briefs (PASS, dead, church-held)
+PASS  LM3 every decision-stage brief carries the gate: 25 PURSUE/HOLD briefs; 1 read live, 24 flagged DECISION GATE (not read)
+PASS  LM4 no gate block on 83 non-decision briefs (PASS, dead, church-held)
 PASS  LM5 assembly 2030150017+18+19: gate NOT PASSED until every lot in it is read (17 and 18 not read)
 == expansion zoning rule
 PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 5 towns counted
@@ -337,20 +337,20 @@ PASS  UI4 the helper answers only from data.json and the owner / developer index
 PASS  UI5 owner / developer index: 189,172 names, 317,368 records from 10 sources; the best-known names return records: LUMAJ 211, TINAJ 44, RROKU 11, WESTORCHARD 256
 PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 170 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 == legit_audit.py
-FAIL  LA4 Bronx price bases behind verdicts: {'letter': 51, 'off-market': 19, 'ask': 31, 'broker-confirmed': 2}; verdicts resting on no actual price: 19 (off-market ceiling)
-PASS  LA5 gates: 1 READ labels each point at a logged session in live_map_reads.json; 91 NOT READ have none
+PASS  LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {'NO': 70, 'ask': 31, 'broker-confirmed': 2}; verdicts on the lot's own ceiling 0, on an offer letter 0; 70 lots NO ACTUAL PRICE with ceiling math only, no screen, no price
+PASS  LA5 gates: 1 READ labels each point at a logged session in live_map_reads.json; 24 NOT READ have none
 PASS  LA6 towns: every lot sits in a district its town's own code ledger reads and cites
 PASS  LB sample traced end to end: 61 lots (White Plains 12, Mount Vernon 12, New Rochelle 12, Yonkers 12, Peekskill 12, Port Chester 1); UI = brief = finder row; lot area and district re-read from the source layer; units and BSF recomputed independently on 61 (the rest have no independent recompute: Peekskill R-5, whose land-per-unit is net of unmeasured rock and slope deductions)
 FAIL  LC every LIVE / HELD / READ / VERIFIED label points at its record (release record, read log, commit or verification file, DOB / ZAP evidence)
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 103 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 6 flagged 'searchable by print key only' with the reason (Mount Vernon); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 288 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
-PASS  LM-5 Decide says plainly: "Bronx: 0 of 56 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 291 PASS / 3 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
 PASS  LN no-blanks gate: every field of all 4031 lots is populated from its source, or is a named open item with its route (12 MISSING items, each with a route); blanks or placeholders: 0
 FAIL  LD developer extraction (318 firms, per Muse) present in the repo and wired into the index: NOT IN THE REPO (route: Muse commits it to bounty/inbox/; the index joins it on the next build)
 ```
 
 ## Aggregate
 
-TOTAL: 291 PASS / 3 FAIL (counted from the lines above; code b63f2e6, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 292 PASS / 2 FAIL (counted from the lines above; code a785615d, clean committed tree for engine, envelope and rules at run start)
