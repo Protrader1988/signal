@@ -1,63 +1,1496 @@
-county_name,equalization_rate,municipality_name,rate_year,swis_code,type
-Westchester,1.8,Mt Vernon,2025,550800,City
-Westchester,2.18,White Plains,2025,551700,City
-Westchester,1.92,Mt Vernon,2024,550800,City
-Westchester,2.37,White Plains,2024,551700,City
-Westchester,1.71,Mt Vernon,2023,550800,City
-Westchester,2.39,White Plains,2023,551700,City
-Westchester,2.01,Mt Vernon,2022,550800,City
-Westchester,2.58,White Plains,2022,551700,City
-Westchester,2.2,Mt Vernon,2021,550800,City
-Westchester,2.66,White Plains,2021,551700,City
-Westchester,2.34,Mt Vernon,2020,550800,City
-Westchester,2.65,White Plains,2020,551700,City
-Westchester,2.60,Mt Vernon,2019,550800,City
-Westchester,2.69,White Plains,2019,551700,City
-Westchester,2.79,Mt Vernon,2018,550800,City
-Westchester,2.75,White Plains,2018,551700,City
-Westchester,3.02,Mt Vernon,2017,550800,City
-Westchester,3.17,White Plains,2017,551700,City
-Westchester,3.32,Mt Vernon,2016,550800,City
-Westchester,3.20,White Plains,2016,551700,City
-Westchester,3.20,Mt Vernon,2015,550800,City
-Westchester,3.30,White Plains,2015,551700,City
-Westchester,3.58,Mt Vernon,2014,550800,City
-Westchester,3.48,White Plains,2014,551700,City
-Westchester,3.82,Mt Vernon,2013,550800,City
-Westchester,3.77,White Plains,2013,551700,City
-Westchester,3.59,Mt Vernon,2012,550800,City
-Westchester,3.70,White Plains,2012,551700,City
-Westchester,3.31,Mt Vernon,2011,550800,City
-Westchester,3.48,White Plains,2011,551700,City
-Westchester,3.14,Mt Vernon,2010,550800,City
-Westchester,3.17,White Plains,2010,551700,City
-Westchester,2.72,Mt Vernon,2009,550800,City
-Westchester,2.84,White Plains,2009,551700,City
-Westchester,2.64,Mt Vernon,2008,550800,City
-Westchester,2.75,White Plains,2008,551700,City
-Westchester,2.55,Mt Vernon,2007,550800,City
-Westchester,2.75,White Plains,2007,551700,City
-Westchester,2.90,Mt Vernon,2006,550800,City
-Westchester,3.24,White Plains,2006,551700,City
-Westchester,3.13,Mt Vernon,2005,550800,City
-Westchester,3.54,White Plains,2005,551700,City
-Westchester,3.72,Mt Vernon,2004,550800,City
-Westchester,3.82,White Plains,2004,551700,City
-Westchester,4.12,Mt Vernon,2003,550800,City
-Westchester,4.45,White Plains,2003,551700,City
-Westchester,4.56,Mt Vernon,2002,550800,City
-Westchester,4.71,White Plains,2002,551700,City
-Westchester,5.39,Mt Vernon,2001,550800,City
-Westchester,6.35,White Plains,2001,551700,City
-Westchester,6.06,Mt Vernon,2000,550800,City
-Westchester,7.09,White Plains,2000,551700,City
-Westchester,6.65,Mt Vernon,1999,550800,City
-Westchester,7.45,White Plains,1999,551700,City
-Westchester,6.79,Mt Vernon,1998,550800,City
-Westchester,8.10,White Plains,1998,551700,City
-Westchester,6.82,Mt Vernon,1997,550800,City
-Westchester,8.22,White Plains,1997,551700,City
-Westchester,7.58,Mt Vernon,1996,550800,City
-Westchester,9.03,White Plains,1996,551700,City
-Westchester,7.77,Mt Vernon,1995,550800,City
-Westchester,9.28,White Plains,1995,551700,City
+county_name,equalization_rate,municipality_name,rate_year,swis_code,type,village_name
+Westchester,32.08,,2025,550000,County,
+Westchester,1.8,Mt Vernon,2025,550800,City,
+Westchester,1.84,New Rochelle,2025,551000,City,
+Westchester,2.28,Peekskill,2025,551200,City,
+Westchester,1.18,Rye,2025,551400,City,
+Westchester,2.18,White Plains,2025,551700,City,
+Westchester,1.72,Yonkers,2025,551800,City,
+Westchester,7.65,Bedford,2025,552000,Town,
+Westchester,1.21,Cortlandt,2025,552200,Town,
+Westchester,1.2,Cortlandt,2025,552201,Village,Buchanan
+Westchester,2.58,Cortlandt,2025,552203,Village,Croton-on-Hudson
+Westchester,0.88,Eastchester,2025,552400,Town,
+Westchester,100,Eastchester,2025,552401,Village,Bronxville
+Westchester,1.03,Eastchester,2025,552403,Village,Tuckahoe
+Westchester,100,Greenburgh,2025,552600,Town,
+Westchester,100,Greenburgh,2025,552601,Village,Ardsley
+Westchester,100,Greenburgh,2025,552603,Village,Dobbs Ferry
+Westchester,100,Greenburgh,2025,552605,Village,Elmsford
+Westchester,100,Greenburgh,2025,552607,Village,Hastings-on-Hudson
+Westchester,100,Greenburgh,2025,552609,Village,Irvington
+Westchester,100,Greenburgh,2025,552611,Village,Tarrytown
+Westchester,1.16,Harrison,2025,552800,Town,
+Westchester,1.16,Harrison,2025,552801,Village,Harrison
+Westchester,6.27,Lewisboro,2025,553000,Town,
+Westchester,100,Mamaroneck,2025,553200,Town,
+Westchester,100,Mamaroneck,2025,553201,Village,Larchmont
+Westchester,100,Mamaroneck,2025,553203,Village,Mamaroneck
+Westchester,1.07,Mount Pleasant,2025,553400,Town,
+Westchester,15.57,Mount Pleasant,2025,553401,Village,Sleepy Hollow
+Westchester,6.87,Mount Pleasant,2025,553403,Village,Pleasantville
+Westchester,1.07,Mount Pleasant,2025,553405,Village,Briarcliff Manor
+Westchester,13.95,New Castle,2025,553600,Town,
+Westchester,1.62,North Castle,2025,553800,Town,
+Westchester,92.5,North Salem,2025,554000,Town,
+Westchester,100,Ossining,2025,554200,Town,
+Westchester,100,Ossining,2025,554203,Village,Ossining
+Westchester,100,Pelham,2025,554400,Town,
+Westchester,100,Pelham,2025,554403,Village,Pelham
+Westchester,100,Pelham,2025,554405,Village,Pelham Manor
+Westchester,12.56,Pound Ridge,2025,554600,Town,
+Westchester,100,Rye,2025,554800,Town,
+Westchester,100,Rye,2025,554801,Village,Port Chester
+Westchester,100,Rye,2025,554805,Village,Rye Brook
+Westchester,69.73,Scarsdale,2025,555000,Town,
+Westchester,69.73,Scarsdale,2025,555001,Village,Scarsdale
+Westchester,8.85,Somers,2025,555200,Town,
+Westchester,1.6,Yorktown,2025,555400,Town,
+Westchester,13.91,Mount Kisco,2025,555600,Town,
+Westchester,6.65,Mount Kisco,2025,555601,Village,Mount Kisco
+Westchester,32.32,,2024,550000,County,
+Westchester,1.92,Mt Vernon,2024,550800,City,
+Westchester,1.93,New Rochelle,2024,551000,City,
+Westchester,2.37,Peekskill,2024,551200,City,
+Westchester,1.26,Rye,2024,551400,City,
+Westchester,2.37,White Plains,2024,551700,City,
+Westchester,1.78,Yonkers,2024,551800,City,
+Westchester,8.12,Bedford,2024,552000,Town,
+Westchester,1.18,Cortlandt,2024,552200,Town,
+Westchester,1.22,Cortlandt,2024,552201,Village,Buchanan
+Westchester,2.63,Cortlandt,2024,552203,Village,Croton-on-Hudson
+Westchester,0.91,Eastchester,2024,552400,Town,
+Westchester,95.4,Eastchester,2024,552401,Village,Bronxville
+Westchester,1.05,Eastchester,2024,552403,Village,Tuckahoe
+Westchester,100,Greenburgh,2024,552600,Town,
+Westchester,100,Greenburgh,2024,552601,Village,Ardsley
+Westchester,100,Greenburgh,2024,552603,Village,Dobbs Ferry
+Westchester,100,Greenburgh,2024,552605,Village,Elmsford
+Westchester,100,Greenburgh,2024,552607,Village,Hastings-on-Hudson
+Westchester,100,Greenburgh,2024,552609,Village,Irvington
+Westchester,100,Greenburgh,2024,552611,Village,Tarrytown
+Westchester,1.13,Harrison,2024,552800,Town,
+Westchester,1.13,Harrison,2024,552801,Village,Harrison
+Westchester,6.42,Lewisboro,2024,553000,Town,
+Westchester,100,Mamaroneck,2024,553200,Town,
+Westchester,100,Mamaroneck,2024,553201,Village,Larchmont
+Westchester,100,Mamaroneck,2024,553203,Village,Mamaroneck
+Westchester,1.07,Mount Pleasant,2024,553400,Town,
+Westchester,16.15,Mount Pleasant,2024,553401,Village,Sleepy Hollow
+Westchester,7.22,Mount Pleasant,2024,553403,Village,Pleasantville
+Westchester,100,Mount Pleasant,2024,553405,Village,Briarcliff Manor
+Westchester,14.07,New Castle,2024,553600,Town,
+Westchester,1.8,North Castle,2024,553800,Town,
+Westchester,100,North Salem,2024,554000,Town,
+Westchester,100,Ossining,2024,554200,Town,
+Westchester,100,Ossining,2024,554203,Village,Ossining
+Westchester,100,Pelham,2024,554400,Town,
+Westchester,100,Pelham,2024,554403,Village,Pelham
+Westchester,100,Pelham,2024,554405,Village,Pelham Manor
+Westchester,12.86,Pound Ridge,2024,554600,Town,
+Westchester,100,Rye,2024,554800,Town,
+Westchester,100,Rye,2024,554801,Village,Port Chester
+Westchester,100,Rye,2024,554805,Village,Rye Brook
+Westchester,74.94,Scarsdale,2024,555000,Town,
+Westchester,74.94,Scarsdale,2024,555001,Village,Scarsdale
+Westchester,9.78,Somers,2024,555200,Town,
+Westchester,1.77,Yorktown,2024,555400,Town,
+Westchester,14.03,Mount Kisco,2024,555600,Town,
+Westchester,6.48,Mount Kisco,2024,555601,Village,Mount Kisco
+Westchester,31.51,,2023,550000,County,
+Westchester,1.71,Mt Vernon,2023,550800,City,
+Westchester,1.94,New Rochelle,2023,551000,City,
+Westchester,2.39,Peekskill,2023,551200,City,
+Westchester,1.29,Rye,2023,551400,City,
+Westchester,2.39,White Plains,2023,551700,City,
+Westchester,1.79,Yonkers,2023,551800,City,
+Westchester,8.49,Bedford,2023,552000,Town,
+Westchester,1.22,Cortlandt,2023,552200,Town,
+Westchester,1.49,Cortlandt,2023,552201,Village,Buchanan
+Westchester,2.89,Cortlandt,2023,552203,Village,Croton-on-Hudson
+Westchester,0.94,Eastchester,2023,552400,Town,
+Westchester,100,Eastchester,2023,552401,Village,Bronxville
+Westchester,1.14,Eastchester,2023,552403,Village,Tuckahoe
+Westchester,100,Greenburgh,2023,552600,Town,
+Westchester,100,Greenburgh,2023,552601,Village,Ardsley
+Westchester,100,Greenburgh,2023,552603,Village,Dobbs Ferry
+Westchester,100,Greenburgh,2023,552605,Village,Elmsford
+Westchester,100,Greenburgh,2023,552607,Village,Hastings-on-Hudson
+Westchester,100,Greenburgh,2023,552609,Village,Irvington
+Westchester,100,Greenburgh,2023,552611,Village,Tarrytown
+Westchester,1.17,Harrison,2023,552800,Town,
+Westchester,1.17,Harrison,2023,552801,Village,Harrison
+Westchester,6.98,Lewisboro,2023,553000,Town,
+Westchester,100,Mamaroneck,2023,553200,Town,
+Westchester,100,Mamaroneck,2023,553201,Village,Larchmont
+Westchester,100,Mamaroneck,2023,553203,Village,Mamaroneck
+Westchester,1.13,Mount Pleasant,2023,553400,Town,
+Westchester,16.94,Mount Pleasant,2023,553401,Village,Sleepy Hollow
+Westchester,7.7,Mount Pleasant,2023,553403,Village,Pleasantville
+Westchester,100,Mount Pleasant,2023,553405,Village,Briarcliff Manor
+Westchester,14.8,New Castle,2023,553600,Town,
+Westchester,1.65,North Castle,2023,553800,Town,
+Westchester,100,North Salem,2023,554000,Town,
+Westchester,100,Ossining,2023,554200,Town,
+Westchester,100,Ossining,2023,554203,Village,Ossining
+Westchester,100,Pelham,2023,554400,Town,
+Westchester,100,Pelham,2023,554403,Village,Pelham
+Westchester,100,Pelham,2023,554405,Village,Pelham Manor
+Westchester,14.3,Pound Ridge,2023,554600,Town,
+Westchester,100,Rye,2023,554800,Town,
+Westchester,100,Rye,2023,554801,Village,Port Chester
+Westchester,100,Rye,2023,554805,Village,Rye Brook
+Westchester,76.44,Scarsdale,2023,555000,Town,
+Westchester,76.44,Scarsdale,2023,555001,Village,Scarsdale
+Westchester,9.71,Somers,2023,555200,Town,
+Westchester,1.72,Yorktown,2023,555400,Town,
+Westchester,13.72,Mount Kisco,2023,555600,Town,
+Westchester,7.16,Mount Kisco,2023,555601,Village,Mount Kisco
+Westchester,32.92,,2022,550000,County,
+Westchester,2.01,Mt Vernon,2022,550800,City,
+Westchester,2.18,New Rochelle,2022,551000,City,
+Westchester,2.58,Peekskill,2022,551200,City,
+Westchester,1.47,Rye,2022,551400,City,
+Westchester,2.58,White Plains,2022,551700,City,
+Westchester,1.9,Yonkers,2022,551800,City,
+Westchester,9.31,Bedford,2022,552000,Town,
+Westchester,1.34,Cortlandt,2022,552200,Town,
+Westchester,1.64,Cortlandt,2022,552201,Village,Buchanan
+Westchester,3.16,Cortlandt,2022,552203,Village,Croton-on-Hudson
+Westchester,1.03,Eastchester,2022,552400,Town,
+Westchester,100,Eastchester,2022,552401,Village,Bronxville
+Westchester,1.19,Eastchester,2022,552403,Village,Tuckahoe
+Westchester,100,Greenburgh,2022,552600,Town,
+Westchester,100,Greenburgh,2022,552603,Village,Dobbs Ferry
+Westchester,100,Greenburgh,2022,552605,Village,Elmsford
+Westchester,100,Greenburgh,2022,552607,Village,Hastings-on-Hudson
+Westchester,100,Greenburgh,2022,552609,Village,Irvington
+Westchester,100,Greenburgh,2022,552611,Village,Tarrytown
+Westchester,1.29,Harrison,2022,552800,Town,
+Westchester,8.18,Lewisboro,2022,553000,Town,
+Westchester,100,Mamaroneck,2022,553200,Town,
+Westchester,100,Mamaroneck,2022,553201,Village,Larchmont
+Westchester,1.21,Mount Pleasant,2022,553400,Town,
+Westchester,18.69,Mount Pleasant,2022,553401,Village,Sleepy Hollow
+Westchester,8.28,Mount Pleasant,2022,553403,Village,Pleasantville
+Westchester,100,Mount Pleasant,2022,553405,Village,Briarcliff Manor
+Westchester,16.75,New Castle,2022,553600,Town,
+Westchester,1.94,North Castle,2022,553800,Town,
+Westchester,100,North Salem,2022,554000,Town,
+Westchester,100,Ossining,2022,554200,Town,
+Westchester,100,Ossining,2022,554203,Village,Ossining
+Westchester,100,Pelham,2022,554400,Town,
+Westchester,100,Pelham,2022,554403,Village,Pelham
+Westchester,100,Pelham,2022,554405,Village,Pelham Manor
+Westchester,16.06,Pound Ridge,2022,554600,Town,
+Westchester,100,Rye,2022,554800,Town,
+Westchester,100,Rye,2022,554801,Village,Port Chester
+Westchester,100,Rye,2022,554805,Village,Rye Brook
+Westchester,87.55,Scarsdale,2022,555000,Town,
+Westchester,10.81,Somers,2022,555200,Town,
+Westchester,1.93,Yorktown,2022,555400,Town,
+Westchester,15.08,Mount Kisco,2022,555600,Town,
+Westchester,7.58,Mount Kisco,2022,555601,Village,Mount Kisco
+Westchester,34.1,,2021,550000,County,
+Westchester,2.2,Mt Vernon,2021,550800,City,
+Westchester,2.34,New Rochelle,2021,551000,City,
+Westchester,2.86,Peekskill,2021,551200,City,
+Westchester,1.66,Rye,2021,551400,City,
+Westchester,2.66,White Plains,2021,551700,City,
+Westchester,2.09,Yonkers,2021,551800,City,
+Westchester,11.35,Bedford,2021,552000,Town,
+Westchester,1.5,Cortlandt,2021,552200,Town,
+Westchester,1.71,Cortlandt,2021,552201,Village,Buchanan
+Westchester,3.22,Cortlandt,2021,552203,Village,Croton-on-Hudson
+Westchester,1.08,Eastchester,2021,552400,Town,
+Westchester,100,Eastchester,2021,552401,Village,Bronxville
+Westchester,1.21,Eastchester,2021,552403,Village,Tuckahoe
+Westchester,100,Greenburgh,2021,552600,Town,
+Westchester,100,Greenburgh,2021,552601,Village,Ardsley
+Westchester,100,Greenburgh,2021,552603,Village,Dobbs Ferry
+Westchester,100,Greenburgh,2021,552605,Village,Elmsford
+Westchester,100,Greenburgh,2021,552607,Village,Hastings-on-Hudson
+Westchester,100,Greenburgh,2021,552609,Village,Irvington
+Westchester,100,Greenburgh,2021,552611,Village,Tarrytown
+Westchester,1.42,Harrison,2021,552800,Town,
+Westchester,1.42,Harrison,2021,552801,Village,Harrison
+Westchester,9.72,Lewisboro,2021,553000,Town,
+Westchester,100,Mamaroneck,2021,553200,Town,
+Westchester,100,Mamaroneck,2021,553201,Village,Larchmont
+Westchester,100,Mamaroneck,2021,553203,Village,Mamaroneck
+Westchester,1.31,Mount Pleasant,2021,553400,Town,
+Westchester,19.94,Mount Pleasant,2021,553401,Village,Sleepy Hollow
+Westchester,8.51,Mount Pleasant,2021,553403,Village,Pleasantville
+Westchester,100,Mount Pleasant,2021,553405,Village,Briarcliff Manor
+Westchester,19.38,New Castle,2021,553600,Town,
+Westchester,2.24,North Castle,2021,553800,Town,
+Westchester,100,North Salem,2021,554000,Town,
+Westchester,100,Ossining,2021,554200,Town,
+Westchester,100,Ossining,2021,554203,Village,Ossining
+Westchester,100,Pelham,2021,554400,Town,
+Westchester,100,Pelham,2021,554403,Village,Pelham
+Westchester,100,Pelham,2021,554405,Village,Pelham Manor
+Westchester,19.62,Pound Ridge,2021,554600,Town,
+Westchester,100,Rye,2021,554800,Town,
+Westchester,100,Rye,2021,554801,Village,Port Chester
+Westchester,100,Rye,2021,554805,Village,Rye Brook
+Westchester,100,Scarsdale,2021,555000,Town,
+Westchester,100,Scarsdale,2021,555001,Village,Scarsdale
+Westchester,11.85,Somers,2021,555200,Town,
+Westchester,2.12,Yorktown,2021,555400,Town,
+Westchester,16,Mount Kisco,2021,555600,Town,
+Westchester,7.48,Mount Kisco,2021,555601,Village,Mount Kisco
+Westchester,34.03,,2020,550000,County,
+Westchester,2.34,Mt Vernon,2020,550800,City,
+Westchester,2.34,New Rochelle,2020,551000,City,
+Westchester,2.83,Peekskill,2020,551200,City,
+Westchester,1.60,Rye,2020,551400,City,
+Westchester,2.65,White Plains,2020,551700,City,
+Westchester,2.14,Yonkers,2020,551800,City,
+Westchester,10.83,Bedford,2020,552000,Town,
+Westchester,1.53,Cortlandt,2020,552200,Town,
+Westchester,1.76,Cortlandt,2020,552201,Village,Buchanan
+Westchester,3.30,Cortlandt,2020,552203,Village,Croton-on-Hudson
+Westchester,1.13,Eastchester,2020,552400,Town,
+Westchester,100.00,Eastchester,2020,552401,Village,Bronxville
+Westchester,1.23,Eastchester,2020,552403,Village,Tuckahoe
+Westchester,100.00,Greenburgh,2020,552600,Town,
+Westchester,100.00,Greenburgh,2020,552603,Village,Dobbs Ferry
+Westchester,100.00,Greenburgh,2020,552605,Village,Elmsford
+Westchester,100.00,Greenburgh,2020,552607,Village,Hastings-on-Hudson
+Westchester,100.00,Greenburgh,2020,552609,Village,Irvington
+Westchester,100.00,Greenburgh,2020,552611,Village,Tarrytown
+Westchester,1.47,Harrison,2020,552800,Town,
+Westchester,9.88,Lewisboro,2020,553000,Town,
+Westchester,100.00,Mamaroneck,2020,553200,Town,
+Westchester,100.00,Mamaroneck,2020,553201,Village,Larchmont
+Westchester,1.37,Mount Pleasant,2020,553400,Town,
+Westchester,21.24,Mount Pleasant,2020,553401,Village,Sleepy Hollow
+Westchester,8.12,Mount Pleasant,2020,553403,Village,Pleasantville
+Westchester,100.00,Mount Pleasant,2020,553405,Village,Briarcliff Manor
+Westchester,19.06,New Castle,2020,553600,Town,
+Westchester,2.38,North Castle,2020,553800,Town,
+Westchester,97.00,North Salem,2020,554000,Town,
+Westchester,100.00,Ossining,2020,554200,Town,
+Westchester,100.00,Ossining,2020,554203,Village,Ossining
+Westchester,100.00,Pelham,2020,554400,Town,
+Westchester,100.00,Pelham,2020,554403,Village,Pelham
+Westchester,100.00,Pelham,2020,554405,Village,Pelham Manor
+Westchester,19.05,Pound Ridge,2020,554600,Town,
+Westchester,100.00,Rye,2020,554800,Town,
+Westchester,100.00,Rye,2020,554801,Village,Port Chester
+Westchester,100.00,Rye,2020,554805,Village,Rye Brook
+Westchester,98.80,Scarsdale,2020,555000,Town,
+Westchester,11.61,Somers,2020,555200,Town,
+Westchester,2.23,Yorktown,2020,555400,Town,
+Westchester,15.78,Mount Kisco,2020,555600,Town,
+Westchester,7.45,Mount Kisco,2020,555601,Village,Mount Kisco
+Westchester,33.78,,2019,550000,County,
+Westchester,2.60,Mt Vernon,2019,550800,City,
+Westchester,2.44,New Rochelle,2019,551000,City,
+Westchester,3.18,Peekskill,2019,551200,City,
+Westchester,1.56,Rye,2019,551400,City,
+Westchester,2.69,White Plains,2019,551700,City,
+Westchester,2.29,Yonkers,2019,551800,City,
+Westchester,11.07,Bedford,2019,552000,Town,
+Westchester,1.56,Cortlandt,2019,552200,Town,
+Westchester,1.85,Cortlandt,2019,552201,Village,Buchanan
+Westchester,3.47,Cortlandt,2019,552203,Village,Croton-on-Hudson
+Westchester,1.11,Eastchester,2019,552400,Town,
+Westchester,100.00,Eastchester,2019,552401,Village,Bronxville
+Westchester,1.15,Eastchester,2019,552403,Village,Tuckahoe
+Westchester,100.00,Greenburgh,2019,552600,Town,
+Westchester,100.00,Greenburgh,2019,552603,Village,Dobbs Ferry
+Westchester,100.00,Greenburgh,2019,552605,Village,Elmsford
+Westchester,100.00,Greenburgh,2019,552607,Village,Hastings-on-Hudson
+Westchester,100.00,Greenburgh,2019,552609,Village,Irvington
+Westchester,100.00,Greenburgh,2019,552611,Village,Tarrytown
+Westchester,1.45,Harrison,2019,552800,Town,
+Westchester,9.60,Lewisboro,2019,553000,Town,
+Westchester,100.00,Mamaroneck,2019,553200,Town,
+Westchester,100.00,Mamaroneck,2019,553201,Village,Larchmont
+Westchester,100.00,Mamaroneck,2019,553203,Village,Mamaroneck
+Westchester,1.40,Mount Pleasant,2019,553400,Town,
+Westchester,20.62,Mount Pleasant,2019,553401,Village,Sleepy Hollow
+Westchester,8.85,Mount Pleasant,2019,553403,Village,Pleasantville
+Westchester,1.40,Mount Pleasant,2019,553405,Village,Briarcliff Manor
+Westchester,19.05,New Castle,2019,553600,Town,
+Westchester,2.30,North Castle,2019,553800,Town,
+Westchester,100.00,North Salem,2019,554000,Town,
+Westchester,100.00,Ossining,2019,554200,Town,
+Westchester,100.00,Ossining,2019,554203,Village,Ossining
+Westchester,100.00,Pelham,2019,554400,Town,
+Westchester,100.00,Pelham,2019,554403,Village,Pelham
+Westchester,100.00,Pelham,2019,554405,Village,Pelham Manor
+Westchester,18.46,Pound Ridge,2019,554600,Town,
+Westchester,100.00,Rye,2019,554800,Town,
+Westchester,100.00,Rye,2019,554801,Village,Port Chester
+Westchester,100.00,Rye,2019,554805,Village,Rye Brook
+Westchester,94.75,Scarsdale,2019,555000,Town,
+Westchester,11.97,Somers,2019,555200,Town,
+Westchester,2.24,Yorktown,2019,555400,Town,
+Westchester,15.68,Mount Kisco,2019,555600,Town,
+Westchester,7.87,Mount Kisco,2019,555601,Village,Mount Kisco
+Westchester,34.29,,2018,550000,County,
+Westchester,2.79,Mt Vernon,2018,550800,City,
+Westchester,2.49,New Rochelle,2018,551000,City,
+Westchester,3.56,Peekskill,2018,551200,City,
+Westchester,1.53,Rye,2018,551400,City,
+Westchester,2.75,White Plains,2018,551700,City,
+Westchester,2.45,Yonkers,2018,551800,City,
+Westchester,10.90,Bedford,2018,552000,Town,
+Westchester,1.65,Cortlandt,2018,552200,Town,
+Westchester,1.93,Cortlandt,2018,552201,Village,Buchanan
+Westchester,3.62,Cortlandt,2018,552203,Village,Croton-on-Hudson
+Westchester,1.13,Eastchester,2018,552400,Town,
+Westchester,100.00,Eastchester,2018,552401,Village,Bronxville
+Westchester,1.19,Eastchester,2018,552403,Village,Tuckahoe
+Westchester,100.00,Greenburgh,2018,552600,Town,
+Westchester,100.00,Greenburgh,2018,552601,Village,Ardsley
+Westchester,100.00,Greenburgh,2018,552603,Village,Dobbs Ferry
+Westchester,100.00,Greenburgh,2018,552605,Village,Elmsford
+Westchester,100.00,Greensburg,2018,552607,Village,Hastings-on-Hudson
+Westchester,100.00,Greenburgh,2018,552609,Village,Irvington
+Westchester,100.00,Greenburgh,2018,552611,Village,Tarrytown
+Westchester,1.54,Harrison,2018,552800,Town,
+Westchester,10.02,Lewisboro,2018,553000,Town,
+Westchester,100.00,Mamaroneck,2018,553200,Town,
+Westchester,100.00,Mamaroneck,2018,553201,Village,Larchmont
+Westchester,100.00,Mamaroneck,2018,553203,Village,Mamaroneck
+Westchester,1.42,Mount Pleasant,2018,553400,Town,
+Westchester,21.55,Mount Pleasant,2018,553401,Village,Sleepy Hollow
+Westchester,8.61,Mount Pleasant,2018,553403,Village,Pleasantville
+Westchester,100.00,Mount Pleasant,2018,553405,Village,Briarcliff Manor
+Westchester,19.10,New Castle,2018,553600,Town,
+Westchester,2.26,North Castle,2018,553800,Town,
+Westchester,100.00,North Salem,2018,554000,Town,
+Westchester,100.00,Ossining,2018,554200,Town,
+Westchester,100.00,Ossining,2018,554203,Village,Ossining
+Westchester,100.00,Pelham,2018,554400,Town,
+Westchester,100.00,Pelham,2018,554403,Village,Pelham
+Westchester,100.00,Pelham,2018,554405,Village,Pelham Manor
+Westchester,17.93,Pound Ridge,2018,554600,Town,
+Westchester,100.00,Rye,2018,554800,Town,
+Westchester,100.00,Rye,2018,554801,Village,Port Chester
+Westchester,100.00,Rye,2018,554805,Village,Rye Brook
+Westchester,94.00,Scarsdale,2018,555000,Town,
+Westchester,94.00,Scarsdale,2018,555001,Village,Scarsdale
+Westchester,12.21,Somers,2018,555200,Town,
+Westchester,2.35,Yorktown,2018,555400,Town,
+Westchester,16.27,Mount Kisco,2018,555600,Town,
+Westchester,8.30,Mount Kisco,2018,555601,Village,Mount Kisco
+Westchester,35.02,,2017,550000,County,
+Westchester,3.02,Mt Vernon,2017,550800,City,
+Westchester,2.86,New Rochelle,2017,551000,City,
+Westchester,3.48,Peekskill,2017,551200,City,
+Westchester,1.58,Rye,2017,551400,City,
+Westchester,3.17,White Plains,2017,551700,City,
+Westchester,2.70,Yonkers,2017,551800,City,
+Westchester,10.24,Bedford,2017,552000,Town,
+Westchester,1.70,Cortlandt,2017,552200,Town,
+Westchester,2.02,Cortlandt,2017,552201,Village,Buchanan
+Westchester,3.63,Cortlandt,2017,552203,Village,Croton-on-Hudson
+Westchester,1.17,Eastchester,2017,552400,Town,
+Westchester,100.00,Eastchester,2017,552401,Village,Bronxville
+Westchester,1.27,Eastchester,2017,552403,Village,Tuckahoe
+Westchester,100.00,Greenburgh,2017,552600,Town,
+Westchester,100.00,Greenburgh,2017,552601,Village,Ardsley
+Westchester,100.00,Greenburgh,2017,552603,Village,Dobbs Ferry
+Westchester,100.00,Greenburgh,2017,552605,Village,Elmsford
+Westchester,100.00,Greenburgh,2017,552607,Village,Hastings-on-Hudson
+Westchester,100.00,Greenburgh,2017,552609,Village,Irvington
+Westchester,100.00,Greenburgh,2017,552611,Village,Tarrytown
+Westchester,1.57,Harrison,2017,552800,Town,
+Westchester,10.00,Lewisboro,2017,553000,Town,
+Westchester,100.00,Mamaroneck,2017,553200,Town,
+Westchester,1.40,Mamaroneck,2017,553201,Village,Larchmont
+Westchester,100.00,Mamaroneck,2017,553203,Village,Mamaroneck
+Westchester,1.43,Mount Pleasant,2017,553400,Town,
+Westchester,21.76,Mount Pleasant,2017,553401,Village,Sleepy Hollow
+Westchester,9.07,Mount Pleasant,2017,553403,Village,Pleasantville
+Westchester,1.43,Mount Pleasant,2017,553405,Village,Briarcliff Manor
+Westchester,19.05,New Castle,2017,553600,Town,
+Westchester,2.19,North Castle,2017,553800,Town,
+Westchester,100.00,North Salem,2017,554000,Town,
+Westchester,100.00,Ossining,2017,554200,Town,
+Westchester,100.00,Ossining,2017,554203,Village,Ossining
+Westchester,100.00,Pelham,2017,554400,Town,
+Westchester,100.00,Pelham,2017,554403,Village,Pelham
+Westchester,100.00,Pelham,2017,554405,Village,Pelham Manor
+Westchester,17.83,Pound Ridge,2017,554600,Town,
+Westchester,100.00,Rye,2017,554800,Town,
+Westchester,100.00,Rye,2017,554801,Village,Port Chester
+Westchester,100.00,Rye,2017,554805,Village,Rye Brook
+Westchester,90.50,Scarsdale,2017,555000,Town,
+Westchester,90.50,Scarsdale,2017,555001,Village,Scarsdale
+Westchester,12.67,Somers,2017,555200,Town,
+Westchester,2.38,Yorktown,2017,555400,Town,
+Westchester,17.25,Mount Kisco,2017,555600,Town,
+Westchester,8.22,Mount Kisco,2017,555601,Village,
+Westchester,34.73,,2016,550000,County,
+Westchester,3.32,Mt Vernon,2016,550800,City,
+Westchester,2.91,New Rochelle,2016,551000,City,
+Westchester,3.65,Peekskill,2016,551200,City,
+Westchester,1.64,Rye,2016,551400,City,
+Westchester,3.20,White Plains,2016,551700,City,
+Westchester,3.00,Yonkers,2016,551800,City,
+Westchester,10.50,Bedford,2016,552000,Town,
+Westchester,1.71,Cortlandt,2016,552200,Town,
+Westchester,2.07,Cortlandt,2016,552201,Village,Buchanan
+Westchester,3.86,Cortlandt,2016,552203,Village,Croton-on-Hudson
+Westchester,1.22,Eastchester,2016,552400,Town,
+Westchester,100.00,Eastchester,2016,552401,Village,Bronxville
+Westchester,1.30,Eastchester,2016,552403,Village,Tuckahoe
+Westchester,100.00,Greenburgh,2016,552600,Town,
+Westchester,100.00,Greenburgh,2016,552601,Village,Ardsley
+Westchester,3.01,Greenburgh,2016,552603,Village,Dobbs Ferry
+Westchester,3.20,Greenburgh,2016,552605,Village,Elmsford
+Westchester,2.86,Greenburgh,2016,552607,Village,Hastings-on-Hudson
+Westchester,100.00,Greenburgh,2016,552609,Village,Irvington
+Westchester,2.51,Greenburgh,2016,552611,Village,Tarrytown
+Westchester,1.60,Harrison,2016,552800,Town,
+Westchester,9.88,Lewisboro,2016,553000,Town,
+Westchester,100.00,Mamaroneck,2016,553200,Town,
+Westchester,1.50,Mamaroneck,2016,553201,Village,Larchmont
+Westchester,100.00,Mamaroneck,2016,553203,Village,Mamaroneck
+Westchester,100.00,Mount Pleasant,2016,553400,Town,
+Westchester,1.52,Mount Pleasant,2016,553401,Village,Sleepy Hollow
+Westchester,23.90,Mount Pleasant,2016,553403,Village,Pleasantville
+Westchester,100.00,Mount Pleasant,2016,553405,Village,Briarcliff Manor
+Westchester,1.52,New Castle,2016,553600,Town,
+Westchester,19.50,North Castle,2016,553800,Town,
+Westchester,2.34,North Salem,2016,554000,Town,
+Westchester,11.17,Ossining,2016,554200,Town,
+Westchester,100.00,Ossining,2016,554203,Village,Ossining
+Westchester,100.00,Pelham,2016,554400,Town,
+Westchester,100.00,Pelham,2016,554403,Village,Pelham
+Westchester,100.00,Pelham,2016,554405,Village,Pelham Manor
+Westchester,100.00,Pound Ridge,2016,554600,Town,
+Westchester,18.26,Rye,2016,554800,Town,
+Westchester,100.00,Rye,2016,554801,Village,Port Chester
+Westchester,100.00,Rye,2016,554805,Village,Rye Brook
+Westchester,100.00,Scarsdale,2016,555000,Town,
+Westchester,89.14,Scarsdale,2016,555001,Village,Scarsdale
+Westchester,13.25,Somers,2016,555200,Town,
+Westchester,2.46,Yorktown,2016,555400,Town,
+Westchester,17.44,Mount Kisco,2016,555600,Town,
+Westchester,8.46,Mount Kisco,2016,555601,Village,
+Westchester,21.09,,2015,550000,County,
+Westchester,3.20,Mt Vernon,2015,550800,City,
+Westchester,2.93,New Rochelle,2015,551000,City,
+Westchester,3.73,Peekskill,2015,551200,City,
+Westchester,1.71,Rye,2015,551400,City,
+Westchester,3.30,White Plains,2015,551700,City,
+Westchester,3.00,Yonkers,2015,551800,City,
+Westchester,10.22,Bedford,2015,552000,Town,
+Westchester,1.84,Cortlandt,2015,552200,Town,
+Westchester,1.24,Cortlandt,2015,552201,Village,Buchanan
+Westchester,3.92,Cortlandt,2015,552203,Village,Croton-on-Hudson
+Westchester,1.27,Eastchester,2015,552400,Town,
+Westchester,100.00,Eastchester,2015,552401,Village,Bronxville
+Westchester,1.45,Eastchester,2015,552403,Village,Tuckahoe
+Westchester,3.09,Greenburgh,2015,552600,Town,
+Westchester,3.09,Greenburgh,2015,552601,Village,Ardsley
+Westchester,3.24,Greenburgh,2015,552603,Village,Dobbs Ferry
+Westchester,3.41,Greenburgh,2015,552605,Village,Elmsford
+Westchester,3.12,Greenburgh,2015,552607,Village,Hastings-on-Hudson
+Westchester,3.09,Greenburgh,2015,552609,Village,Irvington
+Westchester,2.74,Greenburgh,2015,552611,Village,Tarrytown
+Westchester,1.60,Harrison,2015,552800,Town,
+Westchester,9.90,Lewisboro,2015,553000,Town,
+Westchester,100.00,Mamaroneck,2015,553200,Town,
+Westchester,1.50,Mamaroneck,2015,553201,Village,Larchmont
+Westchester,100.00,Mamaroneck,2015,553203,Village,Mamaroneck
+Westchester,1.48,Mount Pleasant,2015,553400,Town,
+Westchester,24.05,Mount Pleasant,2015,553401,Village,Sleepy Hollow
+Westchester,9.46,Mount Pleasant,2015,553403,Village,Pleasantville
+Westchester,5.65,Mount Pleasant,2015,553405,Village,Briarcliff Manor
+Westchester,19.34,New Castle,2015,553600,Town,
+Westchester,2.25,North Castle,2015,553800,Town,
+Westchester,11.39,North Salem,2015,554000,Town,
+Westchester,5.65,Ossining,2015,554200,Town,
+Westchester,5.65,Ossining,2015,554203,Village,Ossining
+Westchester,100.00,Pelham,2015,554400,Town,
+Westchester,100.00,Pelham,2015,554403,Village,Pelham
+Westchester,100.00,Pelham,2015,554405,Village,Pelham Manor
+Westchester,17.74,Pound Ridge,2015,554600,Town,
+Westchester,100.00,Rye,2015,554800,Town,
+Westchester,100.00,Rye,2015,554801,Village,Port Chester
+Westchester,100.00,Rye,2015,554805,Village,Rye Brook
+Westchester,100.00,Scarsdale,2015,555000,Town,
+Westchester,100.00,Scarsdale,2015,555001,Village,Scarsdale
+Westchester,12.95,Somers,2015,555200,Town,
+Westchester,2.56,Yorktown,2015,555400,Town,
+Westchester,17.56,Mount Kisco,2015,555600,Town,
+Westchester,8.58,Mount Kisco,2015,555601,Village,
+Westchester,21.38,,2014,550000,County,
+Westchester,3.58,Mt Vernon,2014,550800,City,
+Westchester,2.93,New Rochelle,2014,551000,City,
+Westchester,3.97,Peekskill,2014,551200,City,
+Westchester,1.91,Rye,2014,551400,City,
+Westchester,3.48,White Plains,2014,551700,City,
+Westchester,3.05,Yonkers,2014,551800,City,
+Westchester,10.36,Bedford,2014,552000,Town,
+Westchester,1.88,Cortlandt,2014,552200,Town,
+Westchester,2.99,Cortlandt,2014,552201,Village,Buchanan
+Westchester,4.33,Cortlandt,2014,552203,Village,Croton-on-Hudson
+Westchester,1.41,Eastchester,2014,552400,Town,
+Westchester,100.00,Eastchester,2014,552401,Village,Bronxville
+Westchester,1.59,Eastchester,2014,552403,Village,Tuckahoe
+Westchester,3.33,Greenburgh,2014,552600,Town,
+Westchester,3.33,Greenburgh,2014,552601,Village,Ardsley
+Westchester,3.41,Greenburgh,2014,552603,Village,Dobbs Ferry
+Westchester,3.57,Greenburgh,2014,552605,Village,Elmsford
+Westchester,3.29,Greenburgh,2014,552607,Village,Hastings-on-Hudson
+Westchester,3.33,Greenburgh,2014,552609,Village,Irvington
+Westchester,2.94,Greenburgh,2014,552611,Village,Tarrytown
+Westchester,1.73,Harrison,2014,552800,Town,
+Westchester,10.28,Lewisboro,2014,553000,Town,
+Westchester,100.00,Mamaroneck,2014,553200,Town,
+Westchester,1.50,Mamaroneck,2014,553201,Village,Larchmont
+Westchester,1.90,Mamaroneck,2014,553203,Village,Mamaroneck
+Westchester,1.61,Mount Pleasant,2014,553400,Town,
+Westchester,26.20,Mount Pleasant,2014,553401,Village,Sleepy Hollow
+Westchester,9.63,Mount Pleasant,2014,553403,Village,Pleasantville
+Westchester,5.95,Mount Pleasant,2014,553405,Village,Briarcliff Manor
+Westchester,20.67,New Castle,2014,553600,Town,
+Westchester,2.37,North Castle,2014,553800,Town,
+Westchester,10.87,North Salem,2014,554000,Town,
+Westchester,5.95,Ossining,2014,554200,Town,
+Westchester,5.95,Ossining,2014,554203,Village,Ossining
+Westchester,100.00,Pelham,2014,554400,Town,
+Westchester,100.00,Pelham,2014,554403,Village,Pelham
+Westchester,100.00,Pelham,2014,554405,Village,Pelham Manor
+Westchester,18.11,Pound Ridge,2014,554600,Town,
+Westchester,100.00,Rye,2014,554800,Town,
+Westchester,100.00,Rye,2014,554801,Village,Port Chester
+Westchester,100.00,Rye,2014,554805,Village,Rye Brook
+Westchester,100.00,Scarsdale,2014,555000,Town,
+Westchester,100.00,Scarsdale,2014,555001,Village,Scarsdale
+Westchester,13.08,Somers,2014,555200,Town,
+Westchester,2.51,Yorktown,2014,555400,Town,
+Westchester,18.08,Mount Kisco,2014,555600,Town,
+Westchester,9.90,Mount Kisco,2014,555601,Village,
+Westchester,16.12,,2013,550000,County,
+Westchester,3.82,Mt Vernon,2013,550800,City,
+Westchester,2.99,New Rochelle,2013,551000,City,
+Westchester,4.28,Peekskill,2013,551200,City,
+Westchester,1.96,Rye,2013,551400,City,
+Westchester,3.77,White Plains,2013,551700,City,
+Westchester,3.17,Yonkers,2013,551800,City,
+Westchester,11.43,Bedford,2013,552000,Town,
+Westchester,2.02,Cortlandt,2013,552200,Town,
+Westchester,2.63,Cortlandt,2013,552201,Village,Buchanan
+Westchester,3.80,Cortlandt,2013,552203,Village,Croton-on-Hudson
+Westchester,1.49,Eastchester,2013,552400,Town,
+Westchester,100.00,Eastchester,2013,552401,Village,Bronxville
+Westchester,1.56,Eastchester,2013,552403,Village,Tuckahoe
+Westchester,3.51,Greenburgh,2013,552600,Town,
+Westchester,3.22,Greenburgh,2013,552603,Village,Dobbs Ferry
+Westchester,3.42,Greenburgh,2013,552605,Village,Elmsford
+Westchester,3.13,Greenburgh,2013,552607,Village,Hastings-on-Hudson
+Westchester,3.51,Greenburgh,2013,552609,Village,Irvington
+Westchester,2.82,Greenburgh,2013,552611,Village,Tarrytown
+Westchester,1.75,Harrison,2013,552800,Town,
+Westchester,10.84,Lewisboro,2013,553000,Town,
+Westchester,100.00,Mamaroneck,2013,553200,Town,
+Westchester,1.68,Mamaroneck,2013,553201,Village,Larchmont
+Westchester,1.84,Mamaroneck,2013,553203,Village,Mamaroneck
+Westchester,1.60,Mount Pleasant,2013,553400,Town,
+Westchester,26.80,Mount Pleasant,2013,553401,Village,Sleepy Hollow
+Westchester,9.10,Mount Pleasant,2013,553403,Village,Pleasantville
+Westchester,1.60,Mount Pleasant,2013,553405,Village,Briarcliff Manor
+Westchester,21.02,New Castle,2013,553600,Town,
+Westchester,2.36,North Castle,2013,553800,Town,
+Westchester,11.13,North Salem,2013,554000,Town,
+Westchester,6.29,Ossining,2013,554200,Town,
+Westchester,6.29,Ossining,2013,554203,Village,Ossining
+Westchester,100.00,Pelham,2013,554400,Town,
+Westchester,100.00,Pelham,2013,554403,Village,Pelham
+Westchester,100.00,Pelham,2013,554405,Village,Pelham Manor
+Westchester,18.30,Pound Ridge,2013,554600,Town,
+Westchester,100.00,Rye,2013,554800,Town,
+Westchester,100.00,Rye,2013,554801,Village,Port Chester
+Westchester,100.00,Rye,2013,554805,Village,Rye Brook
+Westchester,1.73,Scarsdale,2013,555000,Town,
+Westchester,13.80,Somers,2013,555200,Town,
+Westchester,2.77,Yorktown,2013,555400,Town,
+Westchester,20.90,Mount Kisco,2013,555600,Town,
+Westchester,9.25,Mount Kisco,2013,555601,Village,Mount Kisco
+Westchester,10.06,,2012,550000,County,
+Westchester,3.59,Mt Vernon,2012,550800,City,
+Westchester,2.96,New Rochelle,2012,551000,City,
+Westchester,3.85,Peekskill,2012,551200,City,
+Westchester,2.06,Rye,2012,551400,City,
+Westchester,3.70,White Plains,2012,551700,City,
+Westchester,3.21,Yonkers,2012,551800,City,
+Westchester,9.76,Bedford,2012,552000,Town,
+Westchester,1.86,Cortlandt,2012,552200,Town,
+Westchester,2.63,Cortlandt,2012,552201,Village,Buchanan
+Westchester,3.80,Cortlandt,2012,552203,Village,Croton-on-Hudson
+Westchester,1.48,Eastchester,2012,552400,Town,
+Westchester,100.00,Eastchester,2012,552401,Village,Bronxville
+Westchester,1.50,Eastchester,2012,552403,Village,Tuckahoe
+Westchester,3.36,Greenburgh,2012,552600,Town,
+Westchester,3.36,Greenburgh,2012,552601,Village,Ardsley
+Westchester,3.28,Greenburgh,2012,552603,Village,Dobbs Ferry
+Westchester,3.44,Greenburgh,2012,552605,Village,Elmsford
+Westchester,3.17,Greenburgh,2012,552607,Village,Hastings-on-Hudson
+Westchester,3.36,Greenburgh,2012,552609,Village,Irvington
+Westchester,2.88,Greenburgh,2012,552611,Village,Tarrytown
+Westchester,1.74,Harrison,2012,552800,Town,
+Westchester,10.62,Lewisboro,2012,553000,Town,
+Westchester,1.74,Mamaroneck,2012,553200,Town,
+Westchester,1.76,Mamaroneck,2012,553201,Village,Larchmont
+Westchester,1.90,Mamaroneck,2012,553203,Village,Mamaroneck
+Westchester,1.53,Mount Pleasant,2012,553400,Town,
+Westchester,25.80,Mount Pleasant,2012,553401,Village,Sleepy Hollow
+Westchester,8.65,Mount Pleasant,2012,553403,Village,Pleasantville
+Westchester,6.10,Mount Pleasant,2012,553405,Village,Briarcliff Manor
+Westchester,20.14,New Castle,2012,553600,Town,
+Westchester,2.24,North Castle,2012,553800,Town,
+Westchester,10.13,North Salem,2012,554000,Town,
+Westchester,6.10,Ossining,2012,554200,Town,
+Westchester,6.10,Ossining,2012,554203,Village,Ossining
+Westchester,100.00,Pelham,2012,554400,Town,
+Westchester,100.00,Pelham,2012,554403,Village,Pelham
+Westchester,100.00,Pelham,2012,554405,Village,Pelham Manor
+Westchester,16.80,Pound Ridge,2012,554600,Town,
+Westchester,100.00,Rye,2012,554800,Town,
+Westchester,100.00,Rye,2012,554801,Village,Port Chester
+Westchester,100.00,Rye,2012,554805,Village,Rye Brook
+Westchester,1.77,Scarsdale,2012,555000,Town,
+Westchester,13.00,Somers,2012,555200,Town,
+Westchester,2.66,Yorktown,2012,555400,Town,
+Westchester,19.45,Mount Kisco,2012,555600,Town,
+Westchester,9.12,Mount Kisco,2012,555601,Village,Mount Kisco
+Westchester,10.30,,2011,550000,County,
+Westchester,3.31,Mt Vernon,2011,550800,City,
+Westchester,2.90,New Rochelle,2011,551000,City,
+Westchester,3.72,Peekskill,2011,551200,City,
+Westchester,2.19,Rye,2011,551400,City,
+Westchester,3.48,White Plains,2011,551700,City,
+Westchester,3.07,Yonkers,2011,551800,City,
+Westchester,9.93,Bedford,2011,552000,Town,
+Westchester,1.87,Cortlandt,2011,552200,Town,
+Westchester,2.55,Cortlandt,2011,552201,Village,Buchanan
+Westchester,3.71,Cortlandt,2011,552203,Village,Croton-on-Hudson
+Westchester,1.48,Eastchester,2011,552400,Town,
+Westchester,100.00,Eastchester,2011,552401,Village,Bronxville
+Westchester,1.59,Eastchester,2011,552403,Village,Tuckahoe
+Westchester,3.41,Greenburgh,2011,552600,Town,
+Westchester,3.17,Greenburgh,2011,552601,Village,Ardsley
+Westchester,3.23,Greenburgh,2011,552603,Village,Dobbs Ferry
+Westchester,3.42,Greenburgh,2011,552605,Village,Elmsford
+Westchester,3.12,Greenburgh,2011,552607,Village,Hastings-on-Hudson
+Westchester,3.29,Greenburgh,2011,552609,Village,Irvington
+Westchester,2.97,Greenburgh,2011,552611,Village,Tarrytown
+Westchester,1.83,Harrison,2011,552800,Town,
+Westchester,10.15,Lewisboro,2011,553000,Town,
+Westchester,1.84,Mamaroneck,2011,553200,Town,
+Westchester,1.72,Mamaroneck,2011,553201,Village,Larchmont
+Westchester,1.82,Mamaroneck,2011,553203,Village,Mamaroneck
+Westchester,1.53,Mount Pleasant,2011,553400,Town,
+Westchester,24.81,Mount Pleasant,2011,553401,Village,Sleepy Hollow
+Westchester,8.64,Mount Pleasant,2011,553403,Village,Pleasantville
+Westchester,1.53,Mount Pleasant,2011,553405,Village,Briarcliff Manor
+Westchester,20.05,New Castle,2011,553600,Town,
+Westchester,2.30,North Castle,2011,553800,Town,
+Westchester,10.25,North Salem,2011,554000,Town,
+Westchester,5.85,Ossining,2011,554200,Town,
+Westchester,5.85,Ossining,2011,554203,Village,Ossining
+Westchester,100.00,Pelham,2011,554400,Town,
+Westchester,100.00,Pelham,2011,554403,Village,Pelham
+Westchester,100.00,Pelham,2011,554405,Village,Pelham Manor
+Westchester,16.85,Pound Ridge,2011,554600,Town,
+Westchester,100.00,Rye,2011,554800,Town,
+Westchester,100.00,Rye,2011,554801,Village,Port Chester
+Westchester,100.00,Rye,2011,554805,Village,Rye Brook
+Westchester,1.87,Scarsdale,2011,555000,Town,
+Westchester,12.67,Somers,2011,555200,Town,
+Westchester,2.59,Yorktown,2011,555400,Town,
+Westchester,19.05,Mount Kisco,2011,555600,Town,
+Westchester,8.67,Mount Kisco,2011,555601,Village,Mount Kisco
+Westchester,10.06,,2010,550000,County,
+Westchester,3.14,Mt Vernon,2010,550800,City,
+Westchester,2.67,New Rochelle,2010,551000,City,
+Westchester,3.50,Peekskill,2010,551200,City,
+Westchester,2.16,Rye,2010,551400,City,
+Westchester,3.17,White Plains,2010,551700,City,
+Westchester,2.84,Yonkers,2010,551800,City,
+Westchester,10.30,Bedford,2010,552000,Town,
+Westchester,1.82,Cortlandt,2010,552200,Town,
+Westchester,2.27,Cortlandt,2010,552201,Village,Buchanan
+Westchester,3.32,Cortlandt,2010,552203,Village,Croton-on-Hudson
+Westchester,1.54,Eastchester,2010,552400,Town,
+Westchester,100.00,Eastchester,2010,552401,Village,Bronxville
+Westchester,1.51,Eastchester,2010,552403,Village,Tuckahoe
+Westchester,3.35,Greenburgh,2010,552600,Town,
+Westchester,2.79,Greenburgh,2010,552601,Village,Ardsley
+Westchester,2.85,Greenburgh,2010,552603,Village,Dobbs Ferry
+Westchester,3.04,Greenburgh,2010,552605,Village,Elmsford
+Westchester,2.75,Greenburgh,2010,552607,Village,Hastings-on-Hudson
+Westchester,2.91,Greenburgh,2010,552609,Village,Irvington
+Westchester,2.76,Greenburgh,2010,552611,Village,Tarrytown
+Westchester,1.61,Harrison,2010,552800,Town,
+Westchester,10.05,Lewisboro,2010,553000,Town,
+Westchester,1.79,Mamaroneck,2010,553200,Town,
+Westchester,1.57,Mamaroneck,2010,553201,Village,Larchmont
+Westchester,1.64,Mamaroneck,2010,553203,Village,Mamaroneck
+Westchester,1.52,Mount Pleasant,2010,553400,Town,
+Westchester,23.81,Mount Pleasant,2010,553401,Village,Sleepy Hollow
+Westchester,7.80,Mount Pleasant,2010,553403,Village,Pleasantville
+Westchester,1.52,Mount Pleasant,2010,553405,Village,Briarcliff Manor
+Westchester,18.47,New Castle,2010,553600,Town,
+Westchester,2.13,North Castle,2010,553800,Town,
+Westchester,9.85,North Salem,2010,554000,Town,
+Westchester,5.56,Ossining,2010,554200,Town,
+Westchester,5.56,Ossining,2010,554203,Village,Ossining
+Westchester,100.00,Pelham,2010,554400,Town,
+Westchester,100.00,Pelham,2010,554403,Village,Pelham
+Westchester,100.00,Pelham,2010,554405,Village,Pelham Manor
+Westchester,16.07,Pound Ridge,2010,554600,Town,
+Westchester,100.00,Rye,2010,554800,Town,
+Westchester,100.00,Rye,2010,554801,Village,Port Chester
+Westchester,100.00,Rye,2010,554805,Village,Rye Brook
+Westchester,1.84,Scarsdale,2010,555000,Town,
+Westchester,12.15,Somers,2010,555200,Town,
+Westchester,2.49,Yorktown,2010,555400,Town,
+Westchester,18.05,Mount Kisco,2010,555600,Town,
+Westchester,8.73,Mount Kisco,2010,555601,Village,Mount Kisco
+Westchester,9.46,,2009,550000,County,
+Westchester,2.72,Mt Vernon,2009,550800,City,
+Westchester,2.44,New Rochelle,2009,551000,City,
+Westchester,3.00,Peekskill,2009,551200,City,
+Westchester,1.94,Rye,2009,551400,City,
+Westchester,2.84,White Plains,2009,551700,City,
+Westchester,2.55,Yonkers,2009,551800,City,
+Westchester,8.80,Bedford,2009,552000,Town,
+Westchester,1.62,Cortlandt,2009,552200,Town,
+Westchester,2.25,Cortlandt,2009,552201,Village,Buchanan
+Westchester,3.30,Cortlandt,2009,552203,Village,Croton-on-Hudson
+Westchester,1.43,Eastchester,2009,552400,Town,
+Westchester,92.71,Eastchester,2009,552401,Village,Bronxville
+Westchester,1.46,Eastchester,2009,552403,Village,Tuckahoe
+Westchester,2.95,Greenburgh,2009,552600,Town,
+Westchester,2.79,Greenburgh,2009,552601,Village,Ardsley
+Westchester,2.82,Greenburgh,2009,552603,Village,Dobbs Ferry
+Westchester,3.00,Greenburgh,2009,552605,Village,Elmsford
+Westchester,2.80,Greenburgh,2009,552607,Village,Hastings-on-Hudson
+Westchester,2.92,Greenburgh,2009,552609,Village,Irvington
+Westchester,2.77,Greenburgh,2009,552611,Village,Tarrytown
+Westchester,1.51,Harrison,2009,552800,Town,
+Westchester,8.90,Lewisboro,2009,553000,Town,
+Westchester,1.59,Mamaroneck,2009,553200,Town,
+Westchester,1.64,Mamaroneck,2009,553201,Village,Larchmont
+Westchester,1.72,Mamaroneck,2009,553203,Village,Mamaroneck
+Westchester,1.31,Mount Pleasant,2009,553400,Town,
+Westchester,21.89,Mount Pleasant,2009,553401,Village,Sleepy Hollow
+Westchester,8.08,Mount Pleasant,2009,553403,Village,Pleasantville
+Westchester,5.12,Mount Pleasant,2009,553405,Village,Briarcliff Manor
+Westchester,17.45,New Castle,2009,553600,Town,
+Westchester,1.94,North Castle,2009,553800,Town,
+Westchester,8.88,North Salem,2009,554000,Town,
+Westchester,5.12,Ossining,2009,554200,Town,
+Westchester,5.12,Ossining,2009,554203,Village,Ossining
+Westchester,100.00,Pelham,2009,554400,Town,
+Westchester,100.00,Pelham,2009,554403,Village,Pelham
+Westchester,100.00,Pelham,2009,554405,Village,Pelham Manor
+Westchester,14.56,Pound Ridge,2009,554600,Town,
+Westchester,100.00,Rye,2009,554800,Town,
+Westchester,100.00,Rye,2009,554801,Village,Port Chester
+Westchester,100.00,Rye,2009,554805,Village,Rye Brook
+Westchester,1.66,Scarsdale,2009,555000,Town,
+Westchester,0.00,Scarsdale,2009,555001,Village,Scarsdale
+Westchester,11.70,Somers,2009,555200,Town,
+Westchester,2.20,Yorktown,2009,555400,Town,
+Westchester,17.68,Mount Kisco,2009,555600,Town,
+Westchester,8.69,Mount Kisco,2009,555601,Village,Mount Kisco
+Westchester,9.32,,2008,550000,County,
+Westchester,2.64,Mt Vernon,2008,550800,City,
+Westchester,2.44,New Rochelle,2008,551000,City,
+Westchester,3.00,Peekskill,2008,551200,City,
+Westchester,1.98,Rye,2008,551400,City,
+Westchester,2.75,White Plains,2008,551700,City,
+Westchester,2.34,Yonkers,2008,551800,City,
+Westchester,8.88,Bedford,2008,552000,Town,
+Westchester,1.61,Cortlandt,2008,552200,Town,
+Westchester,2.13,Cortlandt,2008,552201,Village,Buchanan
+Westchester,3.18,Cortlandt,2008,552203,Village,Croton-on-Hudson
+Westchester,1.38,Eastchester,2008,552400,Town,
+Westchester,100.00,Eastchester,2008,552401,Village,Bronxville
+Westchester,1.50,Eastchester,2008,552403,Village,Tuckahoe
+Westchester,2.96,Greenburgh,2008,552600,Town,
+Westchester,2.76,Greenburgh,2008,552601,Village,Ardsley
+Westchester,2.78,Greenburgh,2008,552603,Village,Dobbs Ferry
+Westchester,2.97,Greenburgh,2008,552605,Village,Elmsford
+Westchester,2.74,Greenburgh,2008,552607,Village,Hastings-on-Hudson
+Westchester,2.84,Greenburgh,2008,552609,Village,Irvington
+Westchester,2.78,Greenburgh,2008,552611,Village,Tarrytown
+Westchester,1.56,Harrison,2008,552800,Town,
+Westchester,8.46,Lewisboro,2008,553000,Town,
+Westchester,1.62,Mamaroneck,2008,553200,Town,
+Westchester,1.62,Mamaroneck,2008,553201,Village,Larchmont
+Westchester,1.69,Mamaroneck,2008,553203,Village,Mamaroneck
+Westchester,1.40,Mount Pleasant,2008,553400,Town,
+Westchester,22.13,Mount Pleasant,2008,553401,Village,Sleepy Hollow
+Westchester,7.76,Mount Pleasant,2008,553403,Village,Pleasantville
+Westchester,1.40,Mount Pleasant,2008,553405,Village,Briarcliff Manor
+Westchester,17.00,New Castle,2008,553600,Town,
+Westchester,1.91,North Castle,2008,553800,Town,
+Westchester,8.11,North Salem,2008,554000,Town,
+Westchester,5.05,Ossining,2008,554200,Town,
+Westchester,5.05,Ossining,2008,554203,Village,Ossining
+Westchester,100.00,Pelham,2008,554400,Town,
+Westchester,100.00,Pelham,2008,554403,Village,Pelham
+Westchester,100.00,Pelham,2008,554405,Village,Pelham Manor
+Westchester,13.75,Pound Ridge,2008,554600,Town,
+Westchester,100.00,Rye,2008,554800,Town,
+Westchester,100.00,Rye,2008,554801,Village,Port Chester
+Westchester,100.00,Rye,2008,554805,Village,Rye Brook
+Westchester,1.64,Scarsdale,2008,555000,Town,
+Westchester,1.64,Scarsdale,2008,555001,Village,Scarsdale
+Westchester,11.25,Somers,2008,555200,Town,
+Westchester,2.10,Yorktown,2008,555400,Town,
+Westchester,17.39,Mount Kisco,2008,555600,Town,
+Westchester,8.52,Mount Kisco,2008,555601,Village,Mount Kisco
+Westchester,9.19,,2007,550000,County,
+Westchester,2.55,Mt Vernon,2007,550800,City,
+Westchester,2.44,New Rochelle,2007,551000,City,
+Westchester,2.79,Peekskill,2007,551200,City,
+Westchester,1.97,Rye,2007,551400,City,
+Westchester,2.75,White Plains,2007,551700,City,
+Westchester,2.27,Yonkers,2007,551800,City,
+Westchester,8.58,Bedford,2007,552000,Town,
+Westchester,1.52,Cortlandt,2007,552200,Town,
+Westchester,2.22,Cortlandt,2007,552201,Village,Buchanan
+Westchester,3.45,Cortlandt,2007,552203,Village,Croton-on-Hudson
+Westchester,1.38,Eastchester,2007,552400,Town,
+Westchester,100.00,Eastchester,2007,552401,Village,Bronxville
+Westchester,1.59,Eastchester,2007,552403,Village,Tuckahoe
+Westchester,2.88,Greenburgh,2007,552600,Town,
+Westchester,3.06,Greenburgh,2007,552601,Village,Ardsley
+Westchester,3.07,Greenburgh,2007,552603,Village,Dobbs Ferry
+Westchester,3.09,Greenburgh,2007,552605,Village,Elmsford
+Westchester,3.03,Greenburgh,2007,552607,Village,Hastings-on-Hudson
+Westchester,3.16,Greenburgh,2007,552609,Village,Irvington
+Westchester,2.99,Greenburgh,2007,552611,Village,Tarrytown
+Westchester,1.54,Harrison,2007,552800,Town,
+Westchester,8.46,Lewisboro,2007,553000,Town,
+Westchester,1.62,Mamaroneck,2007,553200,Town,
+Westchester,1.79,Mamaroneck,2007,553201,Village,Larchmont
+Westchester,1.84,Mamaroneck,2007,553203,Village,Mamaroneck
+Westchester,1.40,Mount Pleasant,2007,553400,Town,
+Westchester,22.00,Mount Pleasant,2007,553401,Village,Sleepy Hollow
+Westchester,8.17,Mount Pleasant,2007,553403,Village,Pleasantville
+Westchester,4.85,Mount Pleasant,2007,553405,Village,Briarcliff Manor
+Westchester,16.45,New Castle,2007,553600,Town,
+Westchester,1.94,North Castle,2007,553800,Town,
+Westchester,8.11,North Salem,2007,554000,Town,
+Westchester,4.85,Ossining,2007,554200,Town,
+Westchester,4.85,Ossining,2007,554203,Village,Ossining
+Westchester,100.00,Pelham,2007,554400,Town,
+Westchester,100.00,Pelham,2007,554403,Village,Pelham
+Westchester,100.00,Pelham,2007,554405,Village,Pelham Manor
+Westchester,13.69,Pound Ridge,2007,554600,Town,
+Westchester,100.00,Rye,2007,554800,Town,
+Westchester,100.00,Rye,2007,554805,Village,Rye Brook
+Westchester,1.53,Scarsdale,2007,555000,Town,
+Westchester,1.53,Scarsdale,2007,555001,Village,Scarsdale
+Westchester,10.80,Somers,2007,555200,Town,
+Westchester,1.97,Yorktown,2007,555400,Town,
+Westchester,17.30,Mount Kisco,2007,555600,Town,
+Westchester,9.13,Mount Kisco,2007,555601,Village,Mount Kisco
+Westchester,9.61,,2006,550000,County,
+Westchester,2.90,Mt Vernon,2006,550800,City,
+Westchester,2.74,New Rochelle,2006,551000,City,
+Westchester,3.25,Peekskill,2006,551200,City,
+Westchester,2.16,Rye,2006,551400,City,
+Westchester,3.24,White Plains,2006,551700,City,
+Westchester,2.94,Yonkers,2006,551800,City,
+Westchester,9.00,Bedford,2006,552000,Town,
+Westchester,1.60,Cortlandt,2006,552200,Town,
+Westchester,2.37,Cortlandt,2006,552201,Village,Buchanan
+Westchester,3.69,Cortlandt,2006,552203,Village,Croton-on-Hudson
+Westchester,1.47,Eastchester,2006,552400,Town,
+Westchester,3.43,Eastchester,2006,552401,Village,Bronxville
+Westchester,1.74,Eastchester,2006,552403,Village,Tuckahoe
+Westchester,3.05,Greenburgh,2006,552600,Town,
+Westchester,3.40,Greenburgh,2006,552601,Village,Ardsley
+Westchester,3.36,Greenburgh,2006,552603,Village,Dobbs Ferry
+Westchester,3.49,Greenburgh,2006,552605,Village,Elmsford
+Westchester,3.30,Greenburgh,2006,552607,Village,Hastings-on-Hudson
+Westchester,3.45,Greenburgh,2006,552609,Village,Irvington
+Westchester,3.27,Greenburgh,2006,552611,Village,Tarrytown
+Westchester,1.62,Harrison,2006,552800,Town,
+Westchester,1.62,Harrison,2006,552801,Village,Harrison
+Westchester,8.47,Lewisboro,2006,553000,Town,
+Westchester,1.79,Mamaroneck,2006,553200,Town,
+Westchester,1.98,Mamaroneck,2006,553201,Village,Larchmont
+Westchester,1.99,Mamaroneck,2006,553203,Village,Mamaroneck
+Westchester,1.40,Mount Pleasant,2006,553400,Town,
+Westchester,23.05,Mount Pleasant,2006,553401,Village,Sleepy Hollow
+Westchester,8.97,Mount Pleasant,2006,553403,Village,Pleasantville
+Westchester,4.93,Mount Pleasant,2006,553405,Village,Briarcliff Manor
+Westchester,17.90,New Castle,2006,553600,Town,
+Westchester,2.16,North Castle,2006,553800,Town,
+Westchester,8.71,North Salem,2006,554000,Town,
+Westchester,4.93,Ossining,2006,554200,Town,
+Westchester,4.93,Ossining,2006,554203,Village,Ossining
+Westchester,100.00,Pelham,2006,554400,Town,
+Westchester,100.00,Pelham,2006,554403,Village,Pelham
+Westchester,100.00,Pelham,2006,554405,Village,Pelham Manor
+Westchester,13.93,Pound Ridge,2006,554600,Town,
+Westchester,100.00,Rye,2006,554800,Town,
+Westchester,100.00,Rye,2006,554801,Village,Port Chester
+Westchester,100.00,Rye,2006,554805,Village,Rye Brook
+Westchester,1.56,Scarsdale,2006,555000,Town,
+Westchester,1.56,Scarsdale,2006,555001,Village,Scarsdale
+Westchester,10.95,Somers,2006,555200,Town,
+Westchester,2.01,Yorktown,2006,555400,Town,
+Westchester,18.00,Mount Kisco,2006,555600,Town,
+Westchester,10.01,Mount Kisco,2006,555601,Village,Mount Kisco
+Westchester,10.13,,2005,550000,County,
+Westchester,3.13,Mt Vernon,2005,550800,City,
+Westchester,3.08,New Rochelle,2005,551000,City,
+Westchester,3.81,Peekskill,2005,551200,City,
+Westchester,2.35,Rye,2005,551400,City,
+Westchester,3.54,White Plains,2005,551700,City,
+Westchester,3.28,Yonkers,2005,551800,City,
+Westchester,9.94,Bedford,2005,552000,Town,
+Westchester,1.68,Cortlandt,2005,552200,Town,
+Westchester,2.53,Cortlandt,2005,552201,Village,Buchanan
+Westchester,3.86,Cortlandt,2005,552203,Village,Croton-on-Hudson
+Westchester,1.62,Eastchester,2005,552400,Town,
+Westchester,3.66,Eastchester,2005,552401,Village,Bronxville
+Westchester,1.81,Eastchester,2005,552403,Village,Tuckahoe
+Westchester,3.37,Greenburgh,2005,552600,Town,
+Westchester,3.65,Greenburgh,2005,552601,Village,Ardsley
+Westchester,3.65,Greenburgh,2005,552603,Village,Dobbs Ferry
+Westchester,3.84,Greenburgh,2005,552605,Village,Elmsford
+Westchester,3.58,Greenburgh,2005,552607,Village,Hastings-on-Hudson
+Westchester,3.71,Greenburgh,2005,552609,Village,Irvington
+Westchester,3.52,Greenburgh,2005,552611,Village,Tarrytown
+Westchester,1.71,Harrison,2005,552800,Town,
+Westchester,1.71,Harrison,2005,552801,Village,Harrison
+Westchester,9.49,Lewisboro,2005,553000,Town,
+Westchester,1.97,Mamaroneck,2005,553200,Town,
+Westchester,2.12,Mamaroneck,2005,553201,Village,Larchmont
+Westchester,2.11,Mamaroneck,2005,553203,Village,Mamaroneck
+Westchester,1.54,Mount Pleasant,2005,553400,Town,
+Westchester,25.00,Mount Pleasant,2005,553401,Village,Sleepy Hollow
+Westchester,9.95,Mount Pleasant,2005,553403,Village,Pleasantville
+Westchester,5.65,Mount Pleasant,2005,553405,Village,Briarcliff Manor
+Westchester,18.45,New Castle,2005,553600,Town,
+Westchester,2.26,North Castle,2005,553800,Town,
+Westchester,9.20,North Salem,2005,554000,Town,
+Westchester,5.65,Ossining,2005,554200,Town,
+Westchester,5.65,Ossining,2005,554203,Village,Ossining
+Westchester,100.00,Pelham,2005,554400,Town,
+Westchester,100.00,Pelham,2005,554403,Village,Pelham
+Westchester,100.00,Pelham,2005,554405,Village,Pelham Manor
+Westchester,13.93,Pound Ridge,2005,554600,Town,
+Westchester,100.00,Rye,2005,554800,Town,
+Westchester,100.00,Rye,2005,554801,Village,Port Chester
+Westchester,100.00,Rye,2005,554805,Village,Rye Brook
+Westchester,1.83,Scarsdale,2005,555000,Town,
+Westchester,1.83,Scarsdale,2005,555001,Village,Scarsdale
+Westchester,11.97,Somers,2005,555200,Town,
+Westchester,2.30,Yorktown,2005,555400,Town,
+Westchester,20.64,Mount Kisco,2005,555600,Town,
+Westchester,11.17,Mount Kisco,2005,555601,Village,Mount Kisco
+Westchester,10.73,,2004,550000,County,
+Westchester,3.72,Mt Vernon,2004,550800,City,
+Westchester,3.28,New Rochelle,2004,551000,City,
+Westchester,4.14,Peekskill,2004,551200,City,
+Westchester,2.59,Rye,2004,551400,City,
+Westchester,3.82,White Plains,2004,551700,City,
+Westchester,3.64,Yonkers,2004,551800,City,
+Westchester,10.91,Bedford,2004,552000,Town,
+Westchester,1.79,Cortlandt,2004,552200,Town,
+Westchester,2.78,Cortlandt,2004,552201,Village,Buchanan
+Westchester,4.21,Cortlandt,2004,552203,Village,Croton-on-Hudson
+Westchester,1.73,Eastchester,2004,552400,Town,
+Westchester,3.73,Eastchester,2004,552401,Village,Bronxville
+Westchester,2.08,Eastchester,2004,552403,Village,Tuckahoe
+Westchester,3.64,Greenburgh,2004,552600,Town,
+Westchester,4.23,Greenburgh,2004,552601,Village,Ardsley
+Westchester,4.18,Greenburgh,2004,552603,Village,Dobbs Ferry
+Westchester,4.42,Greenburgh,2004,552605,Village,Elmsford
+Westchester,4.15,Greenburgh,2004,552607,Village,Hastings-on-Hudson
+Westchester,4.25,Greenburgh,2004,552609,Village,Irvington
+Westchester,4.02,Greenburgh,2004,552611,Village,Tarrytown
+Westchester,1.79,Harrison,2004,552800,Town,
+Westchester,1.79,Harrison,2004,552801,Village,Harrison
+Westchester,10.40,Lewisboro,2004,553000,Town,
+Westchester,2.14,Mamaroneck,2004,553200,Town,
+Westchester,2.14,Mamaroneck,2004,553201,Village,Larchmont
+Westchester,2.37,Mamaroneck,2004,553203,Village,Mamaroneck
+Westchester,1.71,Mount Pleasant,2004,553400,Town,
+Westchester,27.26,Mount Pleasant,2004,553401,Village,Sleepy Hollow
+Westchester,10.80,Mount Pleasant,2004,553403,Village,Pleasantville
+Westchester,6.20,Mount Pleasant,2004,553405,Village,Briarcliff Manor
+Westchester,19.88,New Castle,2004,553600,Town,
+Westchester,2.31,North Castle,2004,553800,Town,
+Westchester,9.54,North Salem,2004,554000,Town,
+Westchester,6.20,Ossining,2004,554200,Town,
+Westchester,6.20,Ossining,2004,554203,Village,Ossining
+Westchester,100.00,Pelham,2004,554400,Town,
+Westchester,100.00,Pelham,2004,554403,Village,Pelham
+Westchester,100.00,Pelham,2004,554405,Village,Pelham Manor
+Westchester,15.59,Pound Ridge,2004,554600,Town,
+Westchester,100.00,Rye,2004,554800,Town,
+Westchester,2.39,Rye,2004,554801,Village,Port Chester
+Westchester,2.37,Rye,2004,554805,Village,Rye Brook
+Westchester,2.06,Scarsdale,2004,555000,Town,
+Westchester,2.06,Scarsdale,2004,555001,Village,Scarsdale
+Westchester,13.87,Somers,2004,555200,Town,
+Westchester,2.46,Yorktown,2004,555400,Town,
+Westchester,22.26,Mount Kisco,2004,555600,Town,
+Westchester,12.18,Mount Kisco,2004,555601,Village,Mount Kisco
+Westchester,6.70,,2003,550000,County,
+Westchester,4.12,Mt Vernon,2003,550800,City,
+Westchester,3.75,New Rochelle,2003,551000,City,
+Westchester,4.91,Peekskill,2003,551200,City,
+Westchester,2.64,Rye,2003,551400,City,
+Westchester,4.45,White Plains,2003,551700,City,
+Westchester,3.89,Yonkers,2003,551800,City,
+Westchester,11.15,Bedford,2003,552000,Town,
+Westchester,1.95,Cortlandt,2003,552200,Town,
+Westchester,3.20,Cortlandt,2003,552201,Village,Buchanan
+Westchester,4.93,Cortlandt,2003,552203,Village,Croton-on-Hudson
+Westchester,1.94,Eastchester,2003,552400,Town,
+Westchester,4.16,Eastchester,2003,552401,Village,Bronxville
+Westchester,2.22,Eastchester,2003,552403,Village,Tuckahoe
+Westchester,4.18,Greenburgh,2003,552600,Town,
+Westchester,4.54,Greenburgh,2003,552601,Village,Ardsley
+Westchester,4.55,Greenburgh,2003,552603,Village,Dobbs Ferry
+Westchester,4.67,Greenburgh,2003,552605,Village,Elmsford
+Westchester,4.50,Greenburgh,2003,552607,Village,Hastings-on-Hudson
+Westchester,4.54,Greenburgh,2003,552609,Village,Irvington
+Westchester,4.29,Greenburgh,2003,552611,Village,Tarrytown
+Westchester,2.10,Harrison,2003,552800,Town,
+Westchester,2.10,Harrison,2003,552801,Village,Harrison
+Westchester,11.41,Lewisboro,2003,553000,Town,
+Westchester,2.14,Mamaroneck,2003,553200,Town,
+Westchester,2.42,Mamaroneck,2003,553201,Village,Larchmont
+Westchester,2.63,Mamaroneck,2003,553203,Village,Mamaroneck
+Westchester,1.87,Mount Pleasant,2003,553400,Town,
+Westchester,31.10,Mount Pleasant,2003,553401,Village,Sleepy Hollow
+Westchester,11.94,Mount Pleasant,2003,553403,Village,Pleasantville
+Westchester,7.16,Mount Pleasant,2003,553405,Village,Briarcliff Manor
+Westchester,20.36,New Castle,2003,553600,Town,
+Westchester,2.81,North Castle,2003,553800,Town,
+Westchester,10.41,North Salem,2003,554000,Town,
+Westchester,7.16,Ossining,2003,554200,Town,
+Westchester,7.16,Ossining,2003,554203,Village,Ossining
+Westchester,100.00,Pelham,2003,554400,Town,
+Westchester,100.00,Pelham,2003,554403,Village,Pelham
+Westchester,100.00,Pelham,2003,554405,Village,Pelham Manor
+Westchester,16.15,Pound Ridge,2003,554600,Town,
+Westchester,2.37,Rye,2003,554800,Town,
+Westchester,2.59,Rye,2003,554801,Village,Port Chester
+Westchester,2.59,Rye,2003,554805,Village,Rye Brook
+Westchester,2.06,Scarsdale,2003,555000,Town,
+Westchester,2.06,Scarsdale,2003,555001,Village,Scarsdale
+Westchester,14.20,Somers,2003,555200,Town,
+Westchester,2.59,Yorktown,2003,555400,Town,
+Westchester,24.07,Mount Kisco,2003,555600,Town,
+Westchester,12.82,Mount Kisco,2003,555601,Village,Mount Kisco
+Westchester,7.07,,2002,550000,County,
+Westchester,4.56,Mt Vernon,2002,550800,City,
+Westchester,4.02,New Rochelle,2002,551000,City,
+Westchester,5.57,Peekskill,2002,551200,City,
+Westchester,2.85,Rye,2002,551400,City,
+Westchester,4.71,White Plains,2002,551700,City,
+Westchester,4.20,Yonkers,2002,551800,City,
+Westchester,11.95,Bedford,2002,552000,Town,
+Westchester,2.26,Cortlandt,2002,552200,Town,
+Westchester,3.32,Cortlandt,2002,552201,Village,Buchanan
+Westchester,7.30,Cortlandt,2002,552203,Village,Croton-on-Hudson
+Westchester,2.17,Eastchester,2002,552400,Town,
+Westchester,4.52,Eastchester,2002,552401,Village,Bronxville
+Westchester,2.91,Eastchester,2002,552403,Village,Tuckahoe
+Westchester,4.52,Greenburgh,2002,552600,Town,
+Westchester,5.66,Greenburgh,2002,552601,Village,Ardsley
+Westchester,5.61,Greenburgh,2002,552603,Village,Dobbs Ferry
+Westchester,5.82,Greenburgh,2002,552605,Village,Elmsford
+Westchester,5.64,Greenburgh,2002,552607,Village,Hastings-on-Hudson
+Westchester,5.66,Greenburgh,2002,552609,Village,Irvington
+Westchester,5.42,Greenburgh,2002,552611,Village,Tarrytown
+Westchester,2.19,Harrison,2002,552800,Town,
+Westchester,2.19,Harrison,2002,552801,Village,Harrison
+Westchester,11.78,Lewisboro,2002,553000,Town,
+Westchester,2.40,Mamaroneck,2002,553200,Town,
+Westchester,2.82,Mamaroneck,2002,553201,Village,Larchmont
+Westchester,3.09,Mamaroneck,2002,553203,Village,Mamaroneck
+Westchester,2.07,Mount Pleasant,2002,553400,Town,
+Westchester,33.96,Mount Pleasant,2002,553401,Village,Sleepy Hollow
+Westchester,14.54,Mount Pleasant,2002,553403,Village,Pleasantville
+Westchester,2.07,Mount Pleasant,2002,553405,Village,Briarcliff Manor
+Westchester,22.78,New Castle,2002,553600,Town,
+Westchester,2.81,North Castle,2002,553800,Town,
+Westchester,11.52,North Salem,2002,554000,Town,
+Westchester,7.93,Ossining,2002,554200,Town,
+Westchester,7.93,Ossining,2002,554203,Village,Ossining
+Westchester,100.00,Pelham,2002,554400,Town,
+Westchester,100.00,Pelham,2002,554403,Village,Pelham
+Westchester,100.00,Pelham,2002,554405,Village,Pelham Manor
+Westchester,17.55,Pound Ridge,2002,554600,Town,
+Westchester,2.58,Rye,2002,554800,Town,
+Westchester,3.16,Rye,2002,554801,Village,Port Chester
+Westchester,3.16,Rye,2002,554805,Village,Rye Brook
+Westchester,2.20,Scarsdale,2002,555000,Town,
+Westchester,2.20,Scarsdale,2002,555001,Village,Scarsdale
+Westchester,15.11,Somers,2002,555200,Town,
+Westchester,2.85,Yorktown,2002,555400,Town,
+Westchester,25.49,Mount Kisco,2002,555600,Town,
+Westchester,17.34,Mount Kisco,2002,555601,Village,Mount Kisco
+Westchester,8.44,,2001,550000,County,
+Westchester,5.39,Mt Vernon,2001,550800,City,
+Westchester,5.45,New Rochelle,2001,551000,City,
+Westchester,6.63,Peekskill,2001,551200,City,
+Westchester,3.79,Rye,2001,551400,City,
+Westchester,6.35,White Plains,2001,551700,City,
+Westchester,5.73,Yonkers,2001,551800,City,
+Westchester,14.22,Bedford,2001,552000,Town,
+Westchester,3.35,Cortlandt,2001,552200,Town,
+Westchester,3.85,Cortlandt,2001,552201,Village,Buchanan
+Westchester,8.25,Cortlandt,2001,552203,Village,Croton-on-Hudson
+Westchester,2.83,Eastchester,2001,552400,Town,
+Westchester,5.18,Eastchester,2001,552401,Village,Bronxville
+Westchester,3.17,Eastchester,2001,552403,Village,Tuckahoe
+Westchester,5.65,Greenburgh,2001,552600,Town,
+Westchester,6.21,Greenburgh,2001,552601,Village,Ardsley
+Westchester,6.14,Greenburgh,2001,552603,Village,Dobbs Ferry
+Westchester,6.39,Greenburgh,2001,552605,Village,Elmsford
+Westchester,6.26,Greenburgh,2001,552607,Village,Hastings-on-Hudson
+Westchester,6.22,Greenburgh,2001,552609,Village,Irvington
+Westchester,5.97,Greenburgh,2001,552611,Village,Tarrytown
+Westchester,2.33,Harrison,2001,552800,Town,
+Westchester,2.33,Harrison,2001,552801,Village,Harrison
+Westchester,13.76,Lewisboro,2001,553000,Town,
+Westchester,2.79,Mamaroneck,2001,553200,Town,
+Westchester,3.34,Mamaroneck,2001,553201,Village,Larchmont
+Westchester,3.59,Mamaroneck,2001,553203,Village,Mamaroneck
+Westchester,2.54,Mount Pleasant,2001,553400,Town,
+Westchester,37.71,Mount Pleasant,2001,553401,Village,Sleepy Hollow
+Westchester,15.89,Mount Pleasant,2001,553403,Village,Pleasantville
+Westchester,8.79,Mount Pleasant,2001,553405,Village,Briarcliff Manor
+Westchester,27.00,New Castle,2001,553600,Town,
+Westchester,3.41,North Castle,2001,553800,Town,
+Westchester,14.12,North Salem,2001,554000,Town,
+Westchester,8.79,Ossining,2001,554200,Town,
+Westchester,8.79,Ossining,2001,554203,Village,Ossining
+Westchester,100.00,Pelham,2001,554400,Town,
+Westchester,100.00,Pelham,2001,554403,Village,Pelham
+Westchester,100.00,Pelham,2001,554405,Village,Pelham Manor
+Westchester,19.35,Pound Ridge,2001,554600,Town,
+Westchester,3.16,Rye,2001,554800,Town,
+Westchester,3.61,Rye,2001,554801,Village,Port Chester
+Westchester,3.57,Rye,2001,554805,Village,Rye Brook
+Westchester,2.71,Scarsdale,2001,555000,Town,
+Westchester,2.71,Scarsdale,2001,555001,Village,Scarsdale
+Westchester,17.35,Somers,2001,555200,Town,
+Westchester,3.64,Yorktown,2001,555400,Town,
+Westchester,34.77,Mount Kisco,2001,555600,Town,
+Westchester,18.90,Mount Kisco,2001,555601,Village,Mount Kisco
+Westchester,9.21,,2000,550000,County,
+Westchester,6.06,Mt Vernon,2000,550800,City,
+Westchester,5.98,New Rochelle,2000,551000,City,
+Westchester,7.05,Peekskill,2000,551200,City,
+Westchester,4.20,Rye,2000,551400,City,
+Westchester,7.09,White Plains,2000,551700,City,
+Westchester,6.28,Yonkers,2000,551800,City,
+Westchester,16.30,Bedford,2000,552000,Town,
+Westchester,3.77,Cortlandt,2000,552200,Town,
+Westchester,3.83,Cortlandt,2000,552201,Village,Buchanan
+Westchester,8.70,Cortlandt,2000,552203,Village,Croton-on-Hudson
+Westchester,3.09,Eastchester,2000,552400,Town,
+Westchester,5.76,Eastchester,2000,552401,Village,Bronxville
+Westchester,3.49,Eastchester,2000,552403,Village,Tuckahoe
+Westchester,6.20,Greenburgh,2000,552600,Town,
+Westchester,6.70,Greenburgh,2000,552601,Village,Ardsley
+Westchester,6.58,Greenburgh,2000,552603,Village,Dobbs Ferry
+Westchester,6.92,Greenburgh,2000,552605,Village,Elmsford
+Westchester,6.67,Greenburgh,2000,552607,Village,Hastings-on-Hudson
+Westchester,6.71,Greenburgh,2000,552609,Village,Irvington
+Westchester,6.30,Greenburgh,2000,552611,Village,Tarrytown
+Westchester,2.74,Harrison,2000,552800,Town,
+Westchester,2.74,Harrison,2000,552801,Village,Harrison
+Westchester,15.15,Lewisboro,2000,553000,Town,
+Westchester,3.32,Mamaroneck,2000,553200,Town,
+Westchester,3.70,Mamaroneck,2000,553201,Village,Larchmont
+Westchester,3.94,Mamaroneck,2000,553203,Village,Mamaroneck
+Westchester,2.86,Mount Pleasant,2000,553400,Town,
+Westchester,42.73,Mount Pleasant,2000,553401,Village,Sleepy Hollow
+Westchester,17.26,Mount Pleasant,2000,553403,Village,Pleasantville
+Westchester,19.54,Mount Pleasant,2000,553405,Village,Briarcliff Manor
+Westchester,30.92,New Castle,2000,553600,Town,
+Westchester,3.74,North Castle,2000,553800,Town,
+Westchester,16.25,North Salem,2000,554000,Town,
+Westchester,9.33,Ossining,2000,554200,Town,
+Westchester,9.33,Ossining,2000,554203,Village,Ossining
+Westchester,100.00,Pelham,2000,554400,Town,
+Westchester,100.00,Pelham,2000,554403,Village,Pelham
+Westchester,100.00,Pelham,2000,554405,Village,Pelham Manor
+Westchester,22.06,Pound Ridge,2000,554600,Town,
+Westchester,3.58,Rye,2000,554800,Town,
+Westchester,3.84,Rye,2000,554801,Village,Port Chester
+Westchester,3.95,Rye,2000,554805,Village,Rye Brook
+Westchester,3.08,Scarsdale,2000,555000,Town,
+Westchester,3.08,Scarsdale,2000,555001,Village,Scarsdale
+Westchester,19.49,Somers,2000,555200,Town,
+Westchester,3.96,Yorktown,2000,555400,Town,
+Westchester,37.73,Mount Kisco,2000,555600,Town,
+Westchester,19.56,Mount Kisco,2000,555601,Village,Mount Kisco
+Westchester,9.83,,1999,550000,County,
+Westchester,6.65,Mt Vernon,1999,550800,City,
+Westchester,6.57,New Rochelle,1999,551000,City,
+Westchester,7.67,Peekskill,1999,551200,City,
+Westchester,4.68,Rye,1999,551400,City,
+Westchester,7.45,White Plains,1999,551700,City,
+Westchester,6.81,Yonkers,1999,551800,City,
+Westchester,18.13,Bedford,1999,552000,Town,
+Westchester,3.91,Cortlandt,1999,552200,Town,
+Westchester,3.65,Cortlandt,1999,552201,Village,Buchanan
+Westchester,9.09,Cortlandt,1999,552203,Village,Croton-on-Hudson
+Westchester,3.42,Eastchester,1999,552400,Town,
+Westchester,6.39,Eastchester,1999,552401,Village,Bronxville
+Westchester,3.71,Eastchester,1999,552403,Village,Tuckahoe
+Westchester,6.63,Greenburgh,1999,552600,Town,
+Westchester,7.39,Greenburgh,1999,552601,Village,Ardsley
+Westchester,7.24,Greenburgh,1999,552603,Village,Dobbs Ferry
+Westchester,7.53,Greenburgh,1999,552605,Village,Elmsford
+Westchester,7.39,Greenburgh,1999,552607,Village,Hastings-on-Hudson
+Westchester,7.41,Greenburgh,1999,552609,Village,Irvington
+Westchester,7.05,Greenburgh,1999,552611,Village,Tarrytown
+Westchester,3.02,Harrison,1999,552800,Town,
+Westchester,3.02,Harrison,1999,552801,Village,Harrison
+Westchester,16.86,Lewisboro,1999,553000,Town,
+Westchester,3.69,Mamaroneck,1999,553200,Town,
+Westchester,4.23,Mamaroneck,1999,553201,Village,Larchmont
+Westchester,4.43,Mamaroneck,1999,553203,Village,Mamaroneck
+Westchester,3.07,Mount Pleasant,1999,553400,Town,
+Westchester,50.55,Mount Pleasant,1999,553401,Village,Sleepy Hollow
+Westchester,19.85,Mount Pleasant,1999,553403,Village,Pleasantville
+Westchester,21.31,Mount Pleasant,1999,553405,Village,Briarcliff Manor
+Westchester,34.34,New Castle,1999,553600,Town,
+Westchester,4.12,North Castle,1999,553800,Town,
+Westchester,17.92,North Salem,1999,554000,Town,
+Westchester,9.92,Ossining,1999,554200,Town,
+Westchester,9.92,Ossining,1999,554203,Village,Ossining
+Westchester,96.77,Pelham,1999,554400,Town,
+Westchester,96.77,Pelham,1999,554403,Village,Pelham
+Westchester,96.77,Pelham,1999,554405,Village,Pelham Manor
+Westchester,24.45,Pound Ridge,1999,554600,Town,
+Westchester,3.84,Rye,1999,554800,Town,
+Westchester,4.11,Rye,1999,554801,Village,Port Chester
+Westchester,4.13,Rye,1999,554805,Village,Rye Brook
+Westchester,3.45,Scarsdale,1999,555000,Town,
+Westchester,3.45,Scarsdale,1999,555001,Village,Scarsdale
+Westchester,21.50,Somers,1999,555200,Town,
+Westchester,4.26,Yorktown,1999,555400,Town,
+Westchester,39.35,Mount Kisco,1999,555600,Town,
+Westchester,19.97,Mount Kisco,1999,555601,Village,Mount Kisco
+Westchester,10.83,,1998,550000,County,
+Westchester,6.79,Mt Vernon,1998,550800,City,
+Westchester,7.59,New Rochelle,1998,551000,City,
+Westchester,7.68,Peekskill,1998,551200,City,
+Westchester,5.30,Rye,1998,551400,City,
+Westchester,8.10,White Plains,1998,551700,City,
+Westchester,7.14,Yonkers,1998,551800,City,
+Westchester,20.44,Bedford,1998,552000,Town,
+Westchester,4.24,Cortlandt,1998,552200,Town,
+Westchester,3.56,Cortlandt,1998,552201,Village,Buchanan
+Westchester,9.02,Cortlandt,1998,552203,Village,Croton-on-Hudson
+Westchester,3.64,Eastchester,1998,552400,Town,
+Westchester,7.47,Eastchester,1998,552401,Village,Bronxville
+Westchester,3.87,Eastchester,1998,552403,Village,Tuckahoe
+Westchester,7.33,Greenburgh,1998,552600,Town,
+Westchester,7.47,Greenburgh,1998,552601,Village,Ardsley
+Westchester,7.43,Greenburgh,1998,552603,Village,Dobbs Ferry
+Westchester,7.69,Greenburgh,1998,552605,Village,Elmsford
+Westchester,7.96,Greenburgh,1998,552607,Village,Hastings-on-Hudson
+Westchester,7.56,Greenburgh,1998,552609,Village,Irvington
+Westchester,7.31,Greenburgh,1998,552611,Village,Tarrytown
+Westchester,3.75,Harrison,1998,552800,Town,
+Westchester,3.75,Harrison,1998,552801,Village,Harrison
+Westchester,19.47,Lewisboro,1998,553000,Town,
+Westchester,4.22,Mamaroneck,1998,553200,Town,
+Westchester,4.28,Mamaroneck,1998,553201,Village,Larchmont
+Westchester,4.44,Mamaroneck,1998,553203,Village,Mamaroneck
+Westchester,3.42,Mount Pleasant,1998,553400,Town,
+Westchester,20.11,Mount Pleasant,1998,553403,Village,Pleasantville
+Westchester,21.67,Mount Pleasant,1998,553405,Village,Briarcliff Manor
+Westchester,39.70,New Castle,1998,553600,Town,
+Westchester,4.92,North Castle,1998,553800,Town,
+Westchester,19.42,North Salem,1998,554000,Town,
+Westchester,10.78,Ossining,1998,554200,Town,
+Westchester,10.78,Ossining,1998,554203,Village,Ossining
+Westchester,101.66,Pelham,1998,554400,Town,
+Westchester,101.66,Pelham,1998,554403,Village,Pelham
+Westchester,5.86,Pelham,1998,554405,Village,Pelham Manor
+Westchester,27.44,Pound Ridge,1998,554600,Town,
+Westchester,4.11,Rye,1998,554800,Town,
+Westchester,4.21,Rye,1998,554801,Village,Port Chester
+Westchester,4.24,Rye,1998,554805,Village,Rye Brook
+Westchester,3.91,Scarsdale,1998,555000,Town,
+Westchester,3.91,Scarsdale,1998,555001,Village,Scarsdale
+Westchester,21.98,Somers,1998,555200,Town,
+Westchester,4.61,Yorktown,1998,555400,Town,
+Westchester,40.26,Mount Kisco,1998,555600,Town,
+Westchester,19.82,Mount Kisco,1998,555601,Village,Mount Kisco
+Westchester,9.14,,1997,550000,County,
+Westchester,6.82,Mt Vernon,1997,550800,City,
+Westchester,7.72,New Rochelle,1997,551000,City,
+Westchester,7.72,Peekskill,1997,551200,City,
+Westchester,5.42,Rye,1997,551400,City,
+Westchester,8.22,White Plains,1997,551700,City,
+Westchester,7.22,Yonkers,1997,551800,City,
+Westchester,20.49,Bedford,1997,552000,Town,
+Westchester,0.00,Bedford,1997,552001,Village,Mount Kisco
+Westchester,4.03,Cortlandt,1997,552200,Town,
+Westchester,4.10,Cortlandt,1997,552201,Village,Buchanan
+Westchester,10.37,Cortlandt,1997,552203,Village,Croton-on-Hudson
+Westchester,3.68,Eastchester,1997,552400,Town,
+Westchester,7.54,Eastchester,1997,552401,Village,Bronxville
+Westchester,4.50,Eastchester,1997,552403,Village,Tuckahoe
+Westchester,7.54,Greenburgh,1997,552600,Town,
+Westchester,8.50,Greenburgh,1997,552601,Village,Ardsley
+Westchester,8.45,Greenburgh,1997,552603,Village,Dobbs Ferry
+Westchester,8.74,Greenburgh,1997,552605,Village,Elmsford
+Westchester,9.01,Greenburgh,1997,552607,Village,Hastings-on-Hudson
+Westchester,8.62,Greenburgh,1997,552609,Village,Irvington
+Westchester,8.45,Greenburgh,1997,552611,Village,Tarrytown
+Westchester,3.86,Harrison,1997,552800,Town,
+Westchester,0.00,Harrison,1997,552801,Village,Harrison
+Westchester,19.44,Lewisboro,1997,553000,Town,
+Westchester,4.27,Mamaroneck,1997,553200,Town,
+Westchester,5.01,Mamaroneck,1997,553201,Village,Larchmont
+Westchester,4.92,Mamaroneck,1997,553203,Village,Mamaroneck
+Westchester,3.49,Mount Pleasant,1997,553400,Town,
+Westchester,55.71,Mount Pleasant,1997,553401,Village,Sleepy Hollow
+Westchester,20.99,Mount Pleasant,1997,553403,Village,Pleasantville
+Westchester,22.00,Mount Pleasant,1997,553405,Village,Briarcliff Manor
+Westchester,39.84,New Castle,1997,553600,Town,
+Westchester,5.47,North Castle,1997,553800,Town,
+Westchester,19.41,North Salem,1997,554000,Town,
+Westchester,10.94,Ossining,1997,554200,Town,
+Westchester,10.94,Ossining,1997,554203,Village,Ossining
+Westchester,5.54,Pelham,1997,554400,Town,
+Westchester,0.00,Pelham,1997,554401,Village,North Pelham
+Westchester,5.54,Pelham,1997,554403,Village,Pelham
+Westchester,6.41,Pelham,1997,554405,Village,Pelham Manor
+Westchester,27.50,Pound Ridge,1997,554600,Town,
+Westchester,4.23,Rye,1997,554800,Town,
+Westchester,4.25,Rye,1997,554801,Village,Port Chester
+Westchester,4.22,Rye,1997,554805,Village,Rye Brook
+Westchester,3.90,Scarsdale,1997,555000,Town,
+Westchester,0.00,Scarsdale,1997,555001,Village,Scarsdale
+Westchester,21.95,Somers,1997,555200,Town,
+Westchester,4.62,Yorktown,1997,555400,Town,
+Westchester,40.96,Mount Kisco,1997,555600,Town,
+Westchester,21.27,Mount Kisco,1997,555601,Village,Mount Kisco
+Westchester,9.88,,1996,550000,County,
+Westchester,7.58,Mt Vernon,1996,550800,City,
+Westchester,8.22,New Rochelle,1996,551000,City,
+Westchester,8.59,Peekskill,1996,551200,City,
+Westchester,6.53,Rye,1996,551400,City,
+Westchester,9.03,White Plains,1996,551700,City,
+Westchester,6.96,Yonkers,1996,551800,City,
+Westchester,20.40,Bedford,1996,552000,Town,
+Westchester,0.00,Bedford,1996,552001,Village,Mount Kisco
+Westchester,4.62,Cortlandt,1996,552200,Town,
+Westchester,3.96,Cortlandt,1996,552201,Village,Buchanan
+Westchester,10.02,Cortlandt,1996,552203,Village,Croton-on-Hudson
+Westchester,4.31,Eastchester,1996,552400,Town,
+Westchester,8.26,Eastchester,1996,552401,Village,Bronxville
+Westchester,4.65,Eastchester,1996,552403,Village,Tuckahoe
+Westchester,8.57,Greenburgh,1996,552600,Town,
+Westchester,8.67,Greenburgh,1996,552601,Village,Ardsley
+Westchester,8.68,Greenburgh,1996,552603,Village,Dobbs Ferry
+Westchester,8.93,Greenburgh,1996,552605,Village,Elmsford
+Westchester,9.29,Greenburgh,1996,552607,Village,Hastings-on-Hudson
+Westchester,8.84,Greenburgh,1996,552609,Village,Irvington
+Westchester,8.62,Greenburgh,1996,552611,Village,Tarrytown
+Westchester,4.71,Harrison,1996,552800,Town,
+Westchester,0.00,Harrison,1996,552801,Village,Harrison
+Westchester,21.58,Lewisboro,1996,553000,Town,
+Westchester,5.03,Mamaroneck,1996,553200,Town,
+Westchester,4.97,Mamaroneck,1996,553201,Village,Larchmont
+Westchester,4.92,Mamaroneck,1996,553203,Village,Mamaroneck
+Westchester,3.68,Mount Pleasant,1996,553400,Town,
+Westchester,55.91,Mount Pleasant,1996,553401,Village,Sleepy Hollow
+Westchester,21.17,Mount Pleasant,1996,553403,Village,Pleasantville
+Westchester,22.04,Mount Pleasant,1996,553405,Village,Briarcliff Manor
+Westchester,43.43,New Castle,1996,553600,Town,
+Westchester,5.66,North Castle,1996,553800,Town,
+Westchester,21.39,North Salem,1996,554000,Town,
+Westchester,10.86,Ossining,1996,554200,Town,
+Westchester,10.86,Ossining,1996,554203,Village,Ossining
+Westchester,6.12,Pelham,1996,554400,Town,
+Westchester,0.00,Pelham,1996,554401,Village,North Pelham
+Westchester,6.12,Pelham,1996,554403,Village,Pelham
+Westchester,6.31,Pelham,1996,554405,Village,Pelham Manor
+Westchester,28.06,Pound Ridge,1996,554600,Town,
+Westchester,4.28,Rye,1996,554800,Town,
+Westchester,4.31,Rye,1996,554801,Village,Port Chester
+Westchester,4.20,Rye,1996,554805,Village,Rye Brook
+Westchester,4.59,Scarsdale,1996,555000,Town,
+Westchester,0.00,Scarsdale,1996,555001,Village,Scarsdale
+Westchester,24.08,Somers,1996,555200,Town,
+Westchester,5.01,Yorktown,1996,555400,Town,
+Westchester,42.71,Mount Kisco,1996,555600,Town,
+Westchester,21.28,Mount Kisco,1996,555601,Village,Mount Kisco
+Westchester,9.91,,1995,550000,County,
+Westchester,7.77,Mt Vernon,1995,550800,City,
+Westchester,8.40,New Rochelle,1995,551000,City,
+Westchester,8.65,Peekskill,1995,551200,City,
+Westchester,6.53,Rye,1995,551400,City,
+Westchester,9.28,White Plains,1995,551700,City,
+Westchester,7.08,Yonkers,1995,551800,City,
+Westchester,20.43,Bedford,1995,552000,Town,
+Westchester,0.00,Bedford,1995,552001,Village,Mount Kisco
+Westchester,4.62,Cortlandt,1995,552200,Town,
+Westchester,3.88,Cortlandt,1995,552201,Village,Buchanan
+Westchester,9.88,Cortlandt,1995,552203,Village,Croton-on-Hudson
+Westchester,4.33,Eastchester,1995,552400,Town,
+Westchester,8.31,Eastchester,1995,552401,Village,Bronxville
+Westchester,4.63,Eastchester,1995,552403,Village,Tuckahoe
+Westchester,8.71,Greenburgh,1995,552600,Town,
+Westchester,9.43,Greenburgh,1995,552601,Village,Ardsley
+Westchester,9.43,Greenburgh,1995,552603,Village,Dobbs Ferry
+Westchester,9.57,Greenburgh,1995,552605,Village,Elmsford
+Westchester,9.86,Greenburgh,1995,552607,Village,Hastings-on-Hudson
+Westchester,9.68,Greenburgh,1995,552609,Village,Irvington
+Westchester,8.99,Greenburgh,1995,552611,Village,Tarrytown
+Westchester,4.73,Harrison,1995,552800,Town,
+Westchester,0.00,Harrison,1995,552801,Village,Harrison
+Westchester,21.42,Lewisboro,1995,553000,Town,
+Westchester,5.02,Mamaroneck,1995,553200,Town,
+Westchester,4.90,Mamaroneck,1995,553201,Village,Larchmont
+Westchester,4.91,Mamaroneck,1995,553203,Village,Mamaroneck
+Westchester,3.70,Mount Pleasant,1995,553400,Town,
+Westchester,58.04,Mount Pleasant,1995,553401,Village,Sleepy Hollow
+Westchester,22.09,Mount Pleasant,1995,553403,Village,Pleasantville
+Westchester,21.87,Mount Pleasant,1995,553405,Village,Briarcliff Manor
+Westchester,43.08,New Castle,1995,553600,Town,
+Westchester,5.69,North Castle,1995,553800,Town,
+Westchester,21.24,North Salem,1995,554000,Town,
+Westchester,10.70,Ossining,1995,554200,Town,
+Westchester,10.70,Ossining,1995,554203,Village,Ossining
+Westchester,6.15,Pelham,1995,554400,Town,
+Westchester,0.00,Pelham,1995,554401,Village,North Pelham
+Westchester,6.15,Pelham,1995,554403,Village,Pelham
+Westchester,6.24,Pelham,1995,554405,Village,Pelham Manor
+Westchester,28.00,Pound Ridge,1995,554600,Town,
+Westchester,4.34,Rye,1995,554800,Town,
+Westchester,4.51,Rye,1995,554801,Village,Port Chester
+Westchester,4.34,Rye,1995,554805,Village,Rye Brook
+Westchester,4.60,Scarsdale,1995,555000,Town,
+Westchester,0.00,Scarsdale,1995,555001,Village,Scarsdale
+Westchester,24.44,Somers,1995,555200,Town,
+Westchester,4.94,Yorktown,1995,555400,Town,
+Westchester,42.48,Mount Kisco,1995,555600,Town,
+Westchester,21.04,Mount Kisco,1995,555601,Village,Mount Kisco
