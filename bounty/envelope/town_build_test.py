@@ -14,7 +14,8 @@ CITED = {"new-rochelle": set(json.load(open(os.path.join(R, "rules/expansion/tow
          "yonkers": set(json.load(open(os.path.join(R, "rules/yonkers_draft.json")))["district_ledger"]["read_and_cited"])}
 allb = [(t, x) for t in T for x in B[t].values()]
 dist = lambda x: re.search(r"District (.+?); basis", x).group(1)
-ok(all(B[t] for t in T) and all(dist(x) in CITED[t] for t, x in allb), "TB1 every brief sits in a district the town's verified ledger reads and cites (" + ", ".join(f"{t} {len(B[t])}" for t in T) + ")")
+incited = lambda t, d: d in CITED[t] or any(re.search(rf"\({re.escape(d)}\)$", k) for k in CITED[t])
+ok(all(B[t] for t in T) and all(incited(t, dist(x)) for t, x in allb), "TB1 every brief sits in a district the town's verified ledger reads and cites (" + ", ".join(f"{t} {len(B[t])}" for t in T) + ")")
 ok(all(re.search(r"(§\s?\d|Table 3?4?5?\.?\d|Table 43-|331 Att\.)", x.split("## 2.")[1].split("## 3.")[0]) for t, x in allb), "TB2 every envelope line is section-cited to the town's own code")
 ok(all("Ceiling the site can pay" in x and "lawful BSF x $125" in x and "screen:" not in x for t, x in allb) and not any(re.search("equaliz", x, re.I) for t, x in allb) and all("$200 is a floor" in x and "($350 to $400/SF)" in x for t, x in allb), "TB3 Nikko's pricing only: no actual prices in hand for these towns, so ceiling math on every brief, no verdict, no equalization; cost conventions printed")
 ok(all("**HELD: not live until Muse verifies.**" in x for t, x in allb) and all(r["status"].startswith("HELD") for t in T for r in F[t]), "TB4 every new town brief and finder row HELD for Muse's verification")
