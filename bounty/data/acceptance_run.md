@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T19:11:55Z · finished 2026-12-13T19:12:59Z · code 845bab78
+Started 2026-12-13T19:17:27Z · finished 2026-12-13T19:18:38Z · code f983be6a
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 19:12 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 19:18 UTC
 
 ```
 == brief_test.mjs
@@ -155,6 +155,7 @@ PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
 PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $363761 vs capacity $5066414
 PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 251.37 vs bank 243.45
 PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $3855862 vs capacity $38497200
+PASS  HDC1 Series K/L/M swap executed Dec 13: 103 of 103 briefs pricing the HDC route print it (K/L/M Preliminary OS, Dec 2, 2026)
 JOB 11 ACCEPTANCE PASS
 == job13_test.mjs
 PASS  C1. verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and screen PASS; HOLD below floor: break-even < $200)
@@ -332,4 +333,4 @@ PASS  YB3 leads stay leads: no YIMBY item appears in a brief or finder file (0 f
 
 ## Aggregate
 
-TOTAL: 275 PASS / 0 FAIL (counted from the lines above; code 845bab78, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 276 PASS / 0 FAIL (counted from the lines above; code f983be6a, clean committed tree for engine, envelope and rules at run start)
