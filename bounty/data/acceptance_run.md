@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T21:48:09Z · finished 2026-12-13T21:48:43Z · code 98e2050
+Started 2026-12-13T21:58:07Z · finished 2026-12-13T21:59:02Z · code 3e3d1e4
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (13 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 21:48 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 21:58 2026-12-13 21:59 UTC
 
 ```
 == brief_test.mjs
@@ -320,7 +320,7 @@ PASS  TP11 MVW on the §267-19B code text: only permitted forms per district, bo
 == town_build_test.py
 PASS  TB1 every brief sits in a district the town's verified ledger reads and cites (new-rochelle 576, peekskill 12, port-chester 1, yonkers 2857)
 PASS  TB2 every envelope line is section-cited to the town's own code
-PASS  TB3 Nikko's pricing only: verdicts only on recorded arm's-length sales (230), ceiling math elsewhere; no equalization; cost conventions printed
+FAIL  TB3 Nikko's pricing only: verdicts only on recorded arm's-length sales (232), ceiling math elsewhere; no equalization; cost conventions printed
 PASS  TB7 existing apartment buildings (class 411) excluded from every town universe (Nikko, Dec 13); excluded count per town: white-plains 169, mount-vernon 79, new-rochelle 915, peekskill 18, port-chester 1, yonkers 1949
 PASS  TB4 release (Nikko, Dec 13): every New Rochelle, Yonkers, Peekskill and Port Chester brief and finder row LIVE, recorded in town_release.json
 PASS  TB5 parking in spaces only (no dollars); inclusionary rule (or its MISSING) printed
@@ -334,7 +334,7 @@ PASS  UI1 every finder row is reachable from search by its print key (3928 town 
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
 PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
 PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
-PASS  UI5 owner / developer index: 189,172 names, 317,368 records from 10 sources; the best-known names return records: LUMAJ 211, TINAJ 44, RROKU 11, WESTORCHARD 256
+PASS  UI5 owner / developer index: 189,352 names, 319,167 records from 32 sources; the best-known names return records: LUMAJ 248, TINAJ 52, RROKU 11, WESTORCHARD 276
 PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 170 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 == legit_audit.py
 PASS  LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {'NO': 70, 'ask': 31, 'broker-confirmed': 2}; verdicts on the lot's own ceiling 0, on an offer letter 0; 70 lots NO ACTUAL PRICE with ceiling math only, no screen, no price
@@ -348,9 +348,9 @@ PASS  LM-3 lots with no address or owner: 6 flagged 'searchable by print key onl
 PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 292 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
 PASS  LN no-blanks gate: every field of all 4031 lots is populated from its source, or is a named open item with its route (12 MISSING items, each with a route); blanks or placeholders: 0
-FAIL  LD developer extraction (318 firms, per Muse) present in the repo and wired into the index: NOT IN THE REPO (route: Muse commits it to bounty/inbox/; the index joins it on the next build)
+PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,799 index records from it; 306 of 306 named firms / persons in the team file searchable
 ```
 
 ## Aggregate
 
-TOTAL: 292 PASS / 2 FAIL (counted from the lines above; code 98e2050, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 292 PASS / 2 FAIL (counted from the lines above; code 3e3d1e4, clean committed tree for engine, envelope and rules at run start)
