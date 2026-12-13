@@ -27,4 +27,7 @@ def acc(t):
 ok(all(acc(t) for b in B.values() for t in b.values()), "TP7 every screen line agrees with its $/BSF against $120 / $125")
 pub = re.compile(r"owner of record (CITY OF|COUNTY OF|STATE OF|DORMITORY|HOUSING AUTH|(THE )?(CITY|WHITE PLAINS|MOUNT VERNON|MT VERNON)( CITY)? \()", re.I)
 ok(not any(pub.search(t) for b in B.values() for t in b.values()) and not any(".." in f for f in wp) and all("assessed total" in t or "Acquisition: MISSING" in t for b in B.values() for t in b.values()), f"TP8 owner filter and condominium set-aside applied; every acquisition cites roll and equalization (WP {len(wp)} briefs)")
-ok(all("**HELD: not live until Muse verifies.**" in t for b in B.values() for t in b.values()) and all(r["status"].startswith("HELD") for f in F.values() for r in f), "TP9 every town brief and finder row is HELD for Muse's verification")
+REL = json.load(open(os.path.join(R, "rules", "expansion", "towns", "town_release.json")))
+live = all(REL[t].get("released") for t in B)
+ok(live and all("**LIVE: released by Nikko on 2026-12-13 after Muse's verification.**" in t and "HELD" not in t for b in B.values() for t in b.values()) and all(r["status"] == "LIVE (released 2026-12-13)" for f in F.values() for r in f), "TP9 release (Nikko, Dec 13): every town brief and finder row is LIVE, none HELD")
+ok(not any(re.search(r"District (MX-1|MVW)", t) for t in mv.values()) and not any(r["district"] == "MX-1" or r["district"].startswith("MVW") for r in F["mount-vernon"]), "TP10 MX-1 and MVW stay unpriced after release: no briefs, no finder rows")

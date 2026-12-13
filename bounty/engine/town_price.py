@@ -31,7 +31,11 @@ PARK = {"white-plains": lambda d: ("1 per dwelling unit (CPA, over 3 stories)" i
           "1 per dwelling unit + 1/2 per bedroom", "White Plains Zoning Ordinance §8 schedule"),
         "mount-vernon": lambda d: ({"TOD-1": "0.50 per studio/1BR, 0.75 per 2BR+ (§267-27.2)", "DTOAD": "within 1/4 mile of Mt Vernon East: 0.4 studio/1BR/2BR, 0.7 3BR (§267-27.3F)",
           "MX-1": "<0.70 mi of a Metro-North station: 0.75 studio / 0.95 1BR / 1.15 other; farther: 1.00 / 1.20 / 1.33 (§267-19.A(7)(b))"}.get(d, "2 per dwelling unit (Attachment 3)"), "Mount Vernon City Code ch. 267")}
+REL = json.load(open(os.path.join(ROOT, "rules", "expansion", "towns", "town_release.json")))
 def run(town):
+    rel_t = REL.get(town, {})
+    banner = f"**LIVE: released by {rel_t['by']} on {rel_t['date']} after {rel_t['verified_by']}'s verification.**" if rel_t.get("released") else "**HELD: not live until Muse verifies.**"
+    status = f"LIVE (released {rel_t['date']})" if rel_t.get("released") else "HELD for Muse verification"
     env = list(csv.DictReader(open(os.path.join(ROOT, "data", f"{'wp' if town == 'white-plains' else 'mv'}_envelope.csv"))))
     rp = os.path.join(SNAP, town, "roll.csv.gz")
     if not os.path.exists(rp): print(f"{town}: roll snapshot MISSING ({rp}); pricing not run"); return
@@ -70,7 +74,7 @@ def run(town):
         basis = e.get("district_basis") or "City zoning layer (ZoningWPcurrent) joined to county parcels; Muse-verified pack"
         flags = "; ".join(x for x in [e.get("flags", ""), "district depiction: COUNTY DEPICTION" if "COUNTY DEPICTION" in basis else "", "RMF-SC overlay text on this parcel; overlay footprint not parcel-accurate" if "RMF-SC" in (e.get("county_overlay") or "") else ""] if x)
         lines = [f"# {e['address']} ({pk}), {'White Plains' if town == 'white-plains' else 'Mount Vernon'}, NY",
-                 "", "**HELD: not live until Muse verifies.**", "",
+                 "", banner, "",
                  "## 1. Site", f"- Print key {pk}; lot {int(float(e['lot_sf'])):,} SF; property class {cls or 'n/a'}; owner of record {owner or 'n/a'} (NYS {rel})",
                  f"- District {d}; basis: {basis}",
                  "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e.get('envelope_basis') or e.get('basis')}; 795 SF/unit divisor)"]
@@ -97,11 +101,11 @@ def run(town):
         fn = pk.replace("/", "_") + ".md"
         open(os.path.join(out_dir, fn), "w").write("\n".join(lines) + "\n")
         finder.append({"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"],
-                       "acq": "" if acq is None else round(acq), "acq_per_bsf": "" if psf is None else round(psf, 1), "screen": screen, "owner": owner, "class": cls, "status": "HELD for Muse verification"})
+                       "acq": "" if acq is None else round(acq), "acq_per_bsf": "" if psf is None else round(psf, 1), "screen": screen, "owner": owner, "class": cls, "status": status})
     finder.sort(key=lambda x: (x["acq_per_bsf"] == "", x["acq_per_bsf"] if x["acq_per_bsf"] != "" else 0))
     with open(os.path.join(ROOT, "data", f"town_finder_{town}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(finder[0].keys())); w.writeheader(); w.writerows(finder)
     from collections import Counter
     c = Counter(x["screen"] for x in finder)
-    print(f"{town}: {len(finder)} priced briefs (HELD); owner filter set aside {set_aside}; condominium unit parcels set aside {condo}; acquisition MISSING {missing}; screen {dict(c)}; equalization {eq[1] if eq else 'MISSING'}")
+    print(f"{town}: {len(finder)} priced briefs ({status}); owner filter set aside {set_aside}; condominium unit parcels set aside {condo}; acquisition MISSING {missing}; screen {dict(c)}; equalization {eq[1] if eq else 'MISSING'}")
 for t in (sys.argv[1:] or ["white-plains", "mount-vernon"]): run(t)
