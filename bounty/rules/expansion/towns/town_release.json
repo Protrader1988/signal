@@ -1,15 +1,17 @@
 {
- "_note": "Release state for the Westchester town briefs and finder rows, as of 2026-12-13. ALL LIVE, released by Nikko after Muse's verification: White Plains and Mount Vernon town briefs and finder rows (first release Dec 13); MX-1 under the GEOMETRY-MEASURED width convention (mx1_release); the Dec 13 re-pricing on Nikko's conventions only (repricing); MVW re-built Dec 13 on the \u00a7267-19B code text and HELD for Muse's verification (mvw); everything else LIVE. Open items are flagged inside the briefs: MVW tower plate convention (13 tower-qualifying parcels priced on the apartment form), no actual prices in Mount Vernon (ceiling math printed), missing assessments.",
+ "_note": "Release state for the Westchester town briefs and finder rows, as of 2026-12-13 (second release). White Plains and Mount Vernon: ALL LIVE, released by Nikko after Muse's verification, including MX-1 (mx1_release), MVW on the \u00a7267-19B code text (mvw) and the recorded-sales / class-411 re-pricing (repricing). Nothing held in these two towns. New Rochelle, Peekskill, Port Chester and Yonkers (built Dec 13) are not in this file: their briefs are HELD for Muse until Nikko releases them. Open items printed inside the briefs: actual prices where no recorded sale exists (ceiling math), missing assessments, bedroom mix for parking counts.",
  "white-plains": {
   "released": true,
   "by": "Nikko",
   "date": "2026-12-13",
   "verified_by": "Muse",
   "repricing": {
-   "held": true,
-   "date": "2026-12-13",
+   "held": false,
+   "released": true,
    "by": "Nikko",
-   "note": "Second Dec 13 re-pricing: recorded sales from the ORPTS Sales Web county file (Westchester 2023-Current) and the existing-apartment-building (class 411) exclusion; HELD for Muse's verification. The towns' release stands."
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "basis": "Nikko's conventions only: verdicts only on recorded arm's-length whole-parcel sales (ORPTS Sales Web county file, Westchester 2023-Current; White Plains also Muse's Dec 10 pull), ceiling math (lawful BSF x $125) elsewhere; existing apartment buildings (class 411) excluded"
   }
  },
  "mount-vernon": {
@@ -17,13 +19,7 @@
   "by": "Nikko",
   "date": "2026-12-13",
   "verified_by": "Muse",
-  "held_districts": [
-   "MVW-H",
-   "MVW-H (NC)",
-   "MVW-C",
-   "MVW-T",
-   "MVW-T (NC)"
-  ],
+  "held_districts": [],
   "mx1_release": {
    "released": true,
    "by": "Nikko",
@@ -33,15 +29,22 @@
    "scope": "33 MX-1 briefs and finder rows"
   },
   "repricing": {
-   "held": true,
-   "date": "2026-12-13",
+   "held": false,
+   "released": true,
    "by": "Nikko",
-   "note": "Second Dec 13 re-pricing: recorded sales from the ORPTS Sales Web county file (Westchester 2023-Current) and the existing-apartment-building (class 411) exclusion; HELD for Muse's verification. The towns' release stands."
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "basis": "Nikko's conventions only: verdicts only on recorded arm's-length whole-parcel sales (ORPTS Sales Web county file, Westchester 2023-Current; White Plains also Muse's Dec 10 pull), ceiling math (lawful BSF x $125) elsewhere; existing apartment buildings (class 411) excluded"
   },
   "mvw": {
    "convention": "\u00a7267-19B building-type regulations read firsthand on eCode360 MO0742 (2026-12-13): permitted types by district (4); mixed-use (5)(a), tower on podium (5)(d), multifamily apartment (5)(f); most-units permitted form governs, floor-area and open-space caps both met",
-   "held": true,
-   "history": "Option 3 build released Dec 13 was superseded the same day: the code text differs from the compilation it was built on (MFA 6 stories not 7; mixed-use 5 stories not 6; MVW-H permits no multifamily apartment; MVW-T permits no tower; tower open space 130 SF/unit not 200). Re-priced on the code text and HELD for Muse's verification."
+   "held": false,
+   "history": "Option 3 build released Dec 13 was superseded the same day: the code text differs from the compilation it was built on (MFA 6 stories not 7; mixed-use 5 stories not 6; MVW-H permits no multifamily apartment; MVW-T permits no tower; tower open space 130 SF/unit not 200). Re-priced on the code text and HELD for Muse's verification.",
+   "released": true,
+   "by": "Nikko",
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "scope": "MVW briefs and finder rows on the \u00a7267-19B code text"
   }
  }
 }
