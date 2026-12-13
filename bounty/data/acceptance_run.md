@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T21:24:52Z · finished 2026-12-13T21:25:53Z · code 5a2fb3d9
+Started 2026-12-13T21:24:22Z · finished 2026-12-13T21:25:18Z · code 3d02b41
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -305,20 +305,20 @@ PASS  LD4 X01493821 (R5): filed FAR 1.86 vs cap 2: within cap; printed as claime
 PASS  LD5 no R5D row carries a QRS uplift (0 found)
 PASS  LD6 no assembly-flagged row is letter-ready; 13726 rows print 'assembly-flagged — zoning lot not assembled'
 == town_price_test.py
-PASS  TP1 Mount Vernon: 121 briefs, all in the firm set, each printing its district basis
+PASS  TP1 Mount Vernon: 122 briefs, all in the firm set, each printing its district basis
 PASS  TP2 basis labels as delivered (COUNTY DEPICTION flagged on base districts; ADOPTED LAW on TOD-1/DTOAD/MX-1), none upgraded
-PASS  TP3 Mount Vernon: parking in spaces only, no parking dollars (242 parking lines); no inclusionary; in-lieu window printed as a fact
+PASS  TP3 Mount Vernon: parking in spaces only, no parking dollars (244 parking lines); no inclusionary; in-lieu window printed as a fact
 PASS  TP4 MX-1 width convention: 65 parcels carry §267-19.A(10)(g) and a GEOMETRY-MEASURED width; 43 tiered and priced (2158 envelope units), 22 under 45 ft assembly-scale unpriced; 13 near a threshold, 5 irregular
 PASS  TP5 residuals as delivered: 6 unassigned edge parcels, DTOAD 40 of 41 (165.70-3123-11 not in the 2021 county data)
 PASS  TP6 RMF-SC overlay prints flagged wherever carried (10 briefs)
-PASS  TP7 pricing on Nikko's numbers only: verdicts only on actual recorded prices (38), ceiling math (lawful BSF x $125) on the rest (444); no equalization proxy; assessed value a labeled reference line only
+PASS  TP7 pricing on Nikko's numbers only: verdicts only on actual recorded prices (38), ceiling math (lawful BSF x $125) on the rest (445); no equalization proxy; assessed value a labeled reference line only
 PASS  TP7b hard cost $200-250/SF with the $200 floor and TDC $350-400/SF on every brief
 PASS  TP8 owner filter and condominium set-aside applied (WP 361 briefs)
-PASS  TP9 towns' release stands (440 non-MVW briefs LIVE); the Dec 13 re-pricing (recorded sales, class-411 exclusion) follows town_release.json: released LIVE, or marked HELD while held
+PASS  TP9 towns' release stands (441 non-MVW briefs LIVE); the Dec 13 re-pricing (recorded sales, class-411 exclusion) follows town_release.json: released LIVE, or marked HELD while held
 PASS  TP10 MX-1 release recorded and standing (32 briefs, 32 rows LIVE)
 PASS  TP11 MVW on the §267-19B code text: only permitted forms per district, both caps printed, tower 15 st / 85% / 130 SF open space (11 tower-governed), MFA 6 st, mixed-use 5 st; 42 briefs released LIVE
 == town_build_test.py
-PASS  TB1 every brief sits in a district the town's verified ledger reads and cites (new-rochelle 576, peekskill 12, port-chester 1, yonkers 2857)
+PASS  TB1 every brief sits in a district the town's verified ledger reads and cites (new-rochelle 576, peekskill 18, port-chester 1, yonkers 2857)
 PASS  TB2 every envelope line is section-cited to the town's own code
 PASS  TB3 Nikko's pricing only: verdicts only on recorded arm's-length sales (230), ceiling math elsewhere; no equalization; cost conventions printed
 PASS  TB7 existing apartment buildings (class 411) excluded from every town universe (Nikko, Dec 13); excluded count per town: white-plains 169, mount-vernon 79, new-rochelle 915, peekskill 18, port-chester 1, yonkers 1949
@@ -330,13 +330,14 @@ PASS  YB1 every YIMBY item carries a verification state (32 items)
 PASS  YB2 every VERIFIED item shows its DOB NOW / ZAP evidence (11 verified)
 PASS  YB3 leads stay leads: no YIMBY item appears in a brief or finder file (0 found)
 == ui_test.py
-PASS  UI1 every finder row is reachable from search by its print key (3928 town rows + 103 Bronx briefs; print keys unique across towns)
+PASS  UI1 every finder row is reachable from search by its print key (3935 town rows + 103 Bronx briefs; print keys unique across towns)
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
 PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
 PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
 PASS  UI5 owner / developer index: 189,172 names, 317,368 records from 10 sources; the best-known names return records: LUMAJ 211, TINAJ 44, RROKU 11, WESTORCHARD 256
 PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 170 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 == legit_audit.py
+PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 122, New Rochelle 576, Yonkers 2857, Peekskill 18, Port Chester 1)
 PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 34 names, 211 records (DOB filing (Bronx) 187; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 20 names, 44 records (DOB filing (Bronx) 30; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 11 records (Owner of record (MapPLUTO, Bronx) 5; DOB filing (Bronx) 3; Owner of record (NYS 2025 roll, Yonkers) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 256 records (DOB filing (Bronx) 256); 6 of 6 sampled records re-found in source
 PASS  LA3 prices: all 268 town acquisitions trace to a recorded arm's-length whole-parcel sale row (same price and date) and their $/BSF recomputes
 FAIL  LA4 Bronx price bases behind verdicts: {'letter': 51, 'off-market': 19, 'ask': 31, 'broker-confirmed': 2}; verdicts resting on no actual price: 19 (off-market ceiling)
@@ -344,13 +345,8 @@ PASS  LA5 gates: 1 READ labels each point at a logged session in live_map_reads.
 PASS  LA6 towns: every lot sits in a district its town's own code ledger reads and cites
 PASS  LB sample traced end to end: 61 lots (White Plains 12, Mount Vernon 12, New Rochelle 12, Yonkers 12, Peekskill 12, Port Chester 1); UI = brief = finder row; lot area and district re-read from the source layer; units and BSF recomputed independently on 61 (the rest have no independent recompute: Peekskill R-5, whose land-per-unit is net of unmeasured rock and slope deductions)
 FAIL  LC every LIVE / HELD / READ / VERIFIED label points at its record (release record, read log, commit or verification file, DOB / ZAP evidence)
-PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
-PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 103 (now read from MapPLUTO per BBL, summed or joined for assemblies)
-PASS  LM-3 lots with no address or owner: 6 flagged 'searchable by print key only' with the reason (Mount Vernon); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 280 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
-PASS  LM-5 Decide says plainly: "Bronx: 0 of 56 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
 ```
 
 ## Aggregate
 
-TOTAL: 292 PASS / 2 FAIL (counted from the lines above; code 5a2fb3d9, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 288 PASS / 2 FAIL (counted from the lines above; code 3d02b41, clean committed tree for engine, envelope and rules at run start)
