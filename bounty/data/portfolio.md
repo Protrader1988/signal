@@ -628,7 +628,7 @@ No seller price exists for these lots. Each brief computes our offer: the ceilin
 - Jan 8, 2027: AHP member agreement
 - Jan 20, 2027: Buildings of Excellence R7
 - Feb 8, 2027: AHP round opens
-- Dec 15, 2026: HDC 2026 Series K/L/M delivers; the 4% route swaps to its final official-statement terms
+- Dec 13, 2026: HDC 2026 Series K/L/M swap EXECUTED early (Nikko); K/L/M loan terms not yet in hand, so the 4% route prices on the 2026 Series G/H terms (June 11, 2026) and says so on every route; replaced when the K/L/M OS loan chart is read
 - MISSING: HCR 2027 9% round dates (not published)
 
 ## Partner lanes (signed off by Nikko 2026-12-06)
