@@ -65,12 +65,15 @@ jobs:
         run: |
           node bounty/engine/finder.mjs
           python bounty/envelope/finder_test.py | tee bounty/data/finder_test.log
+      - name: Python dependencies for the town suites (shapely for the MX-1 width cross-check)
+        run: pip install -q shapely
       - name: Decision briefs (Job 8) - tests first; briefs carry a NOT DECISION-GRADE banner while any test fails
         continue-on-error: true
         shell: bash
         run: |
           node bounty/envelope/brief_test.mjs | tee bounty/data/briefs_test.log || true
           bash bounty/engine/full_run.sh
+          cp bounty/data/acceptance_run.md /tmp/acceptance_run.md   # this run's file, kept whole for the commit step
           node bounty/envelope/job9_test.mjs | tee bounty/data/job9_test.log || true
           node bounty/envelope/job10_test.mjs | tee bounty/data/job10_test.log || true
           node bounty/engine/diligence.mjs | tee bounty/data/diligence_run.log
@@ -87,7 +90,14 @@ jobs:
           git stash -u -q 2>/dev/null || true      # any other file a test rewrote is not ours to push
           ok=0
           for i in 1 2 3; do
-            if git pull --rebase -X theirs origin main && git push; then ok=1; break; fi   # generated output: this run's fresh files win
+            if git pull --rebase -X theirs origin main; then
+              # acceptance_run.md is one run's record: never a line-merge of two runs. Restore this run's whole file before pushing.
+              if [ -f /tmp/acceptance_run.md ] && ! cmp -s /tmp/acceptance_run.md bounty/data/acceptance_run.md; then
+                cp /tmp/acceptance_run.md bounty/data/acceptance_run.md; git add bounty/data/acceptance_run.md; git commit -q --amend --no-edit
+              fi
+              python bounty/engine/acceptance_reconcile.py bounty/data/acceptance_run.md || exit 1
+              if git push; then ok=1; break; fi
+            fi
             git rebase --abort 2>/dev/null || true
             sleep 5
           done

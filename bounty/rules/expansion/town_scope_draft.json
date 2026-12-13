@@ -144,8 +144,8 @@
     {
      "town": "Mount Vernon",
      "order": 6,
-     "pack": null,
-     "zoning": "PACK 4 of 5: code, district rules, programs and flood route MET on Muse's verification (2026-12-12); (c) parcel-district source BLOCKED by a City GIS outage (FETCH PROBLEM below); no briefs or finder rows until (c) passes and Muse verifies"
+     "pack": "bounty/rules/expansion/towns/mount-vernon_pack.json",
+     "zoning": "PACK 5 of 5, BUILT AND RELEASED: parcel-district layer from Muse's geography build (bounty/inbox/mount-vernon-geography-2026-12-13, commit 10ad73c; base districts COUNTY DEPICTION, TOD-1/DTOAD/MX-1 from the adopted law's parcel tables); briefs and finder rows built (bounty/engine/mv_envelope.py, town_price.py) and released LIVE by Nikko on 2026-12-13 after Muse's verification (bounty/rules/expansion/towns/town_release.json). MX-1 priced under the GEOMETRY-MEASURED width convention (Dec 13) and HELD for Muse's verification. MVW unpriced until a massing convention is set."
     },
     {
      "town": "Rye",

@@ -1,7 +1,7 @@
 {
  "id": "mount-vernon",
  "name": "City of Mount Vernon, NY",
- "status": "PACK 4 of 5: code, district rules, programs and flood route MET on Muse's verification (2026-12-12); (c) parcel-district source BLOCKED by a City GIS outage (FETCH PROBLEM below); no briefs or finder rows until (c) passes and Muse verifies",
+ "status": "PACK 5 of 5, BUILT AND RELEASED: parcel-district layer from Muse's geography build (bounty/inbox/mount-vernon-geography-2026-12-13, commit 10ad73c; base districts COUNTY DEPICTION, TOD-1/DTOAD/MX-1 from the adopted law's parcel tables); briefs and finder rows built (bounty/engine/mv_envelope.py, town_price.py) and released LIVE by Nikko on 2026-12-13 after Muse's verification (bounty/rules/expansion/towns/town_release.json). MX-1 priced under the GEOMETRY-MEASURED width convention (Dec 13) and HELD for Muse's verification. MVW unpriced until a massing convention is set.",
  "code_source": "City Code Chapter 267 Zoning, eCode360 MO0742, amended in its entirety 3-14-2018; code read through 2-25-2026 (Muse supplement 2026-12-12); post-codification instrument: Zoning Amendment 2026-05-27 (temporary 50% in-lieu parking fee reduction)",
  "firm_set": {
   "RMF-10": "1,200 SF/DU, 10,000 SF min lot (Att. 1); multifamily permitted",
@@ -15,8 +15,10 @@
  "inclusionary": "No citywide inclusionary requirement (Muse verification 2026-12-12). Program-specific conditions only (e.g. RMF-SC bonus with >=10% affordable)",
  "parking": "Prints as spaces required only; NO parking dollar figure ever prints for Mount Vernon. Citywide multifamily 2 spaces/DU (Att. 3); TOD-1 and DTOAD schedules above. Fact printed, never priced: the in-lieu fee 50% reduction window for approvals Nov 1, 2025 to Jan 31, 2027 (Zoning Amendment 2026-05-27; \u00a7267-40E(2) mechanism)",
  "parcel_source": {
-  "planned": "City of Mount Vernon ArcGIS Server: Planning_ZoningDistricts2025 (137 district polygons, district identity only) joined to Westchester County parcels; config bounty/rules/expansion/towns/mount-vernon_snapshot.json",
-  "fetch_problem": "2026-12-13: every service on https://gis.cmvny.com/server/rest/services returns HTTP 500 'ArcGIS Web Adaptor: This web adaptor is not configured with an ArcGIS Enterprise component' (checked from GitHub Actions twice and from the built-in browser on Nikko's connection). Server-side outage at the City. URL for Muse: https://gis.cmvny.com/server/rest/services/Planning_ZoningDistricts2025/FeatureServer . Not a substitute: the county wczone_2018 compilation lacks TOD-1 and DTOAD and is not the City's layer. The saved attribute dump has no geometry. Retry when the City restores the server"
+  "used": "Muse's mv_parcel_zoning.csv / .geojson (11,166 parcels; district_final + district_basis), commit 10ad73c; geometry Westchester County taxparcels2021",
+  "basis_labels": "COUNTY DEPICTION (wczone_2018, MV updated Apr 2021) on base districts; ADOPTED LAW on TOD-1 (Ord. TMP-1204 \u00a7267-27.2A, 16 of 16), DTOAD (\u00a7267-27.3, 40 of 41), MX-1 (\u00a7267-19.A(2), 65 of 65); PAP by code",
+  "residuals": "DTOAD 165.70-3123-11 not in the 2021 county data; RMF-SC overlay not parcel-accurate (flagged); 6 edge parcels unassigned; City base-district swap-in is a re-run of build_mv.py when the City GIS server returns",
+  "history": "2026-12-13: City GIS server (gis.cmvny.com) returned HTTP 500 from every service; superseded the same day by Muse's geography layer"
  },
  "sources": [
   "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/MOUNT_VERNON_FETCH_MEMO.md",
@@ -26,10 +28,11 @@
  ],
  "acceptance": {
   "a_code_source": "MET (through 2-25-2026)",
-  "b_district_rules": "MET: 24 of 24 districts accounted for (Muse verification + supplement)",
-  "c_parcel_district_source": "BLOCKED: City GIS outage (fetch problem named)",
-  "d_program_layer": "MET (Westchester layer)",
-  "e_flood_parcel": "MET (FEMA NFHL point query route, as for the other Westchester packs)",
-  "count": "4 of 5"
+  "b_district_rules": "MET: 24 of 24 districts accounted for",
+  "c_parcel_district_source": "MET: Muse's geography layer, commit 10ad73c (basis labels as delivered)",
+  "d_program_layer": "MET",
+  "e_flood_parcel": "MET",
+  "count": "5 of 5",
+  "build_acceptance": "TP1-TP10 (bounty/envelope/town_price_test.py)"
  }
 }
