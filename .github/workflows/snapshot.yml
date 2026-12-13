@@ -49,7 +49,7 @@ jobs:
           git add bounty/snapshot site/bx
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -q -m "bounty: Bronx snapshot $(date -u +%F) [skip ci]"
-            ok=0; for i in 1 2 3; do if git pull -q --rebase origin main && git push -q; then ok=1; break; fi; git rebase --abort 2>/dev/null; sleep 5; done
+            ok=0; for i in 1 2 3; do if git pull -q --rebase -X theirs origin main && git push -q; then ok=1; break; fi; git rebase --abort 2>/dev/null; sleep 5; done
             [ "$ok" = 1 ] || exit 1
             git fetch -q origin main
             for f in $(git diff --name-only HEAD~1 HEAD -- bounty/snapshot/bx); do
