@@ -21,8 +21,8 @@ export function makeZola(SNAP, S, M) {
   const eSat = (b) => {
     const ids = [...(docsBy.get(String(b)) || [])].map((i) => master.get(i)).filter(Boolean);
     const hit = ids.filter((m) => eTypes.has(m.doc_type));
+    if (!eTypes.size) return `E-designation satisfaction: NO SATISFACTION RECORDED: ACRIS carries no E-designation / environmental satisfaction document type in its control-code table (7isb-wh4c), so no such document can be recorded against BBL ${b}${docsBy.has(String(b)) ? ` (its ${ids.length} recorded documents checked)` : ""}; ACRIS copy ${acrisAsOf}. OER Notices of Satisfaction are issued by the Mayor's Office of Environmental Remediation, not recorded in ACRIS`;
     if (!docsBy.has(String(b))) return `E-designation satisfaction: NOT SEARCHED: BBL ${b} is outside the ACRIS copy (board BBLs only); copy ${acrisAsOf}`;
-    if (!eTypes.size) return `E-designation satisfaction: NO SATISFACTION RECORDED: ACRIS carries no E-designation / environmental satisfaction document type in its control-code table (7isb-wh4c), and none of the ${ids.length} documents recorded against BBL ${b} is one; ACRIS copy ${acrisAsOf}. OER Notices of Satisfaction are issued by the Mayor's Office of Environmental Remediation, not recorded in ACRIS`;
     return hit.length ? `E-designation satisfaction: SATISFIED: ${hit.map((m) => `${m.doc_type} ${m.document_id} recorded ${String(m.recorded_datetime).slice(0, 10)}`).join("; ")} (ACRIS copy ${acrisAsOf})` : `E-designation satisfaction: NO SATISFACTION RECORDED in ACRIS against BBL ${b} (${ids.length} documents searched for types ${[...eTypes.keys()].join(", ")}; copy ${acrisAsOf})`;
   };
   const zapBy = new Map(); for (const r of ZB) { const b = String(r.bbl); if (!zapBy.has(b)) zapBy.set(b, new Set()); zapBy.get(b).add(r.project_id); }
