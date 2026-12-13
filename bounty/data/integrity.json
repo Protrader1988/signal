@@ -1,14 +1,14 @@
 {
- "generated_utc": "2026-12-13T23:30:42Z",
+ "generated_utc": "2026-12-13T23:33:58Z",
  "verdict": "CONFLICTS",
- "count": 62,
+ "count": 63,
  "acris_good_through": "2026-10-31",
  "by_check": {
   "schema": 45,
   "duplicate": 2,
   "status": 1,
   "sale-price": 9,
-  "church": 2,
+  "church": 3,
   "board": 3
  },
  "conflicts": [
@@ -531,6 +531,15 @@
    "row": 77,
    "bbl": "2026400024",
    "address": "690 & 698 E 166th St",
+   "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD",
+   "fix": "hold out of targets unless buildability AND availability are verified in church_cleared.csv"
+  },
+  {
+   "check": "church",
+   "file": "underwriting.csv",
+   "row": 57,
+   "bbl": "2026400024",
+   "address": "690-698 E 166th St",
    "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD",
    "fix": "hold out of targets unless buildability AND availability are verified in church_cleared.csv"
   },
