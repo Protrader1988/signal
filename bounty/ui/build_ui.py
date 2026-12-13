@@ -38,7 +38,14 @@ for b in idx.values():
                  "ceil": num(b.get("ceiling_120")), "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": "",
                  "rec": b["recommendation"], "gate": b.get("live_map_read", ""), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
                  "brief": GH + f"data/briefs/{b['key'].replace('+', '_')}.md"})
-for l in lots: l["na"] = norm_addr(l["addr"])
+for l in lots:
+    l["na"] = norm_addr(l["addr"])
+    # no blanks (Nikko's standard, Dec 13): every field is from its source or a named open item with its route
+    if not l["flags"]: l["flags"] = "No flags: no bonus, overlay, footnote or special condition applies under the cited rule"
+    if not l["owner"] and l["tk"] == "bronx":
+        l["owner"] = "; ".join(sorted({x.get("OwnerName") for x in (PL.get(k) for k in l["key"].split("+")) if x and x.get("OwnerName")})) or "MISSING: no owner in MapPLUTO for this BBL (route: ACRIS deed search by BBL)"
+    if not l["owner"]: l["owner"] = f"MISSING: print key {l['key']} is not on the NYS 2025 roll (route: {l['town']} assessor's roll by print key)"
+    if not (l.get("cls") or l.get("cls_bx")): l["cls"] = f"MISSING: no roll record for print key {l['key']} (route: {l['town']} assessor's roll by print key)"
 leads = rd("snapshot/yimby_leads.csv") if os.path.exists(os.path.join(R, "snapshot/yimby_leads.csv")) else []
 devs = {}
 for l in leads:

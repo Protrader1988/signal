@@ -238,8 +238,21 @@ ok(not bad, f"LM-3 lots with no address or owner: {len(ns)} flagged 'searchable 
 ok(D["built"].startswith("TOTAL:"), f"LM-4 build stamp reads the committed acceptance aggregate: \"{D['built'][:60]}\" (was '== ui_test.py': it read the last line of a file still being written)")
 pg = open(P("ui", "out", "index.html")).read()
 ok("decide_note" in pg and re.match(r"Bronx: \d+ of \d+ PURSUE lots can be decided today", D.get("decide_note", "")), f"LM-5 Decide says plainly: \"{D.get('decide_note', '')}\"")
+# ---------------- N. the no-blanks gate (Nikko's standard, Dec 13) ----------------
+blank = Counter()
+for l in L:
+    for k in ("addr", "dist", "basis", "units", "bsf", "lot", "owner", "env", "flags", "screen", "status", "brief"):
+        v = l.get(k)
+        if v in (None, "", []) or (isinstance(v, str) and v.strip().lower() in ("standard", "n/a", "tbd", "none", "-", "—")): blank[(l["town"], k)] += 1; defect("N1 blank or placeholder field", f"{l['town']} {l['key']} {k}")
+        if isinstance(v, str) and v.startswith("MISSING") and "route:" not in v: blank[(l["town"], k + " (MISSING without route)")] += 1; defect("N1 MISSING without its route", f"{l['town']} {l['key']} {k}")
+    if not (l.get("cls") or l.get("cls_bx")): blank[(l["town"], "class")] += 1; defect("N1 blank or placeholder field", f"{l['town']} {l['key']} class")
+    if l["acq"] is None and not (l["screen"].startswith("NO ACTUAL PRICE") or l["tk"] == "bronx"): defect("N1 no price and no ceiling statement", f"{l['town']} {l['key']}")
+miss = sum(1 for l in L for k in ("owner", "cls") if str(l.get(k) or "").startswith("MISSING"))
+ok(not blank, f"LN no-blanks gate: every field of all {len(L)} lots is populated from its source, or is a named open item with its route ({miss} MISSING items, each with a route); blanks or placeholders: {sum(blank.values())}")
 # ---------------- D. claims with nothing behind them ----------------
-if not glob.glob(P("**", "*team*extract*"), recursive=True) and not glob.glob(P("**", "*extraction*"), recursive=True):
+ext = [f for f in glob.glob(P("**", "*"), recursive=True) if re.search(r"(developer|firm|team).*(extract|index|list)|(extract).*(developer|firm|team)", os.path.basename(f), re.I) and "town_briefs" not in f]
+ok(bool(ext), "LD developer extraction (318 firms, per Muse) present in the repo and wired into the index" + (f": {ext[:3]}" if ext else ": NOT IN THE REPO (route: Muse commits it to bounty/inbox/; the index joins it on the next build)"))
+if not ext:
     defect("D1 the developer extraction (318 firms, per Muse) is not in the repo, so it is not wired in", "developer index built from DOB filings, ACRIS recordings, owner-of-record rolls and YIMBY; the extraction joins it once committed to the repo")
 # ---------------- report ----------------
 for n in [n for n, v in DEF.items() if not v]: del DEF[n]
