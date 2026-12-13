@@ -40,8 +40,8 @@ def env(d, lot, pk):
         return math.floor(7.5 * lot / DIV), 7.5 * lot, "§267-27.3C: FAR 7.5 (Medium-High Mixed Use / Multi-Family Apartments; the four High-Density parcels' FAR 8.0 not assigned per parcel)", "+3-story Council bonus discretionary, not priced" + ("; Multi-Family Apartments type needs 7,500 SF" if lot < 7500 else "")
     if d == "MX-1":
         f = front.get(pk)
-        try: f = float(f)
-        except (TypeError, ValueError): return None, None, "MX-1 tier needs lot frontage: MISSING (NYS roll front not in hand)", "§267-19.A(10)(g): no less than 50% of residential units market rate"
+        try: f = float(f); assert f > 0
+        except (TypeError, ValueError, AssertionError): return None, None, "MX-1 tier needs lot frontage: MISSING (the 2025 NYS roll carries front = 0 for Mt Vernon parcels)", "§267-19.A(10)(g): no less than 50% of residential units market rate"
         if f >= 90: st, cov, t = 6, 0.90, "Tier 1"
         elif f >= 65: st, cov, t = 5, 0.90, "Tier 2"
         elif f >= 45: st, cov, t = 3, 1.00, "Tier 3"
