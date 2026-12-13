@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-13T22:25:23Z",
+ "generated_utc": "2026-12-13T22:27:27Z",
  "verdict": "CONFLICTS",
- "count": 66,
+ "count": 62,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 49,
+  "schema": 45,
   "duplicate": 2,
   "status": 1,
   "sale-price": 9,
@@ -415,42 +415,6 @@
    "bbl": "",
    "address": "1454 Needham Avenue",
    "detail": "line 234 has 13 fields, header has 14",
-   "fix": "quote any value containing a comma"
-  },
-  {
-   "check": "schema",
-   "file": "underwriting.csv",
-   "row": 25,
-   "bbl": "",
-   "address": "127 Downing St",
-   "detail": "line 25 has 24 fields, header has 25",
-   "fix": "quote any value containing a comma"
-  },
-  {
-   "check": "schema",
-   "file": "underwriting.csv",
-   "row": 29,
-   "bbl": "",
-   "address": "21 STREET",
-   "detail": "line 29 has 24 fields, header has 25",
-   "fix": "quote any value containing a comma"
-  },
-  {
-   "check": "schema",
-   "file": "underwriting.csv",
-   "row": 30,
-   "bbl": "",
-   "address": "GERARD AVENUE",
-   "detail": "line 30 has 24 fields, header has 25",
-   "fix": "quote any value containing a comma"
-  },
-  {
-   "check": "schema",
-   "file": "underwriting.csv",
-   "row": 31,
-   "bbl": "",
-   "address": "250 EAST 138 STREET",
-   "detail": "line 31 has 24 fields, header has 25",
    "fix": "quote any value containing a comma"
   },
   {
