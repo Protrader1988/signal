@@ -443,6 +443,33 @@ def ds_gtz(m):
           publisher_release=f"updated {md['rows_updated']}", rows=len(items), **e)
     print(f"gtz: {len(items)} polygons")
 
+def ds_nys_roll(m):
+    """NYS Tax & Finance assessment rolls (data.ny.gov 7vem-aaz7) for the Westchester expansion towns, plus ORPTS equalization rates
+    (data.ny.gov e6pv-77bh). Acquisition basis for town briefs: assessed total / final equalization rate (PUBLISHED TERMS, derived)."""
+    import csv as _c, gzip as _g
+    NY = "https://data.ny.gov"
+    here = os.path.dirname(os.path.abspath(__file__))
+    for town, muni in (("white-plains", "White Plains"), ("mount-vernon", "Mount Vernon")):
+        yr = get(f"{NY}/resource/7vem-aaz7.json", {"$select": "max(roll_year) as y", "$where": f"county_name='Westchester' and municipality_name='{muni}'"})[0]["y"]
+        rows, off = [], 0
+        while True:
+            b = get(f"{NY}/resource/7vem-aaz7.json", {"$where": f"county_name='Westchester' and municipality_name='{muni}' and roll_year='{yr}'", "$limit": 50000, "$offset": off, "$order": ":id"})
+            rows += b; off += 50000
+            if len(b) < 50000: break
+        fl = sorted({k for r in rows for k in r})
+        os.makedirs(os.path.join(here, town), exist_ok=True)
+        with _g.open(os.path.join(here, town, "roll.csv.gz"), "wt", newline="") as fh:
+            w = _c.DictWriter(fh, fl); w.writeheader(); w.writerows(rows)
+        entry(m, f"nys_roll_{town}", dataset="Property Assessment Data from Local Assessment Rolls", publisher="NYS Department of Taxation and Finance",
+              source=f"{NY}/resource/7vem-aaz7 (municipality {muni}, roll year {yr})", publisher_release=f"roll year {yr}", rows=len(rows))
+        print(f"nys_roll {town}: roll {yr}, {len(rows)} parcels")
+    eq = get(f"{NY}/resource/e6pv-77bh.json", {"$where": "county_name='Westchester'", "$limit": 50000})
+    fl = sorted({k for r in eq for k in r})
+    with open(os.path.join(here, "westchester_equalization.csv"), "w", newline="") as fh:
+        w = _c.DictWriter(fh, fl); w.writeheader(); w.writerows(eq)
+    entry(m, "westchester_equalization", dataset="Equalization Rates", publisher="NYS ORPTS", source=f"{NY}/resource/e6pv-77bh", rows=len(eq))
+    print(f"equalization: {len(eq)} Westchester rows; columns {fl}")
+
 def ds_zola(m):
     import importlib.util, sys
     spec = importlib.util.spec_from_file_location("zola_layers", os.path.join(os.path.dirname(os.path.abspath(__file__)), "zola_layers.py"))
@@ -617,7 +644,7 @@ def ds_context(m):
 
 
 DATASETS = {"pluto": ds_pluto, "ztld": ds_ztld, "dcp_layers": ds_dcp_layers, "fema": ds_fema, "dof": ds_dof, "dob": ds_dob,
-            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "hud_qct_dda": ds_hud_qct_dda, "gtz": ds_gtz, "context": ds_context, "zola": ds_zola}
+            "acris": ds_acris, "dec_remediation": ds_dec_remediation, "dec_spills": ds_dec_spills, "hud_qct_dda": ds_hud_qct_dda, "gtz": ds_gtz, "context": ds_context, "zola": ds_zola, "nys_roll": ds_nys_roll}
 
 def pluto_release_changed(m):
     try:
@@ -632,7 +659,7 @@ def main(argv):
     forced = [a for a in argv if a in DATASETS]
     if forced: todo = forced
     else:
-        todo = [k for k in DATASETS if k != "context" and k != "pluto" and due(m, k)]
+        todo = [k for k in DATASETS if k not in ("context", "pluto", "nys_roll") and due(m, k)]
         changed, v = pluto_release_changed(m)
         print(f"MapPLUTO live version {v}; snapshot {m['datasets'].get('pluto', {}).get('publisher_release')}")
         if changed or due(m, "pluto"): todo.insert(0, "pluto")
