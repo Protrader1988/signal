@@ -157,8 +157,12 @@ def run(B, m):
     ctxp = {r["bbl"]: r for r in B.read_csv_gz("lot_context.csv.gz")}
     out = []
     log(f"join start: {len(pluto)} lots")
+    import cProfile, pstats, io as _io
+    _pr = cProfile.Profile(); _pr.enable()
     for n, r in enumerate(pluto):
         if n % 10000 == 0: log(f"join {n}")
+        if n == 300:
+            _pr.disable(); _b = _io.StringIO(); pstats.Stats(_pr, stream=_b).sort_stats("cumulative").print_stats(18); print(_b.getvalue()[:4000], flush=True)
         b = r["BBL"]; rings = geom.get(b) or []
         row = {"bbl": b, "layers": "", "mih_detail": "", "ihda_detail": "", "fresh_detail": "", "coastal": "", "scrd": "", "ldgma": "", "wap": "", "appj": "",
                "transit_zone": "", "appendix_i": "", "gtz": (ctxp.get(b) or {}).get("gtz", ""), "edes_geo": "", "edes_detail": "", "zfa": "ZFA not evaluated: no published dataset"}
