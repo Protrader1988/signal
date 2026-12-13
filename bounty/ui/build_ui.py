@@ -27,6 +27,11 @@ for t, name in TOWNS.items():
                      "env": e.get("envelope_basis") or e.get("basis") or "", "flags": e.get("flags", ""), "brief": GH + f"data/town_briefs/{t}/{r['printkey'].replace('/', '_')}.md"})
 idx = json.load(open(os.path.join(R, "data/briefs/index.json")))
 PL = {str(x["BBL"]).split(".")[0]: x for x in csv.DictReader(gzip.open(os.path.join(R, "snapshot", "bx", "pluto.csv.gz"), "rt"))}
+LIVE_READS = json.load(open(os.path.join(R, "rules", "live_map_reads.json")))["reads"]
+def GATE_NA(b):
+    keys = b["key"].split("+")
+    if all(k in LIVE_READS for k in keys): return "READ (logged session; not decision-stage)"
+    return f"NOT REQUIRED YET: {b['recommendation']} is not a decision-stage verdict (the gate applies to PURSUE and HOLD); not read"
 for b in idx.values():
     if not b.get("recommendation"): continue
     pl = [PL.get(x) for x in b["key"].split("+")]
@@ -34,9 +39,9 @@ for b in idx.values():
     lot = sum(int(float(x.get("LotArea") or 0)) for x in pl if x) or None
     cls = "; ".join(sorted({x.get("BldgClass") for x in pl if x and x.get("BldgClass")}))
     lots.append({"id": f"bronx:{b['key']}", "town": "Bronx", "tk": "bronx", "key": b["key"], "addr": (b.get("address") or "").strip(), "dist": dist, "basis": f"MapPLUTO ({b.get('snapshot', '')}); envelope tier {b.get('tier_basis', '')}",
-                 "units": int(num(b.get("units_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "cls_bx": cls, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
-                 "ceil": num(b.get("max_land_125")) or (num(b.get("ceiling_120")) or 0) * 125 / 120, "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": "", "offer": b.get("offer_reference", ""),
-                 "rec": b["recommendation"], "gate": b.get("live_map_read", ""), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
+                 "units": int(num(b.get("units_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
+                 "ceil": num(b.get("max_land_125")) or (num(b.get("ceiling_120")) or 0) * 125 / 120, "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": cls or "MISSING: no building class in MapPLUTO for this BBL (route: DOF property record)", "offer": b.get("offer_reference", ""),
+                 "rec": b["recommendation"], "gate": b.get("live_map_read") or GATE_NA(b), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
                  "brief": GH + f"data/briefs/{b['key'].replace('+', '_')}.md"})
 for l in lots:
     l["na"] = norm_addr(l["addr"])
@@ -45,7 +50,7 @@ for l in lots:
     if not l["owner"] and l["tk"] == "bronx":
         l["owner"] = "; ".join(sorted({x.get("OwnerName") for x in (PL.get(k) for k in l["key"].split("+")) if x and x.get("OwnerName")})) or "MISSING: no owner in MapPLUTO for this BBL (route: ACRIS deed search by BBL)"
     if not l["owner"]: l["owner"] = f"MISSING: print key {l['key']} is not on the NYS 2025 roll (route: {l['town']} assessor's roll by print key)"
-    if not (l.get("cls") or l.get("cls_bx")): l["cls"] = f"MISSING: no roll record for print key {l['key']} (route: {l['town']} assessor's roll by print key)"
+    if not l.get("cls"): l["cls"] = f"MISSING: no roll record for print key {l['key']} (route: {l['town']} assessor's roll by print key)"
 leads = rd("snapshot/yimby_leads.csv") if os.path.exists(os.path.join(R, "snapshot/yimby_leads.csv")) else []
 devs = {}
 for l in leads:
@@ -118,6 +123,18 @@ for t, name in TOWNS.items():
         if not ow: continue
         k = r["print_key_code"].strip(); addr = f"{(r.get('parcel_address_number') or '').strip()} {(r.get('parcel_address_street') or '').strip()} {(r.get('parcel_address_suff') or '').strip()}".strip()
         add(ow, f"Owner of record (NYS {r.get('roll_year')} roll, {name})", k, addr, "", f"class {r.get('property_class')} {r.get('property_class_description') or ''}".strip(), f"#lot-{lotix[(t, k)]}" if (t, k) in lotix else "")
+EXT = os.path.join(R, "inbox", "sub-extraction-2026-12-12")
+PLACEHOLDER = {"", "N/A", "NA", "NOT APPLICABLE", "PR", "NONE"}   # DOB placeholder owner values (extraction README, method 3): not names
+if os.path.isdir(EXT):
+    for r in csv.DictReader(open(os.path.join(EXT, "projects.csv"))):
+        if (r.get("owner_entity") or "").strip().upper() not in PLACEHOLDER:
+            add(r["owner_entity"], "Sub / team extraction (Muse, DOB records, Dec 12): owner / developer", r.get("job_number", ""), r.get("address", ""), "",
+                f"job {r.get('job_number')} · {r.get('job_status_if_known') or 'status n/a'} · units {r.get('units_if_known') or 'n/a'} · {r.get('tag') or ''}".strip(" ·"))
+    for r in csv.DictReader(open(os.path.join(EXT, "team.csv"))):
+        nm = (r.get("firm_or_person_name") or "").strip()
+        if nm and nm.upper() not in PLACEHOLDER:
+            add(nm, f"Sub / team extraction (Muse, DOB records, Dec 12): {r.get('role')}", r.get("job_number", ""), r.get("address", ""), "",
+                f"{r.get('role')} on job {r.get('job_number')}" + (f" · license {r.get('license_type')} {r.get('license_number')}" if r.get("license_number") else "") + (f" · filed cost ${float(r['estimated_job_cost']):,.0f}" if (r.get("estimated_job_cost") or "").replace(".", "").isdigit() else "") + f" · {r.get('source_dataset')}")
 for l in leads:
     for role, k in (("developer", "developer_reported"), ("architect", "architect_reported")):
         if (l.get(k) or "").strip(): add(l[k], f"New York YIMBY lead ({role}, as reported)", l.get("bbl") or "", l["address"] or l["title"][:70], l["date"], f"{l['verification']} · units {l['units_reported'] or l['units_dob'] or 'n/a'}", l["link"])

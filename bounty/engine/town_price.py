@@ -48,6 +48,21 @@ TOWN_LINES = {
  "port-chester": ["Inclusionary: §345-405U: 10+ units set aside at least 10% as Affordable AFFH units; rental at or below 60% Westchester AMI; a rule, not priced here"],
 }
 SWIS_TOWN = {"551700": "white-plains", "550800": "mount-vernon", "551000": "new-rochelle", "551200": "peekskill", "554801": "port-chester", "551800": "yonkers"}
+sys.path.insert(0, os.path.join(ROOT, "ui"))
+from names_addr import norm_addr
+def asks(town, env):
+    """Listing asks from the platform's own listings file (bounty/inbox/listings.csv), matched to a parcel by normalized address in the town."""
+    name = {"white-plains": "White Plains", "mount-vernon": "Mount Vernon", "new-rochelle": "New Rochelle", "peekskill": "Peekskill", "port-chester": "Port Chester", "yonkers": "Yonkers"}[town]
+    ix = {}
+    for e in env: ix.setdefault(norm_addr(e.get("address", "")), e["printkey"])
+    out = {}
+    for l in csv.DictReader(open(os.path.join(ROOT, "inbox", "listings.csv"))):
+        if (l.get("town") or "").strip().lower() != name.lower(): continue
+        try: pr = float(l.get("price") or 0)
+        except ValueError: continue
+        k = ix.get(norm_addr(l.get("address", "")))
+        if pr > 0 and k and (k not in out or l["date"] > out[k][1]): out[k] = (pr, l["date"], f"listing ask ({l.get('source') or 'listings.csv'})")
+    return out
 def actual_prices(town):
     """Recorded arm's-length sales by print key (latest per parcel).
     1) NYS ORPTS Sales Web county file, Westchester County 2023-Current (pulled 2026-12-13 with Nikko's approval):
@@ -86,6 +101,7 @@ def run(town):
     global ROLLKEYS
     ROLLKEYS = list(roll)
     SALES = actual_prices(town)
+    ASKS = asks(town, env)
     swis = {"white-plains": "551700", "mount-vernon": "550800", "new-rochelle": "551000", "peekskill": "551200"}.get(town, "")
     eq = eq_from_file(swis) or EQ.get(town)
     meta = json.load(open(os.path.join(SNAP, "manifest.json"))).get("datasets", {}).get(f"nys_roll_{town}", {})
@@ -112,7 +128,7 @@ def run(town):
         if PUBLIC.search(owner) or re.fullmatch(r"\s*(THE )?(CITY|WHITE PLAINS|MOUNT VERNON|MT VERNON|WESTCHESTER)( CITY| COUNTY)?\s*", owner, re.I) or cls[:1] in ("6", "7", "8", "9") or str((r or {}).get("roll_section") or "").strip() == "8":
             set_aside += 1; continue
         bsf = float(e["bsf"])
-        sale = SALES.get(pk)
+        sale = ASKS.get(pk) or SALES.get(pk)    # a current ask is the market's price today; a recorded sale is the price it last traded at
         acq = sale[0] if sale else None
         psf = acq / bsf if acq is not None and bsf else None
         ceil125, ceil120 = bsf * 125, bsf * 120
@@ -144,7 +160,7 @@ def run(town):
             lines.append("- Parking fee-in-lieu: 50% reduction applies to approvals Nov 1, 2025 to Jan 31, 2027 (Zoning Amendment 2026-05-27); stated as a fact, not priced")
         lines += [f"- Parking: {pk_txt}, in spaces ({pk_src}); bedroom mix not set, so the per-bedroom term prints as a rule; no parking cost",
                   "## 3. Price",
-                  (f"- Acquisition (actual): ${acq:,.0f}, recorded arm's-length sale {sale[1]} ({sale[2]}; LOCAL OBSERVED)" if acq is not None else "- Acquisition: NO ACTUAL PRICE in hand (no recorded sale, listing or contract)"),
+                  (f"- Acquisition (actual): ${acq:,.0f}, {'ask ' + sale[1] if sale[2].startswith('listing') else 'recorded arm' + chr(39) + 's-length sale ' + sale[1]} ({sale[2]}; LOCAL OBSERVED)" if acq is not None else "- Acquisition: NO ACTUAL PRICE in hand (no recorded sale, listing or contract)"),
                   (f"- Acquisition per buildable SF: ${psf:,.0f}/BSF; screen: {screen}" if psf is not None else f"- Ceiling the site can pay: {int(bsf):,} lawful BSF x $125 = ${ceil125:,.0f} maximum land (${ceil120:,.0f} at the $120 as-of-right screen); no verdict without an actual price"),
                   f"- Assessed value: {av_ref}",
                   f"- Hard cost: ${bsf * 200:,.0f} to ${bsf * 250:,.0f} ($200 to $250/SF; $200 is a floor)",
@@ -160,14 +176,14 @@ def run(town):
         fn = pk.replace("/", "_") + ".md"
         open(os.path.join(out_dir, fn), "w").write("\n".join(lines) + "\n")
         finder.append({"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"],
-                       "acq": "" if acq is None else round(acq), "acq_basis": f"recorded sale {sale[1]}" if sale else "NO ACTUAL PRICE", "acq_per_bsf": "" if psf is None else round(psf, 1), "max_land_125": round(ceil125), "screen": screen, "owner": owner, "class": cls, "status": row_status})
+                       "acq": "" if acq is None else round(acq), "acq_basis": (f"ask {sale[1]}" if sale[2].startswith("listing") else f"recorded sale {sale[1]}") if sale else "NO ACTUAL PRICE", "acq_per_bsf": "" if psf is None else round(psf, 1), "max_land_125": round(ceil125), "screen": screen, "owner": owner, "class": cls, "status": row_status})
     finder.sort(key=lambda x: (x["acq_per_bsf"] == "", x["acq_per_bsf"] if x["acq_per_bsf"] != "" else 0))
     EXCL[town] = {"existing_apartment_buildings_411": existing_apts, "public_institutional": set_aside, "condominium_units": condo}
     with open(os.path.join(ROOT, "data", f"town_finder_{town}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(finder[0].keys())); w.writeheader(); w.writerows(finder)
     from collections import Counter
     c = Counter(x["screen"] for x in finder)
-    print(f"{town}: {len(finder)} priced briefs ({status}); owner filter set aside {set_aside}; condominium unit parcels set aside {condo}; existing apartment buildings (class 411) excluded {existing_apts}; acquisition MISSING {missing}; screen {dict(c)}; actual prices in hand {len(SALES)}")
+    print(f"{town}: {len(finder)} priced briefs ({status}); owner filter set aside {set_aside}; condominium unit parcels set aside {condo}; existing apartment buildings (class 411) excluded {existing_apts}; acquisition MISSING {missing}; screen {dict(c)}; recorded sales in hand {len(SALES)}; asks matched {len(ASKS)}")
 EXCL = {}
 for t in (sys.argv[1:] or ["white-plains", "mount-vernon", "new-rochelle", "peekskill", "port-chester", "yonkers"]): run(t)
 _xp = os.path.join(ROOT, "data", "town_exclusions.json")

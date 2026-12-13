@@ -8,7 +8,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 REPO = os.path.join(R, "..")
 subprocess.run([sys.executable, os.path.join(R, "ui", "build_ui.py")], check=True, capture_output=True)
 sys.path.insert(0, os.path.join(R, "ui"))
-from names_addr import norm_name
+from names_addr import norm_name, norm_addr
 def P(*a): return os.path.join(R, *a)
 def rd(p, **k): return list(csv.DictReader(gzip.open(p, "rt") if p.endswith(".gz") else open(p), **k))
 D = json.load(open(P("ui", "out", "data.json"))); L = D["lots"]
@@ -56,6 +56,9 @@ def src_has(r):
         for x in rd(P("snapshot", t, "roll.csv.gz")):
             if x["print_key_code"].strip() == r[2]: return norm_name(f"{x.get('primary_owner_first_name') or ''} {x.get('primary_owner_last_name') or ''}") == nm
         return False
+    if s.startswith("Sub / team extraction"):
+        ex = P("inbox", "sub-extraction-2026-12-12")
+        return any(norm_name(x.get("owner_entity")) == nm and x.get("job_number") == r[2] for x in rd(os.path.join(ex, "projects.csv"))) or any(norm_name(x.get("firm_or_person_name")) == nm and x.get("job_number") == r[2] for x in rd(os.path.join(ex, "team.csv")))
     if s.startswith("New York YIMBY"):
         return any(norm_name(x.get("developer_reported")) == nm or norm_name(x.get("architect_reported")) == nm for x in rd(P("snapshot", "yimby_leads.csv")))
     return False
@@ -76,17 +79,25 @@ SW = {"551700": "white-plains", "550800": "mount-vernon", "551000": "new-rochell
 for x in rd(P("inbox", "orpts-sales-2026-12-13", "westchester_sales_2023_current_filtered.psv"), delimiter="|"):
     t = SW.get(x["swis"]); k = (x["vlg_print_key"] if t == "port-chester" and x["vlg_print_key"] else x["print_key"]).strip()
     if t: sales[(t, k)].append((float(x["sale_price"]), x["sale_date"], x["nbr_of_parcels"], x["condo_flag"]))
+asks = defaultdict(list)
+for x in rd(P("inbox", "listings.csv")):
+    try: asks[norm_addr(x["address"])].append((float(x["price"] or 0), x["date"]))
+    except ValueError: pass
 muse = {}
 for line in open(P("inbox", "white-plains-inputs", "08-orpts-sales-web-comps.txt")):
     m = re.search(r"(\d{3}\.\d{2}-\d+-[\d.]+)\s+—\s+(?:class \d+\s+—\s+)?(\d{2}/\d{2}/\d{4})\s+—\s+\$([\d,]+)", line)
     if m and not re.search(r"part of parcel|P/O", line, re.I): muse.setdefault(m.group(1), []).append((float(m.group(3).replace(",", "")), f"{m.group(2)[6:]}-{m.group(2)[:2]}-{m.group(2)[3:5]}"))
 priced = [l for l in L if l["tk"] in TOWNS and l["acq"] is not None]
 for l in priced:
-    dt = l["acqb"].replace("recorded sale ", "")
+    dt = l["acqb"].replace("recorded sale ", "").replace("ask ", "")
+    if l["acqb"].startswith("ask "):
+        if not any(a[0] == l["acq"] and a[1] == dt for a in asks.get(norm_addr(l["addr"]), [])): defect("A3 town ask not traceable to its listing row", f"{l['town']} {l['key']} {l['acq']} {dt}")
+        if abs(l["acq"] / l["bsf"] - l["psf"]) > 0.06: defect("A3 $/BSF does not recompute", f"{l['town']} {l['key']}")
+        continue
     hit = [s for s in sales.get((l["tk"], l["key"]), []) if s[0] == l["acq"] and s[1] == dt and s[2] in ("1", "") and s[3] in ("0", "", "N")] or [s for s in muse.get(l["key"], []) if s[0] == l["acq"] and s[1] == dt]
     if not hit: defect("A3 town price not traceable to a recorded sale row", f"{l['town']} {l['key']} {l['acq']} {dt}")
     if abs(l["acq"] / l["bsf"] - l["psf"]) > 0.06: defect("A3 $/BSF does not recompute", f"{l['town']} {l['key']}")
-ok(priced and not DEF["A3 town price not traceable to a recorded sale row"] and not DEF["A3 $/BSF does not recompute"], f"LA3 prices: all {len(priced)} town acquisitions trace to a recorded arm's-length whole-parcel sale row (same price and date) and their $/BSF recomputes")
+ok(priced and not DEF["A3 town price not traceable to a recorded sale row"] and not DEF["A3 $/BSF does not recompute"], f"LA3 prices: all {len(priced)} town acquisitions trace to their market source, a recorded arm's-length whole-parcel sale row or a listing ask (same price and date: {sum(1 for l in priced if l['acqb'].startswith('ask '))} asks), and their $/BSF recomputes")
 bx = [l for l in L if l["tk"] == "bronx"]
 pb = Counter(re.sub(r"\s.*", "", (l["acqb"] or "none")) for l in bx)
 circ = [l for l in bx if (l["acqb"] or "").startswith("off-market ceiling")]
@@ -216,13 +227,15 @@ packs = {"White Plains": "white-plains_pack.json", "Port Chester": "port-chester
 INBOX = os.listdir(P("inbox"))
 for town, f in packs.items():
     st = json.load(open(P("rules", "expansion", "towns", f)))["status"]
-    if re.search(r"awaiting Muse verification", st) and REL.get(slug_of(f), {}).get("released"):
+    if re.search(r"awaiting Muse verification", st, re.I) and REL.get(slug_of(f), {}).get("released"):
         defect("C2 town released while its pack status still reads 'awaiting Muse verification'", town); continue
     if not re.search(r"verif", st, re.I): continue
     h = re.search(r"\bat ([0-9a-f]{7,})|commit ([0-9a-f]{7,})", st)
     rec = h and subprocess.run(["git", "-C", REPO, "cat-file", "-e", h.group(1) or h.group(2)], capture_output=True).returncode == 0
     slug = f.replace("_pack.json", "")
     files = [x for x in INBOX if x.startswith(slug) and re.search(r"verif", " ".join(os.listdir(P("inbox", x))) if os.path.isdir(P("inbox", x)) else x, re.I)]
+    vr = open(P("rules", "expansion", "towns", "verification_records.md")).read() if os.path.exists(P("rules", "expansion", "towns", "verification_records.md")) else ""
+    if re.search(rf"## {re.escape(town)} — verified by Muse", vr): rec = True
     if not rec and not files: defect("C2 VERIFIED label with no verification record in the repo (no commit hash, no verification file)", f"{town}: \"{re.search(r'[^.;|]*verif[^.;|]*', st, re.I).group(0).strip()[:110]}\"")
 yv = json.load(open(P("rules", "yonkers_draft.json")))["status"]; h = re.search(r"at ([0-9a-f]{7,})", yv)
 if not (h and subprocess.run(["git", "-C", REPO, "cat-file", "-e", h.group(1)], capture_output=True).returncode == 0): defect("C2 VERIFIED label with no verification record in the repo (no commit hash, no verification file)", "Yonkers")
@@ -233,7 +246,7 @@ ok(not any(n.startswith("C") for n in DEF), "LC every LIVE / HELD / READ / VERIF
 wp = [l for l in L if l["tk"] == "white-plains"]; bxl = [l for l in L if l["tk"] == "bronx"]
 m1 = sum(1 for l in wp if not l["env"] or not l["basis"])
 ok(m1 == 0, f"LM-1 White Plains Envelope tab: governing rule and district basis present on {len(wp) - m1} of {len(wp)} lots (was empty on all 361: the builder read the wrong column)")
-m2 = [sum(1 for l in bxl if not l.get("lot")), sum(1 for l in bxl if not l.get("cls_bx")), sum(1 for l in bxl if l["dist"] in ("standard", "", None) or l["dist"].startswith("MISSING"))]
+m2 = [sum(1 for l in bxl if not l.get("lot")), sum(1 for l in bxl if not l.get("cls") or l["cls"].startswith("MISSING")), sum(1 for l in bxl if l["dist"] in ("standard", "", None) or l["dist"].startswith("MISSING"))]
 ok(m2 == [0, 0, 0], f"LM-2 Bronx records: lot size missing {m2[0]}, class missing {m2[1]}, district not a real zoning district {m2[2]} of {len(bxl)} (now read from MapPLUTO per BBL, summed or joined for assemblies)")
 ns = [l for l in L if l.get("nosearch")]
 bad = [l for l in L if l["tk"] in TOWNS and (l["addr"].startswith("Print key") or not l["owner"]) and not l.get("nosearch")]
@@ -248,13 +261,22 @@ for l in L:
         v = l.get(k)
         if v in (None, "", []) or (isinstance(v, str) and v.strip().lower() in ("standard", "n/a", "tbd", "none", "-", "—")): blank[(l["town"], k)] += 1; defect("N1 blank or placeholder field", f"{l['town']} {l['key']} {k}")
         if isinstance(v, str) and v.startswith("MISSING") and "route:" not in v: blank[(l["town"], k + " (MISSING without route)")] += 1; defect("N1 MISSING without its route", f"{l['town']} {l['key']} {k}")
-    if not (l.get("cls") or l.get("cls_bx")): blank[(l["town"], "class")] += 1; defect("N1 blank or placeholder field", f"{l['town']} {l['key']} class")
+    if not l.get("cls"): blank[(l["town"], "class")] += 1; defect("N1 blank or placeholder field", f"{l['town']} {l['key']} class")
     if l["acq"] is None and not (l["screen"].startswith("NO ACTUAL PRICE") or l["tk"] == "bronx"): defect("N1 no price and no ceiling statement", f"{l['town']} {l['key']}")
 miss = sum(1 for l in L for k in ("owner", "cls") if str(l.get(k) or "").startswith("MISSING"))
 ok(not blank, f"LN no-blanks gate: every field of all {len(L)} lots is populated from its source, or is a named open item with its route ({miss} MISSING items, each with a route); blanks or placeholders: {sum(blank.values())}")
 # ---------------- D. claims with nothing behind them ----------------
-ext = [f for f in glob.glob(P("**", "*"), recursive=True) if re.search(r"(developer|firm|team).*(extract|index|list)|(extract).*(developer|firm|team)", os.path.basename(f), re.I) and "town_briefs" not in f]
-ok(bool(ext), "LD developer extraction (318 firms, per Muse) present in the repo and wired into the index" + (f": {ext[:3]}" if ext else ": NOT IN THE REPO (route: Muse commits it to bounty/inbox/; the index joins it on the next build)"))
+ext = [f for f in glob.glob(P("inbox", "*extraction*", "team.csv")) + glob.glob(P("inbox", "*extraction*", "projects.csv"))]
+xs = [i for i, s_ in enumerate(SRC) if s_.startswith("Sub / team extraction")]
+xr = [r for r in recs if r[1] in xs]
+PH = {"", "N/A", "NA", "NOT APPLICABLE", "PR", "NONE"}
+firms = {norm_name(r["firm_or_person_name"]) for f in ext if f.endswith("team.csv") for r in rd(f) if (r.get("firm_or_person_name") or "").strip().upper() not in PH}
+for f in ext:
+    for r in rd(f):
+        v = (r.get("firm_or_person_name") if f.endswith("team.csv") else r.get("owner_entity")) or ""
+        if v.strip().upper() in ("NA", "N/A") : defect("D2 extraction row carries a placeholder name ('NA' / 'N/A'): kept out of the index, needs the real owner", f"{os.path.basename(f)} job {r.get('job_number')} {r.get('address')}")
+idxn = {NN[r[0]] for r in xr}
+ok(bool(ext) and bool(xr) and firms <= idxn, "LD developer extraction wired into the index: " + (f"{len(ext)} files ({', '.join(os.path.relpath(f, R) for f in ext)}); {len(xr):,} index records from it; {len(firms & idxn)} of {len(firms)} named firms / persons in the team file searchable" if ext else "NOT IN THE REPO (route: Muse commits it to bounty/inbox/)"))
 if not ext:
     defect("D1 the developer extraction (318 firms, per Muse) is not in the repo, so it is not wired in", "developer index built from DOB filings, ACRIS recordings, owner-of-record rolls and YIMBY; the extraction joins it once committed to the repo")
 # ---------------- report ----------------

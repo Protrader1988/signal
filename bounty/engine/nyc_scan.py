@@ -327,6 +327,7 @@ def underwrite(p, comps, rfar_override=None):
 def main():
     # Job 16: disabled (its underwriting assumptions were unsourced and are pulled)
     json.dump({"disabled": True, "reason": "Pulled under the Job 16 input rule (Nikko, 2026-12-08): this legacy screen ran on unsourced estimates and is disabled. Priced deals live in the BOUNTY briefs and portfolio.", "deals": [], "counts": {}}, open("bounty/data/nyc_deals.json", "w"), indent=2)
+    if os.path.exists("bounty/data/NYC_ERROR.txt"): os.remove("bounty/data/NYC_ERROR.txt")   # a disabled screen leaves no live-looking error behind
     print("nyc_scan: disabled (Job 16)"); return
     os.makedirs("bounty/data", exist_ok=True)
     today = date.today().isoformat()
