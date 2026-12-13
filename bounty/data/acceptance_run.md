@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T01:02:19Z · finished 2026-12-13T01:03:06Z · code c2888c7
+Started 2026-12-13T04:28:42Z · finished 2026-12-13T04:29:38Z · code 705e499c
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -13,12 +13,12 @@ Inputs (sha256, first 12):
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
 - bounty/engine/subsidy_params.json 58bead2f4cc7
-- bounty/snapshot/manifest.json 8f85b6f8334a
+- bounty/snapshot/manifest.json a00366a33c30
 
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 01:02 2026-12-13 01:03 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 04:29 UTC
 
 ```
 == brief_test.mjs
@@ -231,15 +231,15 @@ PASS  6. E 180th lots found in snapshot  — 2030960009, 2030960008, 2030960006
 PASS  6. E 180th assemblage 31,358 SF std  — 31358 · 2030960009 10453, 2030960008 10453, 2030960006 10453 · East 180 Street: 80 ft mapped (DCM snapshot)
 JOB 1 ACCEPTANCE PASS: manifest complete; Phase 1 values reproduced from the snapshot with the network off
 == zola_test.mjs
-FAIL  ZL1 1720 Boone Ave prints exactly FRESH Zone, Environmental Designation, Transit Zone, Appendix I (ZoLa: Inclusionary Housing Zone, FRESH Zone, Coastal Zone, Environmental Designation, Appendix I)
-PASS  ZL1 Boone E-designation carries hxm3-23vy detail: Environmental Designation: E-277 True True True Air Quality - HVAC fuel limited to natural gas;Exhaust stack location limitations;Hazardous Materials* Phase I a
-FAIL  ZL1 Boone context block: Surrounding zoning (lots on this block and within ~500 ft): R7-1 624 lots, R6 455 lots, R4A 361 lots, R4-1 257 lots, R5 201 lots, R7-1/C2-4 98 lots
+PASS  ZL1 1720 Boone Ave prints exactly Inclusionary Housing Zone, FRESH Zone, Coastal Zone, Environmental Designation, Appendix I (ZoLa: Inclusionary Housing Zone, FRESH Zone, Coastal Zone, Environmental Designation, Appendix I)
+PASS  ZL1 Boone E-designation carries hxm3-23vy detail: Environmental Designation: E-277 (Hazardous Materials, Air Quality, Noise; effective 2011-10-05; CEQR 10DCP017X; ULURP C100310ZMX): Air Quality - HVAC fuel limi
+PASS  ZL1 Boone context block: Surrounding zoning (lots on this block and within ~500 ft): R7A 8 lots, R6A/C2-4 5 lots, R7X/C2-4 5 lots, R7-1 4 lots, R6A 3 lots, R7X/R7A 3 lots
 PASS  ZL2 500 Gerard Ave MIH: OUT per DCP MIH Areas (per source, extracted 2026-12-13); MapPLUTO agrees
-FAIL  ZL3 500 Gerard Ave (2023500034): FRESH Zone, Environmental Designation, Transit Zone, Appendix I vs ZoLa Inclusionary Housing Zone, FRESH Zone, Environmental Designation, Appendix I
-FAIL  ZL3 3114 Park Ave (2024180005): FRESH Zone, Transit Zone, Appendix I vs ZoLa FRESH Zone, Appendix I
-FAIL  ZL3 1577 Westchester Ave (2037750001): FRESH Zone, Transit Zone, Appendix I vs ZoLa FRESH Zone, Appendix I
-FAIL  ZL3 Revere Ave (Block 5306 Lot 19) (2053060019): Mandatory Inclusionary Housing Area, FRESH Zone, Lower Density Growth Management Area, Environmental Designation, Transit Zone vs ZoLa FRESH Zone, Lower Density Growth Management Zone, Mandatory Inclusionary Housing Area, Environmental Designation
-PASS  ZL4 ZFA line printed; 3 named source gap(s): Coastal Zone: no source reachable (Socrata none; DCP FeatureServer /^czb$|coastal.?zone.?bound/; Bytes of the Big Apple is a manual download) | Appendix J Designated M District: no source reachable (Socrata none; DCP FeatureServer /appendixj|designated.?areas.?m/; Bytes of the Big Apple is a manual 
+PASS  ZL3 500 Gerard Ave (2023500034): Inclusionary Housing Zone, FRESH Zone, Environmental Designation, Appendix I vs ZoLa Inclusionary Housing Zone, FRESH Zone, Environmental Designation, Appendix I
+PASS  ZL3 3114 Park Ave (2024180005): FRESH Zone, Appendix I vs ZoLa FRESH Zone, Appendix I
+PASS  ZL3 1577 Westchester Ave (2037750001): FRESH Zone, Appendix I vs ZoLa FRESH Zone, Appendix I
+PASS  ZL3 Revere Ave (Block 5306 Lot 19) (2053060019): FRESH Zone, Lower Density Growth Management Zone, Mandatory Inclusionary Housing Area, Environmental Designation vs ZoLa FRESH Zone, Lower Density Growth Management Zone, Mandatory Inclusionary Housing Area, Environmental Designation
+PASS  ZL4 ZFA line printed; 0 named source gap(s)
 == expansion zoning rule
 PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 5 towns counted
 == input_register.mjs (Job 16)
@@ -293,4 +293,4 @@ PASS  LD6 no assembly-flagged row is letter-ready; 13726 rows print 'assembly-fl
 
 ## Aggregate
 
-TOTAL: 234 PASS / 6 FAIL (counted from the lines above; code c2888c7, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 240 PASS / 0 FAIL (counted from the lines above; code 705e499c, clean committed tree for engine, envelope and rules at run start)
