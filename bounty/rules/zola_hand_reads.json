@@ -1,0 +1,9 @@
+{"_source": "ZoLa lot profiles (zola.planning.nyc.gov/l/lot/2/<block>/<lot>), INTERSECTING MAP LAYERS, read by Claude in the built-in browser on 2026-12-13. Regression fixture for ZL tests.",
+ "reads": {
+  "2030150019": {"address": "1720 Boone Ave", "layers": ["Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Environmental Designation", "Appendix I"], "zoning_map": "3d"},
+  "2023500034": {"address": "500 Gerard Ave", "layers": ["Inclusionary Housing Zone", "FRESH Zone", "Environmental Designation", "Appendix I"], "zoning_map": "6a"},
+  "2053060019": {"address": "Revere Ave (Block 5306 Lot 19)", "layers": ["FRESH Zone", "Lower Density Growth Management Zone", "Mandatory Inclusionary Housing Area", "Environmental Designation"]},
+  "2037750001": {"address": "1577 Westchester Ave", "layers": ["FRESH Zone", "Appendix I"]},
+  "2024180005": {"address": "3114 Park Ave", "layers": ["FRESH Zone", "Appendix I"]}
+ },
+ "sheet_url_pattern": "current sheet https://zoningmap.nyc3.digitaloceanspaces.com/map<NN><l>.pdf (e.g. map03d.pdf); historical set maps<NN><l>.pdf (e.g. maps03d.pdf), both linked from ZoLa's lot profile"}

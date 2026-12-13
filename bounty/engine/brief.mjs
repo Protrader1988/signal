@@ -30,6 +30,7 @@ const QD = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gun
 const DECS = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "dec_spills.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const DECR = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "dec_remediation.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const EDES = (() => { try { return new Map(parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "e_designations.csv.gz"))).toString("utf8")).map((r) => [String(r.BBL), r.DESCRIPTION])); } catch { return new Map(); } })();
+import { makeZola } from "./zola.mjs";
 const gz = (f) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, f))).toString("utf8"));
 const inbox = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
 const num = (x) => { const v = +String(x ?? "").replace(/[^\d.-]/g, ""); return isFinite(v) ? v : 0; };
@@ -39,6 +40,7 @@ const MISSING = (what, blocker) => `MISSING: ${what} (${blocker})`;
 
 // ---------------------------------------------------------------- reference data (loaded once)
 const M = S.manifest.datasets;
+const ZOLA = makeZola(SNAP, S, M);
 export const DATA_AS_OF = (() => { const ex = Object.values(M).map((d) => String(d.extracted_utc || "").slice(0, 10)).filter(Boolean).sort(); const ac = /good through (\d{4}-\d{2}-\d{2})/.exec(M.acris_master?.publisher_release || "")?.[1];
   return `**Data as of:** city snapshot ${ex[ex.length - 1] || "n/a"} (oldest layer ${ex[0] || "n/a"}) · ACRIS recordings through ${ac || "n/a"} · rents per rent_schedule.csv vintages printed in block 5`; })();
 const vint = (k) => `${M[k]?.publisher_release || "?"}${M[k]?.layer_vintage ? ` (layer vintage ${M[k].layer_vintage})` : ""}, extracted ${String(M[k]?.extracted_utc || "?").slice(0, 10)}`;
@@ -114,6 +116,8 @@ export function brief(bbls) {
     `Existing: ${P.map((p) => `${p.BldgClass || "?"} ${num(p.BldgArea).toLocaleString()} SF, ${num(p.UnitsRes)} units, built ${p.YearBuilt || "?"}`).join("; ")} (judged as if vacant)`,
   ];
   blocks.push(["1. Site", siteLines]);
+  blocks.push(["1a. Intersecting layers (ZoLa)", ZOLA.layers(bbls)]);
+  blocks.push(["1b. Neighborhood context", ZOLA.context(bbls)]);
 
   // church / dead-lot short-circuits ---------------------------------------------
   const church = lots.map((l) => churchState(l.bbl, l.church || cls.some((c) => /CHURCH/i.test(c)), cleared)).find((c) => c.state !== "none");

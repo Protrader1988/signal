@@ -46,7 +46,7 @@ def run(B, m):
         ("ihda", "Inclusionary Housing Zone", ["w83z-2kf9"], r"nycidha|inclusionary.?housing.?designated|^ihda"),
         ("fresh", "FRESH Zone", ["cgn7-aehz"], r"fresh"),
         ("coastal", "Coastal Zone", [], r"^czb$|coastal.?zone.?bound"),
-        ("ldgma", "Lower Density Growth Management Area", ["ke4t-kbpi"], r"ldgma|lower.?density"),
+        ("ldgma", "Lower Density Growth Management Zone", ["ke4t-kbpi"], r"ldgma|lower.?density"),
         ("wap", "Waterfront Access Plan", ["mtfi-jmfv"], r"waterfront.?access|^wap"),
         ("appj", "Appendix J Designated M District", [], r"appendixj|designated.?areas.?m"),
         ("transit", "Transit Zone", ["6ztr-wgff"], r"transit.?zone"),
@@ -139,7 +139,9 @@ def run(B, m):
         if e or (r.get("EDesigNum") or "").strip():
             hits.append("Environmental Designation")
             row["edes_detail"] = "; ".join(sorted({" ".join(str(x.get(k) or "") for k in ("enumber", "hazmat_code", "air_code", "noise_code", "description", "ceqr_num", "ulurp_num", "effective_date", "satisfaction_status", "satisfaction_date") if x.get(k)) for x in e}))[:600] or f"PLUTO EDesigNum {r.get('EDesigNum')} (hxm3-23vy detail not found for this BBL)"
-        order = ["Mandatory Inclusionary Housing Area", "Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Special Coastal Risk District", "Lower Density Growth Management Area", "Waterfront Access Plan", "Appendix J Designated M District", "Environmental Designation", "Transit Zone", "Appendix I"]
+        # ZoLa's own list order, from hand reads 2026-12-13 (Boone, Gerard, Revere, Westchester Ave, Park Ave). Transit Zone and GTZ are
+        # standing fields, not list entries: ZoLa does not show them in INTERSECTING MAP LAYERS.
+        order = ["Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Special Coastal Risk District", "Lower Density Growth Management Zone", "Mandatory Inclusionary Housing Area", "Waterfront Access Plan", "Appendix J Designated M District", "Environmental Designation", "Appendix I"]
         row["layers"] = "; ".join(x for x in order if x in hits)
         out.append(row)
     F = list(out[0].keys())
