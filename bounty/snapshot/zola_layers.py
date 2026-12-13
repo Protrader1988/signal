@@ -199,7 +199,10 @@ def run(B, m):
         e = ed.get(b, [])
         if e or (r.get("EDesigNum") or "").strip() or row["edes_geo"]:
             hits.append("Environmental Designation")
-            row["edes_detail"] = "; ".join(sorted({" ".join(str(x.get(k) or "") for k in ("enumber", "hazmat_code", "air_code", "noise_code", "description", "ceqr_num", "ulurp_num", "effective_date", "satisfaction_status", "satisfaction_date") if x.get(k)) for x in e}))[:600] or f"PLUTO EDesigNum {r.get('EDesigNum')} (hxm3-23vy detail not found for this BBL)"
+            def _e(x):
+                kinds = [lbl for c, lbl in (("hazmat_code", "Hazardous Materials"), ("air_code", "Air Quality"), ("noise_code", "Noise")) if str(x.get(c) or "").lower() in ("true", "1", "y", "yes")]
+                return f"{x.get('enumber', '')} ({', '.join(kinds) or 'type not stated'}; effective {str(x.get('effective_date') or '')[:10] or 'n/a'}; CEQR {x.get('ceqr_num') or 'n/a'}; ULURP {x.get('ulurp_num') or 'n/a'}): {str(x.get('description') or '')[:200]}"
+            row["edes_detail"] = "; ".join(sorted({_e(x) for x in e}))[:700] or f"PLUTO EDesigNum {r.get('EDesigNum')} (hxm3-23vy detail not found for this BBL)"
         # ZoLa's own list order, from hand reads 2026-12-13 (Boone, Gerard, Revere, Westchester Ave, Park Ave). Transit Zone and GTZ are
         # standing fields, not list entries: ZoLa does not show them in INTERSECTING MAP LAYERS.
         order = ["Inclusionary Housing Zone", "FRESH Zone", "Coastal Zone", "Special Coastal Risk District", "Lower Density Growth Management Zone", "Mandatory Inclusionary Housing Area", "Waterfront Access Plan", "Appendix J Designated M District", "Environmental Designation", "Appendix I"]
@@ -211,7 +214,9 @@ def run(B, m):
     zf = ["project_id", "project_name", "project_status", "public_status", "ulurp_non", "actions", "project_brief", "certified_referred", "approval_date", "completed_date", "dcp_units", "proposed_units"]
     B.write_csv_gz("zap_projects.csv.gz", [{k: z.get(k, "") for k in zf} | {"raw_keys": ",".join(sorted(z))[:300]} for z in zap], zf + ["raw_keys"])
     B.write_csv_gz("zap_bbls.csv.gz", [{"project_id": z.get("project_id", ""), "bbl": str(z.get("bbl", "")).split(".")[0]} for z in zbbl], ["project_id", "bbl"])
-    df = sorted({k for d in dob[:500] for k in d if not k.startswith(":")})[:40] or ["job_filing_number"]
+    want = ["job_filing_number", "filing_status", "job_type", "house_no", "street_name", "bbl", "block", "lot", "bin", "proposed_dwelling_units", "existing_dwelling_units", "proposed_no_of_stories", "filing_date", "current_status_date", "job_description"]
+    have = {k for d in dob[:2000] for k in d}
+    df = [k for k in want if k in have] or ["job_filing_number"]
     B.write_csv_gz("dobnow_nb_dm.csv.gz", [{k: d.get(k, "") for k in df} for d in dob], df)
     B.entry(m, "zola", dataset="ZoLa layer join (per-lot intersecting layers + context tables)", publisher="DCP / NYC Open Data (sources per layer)",
             source="; ".join(f"{k}: {v}" for k, v in used.items()), publisher_release="per source", rows=len(out), gaps=gaps, **e1)

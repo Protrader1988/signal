@@ -13,13 +13,13 @@ export function makeZola(SNAP, S, M) {
   const zl = new Map((ZL || []).map((r) => [String(r.bbl), r]));
   const zapBy = new Map(); for (const r of ZB) { const b = String(r.bbl); if (!zapBy.has(b)) zapBy.set(b, new Set()); zapBy.get(b).add(r.project_id); }
   const proj = new Map(ZP.map((p) => [p.project_id, p]));
-  const dobBy = new Map(); for (const d of DN) { const b = `2${String(d.block).padStart(5, "0")}${String(d.lot).padStart(4, "0")}`; if (!dobBy.has(b)) dobBy.set(b, []); dobBy.get(b).push(d); }
+  const dobBy = new Map(); for (const d of DN) { const b = d.bbl ? String(d.bbl).split(".")[0] : `2${String(d.block).padStart(5, "0")}${String(d.lot).padStart(4, "0")}`; if (!dobBy.has(b)) dobBy.set(b, []); dobBy.get(b).push(d); }
   let cent = null;
   const centroids = () => {
     if (cent) return cent; cent = new Map();
     try {
       const g = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "lot_geom.json.gz"))).toString("utf8"));
-      for (const [b, rings] of Object.entries(g)) { const r = rings?.[0]; if (!r?.length) continue; let x = 0, y = 0; for (const [lon, lat] of r) { x += lon; y += lat; } cent.set(b, [x / r.length * 52800 * 0.7547 / 10, y / r.length * 364000]); }
+      for (const [b, rings] of Object.entries(g)) { const r = rings?.[0]; if (!r?.length) continue; let x = 0, y = 0; for (const [lon, lat] of r) { x += lon; y += lat; } cent.set(b, [x / r.length * 364000 * 0.7563, y / r.length * 364000]); }
     } catch {}
     return cent;   // feet, equirectangular at 40.85N (approximate; 500 ft context radius only)
   };
@@ -42,7 +42,7 @@ export function makeZola(SNAP, S, M) {
       out.push(`Transit Zone: ${r.transit_zone ? "inside" : "outside"} · Appendix I: ${r.appendix_i ? "inside" : "outside"} · Greater Transit Zone: ${r.gtz === "Y" ? "inside" : r.gtz === "N" ? "outside" : "unread"} · ${r.zfa || "ZFA not evaluated: no published dataset"}`);
     }
     const sheet = (S.pluto.get(String(bbls[0])) || {}).ZoneMap;
-    if (sheet) out.push(`Adopted zoning map sheet ${sheet}: https://zoningmap.nyc3.digitaloceanspaces.com/map${String(sheet).toLowerCase()}.pdf (current sheet; maps${String(sheet).toLowerCase()}.pdf is the historical set, per ZoLa's own links)`);
+    if (sheet) out.push(`Adopted zoning map sheet ${sheet}: https://zoningmap.nyc3.digitaloceanspaces.com/map${String(sheet).toLowerCase().padStart(3, "0")}.pdf (current sheet; maps${String(sheet).toLowerCase().padStart(3, "0")}.pdf is the historical set, per ZoLa's own links)`);
     out.push(`Authority: adopted zoning map sheets > ZR Appendices C/D/F/I/J > DCP GIS depictions (this list) > MapPLUTO fields; conflicts print.${gaps.length ? " GAPS: " + gaps.join(" | ") : ""}`);
     return out;
   }
@@ -57,7 +57,7 @@ export function makeZola(SNAP, S, M) {
     const zon = new Map(); for (const b of cand) { if (bbls.includes(b)) continue; const p = S.pluto.get(b); if (!p) continue; const z = [p.ZoneDist1, p.ZoneDist2, p.Overlay1, p.SPDist1].filter(Boolean).join("/"); zon.set(z, (zon.get(z) || 0) + 1); }
     const out = [];
     out.push(`ZAP projects on this block and within ~500 ft (PROPOSED or adopted actions, never read as law unless adopted on the map): ${zap.size ? [...zap.values()].map((p) => `${p.project_name || p.project_id} (${p.project_id}; ${p.public_status || p.project_status || "status not carried"}${p.actions ? "; " + p.actions : ""}${p.proposed_units || p.dcp_units ? "; units " + (p.proposed_units || p.dcp_units) : ""})`).join("; ") : "none"} (ZAP hgx4-8ukb / 2iga-a6mk, ${vint("zola")})`);
-    out.push(`DOB NOW NB/DM filings within ~500 ft: ${dob.length ? dob.slice(0, 12).map(({ b, d }) => `${d.house_no || ""} ${d.street_name || ""} (${b}) ${d.job_type} ${d.filing_status || ""}${d.proposed_dwelling_units ? `, ${d.proposed_dwelling_units} units` : ""}`).join("; ") + (dob.length > 12 ? ` (+${dob.length - 12} more)` : "") : "none"} (w9ak-ipjd)`);
+    out.push(`DOB NOW NB/DM filings within ~500 ft: ${dob.length ? dob.slice(0, 12).map(({ b, d }) => `${d.house_no || ""} ${d.street_name || ""} (${b}) ${d.job_type} ${d.filing_status || ""}${d.proposed_dwelling_units ? `, ${d.proposed_dwelling_units} units proposed` : ""}${d.filing_date ? ` (filed ${String(d.filing_date).slice(0, 10)})` : ""}`).join("; ") + (dob.length > 12 ? ` (+${dob.length - 12} more)` : "") : "none"} (w9ak-ipjd)`);
     out.push(`Surrounding zoning (lots on this block and within ~500 ft): ${[...zon.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([z, n]) => `${z} ${n} lots`).join(", ") || "none read"}`);
     return out;
   }
