@@ -23,13 +23,17 @@ if os.path.exists(rp):
 # printed as GEOMETRY-MEASURED width. Muse's per-parcel file is the source when present; the same measurement is computed here as a cross-check.
 from shapely.geometry import shape as _shape
 WD = os.path.join(ROOT, "inbox/mount-vernon-geography-2026-12-13/mx1-geometry-widths-2026-12-13.csv")
-MW, MFLAG = {}, {}
+MW, MFLAG, MROW = {}, {}, {}
 if os.path.exists(WD):
     for r in csv.DictReader(open(WD)):
         k = next((r[c] for c in r if c.lower() in ("printkey", "print_key", "print_key_code", "parcel")), None)
         wv = next((r[c] for c in r if "width" in c.lower() and "flag" not in c.lower()), None)
-        fl = "; ".join(v for c, v in r.items() if any(x in c.lower() for x in ("flag", "note", "warning")) and v)
-        if k and wv: MW[k.strip()] = float(wv); MFLAG[k.strip()] = fl
+        fl = []
+        if (r.get("near_threshold") or "").strip(): fl.append(f"near tier threshold ({r['near_threshold'].strip()})")
+        try:
+            if float(r.get("rect_fill") or 1) < 0.70: fl.append(f"irregular parcel (rect_fill {float(r['rect_fill']):.2f} < 0.70): width proxy weak")
+        except ValueError: pass
+        if k and wv: MW[k.strip()] = float(wv); MFLAG[k.strip()] = "; ".join(fl); MROW[k.strip()] = r
 def mrr_width(geom):
     c = list(_shape(geom).minimum_rotated_rectangle.exterior.coords)
     return min(math.dist(c[0], c[1]), math.dist(c[1], c[2]))
@@ -57,7 +61,7 @@ def env(d, lot, pk, geom=None):
         f = MW.get(pk, mine); src = "Muse file mx1-geometry-widths-2026-12-13.csv" if pk in MW else "computed here by the adopted method (Muse's file not yet in the repo)"
         xf = [f"GEOMETRY-MEASURED width {f:.1f} ft (short side of the parcel's minimum-area rectangle, State Plane feet; not surveyed or roll frontage; {src})"]
         if pk in MW and abs(MW[pk] - mine) > 0.5: xf.append(f"cross-check: computed width {mine:.1f} ft differs from Muse's {MW[pk]:.1f} ft")
-        if any(abs(f - k) <= 5 for k in (45, 65, 90)): xf.append("within 5 ft of a tier threshold")
+        if pk not in MW and any(abs(f - k) <= 5 for k in (45, 65, 90)): xf.append("within 5 ft of a tier threshold")
         if MFLAG.get(pk): xf.append(MFLAG[pk])
         cond = "§267-19.A(10)(g): no less than 50% of residential units market rate"
         if f < 45: return None, None, f"MX-1 GEOMETRY-MEASURED width {f:.1f} ft is under the 45 ft Tier 3 minimum: assembly-scale, unpriced", cond + "; " + "; ".join(xf)
@@ -66,6 +70,10 @@ def env(d, lot, pk, geom=None):
         elif f >= 45: st, cov, t = 3, 1.00, "Tier 3"
         else: return None, None, f"MX-1 frontage {f:g} ft below the 45 ft Tier 3 minimum", "§267-19.A(10)(g): no less than 50% of residential units market rate"
         bsf = cov * lot * (st - 1)   # mixed-use form: ground floor commercial, residential above
+        mr = MROW.get(pk)
+        if mr and (mr.get("res_gsf") or "").strip():   # Muse's verified envelope: residential GSF = min(coverage x lot, plate cap) x (stories - 1)
+            bsf = float(mr["res_gsf"]); u = int(float(mr["units_795"]))
+            return u, bsf, f"§267-19.A {t} (GEOMETRY-MEASURED width {f:.1f} ft): {st} stories, {cov:.0%} coverage with the tier plate cap ({int(float(mr['plate_sf'])):,} SF plate); residential on floors 2-{st} (ground floor commercial); envelope per Muse's mx1-geometry-widths file", cond + "; Planning Board story bonus discretionary, not priced; " + "; ".join(xf)
         return math.floor(bsf / DIV), bsf, f"§267-19.A {t} (GEOMETRY-MEASURED width {f:.1f} ft): {st} stories, {cov:.0%} coverage; residential on floors 2-{st} (ground floor commercial)", cond + "; Planning Board story bonus discretionary, not priced; " + "; ".join(xf)
     if d.startswith("MVW"):
         return None, None, "MVW is form-based (§267-19.B): no FAR or density figure; unit count MISSING until a massing convention is set", ""
