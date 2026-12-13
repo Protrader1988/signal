@@ -1,34 +1,33 @@
-datasets this run: ['nys_roll']
-nys_roll white-plains: roll 2025, 14044 parcels
-nys_roll mount-vernon: roll 2025, 11174 parcels
-equalization: 62 Westchester rows; columns ['county_name', 'equalization_rate', 'municipality_name', 'rate_year', 'swis_code', 'type']
-  nys_roll: 47s
+datasets this run: ['yimby']
+yimby: 32 items in the window via WordPress REST /wp-json/wp/v2/posts; 32 new; states {'UNPARSED': 12, 'VERIFIED DOB+ZAP': 6, 'VERIFIED DOB': 5, 'NO MATCH': 8, 'OUTSIDE NYC or borough not stated': 1}
+  yimby: 48s
 
 SNAPSHOT STATUS
-  acris              OK      extracted 2026-12-07 (5d)  rows -  release: -
-  acris_legals       OK      extracted 2026-12-07 (5d)  rows 22350  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
-  acris_master       OK      extracted 2026-12-07 (5d)  rows 20120  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
-  acris_parties      OK      extracted 2026-12-07 (5d)  rows 52838  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris              OK      extracted 2026-12-07 (6d)  rows -  release: -
+  acris_legals       OK      extracted 2026-12-07 (6d)  rows 22350  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris_master       OK      extracted 2026-12-07 (6d)  rows 20120  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
+  acris_parties      OK      extracted 2026-12-07 (6d)  rows 52838  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
   context            OK      extracted 2026-12-12 (0d)  rows 89169  release: derived
-  dcm_streets        OK      extracted 2026-12-06 (6d)  rows 4803  release: service data last edited 2025-12-01
-  dcp_layers         OK      extracted 2026-12-06 (6d)  rows -  release: -
+  dcm_streets        OK      extracted 2026-12-06 (7d)  rows 4803  release: service data last edited 2025-12-01
+  dcp_layers         OK      extracted 2026-12-06 (7d)  rows -  release: -
   dec_remediation    OK      extracted 2026-12-07 (6d)  rows 9276  release: updated 2026-12-06
-  dec_spills         OK      extracted 2026-12-07 (5d)  rows 15199  release: updated 2026-12-07
+  dec_spills         OK      extracted 2026-12-07 (6d)  rows 15199  release: updated 2026-12-07
   dob                OK      extracted 2026-12-13 (0d)  rows 225318  release: BIS updated 2026-12-12; DOB NOW updated 2026-12-12
-  dof                OK      extracted 2026-12-06 (6d)  rows 218844  release: roll 2027; updated 2026-09-14
-  e_designations     OK      extracted 2026-12-06 (6d)  rows 1665  release: service current at extraction
-  fema               OK      extracted 2026-12-06 (6d)  rows -  release: -
-  fema_panels        OK      extracted 2026-12-06 (6d)  rows 52  release: effective 2007-09-05 to 2019-08-28
-  fema_zones         OK      extracted 2026-12-06 (6d)  rows 799  release: DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28
+  dof                OK      extracted 2026-12-06 (7d)  rows 218844  release: roll 2027; updated 2026-09-14
+  e_designations     OK      extracted 2026-12-06 (7d)  rows 1665  release: service current at extraction
+  fema               OK      extracted 2026-12-06 (7d)  rows -  release: -
+  fema_panels        OK      extracted 2026-12-06 (7d)  rows 52  release: effective 2007-09-05 to 2019-08-28
+  fema_zones         OK      extracted 2026-12-06 (7d)  rows 799  release: DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28
   gtz                OK      extracted 2026-12-12 (0d)  rows 15  release: updated 2025-12-09
   hud_qct_dda        OK      extracted 2026-12-07 (5d)  rows 89169  release: 2026 designations, effective 2026-01-01 (FR 2025-09-30)
-  lot_geom           OK      extracted 2026-12-06 (6d)  rows 89169  release: 26v3
-  mih_areas          OK      extracted 2026-12-06 (6d)  rows 55  release: service data last edited 2026-11-23
+  lot_geom           OK      extracted 2026-12-06 (7d)  rows 89169  release: 26v3
+  mih_areas          OK      extracted 2026-12-06 (7d)  rows 55  release: service data last edited 2026-11-23
   nys_roll_mount-vernon OK      extracted 2026-12-13 (0d)  rows 11174  release: roll year 2025
   nys_roll_white-plains OK      extracted 2026-12-13 (0d)  rows 14044  release: roll year 2025
-  pluto              OK      extracted 2026-12-06 (6d)  rows 89169  release: 26v3
-  special_districts  OK      extracted 2026-12-06 (6d)  rows 80  release: service data last edited 2026-11-23
+  pluto              OK      extracted 2026-12-06 (7d)  rows 89169  release: 26v3
+  special_districts  OK      extracted 2026-12-06 (7d)  rows 80  release: service data last edited 2026-11-23
   westchester_equalization OK      extracted 2026-12-13 (0d)  rows 62  release: -
+  yimby              OK      extracted 2026-12-13 (0d)  rows 32  release: swept 2026-12-13
   zola               OK      extracted 2026-12-13 (0d)  rows 89169  release: per source
-  zoning_districts   OK      extracted 2026-12-06 (6d)  rows 1053  release: service data last edited 2022-12-14
-  ztld               OK      extracted 2026-12-06 (6d)  rows 89301  release: 2026-11-05
+  zoning_districts   OK      extracted 2026-12-06 (7d)  rows 1053  release: service data last edited 2022-12-14
+  ztld               OK      extracted 2026-12-06 (7d)  rows 89301  release: 2026-11-05
