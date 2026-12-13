@@ -1,62 +1,77 @@
 datasets this run: ['zola']
 zola [     0s] carto dcp_mandatory_inclusionary_housing ...
-zola [     1s] carto dcp_mandatory_inclusionary_housing: 55 features
-zola [     1s] mih <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_mandatory_inclusionary_housing (ZoLa's own table): 55
-zola [     1s] carto dcp_inclusionary_housing ...
+zola [     0s] carto dcp_mandatory_inclusionary_housing: 55 features
+zola [     0s] mih <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_mandatory_inclusionary_housing (ZoLa's own table): 55
+zola [     0s] carto dcp_inclusionary_housing ...
 zola [     1s] carto dcp_inclusionary_housing: 9 features
 zola [     1s] ihda <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_inclusionary_housing (ZoLa's own table): 9
 zola [     1s] carto dcp_fresh_zones ...
-zola [     2s] carto dcp_fresh_zones: 3 features
-zola [     3s] fresh <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_fresh_zones (ZoLa's own table): 3
-zola [     3s] carto dcp_coastal_zone_boundary ...
-zola [     3s] carto dcp_coastal_zone_boundary: 1 features
-zola [     4s] coastal <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_coastal_zone_boundary (ZoLa's own table): 1
-zola [     4s] carto dcp_lower_density_growth_management_areas ...
-zola [     4s] carto dcp_lower_density_growth_management_areas: 1 features
-zola [     4s] ldgma <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_lower_density_growth_management_areas (ZoLa's own table): 1
-zola [     4s] carto dcp_waterfront_access_plan ...
-zola [     4s] carto dcp_waterfront_access_plan: 4 features
-zola [     4s] wap <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_waterfront_access_plan (ZoLa's own table): 4
-zola [     4s] carto dcp_appendixj_designated_mdistricts ...
-zola [     4s] carto dcp_appendixj_designated_mdistricts: 6 features
-zola [     4s] appj <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_appendixj_designated_mdistricts (ZoLa's own table): 6
-zola [     4s] soda https://data.cityofnewyork.us/resource/6ztr-wgff.geojson?$limit=200000
-zola [    13s] transit <- https://data.cityofnewyork.us/resource/6ztr-wgff.geojson?$limit=200000: 5
-zola [    13s] carto dcp_appendixi_transit_zones ...
-zola [    13s] carto dcp_appendixi_transit_zones: 1 features
-zola [    13s] appi <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_appendixi_transit_zones (ZoLa's own table): 1
-zola [    13s] carto dcp_e_designations ...
-zola [    14s] carto dcp_e_designations: 1783 features
-zola [    14s] edes <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_e_designations (ZoLa's own table): 1783
-zola [    14s] hxm3-23vy columns: ['air_code', 'air_date', 'bbl', 'borocode', 'ceqr_num', 'description', 'effective_date', 'enumber', 'hazmat_code', 'hazmat_date', 'noise_code', 'noise_date', 'taxblock', 'taxlot', 'ulurp_num', 'zoning_map']
-zola [    19s] edes detail: 2014 rows, 1984 Bronx BBLs
-zola [    19s] 2iga-a6mk columns: ['bbl', 'project_id', 'unverified_block', 'unverified_borough', 'unverified_lot', 'validated', 'validated_block', 'validated_borough', 'validated_date', 'validated_lot']
-zola [    50s] hgx4-8ukb columns: ['actions', 'app_filed_date', 'applicant_type', 'approval_date', 'borough', 'cc_district', 'ceqr_leadagency', 'ceqr_number', 'ceqr_type', 'certified_referred', 'community_district', 'completed_date', 'current_envmilestone', 'current_envmilestone_date', 'current_milestone', 'current_milestone_date', 'dcp_visibility', 'eas_eis', 'flood_zone_a', 'flood_zone_shadedx', 'mih_deepaffordability', 'mih_flag', 'mih_mapped_no_res', 'mih_option1', 'mih_option2', 'mih_workforce', 'noticed_date', 'primary_applicant', 'project_brief', 'project_id', 'project_name', 'project_status', 'public_status', 'ulurp_non', 'ulurp_numbers']
-zola [    51s] zap: 2205 projects, 5928 bbl rows
-zola [    51s] w9ak-ipjd columns: ['antenna', 'applicant_business_name', 'applicant_first_name', 'applicant_last_name', 'applicant_license', 'applicant_professional_title', 'applicant_street_name', 'applicants_middle_initial', 'approved_date', 'apt_condo_no_s', 'bbl', 'bin', 'block', 'boiler_equipment_work_type_', 'borough', 'building_type', 'built_1_information_value', 'built_2_a_information_value', 'built_2_b_information_value', 'built_2_information_value', 'census_tract', 'city', 'commmunity_board', 'council_district', 'curb_cut', 'current_status_date', 'earth_work_work_type_', 'exempt_from_nycecc', 'existing_dwelling_units', 'existing_height', 'existing_stories', 'fence', 'filing_date', 'filing_representative_business_name', 'filing_representative_city', 'filing_representative_first_name', 'filing_representative_last_name', 'filing_representative_middle_initial', 'filing_representative_state', 'filing_representative_street_name', 'filing_representative_zip', 'filing_review_type', 'filing_status', 'first_permit_date', 'foundation_work_type_', 'full_demolition_work_type_', 'general_construction_work_type_', 'green_roof_work_type_', 'house_no', 'in_compliance_with_nycecc', 'includes_permanent_removal', 'initial_cost', 'job_description', 'job_filing_number', 'job_type', 'latitude', 'little_e', 'longitude', 'lot', 'mechanical_systems_work_type_']
-zola [    63s] dob: 11894 filings
-zola [    65s] join start: 89169 lots
-zola [    67s] bulk mih: 1039 lots
-zola [    67s] bulk ihda: 939 lots
-zola [    72s] bulk fresh: 70962 lots
-zola [   114s] bulk coastal: 12012 lots
-zola [   114s] bulk ldgma: 14912 lots
-zola [   114s] bulk wap: 44 lots
-zola [   114s] bulk appj: 1698 lots
-zola [   119s] bulk transit: 89156 lots
-zola [   121s] bulk appi: 40178 lots
-zola [   121s] bulk edes: 0 lots
-zola [   121s] join 0
-zola [   121s] join 10000
-zola [   121s] join 20000
-zola [   121s] join 30000
-zola [   121s] join 40000
-zola [   121s] join 50000
-zola [   121s] join 60000
-zola [   122s] join 70000
-zola [   122s] join 80000
-zola: 89169 lots; 79794 with at least one layer; gaps: []
-  zola: 123s
+zola [     1s] carto dcp_fresh_zones: 3 features
+zola [     2s] fresh <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_fresh_zones (ZoLa's own table): 3
+zola [     2s] carto dcp_coastal_zone_boundary ...
+zola [     2s] carto dcp_coastal_zone_boundary: 1 features
+zola [     2s] coastal <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_coastal_zone_boundary (ZoLa's own table): 1
+zola [     2s] carto dcp_lower_density_growth_management_areas ...
+zola [     3s] carto dcp_lower_density_growth_management_areas: 1 features
+zola [     3s] ldgma <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_lower_density_growth_management_areas (ZoLa's own table): 1
+zola [     3s] carto dcp_waterfront_access_plan ...
+zola [     3s] carto dcp_waterfront_access_plan: 4 features
+zola [     3s] wap <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_waterfront_access_plan (ZoLa's own table): 4
+zola [     3s] carto dcp_appendixj_designated_mdistricts ...
+zola [     3s] carto dcp_appendixj_designated_mdistricts: 6 features
+zola [     3s] appj <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_appendixj_designated_mdistricts (ZoLa's own table): 6
+zola [     3s] soda https://data.cityofnewyork.us/resource/6ztr-wgff.geojson?$limit=200000
+zola [     7s] transit <- https://data.cityofnewyork.us/resource/6ztr-wgff.geojson?$limit=200000: 5
+zola [     7s] carto dcp_appendixi_transit_zones ...
+zola [     7s] carto dcp_appendixi_transit_zones: 1 features
+zola [     7s] appi <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_appendixi_transit_zones (ZoLa's own table): 1
+zola [     7s] carto dcp_e_designations ...
+zola [     8s] carto dcp_e_designations: 1783 features
+zola [     8s] edes <- https://carto.nycplanningdigital.com/api/v2/sql?q=SELECT * FROM dcp_e_designations (ZoLa's own table): 1783
+zola [     8s] hxm3-23vy columns: ['air_code', 'air_date', 'bbl', 'borocode', 'ceqr_num', 'description', 'effective_date', 'enumber', 'hazmat_code', 'hazmat_date', 'noise_code', 'noise_date', 'taxblock', 'taxlot', 'ulurp_num', 'zoning_map']
+zola [     9s] edes detail: 2014 rows, 1984 Bronx BBLs
+zola [     9s] 2iga-a6mk columns: ['bbl', 'project_id', 'unverified_block', 'unverified_borough', 'unverified_lot', 'validated', 'validated_block', 'validated_borough', 'validated_date', 'validated_lot']
+zola [    16s] hgx4-8ukb columns: ['actions', 'app_filed_date', 'applicant_type', 'approval_date', 'borough', 'cc_district', 'ceqr_leadagency', 'ceqr_number', 'ceqr_type', 'certified_referred', 'community_district', 'completed_date', 'current_envmilestone', 'current_envmilestone_date', 'current_milestone', 'current_milestone_date', 'dcp_visibility', 'eas_eis', 'flood_zone_a', 'flood_zone_shadedx', 'mih_deepaffordability', 'mih_flag', 'mih_mapped_no_res', 'mih_option1', 'mih_option2', 'mih_workforce', 'noticed_date', 'primary_applicant', 'project_brief', 'project_id', 'project_name', 'project_status', 'public_status', 'ulurp_non', 'ulurp_numbers']
+zola [    18s] zap: 2205 projects, 5928 bbl rows
+zola [    19s] w9ak-ipjd columns: ['antenna', 'applicant_business_name', 'applicant_first_name', 'applicant_last_name', 'applicant_license', 'applicant_professional_title', 'applicant_street_name', 'applicants_middle_initial', 'approved_date', 'apt_condo_no_s', 'bbl', 'bin', 'block', 'boiler_equipment_work_type_', 'borough', 'building_type', 'built_1_information_value', 'built_2_a_information_value', 'built_2_b_information_value', 'built_2_information_value', 'census_tract', 'city', 'commmunity_board', 'council_district', 'curb_cut', 'current_status_date', 'earth_work_work_type_', 'exempt_from_nycecc', 'existing_dwelling_units', 'existing_height', 'existing_stories', 'fence', 'filing_date', 'filing_representative_business_name', 'filing_representative_city', 'filing_representative_first_name', 'filing_representative_last_name', 'filing_representative_middle_initial', 'filing_representative_state', 'filing_representative_street_name', 'filing_representative_zip', 'filing_review_type', 'filing_status', 'first_permit_date', 'foundation_work_type_', 'full_demolition_work_type_', 'general_construction_work_type_', 'green_roof_work_type_', 'house_no', 'in_compliance_with_nycecc', 'includes_permanent_removal', 'initial_cost', 'job_description', 'job_filing_number', 'job_type', 'latitude', 'little_e', 'longitude', 'lot', 'mechanical_systems_work_type_']
+zola [    33s] dob: 11894 filings
+zola [    35s] join start: 89169 lots
+zola [    37s] bulk mih: 1039 lots
+zola [    37s] bulk ihda: 939 lots
+zola [    41s] bulk fresh: 70962 lots
+zola [    84s] bulk coastal: 12012 lots
+zola [    84s] bulk ldgma: 14912 lots
+zola [    84s] bulk wap: 44 lots
+zola [    84s] bulk appj: 1698 lots
+zola [    89s] bulk transit: 89156 lots
+zola [    91s] bulk appi: 40178 lots
+zola [    91s] bulk edes: 0 lots
+zola [    91s] carto dcp_zoning_districts ...
+zola [    92s] carto dcp_zoning_districts: 965 features
+zola [    92s] gdb zd: 965
+zola [    92s] carto dcp_commercial_overlays ...
+zola [    92s] carto dcp_commercial_overlays: 1572 features
+zola [    92s] gdb co: 1572
+zola [    92s] carto dcp_limited_height_districts ...
+zola [    92s] carto dcp_limited_height_districts: 0 features
+zola [    92s] carto dcp_zoning_map_amendments ...
+zola [    93s] carto dcp_zoning_map_amendments: 242 features
+zola [    93s] gdb am: 242
+zola [   116s] gdb shares zd: 89161 lots
+zola [   118s] gdb shares co: 9553 lots
+zola [   126s] gdb shares am: 44336 lots
+zola [   126s] join 0
+zola [   126s] join 10000
+zola [   126s] join 20000
+zola [   127s] join 30000
+zola [   127s] join 40000
+zola [   127s] join 50000
+zola [   127s] join 60000
+zola [   127s] join 70000
+zola [   127s] join 80000
+zola [   128s] bounty/snapshot/appendix_f_register.csv (453 rows: 315 UNRESOLVED)
+zola: 89169 lots; 80047 with at least one layer; gaps: []
+  zola: 130s
 
 SNAPSHOT STATUS
   acris              OK      extracted 2026-12-07 (5d)  rows -  release: -
