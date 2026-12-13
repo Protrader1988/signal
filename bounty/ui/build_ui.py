@@ -100,7 +100,7 @@ for r in csv.DictReader(gzip.open(os.path.join(BX, "dob_filings.csv.gz"), "rt"))
     date = (r.get("pre__filing_date") or r.get("filing_date") or r.get("latest_action_date") or "")[:10]
     det = f"DOB {r.get('system')} {r.get('job_type')} job {job} · {r.get('job_status_descrp') or r.get('filing_status') or ''} · units {r.get('proposed_dwelling_units') or 'n/a'}"
     bbl = (r.get("bbl") or "").split(".")[0]
-    for nm in {(r.get("owner_s_business_name") or "").strip(), f"{(r.get('owner_s_first_name') or '').strip()} {(r.get('owner_s_last_name') or '').strip()}".strip()}:
+    for nm in sorted({(r.get("owner_s_business_name") or "").strip(), f"{(r.get('owner_s_first_name') or '').strip()} {(r.get('owner_s_last_name') or '').strip()}".strip()}):
         if nm: add(nm, "DOB filing (Bronx)", bbl, addr, date, det, f"#lot-{lotix[('bronx', bbl)]}" if ("bronx", bbl) in lotix else "")
 mast = {m["document_id"]: m for m in csv.DictReader(gzip.open(os.path.join(BX, "acris_master.csv.gz"), "rt"))}
 legal = {}
