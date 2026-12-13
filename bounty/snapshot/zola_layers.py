@@ -92,7 +92,12 @@ def run(B, m):
             except Exception:
                 pass
         from shapely.prepared import prep   # prepared geometries: the one-polygon layers (coastal, Appendix I, LDGMA) are huge
-        idx[key] = (disp, STRtree(gs), [prep(x) for x in gs], ps); used[key] = f"{src} ({len(gs)} polygons)"
+        parts, owner = [], []
+        for j, x in enumerate(gs):
+            for q in (getattr(x, "geoms", None) or [x]):
+                if q.geom_type in ("Polygon", "MultiPolygon") and not q.is_empty:
+                    for qq in (getattr(q, "geoms", None) or [q]): parts.append(qq); owner.append(j)
+        idx[key] = (disp, STRtree(parts), owner, ps); used[key] = f"{src} ({len(gs)} polygons)"
         log(f"{key} <- {src}: {len(gs)}")
     # special districts already in the snapshot (DCP nysp_sd): Special Coastal Risk Districts by name
     sd = []
@@ -100,8 +105,7 @@ def run(B, m):
         for it in B.read_json_gz("special_districts.json.gz"):
             nm = " ".join(str(it["properties"].get(k) or "") for k in ("SDNAME", "SDLBL"))
             if re.search(r"coastal risk", nm, re.I):
-                from shapely.prepared import prep
-                sd.append((prep(make_valid(shape({"type": "Polygon", "coordinates": it["rings"]}))), nm.strip()))
+                sd.append(((make_valid(shape({"type": "Polygon", "coordinates": it["rings"]}))), nm.strip()))
         used["scrd"] = f"special_districts.json.gz (DCP nysp_sd): {len(sd)} Special Coastal Risk polygons in the Bronx extent"
     except Exception as e:
         gaps.append(f"Special Coastal Risk District: special_districts snapshot unreadable ({e})")
@@ -157,30 +161,41 @@ def run(B, m):
     ctxp = {r["bbl"]: r for r in B.read_csv_gz("lot_context.csv.gz")}
     out = []
     log(f"join start: {len(pluto)} lots")
-    import cProfile, pstats, io as _io
-    _pr = cProfile.Profile(); _pr.enable()
+    import numpy as _np
+    lotg = []
+    for r in pluto:
+        rings = geom.get(r["BBL"]) or []
+        try: g0 = make_valid(shape({"type": "Polygon", "coordinates": rings})) if rings else None
+        except Exception: g0 = None
+        lotg.append(g0 if (g0 is not None and not g0.is_empty) else None)
+    valid = [i for i, g0 in enumerate(lotg) if g0 is not None]
+    arr = _np.array([lotg[i] for i in valid], dtype=object)
+    HIT = {}   # key -> {lot index: set(layer feature idx)}
+    for key, (disp, tree, owner, ps) in idx.items():
+        li, pi = tree.query(arr, predicate="intersects")   # ZoLa's rule: ST_Intersects(layer, MapPLUTO lot); GEOS bulk, prepared
+        d = {}
+        for a, bq in zip(li, pi): d.setdefault(valid[a], set()).add(owner[bq])
+        HIT[key] = d; log(f"bulk {key}: {len(d)} lots")
+    sdt = STRtree([x for x, _ in sd]) if sd else None
+    SDH = {}
+    if sdt is not None:
+        li, pi = sdt.query(arr, predicate="intersects")
+        for a, bq in zip(li, pi): SDH[valid[a]] = sd[bq][1]
     for n, r in enumerate(pluto):
         if n % 10000 == 0: log(f"join {n}")
-        if n == 300:
-            _pr.disable(); _b = _io.StringIO(); pstats.Stats(_pr, stream=_b).sort_stats("cumulative").print_stats(18); print(_b.getvalue()[:4000], flush=True)
         b = r["BBL"]; rings = geom.get(b) or []
         row = {"bbl": b, "layers": "", "mih_detail": "", "ihda_detail": "", "fresh_detail": "", "coastal": "", "scrd": "", "ldgma": "", "wap": "", "appj": "",
                "transit_zone": "", "appendix_i": "", "gtz": (ctxp.get(b) or {}).get("gtz", ""), "edes_geo": "", "edes_detail": "", "zfa": "ZFA not evaluated: no published dataset"}
-        try:
-            g = make_valid(shape({"type": "Polygon", "coordinates": rings})) if rings else None
-        except Exception:
-            g = None
         hits = []
-        if g is not None and not g.is_empty:
-            for key, (disp, tree, gs, ps) in idx.items():
-                h = [ps[i] for i in tree.query(g) if gs[i].intersects(g)]   # ZoLa's rule: ST_Intersects(layer, MapPLUTO lot)
+        if lotg[n] is not None:
+            for key, (disp, tree, owner, ps) in idx.items():
+                h = [ps[i] for i in sorted(HIT[key].get(n, ()))]
                 if not h: continue
                 if key != "transit": hits.append(disp)
                 det = "; ".join(sorted({", ".join(f"{k}={v}" for k, v in p.items() if v not in (None, "") and not re.search(r"shape|objectid|globalid", k, re.I))[:160] for p in h}))
                 col = {"mih": "mih_detail", "ihda": "ihda_detail", "fresh": "fresh_detail", "coastal": "coastal", "ldgma": "ldgma", "wap": "wap", "appj": "appj", "transit": "transit_zone", "appi": "appendix_i", "edes": "edes_geo"}[key]
                 row[col] = det or "Y"
-            for sg, nm in sd:
-                if sg.intersects(g): hits.append("Special Coastal Risk District"); row["scrd"] = nm
+            if n in SDH: hits.append("Special Coastal Risk District"); row["scrd"] = SDH[n]
         e = ed.get(b, [])
         if e or (r.get("EDesigNum") or "").strip() or row["edes_geo"]:
             hits.append("Environmental Designation")
