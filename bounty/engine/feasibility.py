@@ -360,7 +360,8 @@ def main():
         uw = [r for r in inbox("underwriting.csv") if r.get("site_id") == s["id"]]
         if uw:
             facts["underwriting_muse"] = uw[-1]
-            if uw[-1].get("stale_banner"): facts["underwriting_muse_STALE"] = uw[-1]["stale_banner"]
+            _sb = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "inbox", "underwriting_STALE.md")
+            if os.path.exists(_sb): facts["underwriting_muse_STALE"] = open(_sb).read().strip()
         chk = checks.get(s["id"])
         if chk:
             facts["independent_check"] = {k: v for k, v in chk.items() if v and k not in ("id",)}

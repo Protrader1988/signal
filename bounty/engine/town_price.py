@@ -50,17 +50,22 @@ TOWN_LINES = {
 SWIS_TOWN = {"551700": "white-plains", "550800": "mount-vernon", "551000": "new-rochelle", "551200": "peekskill", "554801": "port-chester", "551800": "yonkers"}
 sys.path.insert(0, os.path.join(ROOT, "ui"))
 from names_addr import norm_addr
+WITHDRAWN = {}
 def asks(town, env):
     """Listing asks from the platform's own listings file (bounty/inbox/listings.csv), matched to a parcel by normalized address in the town."""
     name = {"white-plains": "White Plains", "mount-vernon": "Mount Vernon", "new-rochelle": "New Rochelle", "peekskill": "Peekskill", "port-chester": "Port Chester", "yonkers": "Yonkers"}[town]
     ix = {}
     for e in env: ix.setdefault(norm_addr(e.get("address", "")), e["printkey"])
     out = {}
+    try: ST = json.load(open(os.path.join(ROOT, "rules", "listing_status.json")))
+    except Exception: ST = {}
     for l in csv.DictReader(open(os.path.join(ROOT, "inbox", "listings.csv"))):
         if (l.get("town") or "").strip().lower() != name.lower(): continue
         try: pr = float(l.get("price") or 0)
         except ValueError: continue
         k = ix.get(norm_addr(l.get("address", "")))
+        if pr > 0 and k and k in ST:
+            WITHDRAWN[k] = f"Ask ${pr:,.0f} (listing {l['date']}) is not live: {ST[k]['status']} per {ST[k]['source']} ({ST[k]['date']}); reference only, not a price basis"; continue
         if pr > 0 and k and (k not in out or l["date"] > out[k][1]): out[k] = (pr, l["date"], f"listing ask ({l.get('source') or 'listings.csv'})")
     return out
 def actual_prices(town):
@@ -163,6 +168,7 @@ def run(town):
                   (f"- Acquisition (actual): ${acq:,.0f}, {'ask ' + sale[1] if sale[2].startswith('listing') else 'recorded arm' + chr(39) + 's-length sale ' + sale[1]} ({sale[2]}; LOCAL OBSERVED)" if acq is not None else "- Acquisition: NO ACTUAL PRICE in hand (no recorded sale, listing or contract)"),
                   (f"- Acquisition per buildable SF: ${psf:,.0f}/BSF; screen: {screen}" if psf is not None else f"- Ceiling the site can pay: {int(bsf):,} lawful BSF x $125 = ${ceil125:,.0f} maximum land (${ceil120:,.0f} at the $120 as-of-right screen); no verdict without an actual price"),
                   f"- Assessed value: {av_ref}",
+                  *([f"- {WITHDRAWN[pk]}"] if pk in WITHDRAWN else []),
                   f"- Hard cost: ${bsf * 200:,.0f} to ${bsf * 250:,.0f} ($200 to $250/SF; $200 is a floor)",
                   f"- TDC: ${bsf * 350:,.0f} to ${bsf * 400:,.0f} ($350 to $400/SF)",
                   (f"- All-in with acquisition: ${acq + bsf * 350:,.0f} to ${acq + bsf * 400:,.0f} (${(acq + bsf * 350) / units:,.0f} to ${(acq + bsf * 400) / units:,.0f} per unit)" if acq is not None else f"- All-in at the $125 ceiling: ${ceil125 + bsf * 350:,.0f} to ${ceil125 + bsf * 400:,.0f} (${(ceil125 + bsf * 350) / units:,.0f} to ${(ceil125 + bsf * 400) / units:,.0f} per unit)")]
