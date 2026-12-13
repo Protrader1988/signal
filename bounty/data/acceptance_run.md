@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T19:26:50Z · finished 2026-12-13T19:27:32Z · code bc8181c
+Started 2026-12-13T19:33:26Z · finished 2026-12-13T19:34:22Z · code c74b3f7b
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 19:27 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 19:34 UTC
 
 ```
 == brief_test.mjs
@@ -322,7 +322,7 @@ PASS  TB1 every brief sits in a district the town's verified ledger reads and ci
 PASS  TB2 every envelope line is section-cited to the town's own code
 PASS  TB3 Nikko's pricing only: verdicts only on recorded arm's-length sales (230), ceiling math elsewhere; no equalization; cost conventions printed
 PASS  TB7 existing apartment buildings (class 411) excluded from every town universe (Nikko, Dec 13); excluded count per town: white-plains 169, mount-vernon 79, new-rochelle 915, peekskill 18, port-chester 1, yonkers 1949
-PASS  TB4 every new town brief and finder row HELD for Muse's verification
+PASS  TB4 release (Nikko, Dec 13): every New Rochelle, Yonkers, Peekskill and Port Chester brief and finder row LIVE, recorded in town_release.json
 PASS  TB5 parking in spaces only (no dollars); inclusionary rule (or its MISSING) printed
 PASS  TB6 parcels with no computable envelope are named, not priced: new-rochelle 204, peekskill 137, port-chester 1308, yonkers 2456 (form-based districts await a massing convention)
 == yimby_test.py
@@ -333,4 +333,4 @@ PASS  YB3 leads stay leads: no YIMBY item appears in a brief or finder file (0 f
 
 ## Aggregate
 
-TOTAL: 276 PASS / 0 FAIL (counted from the lines above; code bc8181c, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 276 PASS / 0 FAIL (counted from the lines above; code c74b3f7b, clean committed tree for engine, envelope and rules at run start)
