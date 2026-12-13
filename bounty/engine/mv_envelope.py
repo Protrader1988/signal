@@ -76,7 +76,22 @@ def env(d, lot, pk, geom=None):
             return u, bsf, f"§267-19.A {t} (GEOMETRY-MEASURED width {f:.1f} ft): {st} stories, {cov:.0%} coverage with the tier plate cap ({int(float(mr['plate_sf'])):,} SF plate); residential on floors 2-{st} (ground floor commercial); envelope per Muse's mx1-geometry-widths file", cond + "; Planning Board story bonus discretionary, not priced; " + "; ".join(xf)
         return math.floor(bsf / DIV), bsf, f"§267-19.A {t} (GEOMETRY-MEASURED width {f:.1f} ft): {st} stories, {cov:.0%} coverage; residential on floors 2-{st} (ground floor commercial)", cond + "; Planning Board story bonus discretionary, not priced; " + "; ".join(xf)
     if d.startswith("MVW"):
-        return None, None, "MVW is form-based (§267-19.B): no FAR or density figure; unit count MISSING until a massing convention is set", ""
+        # Option 3 (Nikko, Dec 13): subdistrict by subdistrict, conservative form governing. Form standards §267-19.B (Muse-verified ledger).
+        bonus = "§267-19.B(7) Hub density bonus (Council, discretionary) not priced; no affordability mandate in §267-19.B"
+        if d == "MVW-C":
+            if lot < 4800: return None, None, "below the MVW-C mixed-use building minimum lot (about 4,800 SF / 0.11 ac)", bonus
+            bsf = 0.60 * lot * 5
+            return math.floor(bsf / DIV), bsf, "§267-19.B MVW-C mixed-use building: 60 ft (read as 6 stories, inference), 60% coverage, ground floor commercial; residential on floors 2-6", bonus
+        if lot < 7400: return None, None, f"below the {d} apartment-building minimum lot (about 7,400 SF / 0.17 ac)", bonus
+        # apartment form: 70 ft read as 7 stories; units capped by 200 SF/unit usable open space. Coverage is not stated for this form, so the footprint is
+        # the one where the floor-area cap and the open-space cap meet: 7F/795 = (lot - F)/200.
+        F = lot * (1 / 200) / (7 / DIV + 1 / 200)
+        u = min(math.floor(7 * F / DIV), math.floor((lot - F) / 200))
+        wv = mrr_width(geom)
+        tw = lot >= 15000 and wv >= 100
+        fl = [bonus, "usable open space counted as all unbuilt lot area; any surface parking area would lower the cap"]
+        if tw: fl.append(f"tower-on-podium conditions met (lot {int(lot):,} SF >= 15,000; GEOMETRY-MEASURED width {wv:.1f} ft >= 100): tower envelope NOT priced until a tower plate convention is set; apartment form governs")
+        return u, u * DIV, f"§267-19.B {d} apartment building (conservative form): 70 ft read as 7 stories (inference); units capped by 200 SF/unit usable open space (footprint {F:,.0f} SF solves both caps)", "; ".join(fl)
     return None, None, "not in the firm set", ""
 FIRM = ("RMF-10", "RMF-15", "TOD-1", "DTOAD", "MX-1")
 rows = []

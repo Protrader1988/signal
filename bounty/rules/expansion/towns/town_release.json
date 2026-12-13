@@ -4,14 +4,26 @@
   "released": true,
   "by": "Nikko",
   "date": "2026-12-13",
-  "verified_by": "Muse"
+  "verified_by": "Muse",
+  "repricing": {
+   "held": true,
+   "date": "2026-12-13",
+   "by": "Nikko",
+   "note": "Assessment/equalization acquisition proxy rejected; re-priced on Nikko's conventions only; HELD for Muse's verification. The towns' release stands."
+  }
  },
  "mount-vernon": {
   "released": true,
   "by": "Nikko",
   "date": "2026-12-13",
   "verified_by": "Muse",
-  "held_districts": [],
+  "held_districts": [
+   "MVW-H",
+   "MVW-H (NC)",
+   "MVW-C",
+   "MVW-T",
+   "MVW-T (NC)"
+  ],
   "mx1_release": {
    "released": true,
    "by": "Nikko",
@@ -19,6 +31,16 @@
    "verified_by": "Muse",
    "basis": "Muse's certification of the MX-1 verification on the reconciled run (258 PASS / 0 FAIL, code 3e2ece7); GEOMETRY-MEASURED width convention adopted Dec 13",
    "scope": "33 MX-1 briefs and finder rows"
+  },
+  "repricing": {
+   "held": true,
+   "date": "2026-12-13",
+   "by": "Nikko",
+   "note": "Assessment/equalization acquisition proxy rejected; re-priced on Nikko's conventions only; HELD for Muse's verification. The towns' release stands."
+  },
+  "mvw": {
+   "convention": "Option 3 (Nikko, Dec 13): subdistrict by subdistrict, conservative form governing",
+   "held": true
   }
  }
 }

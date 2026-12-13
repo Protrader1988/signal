@@ -9,7 +9,7 @@ F = {t: list(csv.DictReader(open(os.path.join(R, "data", f"town_finder_{t}.csv")
 mv, wp = B["mount-vernon"], B["white-plains"]
 lay = list(csv.DictReader(open(os.path.join(R, "inbox/mount-vernon-geography-2026-12-13/mv_parcel_zoning.csv"))))
 FIRM = ("RMF-10", "RMF-15", "TOD-1", "DTOAD", "MX-1")
-ok(mv and all(re.search(r"District (\S+); basis: ", t) and re.search(r"District (\S+);", t).group(1) in FIRM + tuple(d for d in ("MVW-H", "MVW-C", "MVW-T")) for t in mv.values()), f"TP1 Mount Vernon: {len(mv)} briefs, all in the firm set, each printing its district basis")
+ok(mv and all(re.search(r"District (.+?); basis: ", t) and re.search(r"District (.+?); basis", t).group(1) in FIRM + ("MVW-H", "MVW-H (NC)", "MVW-C", "MVW-T", "MVW-T (NC)") for t in mv.values()), f"TP1 Mount Vernon: {len(mv)} briefs, all in the firm set, each printing its district basis")
 ok(all(re.search(r"COUNTY DEPICTION|ADOPTED LAW", t) for t in mv.values()) and all(("COUNTY DEPICTION" in t) == ("district depiction: COUNTY DEPICTION" in t) for t in mv.values()), "TP2 basis labels as delivered (COUNTY DEPICTION flagged on base districts; ADOPTED LAW on TOD-1/DTOAD/MX-1), none upgraded")
 park = [l for t in mv.values() for l in t.splitlines() if l.startswith("- Parking")]
 ok(park and not any("$" in l for l in park) and all("Inclusionary: none citywide" in t and "Nov 1, 2025 to Jan 31, 2027" in t for t in mv.values()), f"TP3 Mount Vernon: parking in spaces only, no parking dollars ({len(park)} parking lines); no inclusionary; in-lieu window printed as a fact")
@@ -21,15 +21,27 @@ ok(len(un) == 6 and len(dt) == 40 and not any(p["PRINTKEY"] in ("165.70-3123-11"
 rmfsc = [t for t in mv.values() if "RMF-SC overlay" in t]
 ok(all("not parcel-accurate" in t for t in rmfsc), f"TP6 RMF-SC overlay prints flagged wherever carried ({len(rmfsc)} briefs)")
 def acc(t):
+    bsf = float(re.search(r"([\d,]+) SF buildable", t).group(1).replace(",", ""))
     m = re.search(r"Acquisition per buildable SF: \$([\d,]+)/BSF; screen: (.+)", t)
-    if not m: return "MISSING" in t
-    v = float(m.group(1).replace(",", "")); s = m.group(2)
-    return (v <= 120 and s.startswith("PASS at $120")) or (120 < v <= 125 and "approvals" in s) or (v > 125 and s.startswith("FAIL")) or (round(v) in (120, 125))
-ok(all(acc(t) for b in B.values() for t in b.values()), "TP7 every screen line agrees with its $/BSF against $120 / $125")
+    if m:   # a verdict only on an actual recorded price
+        v = float(m.group(1).replace(",", "")); sc = m.group(2)
+        return "Acquisition (actual): $" in t and "recorded arm's-length sale" in t and ((v <= 120 and sc.startswith("PASS at $120")) or (120 < v <= 125 and "approvals" in sc) or (v > 125 and sc.startswith("FAIL")) or round(v) in (120, 125))
+    c = re.search(r"Ceiling the site can pay: ([\d,]+) lawful BSF x \$125 = \$([\d,]+) maximum land", t)
+    return bool(c) and abs(float(c.group(2).replace(",", "")) - 125 * float(c.group(1).replace(",", ""))) < 1 and "Acquisition: NO ACTUAL PRICE" in t and "screen:" not in t
+allb = [t for b in B.values() for t in b.values()]
+ok(all(acc(t) for t in allb) and not any(re.search(r"equaliz", t, re.I) for t in allb) and all(re.search(r"- Assessed value: (assessed total \$[\d,]+ on the NYS .* \(reference only; not a price; no verdict rests on it\)|assessed value not on the roll)", t) for t in allb), f"TP7 pricing on Nikko's numbers only: verdicts only on actual recorded prices ({sum('Acquisition (actual)' in t for t in allb)}), ceiling math (lawful BSF x $125) on the rest ({sum('Ceiling the site can pay' in t for t in allb)}); no equalization proxy; assessed value a labeled reference line only")
+ok(all("$200 is a floor" in t and "($350 to $400/SF)" in t for t in allb), "TP7b hard cost $200-250/SF with the $200 floor and TDC $350-400/SF on every brief")
 pub = re.compile(r"owner of record (CITY OF|COUNTY OF|STATE OF|DORMITORY|HOUSING AUTH|(THE )?(CITY|WHITE PLAINS|MOUNT VERNON|MT VERNON)( CITY)? \()", re.I)
-ok(not any(pub.search(t) for b in B.values() for t in b.values()) and not any(".." in f for f in wp) and all("assessed total" in t or "Acquisition: MISSING" in t for b in B.values() for t in b.values()), f"TP8 owner filter and condominium set-aside applied; every acquisition cites roll and equalization (WP {len(wp)} briefs)")
+ok(not any(pub.search(t) for b in B.values() for t in b.values()) and not any(".." in f for f in wp) , f"TP8 owner filter and condominium set-aside applied (WP {len(wp)} briefs)")
 REL = json.load(open(os.path.join(R, "rules", "expansion", "towns", "town_release.json")))
-isx = lambda t: "District MX-1" in t
-ok(all(REL[t].get("released") for t in B) and all("**LIVE: released by Nikko on 2026-12-13 after Muse's verification.**" in t and "HELD" not in t for b in B.values() for t in b.values()) and all(r["status"] == "LIVE (released 2026-12-13)" for f in F.values() for r in f), "TP9 release (Nikko, Dec 13): every town brief and finder row is LIVE, none HELD (MX-1 included)")
-mxb = [t for t in mv.values() if isx(t)]; mxr = [r for r in F["mount-vernon"] if r["district"] == "MX-1"]
-ok(len(mxb) == 33 and len(mxr) == 33 and REL["mount-vernon"].get("mx1_release", {}).get("released") and not REL["mount-vernon"].get("held_districts") and all("**LIVE:" in t for t in mxb) and all(r["status"].startswith("LIVE") for r in mxr) and not any(re.search(r"District MVW", t) for t in mv.values()) and not any(r["district"].startswith("MVW") for r in F["mount-vernon"]), f"TP10 MX-1 released LIVE per town_release.json mx1_release ({len(mxb)} briefs, {len(mxr)} rows); MVW stays unpriced (no briefs, no rows)")
+isw = lambda t: bool(re.search(r"District MVW", t))
+nonw = [t for t in allb if not isw(t)]
+ok(all(REL[t].get("released") for t in B) and all("**LIVE: released by Nikko on 2026-12-13 after Muse's verification.**" in t and "Re-pricing 2026-12-13" in t and "HELD for Muse's verification" in t for t in nonw) and all(r["status"] == "LIVE (released 2026-12-13); re-pricing HELD for Muse verification" for f in F.values() for r in f if not r["district"].startswith("MVW")), f"TP9 towns' release stands ({len(nonw)} briefs LIVE) and the re-pricing is marked HELD for Muse on every one")
+mxb = [t for t in mv.values() if "District MX-1" in t]; mxr = [r for r in F["mount-vernon"] if r["district"] == "MX-1"]
+ok(len(mxb) == 33 and len(mxr) == 33 and REL["mount-vernon"].get("mx1_release", {}).get("released") and all("**LIVE:" in t for t in mxb), f"TP10 MX-1 release recorded and standing ({len(mxb)} briefs, {len(mxr)} rows LIVE)")
+wb = [t for t in mv.values() if isw(t)]; wr = [r for r in F["mount-vernon"] if r["district"].startswith("MVW")]
+we = [e for e in csv.DictReader(open(os.path.join(R, "data", "mv_envelope.csv"))) if e["district"].startswith("MVW")]
+okc = all("MVW-C mixed-use building: 60 ft" in e["envelope_basis"] and "60% coverage" in e["envelope_basis"] and "ground floor commercial" in e["envelope_basis"] for e in we if e["district"] == "MVW-C" and e["units"])
+okh = all("apartment building (conservative form)" in e["envelope_basis"] and "200 SF/unit usable open space" in e["envelope_basis"] for e in we if e["district"] != "MVW-C" and e["units"])
+okt = all("tower envelope NOT priced" in e["flags"] for e in we if "tower-on-podium" in e["flags"])
+ok(wb and len(wb) == len(wr) and okc and okh and okt and all("**HELD:" in t and "LIVE" not in t for t in wb) and all(r["status"] == "HELD for Muse verification" for r in wr) and all("§267-19.B(8)" in t for t in wb), f"TP11 MVW Option 3: MVW-C mixed-use form, MVW-H/T conservative apartment form ({sum('tower-on-podium' in e['flags'] for e in we)} tower-qualifying parcels priced on the apartment form, tower unpriced); {len(wb)} briefs and rows HELD for Muse; §267-19.B(8) parking in spaces")
