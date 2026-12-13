@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T13:22:43Z · finished 2026-12-13T13:23:28Z · code 494e2d7
+Started 2026-12-13T13:26:57Z · finished 2026-12-13T13:27:59Z · code 99936452
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -13,12 +13,12 @@ Inputs (sha256, first 12):
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
 - bounty/engine/subsidy_params.json 58bead2f4cc7
-- bounty/snapshot/manifest.json dd134ca3b58b
+- bounty/snapshot/manifest.json ba63223cec3f
 
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 13:23 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 13:27 UTC
 
 ```
 == brief_test.mjs
@@ -246,8 +246,8 @@ PASS  ZL5 Limited Height: ZoLa's dcp_limited_height_districts has no polygon in 
 PASS  ZL5 Boone split lot (R7A/R7X in the geodatabase, R7A in MapPLUTO) prints its disagreement
 PASS  ZL6 500 Gerard prints its Appendix F determination (IHDA: within Lower Concourse)
 PASS  ZL6 Appendix F register bounty/snapshot/appendix_f_register.csv: 453 rows, 0 UNRESOLVED
-FAIL  ZL7 1720 Boone E-277: hazmat, air and noise NOT SATISFIED; OER Final NOS null; no ACRIS line
-FAIL  ZL8 live briefs with an (E): 32; with per-component lines and OER cross-check: 0; undetermined or ACRIS-based: 32
+PASS  ZL7 1720 Boone E-277: hazmat, air and noise NOT SATISFIED; OER Final NOS null; no ACRIS line
+PASS  ZL8 live briefs with an (E): 32; with per-component lines and OER cross-check: 32; undetermined or ACRIS-based: 0
 == expansion zoning rule
 PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 5 towns counted
 == input_register.mjs (Job 16)
@@ -301,4 +301,4 @@ PASS  LD6 no assembly-flagged row is letter-ready; 13726 rows print 'assembly-fl
 
 ## Aggregate
 
-TOTAL: 246 PASS / 2 FAIL (counted from the lines above; code 494e2d7, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 248 PASS / 0 FAIL (counted from the lines above; code 99936452, clean committed tree for engine, envelope and rules at run start)
