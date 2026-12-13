@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T14:04:05Z · finished 2026-12-13T14:04:48Z · code c17b839
+Started 2026-12-13T14:03:19Z · finished 2026-12-13T14:04:34Z · code c17b839f
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -311,4 +311,4 @@ PASS  TP9 every town brief and finder row is HELD for Muse's verification
 
 ## Aggregate
 
-TOTAL: 257 PASS / 0 FAIL (counted from the lines above; code c17b839, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 257 PASS / 0 FAIL (counted from the lines above; code c17b839f, clean committed tree for engine, envelope and rules at run start)
