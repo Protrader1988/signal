@@ -1,13 +1,12 @@
-datasets this run: ['yimby']
-yimby: 32 items in the window via WordPress REST /wp-json/wp/v2/posts; 32 new; states {'UNPARSED': 12, 'VERIFIED DOB+ZAP': 6, 'VERIFIED DOB': 5, 'NO MATCH': 8, 'OUTSIDE NYC or borough not stated': 1}
-  yimby: 48s
+MapPLUTO live version 26v3; snapshot 26v3
+datasets this run: []
 
 SNAPSHOT STATUS
   acris              OK      extracted 2026-12-07 (6d)  rows -  release: -
   acris_legals       OK      extracted 2026-12-07 (6d)  rows 22350  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
   acris_master       OK      extracted 2026-12-07 (6d)  rows 20120  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
   acris_parties      OK      extracted 2026-12-07 (6d)  rows 52838  release: ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published)
-  context            OK      extracted 2026-12-12 (0d)  rows 89169  release: derived
+  context            OK      extracted 2026-12-12 (1d)  rows 89169  release: derived
   dcm_streets        OK      extracted 2026-12-06 (7d)  rows 4803  release: service data last edited 2025-12-01
   dcp_layers         OK      extracted 2026-12-06 (7d)  rows -  release: -
   dec_remediation    OK      extracted 2026-12-07 (6d)  rows 9276  release: updated 2026-12-06
@@ -18,7 +17,7 @@ SNAPSHOT STATUS
   fema               OK      extracted 2026-12-06 (7d)  rows -  release: -
   fema_panels        OK      extracted 2026-12-06 (7d)  rows 52  release: effective 2007-09-05 to 2019-08-28
   fema_zones         OK      extracted 2026-12-06 (7d)  rows 799  release: DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28
-  gtz                OK      extracted 2026-12-12 (0d)  rows 15  release: updated 2025-12-09
+  gtz                OK      extracted 2026-12-12 (1d)  rows 15  release: updated 2025-12-09
   hud_qct_dda        OK      extracted 2026-12-07 (5d)  rows 89169  release: 2026 designations, effective 2026-01-01 (FR 2025-09-30)
   lot_geom           OK      extracted 2026-12-06 (7d)  rows 89169  release: 26v3
   mih_areas          OK      extracted 2026-12-06 (7d)  rows 55  release: service data last edited 2026-11-23
