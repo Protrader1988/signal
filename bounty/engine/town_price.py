@@ -73,8 +73,11 @@ def run(town):
         pk_txt, pk_src = PARK[town](d)
         basis = e.get("district_basis") or "City zoning layer (ZoningWPcurrent) joined to county parcels; Muse-verified pack"
         flags = "; ".join(x for x in [e.get("flags", ""), "district depiction: COUNTY DEPICTION" if "COUNTY DEPICTION" in basis else "", "RMF-SC overlay text on this parcel; overlay footprint not parcel-accurate" if "RMF-SC" in (e.get("county_overlay") or "") else ""] if x)
+        held_d = d in rel_t.get("held_districts", [])
+        row_banner = "**HELD: not live until Muse verifies (MX-1 width convention, adopted Dec 13).**" if held_d else banner
+        row_status = "HELD for Muse verification" if held_d else status
         lines = [f"# {e['address']} ({pk}), {'White Plains' if town == 'white-plains' else 'Mount Vernon'}, NY",
-                 "", banner, "",
+                 "", row_banner, "",
                  "## 1. Site", f"- Print key {pk}; lot {int(float(e['lot_sf'])):,} SF; property class {cls or 'n/a'}; owner of record {owner or 'n/a'} (NYS {rel})",
                  f"- District {d}; basis: {basis}",
                  "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e.get('envelope_basis') or e.get('basis')}; 795 SF/unit divisor)"]
@@ -101,7 +104,7 @@ def run(town):
         fn = pk.replace("/", "_") + ".md"
         open(os.path.join(out_dir, fn), "w").write("\n".join(lines) + "\n")
         finder.append({"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"],
-                       "acq": "" if acq is None else round(acq), "acq_per_bsf": "" if psf is None else round(psf, 1), "screen": screen, "owner": owner, "class": cls, "status": status})
+                       "acq": "" if acq is None else round(acq), "acq_per_bsf": "" if psf is None else round(psf, 1), "screen": screen, "owner": owner, "class": cls, "status": row_status})
     finder.sort(key=lambda x: (x["acq_per_bsf"] == "", x["acq_per_bsf"] if x["acq_per_bsf"] != "" else 0))
     with open(os.path.join(ROOT, "data", f"town_finder_{town}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(finder[0].keys())); w.writeheader(); w.writerows(finder)

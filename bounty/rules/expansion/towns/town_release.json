@@ -1,3 +1,18 @@
-{"_note": "Release state for the Westchester town briefs and finder rows. Released by Nikko, Dec 13, 2026, after Muse verified the builds (257 PASS / 0 FAIL, TP1-TP9). MX-1 (frontage MISSING) and MVW (no massing convention) stay unpriced: no briefs, no finder rows.",
- "white-plains": {"released": true, "by": "Nikko", "date": "2026-12-13", "verified_by": "Muse"},
- "mount-vernon": {"released": true, "by": "Nikko", "date": "2026-12-13", "verified_by": "Muse"}}
+{
+ "_note": "Release state for the Westchester town briefs and finder rows. Released by Nikko, Dec 13, 2026, after Muse verified the builds (257 PASS / 0 FAIL, TP1-TP9). MX-1 (frontage MISSING) and MVW (no massing convention) stay unpriced: no briefs, no finder rows. MX-1 priced Dec 13 under Nikko's GEOMETRY-MEASURED width convention and HELD for Muse's verification (not part of the Dec 13 release).",
+ "white-plains": {
+  "released": true,
+  "by": "Nikko",
+  "date": "2026-12-13",
+  "verified_by": "Muse"
+ },
+ "mount-vernon": {
+  "released": true,
+  "by": "Nikko",
+  "date": "2026-12-13",
+  "verified_by": "Muse",
+  "held_districts": [
+   "MX-1"
+  ]
+ }
+}

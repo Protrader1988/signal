@@ -19,7 +19,21 @@ rp = os.path.join(ROOT, "snapshot/mount-vernon/roll.csv.gz")
 if os.path.exists(rp):
     import gzip
     for r in csv.DictReader(gzip.open(rp, "rt")): front[r.get("print_key_code", "").strip()] = r.get("front")
-def env(d, lot, pk):
+# MX-1 frontage convention (Nikko, Dec 13): lot width = short side of the parcel polygon's minimum-area rectangle, State Plane feet,
+# printed as GEOMETRY-MEASURED width. Muse's per-parcel file is the source when present; the same measurement is computed here as a cross-check.
+from shapely.geometry import shape as _shape
+WD = os.path.join(ROOT, "inbox/mount-vernon-geography-2026-12-13/mx1-geometry-widths-2026-12-13.csv")
+MW, MFLAG = {}, {}
+if os.path.exists(WD):
+    for r in csv.DictReader(open(WD)):
+        k = next((r[c] for c in r if c.lower() in ("printkey", "print_key", "print_key_code", "parcel")), None)
+        wv = next((r[c] for c in r if "width" in c.lower() and "flag" not in c.lower()), None)
+        fl = "; ".join(v for c, v in r.items() if any(x in c.lower() for x in ("flag", "note", "warning")) and v)
+        if k and wv: MW[k.strip()] = float(wv); MFLAG[k.strip()] = fl
+def mrr_width(geom):
+    c = list(_shape(geom).minimum_rotated_rectangle.exterior.coords)
+    return min(math.dist(c[0], c[1]), math.dist(c[1], c[2]))
+def env(d, lot, pk, geom=None):
     """returns (units, bsf, basis, flags) or (None, None, reason, flags)"""
     if d == "RMF-10":
         if lot < 10000: return None, None, "below RMF-10 10,000 SF minimum lot", ""
@@ -39,15 +53,20 @@ def env(d, lot, pk):
         if lot < 5000: return None, None, "below DTOAD 5,000 SF building-type minimum", ""
         return math.floor(7.5 * lot / DIV), 7.5 * lot, "§267-27.3C: FAR 7.5 (Medium-High Mixed Use / Multi-Family Apartments; the four High-Density parcels' FAR 8.0 not assigned per parcel)", "+3-story Council bonus discretionary, not priced" + ("; Multi-Family Apartments type needs 7,500 SF" if lot < 7500 else "")
     if d == "MX-1":
-        f = front.get(pk)
-        try: f = float(f); assert f > 0
-        except (TypeError, ValueError, AssertionError): return None, None, "MX-1 tier needs lot frontage: MISSING (the 2025 NYS roll carries front = 0 for Mt Vernon parcels)", "§267-19.A(10)(g): no less than 50% of residential units market rate"
+        mine = mrr_width(geom)
+        f = MW.get(pk, mine); src = "Muse file mx1-geometry-widths-2026-12-13.csv" if pk in MW else "computed here by the adopted method (Muse's file not yet in the repo)"
+        xf = [f"GEOMETRY-MEASURED width {f:.1f} ft (short side of the parcel's minimum-area rectangle, State Plane feet; not surveyed or roll frontage; {src})"]
+        if pk in MW and abs(MW[pk] - mine) > 0.5: xf.append(f"cross-check: computed width {mine:.1f} ft differs from Muse's {MW[pk]:.1f} ft")
+        if any(abs(f - k) <= 5 for k in (45, 65, 90)): xf.append("within 5 ft of a tier threshold")
+        if MFLAG.get(pk): xf.append(MFLAG[pk])
+        cond = "§267-19.A(10)(g): no less than 50% of residential units market rate"
+        if f < 45: return None, None, f"MX-1 GEOMETRY-MEASURED width {f:.1f} ft is under the 45 ft Tier 3 minimum: assembly-scale, unpriced", cond + "; " + "; ".join(xf)
         if f >= 90: st, cov, t = 6, 0.90, "Tier 1"
         elif f >= 65: st, cov, t = 5, 0.90, "Tier 2"
         elif f >= 45: st, cov, t = 3, 1.00, "Tier 3"
         else: return None, None, f"MX-1 frontage {f:g} ft below the 45 ft Tier 3 minimum", "§267-19.A(10)(g): no less than 50% of residential units market rate"
         bsf = cov * lot * (st - 1)   # mixed-use form: ground floor commercial, residential above
-        return math.floor(bsf / DIV), bsf, f"§267-19.A {t} (frontage {f:g} ft, NYS roll): {st} stories, {cov:.0%} coverage; residential on floors 2-{st} (ground floor commercial)", "§267-19.A(10)(g): no less than 50% of residential units market rate; Planning Board story bonus discretionary, not priced"
+        return math.floor(bsf / DIV), bsf, f"§267-19.A {t} (GEOMETRY-MEASURED width {f:.1f} ft): {st} stories, {cov:.0%} coverage; residential on floors 2-{st} (ground floor commercial)", cond + "; Planning Board story bonus discretionary, not priced; " + "; ".join(xf)
     if d.startswith("MVW"):
         return None, None, "MVW is form-based (§267-19.B): no FAR or density figure; unit count MISSING until a massing convention is set", ""
     return None, None, "not in the firm set", ""
@@ -56,7 +75,7 @@ rows = []
 for f in json.load(open(G))["features"]:
     p = f["properties"]; d = (p.get("district_final") or "").strip()
     if not (d in FIRM or d.startswith("MVW")): continue
-    lot = area(f["geometry"]); u, bsf, basis, flags = env(d, lot, p["PRINTKEY"])
+    lot = area(f["geometry"]); u, bsf, basis, flags = env(d, lot, p["PRINTKEY"], f["geometry"])
     rows.append({"printkey": p["PRINTKEY"], "sbl": p["SBL"], "address": p["address"], "district": d, "district_basis": p["district_basis"],
                  "county_overlay": p.get("county_overlay") or "", "lot_sf": int(lot), "units": "" if u is None else u, "bsf": "" if bsf is None else int(bsf),
                  "envelope_basis": basis, "flags": flags})
