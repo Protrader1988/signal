@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T17:43:32Z · finished 2026-12-13T17:44:23Z · code 75fe26e
+Started 2026-12-13T18:21:46Z · finished 2026-12-13T18:22:30Z · code 52d656c
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 17:44 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 18:22 UTC
 
 ```
 == brief_test.mjs
@@ -248,6 +248,12 @@ PASS  ZL6 500 Gerard prints its Appendix F determination (IHDA: within Lower Con
 PASS  ZL6 Appendix F register bounty/snapshot/appendix_f_register.csv: 453 rows, 0 UNRESOLVED
 PASS  ZL7 1720 Boone E-277: hazmat, air and noise NOT SATISFIED; OER Final NOS null; no ACRIS line
 PASS  ZL8 live briefs with an (E): 32; with per-component lines and OER cross-check: 32; undetermined or ACRIS-based: 0
+== livemap_test.mjs
+PASS  LM1 read log: 1 worked session(s) logged, every schema field present (date, reader, method, zola_url, zoning_seen, lot_lines, layers_seen, owner_as_displayed, context, notes)
+PASS  LM2 1720 Boone: gate PASSED on the logged session; owner and layers agree; the R7A/R7X line seen across the lot prints as a disagreement with MapPLUTO's single R7A
+PASS  LM3 every decision-stage brief carries the gate: 92 PURSUE/HOLD briefs; 1 read live, 91 flagged DECISION GATE (not read)
+PASS  LM4 no gate block on 16 non-decision briefs (PASS, dead, church-held)
+PASS  LM5 assembly 2030150017+18+19: gate NOT PASSED until every lot in it is read (17 and 18 not read)
 == expansion zoning rule
 PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 5 towns counted
 == input_register.mjs (Job 16)
@@ -310,8 +316,10 @@ PASS  TP8 owner filter and condominium set-aside applied (WP 513 briefs)
 PASS  TP9 full release (Nikko, Dec 13): re-pricing hold cleared; every town brief (704) and finder row LIVE, none HELD
 PASS  TP10 MX-1 release recorded and standing (33 briefs, 33 rows LIVE)
 PASS  TP11 MVW Option 3: MVW-C mixed-use form, MVW-H/T conservative apartment form (13 tower-qualifying parcels priced on the apartment form, tower unpriced); 38 briefs and rows released LIVE; §267-19.B(8) parking in spaces
+== yimby_test.py
+FAIL  YB0 yimby_leads.csv present (weekly snapshot dataset 'yimby')
 ```
 
 ## Aggregate
 
-TOTAL: 260 PASS / 0 FAIL (counted from the lines above; code 75fe26e, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 265 PASS / 1 FAIL (counted from the lines above; code 52d656c, clean committed tree for engine, envelope and rules at run start)
