@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-13T19:34:23Z · finished 2026-12-13T19:35:17Z · code c74b3f7
+Started 2026-12-13T20:34:09Z · finished 2026-12-13T20:35:03Z · code f0f7f96f
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (56 PURSUE, 36 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 19:35 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-13 20:34 2026-12-13 20:35 UTC
 
 ```
 == brief_test.mjs
@@ -329,8 +329,13 @@ PASS  TB6 parcels with no computable envelope are named, not priced: new-rochell
 PASS  YB1 every YIMBY item carries a verification state (32 items)
 PASS  YB2 every VERIFIED item shows its DOB NOW / ZAP evidence (11 verified)
 PASS  YB3 leads stay leads: no YIMBY item appears in a brief or finder file (0 found)
+== ui_test.py
+PASS  UI1 every finder row is reachable from search by its print key (3935 town rows + 103 Bronx briefs; print keys unique across towns)
+PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
+PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
+PASS  UI4 the helper answers only from data.json (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
 ```
 
 ## Aggregate
 
-TOTAL: 276 PASS / 0 FAIL (counted from the lines above; code c74b3f7, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 280 PASS / 0 FAIL (counted from the lines above; code f0f7f96f, clean committed tree for engine, envelope and rules at run start)
