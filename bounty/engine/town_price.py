@@ -96,7 +96,7 @@ def run(town):
         flags = "; ".join(x for x in [e.get("flags", ""), "district depiction: COUNTY DEPICTION" if "COUNTY DEPICTION" in basis else "", "RMF-SC overlay text on this parcel; overlay footprint not parcel-accurate" if "RMF-SC" in (e.get("county_overlay") or "") else ""] if x)
         held_d = d in rel_t.get("held_districts", [])
         rp = rel_t.get("repricing", {})
-        if held_d:
+        if held_d and rel_t.get("mvw", {}).get("held", True) is not False:
             row_banner, row_status = f"**HELD: not live until Muse verifies ({d}, Option 3 massing convention adopted Dec 13).**", "HELD for Muse verification"
         else:
             row_banner, row_status = banner, status

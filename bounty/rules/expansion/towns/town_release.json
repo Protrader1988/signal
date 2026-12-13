@@ -1,15 +1,17 @@
 {
- "_note": "Release state for the Westchester town briefs and finder rows. Released by Nikko, Dec 13, 2026, after Muse verified the builds (257 PASS / 0 FAIL, TP1-TP9). MX-1 (frontage MISSING) and MVW (no massing convention) stay unpriced: no briefs, no finder rows. MX-1 priced Dec 13 under Nikko's GEOMETRY-MEASURED width convention and released LIVE by Nikko the same day after Muse certified its verification (mx1_release). MVW stays unpriced.",
+ "_note": "Release state for the Westchester town briefs and finder rows, as of 2026-12-13. ALL LIVE, released by Nikko after Muse's verification: White Plains and Mount Vernon town briefs and finder rows (first release Dec 13); MX-1 under the GEOMETRY-MEASURED width convention (mx1_release); the Dec 13 re-pricing on Nikko's conventions only (repricing); MVW under Option 3 (mvw). Nothing held. Open items are flagged inside the briefs: MVW tower plate convention (13 tower-qualifying parcels priced on the apartment form), no actual prices in Mount Vernon (ceiling math printed), missing assessments.",
  "white-plains": {
   "released": true,
   "by": "Nikko",
   "date": "2026-12-13",
   "verified_by": "Muse",
   "repricing": {
-   "held": true,
-   "date": "2026-12-13",
+   "held": false,
+   "released": true,
    "by": "Nikko",
-   "note": "Assessment/equalization acquisition proxy rejected; re-priced on Nikko's conventions only; HELD for Muse's verification. The towns' release stands."
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "basis": "Nikko's conventions only: verdicts only on actual recorded prices; ceiling math (lawful BSF x $125) elsewhere; assessed value a reference line"
   }
  },
  "mount-vernon": {
@@ -17,13 +19,7 @@
   "by": "Nikko",
   "date": "2026-12-13",
   "verified_by": "Muse",
-  "held_districts": [
-   "MVW-H",
-   "MVW-H (NC)",
-   "MVW-C",
-   "MVW-T",
-   "MVW-T (NC)"
-  ],
+  "held_districts": [],
   "mx1_release": {
    "released": true,
    "by": "Nikko",
@@ -33,14 +29,21 @@
    "scope": "33 MX-1 briefs and finder rows"
   },
   "repricing": {
-   "held": true,
-   "date": "2026-12-13",
+   "held": false,
+   "released": true,
    "by": "Nikko",
-   "note": "Assessment/equalization acquisition proxy rejected; re-priced on Nikko's conventions only; HELD for Muse's verification. The towns' release stands."
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "basis": "Nikko's conventions only: verdicts only on actual recorded prices; ceiling math (lawful BSF x $125) elsewhere; assessed value a reference line"
   },
   "mvw": {
    "convention": "Option 3 (Nikko, Dec 13): subdistrict by subdistrict, conservative form governing",
-   "held": true
+   "held": false,
+   "released": true,
+   "by": "Nikko",
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "scope": "38 MVW briefs and finder rows"
   }
  }
 }
