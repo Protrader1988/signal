@@ -1,5 +1,5 @@
 {
- "_note": "Release state for the Westchester town briefs and finder rows. Released by Nikko, Dec 13, 2026, after Muse verified the builds (257 PASS / 0 FAIL, TP1-TP9). MX-1 (frontage MISSING) and MVW (no massing convention) stay unpriced: no briefs, no finder rows. MX-1 priced Dec 13 under Nikko's GEOMETRY-MEASURED width convention and HELD for Muse's verification (not part of the Dec 13 release).",
+ "_note": "Release state for the Westchester town briefs and finder rows. Released by Nikko, Dec 13, 2026, after Muse verified the builds (257 PASS / 0 FAIL, TP1-TP9). MX-1 (frontage MISSING) and MVW (no massing convention) stay unpriced: no briefs, no finder rows. MX-1 priced Dec 13 under Nikko's GEOMETRY-MEASURED width convention and released LIVE by Nikko the same day after Muse certified its verification (mx1_release). MVW stays unpriced.",
  "white-plains": {
   "released": true,
   "by": "Nikko",
@@ -11,8 +11,14 @@
   "by": "Nikko",
   "date": "2026-12-13",
   "verified_by": "Muse",
-  "held_districts": [
-   "MX-1"
-  ]
+  "held_districts": [],
+  "mx1_release": {
+   "released": true,
+   "by": "Nikko",
+   "date": "2026-12-13",
+   "verified_by": "Muse",
+   "basis": "Muse's certification of the MX-1 verification on the reconciled run (258 PASS / 0 FAIL, code 3e2ece7); GEOMETRY-MEASURED width convention adopted Dec 13",
+   "scope": "33 MX-1 briefs and finder rows"
+  }
  }
 }
