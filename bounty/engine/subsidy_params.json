@@ -134,9 +134,9 @@
    "source": "HPD NCF Term Sheet July 1, 2025"
   },
   "credit_equity_price_per_dollar": "see lihtc_equity (Job 16)",
-  "bond_rate": "see hdc_nc.first_mortgage_rate (HDC 2026 Series G/H, OS June 11, 2026)",
+  "bond_rate": "see hdc_nc.first_mortgage_rate (HDC 2026 Series K/L/M Preliminary OS, Dec 2, 2026; swapped 2026-12-13)",
   "eligible_basis_boost_qct_dda": null,
-  "missing_note": "HDC June 11, 2026 sale terms (vintage); 4% equity price MISSING (Job 16: national $0.82 removed, no NYC 4% closing documents equity and credits); QCT/DDA boost not pulled; HPD NCF Table 2 subsidy excluded pending the PDF column check; construction-period rate MISSING (planning band used)"
+  "missing_note": "HDC K/L/M Preliminary OS (Dec 2, 2026) anticipated terms (vintage); 4% equity price MISSING (Job 16: national $0.82 removed, no NYC 4% closing documents equity and credits); QCT/DDA boost not pulled; HPD NCF Table 2 subsidy excluded pending the PDF column check; construction-period rate MISSING (planning band used)"
  },
  "lihtc_9pct": {
   "source": "IRC \u00a742(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS HCR Multifamily Finance 9% LIHTC RFP (hcr.ny.gov/multifamily, read 2026-12-07: applications twice annually; TA session required within 12 months of the due date per governor.ny.gov)",
@@ -1248,45 +1248,73 @@
   "second_mortgage_per_unit_max": 65000,
   "second_mortgage_project_max": 20000000,
   "first_mortgage_rate": {
-   "vintage": "2026-06-11",
-   "label": "HDC 2026 Series G/H sale (June 11, 2026 OS), latest completed new-construction sale",
-   "bronx_low": 0.05875,
-   "bronx_high": 0.061,
+   "vintage": "2026-12-02",
+   "label": "HDC 2026 Series K/L/M Preliminary Official Statement dated Dec 2, 2026 (anticipated permanent mortgage-loan rates, New Construction chart)",
+   "bronx_low": 0.07,
+   "bronx_high": 0.071,
    "range_all_nyc": [
-    0.05875,
-    0.061
+    0.06775,
+    0.07578
    ],
    "observations": {
-    "Sol on Park (Bronx, 229 u, LIHTC)": [
-     0.05875,
-     40
-    ],
-    "1920 Turnbull (Bronx, 228 u, LIHTC)": [
-     0.061,
-     40
-    ],
-    "Edgemere Commons B2 (Queens)": [
-     0.0605,
+    "3083 Webster Avenue (Bronx, 138 u, SONYMA)": [
+     0.07,
      35
     ],
-    "Montrose Meserole (Brooklyn)": [
-     0.061,
+    "Renova East (Bronx, 347 u, REMIC)": [
+     0.07,
+     35
+    ],
+    "Stevenson B3 (Bronx, 241 u)": [
+     0.07,
+     35
+    ],
+    "Win Powers Phase 2 (Bronx, 233 u)": [
+     0.071,
      40
     ],
-    "Grand Jennings (Brooklyn)": [
-     0.05875,
+    "Hillside Phase 1 (Queens, 400 u, Freddie Mac)": [
+     0.07578,
+     30
+    ],
+    "Ikos Senior Living (Queens, 167 u, FHA)": [
+     0.06875,
      40
+    ],
+    "Kingsborough Village (Brooklyn, 244 u, FHA)": [
+     0.06775,
+     35
+    ],
+    "RHG D C (Brooklyn, 144 u, REMIC)": [
+     0.07,
+     35
+    ],
+    "Spring Creek Phase 5A (Brooklyn, 360 u)": [
+     0.07,
+     35
+    ],
+    "Spring Creek Phase 5B (Brooklyn, 200 u)": [
+     0.07,
+     35
+    ],
+    "The Beacon (Manhattan, 282 u)": [
+     0.07,
+     35
+    ],
+    "The Jamaica Tabernacle (Queens, 267 u)": [
+     0.07,
+     35
     ]
    },
    "amort_years": 30,
    "subordinate_rate": 0.01,
    "construction_rate": null,
-   "construction_rate_note": "NOT PUBLISHED as a mortgage rate: the June 11, 2026 OS publishes the short-term construction bonds (2026 G-2: $13.32M at 3.00% to a Jan 2, 2029 tender; $241.365M at 3.15% to a July 1, 2030 tender) but states no rate the mortgage loans bear during construction; HDC's NC sheet gives only an underwriting method (base rate + cushion + fees for variable). Construction interest stays on the engine's planning-band convention, labeled.",
+   "construction_rate_note": "NOT PUBLISHED as a mortgage rate: the June 11, 2026 OS publishes the short-term construction bonds (2026 G-2: $13.32M at 3.00% to a Jan 2, 2029 tender; $241.365M at 3.15% to a July 1, 2030 tender) but states no rate the mortgage loans bear during construction; HDC's NC sheet gives only an underwriting method (base rate + cushion + fees for variable). Construction interest stays on the engine's planning-band convention, labeled. The Dec 2, 2026 K/L/M POS names construction LOC banks (TD Bank, Bank of America, JPMorgan Chase) but no construction-period rate either.",
    "commitment_fee_pct": 0.01,
    "servicing_fee_min": 0.0025,
    "fee_source": "HDC Board memo May 28, 2026 (Series G-K authorizing resolution): 1.00% upfront commitment fee; annual servicing fee of at least 0.25% on first permanent loans (whether the OS rate includes it is not stated)",
-   "source": "HDC Multi-Family Housing Revenue Bonds 2026 Series G/H/I Official Statement dated June 11, 2026 (delivered 6/16-6/18/2026), 'PLAN OF FINANCING' new construction mortgage loan chart: https://www.nychdc.com/sites/default/files/2026-06/2026%20GHI%202021%20F3%20OS_06152026.pdf (read 2026-12-07)",
-   "superseded_when": "2026 Series K/L/M final OS loan chart is read (swap executed 2026-12-13 on G/H terms; see swap)",
+   "source": "HDC Multi-Family Housing Revenue Bonds 2026 Series K-1/K-2/K-3/L/M Preliminary Official Statement dated December 2, 2026 ($981,525,000*), PLAN OF FINANCING, '2026 Series K/L New Construction Mortgage Loans' chart (OS p. 12): https://emma.msrb.org/P22061137.pdf (read 2026-12-13 in Nikko's Chrome, with his approval)",
+   "superseded_when": "the final K/L/M Official Statement (pricing 12/7-12/8, delivery 12/15/2026) is read: anticipated rates become final",
    "amort_note": "OS loans amortize over 35-40 yrs, but the January 2025 term sheet underwrites 30/30: priced at the term sheet",
    "construction_rate_attempts": [
     "2026-12-07: HDC 2026 Series G/H/I Official Statement (June 11, 2026): construction bonds G-2 at 3.00% / 3.15% to 2029 / 2030 tenders; no construction-period mortgage rate stated",
@@ -1297,14 +1325,38 @@
    "swap": {
     "date": "2026-12-13",
     "ordered_by": "Nikko (via Muse), Dec 13: swap now, not Dec 16",
-    "status": "EXECUTED ON THE LATEST PUBLISHED TERMS IN HAND",
-    "route_line": "Series K/L/M swap executed 2026-12-13: K/L/M mortgage-loan terms not yet in hand, so this route prices on the latest published new-construction terms read (2026 Series G/H OS, June 11, 2026)",
-    "kml_evidence": [
-     "2026 Series K-1 (Non-AMT) $208,860,000, delivery Dec 15, 2026, allocations made (Fidelity municipal new-issue listing, read 2026-12-13)",
-     "Final OS, 2026 Series K-3 (variable rate), dated Dec 2, 2026: https://emma.msrb.org/P22061137.pdf (bondgov.com investor-document index, read 2026-12-13)"
-    ],
-    "fetch_problem": "K-3 final OS on EMMA (https://emma.msrb.org/P22061137.pdf): 403 from the built-in browser; the Chrome route was stopped by an approval gate (needs Nikko's approval). HDC has not posted a K/L/M OS under nychdc.com/sites/default/files/2026-11 or 2026-12 (checked by name and date). The plan-of-financing loan chart is the item that replaces G/H when read.",
-    "replace_when": "the K/L/M final OS loan chart is read: set bronx_low / bronx_high / observations / vintage / label from it and drop this route_line"
+    "status": "EXECUTED on the K/L/M Preliminary OS (Dec 2, 2026)",
+    "route_line": "Series K/L/M swap executed 2026-12-13 on the 2026 K/L/M Preliminary OS dated Dec 2, 2026 (anticipated permanent rates; Bronx 7.000%-7.100%); final OS not yet read",
+    "replaces": "2026 Series G/H OS (June 11, 2026; Bronx 5.875%-6.100%), kept under prior_vintage"
+   },
+   "prior_vintage": {
+    "vintage": "2026-06-11",
+    "label": "HDC 2026 Series G/H sale (June 11, 2026 OS), latest completed new-construction sale",
+    "bronx_low": 0.05875,
+    "bronx_high": 0.061,
+    "observations": {
+     "Sol on Park (Bronx, 229 u, LIHTC)": [
+      0.05875,
+      40
+     ],
+     "1920 Turnbull (Bronx, 228 u, LIHTC)": [
+      0.061,
+      40
+     ],
+     "Edgemere Commons B2 (Queens)": [
+      0.0605,
+      35
+     ],
+     "Montrose Meserole (Brooklyn)": [
+      0.061,
+      40
+     ],
+     "Grand Jennings (Brooklyn)": [
+      0.05875,
+      40
+     ]
+    },
+    "source": "HDC Multi-Family Housing Revenue Bonds 2026 Series G/H/I Official Statement dated June 11, 2026 (delivered 6/16-6/18/2026), 'PLAN OF FINANCING' new construction mortgage loan chart: https://www.nychdc.com/sites/default/files/2026-06/2026%20GHI%202021%20F3%20OS_06152026.pdf (read 2026-12-07)"
    }
   },
   "note": "Nov 2024 unified sheet for second-mortgage caps; first-mortgage rate = latest published HDC sale (vintage dated)",
