@@ -37,10 +37,12 @@
   "below the minimum lot area for every 6+ form": 69
  },
  "screen": {
-  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 82
+  "PASS at $120/BSF": 3,
+  "FAIL (> $125/BSF)": 3,
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 76
  },
- "recorded_sales_in_hand": 0,
- "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Hastings-on-Hudson rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "recorded_sales_in_hand": 6,
+ "sales_gap": "",
  "asks_matched": 0,
  "units_6plus": 1197,
  "sources": {

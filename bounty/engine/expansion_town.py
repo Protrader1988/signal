@@ -149,13 +149,19 @@ def modiv_sale(p, R):
 def orpts_sales(slug, R, par):
     """Westchester: NYS ORPTS Sales Web county file (whole-parcel, arm's-length rows), matched by print key within the town's SWIS codes.
     The file in hand was filtered to the six live towns' SWIS codes on Dec 13; for any other town it holds no rows, which is named, not hidden."""
-    p = os.path.join(ROOT, "inbox", "orpts-sales-2026-12-13", "westchester_sales_2023_current_filtered.psv")
+    files = [os.path.join(ROOT, "inbox", "orpts-sales-2026-12-13", "westchester_sales_2023_current_filtered.psv"),
+             os.path.join(ROOT, "inbox", "orpts-sales-2026-12-14", "westchester_sales_2023_current_briefkeys.psv")]   # Dec 14 re-pull: Westchester 2023-Current county file (reports run 12-13-2026), arm's-length rows on every Westchester expansion brief key
     keys = {x["printkey"] for x in par}
     out = {}
-    if os.path.exists(p):
+    munis = {m.lower() for m in R["sales"].get("muni", [R["town"]])}
+    for p in files:
+        if not os.path.exists(p): continue
         for r in csv.DictReader(open(p), delimiter="|"):
+            if "arms_length_flag" in r and r["arms_length_flag"] != "Y": continue
+            if r.get("muni") and not R["sales"].get("swis") and r["muni"].strip().lower() not in munis: continue
             if (r.get("nbr_of_parcels") or "1").strip() not in ("1", "") or (r.get("condo_flag") or "0").strip() not in ("0", "", "N"): continue
-            if r.get("swis") not in R["sales"].get("swis", []): continue   # print keys repeat across municipalities: the town's own SWIS codes only
+            if R["sales"].get("swis") and r.get("swis") not in R["sales"]["swis"]: continue
+            if not R["sales"].get("swis") and not r.get("muni"): continue   # print keys repeat across municipalities: the town's own SWIS codes only
             for k in (r.get("vlg_print_key") or "").strip(), (r.get("print_key") or "").strip():
                 if k in keys:
                     try: pr = float(r["sale_price"])
@@ -163,8 +169,7 @@ def orpts_sales(slug, R, par):
                     if pr > 0 and r["sale_date"] >= R["sales"].get("since", "2023-01-01") and (("pid", k) not in out or r["sale_date"] > out[("pid", k)][1]):
                         out[("pid", k)] = (pr, r["sale_date"], R["sales"]["basis"])
                     break
-    gap = "" if out else ("Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no "
-                          f"{R['town']} rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)")
+    gap = "" if out else (f"Recorded sales: no arm's-length single-parcel sale since {R['sales'].get('since', '2023-01-01')} on any {R['town']} brief parcel in the ORPTS Sales Web Westchester 2023-Current county file (reports run 12-13-2026, pulled Dec 14, 2026)")
     return out, gap
 
 def asks(R, rows):

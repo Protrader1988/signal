@@ -50,10 +50,12 @@
   "below the minimum lot area for every 6+ form": 60
  },
  "screen": {
-  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 64
+  "PASS at $120/BSF": 3,
+  "FAIL (> $125/BSF)": 1,
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 60
  },
- "recorded_sales_in_hand": 0,
- "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Pleasantville rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "recorded_sales_in_hand": 4,
+ "sales_gap": "",
  "asks_matched": 0,
  "units_6plus": 1116,
  "sources": {
