@@ -1,46 +1,5 @@
 {
- "txp_wcmun": {
-  "services": [],
-  "folders": null,
-  "layers": [
-   [
-    0,
-    "wcmun_ExportFeature_Dissolve"
-   ]
-  ],
-  "error": null
- },
- "txp_wcmun0": {
-  "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/arcgis/rest/services/txp_wcmun/FeatureServer/0",
-  "name": "wcmun_ExportFeature_Dissolve",
-  "fields": [
-   "OBJECTID",
-   "NAME",
-   "SUM_ACRES",
-   "FIRST_MUNCODE",
-   "FIRST_TOWN",
-   "SUM_SQMILES",
-   "SUM_Shape__Length",
-   "SUM_Shape__Area",
-   "Shape__Area",
-   "Shape__Length"
-  ],
-  "last_edit_ms": 1770329262653,
-  "count": 44,
-  "geometry": "esriGeometryPolygon"
- },
- "nysgis_wc": {
-  "services": [],
-  "folders": null,
-  "layers": [
-   [
-    0,
-    "Westchester_Parcels"
-   ]
-  ],
-  "error": null
- },
- "nysgis_wc0": {
+ "nysgis_wc_muni": {
   "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0",
   "name": "Westchester_Parcels",
   "fields": [
@@ -121,6 +80,51 @@
   ],
   "last_edit_ms": 1793145291603,
   "count": 258145,
-  "geometry": "esriGeometryPolygon"
+  "geometry": "esriGeometryPolygon",
+  "group": {
+   "Bronxville": 1733,
+   "Croton-on-Hudson": 3279,
+   "Irvington": 1944,
+   "Tuckahoe": 1986,
+   "Briarcliff Manor": 2782,
+   "Dobbs Ferry": 2972,
+   "Ossining": 2180,
+   "Harrison": 7050,
+   "Rye Brook": 3569,
+   "Somers": 9297,
+   "Lewisboro": 5882,
+   "North Castle": 4803,
+   "Pelham": 1900,
+   "Yonkers": 36432,
+   "Elmsford": 1387,
+   "Mount Kisco": 2807,
+   "Port Chester": 5413,
+   "Pound Ridge": 2471,
+   "Tarrytown": 3363,
+   "Bedford": 6243,
+   "Cortlandt": 11140,
+   "Hastings-on-Hudson": 2654,
+   "Larchmont": 1909,
+   "Mamaroneck": 4030,
+   "Peekskill": 6446,
+   "Yorktown": 14407,
+   "Eastchester": 5496,
+   "Pleasantville": 2660,
+   "New Rochelle": 15758,
+   "Rye": 4950,
+   "Buchanan": 836,
+   "Mount Pleasant": 9299,
+   "Mount Vernon": 11173,
+   "New Castle": 6710,
+   "Ossining, Village": 5459,
+   "Greenburgh": 14425,
+   "Mamaroneck, Village": 5268,
+   "Pelham Manor": 1771,
+   "Sleepy Hollow": 2180,
+   "Ardsley": 1746,
+   "North Salem": 2433,
+   "Scarsdale": 5930,
+   "White Plains": 13972
+  }
  }
 }
