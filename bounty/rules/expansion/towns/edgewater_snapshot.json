@@ -1,32 +1,6 @@
 {
  "town": "Borough of Edgewater, NJ",
- "zoning_layers": [
-  {
-   "name": "borough_zoning",
-   "url": "https://services8.arcgis.com/iQDFuXlPxokrEjU4/arcgis/rest/services/Edgewater_Geodatabase/FeatureServer/11",
-   "code_field": [
-    "ZONE",
-    "Zone",
-    "ZONING",
-    "Zoning",
-    "ZONE_",
-    "Zone_",
-    "ZONE_CODE",
-    "ZONECODE",
-    "ZoneCode",
-    "ZONE_DIST",
-    "DISTRICT",
-    "District",
-    "ZONEDIST",
-    "Zoning_Dis",
-    "ZONING_DIS",
-    "LABEL",
-    "Label",
-    "NAME",
-    "Name"
-   ]
-  }
- ],
+ "zoning_layers": [],
  "parcels": {
   "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
   "where": "PAMS_PIN LIKE '0213%'",
@@ -60,5 +34,6 @@
    "YR_CONSTR",
    "ADD_LOTS1"
   ]
- }
+ },
+ "note": "Edgewater_Geodatabase 'Zoning_2022' (services8 iQDFuXlPxokrEjU4) proved to be another Edgewater: no polygon overlaps an Edgewater NJ parcel (4,595 of 4,595 unjoined). No borough zoning GIS found; geography MISSING (route: the adopted Borough zoning map)."
 }

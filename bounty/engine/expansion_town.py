@@ -281,6 +281,10 @@ def run(slug):
         except ValueError: ndw = 0
         if re.search(B["existing_apartments"], cls) or (dw and ndw >= B.get("dwellings_min", 4)): setaside["existing apartment buildings (class-411 equivalent)"] += 1; continue
         if re.search(B["condo"], cls) or (B.get("condo_field") and re.search(B["condo_field_re"], str(p.get(B["condo_field"]) or ""))): setaside["condominium units / common elements"] += 1; continue
+        ld = B.get("land_desc_field") and re.match(r"^\s*(\d+(?:\.\d+)?)\s*X\s*(\d+(?:\.\d+)?)", str(p.get(B["land_desc_field"]) or ""), re.I)
+        if ld:   # MOD-IV CALC_ACRE checked against the assessor's own frontage x depth; a 3x disagreement is a data conflict, not a site
+            a2 = float(ld.group(1)) * float(ld.group(2))
+            if a2 > 0 and not (1 / 3 <= lot_of(p, B) / a2 <= 3): setaside["lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)"] += 1; continue
         if shared.get((str(p.get("lot_sf")), str(p.get("lon")), str(p.get("lat"))), 0) > 1: setaside["units on a shared common lot (one polygon, several parcel keys: condo / association)"] += 1; continue
         if re.search(B["public"], cls) or PUBLIC_OWNER.search(owner): setaside["public / institutional / exempt"] += 1; continue
         d, units, bsf = e["district"], e["units"], float(e["bsf"])
