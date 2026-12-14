@@ -16,7 +16,11 @@ def get(url, params):
     last = None
     for i in range(5):
         try:
-            r = json.loads(urllib.request.urlopen(urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers=UA), timeout=180).read())
+            if url.endswith("/query"):   # POST: long objectIds lists overflow a GET URL on ArcGIS Online (HTTP 404)
+                req = urllib.request.Request(url, data=urllib.parse.urlencode(params).encode(), headers=dict(UA, **{"Content-Type": "application/x-www-form-urlencoded"}))
+            else:
+                req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers=UA)
+            r = json.loads(urllib.request.urlopen(req, timeout=180).read())
             if isinstance(r, dict) and "error" in r: raise RuntimeError(r["error"])
             return r
         except Exception as e:
