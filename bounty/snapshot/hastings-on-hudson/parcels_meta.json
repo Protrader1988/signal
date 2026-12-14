@@ -1,4 +1,114 @@
 {
- "failed_utc": "2026-12-14T16:39:28.320682+00:00",
- "error": "{'code': 400, 'message': 'Failed to execute query.', 'details': []} at https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/372/query"
+ "town": "Village of Hastings-on-Hudson, NY",
+ "fetched_utc": "2026-12-14T18:42:11.061735+00:00",
+ "layers": {
+  "county_zoning_ecode": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 55,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "2R",
+    "2R-3.5",
+    "CC",
+    "CO",
+    "GI",
+    "LC",
+    "LI",
+    "LO",
+    "MR-1.5",
+    "MR-2.5",
+    "MR-C",
+    "MR-O",
+    "MUPDD",
+    "MW",
+    "PR",
+    "R-10",
+    "R-20",
+    "R-7.5"
+   ]
+  },
+  "county_zoning_mun": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 55,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "HAS"
+   ]
+  }
+ },
+ "layer_fields": {
+  "county_zoning_ecode": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ],
+  "county_zoning_mun": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ]
+ },
+ "parcel_backbone": {
+  "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0",
+  "where": "MUNI_NAME='Hastings-on-Hudson'",
+  "parcels": 2654,
+  "last_edit": "2026-10-27",
+  "basis": "NYS GIS Program Office Westchester County Parcels (NYS Tax Parcels program, county parcel geometry joined to the assessment roll; the county MunicipalTaxParcels server refused or timed out on this municipality)"
+ },
+ "parcels": 2654,
+ "addresses_indexed": 2419
 }
