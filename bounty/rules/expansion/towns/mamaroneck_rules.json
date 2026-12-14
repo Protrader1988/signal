@@ -1,0 +1,129 @@
+{
+ "town": "Mamaroneck",
+ "state": "NY",
+ "name": "Town (unincorporated) and Village of Mamaroneck, NY",
+ "verified": "Muse verification 2026-12-12 (mamaroneck-verification-2026-12-12.md): Town READY on R-GA / R-A / R-TA / B-R (Ch. 240 current through 2025-12-03); Village READY on RM-1 / RM-2 / RM-3 with RM/SC senior-restricted and the TOD overlay mapped-extent dependent.",
+ "district_field": "county_zoning_ecode",
+ "district_prefix_field": "county_zoning_mun",
+ "district_basis": "Westchester County Zoning_ecode compilation (AGOL wcgis, MUN 'MMT' Town / 'MMV' Village; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION; the instruments are the Town's 1959 sectional map as amended and the Village's adopted map (the Village TOD overlay is not on the county layer)",
+ "unit_divisor": 795,
+ "districts": {
+  "MMT:R-GA": {
+   "cite": "Town Ch. 240 \u00a7240-24A(2), \u00a7240-41",
+   "sfdu": 3500,
+   "cov": 0.25,
+   "stories": 2,
+   "note": "2.5 stories / 35 ft counted as 2; coverage 25%; open space 400 SF/unit; average unit 750 SF"
+  },
+  "MMT:R-A": {
+   "cite": "Town Ch. 240 \u00a7240-26A, \u00a7240-42",
+   "sfdu": 2500,
+   "cov": 0.25,
+   "stories": 2,
+   "note": "2.5 stories counted as 2; coverage 25%"
+  },
+  "MMT:R-TA": {
+   "cite": "Town Ch. 240 \u00a7240-27A, \u00a7240-43",
+   "sfdu": 1500,
+   "cov": 0.2,
+   "stories": 6,
+   "note": "6 stories / 70 ft; coverage 20%"
+  },
+  "MMT:B-R": {
+   "cite": "Town Ch. 240 \u00a7240-30A(5) and \u00a7240-45 as replaced by L.L. 5-2013",
+   "far": 0.7,
+   "stories": 4,
+   "minlot": 10000,
+   "note": "maximum residential floor area 70% of lot area; no residential coverage limit; 4 stories / 44 ft; site plan procedural"
+  },
+  "MMV:RM-1": {
+   "cite": "Village Ch. 342 Attachment 2 (L.L. 4-2024)",
+   "sfdu": 2500,
+   "far": 0.5,
+   "cov": 0.25,
+   "stories": 2,
+   "minlot": 40000,
+   "note": "2.5 stories counted as 2"
+  },
+  "MMV:RM-2": {
+   "cite": "Village Ch. 342 Attachment 2",
+   "sfdu": 1500,
+   "far": 0.8,
+   "cov": 0.3,
+   "stories": 3,
+   "minlot": 20000
+  },
+  "MMV:RM-3": {
+   "cite": "Village Ch. 342 Attachment 2; \u00a7342-16G",
+   "sfdu": 800,
+   "far": 1.2,
+   "cov": 0.5,
+   "stories": 4,
+   "minlot": 7500,
+   "note": "the codified 7,500 SF minimum lot governs over the county layer's stale figure"
+  },
+  "MMV:RM/SC": {
+   "cite": "Village Ch. 342 Attachment 2 (Notes 9-10)",
+   "sfdu": 300,
+   "far": 4.0,
+   "cov": 0.5,
+   "stories": 4,
+   "minlot": 20000,
+   "capped": "SENIOR-RESTRICTED line (Notes 9-10): occupancy limited to seniors; height in feet and width/depth cells unresolved (B-5)"
+  }
+ },
+ "excluded": {
+  "MMT:R-50": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:R-30": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:R-20": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:R-15": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:R-10": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:R-7.5": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:R-6": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:R-2F": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:SB-R": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:B-MUB": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:LI": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:UR": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:R": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:SB": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMT:B": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:R-20": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:R-15": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:R-10": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:R-7.5": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:R-6": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:R-5": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:R-2F": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:R-4F": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:O-1": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:C-1": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:C-2": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:M-1": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:MC-1": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:MC-2": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:MR": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "MMV:P": "no 6+ multifamily route as-of-right (verified exclusion)"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted maps before any decision; Village Washingtonville R-4F to R-2F correction (L.L. 3-2025) and the TOD overlay are not on it"
+ ],
+ "parking": "Town \u00a7240-78: studio 1, 1BR 1.25, 2BR 2 (1.5 in B-R), 3BR 2.5 (2.0 in B-R); Planning Board may reduce B-R by up to 15%; Village \u00a7342-56: multifamily 1 per unit plus 1 per bedroom (row not yet read verbatim), TOD 1 per unit plus 1/4 per bedroom; no parking fee-in-lieu in the Town code",
+ "parking_source": "Town Ch. 240 \u00a7240-78; Village Ch. 342 \u00a7342-56",
+ "town_lines": [
+  "Affordable: Town \u00a7240-28 / \u00a7\u00a7240-45G(3), 240-46G(4): 10+ units at least 10% fair and affordable (one unit at 5-9); Village Art. XV \u00a7342-103E: same trigger; rules, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}
