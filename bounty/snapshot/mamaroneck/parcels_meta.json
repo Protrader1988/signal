@@ -1,0 +1,140 @@
+{
+ "town": "Town and Village of Mamaroneck, NY",
+ "fetched_utc": "2026-12-14T16:40:50.970181+00:00",
+ "layers": {
+  "county_zoning_ecode": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 112,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "B-R",
+    "BMUB",
+    "C-1",
+    "C-2",
+    "LI",
+    "M-1",
+    "MC-1",
+    "MC-2",
+    "MR",
+    "P",
+    "PB",
+    "R",
+    "R-10",
+    "R-15",
+    "R-20",
+    "R-2F",
+    "R-30",
+    "R-4F",
+    "R-4F/P",
+    "R-5",
+    "R-50",
+    "R-6",
+    "R-7.5",
+    "R-A",
+    "R-GA",
+    "R-TA",
+    "RM-1",
+    "RM-1/P",
+    "RM-2",
+    "RM-3",
+    "RM-SC",
+    "SB-R",
+    "UR"
+   ]
+  },
+  "county_zoning_mun": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 112,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "MMT",
+    "MMV"
+   ]
+  }
+ },
+ "layer_fields": {
+  "county_zoning_ecode": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ],
+  "county_zoning_mun": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ]
+ },
+ "county_parcels": [
+  {
+   "url": "https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/377",
+   "name": "Mamaroneck Town Parcels",
+   "parcels": 4029,
+   "last_edit": null
+  },
+  {
+   "url": "https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/378",
+   "name": "Mamaroneck Village Parcels",
+   "parcels": 5301,
+   "last_edit": null
+  }
+ ],
+ "parcels": 9330,
+ "addresses_indexed": 8750,
+ "layers_agree_counts": {
+  "": 9330
+ }
+}
