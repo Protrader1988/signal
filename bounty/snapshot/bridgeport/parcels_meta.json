@@ -1,0 +1,98 @@
+{
+ "town": "City of Bridgeport, CT",
+ "fetched_utc": "2026-12-14T16:10:59.708788+00:00",
+ "layers": {
+  "city_zoning_2021_layers": [
+   [
+    0,
+    "ZONE_2021_Parcels"
+   ]
+  ],
+  "city_zoning_2021": {
+   "url": "https://services6.arcgis.com/mQcEelNKPZjQfrvM/arcgis/rest/services/Zoning___Sept2021_WFL1/FeatureServer/0",
+   "features": 28154,
+   "last_edit": "2021-10-12",
+   "codes": [
+    "",
+    "CX",
+    "DX1",
+    "DX2",
+    "I",
+    "IX",
+    "MX1",
+    "MX2",
+    "MXN",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "NX1",
+    "NX2",
+    "NX3",
+    "NX4",
+    "None",
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "PDD",
+    "RX1",
+    "RX2"
+   ]
+  }
+ },
+ "layer_fields": {
+  "city_zoning_2021": [
+   "Allowed01",
+   "Allowed01_Link",
+   "Allowed02",
+   "Allowed02_Link",
+   "Allowed03",
+   "Allowed03_Link",
+   "Allowed04",
+   "Allowed04_Link",
+   "Allowed05",
+   "Allowed05_Link",
+   "CHAR1",
+   "CNS_STORIES",
+   "CSN_STYLE_DESC",
+   "LOCAL_HISTDIST",
+   "LU_APPR",
+   "LU_COB",
+   "Name",
+   "Name_1",
+   "Name_12",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "ROW_LENGTH",
+   "STORIES_TEXT",
+   "SUMMARY_CAT",
+   "Shape__Area",
+   "Shape__Area_1",
+   "Shape__Area_12",
+   "Shape__Length",
+   "Shape__Length_1",
+   "Shape__Length_12",
+   "ZONE_",
+   "ZONE_2021",
+   "ZONE_ID"
+  ]
+ },
+ "parcel_backbone": {
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "where": "Town_Name='Bridgeport'",
+  "parcels": 34365,
+  "last_edit": "2026-11-12",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+ },
+ "parcels": 34365,
+ "addresses_indexed": 33965,
+ "sales": {
+  "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+  "where": "town='Bridgeport' AND daterecorded>='2020-10-01'",
+  "rows": 6848,
+  "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b)",
+  "latest": "2025-09-30T00:00:00.000"
+ }
+}
