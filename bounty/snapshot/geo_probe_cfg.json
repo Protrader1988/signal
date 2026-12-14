@@ -1,20 +1,18 @@
 {
- "nys_parcels_root": {
+ "txp_wcmun": {
   "kind": "services",
-  "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer"
+  "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/arcgis/rest/services/txp_wcmun/FeatureServer"
  },
- "nys_parcels_1": {
+ "txp_wcmun0": {
   "kind": "layer",
-  "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
-  "group": "MUNI_NAME",
-  "where": "COUNTY_NAME='Westchester'"
+  "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/arcgis/rest/services/txp_wcmun/FeatureServer/0"
  },
- "wc_county_root": {
+ "nysgis_wc": {
   "kind": "services",
-  "url": "https://giswww.westchestergov.com/arcgis/rest/services"
+  "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer"
  },
- "s_wc_parcels": {
-  "kind": "agol_search",
-  "q": "Westchester County tax parcels"
+ "nysgis_wc0": {
+  "kind": "layer",
+  "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0"
  }
 }
