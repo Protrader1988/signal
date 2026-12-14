@@ -20,7 +20,7 @@ def get(url, params):
                 req = urllib.request.Request(url, data=urllib.parse.urlencode(params).encode(), headers=dict(UA, **{"Content-Type": "application/x-www-form-urlencoded"}))
             else:
                 req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers=UA)
-            r = json.loads(urllib.request.urlopen(req, timeout=180).read())
+            r = json.loads(urllib.request.urlopen(req, timeout=90).read())
             if isinstance(r, dict) and "error" in r: raise RuntimeError(r["error"])
             return r
         except Exception as e:
@@ -31,6 +31,7 @@ def pull(layer_url, where="1=1", fields="*"):
     ids.sort(); feats = []
     for i in range(0, len(ids), 500):
         q = {"objectIds": ",".join(map(str, ids[i:i + 500])), "outFields": fields, "returnGeometry": "true", "outSR": 4326, "geometryPrecision": 6}
+        time.sleep(0.5)   # gentle pacing: the county server throttles bursts
         try:
             feats += get(layer_url + "/query", dict(q, f="geojson")).get("features", [])
         except Exception:   # some ArcGIS Server instances refuse f=geojson (HTTP 500): fall back to Esri JSON and convert

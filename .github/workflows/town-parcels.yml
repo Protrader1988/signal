@@ -18,15 +18,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Pull county parcels and City zoning layers
+      - name: Pull parcels and zoning layers, committing each town as it lands
+        timeout-minutes: 300
         run: |
           pip install -q shapely
-          for t in $(echo "${{ inputs.town }}" | tr ',' ' '); do python bounty/snapshot/town_parcels.py "$t"; done
-      - name: Commit
-        run: |
           git config user.name "bounty-bot"
           git config user.email "bounty-bot@users.noreply.github.com"
-          for t in $(echo "${{ inputs.town }}" | tr ',' ' '); do git add bounty/snapshot/"$t"; done
-          git diff --cached --quiet && echo "no change" && exit 0
-          git commit -m "parcel snapshot: ${{ inputs.town }} [skip ci]"
-          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+          for t in $(echo "${{ inputs.town }}" | tr ',' ' '); do
+            timeout 1500 python bounty/snapshot/town_parcels.py "$t" || echo "$t timed out"
+            git add bounty/snapshot/"$t" 2>/dev/null || true
+            git diff --cached --quiet || { git commit -q -m "parcel snapshot: $t [skip ci]"; for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done; }
+            sleep 20
+          done
