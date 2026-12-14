@@ -1,4 +1,81 @@
 {
- "failed_utc": "2026-12-14T15:22:59.008263+00:00",
- "error": "HTTP Error 404: Not Found at https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0/query"
+ "town": "City of Norwalk, CT",
+ "fetched_utc": "2026-12-14T15:23:55.614755+00:00",
+ "layers": {
+  "city_zoning_2024": {
+   "url": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/ArcGIS/rest/services/Zoning_Map_21924/FeatureServer/10",
+   "features": 288,
+   "last_edit": "2024-03-08",
+   "codes": [
+    "CD-1L",
+    "CD-1M",
+    "CD-1S",
+    "CD-2",
+    "CD-3",
+    "CD-3C",
+    "CD-3W",
+    "CD-4",
+    "CD-4W",
+    "CV",
+    "SD-H",
+    "SD-HI",
+    "SD-IC",
+    "SD-LI",
+    "SD-MC",
+    "WATER"
+   ]
+  },
+  "city_overlay": {
+   "url": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/ArcGIS/rest/services/Overlay_Zones_and_Village_Districts_21924/FeatureServer/3",
+   "features": 6,
+   "last_edit": "2025-07-31",
+   "codes": [
+    "East Avenue Village District",
+    "East Norwalk Village TOD Zone",
+    "Merritt Station Village District Overlay Zone",
+    "Rowayton Avenue Village District",
+    "Silvermine Village District"
+   ]
+  }
+ },
+ "layer_fields": {
+  "city_zoning_2024": [
+   "Distict",
+   "Islands",
+   "OBJECTID",
+   "PERIMETER",
+   "RegLink",
+   "RuleID",
+   "RuleID_1",
+   "Shape__Area",
+   "Shape__Length",
+   "ZONING",
+   "ZONING_"
+  ],
+  "city_overlay": [
+   "DISTRICT",
+   "FID",
+   "Id",
+   "RegLink",
+   "Shape__Area",
+   "Shape__Length",
+   "ZONING"
+  ]
+ },
+ "parcel_backbone": {
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "where": "Town_Name='Norwalk'",
+  "parcels": 22101,
+  "last_edit": "2026-11-12",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+ },
+ "parcels": 22101,
+ "addresses_indexed": 0,
+ "sales": {
+  "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+  "where": "town='Norwalk' AND daterecorded>='2020-10-01'",
+  "rows": 7072,
+  "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b), sales of $2,000+ by grand list year",
+  "latest": "2025-09-30T00:00:00.000"
+ }
 }
