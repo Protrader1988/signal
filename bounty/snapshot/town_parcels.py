@@ -16,7 +16,7 @@ def get(url, params):
     last = None
     for i in range(5):
         try:
-            if url.endswith("/query"):   # POST: long objectIds lists overflow a GET URL on ArcGIS Online (HTTP 404)
+            if url.endswith("/query") and not (i % 2):   # POST first (long objectIds overflow a GET URL on ArcGIS Online); retries alternate to GET for servers that refuse POST
                 req = urllib.request.Request(url, data=urllib.parse.urlencode(params).encode(), headers=dict(UA, **{"Content-Type": "application/x-www-form-urlencoded"}))
             else:
                 req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers=UA)
@@ -62,7 +62,7 @@ def main(slug):
             url = hit[0]["url"] + "/0"
         if L.get("layer_name"):   # service URL without a layer index: pick the layer by name
             lyrs = get(url, {"f": "json"}).get("layers") or []
-            hit = [l for l in lyrs if re.search(L["layer_name"], l["name"], re.I)] or lyrs[:1]
+            hit = [l for l in lyrs if re.search(L["layer_name"], l["name"], re.I)] or lyrs[:1] or [{"id": 0, "name": "(no layer list; layer 0)"}]
             meta["layers"][L["name"] + "_layers"] = [(l["id"], l["name"]) for l in lyrs]
             url = url + "/" + str(hit[0]["id"])
         f, led = pull(url, where=L.get("where", "1=1"))
