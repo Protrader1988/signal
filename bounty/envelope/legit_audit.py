@@ -11,7 +11,11 @@ sys.path.insert(0, os.path.join(R, "ui"))
 from names_addr import norm_name, norm_addr
 def P(*a): return os.path.join(R, *a)
 def rd(p, **k): return list(csv.DictReader(gzip.open(p, "rt") if p.endswith(".gz") else open(p), **k))
-D = json.load(open(P("ui", "out", "data.json"))); L = D["lots"]
+D = json.load(open(P("ui", "out", "data.json")))
+for _f in D.get("xshards", []):
+    _a = json.load(open(P("ui", "out", _f)))
+    D["lots"] += [{k: (_a["tab"][v["$"]] if isinstance(v, dict) and "$" in v else v) for k, v in l.items()} for l in _a["lots"]]
+L = D["lots"]
 DEF = defaultdict(list)            # defect name -> list of instances
 CHK = []                           # (ok, line)
 def ok(c, m): CHK.append((c, m)); print(f"{'PASS' if c else 'FAIL'}  {m}")

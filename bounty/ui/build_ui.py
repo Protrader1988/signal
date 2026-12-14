@@ -177,5 +177,20 @@ json.dump({"cols": ["address", "bbls", "district#", "lot_sf", "units_680", "owne
           open(os.path.join(OUT, "tracked.json"), "w"), separators=(",", ":"))
 data["tracked"] = {"n": len(tracked), "files": "finder_candidates.csv, finder_lowdensity.csv", "note": "Tracked, not briefed: the lot is on a Bronx finder file but has no brief, so it has no verdict and no market price. A brief prices it."}
 print(f"tracked.json: {len(tracked)} Bronx finder rows without a brief, {os.path.getsize(os.path.join(OUT, 'tracked.json')) / 1e6:.1f} MB")
+# Expansion towns (Dec 14 all-towns build) ship as one shard per town, loaded by the page on first need, in this fixed order
+XT = [t for t in TOWNS if os.path.exists(os.path.join(R, "data", f"town_build_{t}.json"))]
+for f in os.listdir(OUT):
+    if f.startswith("xt_"): os.remove(os.path.join(OUT, f))
+core, data["xshards"] = [l for l in lots if l["tk"] not in XT], []
+for t in XT:
+    part = [l for l in lots if l["tk"] == t]
+    tab, ix = [], {}
+    def T(v):   # repeated long strings (district basis, envelope text, flags, status) ship once per shard
+        if not isinstance(v, str) or len(v) < 40: return v
+        if v not in ix: ix[v] = len(tab); tab.append(v)
+        return {"$": ix[v]}
+    packed = [{k: T(v) for k, v in l.items()} for l in part]
+    fn = f"xt_{t}.json"; json.dump({"tab": tab, "lots": packed}, open(os.path.join(OUT, fn), "w"), separators=(",", ":")); data["xshards"].append(fn)
+data["lots"] = core
 json.dump(data, open(os.path.join(OUT, "data.json"), "w"), separators=(",", ":"))
 print(f"data.json: {len(lots)} lots, {len(devs)} developers/architects, {len(leads)} leads; {os.path.getsize(os.path.join(OUT, 'data.json')) / 1e6:.1f} MB; {acc[:60]}")

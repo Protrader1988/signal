@@ -4,6 +4,9 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 subprocess.run([sys.executable, os.path.join(R, "ui", "build_ui.py")], check=True, capture_output=True)
 def ok(c, m): print(f"{'PASS' if c else 'FAIL'}  {m}")
 D = json.load(open(os.path.join(R, "ui", "out", "data.json")))
+for _f in D.get("xshards", []):
+    _a = json.load(open(os.path.join(R, "ui", "out", _f)))
+    D["lots"] += [{k: (_a["tab"][v["$"]] if isinstance(v, dict) and "$" in v else v) for k, v in l.items()} for l in _a["lots"]]
 L = D["lots"]
 T = {"white-plains": "White Plains", "mount-vernon": "Mount Vernon", "new-rochelle": "New Rochelle", "yonkers": "Yonkers", "peekskill": "Peekskill", "port-chester": "Port Chester"}
 import glob as _g

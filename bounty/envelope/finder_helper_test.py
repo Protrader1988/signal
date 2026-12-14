@@ -28,15 +28,20 @@ async def run(queries):
         await b.close()
     return res, errs, home, hdr
 
-Q = ["8 First Ave", "8 FIRST AV ,S", "8 First Ave Mount Vernon", "Marsha Jackson", "1720 boone avenue bronx", "3914 Laconia Ave", "Lumaj", "127 Downing St", "passing sites in Yonkers", "zzqx nothing here"]
+Q = ["15 Olean St Norwalk", "8 First Ave", "8 FIRST AV ,S", "8 First Ave Mount Vernon", "Marsha Jackson", "1720 boone avenue bronx", "3914 Laconia Ave", "Lumaj", "127 Downing St", "passing sites in Yonkers", "zzqx nothing here"]
 res, errs, home, hdr = asyncio.run(run(Q))
 if "-v" in sys.argv:
     for q, (hsh, t) in res.items(): print(q, "|", hsh, "|", t[:240].replace("\n", " / "))
     print("HOME |", home[:700].replace("\n", " / "))
-mv = [q for q in Q[:3] if res[q][0].startswith("#lot-") and "8 FIRST AV" in res[q][1].upper()]
-ok(len(mv) == 3, f"FH1 address search: '8 First Ave', the roll form '8 FIRST AV ,S' and '8 First Ave Mount Vernon' each open the 8 First Ave lot page ({len(mv)}/3); '1720 boone avenue bronx' opens the Boone lot ({res[Q[4]][0].startswith('#lot-') and 'BOONE' in res[Q[4]][1].upper()})")
-ok("JACKSON, MARSHA" in res[Q[3]][1].upper() and "TRACKED, NOT BRIEFED" in res[Q[5]][1].upper() and "3914 LACONIA" in res[Q[5]][1].upper(), "FH2 name search is word-order tolerant ('Marsha Jackson' finds 'JACKSON, MARSHA'), and 3914 Laconia Ave returns its tracked-not-briefed Bronx finder rows")
-dn = res[Q[7]][1]
-ok("NO PRICE YET" in dn.upper() and "OFF-MARKET" in dn.upper() and "127 Downing" not in res[Q[8]][1], "FH3 127 Downing St opens with no price (ceiling math), its withdrawn ask printed as an OFF-MARKET reference line, and it is gone from 'passing sites in Yonkers'")
-nf = res[Q[9]][1]
+Q8 = ["8 First Ave", "8 FIRST AV ,S", "8 First Ave Mount Vernon"]
+mv = [q for q in Q8 if res[q][0].startswith("#lot-") and "8 FIRST AV" in res[q][1].upper()]
+bo = res["1720 boone avenue bronx"]
+ok(len(mv) == 3 and bo[0].startswith("#lot-") and "BOONE" in bo[1].upper(), f"FH1 address search: '8 First Ave', the roll form '8 FIRST AV ,S' and '8 First Ave Mount Vernon' each open the 8 First Ave lot page ({len(mv)}/3); '1720 boone avenue bronx' opens the Boone lot")
+la = res["3914 Laconia Ave"][1].upper()
+ok("JACKSON, MARSHA" in res["Marsha Jackson"][1].upper() and "TRACKED, NOT BRIEFED" in la and "3914 LACONIA" in la, "FH2 name search is word-order tolerant ('Marsha Jackson' finds 'JACKSON, MARSHA'), and 3914 Laconia Ave returns its tracked-not-briefed Bronx finder rows")
+dn = res["127 Downing St"][1]
+ok("NO PRICE YET" in dn.upper() and "OFF-MARKET" in dn.upper() and "127 Downing" not in res["passing sites in Yonkers"][1], "FH3 127 Downing St opens with no price (ceiling math), its withdrawn ask printed as an OFF-MARKET reference line, and it is gone from 'passing sites in Yonkers'")
+nf = res["zzqx nothing here"][1]
 ok("tracked Bronx finder rows" in nf and "finder files, briefs" not in nf and "priced sites" not in home and " priced" in home and not errs, f"FH4 the not-found answer names exactly what was searched; town cards read 'sites' with the priced count beside it; no page errors ({len(errs)})")
+ol = res["15 Olean St Norwalk"]
+ok(ol[0].startswith("#lot-") and "15 OLEAN ST" in ol[1].upper() and "HELD" in ol[1].upper(), "FH5 an expansion-town address (15 Olean St, Norwalk) loads the town shards on demand and opens its HELD lot page")

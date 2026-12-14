@@ -95,7 +95,11 @@ function town(slug){const t=Object.keys(D.towns).find(x=>x.toLowerCase().replace
   ['#fd','#fp','#fs'].forEach(s=>$(s).onchange=go);go()}
 function dev(name){const it=D.devs[name];if(!it)return home();V.innerHTML=`<h2 style="font-size:36px">${esc(name)}</h2><p class="say">From New York YIMBY, as reported. Each item carries its DOB NOW / ZAP verification state.</p>${it.map(x=>`<a class="row" href="${esc(x.link)}"><span><b>${esc(x.addr)}</b> <span class="tag">${esc(x.boro||'—')}</span><span class="tag">${esc(x.role)}</span></span><span>${esc(x.units||'')}</span><small>${esc(x.date)} · ${esc(x.state)}</small></a>`).join('')}`}
 const TOWNW=()=>Object.keys(D.towns);
-function ask(q){$('#q').value=q;q=q.trim();if(!q)return home();const Q=q.toLowerCase(),N=norm(q);
+let XL=null;async function need(){if(XL)return XL;if(!(D.xshards||[]).length)return XL=true;V.innerHTML='<p class="say">Loading the expansion towns…</p>';
+  for(const f of D.xshards){const a=await fetch(f).then(r=>r.json());for(const l of a.lots){for(const k in l)if(l[k]&&typeof l[k]==='object'&&'$' in l[k])l[k]=a.tab[l[k].$];D.lots.push(l)}}return XL=true}
+async function ask(q){$('#q').value=q;if(q.trim())await need();return ask0(q)}
+window.ask=ask;   // the helper stays callable from outside the page's private block (tests, console)
+function ask0(q){q=q.trim();if(!q)return home();const Q=q.toLowerCase(),N=norm(q);
   const key=D.lots.findIndex(l=>l.key.toLowerCase()===Q);if(key>=0)return go('lot-'+key);
   
   const town=TOWNW().find(t=>Q.includes(t.toLowerCase()));
@@ -134,7 +138,7 @@ function search2(q,town,dists,wantPass,wantHeld,wantGate,wantSale,wantNone,rec,s
   const parts=[town||'all towns',dists.length?dists.join(', '):'',wantPass?'passing on a recorded sale':'',wantSale&&!wantPass?'with a recorded sale':'',wantNone?'with no price yet':'',wantHeld?'held':'',wantGate?'awaiting a live map read':'',rec].filter(Boolean);
   list(r,`Showing ${r.length.toLocaleString('en-US')} sites: ${parts.join(' · ')}; sorted by ${sort==='psf'||wantPass?'lowest $/BSF':'most units'}.`)}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
-function route(){if(!D)return;const h=location.hash.slice(1);window.scrollTo(0,0);
+async function route(){if(!D)return;const h=location.hash.slice(1);window.scrollTo(0,0);if(h&&h!=='home')await need();
   if(h.startsWith('lot-'))return lot(+h.slice(4));if(h.startsWith('trk-'))return trk(decodeURIComponent(h.slice(4)));if(h.startsWith('town-'))return town(h.slice(5));
   if(h.startsWith('dev-')){const d=Object.keys(D.devs).find(x=>encodeURIComponent(x).replace(/[^A-Za-z0-9-]/g,'')===h.slice(4));return d?dev(d):home()}
   home()}
