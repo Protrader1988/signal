@@ -1,156 +1,446 @@
 {
- "jc_app": {
-  "webmap": "25982325e6324ddfab2a8ced454c137d",
-  "layers": [
-   [
-    "Parcels",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Parcels/FeatureServer/0"
-   ],
-   [
-    "Redevelopment Plans",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Zoning_Districts/FeatureServer/0"
-   ],
-   [
-    "Redevelopment Districts",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Redevelopment_Districts/FeatureServer/0"
-   ],
-   [
-    "Zoning_Districts",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Zoning_Districts/FeatureServer/0"
-   ],
-   [
-    "Marion Office Works Subdistricts",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/5"
-   ],
-   [
-    "Palisade Preservation Overlay",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/4"
-   ],
-   [
-    "RiverView Arts District Overlay",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/3"
-   ],
-   [
-    "Restaurant Overlay Zone",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/2"
-   ],
-   [
-    "Historic Districts",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/1"
-   ],
-   [
-    "Scatter Site Redevelopment",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/0"
-   ],
-   [
-    "Wards",
-    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Wards/FeatureServer/0"
-   ]
-  ]
- },
- "clifton_base": {
+ "nys_parcels_root": {
   "services": [],
   "folders": null,
-  "layers": [
+  "layers": [],
+  "error": "Remote end closed connection without response"
+ },
+ "nys_parcels_1": {
+  "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
+  "error": "Remote end closed connection without response",
+  "group": {
+   "error": "Remote end closed connection without response"
+  }
+ },
+ "wc_county_root": {
+  "services": [
    [
-    1,
-    "Streets"
+    "2FtContours_WGS84",
+    "MapServer"
    ],
    [
-    2,
-    "Hydro Lines"
+    "CommunityMentalHealth_Service_Providers",
+    "MapServer"
    ],
    [
-    3,
-    "Hydro Polys"
+    "DataHub_BasemapPlanimetrics",
+    "MapServer"
    ],
    [
-    4,
-    "Parcels"
+    "Datahub_Boundaries",
+    "MapServer"
+   ],
+   [
+    "DataHub_CommunityFacilities",
+    "MapServer"
+   ],
+   [
+    "DataHub_Demographics",
+    "MapServer"
+   ],
+   [
+    "DataHub_EnvironmentandPlanning",
+    "MapServer"
+   ],
+   [
+    "DataHub_Infrastructure",
+    "MapServer"
+   ],
+   [
+    "DataHub_TaxParcels",
+    "MapServer"
+   ],
+   [
+    "DataHub_Transportation",
+    "MapServer"
+   ],
+   [
+    "DigitalElevationModel",
+    "MapServer"
+   ],
+   [
+    "DigitalSurfaceModel",
+    "MapServer"
+   ],
+   [
+    "DisabilitiesResource",
+    "MapServer"
+   ],
+   [
+    "DSSOffice",
+    "MapServer"
+   ],
+   [
+    "EastchesterSignInventoryViewer",
+    "MapServer"
+   ],
+   [
+    "FindElectedOfficials",
+    "MapServer"
+   ],
+   [
+    "FindHurricanePlanningZone",
+    "MapServer"
+   ],
+   [
+    "FindYourWaterSupplier",
+    "MapServer"
+   ],
+   [
+    "geocoding",
+    "GeocodeServer"
+   ],
+   [
+    "HistoricalAerial",
+    "MapServer"
+   ],
+   [
+    "LarchmontSignInventoryViewer",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto1947",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto1960",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto1976",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto1990",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2000",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2004",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2007",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2009",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2010",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2011",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2013",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2016_WGS84",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2016",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2018_WGS84",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2018",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2021",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2023",
+    "ImageServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2023",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2025",
+    "ImageServer"
+   ],
+   [
+    "MappingWestchesterCounty_AerialPhoto2025",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_CachedMaps",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty_Roads",
+    "MapServer"
+   ],
+   [
+    "MappingWestchesterCounty",
+    "MapServer"
+   ],
+   [
+    "MentalHealthServiceProviders",
+    "MapServer"
+   ],
+   [
+    "MunicipalBoundaries",
+    "MapServer"
+   ],
+   [
+    "MunicipalTaxParcels_Query",
+    "MapServer"
+   ],
+   [
+    "MunicipalTaxParcels_WGS84",
+    "MapServer"
+   ],
+   [
+    "MunicipalTaxParcels",
+    "MapServer"
+   ],
+   [
+    "Parcel_Identification",
+    "MapServer"
+   ],
+   [
+    "Planimetric_Basemap_WGS84",
+    "MapServer"
+   ],
+   [
+    "Planimetric_Basemap",
+    "MapServer"
+   ],
+   [
+    "SeaLevelRiseDepth",
+    "MapServer"
+   ],
+   [
+    "Veterans",
+    "MapServer"
+   ],
+   [
+    "WestchesterCountyBaseMap_Gray",
+    "MapServer"
+   ],
+   [
+    "WestchesterCountyBaseMap_Light",
+    "MapServer"
+   ],
+   [
+    "WestchesterCountyBasemap_WGS84",
+    "MapServer"
+   ],
+   [
+    "WPRPark",
+    "MapServer"
    ]
   ],
+  "folders": [
+   "DEF",
+   "DOH_Map",
+   "DOH_Permit",
+   "Hosted",
+   "HPN_Airport",
+   "LocalMunicipality",
+   "MS4",
+   "Municity5",
+   "North_Salem_MS4",
+   "OEM",
+   "Parks",
+   "PrintTemplates",
+   "ProCustomPrint",
+   "Utilities"
+  ],
+  "layers": [],
   "error": null
  },
- "edgewater_gdb": {
-  "services": [],
-  "folders": null,
-  "layers": [
-   [
-    19,
-    "Sanitary Manholes"
-   ],
-   [
-    17,
-    "Storm Manhole Covers"
-   ],
-   [
-    15,
-    "Storm_Inlets"
-   ],
-   [
-    26,
-    "Sanitation_ServiceLine"
-   ],
-   [
-    18,
-    "Sanitary Pipe"
-   ],
-   [
-    14,
-    "storm_sewers_1"
-   ],
-   [
-    10,
-    "Edgewater_Border"
-   ],
-   [
-    16,
-    "Floodplain"
-   ],
-   [
-    11,
-    "Zoning_2022"
-   ],
-   [
-    24,
-    "Edgewater Parcels"
-   ]
-  ],
-  "error": null
- },
- "s_fortlee_z": [],
- "s_weehawken_z2": [],
- "s_bergen_z2": [
+ "s_wc_parcels": [
   [
-   "Meadowlands District Boundary",
+   "Westchester County Parcels",
    "Feature Service",
-   "NJOGIS",
-   "https://maps.nj.gov/arcgis/rest/services/Framework/Government_Boundaries/MapServer/7",
-   1552337355000
+   "NYSGIS_GPO",
+   "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer",
+   1793145294000
+  ],
+  [
+   "NYS Tax Parcels Public",
+   "Feature Service",
+   "NYSGIS_GPO",
+   "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer",
+   1789723089000
+  ],
+  [
+   "wcparcels_SWIS_Dissolve2",
+   "Feature Service",
+   "aeh2_wcgis",
+   "https://services.arcgis.com/XKEHpOulfycN9cGC/arcgis/rest/services/wcparcels_SWIS_Dissolve2/FeatureServer",
+   1790341372000
+  ],
+  [
+   "Lake George Tax Parcels",
+   "Feature Service",
+   "susanws",
+   "https://services.arcgis.com/WaDY7IiSMLKvtZVX/arcgis/rest/services/Lake_George_Tax_Parcels/FeatureServer",
+   1659450751000
+  ],
+  [
+   "txp_wcmun",
+   "Feature Service",
+   "aeh2_wcgis",
+   "https://services.arcgis.com/XKEHpOulfycN9cGC/arcgis/rest/services/txp_wcmun/FeatureServer",
+   1770329266000
+  ],
+  [
+   "NYS_Tax_Parcels_Public",
+   "Map Service",
+   "CityOfCortland1",
+   "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer",
+   1633514909000
+  ],
+  [
+   "NYS Tax Parcels_Public_DeRuyterWatershed_OnCort",
+   "Feature Service",
+   "CNYRPDB",
+   "https://services7.arcgis.com/TJV6ppOz4CURhO5F/arcgis/rest/services/NYS_Tax_Parcels_Public_DeRuyterWatershed_OnCort/FeatureServer",
+   1717528367000
+  ],
+  [
+   "NYS_Tax_Parcels_Public",
+   "Map Service",
+   "Adaml@cortland.edu_SUNCortlandAdmin",
+   "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer",
+   1692293412000
+  ],
+  [
+   "NYS Tax Parcels (Public)",
+   "Feature Service",
+   "gregdebruin",
+   "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer",
+   1737219650000
+  ],
+  [
+   "Line 67 Tax Parcels 24",
+   "Feature Service",
+   "rbarber_TRC",
+   "https://services1.arcgis.com/rsFAP6n5M97PsICl/arcgis/rest/services/Line_67_Tax_Parcels_24/FeatureServer",
+   1724181764000
+  ],
+  [
+   "NYS_Tax_Parcels_Public_Geneva",
+   "Feature Service",
+   "whitney.campbell_arcadislcrr",
+   "https://services3.arcgis.com/frmzxFY0KO1myZAB/arcgis/rest/services/NYS_Tax_Parcels_Public_Geneva/FeatureServer",
+   1728997231000
+  ],
+  [
+   "Parcel_Boundaries_Simplified_6_2_24_Update",
+   "Feature Service",
+   "Brightcore",
+   "https://services8.arcgis.com/gaqmegz7qPj113v0/arcgis/rest/services/Parcel_Boundaries_Simplified_6_2_24_Update/FeatureServer",
+   1729371098000
+  ],
+  [
+   "Parcels_lewis_vector_tile",
+   "Feature Service",
+   "wbolsen",
+   "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Parcels_lewis_vector_tile/FeatureServer",
+   1683664314000
+  ],
+  [
+   "Lake George Parcels_v2",
+   "Feature Service",
+   "susanws",
+   "https://services.arcgis.com/WaDY7IiSMLKvtZVX/arcgis/rest/services/Lake_George_Parcels_v2/FeatureServer",
+   1663968626000
+  ],
+  [
+   "Parcels_lewis_feature",
+   "Feature Service",
+   "wbolsen",
+   "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Parcels_lewis_feature/FeatureServer",
+   1683664690000
+  ],
+  [
+   "DUB_Parcels_ThreeRCs",
+   "Feature Service",
+   "kpatel_scenichudson",
+   "https://services2.arcgis.com/Iru0GxDFgGL6jQqp/arcgis/rest/services/DUB_Parcels_ThreeRCs/FeatureServer",
+   1783947976000
+  ],
+  [
+   "Potential BESS Parcels - Common Ownership",
+   "Feature Service",
+   "mherrman_AKRF",
+   "https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/Potential_Parcels___Common_OwnershipBESS/FeatureServer",
+   1795035287000
+  ],
+  [
+   "Onondaga Tax Parcels",
+   "Feature Service",
+   "planning-OSWE",
+   "https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/Onondaga_Tax_Parcels/FeatureServer",
+   1794516075000
+  ],
+  [
+   "Potential Data Center Parcels - Common Ownership",
+   "Feature Service",
+   "mherrman_AKRF",
+   "https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/Potential_Parcels___Data_Centers_Common_Ownership/FeatureServer",
+   1795035846000
+  ],
+  [
+   "VacantProperties_within_intersection_of_analysis",
+   "Feature Service",
+   "zmashbro_suny_buffalo",
+   "https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_within_intersection_of_analysis/FeatureServer",
+   1651709319000
+  ],
+  [
+   "NYS Parcels Extra",
+   "Feature Service",
+   "ascheer_bowmanconsulting",
+   "https://services1.arcgis.com/4oMMDQGZOv7y40Xb/arcgis/rest/services/NYS_Parcels_Extra/FeatureServer",
+   1693493336000
+  ],
+  [
+   "VacantProperties_within_10_minute_walk_distance_bus_routes",
+   "Feature Service",
+   "zmashbro_suny_buffalo",
+   "https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_within_10_minute_walk_distance/FeatureServer",
+   1651078548000
+  ],
+  [
+   "Parcel_Boundaries_Simplified_9_7_23",
+   "Feature Service",
+   "Brightcore",
+   "https://services8.arcgis.com/gaqmegz7qPj113v0/arcgis/rest/services/Parcel_Boundaries_Simplified_9_7_23/FeatureServer",
+   1716746042000
+  ],
+  [
+   "Vacant_properties_within_PEJA",
+   "Feature Service",
+   "zmashbro_suny_buffalo",
+   "https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Vacant_properties_within_PEJA/FeatureServer",
+   1650298715000
+  ],
+  [
+   "Vacant_properties_within_100ft_residential_buffer",
+   "Feature Service",
+   "zmashbro_suny_buffalo",
+   "https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Vacant_properties_within_100ft_residential_buffer/FeatureServer",
+   1650303855000
   ]
- ],
- "s_edgewater_nj": [
-  [
-   "MOD4Parcels",
-   "Feature Service",
-   "jstarkus_burlconj",
-   "https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/MOD4Parcels/FeatureServer",
-   1764613096000
-  ],
-  [
-   "RCG_RCBC_20ftBuf_Parcels",
-   "Feature Service",
-   "jstarkus_burlconj",
-   "https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/RCG_RCBC_20ftBuf_Parcels/FeatureServer",
-   1773247851000
-  ],
-  [
-   "Burlington County NJ Parcels",
-   "Feature Service",
-   "wharcgisdeveloper",
-   "https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/burlington_county_nj_parcels/FeatureServer",
-   1649860367000
-  ]
- ],
- "s_clifton_z": []
+ ]
 }
