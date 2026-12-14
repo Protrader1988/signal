@@ -59,6 +59,11 @@ def main(slug):
             meta["layers"][L["name"] + "_discovery"] = [s["name"] for s in hit]
             if not hit: meta["layers"][L["name"]] = "NOT FOUND in org"; continue
             url = hit[0]["url"] + "/0"
+        if L.get("layer_name"):   # service URL without a layer index: pick the layer by name
+            lyrs = get(url, {"f": "json"}).get("layers") or []
+            hit = [l for l in lyrs if re.search(L["layer_name"], l["name"], re.I)] or lyrs[:1]
+            meta["layers"][L["name"] + "_layers"] = [(l["id"], l["name"]) for l in lyrs]
+            url = url + "/" + str(hit[0]["id"])
         f, led = pull(url, where=L.get("where", "1=1"))
         json.dump({"type": "FeatureCollection", "features": f}, open(os.path.join(out, "layers", L["name"] + ".geojson"), "w"))
         cf = L["code_field"]
