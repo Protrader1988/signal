@@ -125,15 +125,23 @@
   }
  },
  "unledgered_district_codes": {},
- "briefs": 0,
+ "briefs": 353,
  "set_aside": {
-  "no parcel key on the parcel layer": 4147
+  "public / institutional / exempt": 84,
+  "condominium units / common elements": 149,
+  "existing apartment buildings (class-411 equivalent)": 97,
+  "under 6 units as-of-right": 1334,
+  "below the minimum lot area for every 6+ form": 2108
  },
- "screen": {},
+ "screen": {
+  "PASS at $120/BSF": 1,
+  "FAIL (> $125/BSF)": 6,
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 346
+ },
  "recorded_sales_in_hand": 3449,
  "sales_gap": "",
  "asks_matched": 0,
- "units_6plus": 0,
+ "units_6plus": 11545,
  "sources": {
   "parcels": {
    "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
