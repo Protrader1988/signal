@@ -28,6 +28,7 @@ def groupcount(url, field, where="1=1"):
 P = {}
 cfg = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else {}
 for key, spec in cfg.items():
+    spec_key = key
     try:
         if spec["kind"] == "layer":
             P[key] = layer(spec["url"])
@@ -40,6 +41,15 @@ for key, spec in cfg.items():
             if not spec["queries"]:   # Opendatasoft catalog search
                 r = get(spec["url"], {"where": 'search("zoning")', "limit": 50})
                 P[key] = [(d.get("dataset_id"), (d.get("metas") or {}).get("default", {}).get("title"), (d.get("metas") or {}).get("default", {}).get("modified")) for d in r.get("results") or []] if isinstance(r, dict) else r
+        elif spec["kind"] == "webapp":   # official web app -> its web map -> operational layer URLs (metadata only)
+            a = get(f"https://www.arcgis.com/sharing/rest/content/items/{spec['id']}/data", {"f": "json"})
+            wm = (a.get("map") or {}).get("itemId") or (a.get("values") or {}).get("webmap") or spec.get("webmap")
+            m = get(f"https://www.arcgis.com/sharing/rest/content/items/{wm}/data", {"f": "json"}) if wm else {}
+            def walk(ls): 
+                for l in ls or []:
+                    yield (l.get("title"), l.get("url"))
+                    yield from walk(l.get("layers"))
+            P[spec_key] = {"webmap": wm, "layers": list(walk(m.get("operationalLayers")))}
         elif spec["kind"] == "agol_search":
             r = get("https://www.arcgis.com/sharing/rest/search", {"q": spec["q"], "num": 25, "f": "json"})
             P[key] = [(x.get("title"), x.get("type"), x.get("owner"), x.get("url"), x.get("modified")) for x in r.get("results") or []]
