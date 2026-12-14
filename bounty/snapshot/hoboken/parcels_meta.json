@@ -1,0 +1,41 @@
+{
+ "town": "City of Hoboken, NJ",
+ "fetched_utc": "2026-12-14T16:17:19.968683+00:00",
+ "layers": {
+  "city_zoning_layers": [
+   [
+    0,
+    "Hoboken_Zoning_Districts"
+   ]
+  ],
+  "city_zoning": {
+   "url": "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Hoboken_Zoning_Districts/FeatureServer/0",
+   "features": 23,
+   "last_edit": "2022-12-05",
+   "codes": [
+    ""
+   ]
+  }
+ },
+ "layer_fields": {
+  "city_zoning": [
+   "CommZone",
+   "FID",
+   "Rehab_Area",
+   "Shape_Area",
+   "Shape_Leng",
+   "Shape__Area",
+   "Shape__Length",
+   "Zone_"
+  ]
+ },
+ "parcel_backbone": {
+  "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+  "where": "MUN_NAME='HOBOKEN CITY'",
+  "parcels": 18909,
+  "last_edit": "2026-11-05",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+ },
+ "parcels": 18909,
+ "addresses_indexed": 4155
+}
