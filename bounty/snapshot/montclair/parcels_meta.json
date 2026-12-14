@@ -1,0 +1,64 @@
+{
+ "town": "Township of Montclair, NJ",
+ "fetched_utc": "2026-12-14T16:18:15.379328+00:00",
+ "layers": {
+  "twp_zoning": {
+   "url": "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Montclair_Zoning/FeatureServer/0",
+   "features": 913,
+   "last_edit": "2026-06-04",
+   "codes": [
+    "C-1",
+    "C-2",
+    "C-3",
+    "N-C",
+    "OR-3",
+    "OR-4",
+    "P",
+    "R-1 (100)",
+    "R-1 (60)",
+    "R-1 (65)",
+    "R-1 (70)",
+    "R-1 (75)",
+    "R-1 (80)",
+    "R-1 (90)",
+    "R-2",
+    "R-2 (60)",
+    "R-2 (65)",
+    "R-2 (70)",
+    "R-2 (75)",
+    "R-2 (80)",
+    "R-3",
+    "R-4",
+    "R-A",
+    "R-O (100)",
+    "R-O (150)",
+    "R-Oa (100)",
+    "R-Oa (75)"
+   ]
+  }
+ },
+ "layer_fields": {
+  "twp_zoning": [
+   "ACRES",
+   "FID",
+   "HISTORIC",
+   "LOT_WIDTH",
+   "Shape__Are",
+   "Shape__Area",
+   "Shape__Len",
+   "Shape__Length",
+   "URL",
+   "ZONE",
+   "ZONE_DESC"
+  ]
+ },
+ "parcel_backbone": {
+  "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+  "where": "MUN_NAME='MONTCLAIR TWP'",
+  "parcels": 11044,
+  "last_edit": "2026-11-05",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+ },
+ "parcels": 11044,
+ "addresses_indexed": 10723
+}
