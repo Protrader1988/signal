@@ -1,16 +1,16 @@
 {
  "town": "Town of Greenwich, CT",
- "fetched_utc": "2026-12-14T18:48:02.022246+00:00",
+ "fetched_utc": "2026-12-14T18:50:04.299778+00:00",
  "layers": {},
  "parcel_backbone": {
-  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
-  "where": "Town_Name='Greenwhich'",
-  "parcels": 19363,
-  "last_edit": "2026-11-12",
-  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs) (the statewide layer spells the town 'Greenwhich')"
+  "url": "https://services2.arcgis.com/cYiUUgMhu4YB7W9G/arcgis/rest/services/Parcels_PZ/FeatureServer/0",
+  "where": "1=1",
+  "parcels": 19357,
+  "last_edit": "2026-02-19",
+  "basis": "Town of Greenwich Parcels_PZ (Planning & Zoning parcel layer with a per-parcel ZONING field; 19,357 parcels, last edited 2026-02-19)"
  },
- "parcels": 19363,
- "addresses_indexed": 18577,
+ "parcels": 19357,
+ "addresses_indexed": 18422,
  "sales": {
   "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
   "where": "town='Greenwich' AND daterecorded>='2020-10-01'",
