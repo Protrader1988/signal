@@ -24,22 +24,39 @@ def get(url, params):
             if isinstance(r, dict) and "error" in r: raise RuntimeError(r["error"])
             return r
         except Exception as e:
-            last = e; time.sleep(5 * (i + 1))
+            last = e
+            if "'code': 400" in str(e) and i >= 1: break   # a 400 is the query, not the network: stop retrying
+            time.sleep(5 * (i + 1))
     raise RuntimeError(f"{last} at {url}")
+def _batch(layer_url, ids, fields):
+    q = {"objectIds": ",".join(map(str, ids)), "outFields": fields, "returnGeometry": "true", "outSR": 4326, "geometryPrecision": 6}
+    time.sleep(0.5)   # gentle pacing: the county server throttles bursts
+    try:
+        return get(layer_url + "/query", dict(q, f="geojson")).get("features", [])
+    except Exception:   # some ArcGIS Server instances refuse f=geojson (HTTP 500): fall back to Esri JSON and convert
+        try:
+            ej = get(layer_url + "/query", dict(q, f="json"))
+        except Exception:
+            if len(ids) <= 25 and fields == "*": raise
+            if len(ids) <= 25: return _batch(layer_url, ids, "*")   # a named field the layer lacks fails the query: retry with all fields
+            h = len(ids) // 2   # a bad record fails the whole batch: split
+            return _batch(layer_url, ids[:h], fields) + _batch(layer_url, ids[h:], fields)
+        out = []
+        for ft in ej.get("features", []):
+            g = ft.get("geometry") or {}
+            geo = {"type": "Polygon", "coordinates": g["rings"]} if g.get("rings") else ({"type": "Point", "coordinates": [g["x"], g["y"]]} if "x" in g else None)
+            out.append({"type": "Feature", "properties": ft.get("attributes", {}), "geometry": geo})
+        return out
 def pull(layer_url, where="1=1", fields="*"):
-    ids = get(layer_url + "/query", {"where": where, "returnIdsOnly": "true", "f": "json"}).get("objectIds") or []
+    try:
+        ids = get(layer_url + "/query", {"where": where, "returnIdsOnly": "true", "f": "json"}).get("objectIds") or []
+    except Exception as e:   # some layers refuse 1=1: ask with the layer's own object-id field instead
+        info = get(layer_url, {"f": "json"}); oid = info.get("objectIdField") or next((f["name"] for f in info.get("fields", []) if f.get("type") == "esriFieldTypeOID"), None)
+        if not oid or where != "1=1": raise
+        ids = get(layer_url + "/query", {"where": f"{oid} > 0", "returnIdsOnly": "true", "f": "json"}).get("objectIds") or []
     ids.sort(); feats = []
     for i in range(0, len(ids), 500):
-        q = {"objectIds": ",".join(map(str, ids[i:i + 500])), "outFields": fields, "returnGeometry": "true", "outSR": 4326, "geometryPrecision": 6}
-        time.sleep(0.5)   # gentle pacing: the county server throttles bursts
-        try:
-            feats += get(layer_url + "/query", dict(q, f="geojson")).get("features", [])
-        except Exception:   # some ArcGIS Server instances refuse f=geojson (HTTP 500): fall back to Esri JSON and convert
-            ej = get(layer_url + "/query", dict(q, f="json"))
-            for ft in ej.get("features", []):
-                g = ft.get("geometry") or {}
-                geo = {"type": "Polygon", "coordinates": g["rings"]} if g.get("rings") else ({"type": "Point", "coordinates": [g["x"], g["y"]]} if "x" in g else None)
-                feats.append({"type": "Feature", "properties": ft.get("attributes", {}), "geometry": geo})
+        feats += _batch(layer_url, ids[i:i + 500], fields)
     info = get(layer_url, {"f": "json"}); led = (info.get("editingInfo") or {}).get("lastEditDate")
     return feats, (datetime.fromtimestamp(led / 1000, timezone.utc).date().isoformat() if led else None)
 def norm(a):
