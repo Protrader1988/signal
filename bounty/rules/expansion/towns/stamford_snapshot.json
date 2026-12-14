@@ -1,12 +1,6 @@
 {
  "town": "City of Stamford, CT",
- "zoning_layers": [
-  {
-   "name": "city_zoning",
-   "url": "https://stamfordgis.org/public/rest/services/AGOL_Zoning/MapServer/3",
-   "code_field": "ZoningDistrict"
-  }
- ],
+ "zoning_layers": [],
  "parcels": {
   "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
   "where": "Town_Name='Stamford'",
@@ -31,7 +25,9 @@
    "Zone",
    "CAMA_Collection_Year",
    "Valuation_Year",
-   "Land_Acres"
+   "Land_Acres",
+   "Unit_Type",
+   "Parcel_Type"
   ]
  },
  "sales_socrata": {
@@ -40,5 +36,6 @@
   "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b)",
   "date_field": "daterecorded"
  },
- "save_parcel_geometry": true
+ "save_parcel_geometry": true,
+ "note": "town zoning service failed (Stamford MapServer/3 HTTP 500 'json'; Greenwich Zone_Boundaries 'list index out of range'): districts from the CAMA assessor Zone field, labeled"
 }

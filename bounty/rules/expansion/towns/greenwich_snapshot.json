@@ -1,22 +1,6 @@
 {
  "town": "Town of Greenwich, CT",
- "zoning_layers": [
-  {
-   "name": "town_zoning",
-   "url": "https://services2.arcgis.com/cYiUUgMhu4YB7W9G/arcgis/rest/services/Zone_Boundaries/FeatureServer",
-   "layer_name": ".",
-   "code_field": [
-    "ZONE",
-    "Zone",
-    "ZONING",
-    "Zoning",
-    "ZONE_CODE",
-    "ZONECODE",
-    "DISTRICT",
-    "District"
-   ]
-  }
- ],
+ "zoning_layers": [],
  "parcels": {
   "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
   "where": "Town_Name='Greenwich'",
@@ -41,7 +25,9 @@
    "Zone",
    "CAMA_Collection_Year",
    "Valuation_Year",
-   "Land_Acres"
+   "Land_Acres",
+   "Unit_Type",
+   "Parcel_Type"
   ]
  },
  "sales_socrata": {
@@ -49,5 +35,6 @@
   "where": "town='Greenwich' AND daterecorded>='2020-10-01'",
   "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b)",
   "date_field": "daterecorded"
- }
+ },
+ "note": "town zoning service failed (Stamford MapServer/3 HTTP 500 'json'; Greenwich Zone_Boundaries 'list index out of range'): districts from the CAMA assessor Zone field, labeled"
 }
