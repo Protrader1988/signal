@@ -55,11 +55,18 @@ def main(slug):
             meta["layers"][L["name"] + "_discovery"] = [s["name"] for s in hit]
             if not hit: meta["layers"][L["name"]] = "NOT FOUND in org"; continue
             url = hit[0]["url"] + "/0"
-        f, led = pull(url)
+        f, led = pull(url, where=L.get("where", "1=1"))
         json.dump({"type": "FeatureCollection", "features": f}, open(os.path.join(out, "layers", L["name"] + ".geojson"), "w"))
-        geoms = [(shape(x["geometry"]), x["properties"].get(L["code_field"])) for x in f if x.get("geometry")]
+        cf = L["code_field"]
+        def code(pr):
+            if isinstance(cf, list): return " / ".join(str(pr.get(k)) for k in cf if pr.get(k) not in (None, ""))
+            return pr.get(cf)
+        geoms = [(shape(x["geometry"]), code(x["properties"])) for x in f if x.get("geometry")]
+        meta.setdefault("layer_fields", {})[L["name"]] = sorted((f[0]["properties"] if f else {}).keys())
         trees[L["name"]] = (STRtree([g for g, _ in geoms]), geoms)
         meta["layers"][L["name"]] = {"url": url, "features": len(f), "last_edit": led, "codes": sorted({str(c) for _, c in geoms})}
+    if cfg.get("parcels"):   # non-Westchester backbone (CT CAMA / NJ MOD-IV composite): field map in the config
+        return other_backbone(cfg, out, meta, trees)
     if isinstance(cfg["county_layer"], str):
         lyr = [l for l in get(COUNTY, {"f": "json"})["layers"] if l["name"].lower() == cfg["county_layer"].lower()]
         if not lyr: raise RuntimeError("county layer not found: " + cfg["county_layer"])
@@ -94,6 +101,47 @@ def main(slug):
     meta["parcels"] = len(rows); meta["addresses_indexed"] = len(idx); meta["layers_agree_counts"] = dict(agree)
     json.dump(meta, open(os.path.join(out, "parcels_meta.json"), "w"), indent=1)
     print(f"{slug}: {len(rows)} parcels, layers {names}, agree {dict(agree)}")
+def other_backbone(cfg, out, meta, trees):
+    S = cfg["parcels"]; F = S["fields"]
+    parcels, led = pull(S["url"], where=S.get("where", "1=1"), fields=",".join(sorted(set(F.values()) | set(S.get("extra", [])))))
+    meta["parcel_backbone"] = {"url": S["url"], "where": S.get("where"), "parcels": len(parcels), "last_edit": led, "basis": S.get("basis", "")}
+    names = [L["name"] for L in cfg["zoning_layers"] if L["name"] in trees]
+    rows, idx = [], {}
+    for x in parcels:
+        p = x["properties"]
+        try: g = shape(x["geometry"]); pt = g.representative_point()
+        except Exception: g = pt = None
+        area = p.get(F["lot_sf"]) if F.get("lot_sf") else None
+        if F.get("acres") and p.get(F["acres"]): area = float(p[F["acres"]]) * 43560
+        r = {"printkey": p.get(F["printkey"]), "sbl": p.get(F.get("sbl", F["printkey"])), "address": (p.get(F["address"]) or "").strip(), "zip": p.get(F.get("zip", "")) if F.get("zip") else "",
+             "class": p.get(F["class"]) if F.get("class") else "", "owner": p.get(F["owner"]), "lot_sf": round(float(area or 0)), "lon": round(pt.x, 6) if pt else "", "lat": round(pt.y, 6) if pt else ""}
+        for k in S.get("extra", []): r[k] = p.get(k)
+        for n in names:
+            t, gg = trees[n]; v = ""
+            if pt is not None:
+                for j in t.query(pt):
+                    if gg[j][0].contains(pt): v = gg[j][1]; break
+            r[n] = v if v is not None else ""
+        rows.append(r)
+        a = norm(r["address"])
+        if a: idx.setdefault(a, []).append(r["printkey"])
+    with open(os.path.join(out, "parcels.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    json.dump(idx, open(os.path.join(out, "address_index.json"), "w"))
+    meta["parcels"] = len(rows); meta["addresses_indexed"] = len(idx)
+    Q = cfg.get("sales_socrata")
+    if Q:   # official recorded-sales listing (CT OPM 5mzw-sjtu / similar): every row for the town since the given date
+        sales, off = [], 0
+        while True:
+            b = get(Q["url"], {"$where": Q["where"], "$limit": 50000, "$offset": off, "$order": ":id"})
+            sales += b; off += 50000
+            if len(b) < 50000: break
+        fl = sorted({k for r in sales for k in r})
+        with open(os.path.join(out, "sales.csv"), "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=fl); w.writeheader(); w.writerows(sales)
+        meta["sales"] = {"url": Q["url"], "where": Q["where"], "rows": len(sales), "basis": Q.get("basis", ""), "latest": max((r.get(Q.get("date_field", "daterecorded")) or "" for r in sales), default="")}
+    json.dump(meta, open(os.path.join(out, "parcels_meta.json"), "w"), indent=1)
+    print(f"{cfg['town']}: {len(rows)} parcels, layers {names}, sales {meta.get('sales', {}).get('rows')}")
 if __name__ == "__main__":
     slug = sys.argv[1]
     try: main(slug)
