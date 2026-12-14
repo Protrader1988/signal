@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-14T19:14:17Z · finished 2026-12-14T19:14:56Z · code 70009731
+Started 2026-12-14T19:36:08Z · finished 2026-12-14T19:36:48Z · code 65d95c71c
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (13 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 19:14 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 19:36 UTC
 
 ```
 == brief_test.mjs
@@ -369,7 +369,7 @@ PASS  XT9 bridgeport: every district code on the parcel join is ledgered (firm, 
 PASS  XT1 bronxville: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (45 briefs; districts ['Business A', 'Business B', 'Residence B', 'Residence C', 'Residence D'])
 PASS  XT2 bronxville: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (45/45)
 PASS  XT3 bronxville: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 bronxville: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 45 ceiling-only)
+PASS  XT4 bronxville: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (3 priced, 42 ceiling-only)
 PASS  XT5 bronxville: one brief file per finder row and no orphan briefs (45 files, 45 rows)
 PASS  XT6 bronxville: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 bronxville: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -414,7 +414,7 @@ PASS  XT9 darien: every district code on the parcel join is ledgered (firm, excl
 PASS  XT1 dobbs-ferry: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (163 briefs; districts ['B', 'CP', 'DB', 'DG', 'DT', 'MDR-H', 'MF-1', 'MF-2'])
 PASS  XT2 dobbs-ferry: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (163/163)
 PASS  XT3 dobbs-ferry: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 dobbs-ferry: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 163 ceiling-only)
+PASS  XT4 dobbs-ferry: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (15 priced, 148 ceiling-only)
 PASS  XT5 dobbs-ferry: one brief file per finder row and no orphan briefs (163 files, 163 rows)
 PASS  XT6 dobbs-ferry: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 dobbs-ferry: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -423,7 +423,7 @@ PASS  XT9 dobbs-ferry: every district code on the parcel join is ledgered (firm,
 PASS  XT1 eastchester: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (23 briefs; districts ['M1500', 'M350', 'M700', 'ORB', 'RTD'])
 PASS  XT2 eastchester: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (23/23)
 PASS  XT3 eastchester: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 eastchester: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 23 ceiling-only)
+PASS  XT4 eastchester: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (3 priced, 20 ceiling-only)
 PASS  XT5 eastchester: one brief file per finder row and no orphan briefs (23 files, 23 rows)
 PASS  XT6 eastchester: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 eastchester: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -433,7 +433,7 @@ NOT YET  XT0 edgewater: rules on file, build waiting on its parcel snapshot (bou
 PASS  XT1 elmsford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['B', 'R-3'])
 PASS  XT2 elmsford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
 PASS  XT3 elmsford: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 elmsford: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 32 ceiling-only)
+PASS  XT4 elmsford: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (4 priced, 28 ceiling-only)
 PASS  XT5 elmsford: one brief file per finder row and no orphan briefs (32 files, 32 rows)
 PASS  XT6 elmsford: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 elmsford: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -451,7 +451,7 @@ PASS  XT9 fairfield: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 greenburgh: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (30 briefs; districts ['CA', 'M-14', 'M-174', 'M-6'])
 PASS  XT2 greenburgh: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (30/30)
 PASS  XT3 greenburgh: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 greenburgh: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 30 ceiling-only)
+PASS  XT4 greenburgh: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (1 priced, 29 ceiling-only)
 PASS  XT5 greenburgh: one brief file per finder row and no orphan briefs (30 files, 30 rows)
 PASS  XT6 greenburgh: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 greenburgh: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -469,7 +469,7 @@ PASS  XT9 greenwich: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 harrison: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['GA', 'MF', 'MFR'])
 PASS  XT2 harrison: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
 PASS  XT3 harrison: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 harrison: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 32 ceiling-only)
+PASS  XT4 harrison: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (2 priced, 30 ceiling-only)
 PASS  XT5 harrison: one brief file per finder row and no orphan briefs (32 files, 32 rows)
 PASS  XT6 harrison: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 harrison: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -478,7 +478,7 @@ PASS  XT9 harrison: every district code on the parcel join is ledgered (firm, ex
 PASS  XT1 hastings-on-hudson: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (82 briefs; districts ['CC', 'MR-1.5', 'MR-2.5', 'MR-C', 'MR-O'])
 PASS  XT2 hastings-on-hudson: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (82/82)
 PASS  XT3 hastings-on-hudson: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 hastings-on-hudson: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 82 ceiling-only)
+PASS  XT4 hastings-on-hudson: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (6 priced, 76 ceiling-only)
 PASS  XT5 hastings-on-hudson: one brief file per finder row and no orphan briefs (82 files, 82 rows)
 PASS  XT6 hastings-on-hudson: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 hastings-on-hudson: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -541,7 +541,7 @@ PASS  XT9 montclair: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 mount-kisco: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (16 briefs; districts ['CN', 'RM-10', 'RM-12', 'RM-29'])
 PASS  XT2 mount-kisco: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (16/16)
 PASS  XT3 mount-kisco: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 mount-kisco: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 16 ceiling-only)
+PASS  XT4 mount-kisco: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (3 priced, 13 ceiling-only)
 PASS  XT5 mount-kisco: one brief file per finder row and no orphan briefs (16 files, 16 rows)
 PASS  XT6 mount-kisco: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 mount-kisco: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -604,7 +604,7 @@ PASS  XT9 norwalk: every district code on the parcel join is ledgered (firm, exc
 PASS  XT1 ossining: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (22 briefs; districts ['OST:GB', 'OST:MF', 'OST:N-C', 'OSV:MF-2'])
 PASS  XT2 ossining: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (22/22)
 PASS  XT3 ossining: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 ossining: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 22 ceiling-only)
+PASS  XT4 ossining: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (1 priced, 21 ceiling-only)
 PASS  XT5 ossining: one brief file per finder row and no orphan briefs (22 files, 22 rows)
 PASS  XT6 ossining: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 ossining: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -613,7 +613,7 @@ PASS  XT9 ossining: every district code on the parcel join is ledgered (firm, ex
 PASS  XT1 pelham: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['Bus-1', 'Bus-2', 'Res M', 'Res M-1'])
 PASS  XT2 pelham: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
 PASS  XT3 pelham: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 pelham: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 32 ceiling-only)
+PASS  XT4 pelham: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (2 priced, 30 ceiling-only)
 PASS  XT5 pelham: one brief file per finder row and no orphan briefs (32 files, 32 rows)
 PASS  XT6 pelham: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 pelham: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -622,7 +622,7 @@ PASS  XT9 pelham: every district code on the parcel join is ledgered (firm, excl
 PASS  XT1 pleasantville: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (64 briefs; districts ['A-1'])
 PASS  XT2 pleasantville: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (64/64)
 PASS  XT3 pleasantville: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 pleasantville: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 64 ceiling-only)
+PASS  XT4 pleasantville: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (4 priced, 60 ceiling-only)
 PASS  XT5 pleasantville: one brief file per finder row and no orphan briefs (64 files, 64 rows)
 PASS  XT6 pleasantville: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 pleasantville: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -658,7 +658,7 @@ PASS  XT9 scarsdale: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 sleepy-hollow: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (94 briefs; districts ['C-2', 'R-5'])
 PASS  XT2 sleepy-hollow: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (94/94)
 PASS  XT3 sleepy-hollow: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 sleepy-hollow: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 94 ceiling-only)
+PASS  XT4 sleepy-hollow: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (5 priced, 89 ceiling-only)
 PASS  XT5 sleepy-hollow: one brief file per finder row and no orphan briefs (94 files, 94 rows)
 PASS  XT6 sleepy-hollow: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 sleepy-hollow: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -712,7 +712,7 @@ PASS  XT9 westport: every district code on the parcel join is ledgered (firm, ex
 PASS  XT1 yorktown: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (10 briefs; districts ['R-3'])
 PASS  XT2 yorktown: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (10/10)
 PASS  XT3 yorktown: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 yorktown: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 10 ceiling-only)
+PASS  XT4 yorktown: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (2 priced, 8 ceiling-only)
 PASS  XT5 yorktown: one brief file per finder row and no orphan briefs (10 files, 10 rows)
 PASS  XT6 yorktown: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
 PASS  XT7 yorktown: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -733,6 +733,13 @@ PASS  FH3 127 Downing St opens with no price (ceiling math), its withdrawn ask p
 PASS  FH4 the not-found answer names exactly what was searched; town cards read 'sites' with the priced count beside it; no page errors (0)
 PASS  FH5 an expansion-town address (15 Olean St, Norwalk) loads the town shards on demand and opens its HELD lot page
 PASS  FH6 a town carried as a verified negative answers for every parcel: '92 Half Mile Road Darien' opens its parcel page with the town-wide answer, basis and verification (got #ans-1: '92 HALF MILE ROAD\n\nDarien · parcel 02-024-00\n\nAnswer\nTOWN-WIDE: zero as-of-right 6+ routes (verified negative)\nWhy\nevery')
+== offer_stage_test.py
+PASS  OS1 a brief with only a recorded sale prints CEILING-ONLY with both offer numbers (ceiling $3,000,000, great-deal $2,938,858) and no PENCILS-at-recorded-price verdict; the sale is a dated reference line
+PASS  OS2 a brief with a live ask prices at the ask: STRONG at the live ask
+PASS  OS3 an off-market brief with no sale prints both numbers with no assumed price anywhere
+PASS  OS4 great-deal <= ceiling <= $125/BSF cap (the $125/BSF acquisition ceiling); recycle break-even at great-deal 225.00 >= $225, at ceiling 222.91 >= $200
+PASS  OS5 where no land price pencils, no ceiling is invented: the brief says so
+PASS  OS6 every offer row across the built towns obeys the doctrine (163 rows: 0 priced, 163 stopped on named open items; violations [])
 == legit_audit.py
 PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 2857, Peekskill 12, Port Chester 1)
 PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 35 names, 295 records (DOB filing (Bronx) 187; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 20 names, 90 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 11 records (Owner of record (MapPLUTO, Bronx) 5; DOB filing (Bronx) 3; Owner of record (NYS 2025 roll, Yonkers) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 276 records (DOB filing (Bronx) 256; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
@@ -753,4 +760,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 691 PASS / 0 FAIL (counted from the lines above; code 70009731, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 697 PASS / 0 FAIL (counted from the lines above; code 65d95c71c, clean committed tree for engine, envelope and rules at run start)
