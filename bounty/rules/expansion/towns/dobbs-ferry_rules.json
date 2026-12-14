@@ -110,7 +110,18 @@
    "note": "5 stories / 65 ft; \u00a7300-54F cluster consistency condition (Correction 2)"
   }
  },
- "excluded": {},
+ "excluded": {
+  "OF-1": "multifamily N (Table A-1; verified exclusion)",
+  "OF-2": "multifamily N (Table A-1; verified exclusion)",
+  "OF-3": "multifamily N (Table A-1; verified exclusion)",
+  "OF-4": "multifamily N (Table A-1; verified exclusion)",
+  "OF-5": "multifamily N (Table A-1; verified exclusion)",
+  "OF-6": "multifamily N (Table A-1; verified exclusion)",
+  "MDR-1": "multifamily N (Table A-1)",
+  "WF-A": "multifamily N (Table A-3)",
+  "EI": "residential needs a change of zone (Table B-10 note 2)",
+  "OS": "open space; no multifamily use"
+ },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision",
   "Downtown DB / DT / DG: unit count is the developer's subject to Board of Trustees approval (Table B-8 note (d)); minimum unit 600 SF"
@@ -132,5 +143,23 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "held_districts": {},
+ "district_alias": {
+  "MDR2": "MDR-2",
+  "MDRH": "MDR-H",
+  "MF1": "MF-1",
+  "MF2": "MF-2",
+  "MF3": "MF-3",
+  "MF4": "MF-4",
+  "WFB": "WF-B",
+  "WFA": "WF-A",
+  "MDR1": "MDR-1",
+  "OF1": "OF-1",
+  "OF2": "OF-2",
+  "OF3": "OF-3",
+  "OF4": "OF-4",
+  "OF5": "OF-5",
+  "OF6": "OF-6"
  }
 }

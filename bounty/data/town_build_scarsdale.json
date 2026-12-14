@@ -5,56 +5,58 @@
  "parcels": 5930,
  "parcels_without_district": 25,
  "parcels_by_district": {
-  "Res A-2": 822,
-  "Res A-1": 436,
-  "Res A-3": 2370,
-  "Res A-4": 702,
-  "Res AA-1": 76,
-  "Res A-2a": 501,
-  "Bus A": 20,
+  "A-2": 822,
+  "A-1": 436,
+  "A-3": 2370,
+  "A-4": 702,
+  "AA-1": 76,
+  "A-2a": 501,
+  "Business A": 20,
   "B-P": 2,
   "Bus C": 1,
-  "Res A-5": 867,
-  "Res C": 2,
-  "PUD 0.8-1.4": 47,
+  "A-5": 867,
+  "Residence C": 2,
+  "PUD-0.8 to 1.4": 47,
   "VCR-0.8": 8,
   "VCR-2.0": 5,
-  "PUD 1.0": 18,
+  "PUD-1.0": 18,
   "VCO-2.0": 1,
   "VCO-0.8": 12,
   "VCR-1.0": 15
  },
- "excluded_district_parcels": 8,
- "multifamily_district_parcels": 21,
- "held_district_parcels": {},
- "unledgered_district_codes": {
-  "Res A-2": 822,
-  "Res A-1": 436,
-  "Res A-3": 2370,
-  "Res A-4": 702,
-  "Res AA-1": 76,
-  "Res A-2a": 501,
-  "Bus A": 20,
-  "B-P": 2,
-  "Bus C": 1,
-  "Res A-5": 867,
-  "Res C": 2,
-  "PUD 0.8-1.4": 47,
-  "PUD 1.0": 18,
-  "VCO-0.8": 12
+ "excluded_district_parcels": 5782,
+ "multifamily_district_parcels": 106,
+ "held_district_parcels": {
+  "B-P": {
+   "parcels": 2,
+   "why": "county label not in the verified district ledger: resolve against the adopted map"
+  },
+  "Bus C": {
+   "parcels": 1,
+   "why": "county label not in the verified district ledger: resolve against the adopted map"
+  },
+  "Residence C": {
+   "parcels": 2,
+   "why": "PROVISIONAL (confirmed provisional)"
+  },
+  "VCO-0.8": {
+   "parcels": 12,
+   "why": "county label not in the verified district ledger: resolve against the adopted map"
+  }
  },
- "briefs": 5,
+ "unledgered_district_codes": {},
+ "briefs": 17,
  "set_aside": {
-  "public / institutional / exempt": 1,
-  "under 6 units as-of-right": 15
+  "public / institutional / exempt": 7,
+  "under 6 units as-of-right": 82
  },
  "screen": {
-  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 5
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 17
  },
  "recorded_sales_in_hand": 0,
  "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Scarsdale rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
  "asks_matched": 0,
- "units_6plus": 148,
+ "units_6plus": 397,
  "sources": {
   "parcels": {
    "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0",

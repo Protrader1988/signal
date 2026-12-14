@@ -10,21 +10,21 @@
   "UNZONED": 18,
   "R-2": 722,
   "R-1": 253,
-  "R-0": 85,
-  "CB": 52,
+  "R-O": 85,
+  "CBD": 52,
   "RCD": 24,
   "R-3": 1,
   "LO": 10
  },
- "excluded_district_parcels": 1089,
+ "excluded_district_parcels": 1236,
  "multifamily_district_parcels": 133,
- "held_district_parcels": {},
- "unledgered_district_codes": {
-  "UNZONED": 18,
-  "R-0": 85,
-  "CB": 52,
-  "LO": 10
+ "held_district_parcels": {
+  "UNZONED": {
+   "parcels": 18,
+   "why": "county depiction marks these parcels unzoned: no district to price"
+  }
  },
+ "unledgered_district_codes": {},
  "briefs": 32,
  "set_aside": {
   "existing apartment buildings (class-411 equivalent)": 1,

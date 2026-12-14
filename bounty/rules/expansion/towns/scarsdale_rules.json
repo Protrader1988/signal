@@ -50,7 +50,10 @@
   "VCR-0.8": "no multifamily as-of-right (verified exclusion)"
  },
  "held_districts": {
-  "Residence C": "PROVISIONAL (confirmed provisional)"
+  "Residence C": "PROVISIONAL (confirmed provisional)",
+  "Bus C": "county label not in the verified district ledger: resolve against the adopted map",
+  "B-P": "county label not in the verified district ledger: resolve against the adopted map",
+  "VCO-0.8": "county label not in the verified district ledger: resolve against the adopted map"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
@@ -70,5 +73,18 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "district_alias": {
+  "Res AA-1": "AA-1",
+  "Res A-1": "A-1",
+  "Res A-2": "A-2",
+  "Res A-2a": "A-2a",
+  "Res A-3": "A-3",
+  "Res A-4": "A-4",
+  "Res A-5": "A-5",
+  "Bus A": "Business A",
+  "PUD 0.8-1.4": "PUD-0.8 to 1.4",
+  "PUD 1.0": "PUD-1.0",
+  "Res C": "Residence C"
  }
 }

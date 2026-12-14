@@ -41,10 +41,12 @@
   "RCD": "no 6+ multifamily as-of-right (verified exclusion)",
   "CBD": "no 6+ multifamily as-of-right (verified exclusion)",
   "LI": "no 6+ multifamily as-of-right (verified exclusion)",
-  "PO": "no 6+ multifamily as-of-right (verified exclusion)"
+  "PO": "no 6+ multifamily as-of-right (verified exclusion)",
+  "LO": "Limited Office: residential capped at two families (\u00a7335-12B(1)(a); verified exclusion)"
  },
  "held_districts": {
-  "NB": "PROVISIONAL (\u00a7335-10.1): not priced"
+  "NB": "PROVISIONAL (\u00a7335-10.1): not priced",
+  "UNZONED": "county depiction marks these parcels unzoned: no district to price"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
@@ -66,5 +68,9 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "district_alias": {
+  "R-0": "R-O",
+  "CB": "CBD"
  }
 }
