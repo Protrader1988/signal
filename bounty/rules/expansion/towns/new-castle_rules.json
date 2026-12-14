@@ -25,16 +25,8 @@
   },
   "B-R": {
    "cite": "\u00a760-410H(6); Schedule B (\u00a760-410B, Attachment 5)",
-   "forms": [
-    {
-     "name": "Apartments (no per-unit density; no maximum building coverage in Schedule B)",
-     "cite": "Schedule B",
-     "cov": 1.0,
-     "stories": 3,
-     "nonres": 0
-    }
-   ],
-   "note": "no density and no coverage cap: full lot x 3 stories / 35 ft (yards not applied; a ceiling, not a design); AFFH H(6)(k) at 10+ units"
+   "missing": true,
+   "missing_label": "B-R apartments only in buildings also used for nonresidential purposes, each unit 300 to 1,000 SF and no more than 30% of the building (H(6)(b)); no per-unit density and no coverage cap in the code, so yield turns on yards and parking not modeled here: not printable"
   }
  },
  "excluded": {
@@ -44,12 +36,16 @@
   "R-1/4A": "no 6+ multifamily as-of-right (verified exclusion)",
   "B-RO-150": "no 6+ multifamily as-of-right (verified exclusion)",
   "B-RO-20": "no 6+ multifamily as-of-right (verified exclusion)",
-  "B-RO-4": "no 6+ multifamily as-of-right (verified exclusion)"
+  "B-RO-4": "no 6+ multifamily as-of-right (verified exclusion)",
+  "I-G": "verified exclusion (\u00a760-300C)",
+  "I-P": "verified exclusion (\u00a760-300C)",
+  "MFPD": "floating district by Town Board rezoning; designated-land standards unread (verified exclusion as-of-right)"
  },
  "held_districts": {
   "B-RP": "apartments as-of-right, but FAR is keyed to the 'designated building area' on the adopted B-RP map (map-dependent input not in hand)",
   "B-PO": "UNRESOLVED (only a stale abstract supports multifamily)",
-  "B-D": "UNRESOLVED (only a stale abstract supports multifamily)"
+  "B-D": "UNRESOLVED (only a stale abstract supports multifamily)",
+  "MFR-M/I-P": "county split label (MFR-M and I-P on one polygon): resolve against the adopted map before pricing"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"

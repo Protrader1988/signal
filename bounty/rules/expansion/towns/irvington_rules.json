@@ -16,10 +16,23 @@
    "note": "5,000 SF per unit on NET buildable site area (Article XV; slopes and water not measured, gross lot used: an upper bound); 4-acre minimum and 250 ft frontage for 3+ family dwellings; coverage 10%; 2.5 stories / 35 ft counted as 2"
   }
  },
- "excluded": {},
+ "excluded": {
+  "1F-80": "one-family district (\u00a7224-8A; verified exclusion)",
+  "1F-60": "one-family district (\u00a7224-8A; verified exclusion)",
+  "1F-40": "one-family district (\u00a7224-8A; verified exclusion)",
+  "1F-20": "one-family district (\u00a7224-8A; verified exclusion)",
+  "1F-10": "one-family district (\u00a7224-8A; verified exclusion)",
+  "1F-5": "one-family district (\u00a7224-8A; verified exclusion)",
+  "2F": "two-family maximum (\u00a7224-15B; verified exclusion)",
+  "MFO": "special permit only (\u00a7224-47.8; verified exclusion)",
+  "PURD": "30-acre South Broadway parcels only (\u00a7224-25; verified exclusion)",
+  "R": "Railroad district (\u00a7224-46; verified exclusion)",
+  "REC": "private recreation only (\u00a7224-47.2A; verified exclusion)"
+ },
  "held_districts": {
   "B": "PROVISIONAL (\u00a7224-85 site capacity; not priced)",
-  "WF": "PROVISIONAL (\u00a7224-39F scope ambiguity; per-parcel geography)"
+  "WF": "PROVISIONAL (\u00a7224-39F scope ambiguity; per-parcel geography)",
+  "I": "county label 'I' (former Industrial, retitled Waterfront WF by L.L. No. 1-2014); WF is PROVISIONAL"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
@@ -41,5 +54,8 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "district_flags": {
+  "MF": "3+ family requires frontage on Broadway or on the New York Central Railroad right-of-way, with the lot in one ownership for the life of the building (\u00a7224-17C): not checked here"
  }
 }

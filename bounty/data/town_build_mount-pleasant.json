@@ -1,0 +1,68 @@
+{
+ "town": "Town of Mount Pleasant (unincorporated), NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 9299,
+ "parcels_without_district": 2,
+ "parcels_by_district": {
+  "R-10": 4577,
+  "C-NR": 239,
+  "R-40": 2884,
+  "PRDT-8": 4,
+  "PRDT-7": 25,
+  "R-20": 923,
+  "OB-1": 47,
+  "OB-CE": 2,
+  "OB-5": 12,
+  "C-PS": 2,
+  "PRDT-2": 28,
+  "R-3A": 77,
+  "PRDT-5": 25,
+  "PRDT-6": 11,
+  "M-1": 11,
+  "R-3AU": 28,
+  "M-2": 65,
+  "C-GC": 60,
+  "OBT-2": 13,
+  "C-RB": 43,
+  "OBT-1": 1,
+  "PRDH-T1": 57,
+  "R-5A": 86,
+  "OB-6": 28,
+  "OBT-7": 2,
+  "MO-T": 1,
+  "OBT-3": 1,
+  "OB-2": 8,
+  "OB-3": 10,
+  "PRDT-1": 27
+ },
+ "excluded_district_parcels": 8989,
+ "multifamily_district_parcels": 191,
+ "held_district_parcels": {
+  "C-GC": {
+   "parcels": 60,
+   "why": "county label not in the verification ledger: no verified district read, not priced"
+  },
+  "PRDH-T1": {
+   "parcels": 57,
+   "why": "not a \u00a7218-4 / \u00a7218-76 designation per the verification; resolve against the adopted map"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 0,
+ "set_aside": {
+  "no parcel key on the parcel layer": 1,
+  "below the minimum lot area for every 6+ form": 190
+ },
+ "screen": {},
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Mount Pleasant rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 0,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}

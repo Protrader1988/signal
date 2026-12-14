@@ -1,0 +1,59 @@
+{
+ "town": "Town of New Castle, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 6713,
+ "parcels_without_district": 2,
+ "parcels_by_district": {
+  "R-2A": 1272,
+  "R-1A": 3014,
+  "R-1/2A": 862,
+  "MFPD": 315,
+  "R-1/4A": 772,
+  "B-R": 116,
+  "B-RP": 45,
+  "B-D": 5,
+  "MFR-C": 144,
+  "I-G": 31,
+  "B-RO-20": 3,
+  "I-P": 3,
+  "MFR-M": 42,
+  "MFR-M/I-P": 87
+ },
+ "excluded_district_parcels": 6272,
+ "multifamily_district_parcels": 302,
+ "held_district_parcels": {
+  "B-RP": {
+   "parcels": 45,
+   "why": "apartments as-of-right, but FAR is keyed to the 'designated building area' on the adopted B-RP map (map-dependent input not in hand)"
+  },
+  "B-D": {
+   "parcels": 5,
+   "why": "UNRESOLVED (only a stale abstract supports multifamily)"
+  },
+  "MFR-M/I-P": {
+   "parcels": 87,
+   "why": "county split label (MFR-M and I-P on one polygon): resolve against the adopted map before pricing"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 4,
+ "set_aside": {
+  "B-R apartments only in buildings also used for nonresidential purposes, each unit 300 to 1,000 SF and no more than 30% of the building (H(6)(b)); no per-unit density and no coverage cap in the code, so yield turns on yards and parking not modeled here: not printable": 116,
+  "units on a shared common lot (one polygon, several parcel keys: condo / association)": 144,
+  "below the minimum lot area for every 6+ form": 38
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 4
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no New Castle rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 124,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}

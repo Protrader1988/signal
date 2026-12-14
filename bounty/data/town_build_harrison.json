@@ -29,20 +29,21 @@
  "multifamily_district_parcels": 158,
  "held_district_parcels": {},
  "unledgered_district_codes": {},
- "briefs": 33,
+ "briefs": 32,
  "set_aside": {
   "existing apartment buildings (class-411 equivalent)": 105,
   "public / institutional / exempt": 3,
+  "units on a shared common lot (one polygon, several parcel keys: condo / association)": 1,
   "under 6 units as-of-right": 4,
   "below the minimum lot area for every 6+ form": 13
  },
  "screen": {
-  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 33
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 32
  },
  "recorded_sales_in_hand": 0,
  "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Harrison rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
  "asks_matched": 0,
- "units_6plus": 634,
+ "units_6plus": 621,
  "sources": {
   "parcels": null,
   "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",

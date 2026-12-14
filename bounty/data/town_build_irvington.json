@@ -1,0 +1,50 @@
+{
+ "town": "Village of Irvington, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 1940,
+ "parcels_without_district": 1,
+ "parcels_by_district": {
+  "R": 6,
+  "1F-80": 7,
+  "1F-40": 412,
+  "1F-60": 19,
+  "1F-20": 613,
+  "REC": 6,
+  "1F-10": 338,
+  "MF": 73,
+  "B": 110,
+  "2F": 217,
+  "I": 8,
+  "1F-5": 130
+ },
+ "excluded_district_parcels": 1748,
+ "multifamily_district_parcels": 73,
+ "held_district_parcels": {
+  "B": {
+   "parcels": 110,
+   "why": "PROVISIONAL (\u00a7224-85 site capacity; not priced)"
+  },
+  "I": {
+   "parcels": 8,
+   "why": "county label 'I' (former Industrial, retitled Waterfront WF by L.L. No. 1-2014); WF is PROVISIONAL"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 0,
+ "set_aside": {
+  "existing apartment buildings (class-411 equivalent)": 4,
+  "below the minimum lot area for every 6+ form": 69
+ },
+ "screen": {},
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Irvington rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 0,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}

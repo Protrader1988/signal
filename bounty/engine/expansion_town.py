@@ -263,6 +263,7 @@ def run(slug):
     out_dir = os.path.join(ROOT, "data", "town_briefs", slug); os.makedirs(out_dir, exist_ok=True)
     for f in os.listdir(out_dir): os.remove(os.path.join(out_dir, f))
     finder, setaside, seen = [], Counter(), set()
+    shared = Counter((str(p.get("lot_sf")), str(p.get("lon")), str(p.get("lat"))) for p in par if p.get("lon") not in (None, ""))   # one polygon carried by several parcel keys = units on a common lot (condo / townhouse association)
     for e in sorted(env, key=lambda x: -x["lot_sf"]):
         pk = (e["printkey"] or "").strip()
         if not pk: setaside["no parcel key on the parcel layer"] += 1; continue
@@ -278,6 +279,7 @@ def run(slug):
         except ValueError: ndw = 0
         if re.search(B["existing_apartments"], cls) or (dw and ndw >= B.get("dwellings_min", 4)): setaside["existing apartment buildings (class-411 equivalent)"] += 1; continue
         if re.search(B["condo"], cls) or (B.get("condo_field") and re.search(B["condo_field_re"], str(p.get(B["condo_field"]) or ""))): setaside["condominium units / common elements"] += 1; continue
+        if shared.get((str(p.get("lot_sf")), str(p.get("lon")), str(p.get("lat"))), 0) > 1: setaside["units on a shared common lot (one polygon, several parcel keys: condo / association)"] += 1; continue
         if re.search(B["public"], cls) or PUBLIC_OWNER.search(owner): setaside["public / institutional / exempt"] += 1; continue
         d, units, bsf = e["district"], e["units"], float(e["bsf"])
         k = norm_addr(e["address"] or "")

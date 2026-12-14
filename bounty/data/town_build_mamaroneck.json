@@ -1,0 +1,86 @@
+{
+ "town": "Town (unincorporated) and Village of Mamaroneck, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 9330,
+ "parcels_without_district": 18,
+ "parcels_by_district": {
+  "MMT:R-50": 22,
+  "MMT:R-10": 706,
+  "MMT:R-6": 653,
+  "MMT:SB-R": 44,
+  "MMT:R-7.5": 791,
+  "MMT:B-R": 44,
+  "MMT:LI": 3,
+  "MMT:BMUB": 153,
+  "MMT:R-TA": 422,
+  "MMT:R-30": 177,
+  "MMT:R-15": 381,
+  "MMT:R-2F": 79,
+  "MMT:R-GA": 1,
+  "MMT:R-A": 51,
+  "MMT:UR": 4,
+  "MMT:R": 5,
+  "MMT:R-20": 489,
+  "MMV:R-15": 467,
+  "MMV:R-20": 349,
+  "MMV:MR": 6,
+  "MMV:PB": 8,
+  "MMV:MC-1": 4,
+  "MMV:R-10": 244,
+  "MMV:R-7.5": 281,
+  "MMV:C-1": 398,
+  "MMV:RM-1/P": 2,
+  "MMV:R-5": 1799,
+  "MMV:R-2F": 704,
+  "MMV:RM-1": 6,
+  "MMV:RM-2": 161,
+  "MMV:C-2": 413,
+  "MMV:M-1": 162,
+  "MMV:R-4F/P": 12,
+  "MMV:R-4F": 155,
+  "MMV:R-6": 24,
+  "MMV:P": 4,
+  "MMV:RM-3": 74,
+  "MMV:RM-SC": 1,
+  "MMV:MC-2": 13
+ },
+ "excluded_district_parcels": 8538,
+ "multifamily_district_parcels": 759,
+ "held_district_parcels": {
+  "MMV:RM-1/P": {
+   "parcels": 2,
+   "why": "county composite label (RM-1 with a '/P' suffix): resolve against the adopted map before pricing"
+  },
+  "MMV:R-4F/P": {
+   "parcels": 12,
+   "why": "county composite label (R-4F with a '/P' suffix): resolve against the adopted map"
+  },
+  "MMV:RM-SC": {
+   "parcels": 1,
+   "why": "RM/SC senior-restricted (counted separately; height in feet and width/depth cells unresolved)"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 28,
+ "set_aside": {
+  "public / institutional / exempt": 4,
+  "existing apartment buildings (class-411 equivalent)": 71,
+  "units on a shared common lot (one polygon, several parcel keys: condo / association)": 7,
+  "below the minimum lot area for every 6+ form": 186,
+  "under 6 units as-of-right": 463
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 28
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Mamaroneck rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 966,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}
