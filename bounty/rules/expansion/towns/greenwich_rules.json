@@ -126,11 +126,34 @@
  "excluded": {
   "R-MF": "multifamily by Special Permit only (\u00a76-98.1(a)(2)(A); verified exclusion)",
   "R-6": "two-family by site plan; multifamily Special Permit (\u00a76-98)",
-  "R-7": "special permit for 2+ units (\u00a76-101(d))",
+  "R-7": "special permit required for 2+ units (\u00a76-101(d); verified exclusion)",
   "WB": "multifamily Use Group 7c by special permit (\u00a76-107)",
   "LBR-1": "not in \u00a76-110(c)(1); not counted (O-4)"
  },
- "held_districts": {},
+ "held_districts": {
+  "R-PHD-E": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "RA-C4": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "R-C12": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "RA-C2": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "BEX-50": "BEX-50/BEX-50R: confirm from the decision record before any brief (verification build condition)",
+  "RA-CC4": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "RA-CC4-HO": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "RA-C1": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "R-C7": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "R-PHD-SU": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "zz": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "RC-12-HO": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "P": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "RC-7-HO": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "GB-IND-RE": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "R-PR": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "H-1": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "H-2": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "R-C20": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "LBR": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "W": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map",
+  "RC-20-HO": "zone code not in the verified district ledger (conservation / planned / special district label on Parcels_PZ): resolve against the adopted map"
+ },
  "flags_all": [
   "C-1: \u00a76-110(F)(2) special-permit trigger at 5+ units was not amended; the 2026 TCMH provisions are later and specific (flagged, not harmonized)",
   "C-2: \u00a76-110(d) BMR tables vs TCMH open (O-2)"
@@ -154,5 +177,22 @@
   "since": "2023-01-01",
   "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
   "remarks_is_parcel_id": true
+ },
+ "district_alias": {
+  "RA-2-HO": "RA-2",
+  "LB-HO": "LB",
+  "LBR-1-HO": "LBR-1",
+  "R-12-HO": "R-12",
+  "R-20-HO": "R-20",
+  "R-7-HO": "R-7",
+  "R-20-HRO": "R-20",
+  "R-6-HRO": "R-6",
+  "R-6-HO": "R-6",
+  "R-7-HRO": "R-7",
+  "CGB-HO": "CGB",
+  "LBR-2-HO": "LBR-2",
+  "CGBR-HO": "CGBR",
+  "GB-HO": "GB",
+  "RA-1-HO": "RA-1"
  }
 }
