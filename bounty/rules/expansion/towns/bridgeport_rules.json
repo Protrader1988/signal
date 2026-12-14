@@ -201,10 +201,13 @@
   "P2": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
   "P3": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
   "P4": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
-  "P5": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)"
+  "P5": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "PDD": "legacy Planned Development District: continues under its recorded plan; no new PDD may be established (\u00a72.60.1); not a 6+ as-of-right route",
+  "None": "no district value on the 2021 layer polygon"
  },
  "district_flags": {},
  "flags_all": [
+  "Massing convention (form-based code, no FAR or density): BSF = building-type coverage x residential floors; build-to zones and setbacks are not applied, so on small or narrow lots the coverage figure is a ceiling the setbacks may not reach",
   "Site plan: the zoning official decides site plans for a permitted use (\u00a711.70.4, administrative); the as-of-right grade stands",
   "Master Plan Development gate: a development on 3 acres or more must meet the MPD regulations before subdivision, rezoning or site plan (\u00a75.10.2.A)",
   "District depiction is the pre-adoption 2021 layer; map amendments after Nov 29, 2021 are not applied per parcel",
@@ -220,9 +223,9 @@
   "kind": "ct_cama",
   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
   "lot_basis": "GIS polygon area of the CAMA parcel layer",
-  "existing_apartments": "^(Apartments|Apartments - Com|4 Family|Apartment|Apts|APT)",
-  "condo": "Condo|Condominium|Planned Community",
-  "public": "^(Mun |Municipal|City |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Exempt|Wtr )"
+  "existing_apartments": "^(Four Family|Five Family|Six Family|Seven Family|Eight Family|Comm Apts|Apartment Mdl|Apartments|Apt )",
+  "condo": "Condo|Condominium",
+  "public": "^(Mun |Religious|Public School|Charitable|Hsng Auth|Pvt College|State |US |Cemetery|Utility|Exempt|Hospital)"
  },
  "sales": {
   "kind": "ct_opm",

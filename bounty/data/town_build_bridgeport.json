@@ -1,0 +1,72 @@
+{
+ "town": "City of Bridgeport, CT",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 34365,
+ "parcels_without_district": 13,
+ "parcels_by_district": {
+  "N3": 272,
+  "P1": 188,
+  "RX1": 1227,
+  "N2": 7267,
+  "N1": 1340,
+  "NX2": 7073,
+  "NX1": 5601,
+  "NX3": 3729,
+  "MX1": 521,
+  "MXN": 52,
+  "RX2": 1765,
+  "P2": 361,
+  "P4": 19,
+  "NX4": 348,
+  "I": 376,
+  "IX": 6,
+  "MX2": 228,
+  "CX": 289,
+  "PDD": 152,
+  "DX2": 184,
+  "DX1": 88,
+  "P5": 2,
+  "N4": 3264
+ },
+ "excluded_district_parcels": 13536,
+ "multifamily_district_parcels": 20816,
+ "held_district_parcels": {},
+ "unledgered_district_codes": {},
+ "briefs": 7651,
+ "set_aside": {
+  "public / institutional / exempt": 567,
+  "condominium units / common elements": 167,
+  "existing apartment buildings (class-411 equivalent)": 685,
+  "units MISSING": 5339,
+  "under 6 units as-of-right": 316
+ },
+ "screen": {
+  "PASS at $120/BSF": 495,
+  "PASS only with approvals ($125/BSF)": 4,
+  "FAIL (> $125/BSF)": 44,
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 7108
+ },
+ "recorded_sales_in_hand": 2875,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 341674,
+ "sources": {
+  "parcels": {
+   "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+   "where": "Town_Name='Bridgeport'",
+   "parcels": 34365,
+   "last_edit": "2026-11-12",
+   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+  },
+  "district_layer": "https://services6.arcgis.com/mQcEelNKPZjQfrvM/arcgis/rest/services/Zoning___Sept2021_WFL1/FeatureServer/0",
+  "district_layer_last_edit": "2021-10-12",
+  "sales": {
+   "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+   "where": "town='Bridgeport' AND daterecorded>='2020-10-01'",
+   "rows": 6848,
+   "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b)",
+   "latest": "2025-09-30T00:00:00.000"
+  }
+ }
+}

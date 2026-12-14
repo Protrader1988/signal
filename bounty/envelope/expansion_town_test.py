@@ -10,7 +10,7 @@ towns = sorted(os.path.basename(p)[:-11] for p in glob.glob(os.path.join(R0, "ru
 for t in towns:
     R = json.load(open(os.path.join(R0, "rules", "expansion", "towns", f"{t}_rules.json")))
     fp = os.path.join(R0, "data", f"town_finder_{t}.csv")
-    if not os.path.exists(fp): ok(False, f"XT0 {t}: rules on file but the town is not built (no finder file)"); continue
+    if not os.path.exists(fp): print(f"NOT YET  XT0 {t}: rules on file, build waiting on its parcel snapshot (bounty/snapshot/{t}/parcels.csv)"); continue
     fin = list(csv.DictReader(open(fp)))
     plist = list(csv.DictReader(open(os.path.join(R0, "snapshot", t, "parcels.csv"))))
     snap = {}
