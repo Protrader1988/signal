@@ -1,0 +1,59 @@
+{
+ "town": "City of Newark, NJ",
+ "fetched_utc": "2026-12-14T16:15:42.857696+00:00",
+ "layers": {
+  "city_zoning_layers": [
+   [
+    0,
+    "Newark_Zoning_Districts_2021_09_01"
+   ]
+  ],
+  "city_zoning": {
+   "url": "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/Newark_Zoning_Districts/FeatureServer/0",
+   "features": 35,
+   "last_edit": "2021-12-10",
+   "codes": [
+    "",
+    "C-1",
+    "C-2",
+    "C-3",
+    "CEM",
+    "EWR",
+    "I-1",
+    "I-2",
+    "I-3",
+    "INST",
+    "MX-1",
+    "MX-2",
+    "MX-3",
+    "PARK",
+    "PORT",
+    "R-1",
+    "R-2",
+    "R-3",
+    "R-4",
+    "R-5",
+    "R-6",
+    "RDV"
+   ]
+  }
+ },
+ "layer_fields": {
+  "city_zoning": [
+   "OBJECTID",
+   "RDV_PLAN",
+   "Shape__Area",
+   "Shape__Length",
+   "ZONING"
+  ]
+ },
+ "parcel_backbone": {
+  "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+  "where": "MUN_NAME='NEWARK CITY'",
+  "parcels": 42024,
+  "last_edit": "2026-11-05",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+ },
+ "parcels": 42024,
+ "addresses_indexed": 41928
+}
