@@ -1,0 +1,96 @@
+{
+ "town": "Mount Pleasant",
+ "state": "NY",
+ "name": "Town of Mount Pleasant (unincorporated), NY",
+ "verified": "Muse verification 2026-12-12 (mount-pleasant-verification-2026-12-12.md): firm R-5A, R-3A, R-3AU, Hamlet FBC VH/HH/HHC/TH/THC; OB-MP provisional.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'MTP'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION; Hamlet FBC zones and the Valhalla transitional parcels may not be on it",
+ "unit_divisor": 795,
+ "districts": {
+  "R-5A": {
+   "cite": "Ch. 218 Attachment 8 R-5A row; \u00a7218-65A",
+   "sfdu": 5000,
+   "cov": 0.15,
+   "stories": 2,
+   "minlot": 435600,
+   "note": "one unit per 5,000 SF of site area; 10-acre minimum site; 2.5 stories / 40 ft counted as 2; coverage 15%"
+  },
+  "R-3A": {
+   "cite": "Ch. 218 Attachment 8 (Schedule A) R-3A row",
+   "sfdu": 3500,
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 87120,
+   "note": "one unit per 3,500 SF of site area; 2-acre minimum site; 2.5 stories / 40 ft counted as 2; building coverage 20%; open space 1,200 SF per unit"
+  },
+  "R-3AU": {
+   "cite": "Attachment 8 R-3AU row ('Same as R-3A')",
+   "sfdu": 3500,
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 87120,
+   "note": "one unit per 3,500 SF of site area; 2-acre minimum site; 2.5 stories / 40 ft counted as 2; building coverage 20%; open space 1,200 SF per unit"
+  },
+  "VH": {
+   "cite": "\u00a7218-68.1F(5) Multi-family building (Hamlet Form-Based Code); FBC use table (Multi-Family Dwelling P)",
+   "cov": 0.7,
+   "stories": 4,
+   "minlot": 5000,
+   "note": "no density standard: building coverage 70% x 4 stories (FBC document height 4 stories / 50 ft; codified height cell micro-item M-1); outdoor amenity space 250 SF per unit; Hawthorne core bonus story is Town Board discretionary and never priced"
+  },
+  "HH": {
+   "cite": "\u00a7218-68.1F(5) Multi-family building (Hamlet Form-Based Code); FBC use table (Multi-Family Dwelling P)",
+   "cov": 0.7,
+   "stories": 4,
+   "minlot": 5000,
+   "note": "no density standard: building coverage 70% x 4 stories (FBC document height 4 stories / 50 ft; codified height cell micro-item M-1); outdoor amenity space 250 SF per unit; Hawthorne core bonus story is Town Board discretionary and never priced"
+  },
+  "HHC": {
+   "cite": "\u00a7218-68.1F(5) Multi-family building (Hamlet Form-Based Code); FBC use table (Multi-Family Dwelling P)",
+   "cov": 0.7,
+   "stories": 4,
+   "minlot": 5000,
+   "note": "no density standard: building coverage 70% x 4 stories (FBC document height 4 stories / 50 ft; codified height cell micro-item M-1); outdoor amenity space 250 SF per unit; Hawthorne core bonus story is Town Board discretionary and never priced; the 4 vs 5 story bonus conflict prints on HHC briefs"
+  },
+  "TH": {
+   "cite": "\u00a7218-68.1F(5) Multi-family building (Hamlet Form-Based Code); FBC use table (Multi-Family Dwelling P)",
+   "cov": 0.7,
+   "stories": 4,
+   "minlot": 5000,
+   "note": "no density standard: building coverage 70% x 4 stories (FBC document height 4 stories / 50 ft; codified height cell micro-item M-1); outdoor amenity space 250 SF per unit; Hawthorne core bonus story is Town Board discretionary and never priced"
+  },
+  "THC": {
+   "cite": "\u00a7218-68.1F(5) Multi-family building (Hamlet Form-Based Code); FBC use table (Multi-Family Dwelling P)",
+   "cov": 0.7,
+   "stories": 4,
+   "minlot": 5000,
+   "note": "no density standard: building coverage 70% x 4 stories (FBC document height 4 stories / 50 ft; codified height cell micro-item M-1); outdoor amenity space 250 SF per unit; Hawthorne core bonus story is Town Board discretionary and never priced"
+  }
+ },
+ "excluded": {},
+ "held_districts": {
+  "OB-MP": "PROVISIONAL on codified text (\u00a7218-74.1, Attachment 18): not priced"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision",
+  "Valhalla transitional parcels price on their own setbacks (\u00a7218-68.1F(5)(b)); not identified here"
+ ],
+ "parking": "multifamily 1.25 spaces per unit townwide, 60% within 200 ft and not in a garage (Article VI); Hamlet FBC zones: 1.0 per unit (\u22642BR), 1.25 (>2BR), plus 1 visitor space per 7 units (\u00a7218-68.1I)",
+ "parking_source": "Mount Pleasant Ch. 218 Article VI and \u00a7218-68.1I",
+ "town_lines": [
+  "Inclusionary: none in Ch. 218 (verified)"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

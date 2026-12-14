@@ -1,0 +1,92 @@
+{
+ "town": "Tarrytown",
+ "state": "NY",
+ "name": "Village of Tarrytown, NY",
+ "verified": "Muse verification 2026-12-12 (tarrytown-verification-2026-12-12.md): READY on M-4 / M-3 / M-2 / M-1.5 / M-1, ID (TOD route only, parcel-gated), WGBD (envelope-only).",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'TTN'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "M-4": {
+   "cite": "\u00a7305-29A(2)/(4), Attachment 6 MF row",
+   "escalating": {
+    "base": 20000,
+    "add": 4000,
+    "step": 0.1
+   },
+   "minlot": 20000,
+   "note": "reading of \u00a7305-29A(4)(d) applied: every minimum standard rises 10% for each unit beyond the first (INTERPRETATION, flagged: the 'number already noted' is read as one); at most 4 units per building, building separation at least the taller height (min 25 ft)",
+   "cov": 0.1,
+   "stories": 3
+  },
+  "M-3": {
+   "cite": "\u00a7305-29A(2)/(4), Attachment 6 MF row",
+   "escalating": {
+    "base": 15000,
+    "add": 3000,
+    "step": 0.1
+   },
+   "minlot": 15000,
+   "note": "reading of \u00a7305-29A(4)(d) applied: every minimum standard rises 10% for each unit beyond the first (INTERPRETATION, flagged: the 'number already noted' is read as one); at most 4 units per building, building separation at least the taller height (min 25 ft)",
+   "cov": 0.1,
+   "stories": 3
+  },
+  "M-2": {
+   "cite": "\u00a7305-29A(2)/(4), Attachment 6 MF row",
+   "escalating": {
+    "base": 10000,
+    "add": 2500,
+    "step": 0.1
+   },
+   "minlot": 10000,
+   "note": "reading of \u00a7305-29A(4)(d) applied: every minimum standard rises 10% for each unit beyond the first (INTERPRETATION, flagged: the 'number already noted' is read as one); at most 4 units per building, building separation at least the taller height (min 25 ft)",
+   "cov": 0.2,
+   "stories": 3
+  },
+  "M-1.5": {
+   "cite": "\u00a7305-29A(2)/(4), Attachment 6 MF row",
+   "escalating": {
+    "base": 7500,
+    "add": 1500,
+    "step": 0.1
+   },
+   "minlot": 7500,
+   "note": "reading of \u00a7305-29A(4)(d) applied: every minimum standard rises 10% for each unit beyond the first (INTERPRETATION, flagged: the 'number already noted' is read as one); at most 4 units per building, building separation at least the taller height (min 25 ft); height BLANK in the codified schedule (U2): no floor-area check"
+  },
+  "M-1": {
+   "cite": "\u00a7305-29A(2)/(4), Attachment 6 MF row",
+   "escalating": {
+    "base": 5000,
+    "add": 1000,
+    "step": 0.1
+   },
+   "minlot": 5000,
+   "note": "reading of \u00a7305-29A(4)(d) applied: every minimum standard rises 10% for each unit beyond the first (INTERPRETATION, flagged: the 'number already noted' is read as one); at most 4 units per building, building separation at least the taller height (min 25 ft); height BLANK in the codified schedule (U2): no floor-area check"
+  }
+ },
+ "excluded": {},
+ "held_districts": {
+  "ID": "TOD route only on parcels of 1 acre or more within 100 ft of direct Metro-North platform access (\u00a7305-41A(10)); platform distance not measured",
+  "WGBD": "envelope-only: no density standard exists (coverage 35% of dry land, 3 stories); dry-land area not measured, so no yield is printed"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision",
+  "\u00a7305-130: 10+ units 10% affordable (no payment option); 5-9 units one affordable unit or the printed payment; rental \u226460% AMI, for-sale \u226480% AMI; 50-year term"
+ ],
+ "parking": "multifamily 2.5 spaces per unit (\u00a7305-63D); ID-TOD 1.05 per unit; a parking-fund payment mechanism exists (\u00a7305-63C(7)) with no codified amount",
+ "parking_source": "Tarrytown Ch. 305 \u00a7305-63",
+ "town_lines": [],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

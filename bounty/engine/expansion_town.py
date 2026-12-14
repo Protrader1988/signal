@@ -60,6 +60,17 @@ def envelope_simple(R, lot):
         T = dict(R); T.pop("lot_cap"); u, bsf, how = envelope_simple(T, R["lot_cap"])
         return u, bsf, how + f"; priced on the {R['lot_cap']:,} SF maximum lot area (lot is {int(lot):,} SF)"
     if R.get("missing"): return None, None, f"{R['cite']}: {R['missing']}"
+    if R.get("escalating"):   # Tarrytown M districts: base lot + per-unit lot, every minimum standard raised 10% per unit beyond the first (§305-29A(4)(d), reading flagged)
+        div = R.get("unit_divisor_override") or 795; E = R["escalating"]
+        n = 0
+        while (E["base"] + E["add"] * n) * (1 + E["step"] * n) <= lot: n += 1
+        u = n   # n units fit: required lot for n units = (base + add x (n-1)) x (1 + step x (n-1))
+        how = f"{R['cite']}: units = largest n with ({E['base']:,} + {E['add']:,} x (n-1)) x (1 + {E['step']:.0%} x (n-1)) SF <= lot"
+        if R.get("cov") and R.get("stories"):
+            u2 = math.floor(R["cov"] * lot * R["stories"] / div)
+            if u2 < u: u = u2
+            how += f"; capped by {R['cov']:.0%} principal-building coverage x {R['stories']} stories"
+        return u, u * div, how + f"; BSF = units x {div}" + (f"; {R['note']}" if R.get("note") else "")
     if R.get("density_only"):   # the verified figures give land per unit but no residential FAR or coverage: units from density, BSF = units x divisor
         div = R.get("unit_divisor_override") or 795
         if lot < R.get("minlot", 0): return None, None, f"below the {R['minlot']:,} SF minimum lot ({R['cite']})"

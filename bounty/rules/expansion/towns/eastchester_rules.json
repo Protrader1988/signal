@@ -1,0 +1,137 @@
+{
+ "town": "Eastchester",
+ "state": "NY",
+ "name": "Town of Eastchester (unincorporated), NY",
+ "verified": "Muse verification 2026-12-12 (eastchester-verification-2026-12-12.md): READY on 7 firm districts (M 2000 / M 1500 / M 1000 / M 700 / M 350 / RTD / ORB), 0 corrections; the Town's code is published as Revize PDFs, not eCode360.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'ECH'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "M 2000": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 2000,
+   "cov": 0.22,
+   "stories": 2,
+   "note": "2.5 stories / 30 ft counted as 2"
+  },
+  "M 1500": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 1500,
+   "cov": 0.3,
+   "stories": 2,
+   "note": "2.5 stories / 25 ft counted as 2"
+  },
+  "M 1000": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 1000,
+   "cov": 0.35,
+   "stories": 3,
+   "note": "3 stories / 35 ft"
+  },
+  "M 700": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 700,
+   "cov": 0.35,
+   "stories": 4,
+   "note": "4 stories / 45 ft; impervious 70%"
+  },
+  "M 350": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 350,
+   "cov": 0.4,
+   "stories": 6,
+   "note": "6 stories / 65 ft"
+  },
+  "RTD": {
+   "cite": "\u00a74.C.5 RTD principal use 1 (any MF-district principal use); MF regulations sheet RTD row",
+   "sfdu": 600,
+   "cov": 0.45,
+   "stories": 3
+  },
+  "ORB": {
+   "cite": "\u00a74.C.6 ORB principal use 2 (M 700 uses and regulations, front and rear yards 50 ft, max 3 stories / 35 ft)",
+   "sfdu": 700,
+   "cov": 0.35,
+   "stories": 3,
+   "note": "M 700 density with the ORB 3-story cap; 50 ft front and rear yards not applied"
+  },
+  "M2000": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 2000,
+   "cov": 0.22,
+   "stories": 2,
+   "note": "2.5 stories / 30 ft counted as 2"
+  },
+  "M1500": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 1500,
+   "cov": 0.3,
+   "stories": 2,
+   "note": "2.5 stories / 25 ft counted as 2"
+  },
+  "M1000": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 1000,
+   "cov": 0.35,
+   "stories": 3,
+   "note": "3 stories / 35 ft"
+  },
+  "M700": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 700,
+   "cov": 0.35,
+   "stories": 4,
+   "note": "4 stories / 45 ft; impervious 70%"
+  },
+  "M350": {
+   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "sfdu": 350,
+   "cov": 0.4,
+   "stories": 6,
+   "note": "6 stories / 65 ft"
+  }
+ },
+ "excluded": {
+  "R 20": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R 15": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R 10": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R 7.5": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R 6": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R 5": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R 1.5C": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R 3": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "DSC": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "RB": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "GB": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R20": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R15": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R10": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R7.5": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R6": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R5": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R1.5C": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "R3": "no 6+ general multifamily as-of-right (verified exclusion)"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision",
+  "Planning Board site plan and ARB referral (\u00a711.E.1) are procedural"
+ ],
+ "parking": "multifamily 1.5 spaces for a 1BR unit plus 0.5 per additional bedroom (2BR 2.0, 3BR 2.5; no studio ratio printed); no parking in the front yard (\u00a713)",
+ "parking_source": "Eastchester Zoning Ordinance \u00a713.D",
+ "town_lines": [
+  "Inclusionary: none for general multifamily (verified)"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}
