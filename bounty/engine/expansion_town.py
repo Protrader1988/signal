@@ -134,7 +134,35 @@ def run(slug):
         if rule.get("capped"): fl.append("CAPPED ROUTE: " + rule["capped"])
         env.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=d, district_basis=R["district_basis"], overlay=ov, lot_sf=int(lot),
                         units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl), owner=p.get("owner"), **{"class": p.get("class")}))
-    F = ["printkey", "sbl", "address", "district", "district_basis", "overlay", "lot_sf", "units", "bsf", "envelope_basis", "flags", "owner", "class"]
+    AB = R.get("abutting_cap")
+    if AB:   # a code rule capping density by the most restrictive ABUTTING residential district (e.g. Stamford App B fn 11): parcel geometry adjacency
+        from shapely.geometry import shape
+        from shapely.strtree import STRtree
+        gj = json.load(open(os.path.join(ROOT, "snapshot", slug, "layers", "parcels_geometry.geojson")))
+        dmap = {}
+        for p in sorted(par, key=lambda p: float(p["lot_sf"] or 0)): dmap[p["printkey"]] = (p.get(R["district_field"]) or "").strip()
+        G = [(shape(f["geometry"]), f["properties"]["printkey"]) for f in gj["features"] if f.get("geometry")]
+        tree = STRtree([g for g, _ in G]); GK = {}
+        for g, k in G:
+            if k not in GK or g.area > GK[k].area: GK[k] = g
+        for e in env:
+            g = GK.get(e["printkey"])
+            if g is None or e["units"] == "": continue
+            nb = {}
+            for j in tree.query(g.buffer(AB.get("buffer_deg", 0.00002))):
+                k = G[j][1]
+                if k == e["printkey"]: continue
+                dd = dmap.get(k, ""); base = re.split(r"\s*/\s*", dd)[0]
+                if base in AB["sf_per_du"] and G[j][0].distance(g) <= AB.get("buffer_deg", 0.00002): nb[base] = AB["sf_per_du"][base]
+            if not nb: e["abutting_cap"] = ""; continue
+            worst = max(nb, key=nb.get); cap = nb[worst]; lot = e["lot_sf"]
+            u2 = math.floor(lot / cap); e["abutting_cap"] = cap
+            if u2 < e["units"]:
+                e["units"], e["bsf"] = u2, u2 * (R.get("unit_divisor") or 795)
+                e["envelope_basis"] += f"; {AB['cite']}: the most restrictive abutting residential district is {worst} at {cap:,} SF of lot area per unit, so units cap at {u2}"
+            else:
+                e["envelope_basis"] += f"; {AB['cite']}: most restrictive abutting residential district {worst} ({cap:,} SF/unit) does not bind"
+    F = ["printkey", "sbl", "address", "district", "district_basis", "overlay", "lot_sf", "units", "bsf", "envelope_basis", "flags", "owner", "class"] + (["abutting_cap"] if AB else [])
     with open(os.path.join(ROOT, "data", f"{slug}_envelope.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, F); w.writeheader(); w.writerows(env)
     # ---------- pricing and briefs

@@ -1,0 +1,280 @@
+{
+ "town": "Stamford",
+ "state": "CT",
+ "name": "City of Stamford, CT",
+ "verified": "Muse verification 2026-12-12 (stamford-verification-2026-12-12.md): READY on the 14 firm districts with build conditions \u00a77 (Table 7.2 post-226-15, \u00a712.H fee ~$25,094, B-D deleted, C-D now CMC, App B fn 11, C-B flag, Dec 21, 2026 watch items).",
+ "district_field": "city_zoning",
+ "district_basis": "City of Stamford AGOL_Zoning MapServer layer 3 (stamfordgis.org, field ZoningDistrict), spatial join at each parcel's representative point; the City viewer states the depiction is for general reference only and is not an official zoning map (amendments through May 12, 2026; behind the App 226-22 B-D to C-N rezoning)",
+ "unit_divisor": 795,
+ "districts": {
+  "TCD-D": {
+   "cite": "\u00a75.II.4; App B Table II (Feb 28, 2026)",
+   "tiers": [
+    {
+     "max_lot": 43560,
+     "label": "lot under 1 acre",
+     "far": 4.35,
+     "sfdu": 700,
+     "cov": 0.7,
+     "stories": 15
+    },
+    {
+     "label": "lot 1 acre or more",
+     "far": 8.25,
+     "sfdu": 800,
+     "cov": 0.8,
+     "stories": 15,
+     "minlot": 43560
+    }
+   ],
+   "note": "residential/mixed FAR; premium RDD and \u00a75.II.5 towers not priced; mixed-use FAR requires 40% residential GFA; as-of-right only within tracts already designated TCD-D"
+  },
+  "R-HD": {
+   "cite": "\u00a75.DD.4; App B Table II",
+   "tiers": [
+    {
+     "max_lot": 43560,
+     "label": "lot under 1 acre",
+     "far": 2.75,
+     "sfdu": 1000,
+     "cov": 0.6,
+     "stories": 7,
+     "minlot": 5000
+    },
+    {
+     "label": "lot 1 acre or more",
+     "far": 4.0,
+     "sfdu": 1000,
+     "cov": 0.8,
+     "stories": 12,
+     "minlot": 43560
+    }
+   ],
+   "note": "premium FAR (+0.25 / +0.5) and the 25-story Parking Category 1 tier not priced; corner coverage not applied"
+  },
+  "C-G1": {
+   "cite": "\u00a75.F; App B Table II (225-38, C-G1 north of North St)",
+   "far": 3.5,
+   "sfdu": 1000,
+   "stories": 8,
+   "note": "mixed-use/residential FAR 3.5; 800 SF/unit premium-affordable density not priced; no building-coverage figure in the verified ledger, so FAR and density govern"
+  },
+  "C-G2": {
+   "cite": "\u00a75.F; App B Table II (C-G2 south of North St)",
+   "far": 4.5,
+   "sfdu": 900,
+   "note": "residential FAR 4.5; 750 SF/unit premium and 14-story premium height not priced; FAR and density govern"
+  },
+  "C-C": {
+   "cite": "\u00a75.D; App B (base)",
+   "far": 2.0,
+   "sfdu": 450,
+   "minlot": 4000,
+   "note": "base height 290 ft; special-permit bonus FAR 2.5 not priced"
+  },
+  "C-I": {
+   "cite": "\u00a75.G; App B Table II",
+   "density_only": true,
+   "sfdu": 1250,
+   "minlot": 4000,
+   "note": "FAR 1.2 is commercial; 5 stories / 55 ft"
+  },
+  "C-L": {
+   "cite": "\u00a75.H; App B Table II (225-47)",
+   "density_only": true,
+   "sfdu": 1250,
+   "minlot": 87120,
+   "note": "FAR 1.0 is commercial; 4 stories / 50 ft; 1,000 SF/unit premium and the SP bonus not priced"
+  },
+  "C-N": {
+   "cite": "\u00a75.I as amended by App 226-16; App B Table II",
+   "density_only": true,
+   "sfdu": 2500,
+   "minlot": 5000,
+   "note": "FAR 0.3 is commercial; 2 stories / 25 ft"
+  },
+  "C-B": {
+   "cite": "\u00a75.C.3; App B fn 3.5 (R-MF equivalence, flagged: \u00a76 item 11)",
+   "tiers": [
+    {
+     "max_lot": 20000,
+     "label": "lot under 20,000 SF",
+     "far": 0.5,
+     "sfdu": 2000,
+     "cov": 0.4,
+     "stories": 4
+    },
+    {
+     "label": "lot 20,000 SF or more",
+     "far": 0.5,
+     "sfdu": 1500,
+     "cov": 0.4,
+     "stories": 4
+    }
+   ],
+   "minlot": 5000,
+   "note": "density basis carries the open \u00a75.C.3 / App B fn 3.5 question (Table II prints a flat 1,500); the more restrictive equivalence rule is applied"
+  },
+  "R-5": {
+   "cite": "\u00a75.AA.5",
+   "tiers": [
+    {
+     "max_lot": 30000,
+     "label": "lot under 30,000 SF",
+     "sfdu": 3000
+    },
+    {
+     "label": "lot 30,000 SF or more",
+     "sfdu": 2500
+    }
+   ],
+   "cov": 0.3,
+   "stories": 3,
+   "minlot": 9000,
+   "note": "premium density to 22 DU/acre by special permit not priced"
+  },
+  "RM-1": {
+   "cite": "\u00a75.EE.5",
+   "sfdu": 3750,
+   "cov": 0.25,
+   "stories": 2,
+   "minlot": 5000,
+   "note": "2.5 stories counted as 2 full floors; 15 DU/acre premium by special permit not priced"
+  },
+  "R-MF": {
+   "cite": "\u00a75.FF.6",
+   "tiers": [
+    {
+     "max_lot": 20000,
+     "label": "lot under 20,000 SF",
+     "sfdu": 2000,
+     "cov": 0.3
+    },
+    {
+     "label": "lot 20,000 SF or more",
+     "sfdu": 1500,
+     "cov": 0.35
+    }
+   ],
+   "stories": 4,
+   "minlot": 5000,
+   "note": "40 DU/acre premium by special permit not priced"
+  },
+  "R-H": {
+   "cite": "\u00a75.CC.5",
+   "tiers": [
+    {
+     "max_lot": 20000,
+     "label": "lot under 20,000 SF: R-MF small-lot standards",
+     "sfdu": 2000,
+     "cov": 0.3,
+     "stories": 4,
+     "minlot": 5000
+    },
+    {
+     "max_lot": 43560,
+     "label": "lot 20,000-43,559 SF",
+     "sfdu": 1250,
+     "cov": 0.35,
+     "stories": 4,
+     "minlot": 20000
+    },
+    {
+     "label": "lot 1 acre or more",
+     "sfdu": 725,
+     "cov": 0.35,
+     "stories": 12,
+     "minlot": 43560
+    }
+   ],
+   "note": "125 ft read as 12 stories (inference); 80 DU/acre premium by special permit not priced"
+  },
+  "NX-D": {
+   "cite": "\u00a75.U.3",
+   "far": 1.5,
+   "sfdu": 1000,
+   "cov": 0.6,
+   "stories": 5,
+   "minlot": 6000,
+   "note": "60 ft / 5 stories; corner coverage 70% not applied"
+  },
+  "V-C1": {
+   "cite": "\u00a75.JJ.3 (V-C1)",
+   "far": 1.0,
+   "sfdu": 750,
+   "cov": 0.45,
+   "stories": 3,
+   "minlot": 5000,
+   "note": "Side Street figures applied (45% building coverage, 3 stories): street type per parcel not read; +0.25 FAR all-on-site BMR bonus not priced; \u00a75.JJ.3.g 650 SF average unit size method also applies (both cites print)"
+  },
+  "V-C2": {
+   "cite": "\u00a75.JJ.3 (V-C2)",
+   "far": 1.5,
+   "sfdu": 750,
+   "cov": 0.55,
+   "stories": 4,
+   "minlot": 5000,
+   "note": "Side Street figures applied (55% coverage, 4 stories): street type per parcel not read; +0.25 FAR BMR bonus not priced; \u00a75.JJ.3.g unit-size method also applies"
+  }
+ },
+ "excluded": {
+  "RA-1": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "RA-2": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "RA-3": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "R-20": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "R-10": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "R-7 1/2": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "R-6": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "M-G": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "CSC-D": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "P": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "IP-D": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "R-D": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "ARD-D": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "UROD": "no 6+ multifamily route as-of-right (verified exclusion)"
+ },
+ "abutting_cap": {
+  "cite": "App B fn 11 (post-226-15 numbering)",
+  "sf_per_du": {
+   "RA-1": 43560,
+   "RA-2": 87120,
+   "RA-3": 130680,
+   "R-20": 20000,
+   "R-10": 10000,
+   "R-7 1/2": 7500,
+   "R-6": 3000,
+   "R-5": 3000,
+   "RM-1": 3750,
+   "R-MF": 2000,
+   "R-H": 2000,
+   "R-HD": 1000
+  },
+  "note": "R-6 pegged at 3,000 SF/DU for this provision; tiered districts at their most restrictive tier"
+ },
+ "discretionary_note": "M-L, MRD-D, CMC (was C-D), C-WD, DW-D, HCD-D, HT-D, M-D, MX-D, P-D, SRD-N, SRD-S: multifamily only by Special Permit, designation or Board authorization; not priced",
+ "flags_all": [
+  "Site plan / site-and-architectural review of a permitted use (Zoning Board or ZEO per lot size) is procedural; the as-of-right grade stands",
+  "Watch Dec 21, 2026: App 226-27 (\u00a712 parking rewrite) and Apps 226-20 / 226-26 / 226-25 (M-D deletion and map change) are not law; any adoption re-opens the affected rows",
+  "District depiction is for general reference (City viewer caveat); map amendments after May 12, 2026 (incl. App 226-22) are not on it",
+  "CGS \u00a78-30g is an appeals route, never priced; no PA 25-1 summary-review route is codified in Stamford"
+ ],
+ "parking": "Table 12.7 by Parking Category (Map 12.8) and income band, spaces per unit: Category 1 studio 0.85 / 1BR 1 / 2BR 1 / 3+BR 1.25 (market); Category 2 1 / 1 / 1.5 / 1.5; Category 3 1 / 1.25 / 1.5 / 1.5; BMR and deeply affordable lower per the table; \u00a712.H mobility fee by Special Permit in Category 1 only, capped at 25% of the requirement, about $25,094 per space (formula $7,500 x ENR CCI / 4,219.62, Dec 2025 CCI)",
+ "parking_source": "Stamford Zoning Regulations \u00a712.D.2 Table 12.7 and \u00a712.H (parking category not joined per parcel)",
+ "town_lines": [
+  "BMR \u00a77: 10+ units; rental 14% at 50% AMI in TCD-D / MRD-D, 12% in C-C / C-G / R-HD / SRD-N / SRD-S / V-C, 10% elsewhere (Table 7.1); deed-restricted for the life of the building; Table 7.2 fee figures are a 1/1/2024 base escalated each Jan 1 (\u00a77.C.6); a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "ct_cama",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
+  "lot_basis": "GIS polygon area of the CAMA parcel layer",
+  "existing_apartments": "^(Apartments|Apartments - Com|4 Family|Apartment|Apts|APT)",
+  "condo": "Condo|Condominium|Planned Community",
+  "public": "^(Mun |Municipal|City |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Exempt|Wtr )"
+ },
+ "sales": {
+  "kind": "ct_opm",
+  "since": "2023-01-01",
+  "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
+  "remarks_is_parcel_id": true
+ }
+}

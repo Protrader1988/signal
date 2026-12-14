@@ -19,9 +19,16 @@ for t in towns:
     bad1 = [x["printkey"] for x in fin if x["district"] not in R["districts"] or x["district"] in R.get("excluded", {})]
     ok(not bad1 and all((snap[x["printkey"]].get(R["district_field"]) or "").strip() == x["district"] for x in fin),
        f"XT1 {t}: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot ({len(fin)} briefs; districts {sorted({x['district'] for x in fin})})")
+    ENV = {}
+    for r in csv.DictReader(open(os.path.join(R0, "data", f"{t}_envelope.csv"))):
+        if r["printkey"] not in ENV or float(r["lot_sf"] or 0) > float(ENV[r["printkey"]]["lot_sf"] or 0): ENV[r["printkey"]] = r
     bad2 = []
     for x in fin:
-        u, bsf, _ = envelope(dict(R["districts"][x["district"]], unit_divisor_override=R.get("unit_divisor")), float(snap[x["printkey"]]["lot_sf"] or 0))
+        lot = float(snap[x["printkey"]]["lot_sf"] or 0)
+        u, bsf, _ = envelope(dict(R["districts"][x["district"]], unit_divisor_override=R.get("unit_divisor")), lot)
+        if R.get("abutting_cap") and ENV.get(x["printkey"], {}).get("abutting_cap"):
+            cap = float(ENV[x["printkey"]]["abutting_cap"]); u2 = math.floor(lot / cap)
+            if u is not None and u2 < u: u, bsf = u2, u2 * (R.get("unit_divisor") or 795)
         if u != int(x["units"]) or int(bsf) != int(x["bsf"]) or int(x["units"]) < 6: bad2.append(x["printkey"])
     ok(not bad2, f"XT2 {t}: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied ({len(fin) - len(bad2)}/{len(fin)})")
     B = R["backbone"]

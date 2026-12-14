@@ -1,109 +1,76 @@
 {
- "ct_cama": {
-  "kind": "layer",
-  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
-  "group": "Town_Name"
- },
- "ct_sales": {
-  "kind": "socrata",
-  "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
-  "queries": [
-   "SELECT town, count(*) as n, max(daterecorded) as last GROUP BY town HAVING town in ('Norwalk','Bridgeport','Stamford','Danbury','Greenwich','Westport','Fairfield','New Canaan','Darien','Ridgefield')",
-   "SELECT * LIMIT 2"
-  ]
- },
- "norwalk_org": {
+ "danbury_org": {
   "kind": "services",
-  "url": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/ArcGIS/rest/services"
+  "url": "https://services1.arcgis.com/TWuNUq6ILU5haptM/arcgis/rest/services"
  },
- "norwalk_zoning": {
-  "kind": "layer",
-  "url": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/ArcGIS/rest/services/Zoning_Map_21924/FeatureServer/10",
-  "group": "ZONING"
- },
- "norwalk_overlay_svc": {
+ "greenwich_org": {
   "kind": "services",
-  "url": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/ArcGIS/rest/services/Overlay_Zones_and_Village_Districts_21924/FeatureServer"
+  "url": "https://services2.arcgis.com/cYiUUgMhu4YB7W9G/arcgis/rest/services"
  },
- "wc_county": {
+ "hoboken_org": {
   "kind": "services",
-  "url": "https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer"
+  "url": "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services"
  },
- "wc_zoning_ecode": {
+ "montclair_svc": {
   "kind": "layer",
-  "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
-  "group": "MUN"
+  "url": "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Montclair_Zoning/FeatureServer/0"
  },
- "wc_zoneupdate22": {
+ "nj_composite": {
   "kind": "layer",
-  "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/wczoneupdate22/FeatureServer/0"
+  "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+  "group": "MUN_NAME",
+  "where": "COUNTY in ('ESSEX','HUDSON','BERGEN','PASSAIC')"
  },
- "wc_org": {
+ "njtpa_jc": {
+  "kind": "layer",
+  "url": "https://gis.njtpa.org/server/rest/services/LandUse/NJTPA_Zoning/FeatureServer/7"
+ },
+ "njtpa_svc": {
   "kind": "services",
-  "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services"
+  "url": "https://gis.njtpa.org/server/rest/services/LandUse/NJTPA_Zoning/FeatureServer"
  },
- "nj_parcels_search": {
+ "s_jc": {
   "kind": "agol_search",
-  "q": "Parcels and MOD-IV Composite of NJ"
+  "q": "Jersey City Zoning Districts"
  },
- "agol_Bridgeport_zoning": {
+ "s_jc2": {
   "kind": "agol_search",
-  "q": "Bridgeport zoning type:\"Feature Service\""
+  "q": "ZoningDistricts_2024"
  },
- "agol_Stamford_zoning": {
+ "s_newark": {
   "kind": "agol_search",
-  "q": "Stamford zoning type:\"Feature Service\""
+  "q": "Newark zoning districts"
  },
- "agol_Danbury_zoning": {
+ "s_greenwich": {
   "kind": "agol_search",
-  "q": "Danbury zoning type:\"Feature Service\""
+  "q": "Greenwich zoning owner:GreenwichCT"
  },
- "agol_Greenwich_zoning": {
+ "s_westport": {
   "kind": "agol_search",
-  "q": "Greenwich zoning type:\"Feature Service\""
+  "q": "Westport zoning districts Connecticut"
  },
- "agol_Westport_CT_zoning": {
+ "s_fairfield": {
   "kind": "agol_search",
-  "q": "Westport CT zoning type:\"Feature Service\""
+  "q": "Town of Fairfield CT zoning"
  },
- "agol_Fairfield_CT_zoning": {
+ "s_newcanaan": {
   "kind": "agol_search",
-  "q": "Fairfield CT zoning type:\"Feature Service\""
+  "q": "New Canaan zoning"
  },
- "agol_Newark_NJ_zoning": {
+ "s_weehawken": {
   "kind": "agol_search",
-  "q": "Newark NJ zoning type:\"Feature Service\""
+  "q": "Weehawken"
  },
- "agol_Jersey_City_zoning": {
+ "s_edgewater": {
   "kind": "agol_search",
-  "q": "Jersey City zoning type:\"Feature Service\""
+  "q": "Edgewater zoning"
  },
- "agol_Hoboken_zoning": {
+ "s_danbury": {
   "kind": "agol_search",
-  "q": "Hoboken zoning type:\"Feature Service\""
+  "q": "Danbury zoning districts"
  },
- "agol_Edgewater_NJ_zoning": {
+ "s_clifton": {
   "kind": "agol_search",
-  "q": "Edgewater NJ zoning type:\"Feature Service\""
- },
- "agol_Montclair_zoning": {
-  "kind": "agol_search",
-  "q": "Montclair zoning type:\"Feature Service\""
- },
- "agol_Clifton_NJ_zoning": {
-  "kind": "agol_search",
-  "q": "Clifton NJ zoning type:\"Feature Service\""
- },
- "agol_Weehawken_zoning": {
-  "kind": "agol_search",
-  "q": "Weehawken zoning type:\"Feature Service\""
- },
- "agol_Bergen_County_parcels": {
-  "kind": "agol_search",
-  "q": "Bergen County parcels type:\"Feature Service\""
- },
- "agol_Hudson_County_zoning": {
-  "kind": "agol_search",
-  "q": "Hudson County zoning type:\"Feature Service\""
+  "q": "Clifton zoning"
  }
 }

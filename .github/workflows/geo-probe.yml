@@ -4,7 +4,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: repo-write
+  group: geo-probe
   cancel-in-progress: false
 jobs:
   probe:
