@@ -1,34 +1,20 @@
 {
- "jc_app": {
-  "kind": "webapp",
-  "id": "520e2531ce6742c2b0ece4412cb9ea39"
- },
- "clifton_base": {
+ "nys_parcels_root": {
   "kind": "services",
-  "url": "https://services9.arcgis.com/kXVYpyn729a8RnpL/arcgis/rest/services/Clifton_Base_Layers/FeatureServer"
+  "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer"
  },
- "edgewater_gdb": {
+ "nys_parcels_1": {
+  "kind": "layer",
+  "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
+  "group": "MUNI_NAME",
+  "where": "COUNTY_NAME='Westchester'"
+ },
+ "wc_county_root": {
   "kind": "services",
-  "url": "https://services8.arcgis.com/iQDFuXlPxokrEjU4/arcgis/rest/services/Edgewater_Geodatabase/FeatureServer"
+  "url": "https://giswww.westchestergov.com/arcgis/rest/services"
  },
- "s_fortlee_z": {
+ "s_wc_parcels": {
   "kind": "agol_search",
-  "q": "Fort Lee New Jersey zoning"
- },
- "s_weehawken_z2": {
-  "kind": "agol_search",
-  "q": "Weehawken Township zoning districts"
- },
- "s_bergen_z2": {
-  "kind": "agol_search",
-  "q": "Bergen County NJ municipal zoning districts"
- },
- "s_edgewater_nj": {
-  "kind": "agol_search",
-  "q": "Edgewater NJ zoning"
- },
- "s_clifton_z": {
-  "kind": "agol_search",
-  "q": "Clifton NJ zoning districts"
+  "q": "Westchester County tax parcels"
  }
 }
