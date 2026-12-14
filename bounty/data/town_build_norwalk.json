@@ -1,0 +1,60 @@
+{
+ "town": "City of Norwalk, CT",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 22101,
+ "parcels_without_district": 93,
+ "parcels_by_district": {
+  "CD-1L": 2158,
+  "CD-1M": 5739,
+  "CD-3": 1626,
+  "CV": 289,
+  "SD-LI": 279,
+  "CD-3C": 542,
+  "CD-1S": 6552,
+  "CD-2": 4052,
+  "SD-H": 6,
+  "CD-4": 514,
+  "CD-4W": 23,
+  "SD-MC": 32,
+  "SD-HI": 47,
+  "CD-3W": 83,
+  "WATER": 25,
+  "SD-IC": 41
+ },
+ "excluded_district_parcels": 19220,
+ "multifamily_district_parcels": 2788,
+ "briefs": 161,
+ "set_aside": {
+  "public / institutional / exempt": 36,
+  "condominium units / common elements": 43,
+  "existing apartment buildings (class-411 equivalent)": 60,
+  "under 6 units as-of-right": 103
+ },
+ "screen": {
+  "PASS at $120/BSF": 2,
+  "FAIL (> $125/BSF)": 5,
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 154
+ },
+ "recorded_sales_in_hand": 2622,
+ "asks_matched": 0,
+ "units_6plus": 8447,
+ "sources": {
+  "parcels": {
+   "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+   "where": "Town_Name='Norwalk'",
+   "parcels": 22101,
+   "last_edit": "2026-11-12",
+   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+  },
+  "district_layer": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/ArcGIS/rest/services/Zoning_Map_21924/FeatureServer/10",
+  "district_layer_last_edit": "2024-03-08",
+  "sales": {
+   "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+   "where": "town='Norwalk' AND daterecorded>='2020-10-01'",
+   "rows": 7072,
+   "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b), sales of $2,000+ by grand list year",
+   "latest": "2025-09-30T00:00:00.000"
+  }
+ }
+}

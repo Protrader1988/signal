@@ -55,7 +55,8 @@ def sales_ct(slug, R):
         except ValueError: continue
         if pr <= 0: continue
         k = norm_addr(r.get("address") or "")
-        for key in ([("pid", (r.get("remarks") or "").strip())] if R["sales"].get("remarks_is_parcel_id") else []) + [("addr", k)]:
+        m = re.match(r"\s*([0-9A-Z]+(?:-[0-9A-Z]+){2,3})\b", (r.get("remarks") or "").upper())
+        for key in ([("pid", m.group(1))] if R["sales"].get("remarks_is_parcel_id") and m else []) + [("addr", k)]:
             if key[1] and (key not in out or d > out[key][1]): out[key] = (pr, d, R["sales"]["basis"] + (" (matched by parcel ID in the OPM remarks field)" if key[0] == "pid" else " (matched by address)"))
     return out
 
@@ -133,7 +134,8 @@ def run(slug):
         cama_sale = ""
         if p.get("Sale_Price") not in (None, "", "0", "0.0", "None"):
             cama_sale = f"Assessor's last sale on the CAMA record: ${float(p['Sale_Price']):,.0f} ({(p.get('Sale_Date') or '')[:10] or 'date n/a'}); no arm's-length flag on the CAMA layer, so reference only"
-        lines = [f"# {e['address']} ({pk}), {R['name']}", "", banner, "",
+        addr = e["address"] or f"Parcel {pk} (no street address on the parcel layer)"
+        lines = [f"# {addr} ({pk}), {R['name']}", "", banner, "",
                  "## 1. Site",
                  f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'n/a'}; owner of record {owner or 'MISSING on the parcel layer'} ({vintage})",
                  f"- District {d}; basis: {R['district_basis']}",

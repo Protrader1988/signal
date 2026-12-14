@@ -8,6 +8,10 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 GH = "https://github.com/Protrader1988/signal/blob/main/bounty/"
 TOWNS = {"white-plains": "White Plains", "mount-vernon": "Mount Vernon", "new-rochelle": "New Rochelle", "yonkers": "Yonkers", "peekskill": "Peekskill", "port-chester": "Port Chester"}
+import glob as _g
+for _p in sorted(_g.glob(os.path.join(R, "data", "town_build_*.json"))):   # Dec 14 expansion towns built by engine/expansion_town.py
+    _s = os.path.basename(_p)[11:-5]
+    TOWNS[_s] = json.load(open(os.path.join(R, "rules", "expansion", "towns", f"{_s}_rules.json")))["town"]
 ENV = {"white-plains": "wp_envelope.csv", "mount-vernon": "mv_envelope.csv"}
 def rd(p): return list(csv.DictReader(open(os.path.join(R, p))))
 def num(x):

@@ -1,0 +1,54 @@
+"""XT1-XT8 per town: acceptance for every town built by engine/expansion_town.py (Dec 14 all-towns build).
+Recomputes each brief from the verified rules and the parcel snapshot; substance tests, not structure tests."""
+import csv, glob, json, math, os, re, sys
+R0 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(R0, "engine")); sys.path.insert(0, os.path.join(R0, "ui"))
+from expansion_town import envelope
+REL = json.load(open(os.path.join(R0, "rules", "expansion", "towns", "town_release.json")))
+def ok(c, m): print(f"{'PASS' if c else 'FAIL'}  {m}")
+towns = sorted(os.path.basename(p)[:-11] for p in glob.glob(os.path.join(R0, "rules", "expansion", "towns", "*_rules.json")))
+for t in towns:
+    R = json.load(open(os.path.join(R0, "rules", "expansion", "towns", f"{t}_rules.json")))
+    fp = os.path.join(R0, "data", f"town_finder_{t}.csv")
+    if not os.path.exists(fp): ok(False, f"XT0 {t}: rules on file but the town is not built (no finder file)"); continue
+    fin = list(csv.DictReader(open(fp)))
+    plist = list(csv.DictReader(open(os.path.join(R0, "snapshot", t, "parcels.csv"))))
+    snap = {}
+    for p in sorted(plist, key=lambda p: ((p.get(R["district_field"]) or "").strip() in R["districts"], float(p["lot_sf"] or 0))): snap[p["printkey"]] = p     # as in the build: the largest polygon in a 6+ district per key
+    bdir = os.path.join(R0, "data", "town_briefs", t)
+    bad1 = [x["printkey"] for x in fin if x["district"] not in R["districts"] or x["district"] in R.get("excluded", {})]
+    ok(not bad1 and all((snap[x["printkey"]].get(R["district_field"]) or "").strip() == x["district"] for x in fin),
+       f"XT1 {t}: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot ({len(fin)} briefs; districts {sorted({x['district'] for x in fin})})")
+    bad2 = []
+    for x in fin:
+        u, bsf, _ = envelope(dict(R["districts"][x["district"]], unit_divisor_override=R.get("unit_divisor")), float(snap[x["printkey"]]["lot_sf"] or 0))
+        if u != int(x["units"]) or int(bsf) != int(x["bsf"]) or int(x["units"]) < 6: bad2.append(x["printkey"])
+    ok(not bad2, f"XT2 {t}: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied ({len(fin) - len(bad2)}/{len(fin)})")
+    B = R["backbone"]
+    bad3 = [x["printkey"] for x in fin if re.search(B["existing_apartments"], x["class"] or "") or re.search(B["condo"], x["class"] or "") or re.search(B["public"], x["class"] or "")]
+    ok(not bad3, f"XT3 {t}: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed")
+    bad4 = []
+    for x in fin:
+        if x["acq"]:
+            psf = float(x["acq"]) / float(x["bsf"])
+            exp = "PASS at $120/BSF" if psf <= 120 else "PASS only with approvals ($125/BSF)" if psf <= 125 else "FAIL (> $125/BSF)"
+            if abs(psf - float(x["acq_per_bsf"])) > 0.06 or x["screen"] != exp or not re.match(r"(ask|recorded sale) \d{4}-\d{2}-\d{2}$", x["acq_basis"]): bad4.append(x["printkey"])
+        elif x["screen"] != "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)" or int(x["max_land_125"]) != int(x["bsf"]) * 125 or x["acq_basis"] != "NO ACTUAL PRICE": bad4.append(x["printkey"])
+    ok(not bad4, f"XT4 {t}: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict ({sum(1 for x in fin if x['acq'])} priced, {sum(1 for x in fin if not x['acq'])} ceiling-only)")
+    files = {os.path.basename(f)[:-3] for f in glob.glob(os.path.join(bdir, "*.md"))}
+    want = {re.sub(r"[^A-Za-z0-9._-]+", "_", x["printkey"]) for x in fin}
+    ok(files == want, f"XT5 {t}: one brief file per finder row and no orphan briefs ({len(files)} files, {len(want)} rows)")
+    blanks = []
+    for f in glob.glob(os.path.join(bdir, "*.md")):
+        s = open(f).read()
+        if re.search(r"owner of record ,|district ;|\bNone\b|\bnan\b|: \n|\(\)\s*,", s) or "Hard cost: $" not in s or "Ceiling" not in s and "Acquisition per buildable SF" not in s: blanks.append(os.path.basename(f))
+    ok(not blanks, f"XT6 {t}: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math ({len(blanks)} defective)")
+    rel = REL.get(t, {})
+    held = all(("HELD" in x["status"]) != bool(rel.get("released")) for x in fin)
+    ok(held, f"XT7 {t}: release state matches town_release.json ({'released' if rel.get('released') else 'HELD: not live until Muse verifies and Nikko releases'})")
+    dkeys = {p["printkey"] for p in plist if (p.get(R['district_field']) or '').strip() in R['districts']}
+    pk_par = len(dkeys)
+    summ = json.load(open(os.path.join(R0, "data", f"town_build_{t}.json")))
+    accounted = summ["briefs"] + sum(summ["set_aside"].values())
+    ok(accounted == pk_par,
+       f"XT8 {t}: every parcel in a 6+ district is accounted for: {summ['briefs']} briefs + named set-asides {summ['set_aside']} = {accounted} of {pk_par} district parcels; {summ['parcels_without_district']} parcels without a district on the layer named")

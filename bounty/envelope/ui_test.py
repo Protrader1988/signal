@@ -6,6 +6,8 @@ def ok(c, m): print(f"{'PASS' if c else 'FAIL'}  {m}")
 D = json.load(open(os.path.join(R, "ui", "out", "data.json")))
 L = D["lots"]
 T = {"white-plains": "White Plains", "mount-vernon": "Mount Vernon", "new-rochelle": "New Rochelle", "yonkers": "Yonkers", "peekskill": "Peekskill", "port-chester": "Port Chester"}
+import glob as _g
+for _p in sorted(_g.glob(os.path.join(R, "data", "town_build_*.json"))): T[os.path.basename(_p)[11:-5]] = json.load(open(os.path.join(R, "rules", "expansion", "towns", os.path.basename(_p)[11:-5] + "_rules.json")))["town"]
 rows = [(t, r) for t in T for r in csv.DictReader(open(os.path.join(R, "data", f"town_finder_{t}.csv")))]
 by = {(l["tk"], l["key"]): l for l in L}
 keys = {}
