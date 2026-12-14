@@ -1,0 +1,5809 @@
+{
+ "ct_cama": {
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "name": "Connecticut_CAMA_and_Parcel_Layer",
+  "fields": [
+   "OBJECTID",
+   "Source_Date",
+   "Source_Type",
+   "Source_Name",
+   "Editor",
+   "Editor_Comment",
+   "Edit_Date",
+   "Edit_Method",
+   "Edit_Type",
+   "Location",
+   "Link",
+   "Parcel_Type",
+   "Town_Name",
+   "Unit_Type",
+   "Parcel_ID",
+   "ZIP_CODE",
+   "FIPS",
+   "CAMA_Link",
+   "COG",
+   "Parcel_Collection_Year",
+   "OBJECTID_1",
+   "Location_1",
+   "Property_Zip",
+   "link_1",
+   "Property_City",
+   "Owner",
+   "Co_Owner",
+   "Mailing_Address",
+   "Mailing_City",
+   "Mailing_State",
+   "Mailing_Zip",
+   "Assessed_Total",
+   "Assessed_Land",
+   "Assessed_Building",
+   "Pre_Yr_Assessed_Total",
+   "Appraised_Land",
+   "Appraised_Building",
+   "Appraised_Outbuilding",
+   "Valuation_Year",
+   "Land_Acres",
+   "Zone",
+   "State_Use",
+   "State_Use_Description",
+   "Model",
+   "Condition",
+   "Living_Area",
+   "Effective_Area",
+   "Total_Rooms",
+   "Number_of_Bedroom",
+   "Number_of_Baths",
+   "Number_of_Half_Baths",
+   "Sale_Price",
+   "Sale_Date",
+   "Prior_Sale_Date",
+   "Prior_Book_Page",
+   "Prior_Sale_Price",
+   "Occupancy",
+   "AYB",
+   "EYB",
+   "CAMA_Collection_Year",
+   "Shape__Area",
+   "Shape__Length"
+  ],
+  "last_edit_ms": 1794492927529,
+  "count": 1320686,
+  "geometry": "esriGeometryPolygon",
+  "group": {
+   "Ashford": 2392,
+   "Bristol": 22072,
+   "Brookfield": 7630,
+   "Burlington": 4045,
+   "East Granby": 2130,
+   "East Haddam": 5902,
+   "East Windsor": 4980,
+   "Eastford": 1259,
+   "Ellington": 6100,
+   "Essex": 3450,
+   "Haddam": 4421,
+   "Harwinton": 3369,
+   "Lyme": 1738,
+   "Manchester": 18865,
+   "Montville": 7574,
+   "Naugatuck": 11518,
+   "Norfolk": 1256,
+   "North Canaan": 1723,
+   "Old Lyme": 5747,
+   "Old Saybrook": 6712,
+   "Orange": 6088,
+   "Plainfield": 6672,
+   "Plainville": 7674,
+   "Pomfret": 2286,
+   "Scotland": 906,
+   "Shelton": 16402,
+   "Sherman": 2669,
+   "South Windsor": 11206,
+   "Sprague": 1268,
+   "Stafford": 5694,
+   "Stratford": 21347,
+   "Suffield": 6420,
+   "Thomaston": 3337,
+   "Vernon": 10130,
+   "Voluntown": 1599,
+   "Westport": 10543,
+   "Wilton": 7058,
+   "Windsor Locks": 5399,
+   "Woodstock": 4984,
+   "Andover": 1692,
+   "Ansonia": 5784,
+   "Avon": 7736,
+   "Bloomfield": 8486,
+   "Bolton": 2358,
+   "Bridgeport": 34365,
+   "Cromwell": 6138,
+   "Darien": 7602,
+   "Deep_river": 2219,
+   "Derby": 4491,
+   "East Hampton": 6280,
+   "East Hartford": 16364,
+   "Easton": 3838,
+   "Enfield": 16034,
+   "Fairfield": 21756,
+   "Farmington": 11231,
+   "Franklin": 1112,
+   "Glastonbury": 15356,
+   "Goshen": 2314,
+   "Granby": 5191,
+   "Griswold": 5194,
+   "Groton": 13113,
+   "Hampton": 1230,
+   "Hartford": 28529,
+   "Hartland": 1110,
+   "Hebron": 4462,
+   "Killingly": 7928,
+   "Litchfield": 4585,
+   "Mansfield": 5234,
+   "Marlborough": 2730,
+   "Middlebury": 3501,
+   "New Canaan": 7659,
+   "New Haven": 27194,
+   "New Milford": 13707,
+   "Newington": 12528,
+   "North Branford": 5792,
+   "North Stonington": 3104,
+   "Norwalk": 22101,
+   "Oxford": 5098,
+   "Preston": 2475,
+   "Redding": 4203,
+   "Rocky Hill": 7808,
+   "Roxbury": 1538,
+   "Somers": 3890,
+   "Southington": 19009,
+   "Stonington": 10253,
+   "Trumbull": 12890,
+   "Union": 782,
+   "Wallingford": 16773,
+   "Warren": 1125,
+   "Waterford": 9631,
+   "West Haven": 16945,
+   "Wethersfield": 10725,
+   "Wolcott": 6820,
+   "Woodbury": 3866,
+   "Beacon Falls": 2835,
+   "Berlin": 9100,
+   "Bethany": 2465,
+   "Bethlehem": 1823,
+   "Bozrah": 1391,
+   "Chaplin": 1254,
+   "Cheshire": 11009,
+   "Clinton": 7031,
+   "Colchester": 6630,
+   "Colebrook": 973,
+   "Columbia": 2641,
+   "Cornwall": 1394,
+   "Danbury": 24675,
+   "East Lyme": 9536,
+   "Hamden": 16750,
+   "Killingworth": 3153,
+   "Lebanon": 3909,
+   "Lisbon": 1926,
+   "Middletown": 15907,
+   "Milford": 23096,
+   "Monroe": 8471,
+   "New Britain": 15732,
+   "New London": 7321,
+   "Newtown": 11211,
+   "North Haven": 9160,
+   "Plymouth": 10534,
+   "Ridgefield": 10676,
+   "Salem": 2051,
+   "Seymour": 6652,
+   "Sterling": 1816,
+   "Watertown": 9742,
+   "Westbrook": 4570,
+   "Weston": 4211,
+   "Winchester": 7372,
+   "Windham": 7078,
+   "Windsor": 12187,
+   "Woodbridge": 3793,
+   "Barkhamsted": 2004,
+   "Bethel": 7828,
+   "Branford": 13575,
+   "Bridgewater": 1167,
+   "Brooklyn": 3736,
+   "Canaan": 919,
+   "Canterbury": 2700,
+   "Canton": 3965,
+   "Chester": 1980,
+   "Coventry": 6831,
+   "Durham": 3180,
+   "East Haven": 11316,
+   "Greenwhich": 19363,
+   "Guilford": 10957,
+   "Kent": 2035,
+   "Ledyard": 6855,
+   "Madison": 8598,
+   "Meriden": 19657,
+   "Middlefield": 2294,
+   "Morris": 1336,
+   "New Fairfield": 6579,
+   "New Hartford": 3497,
+   "Norwich": 14164,
+   "Portland": 4732,
+   "Prospect": 4166,
+   "Putnam": 3934,
+   "Salisbury": 2803,
+   "Sharon": 2500,
+   "Simsbury": 10610,
+   "Southbury": 10190,
+   "Stamford": 25717,
+   "Thompson": 5920,
+   "Tolland": 6564,
+   "Torrington": 14703,
+   "Washington": 2632,
+   "Waterbury": 28979,
+   "West Hartford": 21656,
+   "Willington": 2525
+  }
+ },
+ "ct_sales": {
+  "SELECT town, count(*) as n, max(daterecorded) as last GROUP BY town HAVING town in ('Norwalk','Bridgeport','Stamford','Danbury','Greenwich','Westport','Fairfield','New Canaan','Darien','Ridgefield')": [
+   {
+    "town": "Bridgeport",
+    "n": "41036",
+    "last": "2025-09-30T00:00:00.000"
+   },
+   {
+    "town": "Danbury",
+    "n": "23877",
+    "last": "2025-09-30T00:00:00.000"
+   },
+   {
+    "town": "Darien",
+    "n": "7602",
+    "last": "2025-09-30T00:00:00.000"
+   },
+   {
+    "town": "Fairfield",
+    "n": "19612",
+    "last": "2025-09-30T00:00:00.000"
+   },
+   {
+    "town": "Greenwich",
+    "n": "20159",
+    "last": "2025-09-30T00:00:00.000"
+   },
+   {
+    "town": "New Canaan",
+    "n": "7434",
+    "last": "2025-09-30T00:00:00.000"
+   },
+   {
+    "town": "Norwalk",
+    "n": "29100",
+    "last": "2025-09-30T00:00:00.000"
+   },
+   {
+    "town": "Ridgefield",
+    "n": "9306",
+    "last": "2025-09-30T00:00:00.000"
+   },
+   {
+    "town": "Stamford",
+    "n": "39832",
+    "last": "2025-09-30T00:00:00.000"
+   },
+   {
+    "town": "Westport",
+    "n": "11303",
+    "last": "2025-09-30T00:00:00.000"
+   }
+  ],
+  "SELECT * LIMIT 2": [
+   {
+    "serialnumber": "24079",
+    "listyear": "2024",
+    "daterecorded": "2025-09-26T00:00:00.000",
+    "town": "Ashford",
+    "address": "SECKAR RD",
+    "assessedvalue": "54460",
+    "saleamount": "95000",
+    "salesratio": "0.5732",
+    "propertytype": "Vacant Land",
+    "remarks": "MBL 23 D 4"
+   },
+   {
+    "serialnumber": "240171",
+    "listyear": "2024",
+    "daterecorded": "2025-06-06T00:00:00.000",
+    "town": "Berlin",
+    "address": "251400",
+    "assessedvalue": "251400",
+    "saleamount": "350000",
+    "salesratio": "0.7182",
+    "propertytype": "Commercial",
+    "nonusecode": "25 - Other",
+    "remarks": "N/A"
+   }
+  ]
+ },
+ "norwalk_org": {
+  "services": [
+   [
+    "AddressNumber_Poly",
+    "FeatureServer"
+   ],
+   [
+    "AdpotASpot",
+    "FeatureServer"
+   ],
+   [
+    "All_Road_Signs",
+    "FeatureServer"
+   ],
+   [
+    "Appraised_Values_All_Parcels_2018",
+    "FeatureServer"
+   ],
+   [
+    "Aquifer_Protection_Area",
+    "FeatureServer"
+   ],
+   [
+    "Assessor_All_Sales",
+    "FeatureServer"
+   ],
+   [
+    "Assessor_BaseMap",
+    "FeatureServer"
+   ],
+   [
+    "BG_Generated",
+    "FeatureServer"
+   ],
+   [
+    "Bike_Crash_Locations",
+    "FeatureServer"
+   ],
+   [
+    "Bridge_and_Culvert_Damage",
+    "FeatureServer"
+   ],
+   [
+    "BuildingFootprints",
+    "FeatureServer"
+   ],
+   [
+    "CAM",
+    "FeatureServer"
+   ],
+   [
+    "CD_4_Already_Builtout_Properties",
+    "FeatureServer"
+   ],
+   [
+    "CD_4_Potential_Buildout_Properties_shp",
+    "FeatureServer"
+   ],
+   [
+    "Centerline",
+    "FeatureServer"
+   ],
+   [
+    "CenterlineLabels",
+    "FeatureServer"
+   ],
+   [
+    "Centerlines",
+    "FeatureServer"
+   ],
+   [
+    "CityTreePlantingRequest",
+    "FeatureServer"
+   ],
+   [
+    "Commercial_Damage_Assessments",
+    "FeatureServer"
+   ],
+   [
+    "Common_Council_Districts",
+    "FeatureServer"
+   ],
+   [
+    "Community_Organization_Survey_PublicView",
+    "FeatureServer"
+   ],
+   [
+    "Complete_Streets_Typologies",
+    "FeatureServer"
+   ],
+   [
+    "Complete_Streets_Typologies_2",
+    "FeatureServer"
+   ],
+   [
+    "Completed_patches_view",
+    "FeatureServer"
+   ],
+   [
+    "CompleteStreetsTypology",
+    "FeatureServer"
+   ],
+   [
+    "ContoursOneFoot",
+    "FeatureServer"
+   ],
+   [
+    "CT_Towns",
+    "FeatureServer"
+   ],
+   [
+    "Current_Industrial_Zones",
+    "FeatureServer"
+   ],
+   [
+    "DamageAssesment",
+    "FeatureServer"
+   ],
+   [
+    "Easements",
+    "FeatureServer"
+   ],
+   [
+    "Fiber",
+    "FeatureServer"
+   ],
+   [
+    "Fire_Hydrants_(Adashi)",
+    "FeatureServer"
+   ],
+   [
+    "Fire_Stations",
+    "FeatureServer"
+   ],
+   [
+    "Food_Access_Map_6_30_2025",
+    "FeatureServer"
+   ],
+   [
+    "Garbage_Collection_StreetsAnno2",
+    "FeatureServer"
+   ],
+   [
+    "Intersections",
+    "FeatureServer"
+   ],
+   [
+    "ITpipes_Sewer",
+    "FeatureServer"
+   ],
+   [
+    "ITpipes_Stormwater",
+    "FeatureServer"
+   ],
+   [
+    "LandscapeMaintenanceServiceContract",
+    "FeatureServer"
+   ],
+   [
+    "Local Roadways",
+    "FeatureServer"
+   ],
+   [
+    "LocalRoad",
+    "FeatureServer"
+   ],
+   [
+    "LocalRoadways",
+    "FeatureServer"
+   ],
+   [
+    "LocalRouteClass",
+    "FeatureServer"
+   ],
+   [
+    "Low_Income",
+    "FeatureServer"
+   ],
+   [
+    "Major_Development_Projects",
+    "FeatureServer"
+   ],
+   [
+    "Major_Routes",
+    "FeatureServer"
+   ],
+   [
+    "Mill_And_Pave_view",
+    "FeatureServer"
+   ],
+   [
+    "Mill_Pave_2025_view",
+    "FeatureServer"
+   ],
+   [
+    "Mill_Pave_view",
+    "FeatureServer"
+   ],
+   [
+    "Municipally_Owned_Parcels",
+    "FeatureServer"
+   ],
+   [
+    "Municity_BaseMap",
+    "FeatureServer"
+   ],
+   [
+    "NE_Appraised",
+    "FeatureServer"
+   ],
+   [
+    "Neighborhoods",
+    "FeatureServer"
+   ],
+   [
+    "Neighborhoods_2020",
+    "FeatureServer"
+   ],
+   [
+    "NonParkingExemptArea_DRAFT_050426",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_Block_Groups",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_Boundary",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_BULKHEAD",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_Bus_Stops",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_CT_Boundary",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_Damage_Assesment",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_Historic_Locations",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_Tracts_Census_Data",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_Zip_Codes",
+    "FeatureServer"
+   ],
+   [
+    "NorwalkAddressPoints",
+    "FeatureServer"
+   ],
+   [
+    "NorwalkBikeRoutes",
+    "FeatureServer"
+   ],
+   [
+    "NorwalkBikeRoutesOpenData",
+    "FeatureServer"
+   ],
+   [
+    "NorwalkDPWPermits",
+    "FeatureServer"
+   ],
+   [
+    "NorwalkFireDisricts",
+    "FeatureServer"
+   ],
+   [
+    "NorwalkParkingInventoryData",
+    "FeatureServer"
+   ],
+   [
+    "NorwalkStormSanitary_WM",
+    "FeatureServer"
+   ],
+   [
+    "NPS_GeoCode",
+    "FeatureServer"
+   ],
+   [
+    "NW_Appraised",
+    "FeatureServer"
+   ],
+   [
+    "OnStreet",
+    "FeatureServer"
+   ],
+   [
+    "Openspace",
+    "FeatureServer"
+   ],
+   [
+    "Other_Municipal_Parcels",
+    "FeatureServer"
+   ],
+   [
+    "OverallCrashes",
+    "FeatureServer"
+   ],
+   [
+    "Overlay_Zones_and_Village_Districts_21924",
+    "FeatureServer"
+   ],
+   [
+    "Parcel",
+    "FeatureServer"
+   ],
+   [
+    "ParcelNeighborhoodCodes",
+    "FeatureServer"
+   ],
+   [
+    "Parcels",
+    "FeatureServer"
+   ],
+   [
+    "Parcels___new",
+    "FeatureServer"
+   ],
+   [
+    "Parcels_2015",
+    "FeatureServer"
+   ],
+   [
+    "ParcelViewer_Layers",
+    "FeatureServer"
+   ],
+   [
+    "ParcelViewer_Parcels",
+    "FeatureServer"
+   ],
+   [
+    "Parks_OpenSpace_Schools",
+    "FeatureServer"
+   ],
+   [
+    "Patch_Contract_PM2022_4_view",
+    "FeatureServer"
+   ],
+   [
+    "Patch_Survey_view",
+    "FeatureServer"
+   ],
+   [
+    "Pavement",
+    "FeatureServer"
+   ],
+   [
+    "PDMap",
+    "FeatureServer"
+   ],
+   [
+    "PedCrashes",
+    "FeatureServer"
+   ],
+   [
+    "Permit_Application_2023_2_view",
+    "FeatureServer"
+   ],
+   [
+    "Permit_Applications_2025_view",
+    "FeatureServer"
+   ],
+   [
+    "Permit_Applications_2025_view_filtered",
+    "FeatureServer"
+   ],
+   [
+    "PlowRoutes",
+    "FeatureServer"
+   ],
+   [
+    "Points_of_Interest",
+    "FeatureServer"
+   ],
+   [
+    "Port_Security_Grant_Locations",
+    "FeatureServer"
+   ],
+   [
+    "Priority_Alternate_Areas_view",
+    "FeatureServer"
+   ],
+   [
+    "Projects_PublicLayer",
+    "FeatureServer"
+   ],
+   [
+    "Proposed_Zoning_Map_6_6_23_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Protective_Measures_Ordinance",
+    "FeatureServer"
+   ],
+   [
+    "Public_Damage_Assessments",
+    "FeatureServer"
+   ],
+   [
+    "Railroad",
+    "FeatureServer"
+   ],
+   [
+    "Recreation_Area",
+    "FeatureServer"
+   ],
+   [
+    "Residential_Damage_Assessments",
+    "FeatureServer"
+   ],
+   [
+    "Revised_Industrial_Zones",
+    "FeatureServer"
+   ],
+   [
+    "Rezoned_Industrial",
+    "FeatureServer"
+   ],
+   [
+    "Rezoning",
+    "FeatureServer"
+   ],
+   [
+    "Road_Closures",
+    "FeatureServer"
+   ],
+   [
+    "Road_Damage",
+    "FeatureServer"
+   ],
+   [
+    "Road_Issues_view",
+    "FeatureServer"
+   ],
+   [
+    "Sanitary_Storm_AGOL",
+    "FeatureServer"
+   ],
+   [
+    "School_Point",
+    "FeatureServer"
+   ],
+   [
+    "Schools",
+    "FeatureServer"
+   ],
+   [
+    "Schools_Point",
+    "FeatureServer"
+   ],
+   [
+    "SE_Islands_Appraised",
+    "FeatureServer"
+   ],
+   [
+    "service_66130066bd3f4bd89c22d185706a4b53",
+    "FeatureServer"
+   ],
+   [
+    "SideSwipesSameDirection",
+    "FeatureServer"
+   ],
+   [
+    "SNEW_POTHOLE_LOCATION_view",
+    "FeatureServer"
+   ],
+   [
+    "SpeedLimits",
+    "FeatureServer"
+   ],
+   [
+    "Storm_Catch_Basin",
+    "FeatureServer"
+   ],
+   [
+    "Storm_Labels",
+    "FeatureServer"
+   ],
+   [
+    "Street_Lights",
+    "FeatureServer"
+   ],
+   [
+    "survey123_040eda9e8e534117b8509806bdd0ac5c_stakeholder",
+    "FeatureServer"
+   ],
+   [
+    "survey123_0831bbc55f1546fe85f93b99401bd53a",
+    "FeatureServer"
+   ],
+   [
+    "survey123_0831bbc55f1546fe85f93b99401bd53a_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_15c0cfb4e2cb403b8f36938f016cd783_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_1da4c83b371d485e9084267f514c8a4f_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_298719b7c0464999bf85f2ad1b2449b3_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_68035f63c4264049baf288ac9b525411_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_6c4ee63c665b48519c9631bd40184a07_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_6eae9c0d7e8b4826b96848d86315c79a",
+    "FeatureServer"
+   ],
+   [
+    "survey123_6eae9c0d7e8b4826b96848d86315c79a_stakeholder",
+    "FeatureServer"
+   ],
+   [
+    "survey123_7804ab42367445889fe773cb25104bab_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_7c7c317510f74ae2a8e06da9156ebeab_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_8997f5057e284f55a981071c95228a60",
+    "FeatureServer"
+   ],
+   [
+    "survey123_8997f5057e284f55a981071c95228a60_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_935bf6ee2203492f88976511b5454251_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_97e41d075ae1449dbce327e1c781bd2b_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_a6c0841b727542169a820d7543fadecc",
+    "FeatureServer"
+   ],
+   [
+    "survey123_a6c0841b727542169a820d7543fadecc_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_a6c0841b727542169a820d7543fadecc_stakeholder",
+    "FeatureServer"
+   ],
+   [
+    "survey123_a9cae521bd2e4625ba585bbd52a2abc3_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_b02ec98c63a54771912d897d250e4d72_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_c4844093b0404daa98fea5cf76412b8c_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_d16e66dbaa6b4737946f2ab287e1b620_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_d49838180fd24bc2a9caedc302952fd4_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_dc619a8bc51f427e944d6da8fc71e8d4",
+    "FeatureServer"
+   ],
+   [
+    "survey123_dc619a8bc51f427e944d6da8fc71e8d4_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_dc619a8bc51f427e944d6da8fc71e8d4_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_e473acbc8b244ef085e66b8b9ea7dd72_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_e52b9088dfd24f949de4d492c6459a8b_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_e52b9088dfd24f949de4d492c6459a8b_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_edfd186209444f89adcc90f6f11117a0",
+    "FeatureServer"
+   ],
+   [
+    "survey123_edfd186209444f89adcc90f6f11117a0_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_f60b289d65514f8a8a6e00bd52a0af49_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_f787f5171b8c408fb1173390932f1969_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "SW_Islands_Appraised",
+    "FeatureServer"
+   ],
+   [
+    "Tax_Sale_2021",
+    "FeatureServer"
+   ],
+   [
+    "TMP_Guidance_Route_1_Corridor_Concepts",
+    "FeatureServer"
+   ],
+   [
+    "Traffic_Signals",
+    "FeatureServer"
+   ],
+   [
+    "TrafficSignals",
+    "FeatureServer"
+   ],
+   [
+    "Travel_from_Elementary_Schools_Point_(1_5_Miles)",
+    "FeatureServer"
+   ],
+   [
+    "Travel_from_High_School_Points_(2_Miles)",
+    "FeatureServer"
+   ],
+   [
+    "Travel_from_School_Point_(1_Miles)",
+    "FeatureServer"
+   ],
+   [
+    "updatedwfhunits2",
+    "FeatureServer"
+   ],
+   [
+    "USandStateRoadways",
+    "FeatureServer"
+   ],
+   [
+    "VHBSidewalks",
+    "FeatureServer"
+   ],
+   [
+    "VHBSidewalksBrick",
+    "FeatureServer"
+   ],
+   [
+    "Walk_Routes",
+    "FeatureServer"
+   ],
+   [
+    "WalkBridgeImpactedParcels_view",
+    "FeatureServer"
+   ],
+   [
+    "Wall_Street_Parking",
+    "FeatureServer"
+   ],
+   [
+    "ZeroCarHousholds2018_shp",
+    "FeatureServer"
+   ],
+   [
+    "Zones",
+    "FeatureServer"
+   ],
+   [
+    "Zoning",
+    "FeatureServer"
+   ],
+   [
+    "Zoning_Map_21924",
+    "FeatureServer"
+   ],
+   [
+    "Zoning_Map_3_19_26",
+    "FeatureServer"
+   ],
+   [
+    "Zoning_Map_5_14_24",
+    "FeatureServer"
+   ],
+   [
+    "ZoningLabels",
+    "FeatureServer"
+   ],
+   [
+    "Stormwater",
+    "FeatureServer"
+   ],
+   [
+    "Sanitary_Sewer",
+    "FeatureServer"
+   ],
+   [
+    "Bike_Facilities",
+    "FeatureServer"
+   ],
+   [
+    "SKYSITE_Centerline",
+    "FeatureServer"
+   ],
+   [
+    "Norwalk_Food_Access_Guide",
+    "FeatureServer"
+   ]
+  ],
+  "folders": null,
+  "layers": [],
+  "error": null
+ },
+ "norwalk_zoning": {
+  "url": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/ArcGIS/rest/services/Zoning_Map_21924/FeatureServer/10",
+  "name": "Zoning Map",
+  "fields": [
+   "OBJECTID",
+   "PERIMETER",
+   "ZONING_",
+   "ZONING",
+   "RuleID",
+   "Islands",
+   "Distict",
+   "RuleID_1",
+   "RegLink",
+   "Shape__Area",
+   "Shape__Length"
+  ],
+  "last_edit_ms": 1709911282077,
+  "count": 288,
+  "geometry": "esriGeometryPolygon",
+  "group": {
+   "CD-1L": 8,
+   "CD-1M": 9,
+   "CD-1S": 51,
+   "CD-2": 29,
+   "CD-3": 27,
+   "CD-3C": 2,
+   "CD-3W": 2,
+   "CD-4": 3,
+   "CD-4W": 5,
+   "CV": 97,
+   "SD-H": 1,
+   "SD-HI": 4,
+   "SD-IC": 26,
+   "SD-LI": 10,
+   "SD-MC": 8,
+   "WATER": 6
+  }
+ },
+ "norwalk_overlay_svc": {
+  "services": [],
+  "folders": null,
+  "layers": [
+   [
+    3,
+    "Overlay Zones and Village Districts"
+   ]
+  ],
+  "error": null
+ },
+ "wc_county": {
+  "services": [],
+  "folders": null,
+  "layers": [
+   [
+    0,
+    "Municipal Boundaries"
+   ],
+   [
+    1,
+    "Ardsley Parcels"
+   ],
+   [
+    16,
+    "Bedford Parcels"
+   ],
+   [
+    17,
+    "Briarcliff Manor Parcels"
+   ],
+   [
+    18,
+    "Bronxville Parcels"
+   ],
+   [
+    35,
+    "Buchanan Parcels"
+   ],
+   [
+    54,
+    "Cortlandt Parcels"
+   ],
+   [
+    71,
+    "Croton-on-Hudson Parcels"
+   ],
+   [
+    72,
+    "Dobbs Ferry Parcels"
+   ],
+   [
+    79,
+    "Eastchester Parcels"
+   ],
+   [
+    80,
+    "Elmsford Parcels"
+   ],
+   [
+    81,
+    "Greenburgh Parcels"
+   ],
+   [
+    371,
+    "Harrison Parcels"
+   ],
+   [
+    372,
+    "Hastings-on-Hudson Parcels"
+   ],
+   [
+    373,
+    "Irvington Parcels"
+   ],
+   [
+    374,
+    "Larchmont Parcels"
+   ],
+   [
+    376,
+    "Lewisboro Parcels"
+   ],
+   [
+    377,
+    "Mamaroneck Town Parcels"
+   ],
+   [
+    378,
+    "Mamaroneck Village Parcels"
+   ],
+   [
+    380,
+    "Mount Kisco Parcels"
+   ],
+   [
+    381,
+    "Mount Pleasant Parcels"
+   ],
+   [
+    390,
+    "Mount Vernon Parcels"
+   ],
+   [
+    399,
+    "New Castle Parcels"
+   ],
+   [
+    400,
+    "New Rochelle Parcels"
+   ],
+   [
+    406,
+    "North Castle Parcels"
+   ],
+   [
+    424,
+    "North Salem Parcels"
+   ],
+   [
+    426,
+    "Ossining Town Parcels"
+   ],
+   [
+    427,
+    "Ossining Village Parcels"
+   ],
+   [
+    429,
+    "Peekskill Parcels"
+   ],
+   [
+    447,
+    "Pelham Parcels"
+   ],
+   [
+    448,
+    "Pelham Manor Parcels"
+   ],
+   [
+    449,
+    "Pleasantville Parcels"
+   ],
+   [
+    450,
+    "Port Chester Parcels"
+   ],
+   [
+    452,
+    "Pound Ridge Parcels"
+   ],
+   [
+    454,
+    "Rye Brook Parcels"
+   ],
+   [
+    456,
+    "Rye City Parcels"
+   ],
+   [
+    457,
+    "Town of Rye Parcels"
+   ],
+   [
+    459,
+    "Scarsdale Parcels"
+   ],
+   [
+    460,
+    "Sleepy Hollow Parcels"
+   ],
+   [
+    462,
+    "Somers Parcels"
+   ],
+   [
+    463,
+    "Tarrytown Parcels"
+   ],
+   [
+    464,
+    "Tuckahoe Parcels"
+   ],
+   [
+    465,
+    "White Plains Parcels"
+   ],
+   [
+    483,
+    "Yonkers Parcels"
+   ],
+   [
+    493,
+    "Yorktown Parcels"
+   ],
+   [
+    14,
+    "2-ft Contours"
+   ],
+   [
+    13,
+    "Drainage Structure"
+   ],
+   [
+    12,
+    "Sewer Manholes"
+   ],
+   [
+    11,
+    "Sewer Mains"
+   ],
+   [
+    10,
+    "Generalized Zoning"
+   ],
+   [
+    9,
+    "School Districts"
+   ],
+   [
+    8,
+    "Fire Districts"
+   ],
+   [
+    7,
+    "Water Districts"
+   ],
+   [
+    6,
+    "County Sewer Districts"
+   ],
+   [
+    5,
+    "Flood Plains"
+   ],
+   [
+    4,
+    "NYS Regulated Wetlands"
+   ],
+   [
+    3,
+    "Steep Slopes"
+   ],
+   [
+    2,
+    "Land Use"
+   ]
+  ],
+  "error": null
+ },
+ "wc_zoning_ecode": {
+  "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "name": "Zoning",
+  "fields": [
+   "OBJECTID_12",
+   "Join_Count",
+   "TARGET_FID",
+   "OBJECTID_1",
+   "OBJECTID",
+   "STORIES",
+   "BLDG_COVER",
+   "TOT_COVERA",
+   "MUN",
+   "GENCODE",
+   "MIN_LOT",
+   "MAX_UNITS",
+   "MAX_HGHT",
+   "ACRES",
+   "TOWN",
+   "ZONING",
+   "MAX_FAR",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "OVERLAY",
+   "ZONE_NAME",
+   "GENZDESC",
+   "SHAPE_LENG",
+   "MUN_1",
+   "ZONING_1",
+   "ZONE_NAME_1",
+   "WEBLINK",
+   "Shape__Area",
+   "Shape__Length"
+  ],
+  "last_edit_ms": 1651591693816,
+  "count": 3037,
+  "geometry": "esriGeometryPolygon",
+  "group": {
+   "ARD": 20,
+   "BED": 72,
+   "BRM": 38,
+   "BUC": 13,
+   "BXV": 20,
+   "CRO": 50,
+   "CTD": 155,
+   "DBF": 70,
+   "ECH": 70,
+   "ELM": 23,
+   "GRB": 203,
+   "HAR": 51,
+   "HAS": 55,
+   "IRV": 32,
+   "LAR": 25,
+   "LEW": 71,
+   "MMT": 35,
+   "MMV": 77,
+   "MTK": 68,
+   "MTP": 74,
+   "MTV": 107,
+   "NOC": 76,
+   "NRO": 244,
+   "NSM": 35,
+   "NWC": 50,
+   "OST": 40,
+   "OSV": 69,
+   "PCH": 78,
+   "PDR": 11,
+   "PEL": 21,
+   "PKS": 70,
+   "PLV": 38,
+   "PMR": 22,
+   "RYB": 32,
+   "RYC": 95,
+   "SCD": 49,
+   "SLH": 34,
+   "SOM": 53,
+   "TTN": 73,
+   "TUC": 33,
+   "WHP": 111,
+   "YON": 319,
+   "YTN": 155
+  }
+ },
+ "wc_zoneupdate22": {
+  "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/wczoneupdate22/FeatureServer/0",
+  "name": "wczoneupdate22",
+  "fields": [
+   "FID",
+   "OBJECTID_1",
+   "OBJECTID",
+   "STORIES",
+   "BLDG_COVER",
+   "TOT_COVERA",
+   "MUN",
+   "GENCODE",
+   "MIN_LOT",
+   "MAX_UNITS",
+   "MAX_HGHT",
+   "ACRES",
+   "TOWN",
+   "ZONING",
+   "MAX_FAR",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "OVERLAY",
+   "ZONE_NAME",
+   "GENZDESC",
+   "SHAPE_LENG",
+   "Shape_Le_1",
+   "Shape__Area",
+   "Shape__Length"
+  ],
+  "last_edit_ms": 1668718320971,
+  "count": 35,
+  "geometry": "esriGeometryPolygon"
+ },
+ "wc_org": {
+  "services": [
+   [
+    "1_Mile_Buffer",
+    "FeatureServer"
+   ],
+   [
+    "100MileBuffer",
+    "FeatureServer"
+   ],
+   [
+    "1123crash",
+    "FeatureServer"
+   ],
+   [
+    "2_Mile_Buffer_Zone",
+    "FeatureServer"
+   ],
+   [
+    "2007_Flood_Zone",
+    "FeatureServer"
+   ],
+   [
+    "2008_NRI_Grid_(For_Reference)",
+    "FeatureServer"
+   ],
+   [
+    "2020_Census_Hubs",
+    "FeatureServer"
+   ],
+   [
+    "420infogroup",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635185713266",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635257391501",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635261246013",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635267443063",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635267700886",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635267799129",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635267890909",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635267972903",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635268052812",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635268180977",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635269595425",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635269734363",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635271859703",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635428926547",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635429377671",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635431687281",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635433495878",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635435354166",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635947541572",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635947803916",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1635950315865",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637171509647",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637171876319",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637172111565",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637173835611",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637175789806",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637177494532",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637177812547",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637177937182",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637178120221",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637178346200",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637178572036",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637178766940",
+    "FeatureServer"
+   ],
+   [
+    "aa0edb6dba3d4b74b77f3c08cf2b4388_design_scenario_1637179174303",
+    "FeatureServer"
+   ],
+   [
+    "ACS11zip",
+    "FeatureServer"
+   ],
+   [
+    "ACSB27010TractAll",
+    "FeatureServer"
+   ],
+   [
+    "ACSTotHH_Pov_MedHHInc_WCTract",
+    "FeatureServer"
+   ],
+   [
+    "ActiveMerchants",
+    "FeatureServer"
+   ],
+   [
+    "Address_Points__Sample_data_",
+    "FeatureServer"
+   ],
+   [
+    "AdvManuCoLocations110121",
+    "FeatureServer"
+   ],
+   [
+    "aeh_Temp_Potential_sites",
+    "FeatureServer"
+   ],
+   [
+    "AerialYears",
+    "FeatureServer"
+   ],
+   [
+    "Affordable_Housing_Inventory_2023_Geocode",
+    "FeatureServer"
+   ],
+   [
+    "age_gender_map_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Alice_map_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "All_AquaticRestoreSites",
+    "FeatureServer"
+   ],
+   [
+    "All_Park_Borders_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "allgardens_Geocoded1",
+    "FeatureServer"
+   ],
+   [
+    "Allpoints",
+    "FeatureServer"
+   ],
+   [
+    "aquiferzones",
+    "FeatureServer"
+   ],
+   [
+    "ARP_23_24",
+    "FeatureServer"
+   ],
+   [
+    "Article_31_Clinic_Mapping",
+    "FeatureServer"
+   ],
+   [
+    "Arts_and_Culture_Update",
+    "FeatureServer"
+   ],
+   [
+    "Arts_Employment_KM_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "ATTpp",
+    "FeatureServer"
+   ],
+   [
+    "Bedford_Event_Roads_Public_view",
+    "FeatureServer"
+   ],
+   [
+    "Beech_Stands",
+    "FeatureServer"
+   ],
+   [
+    "BIOCBRESELECT",
+    "FeatureServer"
+   ],
+   [
+    "Biodiversity_Area",
+    "FeatureServer"
+   ],
+   [
+    "BioScience__CBRE_",
+    "FeatureServer"
+   ],
+   [
+    "BioTech_LocalBusinesses",
+    "FeatureServer"
+   ],
+   [
+    "Birth2021forESRI",
+    "FeatureServer"
+   ],
+   [
+    "BLDWalkingSurvey_9_15_25",
+    "FeatureServer"
+   ],
+   [
+    "Block_Group",
+    "FeatureServer"
+   ],
+   [
+    "BlockGroups_Clip",
+    "FeatureServer"
+   ],
+   [
+    "Bronx_River_Greenway",
+    "FeatureServer"
+   ],
+   [
+    "Bronx_River_Outline",
+    "FeatureServer"
+   ],
+   [
+    "BronxRiver_Segments",
+    "FeatureServer"
+   ],
+   [
+    "Buffer_of_Hydric_Soil_Wetlands",
+    "FeatureServer"
+   ],
+   [
+    "buffers_gdb",
+    "FeatureServer"
+   ],
+   [
+    "BusLeg",
+    "FeatureServer"
+   ],
+   [
+    "BusStop_Project1",
+    "FeatureServer"
+   ],
+   [
+    "BusTile",
+    "FeatureServer"
+   ],
+   [
+    "Buxton_Gorge_Preserve",
+    "FeatureServer"
+   ],
+   [
+    "C1C2_Overlay",
+    "FeatureServer"
+   ],
+   [
+    "caproj_clips_gdb",
+    "FeatureServer"
+   ],
+   [
+    "Caprojects_gdb",
+    "FeatureServer"
+   ],
+   [
+    "Census_Tract",
+    "FeatureServer"
+   ],
+   [
+    "Central_Park_Ave_Referrals_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Change_Change___wcmun2_8l61aq",
+    "FeatureServer"
+   ],
+   [
+    "Change_Change___wcmun2_lpS8vr",
+    "FeatureServer"
+   ],
+   [
+    "Change_Change___wcmun2_N9LHYT",
+    "FeatureServer"
+   ],
+   [
+    "Change_Change_5SDidA",
+    "FeatureServer"
+   ],
+   [
+    "Change_Change_uYZDWw",
+    "FeatureServer"
+   ],
+   [
+    "Child_Care_Data_04262019",
+    "FeatureServer"
+   ],
+   [
+    "Cluster_Overlay",
+    "FeatureServer"
+   ],
+   [
+    "CommGardens_gdb",
+    "FeatureServer"
+   ],
+   [
+    "CommGardensList_gdb",
+    "FeatureServer"
+   ],
+   [
+    "Companies_Add",
+    "FeatureServer"
+   ],
+   [
+    "CompositeBioTech",
+    "FeatureServer"
+   ],
+   [
+    "ConsumerProtectionReport",
+    "FeatureServer"
+   ],
+   [
+    "cooperative_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "CountyMapv1Layers_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "CountyReferableAreaInternal",
+    "FeatureServer"
+   ],
+   [
+    "Courtney",
+    "FeatureServer"
+   ],
+   [
+    "CROS_minusbuildingsAirGrass",
+    "FeatureServer"
+   ],
+   [
+    "CROS_Pumpstat",
+    "FeatureServer"
+   ],
+   [
+    "CROS_review",
+    "FeatureServer"
+   ],
+   [
+    "CROSwcprops_update_NEW__has_everything_",
+    "FeatureServer"
+   ],
+   [
+    "Culverts_",
+    "FeatureServer"
+   ],
+   [
+    "Current_16",
+    "FeatureServer"
+   ],
+   [
+    "Current_16_Buffer",
+    "FeatureServer"
+   ],
+   [
+    "Current_16_Buffer_Address_Points",
+    "FeatureServer"
+   ],
+   [
+    "DatabyDist",
+    "FeatureServer"
+   ],
+   [
+    "DECdata",
+    "FeatureServer"
+   ],
+   [
+    "DEF_Sewerline_Manhole",
+    "FeatureServer"
+   ],
+   [
+    "DOHdata",
+    "FeatureServer"
+   ],
+   [
+    "DoITServices",
+    "FeatureServer"
+   ],
+   [
+    "DOLPH_MS4",
+    "FeatureServer"
+   ],
+   [
+    "Earthquake_Statistics_Map_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Eastchester_Parking",
+    "FeatureServer"
+   ],
+   [
+    "Editable_PointsofInterestParkTrails",
+    "FeatureServer"
+   ],
+   [
+    "EditLayer",
+    "FeatureServer"
+   ],
+   [
+    "EducationalAttainment2018_5yrACS",
+    "FeatureServer"
+   ],
+   [
+    "EducationAttainment",
+    "FeatureServer"
+   ],
+   [
+    "eggcoop_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "EngineeringSchools",
+    "FeatureServer"
+   ],
+   [
+    "ENVIRON_wcdecwet",
+    "FeatureServer"
+   ],
+   [
+    "ENVIRON_wchazard",
+    "FeatureServer"
+   ],
+   [
+    "ENVIRON_wcspdes",
+    "FeatureServer"
+   ],
+   [
+    "Envirothon_Muni_2025",
+    "FeatureServer"
+   ],
+   [
+    "Envirothon_Muni_24_25_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Envirothon_Muni_s_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "EPAdata",
+    "FeatureServer"
+   ],
+   [
+    "Event_Form",
+    "FeatureServer"
+   ],
+   [
+    "Evictions",
+    "FeatureServer"
+   ],
+   [
+    "Existing_WC_Trail_System",
+    "FeatureServer"
+   ],
+   [
+    "Export_Output",
+    "FeatureServer"
+   ],
+   [
+    "Faith_and_Spirituality_Update",
+    "FeatureServer"
+   ],
+   [
+    "Fire_Houses",
+    "FeatureServer"
+   ],
+   [
+    "Flood_Hazards_Map_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Food_Access_and_Nutrition_Centers_Update",
+    "FeatureServer"
+   ],
+   [
+    "FoodAccessResearchAtlasData2019",
+    "FeatureServer"
+   ],
+   [
+    "fooddata",
+    "FeatureServer"
+   ],
+   [
+    "Foreclosure_Filing_Docs_Comparison",
+    "FeatureServer"
+   ],
+   [
+    "Foreclosures",
+    "FeatureServer"
+   ],
+   [
+    "Foreign_Lang_born_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "FPL",
+    "FeatureServer"
+   ],
+   [
+    "FPLupdate",
+    "FeatureServer"
+   ],
+   [
+    "FunRun_mobileview_fe236ecb13cd447bb87d7cf8d8b2d280",
+    "FeatureServer"
+   ],
+   [
+    "GeothermalCompanies",
+    "FeatureServer"
+   ],
+   [
+    "giving_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "givingdonation_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "Harrison_EBF",
+    "FeatureServer"
+   ],
+   [
+    "Hartsdale_Public_Parking_Sites",
+    "FeatureServer"
+   ],
+   [
+    "HAS_Basemap2ftContour",
+    "FeatureServer"
+   ],
+   [
+    "Has_Bmblding_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "HastingsSanitation",
+    "FeatureServer"
+   ],
+   [
+    "Health_Care_Services",
+    "FeatureServer"
+   ],
+   [
+    "Health_Facilities_NYSdata_52022",
+    "FeatureServer"
+   ],
+   [
+    "HealthNavigators",
+    "FeatureServer"
+   ],
+   [
+    "HI_SMDataExpanded",
+    "FeatureServer"
+   ],
+   [
+    "Hispanis_Population_(any_race)",
+    "FeatureServer"
+   ],
+   [
+    "Hospitals",
+    "FeatureServer"
+   ],
+   [
+    "HotSpots_Prioritization",
+    "FeatureServer"
+   ],
+   [
+    "House_Heating_Fuel",
+    "FeatureServer"
+   ],
+   [
+    "HouseholdIncome",
+    "FeatureServer"
+   ],
+   [
+    "HouseholdOccupancy",
+    "FeatureServer"
+   ],
+   [
+    "Houses_of_Worship",
+    "FeatureServer"
+   ],
+   [
+    "Housing",
+    "FeatureServer"
+   ],
+   [
+    "Housing_Unit_Changes",
+    "FeatureServer"
+   ],
+   [
+    "Housing_Update",
+    "FeatureServer"
+   ],
+   [
+    "HPN_Current_16",
+    "FeatureServer"
+   ],
+   [
+    "HPN_Katonah_Visual_16",
+    "FeatureServer"
+   ],
+   [
+    "HPN_Runways",
+    "FeatureServer"
+   ],
+   [
+    "HRbathycontours",
+    "FeatureServer"
+   ],
+   [
+    "HUC_12_Drainage_Basins",
+    "FeatureServer"
+   ],
+   [
+    "Hutch_FloodRank",
+    "FeatureServer"
+   ],
+   [
+    "Hutch_PollutionRank",
+    "FeatureServer"
+   ],
+   [
+    "Hutch_RestorationRank",
+    "FeatureServer"
+   ],
+   [
+    "Hutch_River",
+    "FeatureServer"
+   ],
+   [
+    "hydroclips_gdb",
+    "FeatureServer"
+   ],
+   [
+    "incidence_rate",
+    "FeatureServer"
+   ],
+   [
+    "Incident_Reporting_Public_View_(non-editing)",
+    "FeatureServer"
+   ],
+   [
+    "Income_by_race_new_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Indian_Croton_Boundary_Layers",
+    "FeatureServer"
+   ],
+   [
+    "IndianCrotonboundary_PAEKSmooth200ft",
+    "FeatureServer"
+   ],
+   [
+    "Infogroup_Business_Data_June_2020",
+    "FeatureServer"
+   ],
+   [
+    "Informational_Freshwater_Wetland_Clip",
+    "FeatureServer"
+   ],
+   [
+    "Invasive_Points_view_(Trillium)",
+    "FeatureServer"
+   ],
+   [
+    "Invasive_Polygons_view_(Trillium)",
+    "FeatureServer"
+   ],
+   [
+    "IRV_additional_planimetrics",
+    "FeatureServer"
+   ],
+   [
+    "Join_Features_to_USA_Census_Tract_Boundaries",
+    "FeatureServer"
+   ],
+   [
+    "JurisdictionsData_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Katonah_V16_Buffer_Address_Points",
+    "FeatureServer"
+   ],
+   [
+    "Katonah_Visual_16",
+    "FeatureServer"
+   ],
+   [
+    "Katonah_Visual_16_Half_Mile_Buffer",
+    "FeatureServer"
+   ],
+   [
+    "landmark",
+    "FeatureServer"
+   ],
+   [
+    "landmarks",
+    "FeatureServer"
+   ],
+   [
+    "LEW_Open_Space",
+    "FeatureServer"
+   ],
+   [
+    "LEW_Parks_Data_3",
+    "FeatureServer"
+   ],
+   [
+    "Lewisboro_Park_Trails",
+    "FeatureServer"
+   ],
+   [
+    "Lewisboro_Parks_POI",
+    "FeatureServer"
+   ],
+   [
+    "LiDAR_Index_for_Data_Download",
+    "FeatureServer"
+   ],
+   [
+    "LISbathycontours",
+    "FeatureServer"
+   ],
+   [
+    "LM_23",
+    "FeatureServer"
+   ],
+   [
+    "LM2020",
+    "FeatureServer"
+   ],
+   [
+    "LM23_7_10",
+    "FeatureServer"
+   ],
+   [
+    "LMI",
+    "FeatureServer"
+   ],
+   [
+    "Local_Youth_Bureaus",
+    "FeatureServer"
+   ],
+   [
+    "localbusinesses",
+    "FeatureServer"
+   ],
+   [
+    "Locations_WPRR_BM",
+    "FeatureServer"
+   ],
+   [
+    "lowmod15mun",
+    "FeatureServer"
+   ],
+   [
+    "lowmod15mun_Pr50",
+    "FeatureServer"
+   ],
+   [
+    "lowmod15mun_Prlm1",
+    "FeatureServer"
+   ],
+   [
+    "lowmod15mun_Project",
+    "FeatureServer"
+   ],
+   [
+    "lowmodareas2",
+    "FeatureServer"
+   ],
+   [
+    "lowmodareas5_Project",
+    "FeatureServer"
+   ],
+   [
+    "M_2018Referrals",
+    "FeatureServer"
+   ],
+   [
+    "Mamaroneck_EBF",
+    "FeatureServer"
+   ],
+   [
+    "ManholeNavigator",
+    "FeatureServer"
+   ],
+   [
+    "Manholes_RYK_public_view",
+    "FeatureServer"
+   ],
+   [
+    "Manufacturing_Companies",
+    "FeatureServer"
+   ],
+   [
+    "Map_1_housing_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Map_1_RrQqeM",
+    "FeatureServer"
+   ],
+   [
+    "Map_1_RXoneL",
+    "FeatureServer"
+   ],
+   [
+    "Map_Education_new_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Map_Health_Insurance_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Map_household_properties_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Map_rent_income_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Map_uc_final_health_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Map_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Marbledale_Metrics",
+    "FeatureServer"
+   ],
+   [
+    "Marbledale_Metrics_11_3",
+    "FeatureServer"
+   ],
+   [
+    "Master_AV_Change__",
+    "FeatureServer"
+   ],
+   [
+    "MedIncome",
+    "FeatureServer"
+   ],
+   [
+    "mergedbuffer",
+    "FeatureServer"
+   ],
+   [
+    "Method",
+    "FeatureServer"
+   ],
+   [
+    "MetroCardVendors",
+    "FeatureServer"
+   ],
+   [
+    "Michigan_Road_Traps_PreSet",
+    "FeatureServer"
+   ],
+   [
+    "MockBirthData20230626_newest",
+    "FeatureServer"
+   ],
+   [
+    "mortality_rate",
+    "FeatureServer"
+   ],
+   [
+    "MSW050420",
+    "FeatureServer"
+   ],
+   [
+    "Municipal_Youth_Programs",
+    "FeatureServer"
+   ],
+   [
+    "MusicHall_5MileRadio",
+    "FeatureServer"
+   ],
+   [
+    "MWOB2021v5",
+    "FeatureServer"
+   ],
+   [
+    "New_Castle_Millwood_Center_Area_Design_Plan_Overlay_District",
+    "FeatureServer"
+   ],
+   [
+    "New_Castle_Office_Park_Retail_Overlay_District",
+    "FeatureServer"
+   ],
+   [
+    "New_Castle_Zoning",
+    "FeatureServer"
+   ],
+   [
+    "new_latest_most_imp_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "NewFinalTrailLayer",
+    "FeatureServer"
+   ],
+   [
+    "No_Planting_Sites",
+    "FeatureServer"
+   ],
+   [
+    "NOC_NRI",
+    "FeatureServer"
+   ],
+   [
+    "North_County_Trail_Historical_Picture_Locations",
+    "FeatureServer"
+   ],
+   [
+    "North_County_Trail_Mile_Markers",
+    "FeatureServer"
+   ],
+   [
+    "NRI_Buffer_Clipped",
+    "FeatureServer"
+   ],
+   [
+    "NRI_layers",
+    "FeatureServer"
+   ],
+   [
+    "NRSD_Communities",
+    "FeatureServer"
+   ],
+   [
+    "NSM_Easements",
+    "FeatureServer"
+   ],
+   [
+    "nycwatershed",
+    "FeatureServer"
+   ],
+   [
+    "NYSBoundaries",
+    "FeatureServer"
+   ],
+   [
+    "NYSDOH_HeatIndex_WC",
+    "FeatureServer"
+   ],
+   [
+    "OpenSpaceLEW_parks",
+    "FeatureServer"
+   ],
+   [
+    "Opportunity_Zones",
+    "FeatureServer"
+   ],
+   [
+    "Organic_Transfer_Sites",
+    "FeatureServer"
+   ],
+   [
+    "Ossining_Parking_Lots",
+    "FeatureServer"
+   ],
+   [
+    "OssTaxParcelsEPVS",
+    "FeatureServer"
+   ],
+   [
+    "OssTaxParcelsEPVS_3_PARIDAV",
+    "FeatureServer"
+   ],
+   [
+    "OssTaxParcelsEPVS_Assessed_Value",
+    "FeatureServer"
+   ],
+   [
+    "OssTaxParcelsEPVS_Improvments",
+    "FeatureServer"
+   ],
+   [
+    "OssTaxParcelsEPVS_meanmedianNBHD",
+    "FeatureServer"
+   ],
+   [
+    "OssTaxParcelsEPVS_meanmedianSWIS",
+    "FeatureServer"
+   ],
+   [
+    "OssTaxParcelsEPVS_NBHMean",
+    "FeatureServer"
+   ],
+   [
+    "OssTaxParcelsEPVS_Zoning_School",
+    "FeatureServer"
+   ],
+   [
+    "OssTaxParcelsEPVS7_meanmedianall",
+    "FeatureServer"
+   ],
+   [
+    "Out_of_County_Background",
+    "FeatureServer"
+   ],
+   [
+    "Outfalls",
+    "FeatureServer"
+   ],
+   [
+    "ParcelsInWatershed",
+    "FeatureServer"
+   ],
+   [
+    "Parks_and_Open_Space",
+    "FeatureServer"
+   ],
+   [
+    "Photo_mobile_view_ac372379efcf4704ac2861cec7d739c2",
+    "FeatureServer"
+   ],
+   [
+    "Phragmites_Invasion_Outline",
+    "FeatureServer"
+   ],
+   [
+    "PlantingLocations_BeechStands_2025",
+    "FeatureServer"
+   ],
+   [
+    "PocketParks",
+    "FeatureServer"
+   ],
+   [
+    "Point_Features_for_QuickCapture",
+    "FeatureServer"
+   ],
+   [
+    "point_map_77_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "PopTypeRate2",
+    "FeatureServer"
+   ],
+   [
+    "Proposed_MicrotransitZones",
+    "FeatureServer"
+   ],
+   [
+    "Proposed_Routes_new",
+    "FeatureServer"
+   ],
+   [
+    "ProviderLocations",
+    "FeatureServer"
+   ],
+   [
+    "PSAP_V3",
+    "FeatureServer"
+   ],
+   [
+    "PSAP_V4",
+    "FeatureServer"
+   ],
+   [
+    "pyramid",
+    "FeatureServer"
+   ],
+   [
+    "Quantum",
+    "FeatureServer"
+   ],
+   [
+    "RACE_ETHNICITY_ALL_NEW_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "RecreationalFacilities_1",
+    "FeatureServer"
+   ],
+   [
+    "ReservablePicnicAreas_1",
+    "FeatureServer"
+   ],
+   [
+    "ResilientNY_2025",
+    "FeatureServer"
+   ],
+   [
+    "restorativelandscape_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "Retrofit_Manual_Scoring",
+    "FeatureServer"
+   ],
+   [
+    "Revised_Metrics",
+    "FeatureServer"
+   ],
+   [
+    "Revised_Metrics_2",
+    "FeatureServer"
+   ],
+   [
+    "Revised_Metrics_3",
+    "FeatureServer"
+   ],
+   [
+    "rewildingschool_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "RFSTAD_Wcmun",
+    "FeatureServer"
+   ],
+   [
+    "Road_Jurisdiction",
+    "FeatureServer"
+   ],
+   [
+    "RoadClosures_public_f29a6b4c9c24436e89658ace69e652e5",
+    "FeatureServer"
+   ],
+   [
+    "RoadJusisdiction_2MClip",
+    "FeatureServer"
+   ],
+   [
+    "Roads",
+    "FeatureServer"
+   ],
+   [
+    "RouteLegInters_ExportFeature",
+    "FeatureServer"
+   ],
+   [
+    "rowl",
+    "FeatureServer"
+   ],
+   [
+    "RYKGrid",
+    "FeatureServer"
+   ],
+   [
+    "RYKSewer_PublicNoneditable",
+    "FeatureServer"
+   ],
+   [
+    "Safety_and_Security_Update",
+    "FeatureServer"
+   ],
+   [
+    "Sample_address_point_data_by_Census_Block_Group",
+    "FeatureServer"
+   ],
+   [
+    "schoolgarden_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "SDVOB_Listing",
+    "FeatureServer"
+   ],
+   [
+    "Selected_BioTech_Localbusinesses",
+    "FeatureServer"
+   ],
+   [
+    "Senior_Program_and_Services_Data",
+    "FeatureServer"
+   ],
+   [
+    "Senior_Program_and_Services_Map_Series_Data_Layers",
+    "FeatureServer"
+   ],
+   [
+    "service_26ec34d799da4a60b2a9b4c43ff4b704",
+    "FeatureServer"
+   ],
+   [
+    "service_289109511f9241cc9185d2b5db8d7331",
+    "FeatureServer"
+   ],
+   [
+    "service_2c6b6232dfc34c1da621b54fb20f34d6_form",
+    "FeatureServer"
+   ],
+   [
+    "service_4a8428df45c2489989386650e39e3f36_form",
+    "FeatureServer"
+   ],
+   [
+    "service_7aa4039dea3a448d8ae9fe4b8b3cb7d7",
+    "FeatureServer"
+   ],
+   [
+    "service_99703e906d624efa8b12b8400081df8d",
+    "FeatureServer"
+   ],
+   [
+    "service_bfcdfb59e3fd4eba85720947491c8d61_form",
+    "FeatureServer"
+   ],
+   [
+    "service_c74d15792022425897067a6667a63162_form",
+    "FeatureServer"
+   ],
+   [
+    "service_cfd9256f14e34c0cb36df0f2a06d6ffc",
+    "FeatureServer"
+   ],
+   [
+    "Sewer_Main_Buffers_New",
+    "FeatureServer"
+   ],
+   [
+    "Source_calculations",
+    "FeatureServer"
+   ],
+   [
+    "Source_calculations_Source_calculations_1",
+    "FeatureServer"
+   ],
+   [
+    "SP_LH_PointsOfInterest",
+    "FeatureServer"
+   ],
+   [
+    "Split11",
+    "FeatureServer"
+   ],
+   [
+    "Stormwater_MapService",
+    "FeatureServer"
+   ],
+   [
+    "Stream_SPLH",
+    "FeatureServer"
+   ],
+   [
+    "Streams_NHD",
+    "FeatureServer"
+   ],
+   [
+    "Study_Area_Update",
+    "FeatureServer"
+   ],
+   [
+    "Summary_of_Infogroup_Data",
+    "FeatureServer"
+   ],
+   [
+    "SUNY_Purchase_Buildings",
+    "FeatureServer"
+   ],
+   [
+    "survey123_02c4d468db984d5a95be08e078ba87fb_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_0e969b7c417d4f048ae978bbafeb4cd4_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_1a7a5cb1f87348dc83bf0edd4847aeef_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_1afc1920c25d426ab1e66ccd031fa77c_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_1d0715c77efc41c090560d732791a5fa_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_21454cbc642447ed836c3f0670728196_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_2ebde7c713044b0393dbbca2cf84dc48",
+    "FeatureServer"
+   ],
+   [
+    "survey123_2ebde7c713044b0393dbbca2cf84dc48_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_2ebde7c713044b0393dbbca2cf84dc48_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_2fbf797b7cbc4bf2b88c2714e3e6fe92_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_3a2d2a6c79934b9c9fb754dd7e971868_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_3ccc463d455543288599c5f810ada60d_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_3e39a5349fed47c78e6cec72e4629248_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_40c28a1753ba42c4a4ad57e567b66a5a_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_40c28a1753ba42c4a4ad57e567b66a5a_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_41e1a7d8bb6343a3a2ccb8ad9b24eed8_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_41e1a7d8bb6343a3a2ccb8ad9b24eed8_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_453daf9a3fd945f68e98b335625c9eb3_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_509101752b404823802e0fcfd64366bb_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_509101752b404823802e0fcfd64366bb_stakeholder",
+    "FeatureServer"
+   ],
+   [
+    "survey123_52e8fd31224e47aabf823ead486d1073_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_533aee05f8c14662a4428dbbf63adce7_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_53e496b9d4ad44f0908fa29541ee6aa1_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_56b43a23c6a94aacb67c2f979f9afcbd_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_597a640bd9064d539399413aa101e613_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_5ce3c20ce2ae4dd78a0afb2828c74149_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_5eaee6c61bd54d898df2ba41fd1868e8_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_63c043c9ee744fda8389b0ee99a3de74",
+    "FeatureServer"
+   ],
+   [
+    "survey123_63c043c9ee744fda8389b0ee99a3de74_stakeholder",
+    "FeatureServer"
+   ],
+   [
+    "survey123_7421b17246be4d79b88fee7a9da2564c_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_758e7bf89c17467e884eca2355c09090_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_75c7713fda33446391128278c9ba9898_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_78f2d2a7d8004a0a88ecc7b16806c801_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_7cefa056844842cbbed922b1687b1507_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_80c521a0ab964de5a2c1a4a24dc473c1_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_833403bffa58488a90658ee23006f5b7_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_858b8ff35769457dac87a75e84ebf96e_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_86135e61e0bf4d75aba6b7401ecb318f_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_89626e5a18fb434eb2caeb1c7a53f48c_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_89626e5a18fb434eb2caeb1c7a53f48c_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_9928f4e4d7a54f71811d9452df3e472a_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_9db34a7f83f54701ac72410b15d3bbc4_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_a2445c89e56b4598aeb781b9aabcfe1b_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_ad4834084430448d8849a0c69ea1e20d",
+    "FeatureServer"
+   ],
+   [
+    "survey123_afb2f77033f54093971117122f23e726_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_b27242c24adc468aa10d3037834d408d_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_b30a02b7af984c7abfdc66fed34e4454_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_ba40225d3e394c25a0b857370daa4ead_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_c3660e0f22bf4fc680d79f7b1469fc9b_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_c41f223dc5fe4c6498398e1957be07c8_fieldworker",
+    "FeatureServer"
+   ],
+   [
+    "survey123_c41f223dc5fe4c6498398e1957be07c8_stakeholder",
+    "FeatureServer"
+   ],
+   [
+    "survey123_c75ad74377db46989708196497e7832a_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_c88d1a41f09f4088a238cb6dd897a1d0_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_d0e0a425d02d4e8da1ad1b5df8cfe16d_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_dac5f171975e4681a2a91d9d3a30e4ff_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_e6e6f3f872fd4c6284838ac3df793504_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_e8ef73a74c9942f38550079e0537d163_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_ef405a5eb4364fe391fb3796b95b83fe_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_f5591754ed0c4e8d839d242556911755_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_fb6f2d5d7b454c1f912dc0226249a3ce",
+    "FeatureServer"
+   ],
+   [
+    "survey123_fb6f2d5d7b454c1f912dc0226249a3ce_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_fb6f2d5d7b454c1f912dc0226249a3ce_results",
+    "FeatureServer"
+   ],
+   [
+    "survey123_fb8469e7ee8a45b5b6e5cf9f105756a5_form",
+    "FeatureServer"
+   ],
+   [
+    "SVI_CensusTract_2022",
+    "FeatureServer"
+   ],
+   [
+    "Tarrytown_WAN",
+    "FeatureServer"
+   ],
+   [
+    "Tax_Parcel_Boundaries_by_Zip_Code",
+    "FeatureServer"
+   ],
+   [
+    "Tax_Parcels",
+    "FeatureServer"
+   ],
+   [
+    "TaxParcel_Buffer",
+    "FeatureServer"
+   ],
+   [
+    "taxparcels2021",
+    "FeatureServer"
+   ],
+   [
+    "teaching_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "TEST_VIEW_LAYER_4_17_257pm",
+    "FeatureServer"
+   ],
+   [
+    "therapeutic_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "tl_2020_36119_bg10",
+    "FeatureServer"
+   ],
+   [
+    "tl_2020_36119_bg20",
+    "FeatureServer"
+   ],
+   [
+    "tl_2020_36119_tabblock10",
+    "FeatureServer"
+   ],
+   [
+    "tl_2020_36119_tabblock20",
+    "FeatureServer"
+   ],
+   [
+    "tl_2020_36119_tract10",
+    "FeatureServer"
+   ],
+   [
+    "tl_2020_36119_tract20",
+    "FeatureServer"
+   ],
+   [
+    "TOD_Map_2_24_25_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "TOD_Point_Map_New_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "TODgen",
+    "FeatureServer"
+   ],
+   [
+    "Topo_Index_for_Data_Download",
+    "FeatureServer"
+   ],
+   [
+    "TotalHispanicPop_5yrACS",
+    "FeatureServer"
+   ],
+   [
+    "TotalHousholdIncome_5yrACS",
+    "FeatureServer"
+   ],
+   [
+    "TotalNonHispanicPop_5yrACS",
+    "FeatureServer"
+   ],
+   [
+    "TotalPopbyAge_5yrACS",
+    "FeatureServer"
+   ],
+   [
+    "TotalPopbyagepercentage",
+    "FeatureServer"
+   ],
+   [
+    "TotalPopbyRace",
+    "FeatureServer"
+   ],
+   [
+    "TotalPopbyRace_5yrACS",
+    "FeatureServer"
+   ],
+   [
+    "TotalPopbySex_5yrACS",
+    "FeatureServer"
+   ],
+   [
+    "TrailsNYNJTrailConference",
+    "FeatureServer"
+   ],
+   [
+    "Train_Stations",
+    "FeatureServer"
+   ],
+   [
+    "TrainStationBuffer_HalfMile",
+    "FeatureServer"
+   ],
+   [
+    "TrainStationBuffer_QuarterMile",
+    "FeatureServer"
+   ],
+   [
+    "Transit_Oriented_Affordable_Housing_Map_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "TRANSPORT_Project",
+    "FeatureServer"
+   ],
+   [
+    "TRANSPORT_Project1",
+    "FeatureServer"
+   ],
+   [
+    "Tree_Canopy_Classification",
+    "FeatureServer"
+   ],
+   [
+    "TUC_bmblding",
+    "FeatureServer"
+   ],
+   [
+    "TUC_ZoneeCode",
+    "FeatureServer"
+   ],
+   [
+    "Tuckahoe_AOI",
+    "FeatureServer"
+   ],
+   [
+    "Tuckahoe_Sanitary_Sewer",
+    "FeatureServer"
+   ],
+   [
+    "Tuckahoe_Stormwater",
+    "FeatureServer"
+   ],
+   [
+    "unknown_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "Vacant",
+    "FeatureServer"
+   ],
+   [
+    "Vacant_Land_Suitability_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "VacantLand_PropClass",
+    "FeatureServer"
+   ],
+   [
+    "vacantlot",
+    "FeatureServer"
+   ],
+   [
+    "Vacantminusbuildminusparking",
+    "FeatureServer"
+   ],
+   [
+    "veggiedemonstration_Geocoded",
+    "FeatureServer"
+   ],
+   [
+    "Vehicle_Availability___TOD_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "View_Layer_public_all_sharing_test_Gardens",
+    "FeatureServer"
+   ],
+   [
+    "ViewPreservation",
+    "FeatureServer"
+   ],
+   [
+    "Village_Hall_Metrics",
+    "FeatureServer"
+   ],
+   [
+    "WalkDirections",
+    "FeatureServer"
+   ],
+   [
+    "Ward_Pound_Ridge",
+    "FeatureServer"
+   ],
+   [
+    "Watersheds_RYB",
+    "FeatureServer"
+   ],
+   [
+    "WBDHU12_Clip",
+    "FeatureServer"
+   ],
+   [
+    "WC_Buildings",
+    "FeatureServer"
+   ],
+   [
+    "WC_Disability",
+    "FeatureServer"
+   ],
+   [
+    "WC_MedHHInc",
+    "FeatureServer"
+   ],
+   [
+    "WC_Soils2023",
+    "FeatureServer"
+   ],
+   [
+    "WC_Trail_System",
+    "FeatureServer"
+   ],
+   [
+    "WC_Trails",
+    "FeatureServer"
+   ],
+   [
+    "wcbg20d",
+    "FeatureServer"
+   ],
+   [
+    "WCBronxRiverPathway",
+    "FeatureServer"
+   ],
+   [
+    "wccenrollmentbygbg",
+    "FeatureServer"
+   ],
+   [
+    "wcgolfcourses",
+    "FeatureServer"
+   ],
+   [
+    "wclegis_Project",
+    "FeatureServer"
+   ],
+   [
+    "wclegis_Route_Stops",
+    "FeatureServer"
+   ],
+   [
+    "wclegis_SpatialJoin",
+    "FeatureServer"
+   ],
+   [
+    "wcmun2___Change_Change_QZbjjN",
+    "FeatureServer"
+   ],
+   [
+    "wcmun2_kbA1wi",
+    "FeatureServer"
+   ],
+   [
+    "wcmun2_X20vYf",
+    "FeatureServer"
+   ],
+   [
+    "WCYB",
+    "FeatureServer"
+   ],
+   [
+    "WCYB_2024",
+    "FeatureServer"
+   ],
+   [
+    "WCYBP",
+    "FeatureServer"
+   ],
+   [
+    "wczone_2018",
+    "FeatureServer"
+   ],
+   [
+    "wcZone_Intersect_Current16Buffer",
+    "FeatureServer"
+   ],
+   [
+    "wcZone_Intersect_katonahV16Buffer",
+    "FeatureServer"
+   ],
+   [
+    "wczoneupdate22",
+    "FeatureServer"
+   ],
+   [
+    "weekunemploymentnumbers",
+    "FeatureServer"
+   ],
+   [
+    "Westchester County",
+    "FeatureServer"
+   ],
+   [
+    "Westchester_County_Center",
+    "FeatureServer"
+   ],
+   [
+    "Westchester_County_Referrals_2_view",
+    "FeatureServer"
+   ],
+   [
+    "Westchester_County_Stormwater_Inventory_2019_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Westchester_County_Stormwater_Inventory_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Westchester_Crash_Mapper",
+    "FeatureServer"
+   ],
+   [
+    "Westchester_Disadvantaged_Communities",
+    "FeatureServer"
+   ],
+   [
+    "WestchesterCountyBoundary",
+    "FeatureServer"
+   ],
+   [
+    "westchesterCountyWinterStormFebruary2017",
+    "FeatureServer"
+   ],
+   [
+    "WestCoServiceAreas",
+    "FeatureServer"
+   ],
+   [
+    "WestCoServiceAreas_SpatialJo",
+    "FeatureServer"
+   ],
+   [
+    "WestCoServiceAreas_SpatialJo1",
+    "FeatureServer"
+   ],
+   [
+    "Wide_Area_Network_Sites",
+    "FeatureServer"
+   ],
+   [
+    "Wildfire_Hazards_Map_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "winterStormGraysonJanuary2018",
+    "FeatureServer"
+   ],
+   [
+    "worship2019",
+    "FeatureServer"
+   ],
+   [
+    "WPRR_Meadows",
+    "FeatureServer"
+   ],
+   [
+    "WPRR_Trails_Updated",
+    "FeatureServer"
+   ],
+   [
+    "WWW_Zofnass_Preserve_Trails",
+    "FeatureServer"
+   ],
+   [
+    "Yonkers_Opportunity_Zones",
+    "FeatureServer"
+   ],
+   [
+    "Youth_Agencies",
+    "FeatureServer"
+   ],
+   [
+    "ZCTA2020_Westchester_HealthInsurance",
+    "FeatureServer"
+   ],
+   [
+    "ZCTA2020_Westchester_HealthInsurance_Final",
+    "FeatureServer"
+   ],
+   [
+    "zip_ethnicity_hispanic_nonhispanic_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Zoning",
+    "FeatureServer"
+   ],
+   [
+    "Zoning_ecode",
+    "FeatureServer"
+   ],
+   [
+    "wclegis_Route_Stops",
+    "MapServer"
+   ],
+   [
+    "txp_wcmun",
+    "FeatureServer"
+   ],
+   [
+    "Resources",
+    "FeatureServer"
+   ],
+   [
+    "ResourcesGuides",
+    "FeatureServer"
+   ],
+   [
+    "AddressPoints_NYS_MTV",
+    "FeatureServer"
+   ],
+   [
+    "ZillowLinks",
+    "FeatureServer"
+   ],
+   [
+    "Q9_by_Democraphics_03062026_105345",
+    "FeatureServer"
+   ],
+   [
+    "Q9_by_Democraphics_03092026_144834",
+    "FeatureServer"
+   ],
+   [
+    "Previously_Mapped_Regulated_Freshwater_Wetlands_BC",
+    "FeatureServer"
+   ],
+   [
+    "Join_Q9_to_wczip_view_0313_v2",
+    "FeatureServer"
+   ],
+   [
+    "Q9_4Cat_GIS_03132026_161246",
+    "FeatureServer"
+   ],
+   [
+    "Q9_Reported_withZIP_03162026_103914",
+    "FeatureServer"
+   ],
+   [
+    "survey123_a568ee6ea76340aaa34ce4a247562fe6_form",
+    "FeatureServer"
+   ],
+   [
+    "Merestead_Trails_",
+    "FeatureServer"
+   ],
+   [
+    "Tentative_Nest_Site_Options",
+    "FeatureServer"
+   ],
+   [
+    "Merestead_Meadows",
+    "FeatureServer"
+   ],
+   [
+    "survey123_fd5ee516a1f44fce9cc074996fe55640_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_4fe6884afc2c4603a75bbe7b3c92ec0f_form",
+    "FeatureServer"
+   ],
+   [
+    "Streams_WC",
+    "FeatureServer"
+   ],
+   [
+    "WC_Waterbodies",
+    "FeatureServer"
+   ],
+   [
+    "survey123_cdab214ecf744c9f9754d7c31f69ce9b_form",
+    "FeatureServer"
+   ],
+   [
+    "Ward_Pound_Ridge_Reservation_Nest_Box_Locations",
+    "FeatureServer"
+   ],
+   [
+    "Ward_Pound_Ridge_Reservation_Nest_Box_Locations_view",
+    "FeatureServer"
+   ],
+   [
+    "survey123_26b2b9d45b9c458aa8a389027132a21b_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_bfc828f8dd71408cbfb1e21000ec1cea_form",
+    "FeatureServer"
+   ],
+   [
+    "service_784edd6d070d4a5f8c26a4432281ae5b_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_27cc44c8d55946fe95c4877c12505df4",
+    "FeatureServer"
+   ],
+   [
+    "survey123_27cc44c8d55946fe95c4877c12505df4_form",
+    "FeatureServer"
+   ],
+   [
+    "PlacerAI_Parks_Merge",
+    "FeatureServer"
+   ],
+   [
+    "AlldataMerge",
+    "FeatureServer"
+   ],
+   [
+    "survey123_e66387f9811446e9b7dd759a5ebeb9a2_form",
+    "FeatureServer"
+   ],
+   [
+    "service_01dede50f2ab44db96d40ef9ea91eff0_form",
+    "FeatureServer"
+   ],
+   [
+    "Lakes10to100_SpatialJoin",
+    "FeatureServer"
+   ],
+   [
+    "ARP_All",
+    "FeatureServer"
+   ],
+   [
+    "All_muni_boundaries",
+    "FeatureServer"
+   ],
+   [
+    "survey123_9dacb6c151b44301a64583e9e4daf850_form",
+    "FeatureServer"
+   ],
+   [
+    "BronxRiver_Watershed",
+    "FeatureServer"
+   ],
+   [
+    "BronxRiver",
+    "FeatureServer"
+   ],
+   [
+    "RiskIndex",
+    "FeatureServer"
+   ],
+   [
+    "FloodProneAreas",
+    "FeatureServer"
+   ],
+   [
+    "HUC10_WC",
+    "FeatureServer"
+   ],
+   [
+    "HUC12_wc",
+    "FeatureServer"
+   ],
+   [
+    "Senior_Resources_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "survey123_4acee48f99bb4748983c2b3f35217264_form",
+    "FeatureServer"
+   ],
+   [
+    "Ardsley_Boundary",
+    "FeatureServer"
+   ],
+   [
+    "ANRI_Streams",
+    "FeatureServer"
+   ],
+   [
+    "Ardsley_Contour_2",
+    "FeatureServer"
+   ],
+   [
+    "Ardsley_Waterbodies",
+    "FeatureServer"
+   ],
+   [
+    "VOA_Elevation",
+    "FeatureServer"
+   ],
+   [
+    "VOA_FloodSim_S02",
+    "FeatureServer"
+   ],
+   [
+    "VOA_FloodSim_S3",
+    "FeatureServer"
+   ],
+   [
+    "VOA_FloodSim_Scenario01",
+    "FeatureServer"
+   ],
+   [
+    "WCSoils2023selection_Ardsley",
+    "FeatureServer"
+   ],
+   [
+    "VOA_TreeCanopy_2024",
+    "FeatureServer"
+   ],
+   [
+    "VOA_CanopyChange_11_24",
+    "FeatureServer"
+   ],
+   [
+    "VOA_Green_Infrastructure_Sites",
+    "FeatureServer"
+   ],
+   [
+    "Village_Parcels",
+    "FeatureServer"
+   ],
+   [
+    "VOA_TreeCanopy_2011",
+    "FeatureServer"
+   ],
+   [
+    "VOA_TreeCanopy_2020",
+    "FeatureServer"
+   ],
+   [
+    "survey123_d1a1bbecb4754cceafdcf47c516ea8c0_form",
+    "FeatureServer"
+   ],
+   [
+    "OZ_Data",
+    "FeatureServer"
+   ],
+   [
+    "HeritageTrees",
+    "FeatureServer"
+   ],
+   [
+    "TreeKey",
+    "FeatureServer"
+   ],
+   [
+    "Heritage_Trees_Joined",
+    "FeatureServer"
+   ],
+   [
+    "survey123_710524c69fa54484832adfca0d4ba5fe_form",
+    "FeatureServer"
+   ],
+   [
+    "survey123_f83bc4ad13b14136b0aa92c1dac6691d_form",
+    "FeatureServer"
+   ],
+   [
+    "AUG2026_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "localbusinesses_HAR",
+    "FeatureServer"
+   ],
+   [
+    "wcparcels_SWIS_Dissolve2",
+    "FeatureServer"
+   ],
+   [
+    "VEMacyPlantingSites",
+    "FeatureServer"
+   ],
+   [
+    "SprainPlantingPatch",
+    "FeatureServer"
+   ],
+   [
+    "Sprain_InvasiveTrees",
+    "FeatureServer"
+   ],
+   [
+    "LenoirPlantingSites",
+    "FeatureServer"
+   ],
+   [
+    "RevFestWPRRMap_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "SEP_2026_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "survey123_5301ba2c020e4c9d80fb3d8db1bd779b_form",
+    "FeatureServer"
+   ],
+   [
+    "RFP_Microtransit_Zones",
+    "FeatureServer"
+   ],
+   [
+    "survey123_a05842c18f7542e1ab7a68e0c7b7ba23_form",
+    "FeatureServer"
+   ],
+   [
+    "WC_Health_Data_-_Food_Establishment_Inspection_view",
+    "FeatureServer"
+   ],
+   [
+    "MMR_NOV_WFL1",
+    "FeatureServer"
+   ],
+   [
+    "Resilient_NY_Watersheds_2026",
+    "FeatureServer"
+   ],
+   [
+    "survey123_a2ff3cceac7145dea638b722a01ca853_form",
+    "FeatureServer"
+   ],
+   [
+    "Minority_and_Women_Owned_Business",
+    "FeatureServer"
+   ]
+  ],
+  "folders": null,
+  "layers": [],
+  "error": null
+ },
+ "nj_parcels_search": [
+  [
+   "Parcels and MOD-IV Composite of NJ, Web Mercator (3857)",
+   "Feature Service",
+   "NJOGIS",
+   "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer",
+   1793896204000
+  ],
+  [
+   "Parcels and MOD-IV Composite of New Jersey",
+   "Feature Service",
+   "NJOGIS",
+   "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+   1787245645000
+  ],
+  [
+   "Parcels and MOD-IV Composite of NJ (download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_MOD4_Statewide.gdb.zip",
+   1787245833000
+  ],
+  [
+   "Parcels and MOD-IV of Gloucester County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Gloucester.zip",
+   1787246646000
+  ],
+  [
+   "Parcels and MOD-IV of Salem County, NJ (fgdb download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_gdb_Salem.zip",
+   1774965871000
+  ],
+  [
+   "Parcels and MOD-IV of Burlington County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Burlington.zip",
+   1763998714000
+  ],
+  [
+   "Parcels and MOD-IV of Gloucester County, NJ (fgdb download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_gdb_Gloucester.zip",
+   1787246691000
+  ],
+  [
+   "Parcels and MOD-IV of Middlesex County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Middlesex.zip",
+   1774966250000
+  ],
+  [
+   "Parcels and MOD-IV of Bergen County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Bergen.zip",
+   1774968066000
+  ],
+  [
+   "Parcels and MOD-IV of Essex County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Essex.zip",
+   1787246457000
+  ],
+  [
+   "Parcels and MOD-IV of Mercer County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Mercer.zip",
+   1774966442000
+  ],
+  [
+   "Parcels and MOD-IV of Ocean County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Ocean.zip",
+   1787247085000
+  ],
+  [
+   "Parcels and MOD-IV of Passaic County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Passaic.zip",
+   1774966045000
+  ],
+  [
+   "Parcels and MOD-IV of Morris County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Morris.zip",
+   1764001508000
+  ],
+  [
+   "Parcels and MOD-IV of Hudson County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Hudson.zip",
+   1774966679000
+  ],
+  [
+   "Parcels and MOD-IV of Union County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Union.zip",
+   1764002592000
+  ],
+  [
+   "Parcels and MOD-IV of Atlantic County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Atlantic.zip",
+   1787246163000
+  ],
+  [
+   "Parcels and MOD-IV of Camden County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Camden.zip",
+   1774967849000
+  ],
+  [
+   "Parcels and MOD-IV of Monmouth County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Monmouth.zip",
+   1787246782000
+  ],
+  [
+   "Parcels and MOD-IV of Salem County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Salem.zip",
+   1774965800000
+  ],
+  [
+   "Parcels and MOD-IV of Cape May County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_CapeMay.zip",
+   1787246288000
+  ],
+  [
+   "Parcels and MOD-IV of Burlington County, NJ (fgdb download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_gdb_Burlington.zip",
+   1763998646000
+  ],
+  [
+   "Parcels and MOD-IV of Warren County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Warren.zip",
+   1774964491000
+  ],
+  [
+   "Parcels and MOD-IV of Somerset County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Somerset.zip",
+   1774965563000
+  ],
+  [
+   "Parcels and MOD-IV of Cumberland County, NJ (shp download)",
+   "Document Link",
+   "NJOGIS",
+   "https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Cumberland.zip",
+   1774967625000
+  ]
+ ],
+ "agol_Bridgeport_zoning": [
+  [
+   "Bridgeport Zoning Districts (view)",
+   "Feature Service",
+   "sumyer",
+   "https://services6.arcgis.com/ekp6zcmQrlPGio0z/arcgis/rest/services/Bridgeport_Zoning_Districts_(view)/FeatureServer",
+   1682635533000
+  ],
+  [
+   "Bridgeport Zoning",
+   "Feature Service",
+   "HooverGBRC",
+   "https://services.arcgis.com/IzCLn1q8U511eQsa/arcgis/rest/services/Bridgeport_Zoning/FeatureServer",
+   1727194569000
+  ],
+  [
+   "Zoning and Land Use",
+   "Feature Service",
+   "BEGIS_BridgeportCT",
+   "https://services6.arcgis.com/OW4xtrE9QlSWSIuq/arcgis/rest/services/Zoning_and_Land_Use/FeatureServer",
+   1673635161000
+  ],
+  [
+   "wwSewerMH_view",
+   "Feature Service",
+   "sumyer",
+   "https://services6.arcgis.com/ekp6zcmQrlPGio0z/arcgis/rest/services/wwSewerMH_view/FeatureServer",
+   1675200792000
+  ],
+  [
+   "Land_Layers_2022_view",
+   "Feature Service",
+   "sumyer",
+   "https://services6.arcgis.com/ekp6zcmQrlPGio0z/arcgis/rest/services/Land_Layers_2022/FeatureServer",
+   1675201280000
+  ],
+  [
+   "Zoning_Dissolve_PDD_Removed",
+   "Feature Service",
+   "HooverGBRC",
+   "https://services.arcgis.com/IzCLn1q8U511eQsa/arcgis/rest/services/Zoning_Dissolve_PDD_Removed/FeatureServer",
+   1728305219000
+  ],
+  [
+   "Bridgeport",
+   "Feature Service",
+   "crittert10",
+   "https://services6.arcgis.com/mQcEelNKPZjQfrvM/arcgis/rest/services/Bridgeport/FeatureServer",
+   1628118896000
+  ],
+  [
+   "Bridgeport Stratford Opportunity Zone View",
+   "Feature Service",
+   "HooverGBRC",
+   "https://services.arcgis.com/IzCLn1q8U511eQsa/arcgis/rest/services/Bridgeport_Stratford_Opportunity_Zone_View/FeatureServer",
+   1577980693000
+  ],
+  [
+   "Boundary Shapefiles 2021",
+   "Feature Service",
+   "BEGIS_BridgeportCT",
+   "https://services6.arcgis.com/OW4xtrE9QlSWSIuq/arcgis/rest/services/Boundary_Shapefiles_2021/FeatureServer",
+   1637095769000
+  ],
+  [
+   "Boundary Shapefiles",
+   "Feature Service",
+   "BEGIS_BridgeportCT",
+   "https://services6.arcgis.com/OW4xtrE9QlSWSIuq/arcgis/rest/services/Boundary_Shapefiles/FeatureServer",
+   1635261226000
+  ],
+  [
+   "ZONE_2021_v3",
+   "Feature Service",
+   "BEGIS_BridgeportCT",
+   "https://services6.arcgis.com/OW4xtrE9QlSWSIuq/arcgis/rest/services/ZONE_2021October_Parcels_(3)/FeatureServer",
+   1637262374000
+  ],
+  [
+   "ZONE_2021_v2",
+   "Feature Service",
+   "BEGIS_BridgeportCT",
+   "https://services6.arcgis.com/OW4xtrE9QlSWSIuq/arcgis/rest/services/ZONE_2021October_Parcels_(2)/FeatureServer",
+   1637261617000
+  ],
+  [
+   "Bridgeport _ Zoning _ 2021_WFL1",
+   "Feature Service",
+   "crittert10",
+   "https://services6.arcgis.com/mQcEelNKPZjQfrvM/arcgis/rest/services/Bridgeport___Zoning___2021_WFL1/FeatureServer",
+   1624725265000
+  ],
+  [
+   "FireService_TimeSaved_Merged",
+   "Feature Service",
+   "HooverGBRC",
+   "https://services.arcgis.com/IzCLn1q8U511eQsa/arcgis/rest/services/FireService_TimeSaved_Merged/FeatureServer",
+   1507130343000
+  ],
+  [
+   "LandbaseEastSide",
+   "Feature Service",
+   "drew.goldsman@tnc.org_TNC",
+   "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/LandbaseEastSide/FeatureServer",
+   1466798589000
+  ],
+  [
+   "Historic_Districts",
+   "Feature Service",
+   "David.Anton@bridgeportct.gov_BridgeportCT",
+   "https://services6.arcgis.com/OW4xtrE9QlSWSIuq/arcgis/rest/services/Historic_Districts/FeatureServer",
+   1763130456000
+  ],
+  [
+   "Coastal Area and Boundary Polygon",
+   "Feature Service",
+   "deepgis",
+   "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/Coastal_Area_Boundary_Polygon/FeatureServer",
+   1688410148000
+  ],
+  [
+   "Flood_Vulnerability_FinalV2",
+   "Feature Service",
+   "CIRCA_uconn",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Flood_Vulnerability_FinalV2/FeatureServer",
+   1649112358000
+  ],
+  [
+   "Bridgeport_Parcels_gdb",
+   "Feature Service",
+   "dbrant_aspetuck",
+   "https://services9.arcgis.com/mzRpyFncXs8ddmUo/arcgis/rest/services/Bridgeport_Parcels_gdb/FeatureServer",
+   1739178378000
+  ],
+  [
+   "CT Bridgeport Cannabis Zoning 2_11_25",
+   "Feature Service",
+   "bentenax",
+   "https://services3.arcgis.com/cklBgRGLGdu9OZeo/arcgis/rest/services/CT_Bridgeport_Cannabis_Zoning_2_11_25/FeatureServer",
+   1739288991000
+  ],
+  [
+   "Bridgeport _ Version 2_5_WFL1",
+   "Feature Service",
+   "crittert10",
+   "https://services6.arcgis.com/mQcEelNKPZjQfrvM/arcgis/rest/services/Bridgeport___Version_2_5_WFL1/FeatureServer",
+   1603649713000
+  ],
+  [
+   "Lighthouse_Point_beds",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/Lighthouse_Point_beds/FeatureServer",
+   1757528306000
+  ],
+  [
+   "CT_Shellfish_Beds_102524",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CT_Shellfish_Beds_102524/FeatureServer",
+   1729863832000
+  ],
+  [
+   "tradebe_bridgeport_zones",
+   "Feature Service",
+   "osama.shahatit",
+   "https://services2.arcgis.com/x98AAtHHOAJnP8Sw/arcgis/rest/services/tradebe_bridgeport_zones/FeatureServer",
+   1736893796000
+  ],
+  [
+   "LakeWhitneyWatershed_FloodCCVI",
+   "Feature Service",
+   "CIRCA_uconn",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/LakeWhitneyWatershed_FloodCCVI/FeatureServer",
+   1658522332000
+  ]
+ ],
+ "agol_Stamford_zoning": [
+  [
+   "Niagara Falls Zoning Bylaw 79200",
+   "Feature Service",
+   "opendata@niagarafalls.ca",
+   "https://services9.arcgis.com/oMFQlUUrLd1Uh1bd/arcgis/rest/services/Niagara_Falls_Zoning_Bylaw_79200/FeatureServer",
+   1796804645000
+  ],
+  [
+   "Niagara Falls Zoning Bylaw 79200 WGS 1984",
+   "Feature Service",
+   "opendata@niagarafalls.ca",
+   "https://services9.arcgis.com/oMFQlUUrLd1Uh1bd/arcgis/rest/services/Niagara_Falls_Zoning_Bylaw_79200_WGS_1984/FeatureServer",
+   1796804696000
+  ],
+  [
+   "City of Stamford Zoning",
+   "Feature Service",
+   "apatterson_stamford",
+   "https://services3.arcgis.com/V28nrLFIbcYZbnPl/arcgis/rest/services/City_of_Stamford_Zoning/FeatureServer",
+   1793888712000
+  ],
+  [
+   "Stamford Vermont Overlay Zoning Districts",
+   "Feature Service",
+   "spage_BenningtonRPC",
+   "https://services3.arcgis.com/j4iUeJBDjMxiPkVg/arcgis/rest/services/Stamford_Vermont_Overlay_Zoning_Districts/FeatureServer",
+   1760631772000
+  ],
+  [
+   "Potential_Ped_Zones",
+   "Feature Service",
+   "akshita.saini_SSC",
+   "https://services.arcgis.com/G3nmNsarwQblLhip/arcgis/rest/services/Potential_Ped_Zones/FeatureServer",
+   1728919958000
+  ],
+  [
+   "OpportunityZones",
+   "Feature Service",
+   "apatterson_stamford",
+   "https://services3.arcgis.com/V28nrLFIbcYZbnPl/arcgis/rest/services/OpportunityZones/FeatureServer",
+   1790947543000
+  ],
+  [
+   "Stamford Attractions_WFL1",
+   "Feature Service",
+   "ner19011_connecticut",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Stamford_Attractions_WFL1/FeatureServer",
+   1742251430000
+  ],
+  [
+   "Stamford Vermont Zoning Districts",
+   "Feature Service",
+   "spage_BenningtonRPC",
+   "https://services3.arcgis.com/j4iUeJBDjMxiPkVg/arcgis/rest/services/Stamford_Vermont_Zoning_Districts/FeatureServer",
+   1755617316000
+  ],
+  [
+   "Stamford_ CT Attractions_WFL1",
+   "Feature Service",
+   "ner19011_connecticut",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Stamford__CT_Attractions_WFL1/FeatureServer",
+   1742252081000
+  ],
+  [
+   "Stamford 2035 Future Land Use 05_20",
+   "Feature Service",
+   "ArcGIS_Sasaki_1",
+   "https://services8.arcgis.com/59hnLNSLulse4MIw/arcgis/rest/services/Stamford_2035_Future_Land_Use_05_20/FeatureServer",
+   1747781694000
+  ],
+  [
+   "Stamford Sales Oct 2022 to Oct 2023",
+   "Feature Service",
+   "apatterson_stamford",
+   "https://services3.arcgis.com/V28nrLFIbcYZbnPl/arcgis/rest/services/Stamford_Sales_Oct_2022_to_Oct_2023/FeatureServer",
+   1743448732000
+  ],
+  [
+   "Coastal Area and Boundary Polygon",
+   "Feature Service",
+   "deepgis",
+   "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/Coastal_Area_Boundary_Polygon/FeatureServer",
+   1688410148000
+  ],
+  [
+   "Coastal Boundary",
+   "Feature Service",
+   "deepgis",
+   "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/Coastal_Boundary/FeatureServer",
+   1688410354000
+  ],
+  [
+   "Flood_Vulnerability_FinalV2",
+   "Feature Service",
+   "CIRCA_uconn",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Flood_Vulnerability_FinalV2/FeatureServer",
+   1649112358000
+  ],
+  [
+   "CT_Shellfish_Beds_102524",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CT_Shellfish_Beds_102524/FeatureServer",
+   1729863832000
+  ],
+  [
+   "Lighthouse_Point_beds",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/Lighthouse_Point_beds/FeatureServer",
+   1757528306000
+  ],
+  [
+   "LakeWhitneyWatershed_FloodCCVI",
+   "Feature Service",
+   "CIRCA_uconn",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/LakeWhitneyWatershed_FloodCCVI/FeatureServer",
+   1658522332000
+  ],
+  [
+   "ParkingAreas_All",
+   "Feature Service",
+   "elm10016_connecticut",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/ParkingAreas_All/FeatureServer",
+   1770649495000
+  ],
+  [
+   "Development Application_WFL1",
+   "Feature Service",
+   "emmanuel.ebhodaghe@mohawkcollege.ca_mohawkarcgis",
+   "https://services7.arcgis.com/AHJOWTX3sFcnmA9U/arcgis/rest/services/Development_Application_WFL1/FeatureServer",
+   1775679589000
+  ],
+  [
+   "Change Detection Map Data _ Niagara Falls",
+   "Feature Service",
+   "a2kelly_uwaterloo",
+   "https://services1.arcgis.com/DwLTn0u9VBSZvUPe/arcgis/rest/services/Change_Detection_Map_Data___Niagara_Falls/FeatureServer",
+   1758040039000
+  ],
+  [
+   "Disaster Management_WFL1",
+   "Feature Service",
+   "uwr24001_connecticut",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Disaster_Management_WFL1/FeatureServer",
+   1762133120000
+  ],
+  [
+   "CTMappingAcreageProject",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CTMappingAcreageProject/FeatureServer",
+   1634577196000
+  ],
+  [
+   "CT_CShellfish_Current_Closures",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CT_CShellfish_Current_Closures/FeatureServer",
+   1709848749000
+  ],
+  [
+   "StamfordGIS_GISADMIN_Floodway",
+   "Feature Service",
+   "apatterson_stamford",
+   "https://services3.arcgis.com/V28nrLFIbcYZbnPl/arcgis/rest/services/StamfordGIS_GISADMIN_Floodway/FeatureServer",
+   1789561006000
+  ]
+ ],
+ "agol_Danbury_zoning": [
+  [
+   "Priority_Housing_Development_Overlay_Zone",
+   "Feature Service",
+   "CAI_DanburyCT",
+   "https://services1.arcgis.com/TWuNUq6ILU5haptM/arcgis/rest/services/Priority_Housing_Development_Overlay_Zone/FeatureServer",
+   1786028340000
+  ],
+  [
+   "Conservation and Traffic Mitigation",
+   "Feature Service",
+   "CAI_DanburyCT",
+   "https://services1.arcgis.com/TWuNUq6ILU5haptM/arcgis/rest/services/Conservation_and_Traffic_Mitigation/FeatureServer",
+   1786027592000
+  ],
+  [
+   "Danbury_Forest_target zones_yds",
+   "Feature Service",
+   "SAT-Arcgis",
+   "https://services.arcgis.com/VgmyyKiMPvUPgldo/arcgis/rest/services/Danbury_Forest_target zones_yds/FeatureServer",
+   1375481630000
+  ],
+  [
+   "Danbury_Forest_target zones",
+   "Feature Service",
+   "SAT-Arcgis",
+   "https://services.arcgis.com/VgmyyKiMPvUPgldo/arcgis/rest/services/Danbury_Forest_target zones/FeatureServer",
+   1375481478000
+  ],
+  [
+   "Danbury Forest tree risk target zones",
+   "Feature Service",
+   "SAT-Arcgis",
+   "https://services.arcgis.com/VgmyyKiMPvUPgldo/arcgis/rest/services/Danbury Forest tree risk target zones/FeatureServer",
+   1372358522000
+  ],
+  [
+   "Danbury, NC Layers",
+   "Feature Service",
+   "HaskellCompany",
+   "https://services9.arcgis.com/AEiaWSvUFZQOwXat/arcgis/rest/services/HaskellCompany_Danbury_NC_Layers/FeatureServer",
+   1688046790000
+  ],
+  [
+   "Veteran Tree Indicative Root Protection Areas 24092025 View",
+   "Feature Service",
+   "Luke_PS_2019",
+   "https://services5.arcgis.com/XoYXCbkRjwG2OdIf/arcgis/rest/services/Veteran_Tree_Indicative_Root_Protection_Areas_24092025_View/FeatureServer",
+   1758705662000
+  ],
+  [
+   "Active Planning Projects view",
+   "Feature Service",
+   "CAI_DanburyCT",
+   "https://services1.arcgis.com/TWuNUq6ILU5haptM/arcgis/rest/services/Active_Planning_Projects_view/FeatureServer",
+   1764187283000
+  ],
+  [
+   "AxisGISDataSync",
+   "Feature Service",
+   "CAI_DanburyCT",
+   "https://services1.arcgis.com/TWuNUq6ILU5haptM/arcgis/rest/services/AxisGISDataSync/FeatureServer",
+   1797157718000
+  ],
+  [
+   "UPWP 2021_2022 fixed mta final_WFL1",
+   "Feature Service",
+   "chestergross",
+   "https://services1.arcgis.com/XYYbHZEGlLw0p2gz/arcgis/rest/services/UPWP_2021_2022_fixed_mta_final_WFL1/FeatureServer",
+   1725638475000
+  ],
+  [
+   "UPWP 2023_2024_ MTAFixed_WFL1",
+   "Feature Service",
+   "chestergross",
+   "https://services1.arcgis.com/XYYbHZEGlLw0p2gz/arcgis/rest/services/UPWP_2023_2024__MTAFixed_WFL1/FeatureServer",
+   1725632506000
+  ],
+  [
+   "Floodplain_WFL1",
+   "Feature Service",
+   "eskelson@h_gac.com_H_GAC",
+   "https://services1.arcgis.com/Z6SBWLWGRRejblAA/arcgis/rest/services/Floodplain_WFL1/FeatureServer",
+   1789760986000
+  ],
+  [
+   "DataViewerMap_260713_WFL1",
+   "Feature Service",
+   "imegcorp_cyi",
+   "https://services6.arcgis.com/1B14cJjvbcv2lnLo/arcgis/rest/services/DataViewerMap_260713_WFL1/FeatureServer",
+   1783952820000
+  ],
+  [
+   "PrioritizedLocationsMap_260713_WFL1",
+   "Feature Service",
+   "imegcorp_cyi",
+   "https://services6.arcgis.com/1B14cJjvbcv2lnLo/arcgis/rest/services/PrioritizedLocationsMap_260713_WFL1/FeatureServer",
+   1783952719000
+  ],
+  [
+   "DataViewerMap_260709_WFL1",
+   "Feature Service",
+   "imegcorp_cyi",
+   "https://services6.arcgis.com/1B14cJjvbcv2lnLo/arcgis/rest/services/DataViewerMap_260709_WFL1/FeatureServer",
+   1783604024000
+  ],
+  [
+   "PrioritizedLocationsMap_260709_WFL1",
+   "Feature Service",
+   "imegcorp_cyi",
+   "https://services6.arcgis.com/1B14cJjvbcv2lnLo/arcgis/rest/services/PrioritizedLocationsMap_260709_WFL1/FeatureServer",
+   1783603940000
+  ]
+ ],
+ "agol_Greenwich_zoning": [
+  [
+   "Time Zones",
+   "Feature Service",
+   "mm.atlas",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1796747960000
+  ],
+  [
+   "Time Zones",
+   "Feature Service",
+   "sappleton_Education",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1684851793000
+  ],
+  [
+   "World Time Zones",
+   "Feature Service",
+   "mm.sappleton",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_TimeZones/FeatureServer",
+   1762439703000
+  ],
+  [
+   "Time Zones",
+   "Feature Service",
+   "edresources.tbaker",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1685133249000
+  ],
+  [
+   "World Time Zones",
+   "Feature Service",
+   "MMajumdar_geosaurus",
+   "https://services7.arcgis.com/JEwYeAy2cc8qOe3o/arcgis/rest/services/World_Time_Zones_74a4d/FeatureServer",
+   1741799186000
+  ],
+  [
+   "Tidszoner",
+   "Feature Service",
+   "Esri-Sverige",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1743061575000
+  ],
+  [
+   "Fuseaux horaires",
+   "Feature Service",
+   "MarionCSA",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1763120595000
+  ],
+  [
+   "\u010casov\u00e9 p\u00e1smo CZ",
+   "Feature Service",
+   "Vblazek",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1620731295000
+  ],
+  [
+   "World Time Zones",
+   "Feature Service",
+   "Esri_GeoInquiry_Grade4",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1488237884000
+  ],
+  [
+   "World Time Zones",
+   "Feature Service",
+   "ahoff_ccs",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1659650435000
+  ],
+  [
+   "City of Cibolo  Zoning Districts",
+   "Feature Service",
+   "apreine_cibolotx",
+   "https://services3.arcgis.com/D32JCd9p0r1BYMwd/arcgis/rest/services/City_of_Cibolo__Zoning_(view)/FeatureServer",
+   1785507006000
+  ],
+  [
+   "Sedgwick County Easements and Setbacks",
+   "Feature Service",
+   "SedgwickCounty-GIS",
+   "https://services7.arcgis.com/McLat6HlPl45bNBv/arcgis/rest/services/Sedgwick_County_Easements_and_Setbacks/FeatureServer",
+   1697637729000
+  ],
+  [
+   "Time Zones",
+   "Feature Service",
+   "geo4tn_tga",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1777038634000
+  ],
+  [
+   "World Time Zones",
+   "Feature Service",
+   "dcs1011",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1713975576000
+  ],
+  [
+   "Time Zones",
+   "Feature Service",
+   "lzwartje",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1715178704000
+  ],
+  [
+   "Laika zonas (\u0122IS diena 2025)",
+   "Feature Service",
+   "zane_izglitiba",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1761217817000
+  ],
+  [
+   "\u010casov\u00e9 p\u00e1smo_map",
+   "Feature Service",
+   "FrausAdmin",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1709556902000
+  ],
+  [
+   "Sedgwick County City Limits",
+   "Feature Service",
+   "SedgwickCounty-GIS",
+   "https://services7.arcgis.com/McLat6HlPl45bNBv/arcgis/rest/services/Sedgwick_County_City_Limits/FeatureServer",
+   1771598115000
+  ],
+  [
+   "2021 Zoning",
+   "Feature Service",
+   "cfleming55",
+   "https://services3.arcgis.com/azfsuPFKr31L7CS6/arcgis/rest/services/2021_Zoning/FeatureServer",
+   1726507756000
+  ],
+  [
+   "Greenwich zoning",
+   "Feature Service",
+   "OpenCommunitiesAlliance1",
+   "https://services6.arcgis.com/bDIODuUqvoiS6i6c/arcgis/rest/services/Greenwich_zoning/FeatureServer",
+   1561647800000
+  ],
+  [
+   "Miller_Zones",
+   "Feature Service",
+   "darwinjoe1831@ucla.edu_gisucla",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_TimeZones/FeatureServer",
+   1783322630000
+  ],
+  [
+   "\u5168\u7403\u6642\u5340\u5206\u5e03\u5716",
+   "Feature Service",
+   "Mantis00",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Time_Zones/FeatureServer",
+   1742290566000
+  ],
+  [
+   "Warren County Zoning Map_WFL1",
+   "Feature Service",
+   "akrouse",
+   "https://services3.arcgis.com/4mb1fO9eRe47EZZx/arcgis/rest/services/Warren_County_Zoning_Map_WFL1/FeatureServer",
+   1614716615000
+  ],
+  [
+   "Zoning_legend",
+   "Feature Service",
+   "maps.phl.data",
+   "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Zoning_legend/FeatureServer",
+   1594738269000
+  ],
+  [
+   "Zoning",
+   "Feature Service",
+   "gskrehart",
+   "https://gis-portal.cityofcorinth.com/gisserver/rest/services/CorServices/Zoning/FeatureServer/1",
+   1648659214000
+  ]
+ ],
+ "agol_Westport_CT_zoning": [
+  [
+   "Coastal Area and Boundary Polygon",
+   "Feature Service",
+   "deepgis",
+   "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/Coastal_Area_Boundary_Polygon/FeatureServer",
+   1688410148000
+  ],
+  [
+   "CT_Shellfish_Beds_102524",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CT_Shellfish_Beds_102524/FeatureServer",
+   1729863832000
+  ],
+  [
+   "CT_CShellfish_Current_Closures",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CT_CShellfish_Current_Closures/FeatureServer",
+   1709848749000
+  ],
+  [
+   "Westport CT Zoning",
+   "Feature Service",
+   "awalter_vesseltechnologies",
+   "https://services1.arcgis.com/KX6JS016gWFWiY6Y/arcgis/rest/services/Westport_CT_Zoning/FeatureServer",
+   1705034394000
+  ],
+  [
+   "Lighthouse_Point_beds",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/Lighthouse_Point_beds/FeatureServer",
+   1757528306000
+  ],
+  [
+   "CTDOT_ProjectsBase_230221",
+   "Feature Service",
+   "Bridget.Wagner@hdrinc.com_HDR",
+   "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/CTDOT_ProjectsBase_230221/FeatureServer",
+   1677016622000
+  ],
+  [
+   "CTMappingAcreageProject",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CTMappingAcreageProject/FeatureServer",
+   1634577196000
+  ]
+ ],
+ "agol_Fairfield_CT_zoning": [
+  [
+   "Q3 Flood Data",
+   "Feature Service",
+   "vvetre",
+   "https://services7.arcgis.com/qufIpBlrB6UJCTju/arcgis/rest/services/Q3_Flood_Data/FeatureServer",
+   1779845759000
+  ],
+  [
+   "MadRiver_StillRiver_WestBranchFarmington_forFloodProtectionLayer_Q3",
+   "Feature Service",
+   "CIRCA_uconn",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/MadRiver_StillRiver_WestBranchFarmington_forFloodProtectionLayer_Q3/FeatureServer",
+   1658244867000
+  ],
+  [
+   "UpperNaugatuckRiver_ForFloodProtection_Q3",
+   "Feature Service",
+   "CIRCA_uconn",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/UpperNaugatuckRiver_ForFloodProtection_Q3/FeatureServer",
+   1658341137000
+  ],
+  [
+   "Coastal Area and Boundary Polygon",
+   "Feature Service",
+   "deepgis",
+   "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/Coastal_Area_Boundary_Polygon/FeatureServer",
+   1688410148000
+  ],
+  [
+   "Coastal Boundary",
+   "Feature Service",
+   "deepgis",
+   "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/Coastal_Boundary/FeatureServer",
+   1688410354000
+  ],
+  [
+   "CT_Shellfish_Beds_102524",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CT_Shellfish_Beds_102524/FeatureServer",
+   1729863832000
+  ],
+  [
+   "CT_CShellfish_Current_Closures",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CT_CShellfish_Current_Closures/FeatureServer",
+   1709848749000
+  ],
+  [
+   "Flood_Vulnerability_FinalV2",
+   "Feature Service",
+   "CIRCA_uconn",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Flood_Vulnerability_FinalV2/FeatureServer",
+   1649112358000
+  ],
+  [
+   "Fairfield CT Zoning",
+   "Feature Service",
+   "awalter_vesseltechnologies",
+   "https://services1.arcgis.com/KX6JS016gWFWiY6Y/arcgis/rest/services/Fairfield_CT_Zoning/FeatureServer",
+   1709457013000
+  ],
+  [
+   "Lighthouse_Point_beds",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/Lighthouse_Point_beds/FeatureServer",
+   1757528306000
+  ],
+  [
+   "LakeWhitneyWatershed_FloodCCVI",
+   "Feature Service",
+   "CIRCA_uconn",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/LakeWhitneyWatershed_FloodCCVI/FeatureServer",
+   1658522332000
+  ],
+  [
+   "Hospitals in Fairfield County, CT 10-Minute Drive Zone",
+   "Feature Service",
+   "mkazarian@hmc.edu_claremont",
+   "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/a2d256/FeatureServer",
+   1676434261000
+  ],
+  [
+   "CTMappingAcreageProject",
+   "Feature Service",
+   "Michael.Zuber_CTDABA",
+   "https://services7.arcgis.com/9fAJJI91yoj2y4Yi/arcgis/rest/services/CTMappingAcreageProject/FeatureServer",
+   1634577196000
+  ],
+  [
+   "Disaster Management_WFL1",
+   "Feature Service",
+   "uwr24001_connecticut",
+   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Disaster_Management_WFL1/FeatureServer",
+   1762133120000
+  ],
+  [
+   "Land Use Map_ MAP Forum_WFL1",
+   "Feature Service",
+   "gfausel22",
+   "https://services3.arcgis.com/UyOm3tye2T3XpM10/arcgis/rest/services/Land_Use_Map__MAP_Forum_WFL1/FeatureServer",
+   1719937259000
+  ]
+ ],
+ "agol_Newark_NJ_zoning": [
+  [
+   "New Jersey Urban Enterprise Zones",
+   "Feature Service",
+   "NJOGIS",
+   "https://maps.nj.gov/arcgis/rest/services/Applications/DCA_UEZ/MapServer/0",
+   1614723743000
+  ],
+  [
+   "DCA_UEZ_MapTool2022",
+   "Feature Service",
+   "NJDCA.GIS",
+   "https://services.arcgis.com/Aur8tCo478N3VovT/arcgis/rest/services/DCA_UEZ_MapTool2022/FeatureServer",
+   1651158811000
+  ],
+  [
+   "Innovation_Zones",
+   "Feature Service",
+   "NJEDAGIS",
+   "https://services3.arcgis.com/SEYlksmdoU3040Qd/arcgis/rest/services/Innovation_Zones/FeatureServer",
+   1648217901000
+  ],
+  [
+   "Hudson_County_UEZ",
+   "Feature Service",
+   "mharveyHC",
+   "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_UEZ_2026_Clip/FeatureServer",
+   1796932891000
+  ],
+  [
+   "Newark FEMA Flood Hazard Zones",
+   "Feature Service",
+   "irenagsteiner_NewGIN",
+   "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/Newark_FEMA_Flood_Hazard_Zones/FeatureServer",
+   1612541743000
+  ],
+  [
+   "Newark_ NJ Map_WFL1",
+   "Feature Service",
+   "paulcaris_HopeworksCamden",
+   "https://services9.arcgis.com/Nzt3APH7h0GUTCYF/arcgis/rest/services/Newark__NJ_Map_WFL1/FeatureServer",
+   1782775944000
+  ],
+  [
+   "Newark Economic Development",
+   "Feature Service",
+   "dikidjievai_newgin",
+   "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/Newark_Economic_Development/FeatureServer",
+   1598357330000
+  ],
+  [
+   "Newark SLOSH Category 1 Areas",
+   "Feature Service",
+   "irenagsteiner_NewGIN",
+   "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/Newark_SLOSH_Areas/FeatureServer",
+   1619644953000
+  ],
+  [
+   "Newark Public Transit_WFL1",
+   "Feature Service",
+   "paulcaris_HopeworksCamden",
+   "https://services9.arcgis.com/Nzt3APH7h0GUTCYF/arcgis/rest/services/Newark_Public_Transit_WFL1/FeatureServer",
+   1780528834000
+  ],
+  [
+   "Newark Parcels",
+   "Feature Service",
+   "dikidjievai_newgin",
+   "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/Newark_Parcels/FeatureServer",
+   1623088514000
+  ],
+  [
+   "Newark Airport Interior Maps_WFL1",
+   "Feature Service",
+   "mbeavers_airports",
+   "https://services3.arcgis.com/awtWdqghDC9EQIeb/arcgis/rest/services/Newark_Airport_Interior_Maps_WFL1/FeatureServer",
+   1706109187000
+  ],
+  [
+   "City of Newark_s Water Drainage Districts and CSO Outfall Locations_WFL1",
+   "Feature Service",
+   "karcole_upenn",
+   "https://services3.arcgis.com/9nfxWATFamVUTTGb/arcgis/rest/services/City_of_Newark_s_Water_Drainage_Districts_and_CSO_Outfall_Locations_WFL1/FeatureServer",
+   1695749371000
+  ],
+  [
+   "Zoning - NJ - City of Newark",
+   "Feature Service",
+   "GDITAdmin",
+   "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/Newark_Zoning_Districts/FeatureServer/0",
+   1657729342000
+  ],
+  [
+   "1911 Map Of NJIT Neighborhood_WFL1",
+   "Feature Service",
+   "aad82_njit2",
+   "https://services6.arcgis.com/7bh1uUKiCBZZDKUN/arcgis/rest/services/1911_Map_Of_NJIT_Neighborhood_WFL1/FeatureServer",
+   1778538840000
+  ],
+  [
+   "Rutgers North",
+   "Feature Service",
+   "jkole94",
+   "https://services8.arcgis.com/HuvhspqOGL9gzUjf/arcgis/rest/services/Rutgers_North/FeatureServer",
+   1724338079000
+  ],
+  [
+   "NJT Existing Conditions Map 2_WFL1",
+   "Feature Service",
+   "haley.ventura_SSC",
+   "https://services.arcgis.com/G3nmNsarwQblLhip/arcgis/rest/services/NJT_Existing_Conditions_Map_2_WFL1/FeatureServer",
+   1730136886000
+  ]
+ ],
+ "agol_Jersey_City_zoning": [
+  [
+   "New Jersey Urban Enterprise Zones",
+   "Feature Service",
+   "NJOGIS",
+   "https://maps.nj.gov/arcgis/rest/services/Applications/DCA_UEZ/MapServer/0",
+   1614723743000
+  ],
+  [
+   "DCA_UEZ_MapTool2022",
+   "Feature Service",
+   "NJDCA.GIS",
+   "https://services.arcgis.com/Aur8tCo478N3VovT/arcgis/rest/services/DCA_UEZ_MapTool2022/FeatureServer",
+   1651158811000
+  ],
+  [
+   "Innovation_Zones",
+   "Feature Service",
+   "NJEDAGIS",
+   "https://services3.arcgis.com/SEYlksmdoU3040Qd/arcgis/rest/services/Innovation_Zones/FeatureServer",
+   1648217901000
+  ],
+  [
+   "Jersey City Zoning",
+   "Feature Service",
+   "gfausel",
+   "https://gis.njtpa.org/server/rest/services/LandUse/NJTPA_Zoning/FeatureServer/7",
+   1740678666000
+  ],
+  [
+   "Hudson_County_UEZ",
+   "Feature Service",
+   "mharveyHC",
+   "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_UEZ_2026_Clip/FeatureServer",
+   1796932891000
+  ],
+  [
+   "NJ Economic Opportunity Act of 2014 Boundaries New Jersey",
+   "Feature Service",
+   "felix.zamora_dosopa1",
+   "https://services3.arcgis.com/iy3mGBSHxkFa1uPL/arcgis/rest/services/NJ_Economic_Opportunity_Act_of_2014_Boundaries_New_Jersey/FeatureServer",
+   1565194782000
+  ],
+  [
+   "North Wildwood Zoning",
+   "Feature Service",
+   "northwildwood_admin",
+   "https://services3.arcgis.com/tewrQkeS95aBY5nU/arcgis/rest/services/Zoning/FeatureServer",
+   1784137749000
+  ],
+  [
+   "prv4_2l",
+   "Feature Service",
+   "deni4ka_311_fpls",
+   "https://services4.arcgis.com/7mKrrPSfzHnGVL0W/arcgis/rest/services/prv4_2l/FeatureServer",
+   1648713426000
+  ],
+  [
+   "Meadowlands District Boundary",
+   "Feature Service",
+   "NJOGIS",
+   "https://maps.nj.gov/arcgis/rest/services/Framework/Government_Boundaries/MapServer/7",
+   1552337355000
+  ],
+  [
+   "EDA EOA Transit Oriented Development Area",
+   "Feature Service",
+   "felix.zamora_dosopa1",
+   "https://services3.arcgis.com/iy3mGBSHxkFa1uPL/arcgis/rest/services/EDA_EOA_Transit_Oriented_Development_Area/FeatureServer",
+   1753799726000
+  ],
+  [
+   "geo4_2l",
+   "Feature Service",
+   "deni4ka_311_fpls",
+   "https://services4.arcgis.com/7mKrrPSfzHnGVL0W/arcgis/rest/services/geo4_2l/FeatureServer",
+   1648715191000
+  ],
+  [
+   "garden_st_grth_zns",
+   "Feature Service",
+   "felix.zamora_dosopa1",
+   "https://services3.arcgis.com/iy3mGBSHxkFa1uPL/arcgis/rest/services/garden_st_grth_zns/FeatureServer",
+   1593010974000
+  ],
+  [
+   "Zoning",
+   "Feature Service",
+   "llandgraf",
+   "https://services9.arcgis.com/chm8U7s7j8mKxk28/arcgis/rest/services/Zoning/FeatureServer",
+   1561044356000
+  ],
+  [
+   "JerseyCityZoning",
+   "Feature Service",
+   "jkennedy_SpatialDataLogic",
+   "https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/JerseyCityZoning/FeatureServer",
+   1776433639000
+  ],
+  [
+   "Jersey City Enterprise Zones 2018 Final_WFL1",
+   "Feature Service",
+   "avonelld",
+   "https://services1.arcgis.com/HmwnYiJTBZ4UkySc/arcgis/rest/services/Jersey_City_Enterprise_Zones_2018_Final_WFL1/FeatureServer",
+   1544124530000
+  ],
+  [
+   "Flood Hazard Areas (DFIRM) - Honolulu County",
+   "Feature Service",
+   "HawaiiStateGIS",
+   "https://geodata.hawaii.gov/arcgis/rest/services/Hazards/MapServer/5",
+   1794618302000
+  ],
+  [
+   "Jersey City Enterprise Zones 2009 Final_WFL1",
+   "Feature Service",
+   "avonelld",
+   "https://services1.arcgis.com/HmwnYiJTBZ4UkySc/arcgis/rest/services/Jersey_City_Enterprise_Zones_2009_Final_WFL1/FeatureServer",
+   1544123311000
+  ],
+  [
+   "flt4_2l",
+   "Feature Service",
+   "deni4ka_311_fpls",
+   "https://services4.arcgis.com/7mKrrPSfzHnGVL0W/arcgis/rest/services/flt4_2l/FeatureServer",
+   1648713266000
+  ],
+  [
+   "Jersey City Enterprise Zones 2003 Final_WFL1",
+   "Feature Service",
+   "avonelld",
+   "https://services1.arcgis.com/HmwnYiJTBZ4UkySc/arcgis/rest/services/Jersey_City_Enterprise_Zones_2003_Final_WFL1/FeatureServer",
+   1544122951000
+  ],
+  [
+   "Elizabeth Cannabis Overlay Zones Oct2022",
+   "Feature Service",
+   "HARBORuser_1",
+   "https://services7.arcgis.com/cbp8nnc10trvhF03/arcgis/rest/services/Elizabeth_Cannabis_Overlay_Zones_Oct2022/FeatureServer",
+   1732563741000
+  ],
+  [
+   "Elizabeth_Zones",
+   "Feature Service",
+   "wsg35_rutgers",
+   "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/Elizabeth_Zones/FeatureServer",
+   1654531998000
+  ],
+  [
+   "Long_Branch_City_Regulatory_Map_upd_8_10_22",
+   "Feature Service",
+   "CRECPortal",
+   "https://services7.arcgis.com/z04laB9joMn9C8en/arcgis/rest/services/Long_Branch_City_Regulatory_Map_upd_8_10_22/FeatureServer",
+   1660152433000
+  ],
+  [
+   "Jersey City Enterprise Zones 2015 Final_WFL1",
+   "Feature Service",
+   "avonelld",
+   "https://services1.arcgis.com/HmwnYiJTBZ4UkySc/arcgis/rest/services/Jersey_City_Enterprise_Zones_2015_Final_WFL1/FeatureServer",
+   1544123957000
+  ],
+  [
+   "Jersey City Enterprise Zones 2012 Final_WFL1",
+   "Feature Service",
+   "avonelld",
+   "https://services1.arcgis.com/HmwnYiJTBZ4UkySc/arcgis/rest/services/Jersey_City_Enterprise_Zones_2012_Final_WFL1/FeatureServer",
+   1544123856000
+  ],
+  [
+   "Jersey City Enterprise Zones 2006 Final_WFL1",
+   "Feature Service",
+   "avonelld",
+   "https://services1.arcgis.com/HmwnYiJTBZ4UkySc/arcgis/rest/services/Jersey_City_Enterprise_Zones_2006_Final_WFL1/FeatureServer",
+   1544123142000
+  ]
+ ],
+ "agol_Hoboken_zoning": [
+  [
+   "Hoboken School Zones",
+   "Feature Service",
+   "gregoryfrancese",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Hoboken_School_Zones/FeatureServer",
+   1763994867000
+  ],
+  [
+   "Activated_Mobile_Payment_Zones_2023",
+   "Feature Service",
+   "gregoryfrancese",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Activated_Mobile_Payment_Zones_2023/FeatureServer",
+   1678731561000
+  ],
+  [
+   "20200824_Hoboken_Zoning_RehabRedev_Project1",
+   "Feature Service",
+   "cwolf_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/20200824_Hoboken_Zoning_RehabRedev_Project1/FeatureServer",
+   1632512920000
+  ],
+  [
+   "20200817_Hoboken_Zoning_Project",
+   "Feature Service",
+   "cwolf_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/20200817_Hoboken_Zoning_Project/FeatureServer",
+   1796659870000
+  ],
+  [
+   "20210304_Hoboken_Block_Project",
+   "Feature Service",
+   "cwolf_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/20210304_Hoboken_Block_Project/FeatureServer",
+   1614868552000
+  ],
+  [
+   "20200824_Hoboken_Zoning_RehabRedev_Project",
+   "Feature Service",
+   "cwolf_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/20200824_Hoboken_Zoning_RehabRedev_Project/FeatureServer",
+   1795199110000
+  ],
+  [
+   "20200824_Hoboken_Zoning_InProgress",
+   "Feature Service",
+   "cwolf_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/20200824_Hoboken_Zoning_InProgress/FeatureServer",
+   1795199314000
+  ],
+  [
+   "AnalysisData_PlaceVulnerability_HudsonCounty view",
+   "Feature Service",
+   "jdeffle1_GISandData",
+   "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/2ndTry_AnalysisData_PlaceVulnerability_HudsonCounty_view/FeatureServer",
+   1687820787000
+  ],
+  [
+   "AnalysisData_PlaceVulnerability_HudsonCounty",
+   "Feature Service",
+   "jdeffle1_GISandData",
+   "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/AnalysisData_PlaceVulnerability_HudsonCounty/FeatureServer",
+   1687803313000
+  ],
+  [
+   "20200902_Hoboken streets clipped_Dissolve_Project",
+   "Feature Service",
+   "cwolf_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/20200902_Hoboken_streets_clipped_Dissolve_Project/FeatureServer",
+   1599056218000
+  ],
+  [
+   "20200824_Hoboken_Zoning_RehabRedev_Project_test",
+   "Feature Service",
+   "cwolf_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/20200824_Hoboken_Zoning_RehabRedev_Project_test/FeatureServer",
+   1637695054000
+  ],
+  [
+   "Activated Mobile Payment Zones",
+   "Feature Service",
+   "gregoryfrancese",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Activated_Mobile_Payment_Zones/FeatureServer",
+   1539125559000
+  ],
+  [
+   "Intersect of Hoboken_FireStation and FEMA 100-Year Flood Zones-Counties with Flood Data Available",
+   "Feature Service",
+   "rach4489@esri.com_citygov",
+   "https://services6.arcgis.com/0p6i4J6xhQas4Unf/arcgis/rest/services/Intersect of Hoboken_FireStation and FEMA 100-Year Flood Zones-Counties with Flood Data Available/FeatureServer",
+   1504031545000
+  ],
+  [
+   "Hoboken Rodent Complaints_WFL1",
+   "Feature Service",
+   "gwilliams@hudsonregional.gov",
+   "https://services3.arcgis.com/3lLZwzUjjg9ZZTLP/arcgis/rest/services/Hoboken_Rodent_Complaints_WFL1/FeatureServer",
+   1768229313000
+  ],
+  [
+   "20200817_Hoboken_Zoning_Rehab_Project",
+   "Feature Service",
+   "cwolf_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/20200817_Hoboken_Zoning_Rehab_Project/FeatureServer",
+   1598577317000
+  ],
+  [
+   "Future Mobile Payment Zones",
+   "Feature Service",
+   "gregoryfrancese",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Future_Mobile_Payment_Zones/FeatureServer",
+   1539125546000
+  ],
+  [
+   "Online Zoning Map_Final_WFL1",
+   "Feature Service",
+   "cwolf_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Online_Zoning_Map_Final_WFL1/FeatureServer",
+   1632505531000
+  ],
+  [
+   "Hoboken Zoning Districts",
+   "Feature Service",
+   "rtheofield_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Hoboken_Zoning_Districts/FeatureServer",
+   1670530737000
+  ],
+  [
+   "Washington_St",
+   "Feature Service",
+   "JimWoodward",
+   "https://services6.arcgis.com/UcuMPLF9IlsigGHI/arcgis/rest/services/Washington_St/FeatureServer",
+   1474051835000
+  ],
+  [
+   "Hoboken Parcel Layer With Unit Counts",
+   "Feature Service",
+   "rtheofield_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Hudson_Hoboken_Parcel_T_Dissolve_JOINED_with_UnitCount/FeatureServer",
+   1753971568000
+  ],
+  [
+   "K_12_School_Parcels",
+   "Feature Service",
+   "gregoryfrancese",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/K_12_School_Parcels/FeatureServer",
+   1692732637000
+  ],
+  [
+   "Park Mobile _ Heavy Users Zones_2022_6_20",
+   "Feature Service",
+   "PlanningIntern1",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Park_Mobile___Heavy_Users_Zones_2022_6_20/FeatureServer",
+   1655821326000
+  ],
+  [
+   "Intersect of NFHL-Flood Hazard Zones and Hoboken_FireStation",
+   "Feature Service",
+   "rach4489@esri.com_citygov",
+   "https://services6.arcgis.com/0p6i4J6xhQas4Unf/arcgis/rest/services/Intersect of NFHL-Flood Hazard Zones and Hoboken_FireStation/FeatureServer",
+   1504024734000
+  ],
+  [
+   "CBD Zone Polygon",
+   "Feature Service",
+   "gregoryfrancese",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/CBD_Zone_Polygon/FeatureServer",
+   1678731871000
+  ],
+  [
+   "Hoboken_EnerGov",
+   "Feature Service",
+   "HobokenGIS_CityofHoboken",
+   "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Hoboken_EnerGov/FeatureServer",
+   1770129818000
+  ]
+ ],
+ "agol_Edgewater_NJ_zoning": [
+  [
+   "MOD4Parcels",
+   "Feature Service",
+   "jstarkus_burlconj",
+   "https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/MOD4Parcels/FeatureServer",
+   1764613096000
+  ],
+  [
+   "RCG_RCBC_20ftBuf_Parcels",
+   "Feature Service",
+   "jstarkus_burlconj",
+   "https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/RCG_RCBC_20ftBuf_Parcels/FeatureServer",
+   1773247851000
+  ],
+  [
+   "Burlington County NJ Parcels",
+   "Feature Service",
+   "wharcgisdeveloper",
+   "https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/burlington_county_nj_parcels/FeatureServer",
+   1649860367000
+  ]
+ ],
+ "agol_Montclair_zoning": [
+  [
+   "Montclair_Twp_Zoning_WFL1",
+   "Feature Service",
+   "msu_arcgis_admin2",
+   "https://services9.arcgis.com/QHXEWAb0pE2rvfbb/arcgis/rest/services/Montclair_Twp_Zoning_WFL1/FeatureServer",
+   1682006969000
+  ],
+  [
+   "Township of Montclair: Zoning",
+   "Feature Service",
+   "hfarwa_mtnjplanning",
+   "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Montclair_Zoning/FeatureServer",
+   1746640913000
+  ],
+  [
+   "Montclair Water Utility Map_WFL1",
+   "Feature Service",
+   "msu_arcgis_admin2",
+   "https://services9.arcgis.com/QHXEWAb0pE2rvfbb/arcgis/rest/services/Montclair_Water_Utility_Map_WFL1/FeatureServer",
+   1666888668000
+  ],
+  [
+   "Montclair Corridors Specific Plan Zoning",
+   "Feature Service",
+   "mantono_montclair_ca",
+   "https://services1.arcgis.com/vF4wC8Mk0gLgtCtB/arcgis/rest/services/Montclair_-_Corridors_Specific_Plan_Zoning/FeatureServer",
+   1793908943000
+  ],
+  [
+   "Parking_Signs_Montclair_0319",
+   "Feature Service",
+   "kolsen1",
+   "https://services.arcgis.com/9tC74aDHuml0x5Yz/arcgis/rest/services/Parking_Signs_Montclair_0319/FeatureServer",
+   1635532568000
+  ],
+  [
+   "San Bernardino County Zoning_WFL1",
+   "Feature Service",
+   "LindholmMarketing",
+   "https://services3.arcgis.com/tdkrNAFiFeXTdIC9/arcgis/rest/services/San_Bernardino_County_Zoning_WFL1/FeatureServer",
+   1636589757000
+  ],
+  [
+   "Zoning Designations",
+   "Feature Service",
+   "mantono_montclair_ca",
+   "https://services1.arcgis.com/vF4wC8Mk0gLgtCtB/arcgis/rest/services/Zoning/FeatureServer",
+   1793907597000
+  ],
+  [
+   "Specific Plan Land Use",
+   "Feature Service",
+   "mantono_montclair_ca",
+   "https://services1.arcgis.com/vF4wC8Mk0gLgtCtB/arcgis/rest/services/Specific_Plan_Land_Use/FeatureServer",
+   1793907503000
+  ],
+  [
+   "City Parcels",
+   "Feature Service",
+   "mantono_montclair_ca",
+   "https://services1.arcgis.com/vF4wC8Mk0gLgtCtB/arcgis/rest/services/City_Parcels/FeatureServer",
+   1793907627000
+  ],
+  [
+   "OakDOT Parking Zones: Montclair",
+   "Feature Service",
+   "DotCollaborator",
+   "https://services.arcgis.com/9tC74aDHuml0x5Yz/arcgis/rest/services/OakDOT_Parking_Zones___Montclair/FeatureServer",
+   1793907860000
+  ],
+  [
+   "OakDOT Parking Zones - Montclair",
+   "Feature Service",
+   "1962083_CAL",
+   "https://services2.arcgis.com/iq8zYa0SRsvIFFKz/arcgis/rest/services/Montclair_Parking_Zones/FeatureServer",
+   1793646350000
+  ],
+  [
+   "Montclair State University Public View",
+   "Feature Service",
+   "msu_arcgis_admin2",
+   "https://services9.arcgis.com/QHXEWAb0pE2rvfbb/arcgis/rest/services/534684ff54a0479d8cc470f7c551a68f_public_view_1596760636418/FeatureServer",
+   1665681619000
+  ],
+  [
+   "Inconsistent Zoning and Land Use Areas",
+   "Feature Service",
+   "hfarwa_mtnjplanning",
+   "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Inconsistent_Zoning_and_Land_Use_Areas_V2/FeatureServer",
+   1727467813000
+  ],
+  [
+   "Montclair Public View",
+   "Feature Service",
+   "FerdinandRol",
+   "https://services9.arcgis.com/QHXEWAb0pE2rvfbb/arcgis/rest/services/4c71cfaad71b421f8c4292448f1c8e54_public_view_1596765907456/FeatureServer",
+   1596765938000
+  ],
+  [
+   "Montclair State University Capital Opportunities Projects (Urban Database)",
+   "Feature Service",
+   "FerdinandRol",
+   "https://services9.arcgis.com/QHXEWAb0pE2rvfbb/arcgis/rest/services/urban_database_f8ff84b2158847329d99775d44263ace/FeatureServer",
+   1740027737000
+  ],
+  [
+   "Montclair State University Capital Opportunities Projects (Urban Database View)",
+   "Feature Service",
+   "FerdinandRol",
+   "https://services9.arcgis.com/QHXEWAb0pE2rvfbb/arcgis/rest/services/urban_database_view_1576f29aad374e1895bcb1496d49fb83/FeatureServer",
+   1740027737000
+  ],
+  [
+   "Residential Zones",
+   "Feature Service",
+   "hfarwa_mtnjplanning",
+   "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Residential_Zones/FeatureServer",
+   1734381078000
+  ],
+  [
+   "Interactive Map _ Traffic Safety_WFL1",
+   "Feature Service",
+   "hfarwa_mtnjplanning",
+   "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Interactive_Map___Traffic_Safety_WFL1/FeatureServer",
+   1755270625000
+  ],
+  [
+   "Vision Zero Layers 2025",
+   "Feature Service",
+   "hfarwa_mtnjplanning",
+   "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Vision_Zero_Layers_2025/FeatureServer",
+   1754325678000
+  ],
+  [
+   "Cloud Permit Parcel Information",
+   "Feature Service",
+   "hfarwa_mtnjplanning",
+   "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Cloud_Permit_Parcel_Information/FeatureServer",
+   1739909276000
+  ],
+  [
+   "PARCEL V2",
+   "Feature Service",
+   "hfarwa_mtnjplanning",
+   "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/PARCEL_V2/FeatureServer",
+   1728329708000
+  ],
+  [
+   "USA_Coloring",
+   "Feature Service",
+   "h.abdulameer",
+   "https://services1.arcgis.com/gDSyXKjKAObQureo/arcgis/rest/services/USA_Coloring/FeatureServer",
+   1791446605000
+  ]
+ ],
+ "agol_Clifton_NJ_zoning": [],
+ "agol_Weehawken_zoning": [],
+ "agol_Bergen_County_parcels": [
+  [
+   "Gloucester County Parcels",
+   "Feature Service",
+   "shand_rowanuniversity",
+   "https://services8.arcgis.com/CBiB2HwHGXUi8D4Y/arcgis/rest/services/Gloucester_County_Parcels/FeatureServer",
+   1671492716000
+  ],
+  [
+   "Parcel Groups (35 Acres and Above) in New Jersey",
+   "Feature Service",
+   "NJDEPBGIS",
+   "https://mapsdep.nj.gov/arcgis/rest/services/Features/Utilities/MapServer/7",
+   1636387699000
+  ],
+  [
+   "Parcels_modiv",
+   "Feature Service",
+   "knecovska_RWH2O",
+   "https://services.arcgis.com/ANQCmg8hmvYHoDil/arcgis/rest/services/Parcels_modiv/FeatureServer",
+   1706361098000
+  ],
+  [
+   "Mahwah_Parcels_091025",
+   "Feature Service",
+   "jkennedy_SpatialDataLogic",
+   "https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/Mahwah_Parcels_091025/FeatureServer",
+   1776433613000
+  ],
+  [
+   "Cedar_Parcels",
+   "Feature Service",
+   "pgahagan_NYC",
+   "https://services1.arcgis.com/oOUgp466Coyjcu6V/arcgis/rest/services/Cedar_Parcels/FeatureServer",
+   1600095695000
+  ],
+  [
+   "FranklinLakes_Parcels_081525",
+   "Feature Service",
+   "jkennedy_SpatialDataLogic",
+   "https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/FranklinLakes_Parcels_081525/FeatureServer",
+   1776433607000
+  ],
+  [
+   "Rock Ridge Current Parcels",
+   "Feature Service",
+   "pgahagan_NYC",
+   "https://services1.arcgis.com/oOUgp466Coyjcu6V/arcgis/rest/services/Rock_Ridge_Current_Parcels/FeatureServer",
+   1599066355000
+  ],
+  [
+   "T Sidewalks",
+   "Feature Service",
+   "Klatskym@ramapo.org_ramapo",
+   "https://services9.arcgis.com/KKlYYASk7qBAlR7I/arcgis/rest/services/T_Sidewalks/FeatureServer",
+   1714674235000
+  ],
+  [
+   "County Boundaries of NJ, Hosted, 3857",
+   "Feature Service",
+   "NJOGIS",
+   "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/NJ_Counties_3857/FeatureServer",
+   1744311454000
+  ],
+  [
+   "District 8 Homes _ Shul Members for web",
+   "Feature Service",
+   "Klatskym@ramapo.org_ramapo",
+   "https://services9.arcgis.com/KKlYYASk7qBAlR7I/arcgis/rest/services/District_8_Homes___Shul_Members_for_web/FeatureServer",
+   1717086085000
+  ],
+  [
+   "Wood Ridge",
+   "Feature Service",
+   "luke.cho@westpoint.edu_usma",
+   "https://services2.arcgis.com/TSIJRCUq2X813XVI/arcgis/rest/services/Wood_Ridge/FeatureServer",
+   1765244889000
+  ],
+  [
+   "County Boundaries of NJ, Hosted, 3424",
+   "Feature Service",
+   "NJOGIS",
+   "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/NJ_Counties_3424/FeatureServer",
+   1744311277000
+  ],
+  [
+   "Hudson County Parks Application",
+   "Feature Service",
+   "fhagerty_hcnj",
+   "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Parks_Application/FeatureServer",
+   1773678951000
+  ],
+  [
+   "Fort_Lee_122225_rev",
+   "Feature Service",
+   "jkennedy_SpatialDataLogic",
+   "https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/Fort_Lee_122225_rev/FeatureServer",
+   1776433614000
+  ],
+  [
+   "CedarLaneAreaParcels",
+   "Feature Service",
+   "Klatskym@ramapo.org_ramapo",
+   "https://services9.arcgis.com/KKlYYASk7qBAlR7I/arcgis/rest/services/CedarLaneAreaParcels/FeatureServer",
+   1673377817000
+  ],
+  [
+   "Fort Lee 122225",
+   "Feature Service",
+   "jkennedy_SpatialDataLogic",
+   "https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/Fort_Lee_122225/FeatureServer",
+   1776433505000
+  ],
+  [
+   "Hudson County Parks Locations",
+   "Feature Service",
+   "fhagerty_hcnj",
+   "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Parks_Locations/FeatureServer",
+   1773758437000
+  ],
+  [
+   "DenvilleTaxParcels",
+   "Feature Service",
+   "pgahagan_NYC",
+   "https://services1.arcgis.com/oOUgp466Coyjcu6V/arcgis/rest/services/DenvilleTaxParcels/FeatureServer",
+   1639710694000
+  ],
+  [
+   "CedarAINR",
+   "Feature Service",
+   "Klatskym@ramapo.org_ramapo",
+   "https://services9.arcgis.com/KKlYYASk7qBAlR7I/arcgis/rest/services/CedarAINR/FeatureServer",
+   1673378686000
+  ],
+  [
+   "IndianLakeParcels",
+   "Feature Service",
+   "pgahagan_NYC",
+   "https://services1.arcgis.com/oOUgp466Coyjcu6V/arcgis/rest/services/IndianLakeParcels/FeatureServer",
+   1600095646000
+  ],
+  [
+   "NJ MODIV with names MCL",
+   "Feature Service",
+   "msu_arcgis_admin2",
+   "https://services9.arcgis.com/QHXEWAb0pE2rvfbb/arcgis/rest/services/NJ_MODIV_with_names_MCL/FeatureServer",
+   1674055861000
+  ],
+  [
+   "ArrowheadLakeParcels",
+   "Feature Service",
+   "pgahagan_NYC",
+   "https://services1.arcgis.com/oOUgp466Coyjcu6V/arcgis/rest/services/ArrowheadLakeParcels/FeatureServer",
+   1599769555000
+  ],
+  [
+   "EstlingParcels",
+   "Feature Service",
+   "pgahagan_NYC",
+   "https://services1.arcgis.com/oOUgp466Coyjcu6V/arcgis/rest/services/EstlingParcels/FeatureServer",
+   1599771090000
+  ],
+  [
+   "Open Space Trust Fund 2021",
+   "Feature Service",
+   "fhagerty_hcnj",
+   "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Open_Space_Trust_Fund_2021/FeatureServer",
+   1682711763000
+  ],
+  [
+   "Maywood_Borough_Parcels",
+   "Feature Service",
+   "MaywoodCreator",
+   "https://services8.arcgis.com/VJX6onnaeyrs5e9f/arcgis/rest/services/Maywood_Borough_Parcels/FeatureServer",
+   1794496264000
+  ]
+ ],
+ "agol_Hudson_County_zoning": [
+  [
+   "NRPC Open Data - Hudson",
+   "Feature Service",
+   "skustron",
+   "https://services6.arcgis.com/2ZriDy2NFXltCIFR/arcgis/rest/services/NRPC_Open_Data_Hudson_v2/FeatureServer",
+   1761567591000
+  ],
+  [
+   "HudCo_UEZ",
+   "Feature Service",
+   "dkrasnuk",
+   "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HudCo_UEZ/FeatureServer",
+   1571253028000
+  ],
+  [
+   "HudCo_EconDev_FedProgs",
+   "Feature Service",
+   "dkrasnuk",
+   "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HudCo_EconDev_FedProgs/FeatureServer",
+   1571253028000
+  ],
+  [
+   "Hudson County Active Evacuation Areas and Routes",
+   "Feature Service",
+   "jdeffle1_GISandData",
+   "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/Evacuations_active_public_5b458e8c6a9f47f482dbef9e20e4bb8b/FeatureServer",
+   1691433177000
+  ],
+  [
+   "UEZ Hudson County",
+   "Feature Service",
+   "mharveyHC",
+   "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/UEZ_Hudson_County/FeatureServer",
+   1711372981000
+  ],
+  [
+   "Meadowlands District Boundary",
+   "Feature Service",
+   "NJOGIS",
+   "https://maps.nj.gov/arcgis/rest/services/Framework/Government_Boundaries/MapServer/7",
+   1552337355000
+  ],
+  [
+   "FEMA Effective Flood Hazard Areas",
+   "Feature Service",
+   "NJDEPBGIS",
+   "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/FEMA_Effective_Flood_Hazard_Areas/FeatureServer",
+   1743700949000
+  ],
+  [
+   "Brook Trout Conservation Zone within New Jersey",
+   "Feature Service",
+   "NJDEPBGIS",
+   "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Brook_Trout_Conservation_Zone/FeatureServer",
+   1738593652000
+  ],
+  [
+   "Address Points in 100 yr FLD Zone",
+   "Feature Service",
+   "PointPleasantBeachGIS",
+   "https://services7.arcgis.com/kzcsZiYDF4j3GrRB/arcgis/rest/services/Address_Points_in_100_yr_FLD_Zone/FeatureServer",
+   1671735680000
+  ],
+  [
+   "Northeast NJ Post-Sandy 2014 LiDAR Tile Grid (Hosted)",
+   "Feature Service",
+   "NJOGIS",
+   "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Grid_LiDAR_NortheastNJPostSandy_2014/FeatureServer",
+   1745417307000
+  ],
+  [
+   "Floodplain_100yr_FEMA",
+   "Feature Service",
+   "awolf_ScenicHudson",
+   "https://services2.arcgis.com/Iru0GxDFgGL6jQqp/arcgis/rest/services/Floodplain_100yr_FEMA/FeatureServer",
+   1793906705000
+  ],
+  [
+   "NorthHudson_EvacZones",
+   "Feature Service",
+   "nathan.silverstein_ParsonsCorp",
+   "https://services2.arcgis.com/IyWyHrbMCpt7AL8E/arcgis/rest/services/NorthHudson_EvacZones/FeatureServer",
+   1726504568000
+  ],
+  [
+   "Hudson_County_UEZ",
+   "Feature Service",
+   "mharveyHC",
+   "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_UEZ_2026_Clip/FeatureServer",
+   1796932891000
+  ],
+  [
+   "Large Forests",
+   "Feature Service",
+   "columbiacounty1",
+   "https://services3.arcgis.com/F5762GA30C3SyZFy/arcgis/rest/services/LargeForests/FeatureServer",
+   1606311551000
+  ],
+  [
+   "Elizabeth Cannabis Overlay Zones Oct2022",
+   "Feature Service",
+   "HARBORuser_1",
+   "https://services7.arcgis.com/cbp8nnc10trvhF03/arcgis/rest/services/Elizabeth_Cannabis_Overlay_Zones_Oct2022/FeatureServer",
+   1732563741000
+  ],
+  [
+   "Elizabeth_Zones",
+   "Feature Service",
+   "wsg35_rutgers",
+   "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/Elizabeth_Zones/FeatureServer",
+   1654531998000
+  ],
+  [
+   "Agriculturally Zoned Districts_WFL1",
+   "Feature Service",
+   "Smith_FS2023",
+   "https://services7.arcgis.com/bArMqVntXvGojzII/arcgis/rest/services/Agriculturally_Zoned_Districts_WFL1/FeatureServer",
+   1701965372000
+  ],
+  [
+   "Zoning Districts",
+   "Feature Service",
+   "datahub_wcgis",
+   "https://giswww.westchestergov.com/arcgis/rest/services/DataHub_EnvironmentandPlanning/MapServer/207",
+   1769108520000
+  ],
+  [
+   "CollectionZones",
+   "Feature Service",
+   "BrianBrach",
+   "https://services9.arcgis.com/U98GUvO9wNBpY64P/arcgis/rest/services/TrashZones_gdb/FeatureServer",
+   1706884742000
+  ],
+  [
+   "Seneca Watershed Study Layer",
+   "Feature Service",
+   "FEMA_Region2_GIS",
+   "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Seneca_Webviewer/FeatureServer",
+   1569942887000
+  ],
+  [
+   "Tidal Climate Adjusted Flood Elevation (CAFE SLR 4ft) for New Jersey",
+   "Feature Service",
+   "NJDEPBGIS",
+   "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Tidal_Climate_Adjusted_Flood_Elevation_CAFE_SLR_4ft/FeatureServer",
+   1755186320000
+  ],
+  [
+   "FEMA Preliminary FIRM Flood Zones for New Jersey 20250305",
+   "Feature Service",
+   "dejonra_rutgers",
+   "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/FEMA_PFIRM_Merge_03032025/FeatureServer",
+   1741206350000
+  ],
+  [
+   "SouthHudson_Evacuation_Zones",
+   "Feature Service",
+   "nathan.silverstein_ParsonsCorp",
+   "https://services2.arcgis.com/IyWyHrbMCpt7AL8E/arcgis/rest/services/SouthHudson_Evacuation_Zones/FeatureServer",
+   1726158306000
+  ],
+  [
+   "FEMA Flood Zones",
+   "Feature Service",
+   "ryesmin",
+   "https://services.arcgis.com/ULtpDaMZU7Du2GSR/arcgis/rest/services/FEMA_Flood_Zones/FeatureServer",
+   1695657066000
+  ],
+  [
+   "NorthHudson_CriticalFacilities_EVACZONE",
+   "Feature Service",
+   "nathan.silverstein_ParsonsCorp",
+   "https://services2.arcgis.com/IyWyHrbMCpt7AL8E/arcgis/rest/services/NorthHudson_CriticalFacilities_EVACZONE/FeatureServer",
+   1726505621000
+  ]
+ ]
+}
