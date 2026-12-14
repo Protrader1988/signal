@@ -48,6 +48,10 @@ def envelope_simple(R, lot):
             if lot < t.get("max_lot", float("inf")):
                 T = dict(R); T.pop("tiers"); T.update(t); T["cite"] = R["cite"] + (f" ({t['label']})" if t.get("label") else "")
                 return envelope_simple(T, lot)
+    if R.get("lot_cap") and lot > R["lot_cap"]:   # a code maximum lot area: larger lots priced on the maximum (subdivision not assumed)
+        T = dict(R); T.pop("lot_cap"); u, bsf, how = envelope_simple(T, R["lot_cap"])
+        return u, bsf, how + f"; priced on the {R['lot_cap']:,} SF maximum lot area (lot is {int(lot):,} SF)"
+    if R.get("missing"): return None, None, f"{R['cite']}: {R['missing']}"
     if R.get("density_only"):   # the verified figures give land per unit but no residential FAR or coverage: units from density, BSF = units x divisor
         div = R.get("unit_divisor_override") or 795
         if lot < R.get("minlot", 0): return None, None, f"below the {R['minlot']:,} SF minimum lot ({R['cite']})"

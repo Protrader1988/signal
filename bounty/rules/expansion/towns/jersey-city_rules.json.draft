@@ -1,0 +1,210 @@
+{
+ "town": "Jersey City",
+ "state": "NJ",
+ "name": "City of Jersey City, NJ",
+ "verified": "Muse verification 2026-12-12 (jersey-city-verification-2026-12-12.md): READY on 10 firm districts, zero figure corrections; interim LDO through Ord. 24-011, codification Supplement 52 (Ord. 25-054); Ords. 25-114, 25-115, 26-014 logged.",
+ "district_field": "city_zoning",
+ "district_basis": "PENDING: the adopted Nov 19, 2025 map is the instrument; the City's 2024 ArcGIS export predates it and is not to be used (O-4)",
+ "unit_divisor": 795,
+ "districts": {
+  "R-2": {
+   "cite": "\u00a7345-42",
+   "sfdu": 792.0,
+   "cov": 0.8,
+   "stories": 4,
+   "minlot": 1800,
+   "lot_cap": 12500,
+   "note": "55 du/ac; maximum lot area 12,500 SF (\u00a7345-42.E.6): larger lots priced on 12,500 SF (practical ceiling about 15 units)"
+  },
+  "R-3": {
+   "cite": "\u00a7345-43 (R-3 bulk: \u00a7345-43.D.6 density table, 22,000 SF maximum lot)",
+   "tiers": [
+    {
+     "max_lot": 6000,
+     "label": "lot under 6,000 SF: 4 units regardless of lot size",
+     "missing": "lots under 6,000 SF are capped at 4 units (\u00a7345-43.D.6): no 6+ route"
+    },
+    {
+     "max_lot": 7000,
+     "label": "lot 6,000-6,999 SF: 60 du/ac",
+     "sfdu": 726.0,
+     "cov": 0.8,
+     "stories": 8
+    },
+    {
+     "max_lot": 22000,
+     "label": "lot 7,000-21,999 SF: 60 du/ac floor (band figure unread)",
+     "sfdu": 726.0,
+     "cov": 0.8,
+     "stories": 8
+    },
+    {
+     "label": "lot 22,000 SF and over: 145 du/ac, priced on the 22,000 SF maximum lot",
+     "sfdu": 300.4,
+     "cov": 0.8,
+     "stories": 8,
+     "lot_cap": 22000
+    }
+   ],
+   "note": "80% coverage applied (100% only with a parking garage); 8 stories / 85 ft; the \u00a7345-43.D.6 band table steps from 60 du/ac (6,000-6,999 SF) to 145 du/ac (22,000 SF and over); the intermediate band figures are not in the verified record, so lots between 7,000 and 21,999 SF are priced at the 60 du/ac floor (a LOWER BOUND; the true band figure is higher)"
+  },
+  "WPD": {
+   "cite": "\u00a7345-55.D.4 (multi-family routes to R-3 bulk and parking standards)",
+   "tiers": [
+    {
+     "max_lot": 6000,
+     "label": "lot under 6,000 SF: 4 units regardless of lot size",
+     "missing": "lots under 6,000 SF are capped at 4 units (\u00a7345-43.D.6): no 6+ route"
+    },
+    {
+     "max_lot": 7000,
+     "label": "lot 6,000-6,999 SF: 60 du/ac",
+     "sfdu": 726.0,
+     "cov": 0.8,
+     "stories": 8
+    },
+    {
+     "max_lot": 22000,
+     "label": "lot 7,000-21,999 SF: 60 du/ac floor (band figure unread)",
+     "sfdu": 726.0,
+     "cov": 0.8,
+     "stories": 8
+    },
+    {
+     "label": "lot 22,000 SF and over: 145 du/ac, priced on the 22,000 SF maximum lot",
+     "sfdu": 300.4,
+     "cov": 0.8,
+     "stories": 8,
+     "lot_cap": 22000
+    }
+   ],
+   "note": "80% coverage applied (100% only with a parking garage); 8 stories / 85 ft; the \u00a7345-43.D.6 band table steps from 60 du/ac (6,000-6,999 SF) to 145 du/ac (22,000 SF and over); the intermediate band figures are not in the verified record, so lots between 7,000 and 21,999 SF are priced at the 60 du/ac floor (a LOWER BOUND; the true band figure is higher)"
+  },
+  "R-4": {
+   "cite": "\u00a7345-44 (high-rise apartments)",
+   "sfdu": 290.4,
+   "cov": 0.6,
+   "stories": 11,
+   "minlot": 60000,
+   "note": "high-rise: 150 du/ac, 60,000 SF minimum lot (300 ft wide, 200 ft deep), 110 ft read as 11 stories (inference), building coverage 60%; the mid-rise route carries the verified Conflict C-2 (60,000 SF text vs a table starting at 6,000 SF) and is printed, never priced"
+  },
+  "RC-1": {
+   "cite": "\u00a7345-45",
+   "forms": [
+    {
+     "name": "Residential above the ground floor (lots 50 ft wide or more)",
+     "cite": "\u00a7345-45.B.2, D.3",
+     "cov": 0.85,
+     "stories": 3,
+     "nonres": 1,
+     "sfdu": 670.2,
+     "minlot": 2000
+    }
+   ],
+   "note": "65 du/ac; 3 stories (4 on corner lots, not applied); lot width not measured, so the above-ground-floor form is priced"
+  },
+  "RC-2": {
+   "cite": "\u00a7345-45.1",
+   "forms": [
+    {
+     "name": "Residential above the ground floor (lots over 25 ft wide)",
+     "cite": "\u00a7345-45.1.B.2, D.3",
+     "cov": 0.85,
+     "stories": 4,
+     "nonres": 1,
+     "sfdu": 580.8,
+     "minlot": 2500
+    }
+   ],
+   "note": "75 du/ac; 4 stories (5 on lots over 50 ft wide with a set-back 5th, not applied)"
+  },
+  "RC-3": {
+   "cite": "\u00a7345-45.2",
+   "sfdu": 544.5,
+   "cov": 0.7,
+   "stories": 4,
+   "minlot": 1800,
+   "note": "80 du/ac; 4 stories on streets with a 60 ft right-of-way (3 + set-back 4th elsewhere)"
+  },
+  "NC-1": {
+   "cite": "\u00a7345-46",
+   "forms": [
+    {
+     "name": "Residential apartments above the ground floor",
+     "cite": "\u00a7345-46.B.8, E",
+     "cov": 1.0,
+     "stories": 5,
+     "nonres": 1,
+     "minlot": 2500
+    }
+   ],
+   "note": "no density and no coverage standard in \u00a7345-46 (confirmed absence, O-6): full lot x residential floors; ground-floor residential is conditional, not priced"
+  },
+  "NC-2": {
+   "cite": "\u00a7345-46.1",
+   "forms": [
+    {
+     "name": "Residential apartments above the ground floor",
+     "cite": "\u00a7345-46.1.B.9, E",
+     "cov": 0.8,
+     "stories": 6,
+     "nonres": 1,
+     "minlot": 2500
+    }
+   ],
+   "note": "no density standard in \u00a7345-46.1; 80% coverage (100% only with a garage)"
+  },
+  "NC-3": {
+   "cite": "\u00a7345-46.2",
+   "cov": 1.0,
+   "stories": 11,
+   "minlot": 10000,
+   "note": "no density standard in \u00a7345-46.2; building coverage 100%; 110 ft read as 11 stories (inference)"
+  }
+ },
+ "excluded": {
+  "RH-1": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "RH-2": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "R-1": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "HC": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "C/A": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "C": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "DT": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "H": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "I": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "PI": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "U": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "M": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "G": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "P/OS": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "P/O": "no 6+ multifamily route as-of-right (verified exclusion)"
+ },
+ "flags_all": [
+  "Ch. 187 compliance provisions: lots rezoned by Ord. 21-077 (formerly R-1 above the lot-size thresholds, formerly Cemetery, formerly C/A) carry a 15+ unit set-aside (\u00a7\u00a7345-43.F, 345-45.G.1, 345-45.1.G.1-2, 345-45.2.H.1, 345-46.1.B.9.a): per-parcel prior zoning not checked",
+  "Codification caveat (C-5 / O-1): the interim LDO and Municode Supplement 52 are parallel publications; no firm figure is known to differ",
+  "Redevelopment-plan areas are excluded as a class (\u00a7345-38) pending enumeration (O-3); Hackensack River Greenway overlay (\u00a7345-59.9) obligations on waterfront parcels",
+  "Ch. 188 control periods per Ord. 25-114: rental 40 years, ownership 30 years; the $180,000 per unit payment in lieu is Ch. 187 only (fractional units)"
+ ],
+ "parking": "0.3 per bedroom (studio counts as one) in R-2 / R-3 / RC districts, with width bands where parking is prohibited or not required; R-4 0.5 per unit; NC-1 0.2 per bedroom (0.3 on Kennedy Blvd); NC-2 and NC-3 0.2 per bedroom; no parking fee-in-lieu; bicycle 0.5 per unit in 5+ unit buildings (\u00a7345-70.C.3)",
+ "parking_source": "Jersey City Ch. 345 district sections and \u00a7345-70",
+ "town_lines": [
+  "Inclusionary Ch. 187 attaches only through the codified compliance provisions, AHO developments or discretionary gain; not to a strictly as-of-right permitted-use build"
+ ],
+ "backbone": {
+  "kind": "nj_modiv",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ",
+  "lot_basis": "GIS polygon area of the NJOGIS parcel layer",
+  "existing_apartments": "^4C$",
+  "condo": "^$NEVER",
+  "condo_field": "PCLQCODE",
+  "condo_field_re": "^C",
+  "dwellings_field": "DWELL",
+  "dwellings_min": 4,
+  "public": "^(15[A-F]|5A|5B)$"
+ },
+ "sales": {
+  "kind": "nj_modiv",
+  "since": "2023-01-01",
+  "basis": "MOD-IV deed sale on the NJOGIS composite (county tax list), usable sales only (blank SALES_CODE)"
+ }
+}

@@ -37,6 +37,9 @@ for key, spec in cfg.items():
             P[key] = {"services": [(s.get("name"), s.get("type")) for s in r.get("services") or []], "folders": r.get("folders"), "layers": [(l.get("id"), l.get("name")) for l in r.get("layers") or []], "error": r.get("_error") or r.get("error")}
         elif spec["kind"] == "socrata":
             P[key] = {q: get(spec["url"], {"$query": q}) for q in spec["queries"]}
+            if not spec["queries"]:   # Opendatasoft catalog search
+                r = get(spec["url"], {"where": 'search("zoning")', "limit": 50})
+                P[key] = [(d.get("dataset_id"), (d.get("metas") or {}).get("default", {}).get("title"), (d.get("metas") or {}).get("default", {}).get("modified")) for d in r.get("results") or []] if isinstance(r, dict) else r
         elif spec["kind"] == "agol_search":
             r = get("https://www.arcgis.com/sharing/rest/search", {"q": spec["q"], "num": 25, "f": "json"})
             P[key] = [(x.get("title"), x.get("type"), x.get("owner"), x.get("url"), x.get("modified")) for x in r.get("results") or []]

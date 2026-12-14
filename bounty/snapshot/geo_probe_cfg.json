@@ -1,76 +1,44 @@
 {
- "danbury_org": {
-  "kind": "services",
-  "url": "https://services1.arcgis.com/TWuNUq6ILU5haptM/arcgis/rest/services"
+ "jc_od_catalog": {
+  "kind": "socrata",
+  "url": "https://data.jerseycitynj.gov/api/explore/v2.1/catalog/datasets",
+  "queries": []
  },
- "greenwich_org": {
+ "hcnj_root": {
   "kind": "services",
-  "url": "https://services2.arcgis.com/cYiUUgMhu4YB7W9G/arcgis/rest/services"
+  "url": "https://gis.hcnj.us/arcgis/rest/services"
  },
- "hoboken_org": {
+ "hcnj_root2": {
   "kind": "services",
-  "url": "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services"
+  "url": "https://gis.hcnj.us/server/rest/services"
  },
- "montclair_svc": {
+ "s_hudson_zoning": {
+  "kind": "agol_search",
+  "q": "Hudson County zoning districts municipalities"
+ },
+ "s_weehawken_z": {
+  "kind": "agol_search",
+  "q": "Weehawken zoning map"
+ },
+ "s_bergen_z": {
+  "kind": "agol_search",
+  "q": "Bergen County zoning"
+ },
+ "s_fortlee": {
+  "kind": "agol_search",
+  "q": "Fort Lee zoning"
+ },
+ "s_westport2": {
+  "kind": "agol_search",
+  "q": "Westport CT zoning districts town"
+ },
+ "s_ctzoningatlas": {
+  "kind": "agol_search",
+  "q": "Connecticut zoning atlas"
+ },
+ "njtpa_bergen": {
   "kind": "layer",
-  "url": "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Montclair_Zoning/FeatureServer/0"
- },
- "nj_composite": {
-  "kind": "layer",
-  "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
-  "group": "MUN_NAME",
-  "where": "COUNTY in ('ESSEX','HUDSON','BERGEN','PASSAIC')"
- },
- "njtpa_jc": {
-  "kind": "layer",
-  "url": "https://gis.njtpa.org/server/rest/services/LandUse/NJTPA_Zoning/FeatureServer/7"
- },
- "njtpa_svc": {
-  "kind": "services",
-  "url": "https://gis.njtpa.org/server/rest/services/LandUse/NJTPA_Zoning/FeatureServer"
- },
- "s_jc": {
-  "kind": "agol_search",
-  "q": "Jersey City Zoning Districts"
- },
- "s_jc2": {
-  "kind": "agol_search",
-  "q": "ZoningDistricts_2024"
- },
- "s_newark": {
-  "kind": "agol_search",
-  "q": "Newark zoning districts"
- },
- "s_greenwich": {
-  "kind": "agol_search",
-  "q": "Greenwich zoning owner:GreenwichCT"
- },
- "s_westport": {
-  "kind": "agol_search",
-  "q": "Westport zoning districts Connecticut"
- },
- "s_fairfield": {
-  "kind": "agol_search",
-  "q": "Town of Fairfield CT zoning"
- },
- "s_newcanaan": {
-  "kind": "agol_search",
-  "q": "New Canaan zoning"
- },
- "s_weehawken": {
-  "kind": "agol_search",
-  "q": "Weehawken"
- },
- "s_edgewater": {
-  "kind": "agol_search",
-  "q": "Edgewater zoning"
- },
- "s_danbury": {
-  "kind": "agol_search",
-  "q": "Danbury zoning districts"
- },
- "s_clifton": {
-  "kind": "agol_search",
-  "q": "Clifton zoning"
+  "url": "https://gis.njtpa.org/server/rest/services/LandUse/NJTPA_Zoning/FeatureServer/0",
+  "group": "MUN"
  }
 }
