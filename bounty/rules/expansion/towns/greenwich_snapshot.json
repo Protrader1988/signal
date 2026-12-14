@@ -1,23 +1,41 @@
 {
  "town": "Town of Greenwich, CT",
- "zoning_layers": [],
+ "zoning_layers": [
+  {
+   "name": "town_parcel_zoning",
+   "url": "https://services2.arcgis.com/cYiUUgMhu4YB7W9G/arcgis/rest/services/Parcels_PZ/FeatureServer/0",
+   "code_field": "ZONING"
+  }
+ ],
  "parcels": {
-  "url": "https://services2.arcgis.com/cYiUUgMhu4YB7W9G/arcgis/rest/services/Parcels_PZ/FeatureServer/0",
-  "where": "1=1",
-  "basis": "Town of Greenwich Parcels_PZ (Planning & Zoning parcel layer with a per-parcel ZONING field; 19,357 parcels, last edited 2026-02-19)",
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "where": "Town_Name='Greenwhich'",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (the statewide layer spells the town 'Greenwhich')",
   "fields": {
-   "printkey": "TAX_ACCT",
+   "printkey": "CAMA_Link",
    "address": [
-    "ADDRESS"
+    "Location_1",
+    "Location"
    ],
-   "owner": "OWNER1",
-   "class": "PROPERTY_C",
-   "lot_sf": "SQFT_GIS"
+   "owner": "Owner",
+   "class": "State_Use_Description",
+   "lot_sf": "Shape__Area"
   },
   "extra": [
-   "ZONING",
-   "gis_zone",
-   "ACRES_GIS"
+   "Assessed_Total",
+   "Appraised_Land",
+   "Appraised_Building",
+   "Sale_Price",
+   "Sale_Date",
+   "State_Use",
+   "Zone",
+   "CAMA_Collection_Year",
+   "Valuation_Year",
+   "Land_Acres",
+   "Unit_Type",
+   "Parcel_Type",
+   "Parcel_ID",
+   "link_1"
   ]
  },
  "sales_socrata": {
@@ -25,5 +43,6 @@
   "where": "town='Greenwich' AND daterecorded>='2020-10-01'",
   "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b)",
   "date_field": "daterecorded"
- }
+ },
+ "save_parcel_geometry": true
 }
