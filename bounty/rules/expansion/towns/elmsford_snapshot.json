@@ -15,5 +15,28 @@
    "code_field": "MUN"
   }
  ],
- "compare": []
+ "compare": [],
+ "parcels": {
+  "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0",
+  "where": "MUNI_NAME='Elmsford'",
+  "basis": "NYS GIS Program Office Westchester County Parcels (NYS Tax Parcels program, county parcel geometry joined to the assessment roll; the county MunicipalTaxParcels server refused or timed out on this municipality)",
+  "fields": {
+   "printkey": "PRINT_KEY",
+   "sbl": "SBL",
+   "address": [
+    "PARCEL_ADDR"
+   ],
+   "owner": "PRIMARY_OWNER",
+   "class": "PROP_CLASS",
+   "acres": "CALC_ACRES",
+   "lot_sf": "Shape__Area"
+  },
+  "extra": [
+   "SWIS",
+   "MUNI_NAME",
+   "ROLL_YR",
+   "GFA",
+   "SQ_FT"
+  ]
+ }
 }

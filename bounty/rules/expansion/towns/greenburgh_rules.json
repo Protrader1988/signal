@@ -102,8 +102,8 @@
  ],
  "backbone": {
   "kind": "westchester_county",
-  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
-  "lot_basis": "GIS polygon area of the county parcel layer",
+  "basis": "NYS GIS Program Office Westchester County Parcels layer (NYS Tax Parcels program)",
+  "lot_basis": "CALC_ACRES x 43,560 from the NYS GPO parcel layer",
   "existing_apartments": "^411",
   "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
   "public": "^[6-9]"
