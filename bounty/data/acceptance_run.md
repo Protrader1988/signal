@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-14T19:36:08Z · finished 2026-12-14T19:36:48Z · code 65d95c71c
+Started 2026-12-14T23:53:27Z · finished 2026-12-14T23:54:37Z · code bff6dd05
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (13 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 19:36 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 23:54 UTC
 
 ```
 == brief_test.mjs
@@ -734,12 +734,13 @@ PASS  FH4 the not-found answer names exactly what was searched; town cards read 
 PASS  FH5 an expansion-town address (15 Olean St, Norwalk) loads the town shards on demand and opens its HELD lot page
 PASS  FH6 a town carried as a verified negative answers for every parcel: '92 Half Mile Road Darien' opens its parcel page with the town-wide answer, basis and verification (got #ans-1: '92 HALF MILE ROAD\n\nDarien · parcel 02-024-00\n\nAnswer\nTOWN-WIDE: zero as-of-right 6+ routes (verified negative)\nWhy\nevery')
 == offer_stage_test.py
-PASS  OS1 a brief with only a recorded sale prints CEILING-ONLY with both offer numbers (ceiling $3,000,000, great-deal $2,938,858) and no PENCILS-at-recorded-price verdict; the sale is a dated reference line
+PASS  OS1 a brief with only a recorded sale prints CEILING-ONLY with both offer numbers (ceiling $3,000,000, great-deal $3,000,000) and no PENCILS-at-recorded-price verdict; the sale is a dated reference line
 PASS  OS2 a brief with a live ask prices at the ask: STRONG at the live ask
 PASS  OS3 an off-market brief with no sale prints both numbers with no assumed price anywhere
-PASS  OS4 great-deal <= ceiling <= $125/BSF cap (the $125/BSF acquisition ceiling); recycle break-even at great-deal 225.00 >= $225, at ceiling 222.91 >= $200
+PASS  OS4 great-deal <= ceiling <= $125/BSF cap (the $125/BSF acquisition ceiling); recycle break-even at great-deal 272.88 >= $225, at ceiling 272.88 >= $200
 PASS  OS5 where no land price pencils, no ceiling is invented: the brief says so
-PASS  OS6 every offer row across the built towns obeys the doctrine (163 rows: 0 priced, 163 stopped on named open items; violations [])
+PASS  OS6 every offer row across the built towns obeys the doctrine (12084 rows: 0 priced, 12084 stopped on named open items; violations [])
+PASS  OS7 outside NYC there is no stacked case: one base case (market rents, full taxes); the perm loan is the lesser of 70% of base value and 1.20x DSCR on base NOI, both legs printed (1.20x DSCR binds)
 == legit_audit.py
 PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 2857, Peekskill 12, Port Chester 1)
 PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 35 names, 295 records (DOB filing (Bronx) 187; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 20 names, 90 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 11 records (Owner of record (MapPLUTO, Bronx) 5; DOB filing (Bronx) 3; Owner of record (NYS 2025 roll, Yonkers) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 276 records (DOB filing (Bronx) 256; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
@@ -752,7 +753,7 @@ PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 103 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2566 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 691 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 697 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
 PASS  LN no-blanks gate: every field of all 16115 lots is populated from its source, or is a named open item with its route (2684 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
@@ -760,4 +761,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 697 PASS / 0 FAIL (counted from the lines above; code 65d95c71c, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 698 PASS / 0 FAIL (counted from the lines above; code bff6dd05, clean committed tree for engine, envelope and rules at run start)
