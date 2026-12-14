@@ -1,0 +1,76 @@
+{
+ "town": "Township of Montclair, NJ",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 11044,
+ "parcels_without_district": 11,
+ "parcels_by_district": {
+  "R-O (150)": 247,
+  "R-Oa (100)": 174,
+  "R-O (100)": 377,
+  "R-1 (70)": 1403,
+  "P": 110,
+  "R-1 (100)": 199,
+  "R-1 (75)": 826,
+  "R-1 (80)": 650,
+  "R-1 (60)": 2567,
+  "R-2 (70)": 90,
+  "R-2 (60)": 1967,
+  "R-1 (65)": 288,
+  "R-Oa (75)": 1,
+  "R-A": 174,
+  "C-1": 191,
+  "R-2 (75)": 64,
+  "OR-3": 102,
+  "R-3": 284,
+  "N-C": 375,
+  "R-4": 614,
+  "OR-4": 95,
+  "R-2 (65)": 34,
+  "R-2 (80)": 12,
+  "R-1 (90)": 15,
+  "C-3": 92,
+  "R-2": 4,
+  "C-2": 78
+ },
+ "excluded_district_parcels": 9028,
+ "multifamily_district_parcels": 1753,
+ "held_district_parcels": {
+  "R-A": {
+   "parcels": 174,
+   "why": "code on the township layer that is not a district of Chapter 347 as verified (13 districts): HELD for Muse"
+  },
+  "C-2": {
+   "parcels": 78,
+   "why": "NARROW: residential under R-4 standards only where a residential use adjoins on at least one side, not counting the rear (\u00a7347-84E); adjacency not tested here; mixed-use density absent from the code (O-3)"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 80,
+ "set_aside": {
+  "condominium units / common elements": 625,
+  "existing apartment buildings (class-411 equivalent)": 27,
+  "public / institutional / exempt": 35,
+  "under 6 units as-of-right": 42,
+  "below the minimum lot area for every 6+ form": 944
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 80
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 1370,
+ "sources": {
+  "parcels": {
+   "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+   "where": "MUN_NAME='MONTCLAIR TWP'",
+   "parcels": 11044,
+   "last_edit": "2026-11-05",
+   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+  },
+  "district_layer": "https://services2.arcgis.com/15hiAMxslu19RRBo/arcgis/rest/services/Montclair_Zoning/FeatureServer/0",
+  "district_layer_last_edit": "2026-06-04",
+  "sales": null
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "town": "Montclair",
+ "state": "NJ",
+ "name": "Township of Montclair, NJ",
+ "verified": "Muse verification 2026-12-12 (montclair-verification-2026-12-12.md): READY on 7 firm districts; Chapter 347 verified through Ord. O-26-12 (May 5, 2026).",
+ "district_field": "twp_zoning",
+ "district_basis": "Township of Montclair Montclair_Zoning feature service (field ZONE, last edited 2026-06-04), spatial join at each parcel's representative point; the O-26-12 C-3 / R-2 rezoning (Blocks 3102 / 3110 / 3111) is checked against the ordinance, not the depiction (O-5)",
+ "unit_divisor": 795,
+ "districts": {
+  "R-3": {
+   "cite": "\u00a7347-53C (18 units/acre), \u00a7347-56B, \u00a7347-57B",
+   "sfdu": 2420.0,
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 12000,
+   "cap_units": 24,
+   "note": "2.5 stories counted as 2 floors; building coverage 20%; 24 families per building max (one building priced; multiple buildings not assumed)"
+  },
+  "OR-3": {
+   "cite": "\u00a7347-59A (uses of R-3) via \u00a7347-53C",
+   "sfdu": 2420.0,
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 12000,
+   "cap_units": 24,
+   "note": "2.5 stories counted as 2 floors; building coverage 20%; 24 families per building max (one building priced; multiple buildings not assumed)"
+  },
+  "R-4": {
+   "cite": "\u00a7347-70F (28 units/acre), \u00a7347-69, \u00a7347-70",
+   "tiers": [
+    {
+     "max_lot": 15000,
+     "label": "lot under 15,000 SF: multifamily up to 2.5 stories per R-3 (\u00a7347-69B)",
+     "stories": 2
+    },
+    {
+     "label": "lot 15,000 SF and over: three-story multifamily (\u00a7347-69C)",
+     "stories": 3
+    }
+   ],
+   "sfdu": 1555.7,
+   "cov": 0.3,
+   "minlot": 12000,
+   "note": "building coverage 30%; 42 ft / 3 stories"
+  },
+  "OR-4": {
+   "cite": "\u00a7347-72A (uses of R-4) via \u00a7347-70F",
+   "tiers": [
+    {
+     "max_lot": 15000,
+     "label": "lot under 15,000 SF: multifamily up to 2.5 stories per R-3 (\u00a7347-69B)",
+     "stories": 2
+    },
+    {
+     "label": "lot 15,000 SF and over: three-story multifamily (\u00a7347-69C)",
+     "stories": 3
+    }
+   ],
+   "sfdu": 1555.7,
+   "cov": 0.3,
+   "minlot": 12000,
+   "note": "building coverage 30%; 42 ft / 3 stories"
+  },
+  "C-1": {
+   "cite": "\u00a7347-80, \u00a7347-83",
+   "forms": [
+    {
+     "name": "Residential-only building (55 units/acre, min lot 20,000 SF)",
+     "cite": "\u00a7347-83A, B(5)",
+     "cov": 1.0,
+     "stories": 6,
+     "nonres": 0,
+     "sfdu": 792.0,
+     "minlot": 20000
+    },
+    {
+     "name": "Mixed-use building (55/acre x residential share; ground floor nonresidential)",
+     "cite": "\u00a7347-80A(7), \u00a7347-83B(5)",
+     "cov": 1.0,
+     "stories": 6,
+     "nonres": 1,
+     "sfdu": 950.4,
+     "minlot": 10000
+    }
+   ],
+   "note": "density governs (no residential FAR, no coverage figure in the verified ledger); 67 ft / 6 stories with a 10 ft stepback above the third floor; in the center area apartments are not permitted on the first floor"
+  },
+  "C-3": {
+   "cite": "\u00a7347-100.1, \u00a7347-100.5 (as amended by O-26-12)",
+   "forms": [
+    {
+     "name": "Apartments above the first floor (40 units/acre)",
+     "cite": "\u00a7347-100.1C(1), \u00a7347-100.5",
+     "cov": 1.0,
+     "stories": 3,
+     "nonres": 1,
+     "sfdu": 1089.0,
+     "minlot": 10000
+    }
+   ],
+   "note": "37 ft / 3 stories; residential min lot 20,000 SF, mixed-use 10,000 SF"
+  },
+  "N-C": {
+   "cite": "\u00a7347-90A(1) (28 units/acre), \u00a7\u00a7347-93 to 347-95",
+   "forms": [
+    {
+     "name": "Mixed-use building (ground floor nonresidential)",
+     "cite": "\u00a7347-90A",
+     "cov": 0.8,
+     "cov_kind": "impervious",
+     "stories": 3,
+     "nonres": 1,
+     "sfdu": 1555.7,
+     "minlot": 6000
+    }
+   ],
+   "note": "FIRM on the Conflict C-4 reasoning (\u00a7347-90A carries no conditional tag); 36 ft / 3 stories; impervious 80%"
+  }
+ },
+ "excluded": {
+  "R-O (100)": "R-O one-family (\u00a7347-29)",
+  "R-O (150)": "R-O one-family (\u00a7347-29)",
+  "R-Oa (100)": "R-Oa one-family (\u00a7347-35)",
+  "R-Oa (75)": "R-Oa one-family (\u00a7347-35)",
+  "P": "Public district (\u00a7\u00a7347-97, 347-99)",
+  "R-1 (60)": "R-1 one-family (\u00a7347-41)",
+  "R-2 (60)": "R-2 two-family, 2 units per building (\u00a7347-47)",
+  "R-1 (65)": "R-1 one-family (\u00a7347-41)",
+  "R-2 (65)": "R-2 two-family, 2 units per building (\u00a7347-47)",
+  "R-1 (70)": "R-1 one-family (\u00a7347-41)",
+  "R-2 (70)": "R-2 two-family, 2 units per building (\u00a7347-47)",
+  "R-1 (75)": "R-1 one-family (\u00a7347-41)",
+  "R-2 (75)": "R-2 two-family, 2 units per building (\u00a7347-47)",
+  "R-1 (80)": "R-1 one-family (\u00a7347-41)",
+  "R-2 (80)": "R-2 two-family, 2 units per building (\u00a7347-47)",
+  "R-1 (90)": "R-1 one-family (\u00a7347-41)",
+  "R-2 (90)": "R-2 two-family, 2 units per building (\u00a7347-47)",
+  "R-1 (100)": "R-1 one-family (\u00a7347-41)",
+  "R-2 (100)": "R-2 two-family, 2 units per building (\u00a7347-47)",
+  "R-2": "R-2 two-family (\u00a7347-47)"
+ },
+ "held_districts": {
+  "C-2": "NARROW: residential under R-4 standards only where a residential use adjoins on at least one side, not counting the rear (\u00a7347-84E); adjacency not tested here; mixed-use density absent from the code (O-3)",
+  "R-A": "code on the township layer that is not a district of Chapter 347 as verified (13 districts): HELD for Muse"
+ },
+ "flags_all": [
+  "Currency: Chapter 347 verified through Ord. O-26-12 (May 5, 2026); Muse verification Dec 12, 2026",
+  "Historic district and landmark overlays (Arts. XXIV, XXV) add design review only; not joined per parcel",
+  "Redevelopment-plan areas price under their plans; Art. XXVI does not apply there (\u00a7347-153B)"
+ ],
+ "parking": "RSIS (N.J.A.C. 5:21) via \u00a7347-101 for multifamily, with at least 1/3 of the spaces in a garage or the principal building (conversions excepted); senior housing 1/2 space per unit; no parking fee-in-lieu in Chapter 347",
+ "parking_source": "Montclair Chapter 347 \u00a7347-101 and RSIS Table 4.3",
+ "town_lines": [
+  "Inclusionary Art. XXVI: 5+ units set aside 20% affordable (25% only on a use-variance approval); 15% of the affordable units as permanent supportive housing; controls 40 years rental / 30 years for-sale; cash-in-lieu ($250,000 as of 2025, RS Means-adjusted) only for fractional units; a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "nj_modiv",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ",
+  "lot_basis": "MOD-IV calculated acreage x 43,560 (the layer's own Web Mercator area is not in square feet)",
+  "lot_acres_field": "CALC_ACRE",
+  "owner_missing": "REDACTED on the NJOGIS composite (owner names are withheld statewide under Daniel's Law); route: the municipal tax assessor's record for this block and lot",
+  "existing_apartments": "^4C$",
+  "condo": "^$NEVER",
+  "condo_field": "PCLQCODE",
+  "condo_field_re": "^C",
+  "dwellings_field": "DWELL",
+  "dwellings_min": 4,
+  "public": "^(15[A-F]|5A|5B)$"
+ },
+ "sales": {
+  "kind": "nj_modiv_ref",
+  "since": "2023-01-01",
+  "basis": "MOD-IV latest deed (reference only; no arm's-length flag on the composite)"
+ }
+}
