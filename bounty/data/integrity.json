@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-14T02:40:55Z",
+ "generated_utc": "2026-12-14T14:35:31Z",
  "verdict": "CONFLICTS",
- "count": 63,
+ "count": 72,
  "acris_good_through": "2026-10-31",
  "by_check": {
-  "schema": 45,
-  "duplicate": 2,
+  "schema": 53,
+  "duplicate": 3,
   "status": 1,
   "sale-price": 9,
   "church": 3,
@@ -416,6 +416,87 @@
    "address": "1454 Needham Avenue",
    "detail": "line 234 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 235,
+   "bbl": "",
+   "address": "1240 Edward L Grant Highway",
+   "detail": "line 235 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 236,
+   "bbl": "",
+   "address": "880 River Avenue",
+   "detail": "line 236 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 237,
+   "bbl": "",
+   "address": "5673 Broadway",
+   "detail": "line 237 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 238,
+   "bbl": "",
+   "address": "12 East 167 Street",
+   "detail": "line 238 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 239,
+   "bbl": "",
+   "address": "59 East 167 Street",
+   "detail": "line 239 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 240,
+   "bbl": "",
+   "address": "1388 Jesup Avenue",
+   "detail": "line 240 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 241,
+   "bbl": "",
+   "address": "2262 Sedgwick Avenue",
+   "detail": "line 241 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 242,
+   "bbl": "",
+   "address": "3860 Cannon Place",
+   "detail": "line 242 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "duplicate",
+   "file": "offmarket.csv",
+   "row": 235,
+   "bbl": "2028710002",
+   "address": "1240 Edward L Grant Highway",
+   "detail": "BBL 2028710002 appears on lines 203 and 235",
+   "fix": "merge the rows or mark one superseded"
   },
   {
    "check": "duplicate",
