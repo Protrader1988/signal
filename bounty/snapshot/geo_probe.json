@@ -1,120 +1,156 @@
 {
- "ct_cama": {
-  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
-  "name": "Connecticut_CAMA_and_Parcel_Layer",
-  "fields": [
-   "OBJECTID",
-   "Source_Date",
-   "Source_Type",
-   "Source_Name",
-   "Editor",
-   "Editor_Comment",
-   "Edit_Date",
-   "Edit_Method",
-   "Edit_Type",
-   "Location",
-   "Link",
-   "Parcel_Type",
-   "Town_Name",
-   "Unit_Type",
-   "Parcel_ID",
-   "ZIP_CODE",
-   "FIPS",
-   "CAMA_Link",
-   "COG",
-   "Parcel_Collection_Year",
-   "OBJECTID_1",
-   "Location_1",
-   "Property_Zip",
-   "link_1",
-   "Property_City",
-   "Owner",
-   "Co_Owner",
-   "Mailing_Address",
-   "Mailing_City",
-   "Mailing_State",
-   "Mailing_Zip",
-   "Assessed_Total",
-   "Assessed_Land",
-   "Assessed_Building",
-   "Pre_Yr_Assessed_Total",
-   "Appraised_Land",
-   "Appraised_Building",
-   "Appraised_Outbuilding",
-   "Valuation_Year",
-   "Land_Acres",
-   "Zone",
-   "State_Use",
-   "State_Use_Description",
-   "Model",
-   "Condition",
-   "Living_Area",
-   "Effective_Area",
-   "Total_Rooms",
-   "Number_of_Bedroom",
-   "Number_of_Baths",
-   "Number_of_Half_Baths",
-   "Sale_Price",
-   "Sale_Date",
-   "Prior_Sale_Date",
-   "Prior_Book_Page",
-   "Prior_Sale_Price",
-   "Occupancy",
-   "AYB",
-   "EYB",
-   "CAMA_Collection_Year",
-   "Shape__Area",
-   "Shape__Length"
-  ],
-  "last_edit_ms": 1794492927529,
-  "count": 1320686,
-  "geometry": "esriGeometryPolygon"
+ "jc_app": {
+  "webmap": "25982325e6324ddfab2a8ced454c137d",
+  "layers": [
+   [
+    "Parcels",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Parcels/FeatureServer/0"
+   ],
+   [
+    "Redevelopment Plans",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Zoning_Districts/FeatureServer/0"
+   ],
+   [
+    "Redevelopment Districts",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Redevelopment_Districts/FeatureServer/0"
+   ],
+   [
+    "Zoning_Districts",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Zoning_Districts/FeatureServer/0"
+   ],
+   [
+    "Marion Office Works Subdistricts",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/5"
+   ],
+   [
+    "Palisade Preservation Overlay",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/4"
+   ],
+   [
+    "RiverView Arts District Overlay",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/3"
+   ],
+   [
+    "Restaurant Overlay Zone",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/2"
+   ],
+   [
+    "Historic Districts",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/1"
+   ],
+   [
+    "Scatter Site Redevelopment",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Interactive_Zoning_Map_WFL1/FeatureServer/0"
+   ],
+   [
+    "Wards",
+    "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Wards/FeatureServer/0"
+   ]
+  ]
  },
- "stamford_zoning3": {
-  "url": "https://stamfordgis.org/public/rest/services/AGOL_Zoning/MapServer/3",
-  "error": {
-   "code": 500,
-   "message": "json",
-   "details": []
-  }
- },
- "stamford_root": {
-  "services": [
+ "clifton_base": {
+  "services": [],
+  "folders": null,
+  "layers": [
    [
-    "FandODrainage",
-    "FeatureServer"
+    1,
+    "Streets"
    ],
    [
-    "FandODrainage",
-    "MapServer"
+    2,
+    "Hydro Lines"
    ],
    [
-    "StamfordCT22_Ops_WPCA_S123",
-    "MapServer"
+    3,
+    "Hydro Polys"
    ],
    [
-    "StamfordCT22_Ops_WPCA",
-    "MapServer"
-   ],
-   [
-    "TaxParcels",
-    "MapServer"
+    4,
+    "Parcels"
    ]
   ],
-  "folders": [
-   "MS4_Drainage",
-   "Utilities"
-  ],
-  "layers": [],
   "error": null
  },
- "s_stamford_z": [
+ "edgewater_gdb": {
+  "services": [],
+  "folders": null,
+  "layers": [
+   [
+    19,
+    "Sanitary Manholes"
+   ],
+   [
+    17,
+    "Storm Manhole Covers"
+   ],
+   [
+    15,
+    "Storm_Inlets"
+   ],
+   [
+    26,
+    "Sanitation_ServiceLine"
+   ],
+   [
+    18,
+    "Sanitary Pipe"
+   ],
+   [
+    14,
+    "storm_sewers_1"
+   ],
+   [
+    10,
+    "Edgewater_Border"
+   ],
+   [
+    16,
+    "Floodplain"
+   ],
+   [
+    11,
+    "Zoning_2022"
+   ],
+   [
+    24,
+    "Edgewater Parcels"
+   ]
+  ],
+  "error": null
+ },
+ "s_fortlee_z": [],
+ "s_weehawken_z2": [],
+ "s_bergen_z2": [
   [
-   "Stamford_ CT Attractions_WFL1",
+   "Meadowlands District Boundary",
    "Feature Service",
-   "ner19011_connecticut",
-   "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Stamford__CT_Attractions_WFL1/FeatureServer",
-   1742252081000
+   "NJOGIS",
+   "https://maps.nj.gov/arcgis/rest/services/Framework/Government_Boundaries/MapServer/7",
+   1552337355000
   ]
- ]
+ ],
+ "s_edgewater_nj": [
+  [
+   "MOD4Parcels",
+   "Feature Service",
+   "jstarkus_burlconj",
+   "https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/MOD4Parcels/FeatureServer",
+   1764613096000
+  ],
+  [
+   "RCG_RCBC_20ftBuf_Parcels",
+   "Feature Service",
+   "jstarkus_burlconj",
+   "https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/RCG_RCBC_20ftBuf_Parcels/FeatureServer",
+   1773247851000
+  ],
+  [
+   "Burlington County NJ Parcels",
+   "Feature Service",
+   "wharcgisdeveloper",
+   "https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/burlington_county_nj_parcels/FeatureServer",
+   1649860367000
+  ]
+ ],
+ "s_clifton_z": []
 }
