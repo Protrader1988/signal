@@ -1,0 +1,116 @@
+{
+ "town": "Village and Town of Ossining, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 7632,
+ "parcels_without_district": 2,
+ "parcels_by_district": {
+  "OSV:S-125": 167,
+  "OSV:S-50": 884,
+  "OSV:S-100": 312,
+  "OSV:S-75": 1176,
+  "OSV:NC-2": 95,
+  "OST:R-7.5": 69,
+  "OSV:T": 1241,
+  "OSV:MF-1": 19,
+  "OSV:NC-1": 48,
+  "OSV:PRD": 978,
+  "OSV:O-R": 7,
+  "OSV:CDD": 26,
+  "OSV:GB": 46,
+  "OSV:RDD": 24,
+  "OSV:PW-a": 7,
+  "OSV:MF-2": 18,
+  "OSV:PW-b": 45,
+  "OSV:VC": 234,
+  "OSV:SP-n": 33,
+  "OSV:PW-c": 30,
+  "OSV:IR": 9,
+  "OSV:P-O": 60,
+  "OSV:PC": 4,
+  "OSV:SP-s": 1,
+  "OST:GB": 86,
+  "OST:R-30": 300,
+  "OST:R-20": 371,
+  "OST:R-40": 65,
+  "OST:R-15": 427,
+  "OST:MF": 611,
+  "OST:O-RM": 7,
+  "OST:R-20A": 59,
+  "OST:R-10": 31,
+  "OST:BE": 13,
+  "OST:N-C": 9,
+  "OST:R-5": 87,
+  "OST:R-80": 22,
+  "OST:GB-1": 9
+ },
+ "excluded_district_parcels": 6293,
+ "multifamily_district_parcels": 743,
+ "held_district_parcels": {
+  "OSV:NC-2": {
+   "parcels": 95,
+   "why": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced"
+  },
+  "OSV:NC-1": {
+   "parcels": 48,
+   "why": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced"
+  },
+  "OSV:CDD": {
+   "parcels": 26,
+   "why": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced"
+  },
+  "OSV:PW-a": {
+   "parcels": 7,
+   "why": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced"
+  },
+  "OSV:PW-b": {
+   "parcels": 45,
+   "why": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced"
+  },
+  "OSV:VC": {
+   "parcels": 234,
+   "why": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced"
+  },
+  "OSV:SP-n": {
+   "parcels": 33,
+   "why": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced"
+  },
+  "OSV:PW-c": {
+   "parcels": 30,
+   "why": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced"
+  },
+  "OSV:IR": {
+   "parcels": 9,
+   "why": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced"
+  },
+  "OSV:P-O": {
+   "parcels": 60,
+   "why": "conditional residential (\u00a7270-17C); not priced"
+  },
+  "OST:O-RM": {
+   "parcels": 7,
+   "why": "county label 'O-RM' is not one of the 16 districts in \u00a7200-4 (O-RB / O-RE are); resolve against the adopted map"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 22,
+ "set_aside": {
+  "existing apartment buildings (class-411 equivalent)": 23,
+  "public / institutional / exempt": 2,
+  "below the minimum lot area for every 6+ form": 673,
+  "under 6 units as-of-right": 23
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 22
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Ossining rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 442,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}

@@ -47,11 +47,54 @@
    "stories": 2,
    "minlot": 20000,
    "note": "MF density imported: 5,500 SF per 1BR unit (upper bound); the Planning Board may modify width, depth, yards, open space and coverage at site plan (discretionary, not priced)"
+  },
+  "OST:N-C": {
+   "cite": "Town Ch. 200 \u00a7200-17A(11), \u00a7200-23",
+   "sfdu": 5000,
+   "cov": 0.3,
+   "stories": 2,
+   "minlot": 15000,
+   "bsf_cap": 12000,
+   "note": "5,000 SF of lot per unit (6 units need 30,000 SF); 12,000 SF aggregate floor-area cap per lot; site plan approval (\u00a7200-50, procedural) (county label 'N-C' = Town NC)"
   }
  },
- "excluded": {},
+ "excluded": {
+  "OSV:S-125": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:S-100": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:S-75": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:S-50": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:T": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:PRD": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:GB": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:O-R": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:RDD": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:SP-s": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OSV:PC": "multifamily not permitted (Table A-1 / A-2 'np'; verified exclusion)",
+  "OST:R-40": "one-family district (verified exclusion)",
+  "OST:R-30": "one-family district (verified exclusion)",
+  "OST:R-20": "one-family district (verified exclusion)",
+  "OST:R-20A": "one-family district (verified exclusion)",
+  "OST:R-15": "one-family district (verified exclusion)",
+  "OST:R-10": "one-family district (verified exclusion)",
+  "OST:R-7.5": "one-family district (verified exclusion)",
+  "OST:R-5": "one-family district (verified exclusion)",
+  "OST:R-80": "one-family district (verified exclusion)",
+  "OST:GB-1": "warehouse / utility / Town uses only (\u00a7200-18.1)",
+  "OST:BE": "residences prohibited (\u00a7200-19.1F(1))"
+ },
  "held_districts": {
-  "OST:MF-I": "multiple dwellings permitted as in MF, but no MF-I bulk table exists in the published code (G-1): use-only, never priced"
+  "OST:MF-I": "multiple dwellings permitted as in MF, but no MF-I bulk table exists in the published code (G-1): use-only, never priced",
+  "OSV:NC-1": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
+  "OSV:NC-2": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
+  "OSV:VC": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
+  "OSV:SP-n": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
+  "OSV:CDD": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
+  "OSV:IR": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
+  "OSV:PW-a": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
+  "OSV:PW-b": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
+  "OSV:PW-c": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
+  "OSV:P-O": "conditional residential (\u00a7270-17C); not priced",
+  "OST:O-RM": "county label 'O-RM' is not one of the 16 districts in \u00a7200-4 (O-RB / O-RE are); resolve against the adopted map"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map chain before any decision",

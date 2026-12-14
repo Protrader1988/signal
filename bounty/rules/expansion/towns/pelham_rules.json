@@ -7,7 +7,7 @@
  "district_basis": "Westchester County Zoning_ecode compilation (MUN 'PEL'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
  "unit_divisor": 795,
  "districts": {
-  "M": {
+  "Res M": {
    "cite": "\u00a798-45A(2); \u00a798-52; Article IX",
    "sfdu": 1600,
    "cov": 0.3,
@@ -15,7 +15,7 @@
    "minlot": 10000,
    "note": "1,600 SF of lot per unit; multifamily minimum lot 10,000 SF, width 100 ft; coverage 30%; 40 ft or 3 stories; 250 SF usable open space per unit"
   },
-  "M-1": {
+  "Res M-1": {
    "cite": "\u00a798-57A(2); \u00a798-59; \u00a798-58; \u00a798-61",
    "sfdu": 480,
    "cov": 0.37,
@@ -23,14 +23,14 @@
    "minlot": 10000,
    "note": "1 unit per 480 SF of site; coverage 37% at the lowest residential floor; 65 ft or 6 stories, and no point higher than twice its distance to the nearest Residence B-1 boundary (not measured); 100 ft or 1.5x height setback from Wolfs Lane / Sparks Ave (not applied)"
   },
-  "Business-1": {
+  "Bus-1": {
    "cite": "\u00a798-72A(1) (imports Residence M uses); \u00a798-79; \u00a798-74",
    "density_only": true,
    "sfdu": 1600,
    "minlot": 5000,
    "note": "1,600 SF of lot per unit; height 40 ft with no story count printed, so no floor-area check; coverage 70% for residential stories"
   },
-  "Business-2": {
+  "Bus-2": {
    "cite": "\u00a798-81A(1); \u00a798-88; \u00a798-83; \u00a798-86",
    "sfdu": 625,
    "cov": 0.7,
@@ -40,14 +40,14 @@
   }
  },
  "excluded": {
-  "A-1": "no multifamily as-of-right (verified exclusion)",
-  "A-2": "no multifamily as-of-right (verified exclusion)",
-  "A-3": "no multifamily as-of-right (verified exclusion)",
-  "B-1": "no multifamily as-of-right (verified exclusion)",
-  "B-2": "no multifamily as-of-right (verified exclusion)",
-  "Business-3": "no multifamily as-of-right (verified exclusion)",
-  "O-1": "no multifamily as-of-right (verified exclusion)",
-  "O-2": "no multifamily as-of-right (verified exclusion)"
+  "Res A-1": "no multifamily as-of-right (verified exclusion)",
+  "Res A-2": "no multifamily as-of-right (verified exclusion)",
+  "Res A-3": "no multifamily as-of-right (verified exclusion)",
+  "Res B-1": "no multifamily as-of-right (verified exclusion)",
+  "Res B-2": "no multifamily as-of-right (verified exclusion)",
+  "Bus-3": "no multifamily as-of-right (verified exclusion)",
+  "Off-1": "no multifamily as-of-right (verified exclusion)",
+  "Off-2": "no multifamily as-of-right (verified exclusion)"
  },
  "held_districts": {},
  "flags_all": [

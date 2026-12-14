@@ -1,0 +1,69 @@
+{
+ "town": "City of Rye, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 4972,
+ "parcels_without_district": 12,
+ "parcels_by_district": {
+  "MC": 6,
+  "R-1": 450,
+  "WR": 5,
+  "R-3": 597,
+  "R-4": 515,
+  "R-2": 654,
+  "B-1": 164,
+  "C": 9,
+  "RA-4": 37,
+  "R-5": 1502,
+  "B-7": 5,
+  "RA-5": 2,
+  "B-4": 110,
+  "RA-1": 62,
+  "B-6": 13,
+  "RA-2": 34,
+  "RA-3": 287,
+  "RS": 14,
+  "R-6": 118,
+  "RT": 183,
+  "B-3": 77,
+  "B-5": 6,
+  "B-2": 87,
+  "RFWP": 23
+ },
+ "excluded_district_parcels": 4264,
+ "multifamily_district_parcels": 507,
+ "held_district_parcels": {
+  "B-1": {
+   "parcels": 164,
+   "why": "second-floor dwellings only; borderline as characterized"
+  },
+  "RA-5": {
+   "parcels": 2,
+   "why": "senior / handicapped apartments by private nonprofit sponsors with public financial assistance only; not a general market route"
+  },
+  "RFWP": {
+   "parcels": 23,
+   "why": "floating zone by Council rezoning; not as-of-right"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 21,
+ "set_aside": {
+  "existing apartment buildings (class-411 equivalent)": 55,
+  "public / institutional / exempt": 6,
+  "under 6 units as-of-right": 425
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 21
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Rye rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 240,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}
