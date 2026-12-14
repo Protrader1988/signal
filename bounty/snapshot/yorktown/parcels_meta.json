@@ -1,0 +1,123 @@
+{
+ "town": "Town of Yorktown, NY",
+ "fetched_utc": "2026-12-14T17:39:42.402547+00:00",
+ "layers": {
+  "county_zoning_ecode": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 155,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "C-1",
+    "C-2",
+    "C-2R",
+    "C-3",
+    "C-4",
+    "CC",
+    "CR",
+    "CRC",
+    "I-1",
+    "I-2",
+    "IN",
+    "O",
+    "OB",
+    "R-2",
+    "R-3",
+    "R1-10",
+    "R1-160",
+    "R1-20",
+    "R1-200",
+    "R1-40",
+    "R1-80",
+    "RSP-1",
+    "RSP-2",
+    "RSP-3",
+    "T"
+   ]
+  },
+  "county_zoning_mun": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 155,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "YTN"
+   ]
+  }
+ },
+ "layer_fields": {
+  "county_zoning_ecode": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ],
+  "county_zoning_mun": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ]
+ },
+ "county_parcels": {
+  "url": "https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/493",
+  "name": "Yorktown Parcels",
+  "parcels": 14384,
+  "last_edit": null
+ },
+ "parcels": 14384,
+ "addresses_indexed": 12370,
+ "layers_agree_counts": {
+  "": 14384
+ }
+}
