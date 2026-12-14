@@ -1,0 +1,56 @@
+{
+ "town": "Town of Eastchester (unincorporated), NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 5494,
+ "parcels_without_district": 12,
+ "parcels_by_district": {
+  "R5": 2184,
+  "GB": 40,
+  "RB": 361,
+  "R6": 1157,
+  "M350": 60,
+  "R-10": 327,
+  "PARK": 13,
+  "R3": 197,
+  "ORB": 9,
+  "M700": 13,
+  "UNZONED": 1,
+  "M1500": 42,
+  "R7.5": 605,
+  "M1": 132,
+  "RTD": 49,
+  "DSC": 6,
+  "R-15": 146,
+  "R1.5": 89,
+  "R-20": 51
+ },
+ "excluded_district_parcels": 5177,
+ "multifamily_district_parcels": 173,
+ "held_district_parcels": {
+  "M1": {
+   "parcels": 132,
+   "why": "county label 'M1' does not match a verified district name (the code's M districts are M 2000 / M 1500 / M 1000 / M 700 / M 350); likely M 1000, held until the label is confirmed against the adopted map"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 23,
+ "set_aside": {
+  "existing apartment buildings (class-411 equivalent)": 117,
+  "public / institutional / exempt": 3,
+  "under 6 units as-of-right": 30
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 23
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Eastchester rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 773,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}
