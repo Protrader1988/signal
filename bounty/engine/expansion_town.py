@@ -36,13 +36,15 @@ def envelope(R, lot):
             if f.get("stories_rule"):   # e.g. Newark high-rise: 10 stories + 1 per additional 1,000 SF of lot area over 10,000 SF, max 20
                 r_ = f["stories_rule"]; st = min(r_["max"], r_["base"] + max(0, math.floor((lot - r_["over"]) / r_["per_sf"])))
             res = st - f.get("nonres", 0)
-            bsf = f["cov"] * lot * res; u = math.floor(bsf / div)
+            bsf = f["cov"] * lot * res
+            if f.get("far") is not None and f["far"] * lot < bsf: bsf = f["far"] * lot
+            u = math.floor(bsf / div)
             if f.get("sfdu"):
                 u2 = math.floor(lot / f["sfdu"])
                 if u2 < u: u, bsf = u2, u2 * div
             if f.get("cap_units") and u > f["cap_units"]: u = f["cap_units"]; bsf = u * div
             txt = (f"{f['name']} ({f['cite']}): {f['cov']:.0%} coverage x {res} residential floor{'s' if res != 1 else ''}"
-                   + (f" above a ground story of other use" if f.get("nonres") else "") + (f", {f['sfdu']:,} SF of lot per unit" if f.get("sfdu") else "")
+                   + (f" above a ground story of other use" if f.get("nonres") else "") + (f", capped at FAR {f['far']}" if f.get("far") is not None else "") + (f", {f['sfdu']:,} SF of lot per unit" if f.get("sfdu") else "")
                    + (f", cap {f['cap_units']} units" if f.get("cap_units") else ", no unit cap") + f" = {u} units")
             notes.append(txt)
             if best is None or u > best[0]: best = (u, bsf, txt)
@@ -150,6 +152,7 @@ def orpts_sales(slug, R, par):
     if os.path.exists(p):
         for r in csv.DictReader(open(p), delimiter="|"):
             if (r.get("nbr_of_parcels") or "1").strip() not in ("1", "") or (r.get("condo_flag") or "0").strip() not in ("0", "", "N"): continue
+            if r.get("swis") not in R["sales"].get("swis", []): continue   # print keys repeat across municipalities: the town's own SWIS codes only
             for k in (r.get("vlg_print_key") or "").strip(), (r.get("print_key") or "").strip():
                 if k in keys:
                     try: pr = float(r["sale_price"])
@@ -254,14 +257,15 @@ def run(slug):
     for f in os.listdir(out_dir): os.remove(os.path.join(out_dir, f))
     finder, setaside, seen = [], Counter(), set()
     for e in sorted(env, key=lambda x: -x["lot_sf"]):
-        pk = e["printkey"]
+        pk = (e["printkey"] or "").strip()
+        if not pk: setaside["no parcel key on the parcel layer"] += 1; continue
         if pk in seen: continue
         seen.add(pk)
         if e["units"] == "" or e["units"] < 6:
             why = ("under 6 units as-of-right" if e["units"] != "" else "below the minimum lot area for every 6+ form" if "minimum lot" in e["envelope_basis"]
                    else "no 6+ route on this lot (district rule)" if re.search(r"no 6\+ route|capped at 4 units", e["envelope_basis"]) else R["districts"].get(e["district"], {}).get("missing_label", "units MISSING (named in the envelope basis)"))
             setaside[why] += 1; continue
-        p = snap[pk]; cls = (p.get("class") or "").strip(); owner = (p.get("owner") or "").strip()
+        p = snap[e["printkey"]]; cls = (p.get("class") or "").strip(); owner = (p.get("owner") or "").strip()
         dw = B.get("dwellings_field")
         try: ndw = int(float(p.get(dw) or 0)) if dw else 0
         except ValueError: ndw = 0

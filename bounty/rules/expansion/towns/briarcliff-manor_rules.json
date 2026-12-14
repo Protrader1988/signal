@@ -1,0 +1,66 @@
+{
+ "town": "Briarcliff Manor",
+ "state": "NY",
+ "name": "Village of Briarcliff Manor, NY",
+ "verified": "Muse verification 2026-12-12 (briarcliff-manor-verification-2026-12-12.md): READY on R30M (Table 2 envelope + \u00a7220-10 10% AFFH); B1A use firm, envelope unresolved; RT4B provisional.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'BRM'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "R30M": {
+   "cite": "\u00a7220-3A; Table 2 multifamily row",
+   "sfdu": 5000,
+   "cov": 0.15,
+   "stories": 2,
+   "note": "5,000 SF per unit; building coverage 15%; 2.5 stories / 35 ft counted as 2; minimum livable floor area 750 SF per unit; no FAR"
+  }
+ },
+ "excluded": {
+  "R80A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R60A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R40A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R40B": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R30A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R20A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R20B": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R12B": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R10B": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "CT1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "CT2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "CT3": "no 6+ multifamily as-of-right (verified exclusion)",
+  "CT4": "no 6+ multifamily as-of-right (verified exclusion)",
+  "CT5": "no 6+ multifamily as-of-right (verified exclusion)",
+  "SPR": "no 6+ multifamily as-of-right (verified exclusion)",
+  "DA-PUD": "no 6+ multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "B1A": "multifamily permitted (mixed-use only, residential \u226480% of GFA, no ground-floor units on a public right-of-way) but the Table 4 envelope row is unread (G-2): never priced",
+  "RT4B": "PROVISIONAL: townhouse permission turns on Table 1's RT4B row (G-1)",
+  "B": "code on the county depiction that is not a district of the verified ledger",
+  "BT": "code on the county depiction that is not a district of the verified ledger",
+  "EC": "age / service-restricted route counted separately; not priced"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "per \u00a7220-12 (as packed; G-3 open)",
+ "parking_source": "Briarcliff Manor Ch. 220 \u00a7220-12",
+ "town_lines": [
+  "\u00a7220-10 Affordable Housing: at least 10% AFFH units in any multifamily development, on site; a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

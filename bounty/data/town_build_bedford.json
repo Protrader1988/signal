@@ -1,0 +1,54 @@
+{
+ "town": "Town of Bedford, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 6258,
+ "parcels_without_district": 0,
+ "parcels_by_district": {
+  "4A": 2061,
+  "1A": 812,
+  "2A": 578,
+  "1/2A": 829,
+  "NB": 18,
+  "CB": 176,
+  "TF": 373,
+  "1/4A": 832,
+  "EL": 2,
+  "LI": 132,
+  "VA": 332,
+  "PB-O": 27,
+  "DH": 71,
+  "PB-O(K)": 6,
+  "PB-R": 9
+ },
+ "excluded_district_parcels": 5623,
+ "multifamily_district_parcels": 564,
+ "held_district_parcels": {
+  "DH": {
+   "parcels": 71,
+   "why": "codification defect (no column in Attachments 2-4): never priced"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 428,
+ "set_aside": {
+  "public / institutional / exempt": 18,
+  "existing apartment buildings (class-411 equivalent)": 12,
+  "below the minimum lot area for every 6+ form": 12,
+  "no parcel key on the parcel layer": 2,
+  "under 6 units as-of-right": 92
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 428
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Bedford rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 25222,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}

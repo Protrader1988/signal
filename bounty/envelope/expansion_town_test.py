@@ -64,10 +64,10 @@ for t in towns:
     rel = REL.get(t, {})
     held = all(("HELD" in x["status"]) != bool(rel.get("released")) for x in fin)
     ok(held, f"XT7 {t}: release state matches town_release.json ({'released' if rel.get('released') else 'HELD: not live until Muse verifies and Nikko releases'})")
-    dkeys = {p["printkey"] for p in plist if dist_of0(R, p) in R['districts']}
+    dkeys = {p["printkey"] for p in plist if dist_of0(R, p) in R['districts'] and (p["printkey"] or "").strip()}
     pk_par = len(dkeys)
     summ = json.load(open(os.path.join(R0, "data", f"town_build_{t}.json")))
-    accounted = summ["briefs"] + sum(summ["set_aside"].values())
+    accounted = summ["briefs"] + sum(v for k, v in summ["set_aside"].items() if k != "no parcel key on the parcel layer")
     ok(accounted == pk_par,
        f"XT8 {t}: every parcel in a 6+ district is accounted for: {summ['briefs']} briefs + named set-asides {summ['set_aside']} = {accounted} of {pk_par} district parcels; {summ['parcels_without_district']} parcels without a district on the layer named")
     un = summ.get("unledgered_district_codes", {})

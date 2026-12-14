@@ -1,0 +1,104 @@
+{
+ "town": "Bedford",
+ "state": "NY",
+ "name": "Town of Bedford, NY",
+ "verified": "Muse verification 2026-12-12 (bedford-verification-2026-12-12.md): READY on MF, VA, PB-O, PB-R, NB, CB, plus EL senior-restricted; DH unpriced.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'BED'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "MF": {
+   "cite": "Attachment 2 (Multifamily dwelling P), Attachment 5",
+   "sfdu": 3500,
+   "cov": 0.15,
+   "stories": 2,
+   "minlot": 87120,
+   "note": "lot area per unit: efficiency 3,500 / 1BR 4,000 / 2BR 5,500 / 3BR 7,000 / 4BR 8,500 SF; units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land; 2-acre minimum; building coverage 15%; 20% AAFFH (\u00a7125-29.6D(2)(a))"
+  },
+  "VA": {
+   "cite": "Attachment 2, Attachment 5",
+   "sfdu": 3500,
+   "cov": 0.2,
+   "stories": 2,
+   "note": "3,500 SF per unit; coverage 20%; 20% AAFFH"
+  },
+  "PB-O": {
+   "cite": "Attachment 2, Attachment 6 (L.L. 4-2025)",
+   "far": 0.3,
+   "cov": 0.15,
+   "stories": 3,
+   "minlot": 43560,
+   "note": "no per-unit density printed: yield from FAR 0.30, coverage 15%, 3 stories"
+  },
+  "PB-R": {
+   "cite": "Attachment 2, Attachment 6 (L.L. 4-2025)",
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 43560,
+   "note": "no FAR and no per-unit density printed: building coverage 20% x 2 floors (2.5 stories counted as 2)"
+  },
+  "NB": {
+   "cite": "Attachment 2, Attachment 6; \u00a7125-29.7B",
+   "cov": 0.2,
+   "stories": 2,
+   "note": "no density: coverage 20% x 2 floors; no single use may occupy more than 4,000 SF of a first floor (\u00a7125-29.7B)"
+  },
+  "CB": {
+   "cite": "Attachment 2, Attachment 6; \u00a7125-29.7B",
+   "cov": 0.2,
+   "stories": 3,
+   "note": "no density: coverage 20% x 3 stories / 45 ft; 4,000 SF first-floor single-use cap (\u00a7125-29.7B)"
+  },
+  "EL": {
+   "cite": "Attachment 2 (housing for the elderly P in EL), Attachment 5",
+   "sfdu": 6000,
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 217800,
+   "capped": "SENIOR-RESTRICTED (housing for the elderly only); 20% middle-income units (\u00a7125-29.2B)",
+   "note": "5-acre minimum; 6,000 SF per unit"
+  }
+ },
+ "excluded": {
+  "R-4A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-2A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-1A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-1/2A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-1/4A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "TF": "no 6+ multifamily as-of-right (verified exclusion)",
+  "RO": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PB-O(K)": "no 6+ multifamily as-of-right (verified exclusion)",
+  "RB": "no 6+ multifamily as-of-right (verified exclusion)",
+  "LI": "no 6+ multifamily as-of-right (verified exclusion)",
+  "4A": "one-family / conservation-development-only district (R-4A; verified exclusion: multifamily only P1 inside an approved conservation development)",
+  "1A": "one-family / conservation-development-only district (R-1A; verified exclusion: multifamily only P1 inside an approved conservation development)",
+  "2A": "one-family / conservation-development-only district (R-2A; verified exclusion: multifamily only P1 inside an approved conservation development)",
+  "1/2A": "one-family / conservation-development-only district (R-1/2A; verified exclusion: multifamily only P1 inside an approved conservation development)",
+  "1/4A": "one-family / conservation-development-only district (R-1/4A; verified exclusion: multifamily only P1 inside an approved conservation development)"
+ },
+ "held_districts": {
+  "DH": "codification defect (no column in Attachments 2-4): never priced"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision",
+  "MORATORIUM L.L. 5-2026: all residential, commercial or mixed-use development on properties over 20 acres is frozen for six months from the DOS filing (about Feb 11, 2027, filing-contingent); exemptions \u00a72B / \u00a72E"
+ ],
+ "parking": "multifamily 1 space per unit plus 1/2 per bedroom (\u00a7125-102A); elderly 0.75 per efficiency/1BR, 1.0 per 2BR; no parking fee-in-lieu",
+ "parking_source": "Bedford Ch. 125 Article X \u00a7125-102A",
+ "town_lines": [
+  "AAFFH \u00a7125-29.6: 20% in MF and VA (affordable \u226460% AMI rental / \u226480% purchase, permanent); a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

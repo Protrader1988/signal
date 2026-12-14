@@ -1,0 +1,45 @@
+{
+ "town": "Village of Ardsley, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 1755,
+ "parcels_without_district": 0,
+ "parcels_by_district": {
+  "R-1": 142,
+  "CCH-2": 12,
+  "B-2": 16,
+  "R-3": 1347,
+  "R-2": 94,
+  "CCH-1": 41,
+  "B-3": 3,
+  "R-4": 23,
+  "B-1": 71,
+  "RO": 6
+ },
+ "excluded_district_parcels": 1726,
+ "multifamily_district_parcels": 0,
+ "held_district_parcels": {
+  "R-4": {
+   "parcels": 23,
+   "why": "PROVISIONAL: \u00a7200-29.1 unread; the R-4A overlay requires 20% workforce plus 20% affordable in perpetuity (\u00a7200-29.2)"
+  },
+  "RO": {
+   "parcels": 6,
+   "why": "FIRM as to use (\u00a7200-64.1A(3) multifamily buildings) but the envelope rests on the unresolved codified conflict C-3: not priced"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 0,
+ "set_aside": {},
+ "screen": {},
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Ardsley rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 0,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}
