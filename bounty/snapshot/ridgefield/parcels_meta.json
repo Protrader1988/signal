@@ -1,0 +1,21 @@
+{
+ "town": "Town of Ridgefield, CT",
+ "fetched_utc": "2026-12-14T17:41:59.757631+00:00",
+ "layers": {},
+ "parcel_backbone": {
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "where": "Town_Name='Ridgefield'",
+  "parcels": 10676,
+  "last_edit": "2026-11-12",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+ },
+ "parcels": 10676,
+ "addresses_indexed": 8219,
+ "sales": {
+  "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+  "where": "town='Ridgefield' AND daterecorded>='2020-10-01'",
+  "rows": 2098,
+  "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b), sales of $2,000+ by grand list year",
+  "latest": "2025-09-30T00:00:00.000"
+ }
+}
