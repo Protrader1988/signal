@@ -8,6 +8,8 @@ REL = json.load(open(os.path.join(R0, "rules", "expansion", "towns", "town_relea
 def dist_of0(R, p):
     if p.get("printkey") in R.get("parcel_districts", {}): return R["parcel_districts"][p["printkey"]]
     d = R.get("district_constant") or (p.get(R["district_field"]) or "").strip()
+    if R.get("district_split") and d: d = d.split(R["district_split"])[0].strip()   # layers whose code field joins code and name ("R-1 / Neighborhood Housing")
+    d = R.get("district_alias", {}).get(d, d)   # assessor spellings mapped to the code's district names (RMF -> R-MF), each alias listed in the rules file
     return f"{(p.get(R['district_prefix_field']) or '').strip()}:{d}" if d and R.get("district_prefix_field") else d
 def ok(c, m): print(f"{'PASS' if c else 'FAIL'}  {m}")
 towns = sorted(os.path.basename(p)[:-11] for p in glob.glob(os.path.join(R0, "rules", "expansion", "towns", "*_rules.json")))

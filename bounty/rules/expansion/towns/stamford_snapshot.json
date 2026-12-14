@@ -6,7 +6,7 @@
   "where": "Town_Name='Stamford'",
   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)",
   "fields": {
-   "printkey": "Parcel_ID",
+   "printkey": "CAMA_Link",
    "address": [
     "Location_1",
     "Location"
@@ -27,7 +27,9 @@
    "Valuation_Year",
    "Land_Acres",
    "Unit_Type",
-   "Parcel_Type"
+   "Parcel_Type",
+   "Parcel_ID",
+   "link_1"
   ]
  },
  "sales_socrata": {

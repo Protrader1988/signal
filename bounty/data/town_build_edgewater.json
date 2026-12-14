@@ -1,0 +1,31 @@
+{
+ "town": "Borough of Edgewater, NJ",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 4595,
+ "parcels_without_district": 4595,
+ "parcels_by_district": {},
+ "excluded_district_parcels": 0,
+ "multifamily_district_parcels": 0,
+ "held_district_parcels": {},
+ "unledgered_district_codes": {},
+ "briefs": 0,
+ "set_aside": {},
+ "screen": {},
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 0,
+ "sources": {
+  "parcels": {
+   "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+   "where": "PAMS_PIN LIKE '0213%'",
+   "parcels": 4595,
+   "last_edit": "2026-11-05",
+   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+  },
+  "district_layer": "https://services8.arcgis.com/iQDFuXlPxokrEjU4/arcgis/rest/services/Edgewater_Geodatabase/FeatureServer/11",
+  "district_layer_last_edit": "2025-09-23",
+  "sales": null
+ }
+}

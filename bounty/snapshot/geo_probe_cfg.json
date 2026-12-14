@@ -1,1 +1,14 @@
-{"nysgis_wc_muni":{"kind":"layer","url":"https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0","group":"MUNI_NAME"}}
+{
+ "ct_cama_towns_g": {
+  "kind": "layer",
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "group": "Town_Name",
+  "where": "Town_Name LIKE 'G%' OR Town_Name LIKE 'S%'"
+ },
+ "ct_cama_stamford_ids": {
+  "kind": "layer",
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "group": "Source_Name",
+  "where": "Town_Name='Greenwich' OR Town_Name='Stamford'"
+ }
+}

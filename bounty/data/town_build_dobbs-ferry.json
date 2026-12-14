@@ -1,0 +1,80 @@
+{
+ "town": "Village of Dobbs Ferry, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 2972,
+ "parcels_without_district": 1,
+ "parcels_by_district": {
+  "WFA": 14,
+  "OF6": 815,
+  "MDR1": 368,
+  "OF5": 397,
+  "OS": 28,
+  "OF3": 97,
+  "OF4": 562,
+  "OF2": 117,
+  "B": 68,
+  "DT": 79,
+  "MDR2": 75,
+  "EI": 17,
+  "OF1": 3,
+  "MF3": 1,
+  "MF1": 130,
+  "WFB": 1,
+  "DB": 131,
+  "MDRH": 16,
+  "MF2": 5,
+  "CP": 28,
+  "DG": 15,
+  "MF4": 4
+ },
+ "excluded_district_parcels": 0,
+ "multifamily_district_parcels": 321,
+ "held_district_parcels": {},
+ "unledgered_district_codes": {
+  "WFA": 14,
+  "OF6": 815,
+  "MDR1": 368,
+  "OF5": 397,
+  "OS": 28,
+  "OF3": 97,
+  "OF4": 562,
+  "OF2": 117,
+  "MDR2": 75,
+  "EI": 17,
+  "OF1": 3,
+  "MF3": 1,
+  "MF1": 130,
+  "WFB": 1,
+  "MDRH": 16,
+  "MF2": 5,
+  "MF4": 4
+ },
+ "briefs": 158,
+ "set_aside": {
+  "public / institutional / exempt": 22,
+  "units on a shared common lot (one polygon, several parcel keys: condo / association)": 26,
+  "existing apartment buildings (class-411 equivalent)": 74,
+  "under 6 units as-of-right": 22,
+  "below the minimum lot area for every 6+ form": 19
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 158
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Dobbs Ferry rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 2434,
+ "sources": {
+  "parcels": {
+   "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0",
+   "where": "MUNI_NAME='Dobbs Ferry'",
+   "parcels": 2972,
+   "last_edit": "2026-10-27",
+   "basis": "NYS GIS Program Office Westchester County Parcels (NYS Tax Parcels program, county parcel geometry joined to the assessment roll; the county MunicipalTaxParcels server refused or timed out on this municipality)"
+  },
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}

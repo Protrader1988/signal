@@ -1,0 +1,155 @@
+{
+ "town": "City of Stamford, CT",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 25717,
+ "parcels_without_district": 183,
+ "parcels_by_district": {
+  "RA-3": 404,
+  "MZN": 227,
+  "P": 101,
+  "RA-2": 700,
+  "RA-1": 5846,
+  "R-10": 4590,
+  "C-N": 258,
+  "R-20": 1910,
+  "CD": 11,
+  "R-D": 72,
+  "RM-1": 326,
+  "R-7 1/2": 4613,
+  "R-5": 2075,
+  "VC": 199,
+  "ML": 108,
+  "M-G": 369,
+  "HTD": 10,
+  "BD": 5,
+  "R-6": 2073,
+  "C-B": 51,
+  "C-L": 106,
+  "CSC-D": 1,
+  "R-MF": 981,
+  "R-H": 75,
+  "MXD": 28,
+  "C-I": 32,
+  "PD": 5,
+  "CG": 55,
+  "MRD": 5,
+  "C-C": 112,
+  "MD": 4,
+  "HCDD": 2,
+  "CCN": 1,
+  "R-HD": 18,
+  "TCD-D": 65,
+  "NX-D": 48,
+  "CWD": 16,
+  "SRDN": 1,
+  "CL/MG": 1,
+  "SRDS": 11,
+  "DWD": 5,
+  "IP-D": 14
+ },
+ "excluded_district_parcels": 20693,
+ "multifamily_district_parcels": 4147,
+ "held_district_parcels": {
+  "MZN": {
+   "parcels": 227,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "CD": {
+   "parcels": 11,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "VC": {
+   "parcels": 199,
+   "why": "assessor code is ambiguous between two verified districts (VC: V-C1 or V-C2; CG: C-G1 or C-G2): resolve against the Official Zoning Map"
+  },
+  "ML": {
+   "parcels": 108,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "HTD": {
+   "parcels": 10,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "BD": {
+   "parcels": 5,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "MXD": {
+   "parcels": 28,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "PD": {
+   "parcels": 5,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "CG": {
+   "parcels": 55,
+   "why": "assessor code is ambiguous between two verified districts (VC: V-C1 or V-C2; CG: C-G1 or C-G2): resolve against the Official Zoning Map"
+  },
+  "MRD": {
+   "parcels": 5,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "MD": {
+   "parcels": 4,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "HCDD": {
+   "parcels": 2,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "CCN": {
+   "parcels": 1,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "CWD": {
+   "parcels": 16,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "SRDN": {
+   "parcels": 1,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "CL/MG": {
+   "parcels": 1,
+   "why": "split-zoned parcel on the assessor record: resolve against the Official Zoning Map"
+  },
+  "SRDS": {
+   "parcels": 11,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "DWD": {
+   "parcels": 5,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 0,
+ "set_aside": {
+  "no parcel key on the parcel layer": 4147
+ },
+ "screen": {},
+ "recorded_sales_in_hand": 3449,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 0,
+ "sources": {
+  "parcels": {
+   "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+   "where": "Town_Name='Stamford'",
+   "parcels": 25717,
+   "last_edit": "2026-11-12",
+   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+  },
+  "district_layer": null,
+  "district_layer_last_edit": null,
+  "sales": {
+   "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+   "where": "town='Stamford' AND daterecorded>='2020-10-01'",
+   "rows": 9989,
+   "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b)",
+   "latest": "2025-09-30T00:00:00.000"
+  }
+ }
+}

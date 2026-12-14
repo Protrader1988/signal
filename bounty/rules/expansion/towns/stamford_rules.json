@@ -3,8 +3,8 @@
  "state": "CT",
  "name": "City of Stamford, CT",
  "verified": "Muse verification 2026-12-12 (stamford-verification-2026-12-12.md): READY on the 14 firm districts with build conditions \u00a77 (Table 7.2 post-226-15, \u00a712.H fee ~$25,094, B-D deleted, C-D now CMC, App B fn 11, C-B flag, Dec 21, 2026 watch items).",
- "district_field": "city_zoning",
- "district_basis": "City of Stamford AGOL_Zoning MapServer layer 3 (stamfordgis.org, field ZoningDistrict), spatial join at each parcel's representative point; the City viewer states the depiction is for general reference only and is not an official zoning map (amendments through May 12, 2026; behind the App 226-22 B-D to C-N rezoning)",
+ "district_field": "Zone",
+ "district_basis": "CT CAMA and Parcel Layer, assessor Zone field (municipal assessor record); the City zoning service (stamfordgis.org AGOL_Zoning/MapServer/3) returned HTTP 500 on every query: ASSESSOR DEPICTION",
  "unit_divisor": 795,
  "districts": {
   "TCD-D": {
@@ -256,7 +256,8 @@
   "Site plan / site-and-architectural review of a permitted use (Zoning Board or ZEO per lot size) is procedural; the as-of-right grade stands",
   "Watch Dec 21, 2026: App 226-27 (\u00a712 parking rewrite) and Apps 226-20 / 226-26 / 226-25 (M-D deletion and map change) are not law; any adoption re-opens the affected rows",
   "District depiction is for general reference (City viewer caveat); map amendments after May 12, 2026 (incl. App 226-22) are not on it",
-  "CGS \u00a78-30g is an appeals route, never priced; no PA 25-1 summary-review route is codified in Stamford"
+  "CGS \u00a78-30g is an appeals route, never priced; no PA 25-1 summary-review route is codified in Stamford",
+  "District from the assessor Zone field (not the adopted zoning map); verify against the Official Zoning Map before any decision"
  ],
  "parking": "Table 12.7 by Parking Category (Map 12.8) and income band, spaces per unit: Category 1 studio 0.85 / 1BR 1 / 2BR 1 / 3+BR 1.25 (market); Category 2 1 / 1 / 1.5 / 1.5; Category 3 1 / 1.25 / 1.5 / 1.5; BMR and deeply affordable lower per the table; \u00a712.H mobility fee by Special Permit in Category 1 only, capped at 25% of the requirement, about $25,094 per space (formula $7,500 x ENR CCI / 4,219.62, Dec 2025 CCI)",
  "parking_source": "Stamford Zoning Regulations \u00a712.D.2 Table 12.7 and \u00a712.H (parking category not joined per parcel)",
@@ -276,5 +277,51 @@
   "since": "2023-01-01",
   "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
   "remarks_is_parcel_id": true
- }
+ },
+ "district_alias": {
+  "RA1": "RA-1",
+  "RA2": "RA-2",
+  "RA3": "RA-3",
+  "R20": "R-20",
+  "R10": "R-10",
+  "R75": "R-7 1/2",
+  "R6": "R-6",
+  "R5": "R-5",
+  "RMF": "R-MF",
+  "RM1": "RM-1",
+  "MG": "M-G",
+  "CN": "C-N",
+  "CC": "C-C",
+  "CL": "C-L",
+  "RH": "R-H",
+  "RD": "R-D",
+  "TCDD": "TCD-D",
+  "CB": "C-B",
+  "NXD": "NX-D",
+  "CI": "C-I",
+  "RHD": "R-HD",
+  "IPD": "IP-D",
+  "CSCD": "CSC-D"
+ },
+ "held_districts": {
+  "VC": "assessor code is ambiguous between two verified districts (VC: V-C1 or V-C2; CG: C-G1 or C-G2): resolve against the Official Zoning Map",
+  "CG": "assessor code is ambiguous between two verified districts (VC: V-C1 or V-C2; CG: C-G1 or C-G2): resolve against the Official Zoning Map",
+  "MZN": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "ML": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "MXD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "CWD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "CD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "SRDS": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "HTD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "BD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "PD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "MRD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "DWD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "MD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "HCDD": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "CCN": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "SRDN": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "CL/MG": "split-zoned parcel on the assessor record: resolve against the Official Zoning Map"
+ },
+ "abutting_cap_note": "abutting cap needs the district polygons; with assessor zones it is applied only where the parcel geometry is on file"
 }
