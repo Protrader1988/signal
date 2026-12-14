@@ -1,0 +1,54 @@
+{
+ "town": "City of Clifton, NJ",
+ "fetched_utc": "2026-12-14T16:19:07.523731+00:00",
+ "layers": {
+  "city_zoning_layers": [
+   [
+    1,
+    "Streets"
+   ],
+   [
+    2,
+    "Hydro Lines"
+   ],
+   [
+    3,
+    "Hydro Polys"
+   ],
+   [
+    4,
+    "Parcels"
+   ]
+  ],
+  "city_zoning": {
+   "url": "https://services9.arcgis.com/kXVYpyn729a8RnpL/arcgis/rest/services/Clifton_Base_Layers/FeatureServer/1",
+   "features": 288,
+   "last_edit": "2020-06-10",
+   "codes": [
+    ""
+   ]
+  }
+ },
+ "layer_fields": {
+  "city_zoning": [
+   "GlobalID",
+   "LANES",
+   "NAME",
+   "OBJECTID",
+   "OBJECTID_1",
+   "ONEWAY",
+   "Shape_Leng",
+   "Shape__Length",
+   "TYPE"
+  ]
+ },
+ "parcel_backbone": {
+  "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+  "where": "MUN_NAME='CLIFTON CITY'",
+  "parcels": 23602,
+  "last_edit": "2026-11-05",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+ },
+ "parcels": 23602,
+ "addresses_indexed": 22446
+}
