@@ -1,0 +1,74 @@
+{
+ "town": "Scarsdale",
+ "state": "NY",
+ "name": "Village of Scarsdale, NY",
+ "verified": "Muse verification 2026-12-12 (scarsdale-verification-2026-12-12.md): 6 firm (Business A, VCR-2.0, VCR-1.0, VCO-2.0, PUD-0.8 to 1.4 at base FAR, PUD-1.0); 11 excluded.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'SCD'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "Business A": {
+   "cite": "\u00a7310-11A(10); \u00a7310-32; \u00a7310-28",
+   "density_only": true,
+   "sfdu": 2000,
+   "note": "residences above the ground floor; 1 family per 2,000 SF of lot; 4 stories / 46 ft; no coverage figure read, so no floor-area check"
+  },
+  "VCR-2.0": {
+   "cite": "\u00a7310-12B(1)(b)[2]; \u00a7310-28.1A(1)",
+   "far": 1.5,
+   "note": "FAR 2.0, 4 stories / 46 ft; residences on upper floors only, so residential floor area priced at 3 of 4 stories (1.5 x lot)"
+  },
+  "VCR-1.0": {
+   "cite": "\u00a7310-12B(2)(b)[2]; \u00a7310-28.1A(2)",
+   "far": 0.5,
+   "note": "FAR 1.0, 2 stories / 35 ft; residences on the upper floor only (0.5 x lot)"
+  },
+  "VCO-2.0": {
+   "cite": "\u00a7310-12B(4)(b)[1]; \u00a7310-28.1A(4)",
+   "far": 2.0,
+   "note": "FAR 2.0, 4 stories / 46 ft"
+  },
+  "PUD-0.8 to 1.4": {
+   "cite": "\u00a7310-12B(6)(b)[2]; \u00a7310-28.1A(6)",
+   "far": 0.8,
+   "note": "base FAR 0.8 residential; FAR 1.4 only by discretionary special permit (not priced); at least 10% of residential FAR senior housing"
+  },
+  "PUD-1.0": {
+   "cite": "\u00a7310-12B(7)(b)[2]; \u00a7310-28.1A(7)",
+   "far": 1.0,
+   "note": "FAR 1.0 for the site; height only as a roof-elevation cap; at least 10% of residential FAR senior housing"
+  }
+ },
+ "excluded": {
+  "AA-1": "no multifamily as-of-right (verified exclusion)",
+  "A-1": "no multifamily as-of-right (verified exclusion)",
+  "A-2": "no multifamily as-of-right (verified exclusion)",
+  "A-2a": "no multifamily as-of-right (verified exclusion)",
+  "A-3": "no multifamily as-of-right (verified exclusion)",
+  "A-4": "no multifamily as-of-right (verified exclusion)",
+  "A-5": "no multifamily as-of-right (verified exclusion)",
+  "VCR-0.8": "no multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "Residence C": "PROVISIONAL (confirmed provisional)"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "per \u00a7310-70A(1) (spaces only)",
+ "parking_source": "Scarsdale Ch. 310 \u00a7310-70A(1)",
+ "town_lines": [],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "town": "Tuckahoe",
+ "state": "NY",
+ "name": "Village of Tuckahoe, NY",
+ "verified": "Muse verification 2026-12-12 (tuckahoe-verification-2026-12-12.md): Apartment 3 confirmed in full; 7 exclusions confirmed.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'TUC'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "Apartment 3": {
+   "cite": "\u00a74-4.1.2; \u00a74-4.3; \u00a74-4.7; \u00a74-4.2",
+   "sfdu": 950,
+   "far": 1.0,
+   "stories": 3,
+   "minlot": 12000,
+   "note": "apartment buildings of AT LEAST 7 units (a 6-unit building is not the permitted use); 950 SF of land per unit (46 per acre); minimum lot 12,000 SF; FAR 1.0 (text over schedule); 3 stories / 42 ft"
+  }
+ },
+ "excluded": {
+  "Residence A-10": "no multifamily as-of-right (verified exclusion)",
+  "Residence A-5": "no multifamily as-of-right (verified exclusion)",
+  "Residence B": "no multifamily as-of-right (verified exclusion)",
+  "Business/Residential": "no multifamily as-of-right (verified exclusion)",
+  "Business": "no multifamily as-of-right (verified exclusion)",
+  "Industry": "no multifamily as-of-right (verified exclusion)",
+  "General Commercial": "no multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {},
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "per the verified Article IV/V parking figures (spaces only)",
+ "parking_source": "Tuckahoe Zoning Arts. IV-V",
+ "town_lines": [],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

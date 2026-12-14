@@ -1,0 +1,54 @@
+{
+ "town": "Yorktown",
+ "state": "NY",
+ "name": "Town of Yorktown, NY",
+ "verified": "Muse verification 2026-12-12 (yorktown-verification-2026-12-12.md): R-3 firm; R-2A, R-3A, C-2R, CR provisional; RSP-1 senior; 20 exclusions.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'YTN'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "R-3": {
+   "cite": "\u00a7300-21C(3)(a)[2]; Appendix A",
+   "density_only": true,
+   "sfdu": 3630,
+   "note": "3,630 SF of NET lot area per unit (about 12 per net acre); net deductions not measured, gross used (an upper bound); height 40 ft, coverage 20%; usable FAR cell unverified (G-4), none printed"
+  }
+ },
+ "excluded": {
+  "R1-200": "no multifamily as-of-right (verified exclusion)",
+  "R1-160": "no multifamily as-of-right (verified exclusion)",
+  "R1-80": "no multifamily as-of-right (verified exclusion)",
+  "R1-40": "no multifamily as-of-right (verified exclusion)",
+  "R1-20": "no multifamily as-of-right (verified exclusion)",
+  "R1-10": "no multifamily as-of-right (verified exclusion)",
+  "RSP-2": "no multifamily as-of-right (verified exclusion)",
+  "OB-2": "no multifamily as-of-right (verified exclusion)",
+  "CC": "no multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "R-2A": "PROVISIONAL",
+  "R-3A": "PROVISIONAL",
+  "C-2R": "PROVISIONAL (bulk unresolved, G-2)",
+  "CR": "PROVISIONAL",
+  "RSP-1": "age-oriented community (senior-restricted)"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "per the verified parking section (spaces only)",
+ "parking_source": "Yorktown Ch. 300",
+ "town_lines": [],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

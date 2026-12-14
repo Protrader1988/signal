@@ -1,0 +1,41 @@
+{
+ "town": "Somers",
+ "state": "NY",
+ "name": "Town of Somers, NY",
+ "verified": "Muse verification 2026-12-12 (somers-verification-2026-12-12.md): PH firm (count 1).",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'SOM'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "PH": {
+   "cite": "\u00a7170-23A; \u00a7170-23.4",
+   "far": 0.06,
+   "cov": 0.15,
+   "stories": 2,
+   "note": "multifamily required in any PH development; multifamily category FAR max 0.06 of the parcel (all uses 0.20); building coverage 15%; 2.5 stories / 30 ft; Planning Board site master plan required; at least 15% of units affordable (Article XIA)"
+  }
+ },
+ "excluded": {},
+ "held_districts": {},
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "per Article X (spaces only)",
+ "parking_source": "Somers Ch. 170 Article X",
+ "town_lines": [
+  "\u226515% affordable units in PH (\u00a7170-23A); a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}
