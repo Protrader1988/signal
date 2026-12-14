@@ -1,0 +1,36 @@
+{
+ "town": "Darien",
+ "state": "CT",
+ "name": "Town of Darien, CT",
+ "verified": "Muse verification 2026-12-12 (darien-verification-2026-12-12.md): ZERO firm 6+ as-of-right districts confirmed; 24 rows confirmed as graded; READY as a zero-firm town under a live moratorium.",
+ "district_field": "Zone",
+ "district_constant": "TOWN-WIDE: zero as-of-right 6+ routes (verified negative)",
+ "district_basis": "Town-wide verified answer applied to every parcel of the CT CAMA and Parcel Layer; the assessor Zone field is shown for reference only (not the adopted zoning map)",
+ "unit_divisor": 795,
+ "districts": {},
+ "excluded": {
+  "TOWN-WIDE: zero as-of-right 6+ routes (verified negative)": "every multifamily path runs through a Special Permit (\u00a71000), Site Plan (\u00a71020) or a parcel-specific designed/floating designation (verified)"
+ },
+ "held_districts": {},
+ "flags_all": [],
+ "parking": "not applicable (no as-of-right 6+ route)",
+ "parking_source": "verification memo",
+ "town_lines": [
+  "Live moratorium: Amendment 104 (COZR #2-2026), effective May 10, 2026 through May 9, 2027, town-wide, on multifamily projects of 25 units or more; exemption list UNRESOLVED",
+  "PA 25-1 middle-housing route (6 to 9 units): town implementation not adopted on the published record (O-5 open); not priced"
+ ],
+ "backbone": {
+  "kind": "ct_cama",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
+  "lot_basis": "GIS polygon area of the CAMA parcel layer",
+  "existing_apartments": "^(Apartments|Apartments - Com|4 Family)$",
+  "condo": "Condo|Condominium|Planned Community",
+  "public": "^(Mun |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Wtr Treatmnt|CM Sewer|Exempt)"
+ },
+ "sales": {
+  "kind": "ct_opm",
+  "since": "2023-01-01",
+  "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
+  "remarks_is_parcel_id": true
+ }
+}

@@ -198,7 +198,7 @@ def run(slug):
     PD = R.get("parcel_districts", {})
     def dist_of(p):
         if p.get("printkey") in PD: return PD[p["printkey"]]   # district fixed by an adopted law's own parcel list (overrides the depiction)
-        d = (p.get(R["district_field"]) or "").strip()
+        d = R.get("district_constant") or (p.get(R["district_field"]) or "").strip()   # district_constant: a town-wide verified answer (e.g. zero as-of-right 6+ routes) that holds for every parcel
         if d and R.get("district_prefix_field"): d = f"{(p.get(R['district_prefix_field']) or '').strip()}:{d}"
         return d
     for p in par:

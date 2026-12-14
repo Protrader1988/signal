@@ -1,0 +1,35 @@
+{
+ "town": "Ridgefield",
+ "state": "CT",
+ "name": "Town of Ridgefield, CT",
+ "verified": "Muse verification 2026-12-12 (ridgefield-verification-2026-12-12.md): NO-FIRM-UNIVERSE confirmed; MFDD, MSDD, B-1/B-2/B-3, NBZ, Mixed-Use Overlay, CBD residential and HOD are special permit or capped context only.",
+ "district_field": "Zone",
+ "district_constant": "TOWN-WIDE: zero as-of-right 6+ routes (verified negative)",
+ "district_basis": "Town-wide verified answer applied to every parcel of the CT CAMA and Parcel Layer; the assessor Zone field is shown for reference only (not the adopted zoning map)",
+ "unit_divisor": 795,
+ "districts": {},
+ "excluded": {
+  "TOWN-WIDE: zero as-of-right 6+ routes (verified negative)": "no district permits multifamily of 6+ units as-of-right; MFDD (\u00a74.2) and business-zone residential are Special Permit (verified)"
+ },
+ "held_districts": {},
+ "flags_all": [],
+ "parking": "not applicable (no as-of-right 6+ route)",
+ "parking_source": "verification memo",
+ "town_lines": [
+  "A-24-3 moratorium: adopted, extended once (A-25-2), expired June 30, 2026 as codified; historical, not live"
+ ],
+ "backbone": {
+  "kind": "ct_cama",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
+  "lot_basis": "GIS polygon area of the CAMA parcel layer",
+  "existing_apartments": "^(Apartments|Apartments - Com|4 Family)$",
+  "condo": "Condo|Condominium|Planned Community",
+  "public": "^(Mun |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Wtr Treatmnt|CM Sewer|Exempt)"
+ },
+ "sales": {
+  "kind": "ct_opm",
+  "since": "2023-01-01",
+  "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
+  "remarks_is_parcel_id": true
+ }
+}

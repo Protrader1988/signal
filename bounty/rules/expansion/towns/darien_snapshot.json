@@ -1,0 +1,42 @@
+{
+ "town": "Town of Darien, CT",
+ "zoning_layers": [],
+ "parcels": {
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "where": "Town_Name='Darien'",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)",
+  "fields": {
+   "printkey": "Parcel_ID",
+   "address": [
+    "Location_1",
+    "Location"
+   ],
+   "owner": "Owner",
+   "class": "State_Use_Description",
+   "lot_sf": "Shape__Area"
+  },
+  "extra": [
+   "Assessed_Total",
+   "Appraised_Land",
+   "Appraised_Building",
+   "Sale_Price",
+   "Sale_Date",
+   "State_Use",
+   "Zone",
+   "Unit_Type",
+   "Parcel_Type",
+   "CAMA_Collection_Year",
+   "Valuation_Year",
+   "Mailing_Address",
+   "Mailing_City",
+   "Mailing_State",
+   "Land_Acres"
+  ]
+ },
+ "sales_socrata": {
+  "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+  "where": "town='Darien' AND daterecorded>='2020-10-01'",
+  "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b), sales of $2,000+ by grand list year",
+  "date_field": "daterecorded"
+ }
+}

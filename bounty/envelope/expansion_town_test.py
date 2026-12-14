@@ -7,7 +7,7 @@ from expansion_town import envelope, lot_of
 REL = json.load(open(os.path.join(R0, "rules", "expansion", "towns", "town_release.json")))
 def dist_of0(R, p):
     if p.get("printkey") in R.get("parcel_districts", {}): return R["parcel_districts"][p["printkey"]]
-    d = (p.get(R["district_field"]) or "").strip()
+    d = R.get("district_constant") or (p.get(R["district_field"]) or "").strip()
     return f"{(p.get(R['district_prefix_field']) or '').strip()}:{d}" if d and R.get("district_prefix_field") else d
 def ok(c, m): print(f"{'PASS' if c else 'FAIL'}  {m}")
 towns = sorted(os.path.basename(p)[:-11] for p in glob.glob(os.path.join(R0, "rules", "expansion", "towns", "*_rules.json")))
