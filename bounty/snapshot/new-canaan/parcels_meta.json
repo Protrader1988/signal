@@ -1,0 +1,21 @@
+{
+ "town": "Town of New Canaan, CT",
+ "fetched_utc": "2026-12-14T17:44:42.658670+00:00",
+ "layers": {},
+ "parcel_backbone": {
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "where": "Town_Name='New Canaan'",
+  "parcels": 7659,
+  "last_edit": "2026-11-12",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+ },
+ "parcels": 7659,
+ "addresses_indexed": 7367,
+ "sales": {
+  "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+  "where": "town='New Canaan' AND daterecorded>='2020-10-01'",
+  "rows": 1866,
+  "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b), sales of $2,000+ by grand list year",
+  "latest": "2025-09-30T00:00:00.000"
+ }
+}
