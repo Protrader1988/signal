@@ -96,11 +96,11 @@ function town(slug){const t=Object.keys(D.towns).find(x=>x.toLowerCase().replace
 function dev(name){const it=D.devs[name];if(!it)return home();V.innerHTML=`<h2 style="font-size:36px">${esc(name)}</h2><p class="say">From New York YIMBY, as reported. Each item carries its DOB NOW / ZAP verification state.</p>${it.map(x=>`<a class="row" href="${esc(x.link)}"><span><b>${esc(x.addr)}</b> <span class="tag">${esc(x.boro||'—')}</span><span class="tag">${esc(x.role)}</span></span><span>${esc(x.units||'')}</span><small>${esc(x.date)} · ${esc(x.state)}</small></a>`).join('')}`}
 const TOWNW=()=>Object.keys(D.towns);
 let XL=null;async function need(){if(XL)return XL;if(!(D.xshards||[]).length)return XL=true;V.innerHTML='<p class="say">Loading the expansion towns…</p>';
-  for(const f of D.xshards){const a=await fetch(f).then(r=>r.json());for(const l of a.lots){for(const k in l)if(l[k]&&typeof l[k]==='object'&&'$' in l[k])l[k]=a.tab[l[k].$];D.lots.push(l)}}return XL=true}
+  for(const f of D.xshards){const a=await fetch(f).then(r=>r.json());for(const l of a.lots){for(const k in l)if(l[k]&&typeof l[k]==='object'&&'$' in l[k])l[k]=a.tab[l[k].$];D.lots.push(l)}}D.ans=[];for(const f of (D.xanswers||[])){const a=await fetch(f).then(r=>r.json());for(const r of a.rows)D.ans.push({key:r[0],addr:r[1],na:r[2],zone:r[3],a})}return XL=true}
 async function ask(q){$('#q').value=q;if(q.trim())await need();return ask0(q)}
 window.ask=ask;   // the helper stays callable from outside the page's private block (tests, console)
 function ask0(q){q=q.trim();if(!q)return home();const Q=q.toLowerCase(),N=norm(q);
-  const key=D.lots.findIndex(l=>l.key.toLowerCase()===Q);if(key>=0)return go('lot-'+key);
+  const key=D.lots.findIndex(l=>l.key.toLowerCase()===Q);if(key>=0)return go('lot-'+key);const ak=(D.ans||[]).findIndex(x=>x.key.toLowerCase()===Q);if(ak>=0)return go('ans-'+ak);
   
   const town=TOWNW().find(t=>Q.includes(t.toLowerCase()));
   const dists=[...new Set(D.lots.map(l=>l.dist))].filter(d=>d&&new RegExp('(^|[^a-z0-9-])'+d.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9-])').test(Q));
@@ -110,7 +110,7 @@ function ask0(q){q=q.trim();if(!q)return home();const Q=q.toLowerCase(),N=norm(q
   const known=town||dists.length||wantPass||wantHeld||wantGate||wantSale||wantNone||rec||sort;
   const qs=stripTowns(q);
   if(/^\s*\d+[a-z]?\s+[a-z]/i.test(qs)){const A=normAddr(qs);const hit=L().filter(([l])=>addrMatch(A,l.na));if(hit.length===1)return go('lot-'+hit[0][1]);
-    if(hit.length)return list(hit,`${hit.length} lots match the address "${q}".`);if(!(dists.length||wantPass||wantHeld||wantGate||wantSale||wantNone||rec||sort))return tracked(q,r=>r.na.some(x=>addrMatch(A,x)),()=>notFound(q))}
+    if(hit.length)return list(hit,`${hit.length} lots match the address "${q}".`);{const ah=(D.ans||[]).map((x,i)=>[x,i]).filter(([x])=>x.na&&addrMatch(A,x.na));if(ah.length===1)return go('ans-'+ah[0][1]);if(ah.length)return ansList(ah,q)}if(!(dists.length||wantPass||wantHeld||wantGate||wantSale||wantNone||rec||sort))return tracked(q,r=>r.na.some(x=>addrMatch(A,x)),()=>notFound(q))}
   if(!known){const hit=L().filter(([l])=>N.length>2&&(l.na===N||l.na.startsWith(N+' ')||(N.includes(' ')&&l.na.includes(N))));if(hit.length===1)return go('lot-'+hit[0][1]);
     if(hit.length)return list(hit,`${hit.length} lots match the address "${q}".`);
     return tracked(q,r=>N.length>3&&r.na.some(x=>x.includes(N)),()=>names(q))}
@@ -124,7 +124,7 @@ async function names(q){const d=await loadNames();const Q=normName(q);const ix=Q
   const by={};for(const r of recs)(by[r[0]]=by[r[0]]||[]).push(r);
   V.innerHTML=`<p class="say">${ix.length} names in the owner and developer index match "${esc(q)}"${ix.length>40?' (first 40 shown)':''}: ${recs.length} records from DOB filings, ACRIS recordings, owner-of-record rolls and YIMBY leads.</p>`+top.map(i=>`<section class="card" style="margin-bottom:12px"><h3 style="font-size:20px">${esc(d.names[i])}</h3>${(by[i]||[]).sort((a,b)=>String(b[4]).localeCompare(String(a[4]))).slice(0,30).map(r=>`<${r[6]?'a':'div'} class="row" ${r[6]?`href="${esc(r[6])}"`:''}><span><b>${esc(r[3]||r[2])}</b> <span class="tag">${esc(d.src[r[1]])}</span></span><span>${esc(r[4]||'')}</span><small>${esc(r[5])}${r[2]?' · '+esc(r[2]):''}</small></${r[6]?'a':'div'}>`).join('')}${(by[i]||[]).length>30?`<p class="say">${by[i].length-30} more records</p>`:''}</section>`).join('')}
 const TWW=['BRONX','BROOKLYN','QUEENS','MANHATTAN','STATEN ISLAND','NEW YORK','NY','NJ','CT'];
-function stripTowns(q){let s=' '+String(q).toUpperCase().replace(/[^A-Z0-9 ]+/g,' ')+' ';for(const t of TOWNW().map(x=>x.toUpperCase()).concat(TWW))s=s.split(' '+t+' ').join(' ');return s.replace(/\s+/g,' ').trim()}
+function stripTowns(q){let s=' '+String(q).toUpperCase().replace(/[^A-Z0-9 ]+/g,' ')+' ';for(const t of TOWNW().map(x=>x.toUpperCase()).concat(TWW,[...new Set((D.ans||[]).map(x=>x.a.town.toUpperCase()))]))s=s.split(' '+t+' ').join(' ');return s.replace(/\s+/g,' ').trim()}
 let TR=null;async function loadTracked(){if(TR)return TR;V.innerHTML='<p class="say">Loading the tracked Bronx finder rows (3.9 MB)…</p>';const d=await fetch('tracked.json').then(r=>r.json());
   TR=d.rows.map((r,i)=>({i,address:r[0],bbls:r[1],district:d.tables.district[r[2]],lot_sf:r[3],units:r[4],owner:r[5],kind:d.tables.kind[r[6]],file:d.tables.file[r[7]],ref:d.tables.price_ref[r[8]],flags:d.tables.flags[r[9]],na:r[0].split(' + ').map(normAddr)}));return TR}
 async function tracked(q,f,miss){const T=await loadTracked();const hit=T.filter(f);if(!hit.length)return miss();if(hit.length===1)return go('trk-'+hit[0].bbls);
@@ -137,9 +137,12 @@ function search2(q,town,dists,wantPass,wantHeld,wantGate,wantSale,wantNone,rec,s
   r.sort((a,b)=>sort==='psf'||wantPass?((a[0].psf??1e9)-(b[0].psf??1e9)):b[0].units-a[0].units);
   const parts=[town||'all towns',dists.length?dists.join(', '):'',wantPass?'passing on a recorded sale':'',wantSale&&!wantPass?'with a recorded sale':'',wantNone?'with no price yet':'',wantHeld?'held':'',wantGate?'awaiting a live map read':'',rec].filter(Boolean);
   list(r,`Showing ${r.length.toLocaleString('en-US')} sites: ${parts.join(' · ')}; sorted by ${sort==='psf'||wantPass?'lowest $/BSF':'most units'}.`)}
+function ans(i){const x=(D.ans||[])[i];if(!x)return home();const a=x.a;
+  V.innerHTML=`<h2 style="font-size:32px">${esc(x.addr)}</h2><p class="say">${esc(a.town)} · parcel ${esc(x.key)}</p><div class="card">`+[['Answer',a.answer],['Why',a.why],['Basis',a.basis],['Verified',a.verified],[a.zone_label,x.zone||'none on the parcel record']].concat(a.lines.map(t=>['Town note',t])).map(([k,v])=>`<div class="row"><b>${esc(k)}</b> ${esc(v)}</div>`).join('')+`</div><p class="say">No as-of-right 6+ route, so there is no brief and no price for this parcel.</p>`}
+function ansList(h,q){V.innerHTML=`<p class="say">${h.length} parcels match the address "${esc(q)}" in towns with a town-wide verified answer.</p><div>${h.slice(0,60).map(([x,i])=>`<a class="row" href="#ans-${i}">${esc(x.addr)} · ${esc(x.a.town)} · ${esc(x.a.answer)}</a>`).join('')}</div>`}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 async function route(){if(!D)return;const h=location.hash.slice(1);window.scrollTo(0,0);if(h&&h!=='home')await need();
-  if(h.startsWith('lot-'))return lot(+h.slice(4));if(h.startsWith('trk-'))return trk(decodeURIComponent(h.slice(4)));if(h.startsWith('town-'))return town(h.slice(5));
+  if(h.startsWith('lot-'))return lot(+h.slice(4));if(h.startsWith('ans-'))return ans(+h.slice(4));if(h.startsWith('trk-'))return trk(decodeURIComponent(h.slice(4)));if(h.startsWith('town-'))return town(h.slice(5));
   if(h.startsWith('dev-')){const d=Object.keys(D.devs).find(x=>encodeURIComponent(x).replace(/[^A-Za-z0-9-]/g,'')===h.slice(4));return d?dev(d):home()}
   home()}
 $('#f').onsubmit=e=>{e.preventDefault();ask($('#q').value)};

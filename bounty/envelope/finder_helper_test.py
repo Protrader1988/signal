@@ -28,7 +28,7 @@ async def run(queries):
         await b.close()
     return res, errs, home, hdr
 
-Q = ["15 Olean St Norwalk", "8 First Ave", "8 FIRST AV ,S", "8 First Ave Mount Vernon", "Marsha Jackson", "1720 boone avenue bronx", "3914 Laconia Ave", "Lumaj", "127 Downing St", "passing sites in Yonkers", "zzqx nothing here"]
+Q = ["92 Half Mile Road Darien", "15 Olean St Norwalk", "8 First Ave", "8 FIRST AV ,S", "8 First Ave Mount Vernon", "Marsha Jackson", "1720 boone avenue bronx", "3914 Laconia Ave", "Lumaj", "127 Downing St", "passing sites in Yonkers", "zzqx nothing here"]
 res, errs, home, hdr = asyncio.run(run(Q))
 if "-v" in sys.argv:
     for q, (hsh, t) in res.items(): print(q, "|", hsh, "|", t[:240].replace("\n", " / "))
@@ -45,3 +45,6 @@ nf = res["zzqx nothing here"][1]
 ok("tracked Bronx finder rows" in nf and "finder files, briefs" not in nf and "priced sites" not in home and " priced" in home and not errs, f"FH4 the not-found answer names exactly what was searched; town cards read 'sites' with the priced count beside it; no page errors ({len(errs)})")
 ol = res["15 Olean St Norwalk"]
 ok(ol[0].startswith("#lot-") and "15 OLEAN ST" in ol[1].upper() and "HELD" in ol[1].upper(), "FH5 an expansion-town address (15 Olean St, Norwalk) loads the town shards on demand and opens its HELD lot page")
+dr = res["92 Half Mile Road Darien"]
+ok(dr[0].startswith("#ans-") and "92 HALF MILE" in dr[1].upper() and "ZERO AS-OF-RIGHT 6+" in dr[1].upper() and "Darien" in dr[1], f"FH6 a town carried as a verified negative answers for every parcel: '92 Half Mile Road Darien' opens its parcel page with the town-wide answer, basis and verification (got {dr[0]}: {dr[1][:120]!r})")
+

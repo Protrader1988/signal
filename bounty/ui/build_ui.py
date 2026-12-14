@@ -191,6 +191,20 @@ for t in XT:
         return {"$": ix[v]}
     packed = [{k: T(v) for k, v in l.items()} for l in part]
     fn = f"xt_{t}.json"; json.dump({"tab": tab, "lots": packed}, open(os.path.join(OUT, fn), "w"), separators=(",", ":")); data["xshards"].append(fn)
+data["xanswers"] = []   # town-wide verified answers (district_constant): every parcel of the town answerable, not only 6+ briefs
+for f in os.listdir(OUT):
+    if f.startswith("xa_"): os.remove(os.path.join(OUT, f))
+for t in XT:
+    RR = json.load(open(os.path.join(R, "rules", "expansion", "towns", f"{t}_rules.json")))
+    if not RR.get("district_constant"): continue
+    rows = []
+    for p in rd(f"snapshot/{t}/parcels.csv"):
+        a = (p.get("address") or "").strip()
+        rows.append([p["printkey"], a or f"Parcel {p['printkey']} (no street address on record)", norm_addr(a), (p.get(RR["district_field"]) or "").strip()])
+    fn = f"xa_{t}.json"
+    json.dump({"town": RR["town"], "answer": RR["district_constant"], "why": RR["excluded"][RR["district_constant"]], "basis": RR["district_basis"], "verified": RR["verified"],
+               "lines": RR.get("town_lines", []), "zone_label": f"Assessor zone ({RR['district_field']} field, reference only)", "rows": rows}, open(os.path.join(OUT, fn), "w"), separators=(",", ":"))
+    data["xanswers"].append(fn)
 data["lots"] = core
 json.dump(data, open(os.path.join(OUT, "data.json"), "w"), separators=(",", ":"))
 print(f"data.json: {len(lots)} lots, {len(devs)} developers/architects, {len(leads)} leads; {os.path.getsize(os.path.join(OUT, 'data.json')) / 1e6:.1f} MB; {acc[:60]}")
