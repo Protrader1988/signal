@@ -1,0 +1,107 @@
+{
+ "town": "Village of Tuckahoe, NY",
+ "fetched_utc": "2026-12-14T17:39:12.402217+00:00",
+ "layers": {
+  "county_zoning_ecode": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 33,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "AP 3",
+    "BUS",
+    "BUS RES",
+    "GC",
+    "IND",
+    "RES A-10",
+    "RES A-5",
+    "RES B",
+    "UNZONED"
+   ]
+  },
+  "county_zoning_mun": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 33,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "TUC"
+   ]
+  }
+ },
+ "layer_fields": {
+  "county_zoning_ecode": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ],
+  "county_zoning_mun": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ]
+ },
+ "county_parcels": {
+  "url": "https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/464",
+  "name": "Tuckahoe Parcels",
+  "parcels": 1984,
+  "last_edit": null
+ },
+ "parcels": 1984,
+ "addresses_indexed": 1302,
+ "layers_agree_counts": {
+  "": 1984
+ }
+}
