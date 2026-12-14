@@ -1,0 +1,74 @@
+{
+ "town": "Village of Tarrytown, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 3365,
+ "parcels_without_district": 14,
+ "parcels_by_district": {
+  "R-80": 29,
+  "R-20": 98,
+  "R-7.5": 1233,
+  "R-60": 102,
+  "R-15": 160,
+  "R-30": 17,
+  "R-40": 3,
+  "M-2": 170,
+  "R-10": 455,
+  "RR": 159,
+  "M-1.5": 140,
+  "R-5": 39,
+  "GB": 55,
+  "M-1": 120,
+  "M-3": 238,
+  "MU": 9,
+  "WD": 9,
+  "WGBD": 246,
+  "ID": 15,
+  "HC": 8,
+  "OB": 18,
+  "LB": 4,
+  "NS": 22,
+  "M-4": 2
+ },
+ "excluded_district_parcels": 2206,
+ "multifamily_district_parcels": 670,
+ "held_district_parcels": {
+  "RR": {
+   "parcels": 159,
+   "why": "county label 'RR' is not in the verified district ledger; resolve against the adopted map"
+  },
+  "GB": {
+   "parcels": 55,
+   "why": "county label 'GB' is not in the verified district ledger; resolve against the adopted map"
+  },
+  "WGBD": {
+   "parcels": 246,
+   "why": "envelope-only: no density standard exists (coverage 35% of dry land, 3 stories); dry-land area not measured, so no yield is printed"
+  },
+  "ID": {
+   "parcels": 15,
+   "why": "TOD route only on parcels of 1 acre or more within 100 ft of direct Metro-North platform access (\u00a7305-41A(10)); platform distance not measured"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 4,
+ "set_aside": {
+  "existing apartment buildings (class-411 equivalent)": 368,
+  "public / institutional / exempt": 4,
+  "units on a shared common lot (one polygon, several parcel keys: condo / association)": 1,
+  "under 6 units as-of-right": 293
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 4
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Tarrytown rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 29,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}

@@ -45,9 +45,13 @@
   "MMV:RM-SC": 1,
   "MMV:MC-2": 13
  },
- "excluded_district_parcels": 8538,
+ "excluded_district_parcels": 8530,
  "multifamily_district_parcels": 759,
  "held_district_parcels": {
+  "MMV:PB": {
+   "parcels": 8,
+   "why": "county label 'PB' is not in the verified district ledger; resolve against the adopted map"
+  },
   "MMV:RM-1/P": {
    "parcels": 2,
    "why": "county composite label (RM-1 with a '/P' suffix): resolve against the adopted map before pricing"

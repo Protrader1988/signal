@@ -64,10 +64,28 @@
    "note": "reading of \u00a7305-29A(4)(d) applied: every minimum standard rises 10% for each unit beyond the first (INTERPRETATION, flagged: the 'number already noted' is read as one); at most 4 units per building, building separation at least the taller height (min 25 ft); height BLANK in the codified schedule (U2): no floor-area check"
   }
  },
- "excluded": {},
+ "excluded": {
+  "R-80": "one-family (R-5 two-family) district (Attachment 5; verified exclusion)",
+  "R-60": "one-family (R-5 two-family) district (Attachment 5; verified exclusion)",
+  "R-40": "one-family (R-5 two-family) district (Attachment 5; verified exclusion)",
+  "R-30": "one-family (R-5 two-family) district (Attachment 5; verified exclusion)",
+  "R-20": "one-family (R-5 two-family) district (Attachment 5; verified exclusion)",
+  "R-15": "one-family (R-5 two-family) district (Attachment 5; verified exclusion)",
+  "R-10": "one-family (R-5 two-family) district (Attachment 5; verified exclusion)",
+  "R-7.5": "one-family (R-5 two-family) district (Attachment 5; verified exclusion)",
+  "R-5": "one-family (R-5 two-family) district (Attachment 5; verified exclusion)",
+  "OB": "no multifamily (\u00a7305-34)",
+  "MU": "multifamily needs a compatible use permit (\u00a7305-35C)",
+  "LB": "one- and two-family only (\u00a7305-36)",
+  "NS": "no more than two units (\u00a7305-37)",
+  "HC": "multifamily by compatible use permit only (\u00a7305-38E)",
+  "WD": "no residential use (Column 2; \u00a7305-43 full text unread)"
+ },
  "held_districts": {
   "ID": "TOD route only on parcels of 1 acre or more within 100 ft of direct Metro-North platform access (\u00a7305-41A(10)); platform distance not measured",
-  "WGBD": "envelope-only: no density standard exists (coverage 35% of dry land, 3 stories); dry-land area not measured, so no yield is printed"
+  "WGBD": "envelope-only: no density standard exists (coverage 35% of dry land, 3 stories); dry-land area not measured, so no yield is printed",
+  "GB": "county label 'GB' is not in the verified district ledger; resolve against the adopted map",
+  "RR": "county label 'RR' is not in the verified district ledger; resolve against the adopted map"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision",

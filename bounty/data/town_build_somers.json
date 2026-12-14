@@ -1,0 +1,63 @@
+{
+ "town": "Town of Somers, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 9304,
+ "parcels_without_district": 4,
+ "parcels_by_district": {
+  "R-80": 1712,
+  "R-120": 209,
+  "R-40": 2508,
+  "R-10": 1940,
+  "NS": 67,
+  "BC": 10,
+  "OLI": 12,
+  "PH": 13,
+  "CS": 10,
+  "DRD": 2649,
+  "MFR-H": 122,
+  "B-HP": 45,
+  "OB-100": 2,
+  "CRO": 1
+ },
+ "excluded_district_parcels": 9078,
+ "multifamily_district_parcels": 13,
+ "held_district_parcels": {
+  "NS": {
+   "parcels": 67,
+   "why": "PROVISIONAL (standalone multifamily not listed)"
+  },
+  "BC": {
+   "parcels": 10,
+   "why": "county label 'BC' is absent from the codified chapter (verification)"
+  },
+  "CS": {
+   "parcels": 10,
+   "why": "PROVISIONAL (no per-unit density)"
+  },
+  "MFR-H": {
+   "parcels": 122,
+   "why": "multifamily residence district is a Town Board floating zone (\u00a7170-13; establishment lapses without site plan approval in 12 months): not priced on the county depiction"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 2,
+ "set_aside": {
+  "existing apartment buildings (class-411 equivalent)": 4,
+  "public / institutional / exempt": 1,
+  "under 6 units as-of-right": 6
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 2
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Somers rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 37,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}

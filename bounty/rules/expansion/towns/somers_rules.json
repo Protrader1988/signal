@@ -15,8 +15,23 @@
    "note": "multifamily required in any PH development; multifamily category FAR max 0.06 of the parcel (all uses 0.20); building coverage 15%; 2.5 stories / 30 ft; Planning Board site master plan required; at least 15% of units affordable (Article XIA)"
   }
  },
- "excluded": {},
- "held_districts": {},
+ "excluded": {
+  "R-120": "one-family district (\u00a7170-12; verified exclusion)",
+  "R-80": "one-family district (\u00a7170-12; verified exclusion)",
+  "R-40": "one-family district (\u00a7170-12; verified exclusion)",
+  "R-10": "one-family district (\u00a7170-12; verified exclusion)",
+  "DRD": "density capped at the conventional one-family yield (\u00a7170-13.1; verified exclusion)",
+  "B-HP": "verified exclusion (Article IV)",
+  "OLI": "verified exclusion (Article VIA)",
+  "OB-100": "verified exclusion (Article VIII)",
+  "CRO": "verified exclusion"
+ },
+ "held_districts": {
+  "MFR-H": "multifamily residence district is a Town Board floating zone (\u00a7170-13; establishment lapses without site plan approval in 12 months): not priced on the county depiction",
+  "NS": "PROVISIONAL (standalone multifamily not listed)",
+  "CS": "PROVISIONAL (no per-unit density)",
+  "BC": "county label 'BC' is absent from the codified chapter (verification)"
+ },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],

@@ -7,7 +7,7 @@
  "district_basis": "Westchester County Zoning_ecode compilation (MUN 'TUC'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
  "unit_divisor": 795,
  "districts": {
-  "Apartment 3": {
+  "AP 3": {
    "cite": "\u00a74-4.1.2; \u00a74-4.3; \u00a74-4.7; \u00a74-4.2",
    "sfdu": 950,
    "far": 1.0,
@@ -17,15 +17,17 @@
   }
  },
  "excluded": {
-  "Residence A-10": "no multifamily as-of-right (verified exclusion)",
-  "Residence A-5": "no multifamily as-of-right (verified exclusion)",
-  "Residence B": "no multifamily as-of-right (verified exclusion)",
-  "Business/Residential": "no multifamily as-of-right (verified exclusion)",
-  "Business": "no multifamily as-of-right (verified exclusion)",
-  "Industry": "no multifamily as-of-right (verified exclusion)",
-  "General Commercial": "no multifamily as-of-right (verified exclusion)"
+  "RES A-10": "no multifamily as-of-right (verified exclusion)",
+  "RES A-5": "no multifamily as-of-right (verified exclusion)",
+  "RES B": "no multifamily as-of-right (verified exclusion)",
+  "BUS RES": "no multifamily as-of-right (verified exclusion)",
+  "BUS": "no multifamily as-of-right (verified exclusion)",
+  "IND": "no multifamily as-of-right (verified exclusion)",
+  "GC": "no multifamily as-of-right (verified exclusion)"
  },
- "held_districts": {},
+ "held_districts": {
+  "UNZONED": "county depiction marks these parcels unzoned: no district to price"
+ },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],

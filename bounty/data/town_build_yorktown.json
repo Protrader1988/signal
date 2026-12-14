@@ -1,0 +1,75 @@
+{
+ "town": "Town of Yorktown, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 14384,
+ "parcels_without_district": 1,
+ "parcels_by_district": {
+  "R1-40": 1787,
+  "R1-200": 481,
+  "R1-20": 6366,
+  "R1-10": 1926,
+  "C-4": 57,
+  "C-3": 29,
+  "R-2": 150,
+  "T": 2,
+  "C-1": 14,
+  "RSP-2": 145,
+  "C-2": 80,
+  "R1-160": 304,
+  "R-3": 764,
+  "O": 46,
+  "R1-80": 901,
+  "CR": 5,
+  "CRC": 2,
+  "CC": 95,
+  "OB": 11,
+  "I-1": 15,
+  "RSP-1": 1013,
+  "C-2R": 87,
+  "I-2": 34,
+  "IN": 1,
+  "RSP-3": 68
+ },
+ "excluded_district_parcels": 12512,
+ "multifamily_district_parcels": 764,
+ "held_district_parcels": {
+  "T": {
+   "parcels": 2,
+   "why": "Transitional Zone: Town Board rezoning vehicle (Article XVII); not as-of-right"
+  },
+  "CR": {
+   "parcels": 5,
+   "why": "PROVISIONAL"
+  },
+  "RSP-1": {
+   "parcels": 1013,
+   "why": "age-oriented community (senior-restricted)"
+  },
+  "C-2R": {
+   "parcels": 87,
+   "why": "PROVISIONAL (bulk unresolved, G-2)"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 10,
+ "set_aside": {
+  "existing apartment buildings (class-411 equivalent)": 695,
+  "units on a shared common lot (one polygon, several parcel keys: condo / association)": 1,
+  "public / institutional / exempt": 3,
+  "under 6 units as-of-right": 55
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 10
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Yorktown rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 253,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}
