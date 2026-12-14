@@ -21,7 +21,7 @@ def get(url, params):
             return r
         except Exception as e:
             last = e; time.sleep(5 * (i + 1))
-    raise last
+    raise RuntimeError(f"{last} at {url}")
 def pull(layer_url, where="1=1", fields="*"):
     ids = get(layer_url + "/query", {"where": where, "returnIdsOnly": "true", "f": "json"}).get("objectIds") or []
     ids.sort(); feats = []
