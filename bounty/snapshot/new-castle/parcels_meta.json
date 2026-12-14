@@ -1,0 +1,112 @@
+{
+ "town": "Town of New Castle, NY",
+ "fetched_utc": "2026-12-14T16:43:05.239594+00:00",
+ "layers": {
+  "county_zoning_ecode": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 50,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "B-D",
+    "B-R",
+    "B-RO-20",
+    "B-RP",
+    "I-G",
+    "I-P",
+    "MFPD",
+    "MFR-C",
+    "MFR-M",
+    "MFR-M/I-P",
+    "R-1/2A",
+    "R-1/4A",
+    "R-1A",
+    "R-2A"
+   ]
+  },
+  "county_zoning_mun": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 50,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "NWC"
+   ]
+  }
+ },
+ "layer_fields": {
+  "county_zoning_ecode": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ],
+  "county_zoning_mun": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ]
+ },
+ "county_parcels": {
+  "url": "https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/399",
+  "name": "New Castle Parcels",
+  "parcels": 6713,
+  "last_edit": null
+ },
+ "parcels": 6713,
+ "addresses_indexed": 6213,
+ "layers_agree_counts": {
+  "": 6713
+ }
+}
