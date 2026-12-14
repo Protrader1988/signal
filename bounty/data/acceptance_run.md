@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-14T18:52:59Z · finished 2026-12-14T18:53:42Z · code 755e14ee
+Started 2026-12-14T18:57:55Z · finished 2026-12-14T18:59:15Z · code 3279beae
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (13 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 18:53 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 18:58 2026-12-14 18:59 UTC
 
 ```
 == brief_test.mjs
@@ -457,7 +457,15 @@ PASS  XT6 greenburgh: no blank, None or placeholder field in any brief; every br
 PASS  XT7 greenburgh: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 greenburgh: every parcel in a 6+ district is accounted for: 30 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 2091, 'public / institutional / exempt': 12, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 7, 'below the minimum lot area for every 6+ form': 191, 'under 6 units as-of-right': 6} = 2337 of 2337 district parcels; 12 parcels without a district on the layer named
 PASS  XT9 greenburgh: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
-NOT YET  XT0 greenwich: rules on file, build waiting on its parcel snapshot (bounty/snapshot/greenwich/parcels.csv)
+PASS  XT1 greenwich: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (285 briefs; districts ['CGB', 'CGBR', 'GB', 'GBO', 'LB', 'LBR-2'])
+PASS  XT2 greenwich: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (285/285)
+PASS  XT3 greenwich: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 greenwich: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (4 priced, 281 ceiling-only)
+PASS  XT5 greenwich: one brief file per finder row and no orphan briefs (285 files, 285 rows)
+PASS  XT6 greenwich: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 greenwich: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 greenwich: every parcel in a 6+ district is accounted for: 285 briefs + named set-asides {'nursing-home conversion route only: an existing, vacant nursing home converted by Summary Review; no new-construction yield; site-specific (no nursing home identified on this parcel record)': 11876, 'condominium units / common elements': 6, 'public / institutional / exempt': 30, 'under 6 units as-of-right': 559} = 12756 of 12756 district parcels; 22 parcels without a district on the layer named
+PASS  XT9 greenwich: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-PHD-E 9, RA-C4 147, R-C12 6, RA-C2 71, BEX-50 1, RA-CC4 1, RA-CC4-HO 33, RA-C1 26, R-C7 11, R-PHD-SU 8, zz 3, RC-12-HO 3, P 6, RC-7-HO 2, GB-IND-RE 2, R-PR 17, H-1 2, H-2 2, R-C20 6, LBR 1, W 1, RC-20-HO 1
 PASS  XT1 harrison: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['GA', 'MF', 'MFR'])
 PASS  XT2 harrison: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
 PASS  XT3 harrison: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -711,12 +719,12 @@ PASS  XT7 yorktown: release state matches town_release.json (HELD: not live unti
 PASS  XT8 yorktown: every parcel in a 6+ district is accounted for: 10 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 695, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 55} = 764 of 764 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 yorktown: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: T 2, CR 5, RSP-1 1013, C-2R 87
 == ui_test.py
-PASS  UI1 every finder row is reachable from search by its print key (15727 town rows + 103 Bronx briefs; print keys unique across towns)
+PASS  UI1 every finder row is reachable from search by its print key (16012 town rows + 103 Bronx briefs; print keys unique across towns)
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
 PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
 PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
 PASS  UI5 owner / developer index: 189,352 names, 319,262 records from 32 sources; the best-known names return records: LUMAJ 295, TINAJ 90, RROKU 11, WESTORCHARD 276
-PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 642 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
+PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 653 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 PASS  UI7 address and name matching: 7 address cases ('8 First Ave' finds the roll's '8 FIRST AV ,S'; a wrong house number does not) and 4 name cases ('Marsha Jackson' finds 'JACKSON, MARSHA') give the expected result in the builder and identically in the page's JS
 == finder_helper_test.py
 PASS  FH1 address search: '8 First Ave', the roll form '8 FIRST AV ,S' and '8 First Ave Mount Vernon' each open the 8 First Ave lot page (3/3); '1720 boone avenue bronx' opens the Boone lot
@@ -736,13 +744,13 @@ PASS  LB sample traced end to end: 61 lots (White Plains 12, Mount Vernon 12, Ne
 PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release record, read log, commit or verification file, DOB / ZAP evidence)
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 103 (now read from MapPLUTO per BBL, summed or joined for assemblies)
-PASS  LM-3 lots with no address or owner: 2526 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 610 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-3 lots with no address or owner: 2566 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 682 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
-PASS  LN no-blanks gate: every field of all 15830 lots is populated from its source, or is a named open item with its route (2604 MISSING items, each with a route); blanks or placeholders: 0
+PASS  LN no-blanks gate: every field of all 16115 lots is populated from its source, or is a named open item with its route (2684 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
 ```
 
 ## Aggregate
 
-TOTAL: 682 PASS / 0 FAIL (counted from the lines above; code 755e14ee, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 691 PASS / 0 FAIL (counted from the lines above; code 3279beae, clean committed tree for engine, envelope and rules at run start)
