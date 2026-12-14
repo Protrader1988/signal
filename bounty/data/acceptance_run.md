@@ -1,8 +1,8 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-14T16:53:07Z · finished 2026-12-14T16:53:50Z · code af1566b3
+Started 2026-12-14T17:02:31Z · finished 2026-12-14T17:03:33Z · code bd5aacb8
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (13 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 16:53 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 17:03 UTC
 
 ```
 == brief_test.mjs
@@ -330,10 +330,10 @@ PASS  YB1 every YIMBY item carries a verification state (32 items)
 PASS  YB2 every VERIFIED item shows its DOB NOW / ZAP evidence (11 verified)
 PASS  YB3 leads stay leads: no YIMBY item appears in a brief or finder file (0 found)
 == expansion_town_test.py
-PASS  XT9 norwalk: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 NOT YET  XT0 ossining: rules on file, build waiting on its parcel snapshot (bounty/snapshot/ossining/parcels.csv)
 NOT YET  XT0 pelham: rules on file, build waiting on its parcel snapshot (bounty/snapshot/pelham/parcels.csv)
 NOT YET  XT0 pleasantville: rules on file, build waiting on its parcel snapshot (bounty/snapshot/pleasantville/parcels.csv)
+NOT YET  XT0 ridgefield: rules on file, build waiting on its parcel snapshot (bounty/snapshot/ridgefield/parcels.csv)
 NOT YET  XT0 rye: rules on file, build waiting on its parcel snapshot (bounty/snapshot/rye/parcels.csv)
 NOT YET  XT0 scarsdale: rules on file, build waiting on its parcel snapshot (bounty/snapshot/scarsdale/parcels.csv)
 NOT YET  XT0 sleepy-hollow: rules on file, build waiting on its parcel snapshot (bounty/snapshot/sleepy-hollow/parcels.csv)
@@ -373,4 +373,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 301 PASS / 0 FAIL (counted from the lines above; code af1566b3, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 300 PASS / 0 FAIL (counted from the lines above; code bd5aacb8, clean committed tree for engine, envelope and rules at run start)
