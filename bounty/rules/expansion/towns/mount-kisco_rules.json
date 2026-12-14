@@ -1,0 +1,90 @@
+{
+ "town": "Mount Kisco",
+ "state": "NY",
+ "name": "Village/Town of Mount Kisco, NY",
+ "verified": "Muse verification 2026-12-12 (mount-kisco-verification-2026-12-12.md): 6 firm routes (Downtown Overlay, CN townhouse, CL-1 townhouse, RM-10, RM-12 size-conditioned, RM-29 size-conditioned).",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'MTK'; last edited 2022-05-03): COUNTY DEPICTION of the PRE-2019 map (legacy CD-2 / RD labels; no CL-1 and no Downtown Overlay polygons); parcels in the 2019 change areas are flagged OPEN FETCH",
+ "unit_divisor": 795,
+ "districts": {
+  "RM-10": {
+   "cite": "\u00a7110-12B(1)(c), C(2)",
+   "sfdu": 1500,
+   "cov": 0.25,
+   "stories": 2,
+   "minlot": 10000,
+   "note": "permitted on sites of 10,000 SF or more; 2.5 stories or 35 ft counted as 2 floors; building coverage 25%; net lot area per unit (gross lot used here)"
+  },
+  "RM-12": {
+   "cite": "\u00a7110-13B(1)(e), C(3)",
+   "sfdu": 4500,
+   "cov": 0.3,
+   "stories": 2,
+   "minlot": 40000,
+   "note": "SIZE-CONDITIONED: permitted only on sites of 40,000 SF or more (special permit below); 2.5 stories counted as 2"
+  },
+  "RM-29": {
+   "cite": "\u00a7110-14B(1)(e), C(3)",
+   "sfdu": 1500,
+   "cov": 0.3,
+   "stories": 6,
+   "minlot": 40000,
+   "note": "SIZE-CONDITIONED: permitted only on sites of 40,000 SF or more; 6 stories or 70 ft; C(1) prints both a tiered and a flat 30% coverage (flat 30% applied)"
+  },
+  "CN": {
+   "cite": "\u00a7110-18B(1)(k), C(7) (townhouse route)",
+   "sfdu": 2500,
+   "cov": 0.35,
+   "stories": 3,
+   "minlot": 7500,
+   "note": "townhouses only (no general multifamily): 2,500 SF per unit, building coverage 35%, 3 stories / 35 ft, max 6 units per row; no overall unit cap"
+  }
+ },
+ "excluded": {
+  "RDX": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "ML": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "GR": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "CB-1": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "CB-2": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "CD": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "RT-6": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "CL": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "OG": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "OD": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "PRD": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "H": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "RS-12": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "RS-9": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "RS-6": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "OC": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "CD-2": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "RD": "no 6+ general multifamily as-of-right (verified exclusion)",
+  "PD": "no 6+ general multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "CL-1": "firm townhouse route (\u00a7110-19.1) but not on the pre-2019 county depiction",
+  "DO": "Downtown Overlay (\u00a7110-27.4) opt-in firm route; not on the county depiction"
+ },
+ "flags_all": [
+  "District from the pre-2019 county depiction: the 2019 rezoning areas (L.L. 1-2019) are not on it; verify against the adopted map before any decision",
+  "Downtown Overlay (opt-in, \u00a7110-27.4) may apply to downtown parcels; not joined per parcel"
+ ],
+ "parking": "multifamily studio 1.25 / 1BR 1.5 / 2BR 2.0 / 3BR 2.0 spaces per unit plus 0.25 guest per unit (Attachment 2 via \u00a7110-28K(1)); Downtown Overlay opt-in sites 1 per unit plus 0.25 per bedroom",
+ "parking_source": "Mount Kisco Ch. 110 \u00a7110-28 and Attachment 2",
+ "town_lines": [
+  "Inclusionary: none (no mandatory set-aside, AMI band or housing fee-in-lieu in the code, verified)"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}
