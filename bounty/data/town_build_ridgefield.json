@@ -1,0 +1,39 @@
+{
+ "town": "Town of Ridgefield, CT",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 10676,
+ "parcels_without_district": 0,
+ "parcels_by_district": {
+  "TOWN-WIDE: zero as-of-right 6+ routes (verified negative)": 10676
+ },
+ "excluded_district_parcels": 10676,
+ "multifamily_district_parcels": 0,
+ "held_district_parcels": {},
+ "unledgered_district_codes": {},
+ "briefs": 0,
+ "set_aside": {},
+ "screen": {},
+ "recorded_sales_in_hand": 512,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 0,
+ "sources": {
+  "parcels": {
+   "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+   "where": "Town_Name='Ridgefield'",
+   "parcels": 10676,
+   "last_edit": "2026-11-12",
+   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+  },
+  "district_layer": null,
+  "district_layer_last_edit": null,
+  "sales": {
+   "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+   "where": "town='Ridgefield' AND daterecorded>='2020-10-01'",
+   "rows": 2098,
+   "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b), sales of $2,000+ by grand list year",
+   "latest": "2025-09-30T00:00:00.000"
+  }
+ }
+}

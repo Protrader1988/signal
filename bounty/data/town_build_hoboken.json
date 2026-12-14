@@ -1,0 +1,75 @@
+{
+ "town": "City of Hoboken, NJ",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 18909,
+ "parcels_without_district": 85,
+ "parcels_by_district": {
+  "R-3": 3342,
+  "C-3": 1290,
+  "I-2": 415,
+  "RPA": 1587,
+  "R-1": 4497,
+  "C-1": 119,
+  "C-2": 344,
+  "R-2": 4061,
+  "C-4": 1,
+  "I-1": 27,
+  "I-1 (W)": 3029,
+  "R-CP": 96,
+  "UD": 12,
+  "W (N)": 4
+ },
+ "excluded_district_parcels": 3571,
+ "multifamily_district_parcels": 12244,
+ "held_district_parcels": {
+  "C-3": {
+   "parcels": 1290,
+   "why": "verification memo: excluded for new residential (\u00a7196-19C); supplement verbatim \u00a7196-19E: residential and mixed-use P; HELD for Muse"
+  },
+  "RPA": {
+   "parcels": 1587,
+   "why": "redevelopment plan area: governed by its own plan (at least 20% affordable per \u00a765A-4), never priced as a firm general district"
+  },
+  "C-1": {
+   "parcels": 119,
+   "why": "verification memo: firm; supplement verbatim \u00a7196-19E: residential buildings not allowed, mixed-use conditional; HELD for Muse"
+  },
+  "C-4": {
+   "parcels": 1,
+   "why": "supplement: Hospital District (Block 53), residential not allowed; HELD for Muse"
+  },
+  "UD": {
+   "parcels": 12,
+   "why": "zone layer label 'UD' is not in the verified district ledger; resolve against the adopted map"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 76,
+ "set_aside": {
+  "public / institutional / exempt": 90,
+  "condominium units / common elements": 525,
+  "existing apartment buildings (class-411 equivalent)": 91,
+  "under 6 units as-of-right": 1015,
+  "below the minimum lot area for every 6+ form": 10447
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 76
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 867,
+ "sources": {
+  "parcels": {
+   "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+   "where": "MUN_NAME='HOBOKEN CITY'",
+   "parcels": 18909,
+   "last_edit": "2026-11-05",
+   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+  },
+  "district_layer": "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Hoboken_Zoning_Districts/FeatureServer/0",
+  "district_layer_last_edit": "2022-12-05",
+  "sales": null
+ }
+}
