@@ -1,0 +1,44 @@
+{
+ "town": "City of Jersey City, NJ",
+ "zoning_layers": [
+  {
+   "name": "njtpa_zoning",
+   "url": "https://gis.njtpa.org/server/rest/services/LandUse/NJTPA_Zoning/FeatureServer/7",
+   "code_field": "ZONE"
+  }
+ ],
+ "parcels": {
+  "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+  "where": "MUN_NAME='JERSEY CITY CITY'",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)",
+  "fields": {
+   "printkey": "PAMS_PIN",
+   "address": [
+    "PROP_LOC"
+   ],
+   "owner": "OWNER_NAME",
+   "class": "PROP_CLASS",
+   "lot_sf": "Shape__Area"
+  },
+  "extra": [
+   "PCLBLOCK",
+   "PCLLOT",
+   "PCLQCODE",
+   "LAND_VAL",
+   "IMPRVT_VAL",
+   "NET_VALUE",
+   "CALC_ACRE",
+   "BLDG_DESC",
+   "LAND_DESC",
+   "PROP_USE",
+   "BLDG_CLASS",
+   "DEED_DATE",
+   "SALE_PRICE",
+   "SALES_CODE",
+   "DWELL",
+   "COMM_DWELL",
+   "YR_CONSTR",
+   "ADD_LOTS1"
+  ]
+ }
+}
