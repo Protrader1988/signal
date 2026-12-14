@@ -63,9 +63,11 @@ def envelope_simple(R, lot):
     if R.get("escalating"):   # Tarrytown M districts: base lot + per-unit lot, every minimum standard raised 10% per unit beyond the first (§305-29A(4)(d), reading flagged)
         div = R.get("unit_divisor_override") or 795; E = R["escalating"]
         n = 0
-        while (E["base"] + E["add"] * n) * (1 + E["step"] * n) <= lot: n += 1
+        k = E.get("base_n", 1)   # units covered by the base lot area
+        while (E["base"] + E["add"] * max(0, n + 1 - k)) * (1 + E["step"] * n) <= lot and n < 100000: n += 1
         u = n   # n units fit: required lot for n units = (base + add x (n-1)) x (1 + step x (n-1))
-        how = f"{R['cite']}: units = largest n with ({E['base']:,} + {E['add']:,} x (n-1)) x (1 + {E['step']:.0%} x (n-1)) SF <= lot"
+        how = (f"{R['cite']}: units = largest n with ({E['base']:,} + {E['add']:,} x (n-1)) x (1 + {E['step']:.0%} x (n-1)) SF <= lot" if E["step"] else
+               f"{R['cite']}: {E['base']:,} SF of lot for the first {k} units plus {E['add']:,} SF per additional unit")
         if R.get("cov") and R.get("stories"):
             u2 = math.floor(R["cov"] * lot * R["stories"] / div)
             if u2 < u: u = u2

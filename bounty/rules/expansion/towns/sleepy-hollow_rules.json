@@ -1,0 +1,78 @@
+{
+ "town": "Sleepy Hollow",
+ "state": "NY",
+ "name": "Village of Sleepy Hollow, NY",
+ "verified": "Muse verification 2026-12-12 (sleepy-hollow-verification-2026-12-12.md): READY on R-5, R-6, C-2, and C-1 in mixed-use form only; Ch. 450 codified through L.L. 9-2026.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'SLH'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "R-5": {
+   "cite": "Ch. 450 Attachment 1 p. 3 (multiple dwelling P)",
+   "escalating": {
+    "base": 5000,
+    "add": 1500,
+    "step": 0,
+    "base_n": 3
+   },
+   "cov": 0.3,
+   "stories": 4,
+   "note": "45 ft read as 4 stories (inference); usable open space 100 SF per unit; \u00a7450-36E: combining two or more lots in a residential district needs a special permit (single-lot development unaffected)"
+  },
+  "R-6": {
+   "cite": "Ch. 450 Attachment 1 p. 3 (multiple dwelling P)",
+   "escalating": {
+    "base": 10000,
+    "add": 500,
+    "step": 0,
+    "base_n": 15
+   },
+   "cov": 0.25,
+   "stories": 10,
+   "note": "100 ft read as 10 stories (inference); \u00a7450-36E lot-consolidation gate"
+  },
+  "C-2": {
+   "cite": "Ch. 450 Attachment 1 p. 6 ('As in R-5, plus'); \u00a7450-122 (underlying FAR 1.4, 45 ft / 4 stories)",
+   "far": 1.4,
+   "note": "no minimum lot, no maximum coverage; FAR governs; 25 ft yard where abutting a residential district"
+  }
+ },
+ "excluded": {
+  "R-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-2A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-3": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-4": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-4A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "H": "no 6+ multifamily as-of-right (verified exclusion)",
+  "CEM": "no 6+ multifamily as-of-right (verified exclusion)",
+  "P": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PP": "no 6+ multifamily as-of-right (verified exclusion)",
+  "RF": "no 6+ multifamily as-of-right (verified exclusion)",
+  "SRF": "no 6+ multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "C-1": "FIRM in mixed-use form (upper-floor units over a nonresidential first story, \u00a7450-51) with no density basis; the C-1 envelope figures are not in the verified extract here"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "multifamily 1 per unit plus 1/2 per bedroom (\u00a7450-41E); waived on lots 30 ft wide or less; no parking fee-in-lieu",
+ "parking_source": "Sleepy Hollow Ch. 450 \u00a7450-41",
+ "town_lines": [
+  "Inclusionary: none attaches to as-of-right multifamily (Ch. 105 applies only to Lighthouse Landing)"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

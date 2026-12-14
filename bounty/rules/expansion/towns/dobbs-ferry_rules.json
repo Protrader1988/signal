@@ -1,0 +1,136 @@
+{
+ "town": "Dobbs Ferry",
+ "state": "NY",
+ "name": "Village of Dobbs Ferry, NY",
+ "verified": "Muse verification 2026-12-12 (dobbs-ferry-verification-2026-12-12.md): 12 firm districts confirmed, 0 figures corrected.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'DBF'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "MDR-2": {
+   "cite": "Ch. 300 Table A-1 (MF dwelling PP), Tables B-2, B-6",
+   "sfdu": 800,
+   "cov": 0.4,
+   "stories": 3,
+   "minlot": 20000,
+   "note": "density on NET lot area (\u00a7300-34A(2): gross less 50% of slopes \u226525% and 25% of slopes 15-25%); slopes not measured, so gross lot area is used (an upper bound)"
+  },
+  "MDR-H": {
+   "cite": "Table A-1, Table B-2",
+   "sfdu": 2500,
+   "cov": 0.3,
+   "stories": 3,
+   "minlot": 20000,
+   "note": "density on NET lot area (\u00a7300-34A(2): gross less 50% of slopes \u226525% and 25% of slopes 15-25%); slopes not measured, so gross lot area is used (an upper bound); height in feet unresolved (G-10(b)), 3 stories"
+  },
+  "B": {
+   "cite": "Table A-1, Tables B-2, B-6",
+   "sfdu": 800,
+   "cov": 0.3,
+   "stories": 3,
+   "minlot": 5000,
+   "note": "density on NET lot area (\u00a7300-34A(2): gross less 50% of slopes \u226525% and 25% of slopes 15-25%); slopes not measured, so gross lot area is used (an upper bound)"
+  },
+  "MF-1": {
+   "cite": "Table A-1, Tables B-2, B-6",
+   "sfdu": 6000,
+   "cov": 0.3,
+   "stories": 3,
+   "minlot": 5000,
+   "note": "density on NET lot area (\u00a7300-34A(2): gross less 50% of slopes \u226525% and 25% of slopes 15-25%); slopes not measured, so gross lot area is used (an upper bound)"
+  },
+  "MF-2": {
+   "cite": "Table A-1, Table B-2",
+   "sfdu": 3500,
+   "cov": 0.3,
+   "stories": 3,
+   "minlot": 10000,
+   "note": "density on NET lot area (\u00a7300-34A(2): gross less 50% of slopes \u226525% and 25% of slopes 15-25%); slopes not measured, so gross lot area is used (an upper bound)"
+  },
+  "MF-3": {
+   "cite": "Table A-1, Tables B-2, B-6",
+   "sfdu": 2500,
+   "cov": 0.4,
+   "stories": 4,
+   "minlot": 5000,
+   "note": "density on NET lot area (\u00a7300-34A(2): gross less 50% of slopes \u226525% and 25% of slopes 15-25%); slopes not measured, so gross lot area is used (an upper bound)"
+  },
+  "MF-4": {
+   "cite": "Table A-1, Tables B-2, B-6",
+   "sfdu": 1750,
+   "cov": 0.4,
+   "stories": 3,
+   "minlot": 20000,
+   "note": "density on NET lot area (\u00a7300-34A(2): gross less 50% of slopes \u226525% and 25% of slopes 15-25%); slopes not measured, so gross lot area is used (an upper bound)"
+  },
+  "DB": {
+   "cite": "Table A-2, Table B-8 note (d), \u00a7300-36C(2)",
+   "forms": [
+    {
+     "name": "Downtown building (no density cap; ground floor nonresidential on a public street)",
+     "cite": "Table B-8",
+     "cov": 0.8,
+     "stories": 3,
+     "nonres": 1
+    }
+   ],
+   "note": "no minimum lot area and no density cap: 'It is up to the developer to determine the number of units, subject to the approval of the Board of Trustees' (note (d)); the 4th story is discretionary"
+  },
+  "DT": {
+   "cite": "Table A-2, Table B-8 note (d)",
+   "cov": 0.6,
+   "stories": 3,
+   "note": "no density cap (note (d)); 3 stories / 35 ft; coverage 60%; exempt from the ground-floor prohibition"
+  },
+  "DG": {
+   "cite": "Table A-2, Table B-8 note (d), \u00a7300-36C(2)",
+   "forms": [
+    {
+     "name": "Downtown building (ground floor nonresidential on a public street)",
+     "cite": "Table B-8",
+     "cov": 0.7,
+     "stories": 3,
+     "nonres": 1
+    }
+   ],
+   "note": "no density cap (note (d))"
+  },
+  "WF-B": {
+   "cite": "Table A-3, Table B-9 (note 1: GROSS lot area)",
+   "sfdu": 2500,
+   "cov": 0.27,
+   "stories": 4,
+   "note": "45 ft or 4 stories, no more than 35 ft above the Palisade Street curb"
+  },
+  "CP": {
+   "cite": "Table A-3, Table B-10 (note 1: GROSS lot area); \u00a7300-54F",
+   "sfdu": 1800,
+   "cov": 0.3,
+   "stories": 5,
+   "note": "5 stories / 65 ft; \u00a7300-54F cluster consistency condition (Correction 2)"
+  }
+ },
+ "excluded": {},
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision",
+  "Downtown DB / DT / DG: unit count is the developer's subject to Board of Trustees approval (Table B-8 note (d)); minimum unit 600 SF"
+ ],
+ "parking": "Appendix C Table C-1 (residential ratios per the verified table); requirements may be waived or reduced by the Board of Trustees or Planning Board where adequate on-street parking exists (footnote 1)",
+ "parking_source": "Dobbs Ferry Ch. 300 Appendix C, Table C-1",
+ "town_lines": [
+  "Inclusionary \u00a7300-40: 10+ units at least 10% affordable (5-9 units one unit; the Village Board may require up to 15% on appropriate sites); rental \u226460% AMI, for-sale \u226480% AMI; a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}
