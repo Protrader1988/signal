@@ -1,4 +1,21 @@
 {
- "failed_utc": "2026-12-14T17:47:53.125758+00:00",
- "error": "{'code': 500, 'message': 'json', 'details': []} at https://stamfordgis.org/public/rest/services/AGOL_Zoning/MapServer/3"
+ "town": "City of Stamford, CT",
+ "fetched_utc": "2026-12-14T18:37:59.647187+00:00",
+ "layers": {},
+ "parcel_backbone": {
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+  "where": "Town_Name='Stamford'",
+  "parcels": 25717,
+  "last_edit": "2026-11-12",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+ },
+ "parcels": 25717,
+ "addresses_indexed": 24943,
+ "sales": {
+  "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+  "where": "town='Stamford' AND daterecorded>='2020-10-01'",
+  "rows": 9989,
+  "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b)",
+  "latest": "2025-09-30T00:00:00.000"
+ }
 }
