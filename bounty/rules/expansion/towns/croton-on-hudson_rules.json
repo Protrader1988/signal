@@ -1,0 +1,60 @@
+{
+ "town": "Croton-on-Hudson",
+ "state": "NY",
+ "name": "Village of Croton-on-Hudson, NY",
+ "verified": "Muse verification 2026-12-12 (croton-on-hudson-verification-2026-12-12.md): READY; 1 firm district (RC) confirmed in full; 19 excluded rows.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'CRO'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "RC": {
+   "cite": "\u00a7230-14A(2), \u00a7230-34 Multiple-Residence column",
+   "sfdu": 3000,
+   "far": 0.55,
+   "cov": 0.3,
+   "stories": 2,
+   "minlot": 174240,
+   "note": "4-acre minimum lot; 3,000 SF per unit; FAR 0.55; 2 stories / 30 ft; coverage 30%; single ownership of the whole lot for the life of the building"
+  }
+ },
+ "excluded": {
+  "RA-5": "no 6+ multifamily as-of-right (verified exclusion)",
+  "RA-25": "no 6+ multifamily as-of-right (verified exclusion)",
+  "RA-40": "no 6+ multifamily as-of-right (verified exclusion)",
+  "RB": "no 6+ multifamily as-of-right (verified exclusion)",
+  "RA-9": "no 6+ multifamily as-of-right (verified exclusion)",
+  "C-2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "C-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "O-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "O-2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "WC": "no 6+ multifamily as-of-right (verified exclusion)",
+  "LI": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PRE-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PRE-3": "no 6+ multifamily as-of-right (verified exclusion)",
+  "UNZONED": "no 6+ multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "WDD": "code on the county depiction: the verified ledger's waterfront district row is excluded or unpriced; held for the verified district name"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "RC 1.5 spaces per unit (\u00a7230-34); no space in a front yard or within 10 ft of a side or rear lot line (\u00a7230-52C)",
+ "parking_source": "Croton-on-Hudson Ch. 230 \u00a7\u00a7230-34, 230-52",
+ "town_lines": [
+  "\u00a7230-48 inclusionary / AFFH (as verified, lettering corrected); a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}
