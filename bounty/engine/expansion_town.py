@@ -24,11 +24,18 @@ def envelope(R, lot):
         best, notes = None, []
         for f in R["forms"]:
             if lot < f.get("minlot", 0): notes.append(f"{f['name']}: below the {f['minlot']:,} SF minimum lot"); continue
-            res = f["stories"] - f.get("nonres", 0)
+            st = f["stories"]
+            if f.get("stories_rule"):   # e.g. Newark high-rise: 10 stories + 1 per additional 1,000 SF of lot area over 10,000 SF, max 20
+                r_ = f["stories_rule"]; st = min(r_["max"], r_["base"] + max(0, math.floor((lot - r_["over"]) / r_["per_sf"])))
+            res = st - f.get("nonres", 0)
             bsf = f["cov"] * lot * res; u = math.floor(bsf / div)
+            if f.get("sfdu"):
+                u2 = math.floor(lot / f["sfdu"])
+                if u2 < u: u, bsf = u2, u2 * div
             if f.get("cap_units") and u > f["cap_units"]: u = f["cap_units"]; bsf = u * div
             txt = (f"{f['name']} ({f['cite']}): {f['cov']:.0%} coverage x {res} residential floor{'s' if res != 1 else ''}"
-                   + (f" above a ground story of other use" if f.get("nonres") else "") + (f", cap {f['cap_units']} units" if f.get("cap_units") else ", no unit cap") + f" = {u} units")
+                   + (f" above a ground story of other use" if f.get("nonres") else "") + (f", {f['sfdu']:,} SF of lot per unit" if f.get("sfdu") else "")
+                   + (f", cap {f['cap_units']} units" if f.get("cap_units") else ", no unit cap") + f" = {u} units")
             notes.append(txt)
             if best is None or u > best[0]: best = (u, bsf, txt)
         if best is None: return None, None, f"{R['cite']}: " + "; ".join(notes)
@@ -90,6 +97,23 @@ def sales_ct(slug, R):
         for key in ([("pid", m.group(1))] if R["sales"].get("remarks_is_parcel_id") and m else []) + [("addr", k)]:
             if key[1] and (key not in out or d > out[key][1]): out[key] = (pr, d, R["sales"]["basis"] + (" (matched by parcel ID in the OPM remarks field)" if key[0] == "pid" else " (matched by address)"))
     return out
+
+def modiv_sale(p, R):
+    """NJ: the latest deed on the MOD-IV record (county tax list) prices the parcel when the sale is usable (blank SALES_CODE, the
+    assessor's non-usable sale code), dated on or after the rules' 'since' date, and covers this parcel alone (no additional lots listed)."""
+    S = R.get("sales", {})
+    if S.get("kind") != "nj_modiv": return None
+    if str(p.get("SALES_CODE") or "").strip() or str(p.get("ADD_LOTS1") or "").strip(): return None
+    try: pr = float(p.get("SALE_PRICE") or 0)
+    except ValueError: return None
+    d = str(p.get("DEED_DATE") or "").strip()
+    m = re.fullmatch(r"(\d{2})(\d{2})(\d{2})", d)
+    if m: d = f"{'20' if int(m.group(1)) < 50 else '19'}{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    elif re.fullmatch(r"\d{10,13}", d): import datetime; d = datetime.datetime.utcfromtimestamp(int(d) / (1000 if len(d) > 10 else 1)).strftime("%Y-%m-%d")
+    elif re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", d): d = d[:10]
+    else: return None
+    if pr <= 100 or d < S.get("since", "2023-01-01"): return None
+    return (pr, d, S["basis"])
 
 def asks(R, rows):
     ix = {}
@@ -178,12 +202,15 @@ def run(slug):
         seen.add(pk)
         if e["units"] == "" or e["units"] < 6: setaside["under 6 units as-of-right" if e["units"] != "" else "units MISSING"] += 1; continue
         p = snap[pk]; cls = (p.get("class") or "").strip(); owner = (p.get("owner") or "").strip()
-        if re.search(B["existing_apartments"], cls): setaside["existing apartment buildings (class-411 equivalent)"] += 1; continue
-        if re.search(B["condo"], cls): setaside["condominium units / common elements"] += 1; continue
+        dw = B.get("dwellings_field")
+        try: ndw = int(float(p.get(dw) or 0)) if dw else 0
+        except ValueError: ndw = 0
+        if re.search(B["existing_apartments"], cls) or (dw and ndw >= B.get("dwellings_min", 4)): setaside["existing apartment buildings (class-411 equivalent)"] += 1; continue
+        if re.search(B["condo"], cls) or (B.get("condo_field") and re.search(B["condo_field_re"], str(p.get(B["condo_field"]) or ""))): setaside["condominium units / common elements"] += 1; continue
         if re.search(B["public"], cls) or PUBLIC_OWNER.search(owner): setaside["public / institutional / exempt"] += 1; continue
         d, units, bsf = e["district"], e["units"], float(e["bsf"])
         k = norm_addr(e["address"] or "")
-        sale = ASKS.get(pk) or SALES.get(("pid", pk)) or SALES.get(("addr", k))
+        sale = ASKS.get(pk) or SALES.get(("pid", pk)) or SALES.get(("addr", k)) or modiv_sale(p, R)
         acq = sale[0] if sale else None
         psf = acq / bsf if acq is not None and bsf else None
         c125, c120 = bsf * 125, bsf * 120

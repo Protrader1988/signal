@@ -32,7 +32,12 @@ for t in towns:
         if u != int(x["units"]) or int(bsf) != int(x["bsf"]) or int(x["units"]) < 6: bad2.append(x["printkey"])
     ok(not bad2, f"XT2 {t}: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied ({len(fin) - len(bad2)}/{len(fin)})")
     B = R["backbone"]
-    bad3 = [x["printkey"] for x in fin if re.search(B["existing_apartments"], x["class"] or "") or re.search(B["condo"], x["class"] or "") or re.search(B["public"], x["class"] or "")]
+    def dw(pk):
+        try: return int(float(snap[pk].get(B["dwellings_field"]) or 0)) if B.get("dwellings_field") else 0
+        except ValueError: return 0
+    bad3 = [x["printkey"] for x in fin if re.search(B["existing_apartments"], x["class"] or "") or re.search(B["condo"], x["class"] or "") or re.search(B["public"], x["class"] or "")
+            or (B.get("dwellings_field") and dw(x["printkey"]) >= B.get("dwellings_min", 4))
+            or (B.get("condo_field") and re.search(B["condo_field_re"], str(snap[x["printkey"]].get(B["condo_field"]) or "")))]
     ok(not bad3, f"XT3 {t}: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed")
     bad4 = []
     for x in fin:
