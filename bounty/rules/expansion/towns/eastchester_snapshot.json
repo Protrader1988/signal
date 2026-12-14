@@ -1,0 +1,19 @@
+{
+ "town": "Town of Eastchester, NY",
+ "county_layer": "Eastchester Parcels",
+ "zoning_layers": [
+  {
+   "name": "county_zoning_ecode",
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "where": "MUN='ECH'",
+   "code_field": "ZONING"
+  },
+  {
+   "name": "county_zoning_mun",
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "where": "MUN='ECH'",
+   "code_field": "MUN"
+  }
+ ],
+ "compare": []
+}

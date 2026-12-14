@@ -19,12 +19,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Pull county parcels and City zoning layers
-        run: pip install -q shapely && python bounty/snapshot/town_parcels.py "${{ inputs.town }}"
+        run: |
+          pip install -q shapely
+          for t in $(echo "${{ inputs.town }}" | tr ',' ' '); do python bounty/snapshot/town_parcels.py "$t"; done
       - name: Commit
         run: |
           git config user.name "bounty-bot"
           git config user.email "bounty-bot@users.noreply.github.com"
-          git add bounty/snapshot/"${{ inputs.town }}"
+          for t in $(echo "${{ inputs.town }}" | tr ',' ' '); do git add bounty/snapshot/"$t"; done
           git diff --cached --quiet && echo "no change" && exit 0
-          git commit -m "${{ inputs.town }} parcel snapshot [skip ci]"
+          git commit -m "parcel snapshot: ${{ inputs.town }} [skip ci]"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

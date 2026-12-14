@@ -1,0 +1,19 @@
+{
+ "town": "Village of Tuckahoe, NY",
+ "county_layer": "Tuckahoe Parcels",
+ "zoning_layers": [
+  {
+   "name": "county_zoning_ecode",
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "where": "MUN='TUC'",
+   "code_field": "ZONING"
+  },
+  {
+   "name": "county_zoning_mun",
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "where": "MUN='TUC'",
+   "code_field": "MUN"
+  }
+ ],
+ "compare": []
+}

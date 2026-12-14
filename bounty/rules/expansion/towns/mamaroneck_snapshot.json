@@ -1,0 +1,22 @@
+{
+ "town": "Town and Village of Mamaroneck, NY",
+ "county_layer": "Mamaroneck Town Parcels",
+ "zoning_layers": [
+  {
+   "name": "county_zoning_ecode",
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "where": "MUN='MMT' OR MUN='MMV'",
+   "code_field": "ZONING"
+  },
+  {
+   "name": "county_zoning_mun",
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "where": "MUN='MMT' OR MUN='MMV'",
+   "code_field": "MUN"
+  }
+ ],
+ "compare": [],
+ "extra_county_layers": [
+  "Mamaroneck Village Parcels"
+ ]
+}

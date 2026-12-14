@@ -71,12 +71,19 @@ def main(slug):
         meta["layers"][L["name"]] = {"url": url, "features": len(f), "last_edit": led, "codes": sorted({str(c) for _, c in geoms})}
     if cfg.get("parcels"):   # non-Westchester backbone (CT CAMA / NJ MOD-IV composite): field map in the config
         return other_backbone(cfg, out, meta, trees)
-    if isinstance(cfg["county_layer"], str):
-        lyr = [l for l in get(COUNTY, {"f": "json"})["layers"] if l["name"].lower() == cfg["county_layer"].lower()]
-        if not lyr: raise RuntimeError("county layer not found: " + cfg["county_layer"])
-        cfg["county_layer"] = lyr[0]["id"]
-    parcels, led = pull(f"{COUNTY}/{cfg['county_layer']}", fields="PRINTKEY,SBL,PROPADDRESS,PROPZIP,PROPERTYCLASS,OWNERNAME,SHAPE.AREA")
-    meta["county_parcels"] = {"url": f"{COUNTY}/{cfg['county_layer']}", "parcels": len(parcels)}
+    allL = get(COUNTY, {"f": "json"})["layers"]
+    parcels, meta["county_parcels"] = [], []
+    for nm in [cfg["county_layer"]] + cfg.get("extra_county_layers", []):
+        lid = nm
+        if isinstance(nm, str):
+            lyr = [l for l in allL if l["name"].lower() == nm.lower()]
+            if not lyr: raise RuntimeError("county layer not found: " + nm)
+            lid = lyr[0]["id"]
+        ps, led = pull(f"{COUNTY}/{lid}", fields="PRINTKEY,SBL,PROPADDRESS,PROPZIP,PROPERTYCLASS,OWNERNAME,SHAPE.AREA")
+        for x in ps: x["properties"]["_layer"] = nm
+        parcels += ps
+        meta["county_parcels"].append({"url": f"{COUNTY}/{lid}", "name": nm, "parcels": len(ps), "last_edit": led})
+    if len(meta["county_parcels"]) == 1: meta["county_parcels"] = meta["county_parcels"][0]
     if cfg.get("save_parcel_geometry"):
         json.dump({"type": "FeatureCollection", "features": parcels}, open(os.path.join(out, "layers", "county_parcels.geojson"), "w"))
     rows, idx, agree = [], {}, Counter()
@@ -86,7 +93,7 @@ def main(slug):
         try: pt = shape(x["geometry"]).representative_point()
         except Exception: pt = None
         r = {"printkey": p.get("PRINTKEY"), "sbl": p.get("SBL"), "address": p.get("PROPADDRESS"), "zip": p.get("PROPZIP"), "class": p.get("PROPERTYCLASS"),
-             "owner": p.get("OWNERNAME"), "lot_sf": round(p.get("SHAPE.AREA") or 0), "lon": round(pt.x, 6) if pt else "", "lat": round(pt.y, 6) if pt else ""}
+             "owner": p.get("OWNERNAME"), "lot_sf": round(p.get("SHAPE.AREA") or 0), "county_layer": p.get("_layer"), "lon": round(pt.x, 6) if pt else "", "lat": round(pt.y, 6) if pt else ""}
         for n in names:
             t, g = trees[n]; v = ""
             if pt is not None:

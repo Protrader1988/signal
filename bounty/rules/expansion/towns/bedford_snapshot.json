@@ -1,0 +1,19 @@
+{
+ "town": "Town of Bedford, NY",
+ "county_layer": "Bedford Parcels",
+ "zoning_layers": [
+  {
+   "name": "county_zoning_ecode",
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "where": "MUN='BED'",
+   "code_field": "ZONING"
+  },
+  {
+   "name": "county_zoning_mun",
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "where": "MUN='BED'",
+   "code_field": "MUN"
+  }
+ ],
+ "compare": []
+}
