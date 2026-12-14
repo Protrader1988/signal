@@ -107,7 +107,7 @@ def main(slug):
     print(f"{slug}: {len(rows)} parcels, layers {names}, agree {dict(agree)}")
 def other_backbone(cfg, out, meta, trees):
     S = cfg["parcels"]; F = S["fields"]
-    parcels, led = pull(S["url"], where=S.get("where", "1=1"), fields=",".join(sorted(set(F.values()) | set(S.get("extra", [])))))
+    parcels, led = pull(S["url"], where=S.get("where", "1=1"), fields=",".join(sorted({v for x in F.values() for v in (x if isinstance(x, list) else [x])} | set(S.get("extra", [])))))
     meta["parcel_backbone"] = {"url": S["url"], "where": S.get("where"), "parcels": len(parcels), "last_edit": led, "basis": S.get("basis", "")}
     names = [L["name"] for L in cfg["zoning_layers"] if L["name"] in trees]
     rows, idx = [], {}
@@ -117,7 +117,7 @@ def other_backbone(cfg, out, meta, trees):
         except Exception: g = pt = None
         area = p.get(F["lot_sf"]) if F.get("lot_sf") else None
         if F.get("acres") and p.get(F["acres"]): area = float(p[F["acres"]]) * 43560
-        r = {"printkey": p.get(F["printkey"]), "sbl": p.get(F.get("sbl", F["printkey"])), "address": (p.get(F["address"]) or "").strip(), "zip": p.get(F.get("zip", "")) if F.get("zip") else "",
+        r = {"printkey": p.get(F["printkey"]), "sbl": p.get(F.get("sbl", F["printkey"])), "address": next((str(p.get(k)).strip() for k in (F["address"] if isinstance(F["address"], list) else [F["address"]]) if p.get(k) not in (None, "")), ""), "zip": p.get(F.get("zip", "")) if F.get("zip") else "",
              "class": p.get(F["class"]) if F.get("class") else "", "owner": p.get(F["owner"]), "lot_sf": round(float(area or 0)), "lon": round(pt.x, 6) if pt else "", "lat": round(pt.y, 6) if pt else ""}
         for k in S.get("extra", []): r[k] = p.get(k)
         for n in names:

@@ -29,7 +29,10 @@
   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)",
   "fields": {
    "printkey": "Parcel_ID",
-   "address": "Location",
+   "address": [
+    "Location_1",
+    "Location"
+   ],
    "owner": "Owner",
    "class": "State_Use_Description",
    "lot_sf": "Shape__Area"

@@ -1,0 +1,103 @@
+{
+ "town": "Norwalk",
+ "state": "CT",
+ "name": "City of Norwalk, CT",
+ "verified": "Muse verification 2026-12-12 (norwalk-verification-2026-12-12.md) + supplement 1 (2026-12-12, closes CD-4 / CD-4W / CD-3W; cites \u00a74.3.9.C) + supplement 2 (2026-12-12, overlays; awaiting Muse verification). Code: Norwalk Zoning Regulations eff. 2/19/2024, consolidated Rev. 12/11/26 (DocumentCenter View/34823).",
+ "district_field": "city_zoning_2024",
+ "district_basis": "City of Norwalk Zoning_Map_21924 layer 10, field ZONING (adopted map of 2/19/2024; last edited 2024-03-08), spatial join at each parcel's representative point. The assessor Zone field is pre-2024 and is never used. Post-adoption map amendments (SD-MW; individual rezonings) are not in the depiction.",
+ "overlay_field": "city_overlay",
+ "unit_divisor": 795,
+ "districts": {
+  "CD-3": {
+   "cite": "Table 4.3.9.A (Large MF P); Table 4.3.1-E; \u00a74.3.9.C.3",
+   "sfdu": 1650,
+   "cov": 0.8,
+   "cov_kind": "maximum impervious coverage (no building-coverage figure stated)",
+   "stories": 3,
+   "cap_units": 29,
+   "note": "3.5 stories counted as 3 full floors; 14-29 DU Site Plan (\u00a78.4.5, procedural); over 29 DU Special Permit (\u00a78.4.8), so the as-of-right ceiling is 29 DU per development"
+  },
+  "CD-3C": {
+   "cite": "Table 4.3.9.A (Large MF PL); \u00a74.3.9.C.4",
+   "sfdu": 1650,
+   "cov": 0.8,
+   "cov_kind": "maximum impervious coverage",
+   "stories": 4,
+   "cap_units": 149,
+   "note": "2 to 4 stories; 30-149 DU Site Plan (\u00a78.4.5, procedural); over 149 DU Special Permit; Main Street frontage conditions (\u00a74.3.9.G) apply"
+  },
+  "CD-4": {
+   "cite": "Table 4.3.9.A (Large MF PL); Table 4.3.1-H; \u00a74.3.9.C.6",
+   "sfdu": 500,
+   "cov": 0.8,
+   "cov_kind": "maximum impervious coverage",
+   "stories": 6,
+   "note": "2 to 6.5 stories counted as 6 full floors; street-specific caps (e.g. Wall Street 4 stories) not applied per parcel; over 29 DU Site Plan (\u00a78.4.5), no Special Permit threshold at any size (\u00a74.3.9.C.6)"
+  },
+  "CD-4W": {
+   "cite": "Table 4.3.9.A (Large MF PL); Table 4.3.1-I; \u00a74.3.9.C.6",
+   "sfdu": 500,
+   "cov": 0.8,
+   "cov_kind": "maximum impervious coverage",
+   "stories": 4,
+   "note": "2 to 4.5 stories counted as 4 full floors; density 1 DU/500 SF for developments of 4+ DU; over 29 DU Site Plan, no Special Permit threshold (\u00a74.3.9.C.6)"
+  },
+  "CD-3W": {
+   "cite": "Table 4.3.9.A (Large MF NP, Small MF PL); Table 4.3.1-F; \u00a74.3.9.C.5",
+   "sfdu": 1650,
+   "cov": 0.8,
+   "cov_kind": "maximum impervious coverage",
+   "stories": 2,
+   "cap_units": 6,
+   "capped": "capped route: one or more Small Multifamily buildings up to 6 DU total as-of-right (3-6 DU Site Plan); over 6 DU Special Permit",
+   "note": "2.5 stories counted as 2 full floors"
+  }
+ },
+ "excluded": {
+  "CD-1L": "Large and Small MF NP (Table 4.3.9.A)",
+  "CD-1M": "Large and Small MF NP (Table 4.3.9.A)",
+  "CD-1S": "Large and Small MF NP (Table 4.3.9.A)",
+  "CD-2": "two-family district; MF NP (Table 4.3.9.A)",
+  "SD-H": "MF NP (Table 4.3.9.A)",
+  "SD-IC": "MF NP (Table 4.3.9.A)",
+  "SD-LI": "no MF building type; residential only as a mixed-use component (Table 4.3.9.A)",
+  "SD-HI": "MF NP; residential density NP (Table 4.3.9.A)",
+  "SD-MC": "Large and Small MF by Special Permit only (SPU), not as-of-right (Table 4.3.9.A)",
+  "CV": "MF NP (Table 4.3.9.A)",
+  "WATER": "water polygon on the zoning layer"
+ },
+ "overlay_flags": {
+  "East Avenue Village District": "O-EAVD (\u00a73.3.3.B.4): village design review, no site-plan exemption (\u00a78.4.5.C); no use, density, height or parking change",
+  "East Norwalk Village TOD Zone": "O-EVTZ (\u00a73.3.3.B.4): consistency with the East Norwalk TOD Design Guidelines (external document, unread); 10% parking reduction within 1/8 mile of East Norwalk Station (Table 4.3.12.B-4); no density or height bonus",
+  "Merritt Station Village District Overlay Zone": "O-MSVD (\u00a73.3.3.B.4.e): in CD-4, Large Multifamily is not permitted in O-MSVD unless townhouse-stoop frontage or at least 50% of required frontage buildout is non-residential; North 7 Design Standards (external, unread)",
+  "Rowayton Avenue Village District": "O-RAVD (\u00a73.3.3.B.4): purpose and terms not extracted (Muse supplement 2 remainder)",
+  "Silvermine Village District": "O-STVD (\u00a73.3.3.B.4): public waterfront access must be retained or provided; Large Multifamily cell carries no asterisk, base status stands"
+ },
+ "district_flags": {
+  "CD-4": "WS-Overlay (Wall Street) parcels are held until the WS-Overlay standards are read, and the WS-Overlay footprint is on no city GIS layer: this parcel's membership is UNREAD (route: \u00a73.3.3.B.4 WS-Overlay subsection and its map, View/34823)"
+ },
+ "flags_all": [
+  "Per-parcel amendment chain not applied: the city depiction is frozen at the 2/19/2024 adopted map (amendments through #2026-68R, eff. 11/13/2026, including SD-MW and individual rezonings, are not on it)",
+  "Flood Hazard overlay (\u00a76.9) and Coastal Area Management (\u00a76.10) and Aquifer (City Code ch. 17) are not joined per parcel: check at brief time",
+  "PA 25-1 middle housing (2-9 DU, summary review) not counted: local codification unconfirmed; CGS \u00a78-30g is an appeals route, never priced"
+ ],
+ "parking": "\u226416 DU: not regulated (except inside the two designated traffic-mitigation areas); >16 DU: lesser of 1 per studio/1BR + 2 per 2BR+, 1.3 per DU, or a Parking Needs Assessment (#2026-38R, adopted 6/17/2026); CD-4/CD-4W over 16 DU may pay a fee-in-lieu of $20,000 per space (\u00a74.3.12.B.6)",
+ "parking_source": "Norwalk Zoning Regulations \u00a74.3.12 as amended by #2026-38R",
+ "town_lines": [
+  "Workforce housing \u00a76.12: 3-9 DU one unit at \u226480% SMI or a 1% construction-cost fee; 10+ DU at least 10% at \u226460% SMI (parking then capped at 1 per DU) or \u226480% SMI plus the 1% fee; deed-restricted in perpetuity; a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "ct_cama",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
+  "lot_basis": "GIS polygon area of the CAMA parcel layer",
+  "existing_apartments": "^(Apartments|Apartments - Com|4 Family)$",
+  "condo": "Condo|Condominium|Planned Community",
+  "public": "^(Mun |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Wtr Treatmnt|CM Sewer|Exempt)"
+ },
+ "sales": {
+  "kind": "ct_opm",
+  "since": "2023-01-01",
+  "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
+  "remarks_is_parcel_id": true
+ }
+}
