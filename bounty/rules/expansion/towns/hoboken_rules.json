@@ -1,0 +1,81 @@
+{
+ "town": "Hoboken",
+ "state": "NJ",
+ "name": "City of Hoboken, NJ",
+ "verified": "Muse verification 2026-12-12 (hoboken-verification-2026-12-12.md) plus Claude's Dec 12 supplements 1-3 (live eCode360 reads, awaiting Muse verification). Built only where the verified memo and the supplements agree, or where the supplement's verbatim read withdraws a pack-derived figure.",
+ "district_field": "city_zoning",
+ "district_basis": "City of Hoboken Hoboken_Zoning_Districts feature service (City org, services8 LDmC4ZVHdfKcEzxl), spatial join at each parcel's representative point; not yet verified against the \u00a7196-8 map attachment (O-5) and the map amendment chain through Ord. J-94 (Dec 2, 2026) is not applied",
+ "unit_divisor": 795,
+ "districts": {
+  "R-1": {
+   "cite": "\u00a7196-14F(8)(a) (660 SF site area per unit, confirmed in the Dec 12 supplement); \u00a7196-14F",
+   "sfdu": 660,
+   "cov": 0.6,
+   "stories": 3,
+   "minlot": 2000,
+   "note": "height 40 ft or 3 stories above design flood elevation, whichever is less"
+  },
+  "R-2": {
+   "cite": "\u00a7196-15E (read firsthand in the verification pass)",
+   "sfdu": 660,
+   "cov": 0.6,
+   "stories": 4,
+   "minlot": 2000,
+   "note": "height 40 ft above design flood elevation with a 10 ft minimum floor-to-floor: 4 floors (inference)"
+  },
+  "R-3": {
+   "cite": "\u00a7196-16E (bulk per the City's May 19, 2026 ZBA notice; 660 SF/unit scheme carried)",
+   "sfdu": 660,
+   "cov": 0.6,
+   "stories": 4,
+   "minlot": 2000,
+   "note": "40 ft above design flood elevation read as 4 floors (inference)"
+  },
+  "C-2": {
+   "cite": "\u00a7196-19D(2), \u00a7196-19E (mixed-use buildings P; residential-only buildings C), per the Dec 12 supplement (awaiting Muse verification)",
+   "density_only": true,
+   "sfdu": 330,
+   "note": "mixed-use form only; density factor lot area / 330; 5 stories / 52 ft; commercial may occupy the basement and floors 1-2 (\u00a7196-19F(4)); the verification memo's FAR 3.0 figure is withdrawn by the supplement's verbatim read"
+  }
+ },
+ "excluded": {
+  "R-CP": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "I-1": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "I-1(W)": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "I-2": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "W(H)": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "W(N)": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "U": "no 6+ multifamily route as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "C-1": "verification memo: firm; supplement verbatim \u00a7196-19E: residential buildings not allowed, mixed-use conditional; HELD for Muse",
+  "C-3": "verification memo: excluded for new residential (\u00a7196-19C); supplement verbatim \u00a7196-19E: residential and mixed-use P; HELD for Muse",
+  "C-4": "supplement: Hospital District (Block 53), residential not allowed; HELD for Muse",
+  "W(RDV)": "redevelopment subdistrict, plan-governed, never firm"
+ },
+ "flags_all": [
+  "\u00a765A: no set-aside attaches to an as-of-right permitted-use build (\u00a765A-2B(5)); a residential development fee of 1.5% of equalized assessed value applies (\u00a765B-4A(1)); no operative payment-in-lieu",
+  "Map amendment chain not applied: Ord. J-94 (Dec 2, 2026, Willow Terrace to R-WT) and earlier map changes are not on the layer",
+  "Heights are measured above design flood elevation (Ch. 104)"
+ ],
+ "parking": "none for the first 5 units, then 1 space per unit (\u00a7196-44); R-1: none permitted or required for residential use (\u00a7196-14G(1)(a)); no parking fee-in-lieu",
+ "parking_source": "Hoboken Ch. 196 Article XI \u00a7196-44 and \u00a7196-14G",
+ "town_lines": [],
+ "backbone": {
+  "kind": "nj_modiv",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ",
+  "lot_basis": "GIS polygon area of the NJOGIS parcel layer",
+  "existing_apartments": "^4C$",
+  "condo": "^$NEVER",
+  "condo_field": "PCLQCODE",
+  "condo_field_re": "^C",
+  "dwellings_field": "DWELL",
+  "dwellings_min": 4,
+  "public": "^(15[A-F]|5A|5B)$"
+ },
+ "sales": {
+  "kind": "nj_modiv",
+  "since": "2023-01-01",
+  "basis": "MOD-IV deed sale on the NJOGIS composite (county tax list), usable sales only (blank SALES_CODE)"
+ }
+}

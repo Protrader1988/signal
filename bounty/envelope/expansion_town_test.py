@@ -64,3 +64,5 @@ for t in towns:
     accounted = summ["briefs"] + sum(summ["set_aside"].values())
     ok(accounted == pk_par,
        f"XT8 {t}: every parcel in a 6+ district is accounted for: {summ['briefs']} briefs + named set-asides {summ['set_aside']} = {accounted} of {pk_par} district parcels; {summ['parcels_without_district']} parcels without a district on the layer named")
+    un = summ.get("unledgered_district_codes", {})
+    ok(not un, f"XT9 {t}: every district code on the parcel join is ledgered (firm, excluded or held with a reason){'' if not un else ': unledgered ' + str(un)}; held: " + (", ".join(f"{d} {v['parcels']}" for d, v in summ.get('held_district_parcels', {}).items()) or "none"))

@@ -146,13 +146,17 @@ def run(slug):
     vintage = f"{B['basis']} (last edited {meta.get('parcel_backbone', {}).get('last_edit') or 'n/a'})"
     # ---------- envelope
     env, dist_count, excl_count, missing_dist = [], Counter(), Counter(), 0
+    held_count, other_count = Counter(), Counter()
     for p in par:
         d = (p.get(R["district_field"]) or "").strip()
         if not d: missing_dist += 1; continue
         dist_count[d] += 1
         if d in R.get("excluded", {}): excl_count[d] += 1; continue
         rule = R["districts"].get(d)
-        if not rule: continue
+        if not rule:
+            if d in R.get("held_districts", {}): held_count[d] += 1
+            else: other_count[d] += 1
+            continue
         lot = float(p.get("lot_sf") or 0)
         u, bsf, how = envelope(dict(rule, unit_divisor_override=R.get("unit_divisor")), lot)
         fl = []
@@ -257,7 +261,9 @@ def run(slug):
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(finder)
     summary = {"town": R["name"], "built": "2026-12-14", "status": status, "parcels": len(par), "parcels_without_district": missing_dist,
                "parcels_by_district": dict(dist_count), "excluded_district_parcels": sum(excl_count.values()),
-               "multifamily_district_parcels": len(env), "briefs": len(finder), "set_aside": dict(setaside),
+               "multifamily_district_parcels": len(env),
+               "held_district_parcels": {d: {"parcels": n, "why": R["held_districts"][d]} for d, n in held_count.items()},
+               "unledgered_district_codes": dict(other_count), "briefs": len(finder), "set_aside": dict(setaside),
                "screen": dict(Counter(x["screen"] for x in finder)), "recorded_sales_in_hand": len(SALES), "asks_matched": len(ASKS),
                "units_6plus": sum(x["units"] for x in finder), "sources": {"parcels": meta.get("parcel_backbone"), "district_layer": meta.get("layers", {}).get(R["district_field"], {}).get("url"),
                "district_layer_last_edit": meta.get("layers", {}).get(R["district_field"], {}).get("last_edit"), "sales": meta.get("sales")}}
