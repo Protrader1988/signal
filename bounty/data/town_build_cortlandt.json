@@ -1,0 +1,60 @@
+{
+ "town": "Town of Cortlandt, NY",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 11140,
+ "parcels_without_district": 8,
+ "parcels_by_district": {
+  "R-40": 3565,
+  "R-80": 659,
+  "MD": 38,
+  "R-G": 482,
+  "R-15": 1206,
+  "CC": 183,
+  "PROS": 100,
+  "CROS": 101,
+  "R-20": 1918,
+  "M-1": 32,
+  "HC/9A": 69,
+  "R-160": 2,
+  "R-10": 2273,
+  "HC": 112,
+  "MOD": 11,
+  "DNO": 45,
+  "PVD": 59,
+  "R-40A": 263,
+  "CD": 13,
+  "COND M-1": 1
+ },
+ "excluded_district_parcels": 11016,
+ "multifamily_district_parcels": 56,
+ "held_district_parcels": {
+  "PVD": {
+   "parcels": 59,
+   "why": "UNREAD district (no route established)"
+  },
+  "COND M-1": {
+   "parcels": 1,
+   "why": "UNREAD district"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 33,
+ "set_aside": {
+  "public / institutional / exempt": 3,
+  "below the minimum lot area for every 6+ form": 20
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 33
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no Cortlandt rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)",
+ "asks_matched": 0,
+ "units_6plus": 5406,
+ "sources": {
+  "parcels": null,
+  "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+  "district_layer_last_edit": "2022-05-03",
+  "sales": null
+ }
+}

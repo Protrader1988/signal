@@ -192,7 +192,9 @@ def run(slug):
     # ---------- envelope
     env, dist_count, excl_count, missing_dist = [], Counter(), Counter(), 0
     held_count, other_count = Counter(), Counter()
+    PD = R.get("parcel_districts", {})
     def dist_of(p):
+        if p.get("printkey") in PD: return PD[p["printkey"]]   # district fixed by an adopted law's own parcel list (overrides the depiction)
         d = (p.get(R["district_field"]) or "").strip()
         if d and R.get("district_prefix_field"): d = f"{(p.get(R['district_prefix_field']) or '').strip()}:{d}"
         return d
