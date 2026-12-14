@@ -1,0 +1,116 @@
+{
+ "town": "Greenburgh",
+ "state": "NY",
+ "name": "Town of Greenburgh (unincorporated), NY",
+ "verified": "Muse verification 2026-12-12 (greenburgh-verification-2026-12-12.md): READY on 8 firm districts, 0 corrections; Ch. 285 legislation through Oct 22, 2025 codified, L.L. 2-2026 and 3-2026 adopted and uncodified; TB 25-04 unadopted.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (AGOL wcgis, MUN='GRB'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION; it carries no R-5/LTF, R-5/LMF, M-SH-62, PED, CD or SD polygons (post-2001 districts read as a neighboring or underlying district), and the Town AxisGIS per-parcel Zoning field that corrects it is not machine-readable here",
+ "unit_divisor": 795,
+ "districts": {
+  "M-6": {
+   "cite": "\u00a7285-17",
+   "sfdu": 7000,
+   "cov": 0.12,
+   "stories": 2,
+   "note": "7,000 SF of lot per unit; principal-building coverage 12%; 2 stories / 25 ft; 6 units need a 42,000 SF lot"
+  },
+  "M-10": {
+   "cite": "\u00a7285-18",
+   "sfdu": 4000,
+   "cov": 0.144,
+   "stories": 2,
+   "note": "4,000 SF per unit; 2-story column (principal coverage 14.4%); the 3-story column (9.6%) gives the same floor area"
+  },
+  "M-14": {
+   "cite": "\u00a7285-19",
+   "sfdu": 3000,
+   "cov": 0.183,
+   "stories": 2,
+   "note": "3,000 SF per unit; 2-story principal coverage 18.3% (3-story 12.2%)"
+  },
+  "M-22": {
+   "cite": "\u00a7285-20",
+   "sfdu": 2000,
+   "cov": 0.261,
+   "stories": 2,
+   "note": "2,000 SF per unit; 2-story principal coverage 26.1% (3-story 17.2%)"
+  },
+  "M-25": {
+   "cite": "\u00a7285-21",
+   "sfdu": 1750,
+   "cov": 0.1,
+   "stories": 6,
+   "note": "1,750 SF per unit; principal coverage 10%; 6 stories / 68 ft"
+  },
+  "M-174": {
+   "cite": "\u00a7285-22",
+   "sfdu": 250,
+   "cov": 0.8,
+   "cov_kind": "impervious coverage (no principal-building coverage figure)",
+   "stories": 6,
+   "note": "250 SF per unit; 6 stories / 68 ft; workforce housing substitution in \u00a7285-41"
+  },
+  "CA": {
+   "cite": "\u00a7285-29.1B(3), C(2)-(7) (Type III)",
+   "max_du_acre": 35,
+   "cov": 0.6,
+   "cov_kind": "impervious coverage",
+   "stories": 4,
+   "minlot": 87120,
+   "note": "35 BEDROOMS per acre: units printed at one bedroom each (an upper bound; any 2BR+ unit lowers the count); 2-acre minimum; 4 stories; CA FAR (Table I) unread (G1), none printed"
+  }
+ },
+ "excluded": {
+  "CD": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "SD": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "R-40": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "R-30": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "R-20": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "R-15": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "R-10": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "R-7.5": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "R-5": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "R-5/LTF": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "R-5/LMF": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "PH": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "PUD": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "PED": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "OB": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "OB-1": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "LOB": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "DS": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "HC": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "CB": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "IB": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "LI": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "GI": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "PD": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)",
+  "UR": "no 6+ multifamily route as-of-right (verified exclusion, Ch. 285)"
+ },
+ "held_districts": {
+  "M-SH-62": "senior-restricted (62+) firm district (35 bedrooms/acre, 2-acre minimum): not on the county depiction; parcels not identifiable here"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: M-SH-62 and the 2018 R-5/LTF / R-5/LMF rezonings (92 parcels) are not on it; confirm against the Town AxisGIS Zoning field before any decision",
+  "\u00a7285-40(5): one additional story by Town Board special permit (discretionary, not priced)",
+  "Minimum livable floor area 600 SF per unit, studios 450 SF (\u00a7285-39)"
+ ],
+ "parking": "multifamily 1 per studio, 1.5 per 1BR, 2 per 2BR+ (\u00a7285-38E); M-174 1 / 1.25 / 1.5 / 2 (studio / 1BR / 2BR / 3BR+), 10% set aside for visitors; publicly assisted senior housing 1 per 2 units; no parking fee-in-lieu",
+ "parking_source": "Greenburgh Ch. 285 \u00a7285-38E",
+ "town_lines": [
+  "Inclusionary \u00a7285-41: 10% of all units on all new multifamily in M-6 / M-10 / M-14 / M-22 / M-25 / M-SH-62 (affordable, \u226480% of Westchester median); workforce housing substituted in M-174 / CA / UR; no unit threshold, no fee-in-lieu, no fixed control-period term printed; a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

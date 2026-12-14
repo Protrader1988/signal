@@ -119,6 +119,26 @@ def modiv_sale(p, R):
     if pr <= 100 or d < S.get("since", "2023-01-01"): return None
     return (pr, d, S["basis"])
 
+def orpts_sales(slug, R, par):
+    """Westchester: NYS ORPTS Sales Web county file (whole-parcel, arm's-length rows), matched by print key within the town's SWIS codes.
+    The file in hand was filtered to the six live towns' SWIS codes on Dec 13; for any other town it holds no rows, which is named, not hidden."""
+    p = os.path.join(ROOT, "inbox", "orpts-sales-2026-12-13", "westchester_sales_2023_current_filtered.psv")
+    keys = {x["printkey"] for x in par}
+    out = {}
+    if os.path.exists(p):
+        for r in csv.DictReader(open(p), delimiter="|"):
+            if (r.get("nbr_of_parcels") or "1").strip() not in ("1", "") or (r.get("condo_flag") or "0").strip() not in ("0", "", "N"): continue
+            for k in (r.get("vlg_print_key") or "").strip(), (r.get("print_key") or "").strip():
+                if k in keys:
+                    try: pr = float(r["sale_price"])
+                    except ValueError: continue
+                    if pr > 0 and r["sale_date"] >= R["sales"].get("since", "2023-01-01") and (("pid", k) not in out or r["sale_date"] > out[("pid", k)][1]):
+                        out[("pid", k)] = (pr, r["sale_date"], R["sales"]["basis"])
+                    break
+    gap = "" if out else ("Recorded sales: the ORPTS Sales Web county file in hand (pulled Dec 13, 2026) was filtered to the six live towns' SWIS codes and holds no "
+                          f"{R['town']} rows; route: re-pull the Westchester 2023-Current county file from ORPTS Sales Web (FETCH ITEM)")
+    return out, gap
+
 def asks(R, rows):
     ix = {}
     for e in rows: ix.setdefault(norm_addr(e.get("address") or ""), e["printkey"])
@@ -199,6 +219,9 @@ def run(slug):
         w = csv.DictWriter(fh, F); w.writeheader(); w.writerows(env)
     # ---------- pricing and briefs
     SALES = sales_ct(slug, R) if R.get("sales", {}).get("kind") == "ct_opm" else {}
+    sales_gap = ""
+    if R.get("sales", {}).get("kind") == "orpts_county":
+        SALES, sales_gap = orpts_sales(slug, R, par)
     ASKS, WITHDRAWN = asks(R, env)
     snap = {p["printkey"]: p for p in par}
     out_dir = os.path.join(ROOT, "data", "town_briefs", slug); os.makedirs(out_dir, exist_ok=True)
@@ -236,6 +259,7 @@ def run(slug):
                  "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e['envelope_basis']})"]
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")
         lines += [f"- {x}" for x in R.get("flags_all", [])]
+        if sales_gap: lines.append(f"- {sales_gap}")
         lines += [f"- {x}" for x in R.get("town_lines", [])]
         lines += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",
                   "## 3. Price",
@@ -264,7 +288,7 @@ def run(slug):
                "multifamily_district_parcels": len(env),
                "held_district_parcels": {d: {"parcels": n, "why": R["held_districts"][d]} for d, n in held_count.items()},
                "unledgered_district_codes": dict(other_count), "briefs": len(finder), "set_aside": dict(setaside),
-               "screen": dict(Counter(x["screen"] for x in finder)), "recorded_sales_in_hand": len(SALES), "asks_matched": len(ASKS),
+               "screen": dict(Counter(x["screen"] for x in finder)), "recorded_sales_in_hand": len(SALES), "sales_gap": sales_gap, "asks_matched": len(ASKS),
                "units_6plus": sum(x["units"] for x in finder), "sources": {"parcels": meta.get("parcel_backbone"), "district_layer": meta.get("layers", {}).get(R["district_field"], {}).get("url"),
                "district_layer_last_edit": meta.get("layers", {}).get(R["district_field"], {}).get("last_edit"), "sales": meta.get("sales")}}
     json.dump(summary, open(os.path.join(ROOT, "data", f"town_build_{slug}.json"), "w"), indent=1)
