@@ -1,0 +1,115 @@
+{
+ "town": "Village of Pleasantville, NY",
+ "fetched_utc": "2026-12-14T17:10:38.563366+00:00",
+ "layers": {
+  "county_zoning_ecode": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 38,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "A-1",
+    "A-2",
+    "B",
+    "B-1",
+    "C-O",
+    "M-1",
+    "PUD",
+    "R",
+    "R-1",
+    "R-2",
+    "R-2A",
+    "R-3",
+    "R-4",
+    "R-PO",
+    "RO-2",
+    "RR",
+    "RRR"
+   ]
+  },
+  "county_zoning_mun": {
+   "url": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",
+   "features": 38,
+   "last_edit": "2022-05-03",
+   "codes": [
+    "PLV"
+   ]
+  }
+ },
+ "layer_fields": {
+  "county_zoning_ecode": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ],
+  "county_zoning_mun": [
+   "ACRES",
+   "BLDG_COVER",
+   "GENCODE",
+   "GENZDESC",
+   "Join_Count",
+   "MAX_FAR",
+   "MAX_HGHT",
+   "MAX_UNITS",
+   "MIN_LOT",
+   "MUN",
+   "MUN_1",
+   "OBJECTID",
+   "OBJECTID_1",
+   "OBJECTID_12",
+   "OVERLAY",
+   "SHAPE_LENG",
+   "STORIES",
+   "SUBZONE1",
+   "SUBZONE2",
+   "SUBZONE3",
+   "Shape__Area",
+   "Shape__Length",
+   "TARGET_FID",
+   "TOT_COVERA",
+   "TOWN",
+   "WEBLINK",
+   "ZONE_NAME",
+   "ZONE_NAME_1",
+   "ZONING",
+   "ZONING_1"
+  ]
+ },
+ "county_parcels": {
+  "url": "https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer/449",
+  "name": "Pleasantville Parcels",
+  "parcels": 2661,
+  "last_edit": null
+ },
+ "parcels": 2661,
+ "addresses_indexed": 2071,
+ "layers_agree_counts": {
+  "": 2661
+ }
+}
