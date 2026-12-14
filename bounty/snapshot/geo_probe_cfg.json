@@ -1,44 +1,18 @@
 {
- "jc_od_catalog": {
-  "kind": "socrata",
-  "url": "https://data.jerseycitynj.gov/api/explore/v2.1/catalog/datasets",
-  "queries": []
- },
- "hcnj_root": {
-  "kind": "services",
-  "url": "https://gis.hcnj.us/arcgis/rest/services"
- },
- "hcnj_root2": {
-  "kind": "services",
-  "url": "https://gis.hcnj.us/server/rest/services"
- },
- "s_hudson_zoning": {
-  "kind": "agol_search",
-  "q": "Hudson County zoning districts municipalities"
- },
- "s_weehawken_z": {
-  "kind": "agol_search",
-  "q": "Weehawken zoning map"
- },
- "s_bergen_z": {
-  "kind": "agol_search",
-  "q": "Bergen County zoning"
- },
- "s_fortlee": {
-  "kind": "agol_search",
-  "q": "Fort Lee zoning"
- },
- "s_westport2": {
-  "kind": "agol_search",
-  "q": "Westport CT zoning districts town"
- },
- "s_ctzoningatlas": {
-  "kind": "agol_search",
-  "q": "Connecticut zoning atlas"
- },
- "njtpa_bergen": {
+ "ct_cama": {
   "kind": "layer",
-  "url": "https://gis.njtpa.org/server/rest/services/LandUse/NJTPA_Zoning/FeatureServer/0",
-  "group": "MUN"
+  "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0"
+ },
+ "stamford_zoning3": {
+  "kind": "layer",
+  "url": "https://stamfordgis.org/public/rest/services/AGOL_Zoning/MapServer/3"
+ },
+ "stamford_root": {
+  "kind": "services",
+  "url": "https://stamfordgis.org/public/rest/services"
+ },
+ "s_stamford_z": {
+  "kind": "agol_search",
+  "q": "Stamford CT zoning districts"
  }
 }

@@ -1,0 +1,170 @@
+{
+ "town": "Town of Westport, CT",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 10543,
+ "parcels_without_district": 553,
+ "parcels_by_district": {
+  "AAA": 1890,
+  "AA": 3638,
+  "A": 3585,
+  "AAA_A": 20,
+  "DDD4": 6,
+  "AA_A": 74,
+  "GBD": 146,
+  "GBD/A": 51,
+  "B": 213,
+  "R-AHZ/W": 1,
+  "RORD3": 9,
+  "BPD": 26,
+  "BPD/A": 11,
+  "PRD": 8,
+  "B_A": 3,
+  "DD2": 2,
+  "CPD": 5,
+  "PRD_AAA": 1,
+  "RBD": 22,
+  "RORD2": 38,
+  "GBD/S": 4,
+  "B_AA": 5,
+  "DOSRD3": 7,
+  "RORD2_A": 3,
+  "RPOD": 25,
+  "RORD1": 26,
+  "BCD": 47,
+  "DDD2": 1,
+  "BCD/H": 10,
+  "AGBDIHZ": 1,
+  "HSD": 10,
+  "AAA_AA": 8,
+  "R-AHZ": 4,
+  "RBD_A": 4,
+  "MHP": 59,
+  "HDD": 5,
+  "A/GBDIHZ": 2,
+  "OSRD": 3,
+  "GBD_AA": 2,
+  "DOSRD1": 2,
+  "DDD2_A": 1,
+  "GBD_RBD": 2,
+  "GBD_A_B": 1,
+  "HSD_A": 1,
+  "CPD_AA": 1,
+  "DOSRD2": 1,
+  "C": 1,
+  "MHPD": 2,
+  "a": 1,
+  "RORD": 2
+ },
+ "excluded_district_parcels": 9415,
+ "multifamily_district_parcels": 384,
+ "held_district_parcels": {
+  "AAA_A": {
+   "parcels": 20,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "AA_A": {
+   "parcels": 74,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "GBD/A": {
+   "parcels": 51,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "BPD/A": {
+   "parcels": 11,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "B_A": {
+   "parcels": 3,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "PRD_AAA": {
+   "parcels": 1,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "B_AA": {
+   "parcels": 5,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "RORD2_A": {
+   "parcels": 3,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "AGBDIHZ": {
+   "parcels": 1,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "AAA_AA": {
+   "parcels": 8,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "RBD_A": {
+   "parcels": 4,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "A/GBDIHZ": {
+   "parcels": 2,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "GBD_AA": {
+   "parcels": 2,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "DDD2_A": {
+   "parcels": 1,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "GBD_RBD": {
+   "parcels": 2,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "GBD_A_B": {
+   "parcels": 1,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "HSD_A": {
+   "parcels": 1,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  },
+  "CPD_AA": {
+   "parcels": 1,
+   "why": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 182,
+ "set_aside": {
+  "public / institutional / exempt": 11,
+  "condominium units / common elements": 9,
+  "existing apartment buildings (class-411 equivalent)": 6,
+  "units on a shared common lot (one polygon, several parcel keys: condo / association)": 4,
+  "under 6 units as-of-right": 165
+ },
+ "screen": {
+  "FAIL (> $125/BSF)": 5,
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 177
+ },
+ "recorded_sales_in_hand": 998,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 1512,
+ "sources": {
+  "parcels": {
+   "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+   "where": "Town_Name='Westport'",
+   "parcels": 10543,
+   "last_edit": "2026-11-12",
+   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+  },
+  "district_layer": null,
+  "district_layer_last_edit": null,
+  "sales": {
+   "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+   "where": "town='Westport' AND daterecorded>='2020-10-01'",
+   "rows": 2105,
+   "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b), sales of $2,000+ by grand list year",
+   "latest": "2025-09-30T00:00:00.000"
+  }
+ }
+}

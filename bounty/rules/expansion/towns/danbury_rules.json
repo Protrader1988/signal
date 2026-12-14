@@ -1,0 +1,172 @@
+{
+ "town": "Danbury",
+ "state": "CT",
+ "name": "City of Danbury, CT",
+ "verified": "Muse verification 2026-12-12 (danbury-verification-2026-12-12.md): READY; 7 firm confirmed (RMF-10, RMF-6, RMF-4, RH-3, RR-10, D-TOD, MU-TOD); 8 capped routes confirmed.",
+ "district_field": "Zone",
+ "district_basis": "CT CAMA and Parcel Layer, assessor Zone field (municipal assessor record, the best official per-parcel zoning source on hand; no city zoning GIS layer found): ASSESSOR DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "RMF10": {
+   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "sfdu": 10000,
+   "cov": 0.3,
+   "stories": 4,
+   "note": "10,000 SF per unit; 45 ft / 4 stories; coverage 30%; 500 SF open space per unit; municipal sewer and water required"
+  },
+  "RMF-10": {
+   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "sfdu": 10000,
+   "cov": 0.3,
+   "stories": 4,
+   "note": "10,000 SF per unit; 45 ft / 4 stories; coverage 30%; 500 SF open space per unit; municipal sewer and water required"
+  },
+  "RMF6": {
+   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "sfdu": 6000,
+   "cov": 0.3,
+   "stories": 4,
+   "note": "6,000 SF per unit; 45 ft / 4 stories; coverage 30%; Housing Incentive Option bonus (special exception) not priced"
+  },
+  "RMF-6": {
+   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "sfdu": 6000,
+   "cov": 0.3,
+   "stories": 4,
+   "note": "6,000 SF per unit; 45 ft / 4 stories; coverage 30%; Housing Incentive Option bonus (special exception) not priced"
+  },
+  "RMF4": {
+   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "sfdu": 4000,
+   "cov": 0.3,
+   "stories": 4,
+   "note": "4,000 SF per unit; 45 ft / 4 stories; coverage 30%; Housing Incentive Option bonus (special exception) not priced"
+  },
+  "RMF-4": {
+   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "sfdu": 4000,
+   "cov": 0.3,
+   "stories": 4,
+   "note": "4,000 SF per unit; 45 ft / 4 stories; coverage 30%; Housing Incentive Option bonus (special exception) not priced"
+  },
+  "RH3": {
+   "cite": "\u00a74.D.2.a; \u00a74.D.3.a",
+   "sfdu": 2000,
+   "cov": 0.3,
+   "stories": 7,
+   "note": "apartment house 2,000 SF per unit (garden apartment / row house 3,000); 75 ft / 7 stories; coverage 30%; efficiencies at most 25% of units"
+  },
+  "RH-3": {
+   "cite": "\u00a74.D.2.a; \u00a74.D.3.a",
+   "sfdu": 2000,
+   "cov": 0.3,
+   "stories": 7,
+   "note": "apartment house 2,000 SF per unit (garden apartment / row house 3,000); 75 ft / 7 stories; coverage 30%; efficiencies at most 25% of units"
+  },
+  "RR10": {
+   "cite": "\u00a74.E.2.a(2); \u00a74.E.3",
+   "sfdu": 4000,
+   "cov": 0.3,
+   "stories": 3,
+   "note": "garden apartment / row house; 4,000 SF per unit; 35 ft / 3 stories; coverage 30%"
+  },
+  "RR-10": {
+   "cite": "\u00a74.E.2.a(2); \u00a74.E.3",
+   "sfdu": 4000,
+   "cov": 0.3,
+   "stories": 3,
+   "note": "garden apartment / row house; 4,000 SF per unit; 35 ft / 3 stories; coverage 30%"
+  },
+  "D-TOD": {
+   "cite": "\u00a75.F.2, \u00a75.F.3",
+   "missing": true,
+   "missing_label": "D-TOD permits apartments with no SF/DU density, 100% coverage and a 65 ft height with no story count (PHD-OZ to 85 ft): yield turns on design, not printable from the code"
+  }
+ },
+ "excluded": {
+  "RA8": "one-family only (\u00a74.A.2; verified exclusion)",
+  "RA-8": "one-family only (\u00a74.A.2; verified exclusion)",
+  "RA20": "one-family only (\u00a74.A.2; verified exclusion)",
+  "RA-20": "one-family only (\u00a74.A.2; verified exclusion)",
+  "RA40": "one-family only (\u00a74.A.2; verified exclusion)",
+  "RA-40": "one-family only (\u00a74.A.2; verified exclusion)",
+  "RA80": "one-family only (\u00a74.A.2; verified exclusion)",
+  "RA-80": "one-family only (\u00a74.A.2; verified exclusion)",
+  "R3": "three-family cap, one per lot (\u00a74.C; verified exclusion)",
+  "R-3": "three-family cap, one per lot (\u00a74.C; verified exclusion)",
+  "R-O": "two-family cap (\u00a74.F; verified exclusion)",
+  "RO": "two-family cap (\u00a74.F; verified exclusion)",
+  "PND": "floating zone by zone change (\u00a74.H.1; verified exclusion)",
+  "IL40": "no dwelling use (\u00a76; verified exclusion)",
+  "IL-40": "no dwelling use (\u00a76; verified exclusion)",
+  "IL80": "no dwelling use (\u00a76; verified exclusion)",
+  "IG80": "no dwelling use (\u00a76; verified exclusion)",
+  "IG-80": "no dwelling use (\u00a76; verified exclusion)"
+ },
+ "held_districts": {
+  "CG20": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "CG-20": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "CA80": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "CA-80": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "CA8": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "LCI4": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "CL10": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "CN5": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "CN20": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "CRP": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "MURM": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
+  "RM12": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RM8": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RM4": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RM16": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RM15": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RM20": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RMF1": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RMF-1": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RMF46": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RA00": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RA-4": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RA4": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RA12": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RA3": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RA": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RA74": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RA2": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RA-2": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "R8": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "R-0": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "CCBD": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "1L40": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "CLCB": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RM-8": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RD": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RM-1": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "IG": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "CL-20": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RS": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map",
+  "RAUO": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
+ },
+ "flags_all": [
+  "District from the assessor Zone field of the CT CAMA and Parcel Layer (municipal assessor record; not the adopted zoning map): verify against the Official Zoning Map before any decision"
+ ],
+ "parking": "per the verified Danbury parking sections (spaces only); PA 21-29 parking caps opted out (\u00a73.C.6)",
+ "parking_source": "Danbury Zoning Regulations \u00a73.C.6",
+ "town_lines": [
+  "MU-TOD (eff. 07/01/2026) is firm but has no assessor-zone geography yet: MISSING (route: Official Zoning Map, North Street / Padanaram Road corridor)",
+  "No moratorium in effect (\u00a710.J)"
+ ],
+ "backbone": {
+  "kind": "ct_cama",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
+  "lot_basis": "GIS polygon area of the CAMA parcel layer",
+  "existing_apartments": "^(Apartments|Apartments - Com|4 Family)$",
+  "condo": "Condo|Condominium|Planned Community",
+  "public": "^(Mun |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Wtr Treatmnt|CM Sewer|Exempt)"
+ },
+ "sales": {
+  "kind": "ct_opm",
+  "since": "2023-01-01",
+  "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
+  "remarks_is_parcel_id": true
+ }
+}
