@@ -1,0 +1,55 @@
+{
+ "town": "Larchmont",
+ "state": "NY",
+ "name": "Village of Larchmont, NY",
+ "verified": "Muse verification 2026-12-12 (larchmont-verification-2026-12-12.md): firm MF and RB; RC provisional (\u00a7381-39D unread); no FAR for multifamily.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'LAR'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "MF": {
+   "cite": "MF A(5) (multifamily dwellings P), \u00a7381-39C; Attachment 2 MF column",
+   "sfdu": 1500,
+   "cov": 0.35,
+   "stories": 2,
+   "note": "1,500 SF of lot per family; principal coverage 35%; 2.5 stories / 30 ft counted as 2; not more than 20 units per building (groups of buildings allowed); 100 SF enclosed recreation space per unit"
+  },
+  "RB": {
+   "cite": "RB A(7) (multifamily P), \u00a7381-39C; Attachment 2 footnote (2) multifamily override",
+   "sfdu": 1000,
+   "cov": 0.35,
+   "stories": 2,
+   "note": "1,000 SF of lot per family; multifamily priced on footnote (2): coverage 35%, 2.5 stories / 30 ft counted as 2, rear yard 40 ft; average livable area at least 700 SF"
+  }
+ },
+ "excluded": {
+  "R-30": "one- or two-family district (verified exclusion)",
+  "R-20": "one- or two-family district (verified exclusion)",
+  "R-15": "one- or two-family district (verified exclusion)",
+  "R-12.5": "one- or two-family district (verified exclusion)",
+  "R-10": "one- or two-family district (verified exclusion)",
+  "R-5": "one- or two-family district (verified exclusion)"
+ },
+ "held_districts": {
+  "RC": "PROVISIONAL: \u00a7381-39D unread (U3); footnote (2) scope to RC unclear"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "payment in lieu of parking exists (\u00a7381-65) with no dollar figure in the code; parking schedule printed as spaces only once read (UNREAD here)",
+ "parking_source": "Larchmont Ch. 381 \u00a7381-65",
+ "town_lines": [],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

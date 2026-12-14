@@ -1,0 +1,75 @@
+{
+ "town": "New Castle",
+ "state": "NY",
+ "name": "Town of New Castle, NY",
+ "verified": "Muse verification 2026-12-12 (new-castle-verification-2026-12-12.md): 4 firm (MFR-C, MFR-M, B-R, B-RP) with envelope corrections; B-PO and B-D unresolved.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'NWC'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "MFR-C": {
+   "cite": "\u00a760-410H(2)(a)[1][a], (d); Schedule A",
+   "sfdu": 2200,
+   "cov": 0.2,
+   "stories": 3,
+   "minlot": 43560,
+   "note": "gross lot area per unit: efficiency 2,200 / 1BR 3,300 / 2BR 4,400 / 3BR 5,500 / 4BR 6,600 SF; units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land; 1-acre development minimum; building coverage 20%; 3 stories / 35 ft; incentive density (to +50%) discretionary, never priced; frontage on a major or collector road and public water and sewer required"
+  },
+  "MFR-M": {
+   "cite": "\u00a760-410H(3) (MFR-C standards with the Millwood density table)",
+   "sfdu": 3300,
+   "cov": 0.2,
+   "stories": 3,
+   "minlot": 43560,
+   "note": "efficiency 3,300 / 1BR 4,950 / 2BR 6,600 SF; units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land"
+  },
+  "B-R": {
+   "cite": "\u00a760-410H(6); Schedule B (\u00a760-410B, Attachment 5)",
+   "forms": [
+    {
+     "name": "Apartments (no per-unit density; no maximum building coverage in Schedule B)",
+     "cite": "Schedule B",
+     "cov": 1.0,
+     "stories": 3,
+     "nonres": 0
+    }
+   ],
+   "note": "no density and no coverage cap: full lot x 3 stories / 35 ft (yards not applied; a ceiling, not a design); AFFH H(6)(k) at 10+ units"
+  }
+ },
+ "excluded": {
+  "R-2A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-1A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-1/2A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-1/4A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B-RO-150": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B-RO-20": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B-RO-4": "no 6+ multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "B-RP": "apartments as-of-right, but FAR is keyed to the 'designated building area' on the adopted B-RP map (map-dependent input not in hand)",
+  "B-PO": "UNRESOLVED (only a stale abstract supports multifamily)",
+  "B-D": "UNRESOLVED (only a stale abstract supports multifamily)"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "per \u00a760-420F (residence and business rows as verified); MFR districts: one-third to 90% of required spaces enclosed or covered, at least 20% visitor",
+ "parking_source": "New Castle Ch. 60 \u00a760-420F, \u00a760-410H(2)(e)",
+ "town_lines": [
+  "AFFH per \u00a760-410H(2)(a)[3] (MFR) and \u00a760-410H(6)(k) (B-R / B-RP, developments of 10 or more units); a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

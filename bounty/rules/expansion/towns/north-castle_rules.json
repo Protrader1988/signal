@@ -1,0 +1,64 @@
+{
+ "town": "North Castle",
+ "state": "NY",
+ "name": "Town of North Castle, NY",
+ "verified": "Muse verification 2026-12-12 (north-castle-verification-2026-12-12.md): READY on a reduced firm set of 4 (R-MF, R-MF-A, R-MF-SS, CB-A); R-MF-DA downgraded.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'NOC'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "R-MF": {
+   "cite": "\u00a7355-24B(1); \u00a7355-4 density-unit weighting",
+   "density_only": true,
+   "sfdu": 8333,
+   "note": "one density unit per 25,000 SF of NET lot area; an efficiency counts 1/3 of a density unit, so 8,333 SF per efficiency (units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land); net lot area deductions (\u00a7355-18) not measured, gross used; height cell lives only in the \u00a7355-21 schedule (unread), so no floor-area check"
+  },
+  "R-MF-A": {
+   "cite": "\u00a7355-25B(1)",
+   "density_only": true,
+   "sfdu": 4667,
+   "note": "one density unit per 14,000 SF of net land area: 4,667 SF per efficiency (units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land); gross lot used"
+  },
+  "R-MF-SS": {
+   "cite": "\u00a7355-28B",
+   "far": 0.9,
+   "note": "FAR 0.9 on net lot area, all units in a single structure; gross lot used (an upper bound)"
+  },
+  "CB-A": {
+   "cite": "\u00a7355-29B(2)(c), (5)",
+   "far": 0.18,
+   "cov": 0.3,
+   "stories": 2,
+   "minlot": 130680,
+   "note": "multifamily is 20-40% of total floor area on the second story: residential floor area priced at 40% of FAR 0.45 (= 0.18 x lot); 3-acre minimum; at least 20% of dwellings AFFH (\u00a7355-24I)"
+  }
+ },
+ "excluded": {
+  "R-MF-SCH": "excluded (verified)",
+  "GCCFO": "excluded (verified)"
+ },
+ "held_districts": {
+  "R-MF-DA": "grade corrected by the verification (not firm): FAR 0.4, 1 unit per 4,200 SF, not priced"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "per Article IX (\u00a7355-57); R-MF one-third to two-thirds enclosed (\u00a7355-24H(2)); CB-A shared-peak reduction up to 25% by the Planning Board",
+ "parking_source": "North Castle Ch. 355 Article IX",
+ "town_lines": [
+  "AFFH per \u00a7355-24I in the R-MF districts and CB-A; a rule, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}
