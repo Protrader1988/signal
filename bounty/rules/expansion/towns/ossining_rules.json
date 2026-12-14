@@ -1,0 +1,78 @@
+{
+ "town": "Ossining",
+ "state": "NY",
+ "name": "Village and Town of Ossining, NY",
+ "verified": "Muse verification 2026-12-12 (ossining-verification-2026-12-12.md): Village READY on MF-1 / MF-2 (DO/CA provisional); Town READY on MF / NC / GB, MF-I use-only (envelope unread, not priced).",
+ "district_field": "county_zoning_ecode",
+ "district_prefix_field": "county_zoning_mun",
+ "district_basis": "Westchester County Zoning_ecode compilation (AGOL wcgis, MUN 'OSV' Village / 'OST' Town; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION; the adopted maps (Village Oct 2009 map + chain through L.L. 12-2026; Town Attachment 1 chain through L.L. 3-2024) are the instruments",
+ "unit_divisor": 795,
+ "districts": {
+  "OSV:MF-1": {
+   "cite": "Village Ch. 270 Table A-2 (multifamily p), Table B-2, \u00a7270-11",
+   "sfdu": 3600,
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 40000,
+   "note": "3,600 SF of lot per 1BR unit (4,000 2BR / 4,200 3BR / 4,500 4+BR): units printed at one bedroom each, an upper bound; 2.5 stories / 35 ft counted as 2 floors; building coverage 20%"
+  },
+  "OSV:MF-2": {
+   "cite": "Village Ch. 270 Table A-2, Table B-2",
+   "sfdu": 1000,
+   "cov": 0.2,
+   "stories": 6,
+   "note": "1,000 SF of lot per 1BR unit (1,500 2BR / 3,000 3BR / 3,600 4+BR): units at one bedroom each, an upper bound; 6 stories / 70 ft (Hudson Street frontage: no more than 10 ft above the west curb); coverage 20%"
+  },
+  "OST:MF": {
+   "cite": "Town Ch. 200 \u00a7200-16A(2), \u00a7200-22",
+   "sfdu": 5500,
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 20000,
+   "note": "4,000 SF per unit plus 1,500 SF per bedroom: 5,500 SF per 1BR unit (an upper bound); 2.5 stories counted as 2; coverage 20%; 400 SF children's play area per unit"
+  },
+  "OST:NC": {
+   "cite": "Town Ch. 200 \u00a7200-17A(11), \u00a7200-23",
+   "sfdu": 5000,
+   "cov": 0.3,
+   "stories": 2,
+   "minlot": 15000,
+   "bsf_cap": 12000,
+   "note": "5,000 SF of lot per unit (6 units need 30,000 SF); 12,000 SF aggregate floor-area cap per lot; site plan approval (\u00a7200-50, procedural)"
+  },
+  "OST:GB": {
+   "cite": "Town Ch. 200 \u00a7200-18A(18) importing \u00a7\u00a7200-16A(2)-(4), 200-22",
+   "sfdu": 5500,
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 20000,
+   "note": "MF density imported: 5,500 SF per 1BR unit (upper bound); the Planning Board may modify width, depth, yards, open space and coverage at site plan (discretionary, not priced)"
+  }
+ },
+ "excluded": {},
+ "held_districts": {
+  "OST:MF-I": "multiple dwellings permitted as in MF, but no MF-I bulk table exists in the published code (G-1): use-only, never priced"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map chain before any decision",
+  "Village DO/CA optional overlay (\u00a7270-15.1) is elective and provisional; not priced"
+ ],
+ "parking": "Village: Table C-4 multifamily 1.0 studio / 1.5 1BR / 2.0 2BR+ (MF-1) and 1.25 / 1.5 / 2.0 (MF-2); Village payment-in-lieu of parking applies only in VC / SP-N / NC-2 (\u00a7270-30A(12)); Town: 2 per unit plus 0.5 per bedroom over 2 (\u00a7200-29A(1)), no fee-in-lieu",
+ "parking_source": "Village Ch. 270 Appendix C; Town Ch. 200 \u00a7200-29",
+ "town_lines": [
+  "Affordable: Village Ch. 62: 6+ units set aside 10% at \u226480% Westchester median (+10% density bonus, +15% where low-income); Town Art. VI: 10+ units at least 10% BMR (one BMR unit at 5-9), rental \u226460% AMI, 50-year term, no fee-in-lieu, mandatory density bonus (\u00a7200-34); rules, not priced here"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

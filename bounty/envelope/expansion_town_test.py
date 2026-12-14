@@ -5,6 +5,9 @@ R0 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(R0, "engine")); sys.path.insert(0, os.path.join(R0, "ui"))
 from expansion_town import envelope, lot_of
 REL = json.load(open(os.path.join(R0, "rules", "expansion", "towns", "town_release.json")))
+def dist_of0(R, p):
+    d = (p.get(R["district_field"]) or "").strip()
+    return f"{(p.get(R['district_prefix_field']) or '').strip()}:{d}" if d and R.get("district_prefix_field") else d
 def ok(c, m): print(f"{'PASS' if c else 'FAIL'}  {m}")
 towns = sorted(os.path.basename(p)[:-11] for p in glob.glob(os.path.join(R0, "rules", "expansion", "towns", "*_rules.json")))
 for t in towns:
@@ -14,10 +17,13 @@ for t in towns:
     fin = list(csv.DictReader(open(fp)))
     plist = list(csv.DictReader(open(os.path.join(R0, "snapshot", t, "parcels.csv"))))
     snap = {}
-    for p in sorted(plist, key=lambda p: ((p.get(R["district_field"]) or "").strip() in R["districts"], lot_of(p, R["backbone"]))): snap[p["printkey"]] = p     # as in the build: the largest polygon in a 6+ district per key
+    for p in sorted(plist, key=lambda p: (dist_of0(R, p) in R["districts"], lot_of(p, R["backbone"]))): snap[p["printkey"]] = p     # as in the build: the largest polygon in a 6+ district per key
     bdir = os.path.join(R0, "data", "town_briefs", t)
+    def dist_of(p):
+        d = (p.get(R["district_field"]) or "").strip()
+        return f"{(p.get(R['district_prefix_field']) or '').strip()}:{d}" if d and R.get("district_prefix_field") else d
     bad1 = [x["printkey"] for x in fin if x["district"] not in R["districts"] or x["district"] in R.get("excluded", {})]
-    ok(not bad1 and all((snap[x["printkey"]].get(R["district_field"]) or "").strip() == x["district"] for x in fin),
+    ok(not bad1 and all(dist_of(snap[x["printkey"]]) == x["district"] for x in fin),
        f"XT1 {t}: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot ({len(fin)} briefs; districts {sorted({x['district'] for x in fin})})")
     ENV = {}
     for r in csv.DictReader(open(os.path.join(R0, "data", f"{t}_envelope.csv"))):
@@ -58,7 +64,7 @@ for t in towns:
     rel = REL.get(t, {})
     held = all(("HELD" in x["status"]) != bool(rel.get("released")) for x in fin)
     ok(held, f"XT7 {t}: release state matches town_release.json ({'released' if rel.get('released') else 'HELD: not live until Muse verifies and Nikko releases'})")
-    dkeys = {p["printkey"] for p in plist if (p.get(R['district_field']) or '').strip() in R['districts']}
+    dkeys = {p["printkey"] for p in plist if dist_of0(R, p) in R['districts']}
     pk_par = len(dkeys)
     summ = json.load(open(os.path.join(R0, "data", f"town_build_{t}.json")))
     accounted = summ["briefs"] + sum(summ["set_aside"].values())

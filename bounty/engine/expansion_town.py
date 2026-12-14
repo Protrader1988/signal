@@ -76,6 +76,7 @@ def envelope_simple(R, lot):
         b2 = R["cov"] * lot * R["stories"]; parts.append(f"{R['cov']:.0%} {R.get('cov_kind', 'coverage')} x {R['stories']} stories")
         bsf = b2 if bsf is None else min(bsf, b2)
     if bsf is None: return None, None, f"{R['cite']}: no FAR or coverage-and-height figure in the verified ledger (units MISSING)"
+    if R.get("bsf_cap") and bsf > R["bsf_cap"]: bsf = R["bsf_cap"]; parts.append(f"the {R['bsf_cap']:,} SF floor-area cap per lot")
     u = math.floor(bsf / div); how = "BSF = " + ("lesser of " if len(parts) > 1 else "") + " and ".join(parts)
     if R.get("sfdu"):
         u2 = math.floor(lot * R.get("net", 1.0) / R["sfdu"])
@@ -175,8 +176,12 @@ def run(slug):
     # ---------- envelope
     env, dist_count, excl_count, missing_dist = [], Counter(), Counter(), 0
     held_count, other_count = Counter(), Counter()
-    for p in par:
+    def dist_of(p):
         d = (p.get(R["district_field"]) or "").strip()
+        if d and R.get("district_prefix_field"): d = f"{(p.get(R['district_prefix_field']) or '').strip()}:{d}"
+        return d
+    for p in par:
+        d = dist_of(p)
         if not d: missing_dist += 1; continue
         dist_count[d] += 1
         if d in R.get("excluded", {}): excl_count[d] += 1; continue
@@ -200,7 +205,7 @@ def run(slug):
         from shapely.strtree import STRtree
         gj = json.load(open(os.path.join(ROOT, "snapshot", slug, "layers", "parcels_geometry.geojson")))
         dmap = {}
-        for p in sorted(par, key=lambda p: lot_of(p, R["backbone"])): dmap[p["printkey"]] = (p.get(R["district_field"]) or "").strip()
+        for p in sorted(par, key=lambda p: lot_of(p, R["backbone"])): dmap[p["printkey"]] = dist_of(p)
         G = [(shape(f["geometry"]), f["properties"]["printkey"]) for f in gj["features"] if f.get("geometry")]
         tree = STRtree([g for g, _ in G]); GK = {}
         for g, k in G:
