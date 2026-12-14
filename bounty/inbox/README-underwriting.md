@@ -39,10 +39,15 @@ cut_pct_needed = (ask - offer_price) / ask. Both columns are combined-track
 figures: on a row carried by its affordable track they grade that track, not
 the conventional one.
 
-Affordable verdicts are judged at the $200/SF hard-cost floor on the route
-named in aff_programs. Where a platform brief prices a subsidy route, that
-route (its tier, stack and figures) is the affordable track's basis — never a
-generic LIHTC substitution. UNVERIFIED means the determination cannot be
+Affordable verdicts come in two cases. Where a platform brief prices a
+subsidy route, that route (its tier, stack and figures) is the affordable
+track's basis — never a generic LIHTC substitution — and the verdict rests
+on the brief's stack, which is built at the $200/SF hard-cost floor with its
+ladder printed. Where no brief route exists and this file prices a mandate
+itself, the affordable track runs on the row's own chassis (the same basis
+as its conventional track) so the mandate's cost is isolated; when the
+$200/SF floor basis would change that stamp, both bases print on the row
+and the chassis stamp governs. UNVERIFIED means the determination cannot be
 completed from the site's own record; the row names the exact missing input
 and the source that resolves it.
 
