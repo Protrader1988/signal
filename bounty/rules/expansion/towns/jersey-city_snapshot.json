@@ -2,14 +2,59 @@
  "town": "City of Jersey City, NJ",
  "zoning_layers": [
   {
-   "name": "njtpa_zoning",
-   "url": "https://gis.njtpa.org/server/rest/services/LandUse/NJTPA_Zoning/FeatureServer/7",
-   "code_field": "ZONE"
+   "name": "city_zoning",
+   "url": "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Zoning_Districts/FeatureServer/0",
+   "code_field": [
+    "ZONE",
+    "Zone",
+    "ZONING",
+    "Zoning",
+    "ZONE_",
+    "Zone_",
+    "ZONE_CODE",
+    "ZONECODE",
+    "ZoneCode",
+    "ZONE_DIST",
+    "DISTRICT",
+    "District",
+    "ZONEDIST",
+    "Zoning_Dis",
+    "ZONING_DIS",
+    "LABEL",
+    "Label",
+    "NAME",
+    "Name"
+   ]
+  },
+  {
+   "name": "city_redevelopment",
+   "url": "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Redevelopment_Districts/FeatureServer/0",
+   "code_field": [
+    "ZONE",
+    "Zone",
+    "ZONING",
+    "Zoning",
+    "ZONE_",
+    "Zone_",
+    "ZONE_CODE",
+    "ZONECODE",
+    "ZoneCode",
+    "ZONE_DIST",
+    "DISTRICT",
+    "District",
+    "ZONEDIST",
+    "Zoning_Dis",
+    "ZONING_DIS",
+    "LABEL",
+    "Label",
+    "NAME",
+    "Name"
+   ]
   }
  ],
  "parcels": {
   "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
-  "where": "MUN_NAME='JERSEY CITY CITY'",
+  "where": "MUN_NAME='JERSEY CITY'",
   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)",
   "fields": {
    "printkey": "PAMS_PIN",
