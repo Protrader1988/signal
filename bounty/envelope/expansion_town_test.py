@@ -3,7 +3,7 @@ Recomputes each brief from the verified rules and the parcel snapshot; substance
 import csv, glob, json, math, os, re, sys
 R0 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(R0, "engine")); sys.path.insert(0, os.path.join(R0, "ui"))
-from expansion_town import envelope
+from expansion_town import envelope, lot_of
 REL = json.load(open(os.path.join(R0, "rules", "expansion", "towns", "town_release.json")))
 def ok(c, m): print(f"{'PASS' if c else 'FAIL'}  {m}")
 towns = sorted(os.path.basename(p)[:-11] for p in glob.glob(os.path.join(R0, "rules", "expansion", "towns", "*_rules.json")))
@@ -14,7 +14,7 @@ for t in towns:
     fin = list(csv.DictReader(open(fp)))
     plist = list(csv.DictReader(open(os.path.join(R0, "snapshot", t, "parcels.csv"))))
     snap = {}
-    for p in sorted(plist, key=lambda p: ((p.get(R["district_field"]) or "").strip() in R["districts"], float(p["lot_sf"] or 0))): snap[p["printkey"]] = p     # as in the build: the largest polygon in a 6+ district per key
+    for p in sorted(plist, key=lambda p: ((p.get(R["district_field"]) or "").strip() in R["districts"], lot_of(p, R["backbone"]))): snap[p["printkey"]] = p     # as in the build: the largest polygon in a 6+ district per key
     bdir = os.path.join(R0, "data", "town_briefs", t)
     bad1 = [x["printkey"] for x in fin if x["district"] not in R["districts"] or x["district"] in R.get("excluded", {})]
     ok(not bad1 and all((snap[x["printkey"]].get(R["district_field"]) or "").strip() == x["district"] for x in fin),
@@ -24,7 +24,7 @@ for t in towns:
         if r["printkey"] not in ENV or float(r["lot_sf"] or 0) > float(ENV[r["printkey"]]["lot_sf"] or 0): ENV[r["printkey"]] = r
     bad2 = []
     for x in fin:
-        lot = float(snap[x["printkey"]]["lot_sf"] or 0)
+        lot = lot_of(snap[x["printkey"]], R["backbone"])
         u, bsf, _ = envelope(dict(R["districts"][x["district"]], unit_divisor_override=R.get("unit_divisor")), lot)
         if R.get("abutting_cap") and ENV.get(x["printkey"], {}).get("abutting_cap"):
             cap = float(ENV[x["printkey"]]["abutting_cap"]); u2 = math.floor(lot / cap)

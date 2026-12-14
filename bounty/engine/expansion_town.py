@@ -15,6 +15,14 @@ from names_addr import norm_addr
 PUBLIC_OWNER = re.compile(r"\b(CITY OF|TOWN OF|VILLAGE OF|COUNTY OF|STATE OF|BOROUGH OF|TOWNSHIP OF|UNITED STATES|HOUSING AUTH|BOARD OF ED|SCHOOL DIST|REDEVELOPMENT AGENCY|PARKING AUTH|CHURCH|DIOCESE|SYNAGOGUE|TEMPLE|HOSPITAL|CEMETERY)\b", re.I)
 REL = json.load(open(os.path.join(ROOT, "rules", "expansion", "towns", "town_release.json")))
 
+def lot_of(p, B):
+    """Lot area in SF: GIS polygon area, or a calculated-acreage field where the layer's own area is not in square feet (NJOGIS Web Mercator)."""
+    f = B.get("lot_acres_field")
+    if f:
+        try: return float(p.get(f) or 0) * 43560
+        except ValueError: return 0.0
+    return float(p.get("lot_sf") or 0)
+
 def envelope(R, lot):
     """Form-based districts (no FAR, no density): the platform's massing convention (as for Mount Vernon MVW) per permitted as-of-right
     building form: BSF = coverage x lot x residential floors; units = BSF / divisor, capped by the form's unit cap; the best form prints."""
@@ -177,7 +185,7 @@ def run(slug):
             if d in R.get("held_districts", {}): held_count[d] += 1
             else: other_count[d] += 1
             continue
-        lot = float(p.get("lot_sf") or 0)
+        lot = lot_of(p, R["backbone"])
         u, bsf, how = envelope(dict(rule, unit_divisor_override=R.get("unit_divisor")), lot)
         fl = []
         ov = (p.get(R.get("overlay_field") or "") or "").strip()
@@ -192,7 +200,7 @@ def run(slug):
         from shapely.strtree import STRtree
         gj = json.load(open(os.path.join(ROOT, "snapshot", slug, "layers", "parcels_geometry.geojson")))
         dmap = {}
-        for p in sorted(par, key=lambda p: float(p["lot_sf"] or 0)): dmap[p["printkey"]] = (p.get(R["district_field"]) or "").strip()
+        for p in sorted(par, key=lambda p: lot_of(p, R["backbone"])): dmap[p["printkey"]] = (p.get(R["district_field"]) or "").strip()
         G = [(shape(f["geometry"]), f["properties"]["printkey"]) for f in gj["features"] if f.get("geometry")]
         tree = STRtree([g for g, _ in G]); GK = {}
         for g, k in G:
@@ -231,7 +239,10 @@ def run(slug):
         pk = e["printkey"]
         if pk in seen: continue
         seen.add(pk)
-        if e["units"] == "" or e["units"] < 6: setaside["under 6 units as-of-right" if e["units"] != "" else "units MISSING"] += 1; continue
+        if e["units"] == "" or e["units"] < 6:
+            why = ("under 6 units as-of-right" if e["units"] != "" else "below the minimum lot area for every 6+ form" if "minimum lot" in e["envelope_basis"]
+                   else "no 6+ route on this lot (district rule)" if re.search(r"no 6\+ route|capped at 4 units", e["envelope_basis"]) else R["districts"].get(e["district"], {}).get("missing_label", "units MISSING (named in the envelope basis)"))
+            setaside[why] += 1; continue
         p = snap[pk]; cls = (p.get("class") or "").strip(); owner = (p.get("owner") or "").strip()
         dw = B.get("dwellings_field")
         try: ndw = int(float(p.get(dw) or 0)) if dw else 0
@@ -241,7 +252,7 @@ def run(slug):
         if re.search(B["public"], cls) or PUBLIC_OWNER.search(owner): setaside["public / institutional / exempt"] += 1; continue
         d, units, bsf = e["district"], e["units"], float(e["bsf"])
         k = norm_addr(e["address"] or "")
-        sale = ASKS.get(pk) or SALES.get(("pid", pk)) or SALES.get(("addr", k)) or modiv_sale(p, R)
+        sale = ASKS.get(pk) or SALES.get(("pid", pk)) or SALES.get(("addr", k))
         acq = sale[0] if sale else None
         psf = acq / bsf if acq is not None and bsf else None
         c125, c120 = bsf * 125, bsf * 120
@@ -249,12 +260,15 @@ def run(slug):
         av = p.get("Assessed_Total") or p.get("assessed_total") or ""
         av_ref = f"assessed total ${float(av):,.0f} on the {B['basis'].split(' (')[0]} (reference only; not a price; no verdict rests on it)" if str(av).strip() not in ("", "None", "0", "0.0") else "assessed value not on the parcel layer"
         cama_sale = ""
+        if R.get("sales", {}).get("kind") == "nj_modiv_ref" and str(p.get("SALE_PRICE") or "").strip() not in ("", "0", "None"):
+            cama_sale = (f"Latest deed on the MOD-IV record: ${float(p['SALE_PRICE']):,.0f} (deed date {p.get('DEED_DATE') or 'n/a'}, YYMMDD; sales code {str(p.get('SALES_CODE') or '').strip() or 'blank'}); "
+                         "the MOD-IV sales-price code is not an arm's-length flag, so reference only (route: NJ Treasury SR1A sales file for this parcel)")
         if p.get("Sale_Price") not in (None, "", "0", "0.0", "None"):
             cama_sale = f"Assessor's last sale on the CAMA record: ${float(p['Sale_Price']):,.0f} ({(p.get('Sale_Date') or '')[:10] or 'date n/a'}); no arm's-length flag on the CAMA layer, so reference only"
         addr = e["address"] or f"Parcel {pk} (no street address on the parcel layer)"
         lines = [f"# {addr} ({pk}), {R['name']}", "", banner, "",
                  "## 1. Site",
-                 f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'n/a'}; owner of record {owner or 'MISSING on the parcel layer'} ({vintage})",
+                 f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'n/a'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
                  f"- District {d}; basis: {R['district_basis']}",
                  "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e['envelope_basis']})"]
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")

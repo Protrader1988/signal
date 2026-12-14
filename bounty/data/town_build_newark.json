@@ -1,0 +1,64 @@
+{
+ "town": "City of Newark, NJ",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 42024,
+ "parcels_without_district": 65,
+ "parcels_by_district": {
+  "R-2": 9901,
+  "R-3": 12329,
+  "C-2": 1811,
+  "R-4": 1325,
+  "R-1": 4663,
+  "CEM": 115,
+  "EWR": 162,
+  "I-3": 310,
+  "PORT": 44,
+  "I-2": 305,
+  "C-3": 202,
+  "MX-2": 818,
+  "RDV": 6787,
+  "I-1": 615,
+  "PARK": 103,
+  "C-1": 130,
+  "R-6": 108,
+  "MX-1": 1985,
+  "INST": 124,
+  "R-5": 41,
+  "MX-3": 81
+ },
+ "excluded_district_parcels": 23005,
+ "multifamily_district_parcels": 6625,
+ "held_district_parcels": {
+  "R-3": {
+   "parcels": 12329,
+   "why": "Low-Rise MF is a Conditional use in R-3 (Tables 4-1, 5-1): never priced as firm"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 1743,
+ "set_aside": {
+  "existing apartment buildings (class-411 equivalent)": 288,
+  "public / institutional / exempt": 433,
+  "below the minimum lot area for every 6+ form": 4161
+ },
+ "screen": {
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 1743
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 1309367,
+ "sources": {
+  "parcels": {
+   "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+   "where": "MUN_NAME='NEWARK CITY'",
+   "parcels": 42024,
+   "last_edit": "2026-11-05",
+   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+  },
+  "district_layer": "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/Newark_Zoning_Districts/FeatureServer/0",
+  "district_layer_last_edit": "2021-12-10",
+  "sales": null
+ }
+}

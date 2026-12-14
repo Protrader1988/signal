@@ -4,7 +4,7 @@
  "name": "City of Newark, NJ",
  "verified": "Muse verification 2026-12-12 (newark-verification-2026-12-12.md): READY on 10 firm districts (C-2 and C-3 mixed-use form only); Title 41 Chs. 41:4 / 41:5 through 9-5-2024, Ch. 41:21 IZO as codified 11-1-2023.",
  "district_field": "city_zoning",
- "district_basis": "Newark Zoning Districts feature service (NewGIN, services1 WAUuvHqqP3le2PMh), spatial join at each parcel's representative point; the verified pack names the Appendix 41:A2 maps as adopted 11-1-2023 as the instrument and the City GIS currency as open (O-5): depiction vintage is the layer's own last-edit date",
+ "district_basis": "Newark_Zoning_Districts_2021_09_01 (City NewGIN feature service, last edited 2021-12-10), spatial join at each parcel's representative point: a 2021 depiction; the instrument is the Appendix 41:A2 map as adopted 11-1-2023 (sheet dates unread, O-1) and the City GIS currency is open (O-5)",
  "unit_divisor": 795,
  "districts": {
   "R-4": {
@@ -244,11 +244,11 @@
   "EWR-S": "no 6+ multifamily route as-of-right (verified exclusion: Tables 4-1 to 4-4)",
   "PORT": "no 6+ multifamily route as-of-right (verified exclusion: Tables 4-1 to 4-4)",
   "PARK": "no 6+ multifamily route as-of-right (verified exclusion: Tables 4-1 to 4-4)",
-  "CEM": "no 6+ multifamily route as-of-right (verified exclusion: Tables 4-1 to 4-4)"
+  "CEM": "no 6+ multifamily route as-of-right (verified exclusion: Tables 4-1 to 4-4)",
+  "RDV": "redevelopment plan area (RDV/SD): governed by its own plan under N.J.S.A. 40A:12A, ledgered separately, never firm (O-6)"
  },
  "held_districts": {
-  "R-3": "Low-Rise MF is a Conditional use in R-3 (Tables 4-1, 5-1): never priced as firm",
-  "RDV/SD": "redevelopment plan area: governed by its plan (N.J.S.A. 40A:12A), leaves this ledger (O-6)"
+  "R-3": "Low-Rise MF is a Conditional use in R-3 (Tables 4-1, 5-1): never priced as firm"
  },
  "flags_all": [
   "Site plan approval for 4+ units (\u00a741:15-5-1) is procedural; the as-of-right grade stands",
@@ -264,18 +264,20 @@
  "backbone": {
   "kind": "nj_modiv",
   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ",
-  "lot_basis": "GIS polygon area of the NJOGIS parcel layer",
+  "lot_basis": "MOD-IV calculated acreage x 43,560 (the layer's own Web Mercator area is not in square feet)",
   "existing_apartments": "^4C$",
   "condo": "^$NEVER",
   "public": "^(15[A-F]|5A|5B)$",
   "condo_field": "PCLQCODE",
   "condo_field_re": "^C",
   "dwellings_field": "DWELL",
-  "dwellings_min": 4
+  "dwellings_min": 4,
+  "lot_acres_field": "CALC_ACRE",
+  "owner_missing": "REDACTED on the NJOGIS composite (owner names are withheld statewide under Daniel's Law); route: the municipal tax assessor's record for this block and lot"
  },
  "sales": {
-  "kind": "nj_modiv",
+  "kind": "nj_modiv_ref",
   "since": "2023-01-01",
-  "basis": "MOD-IV deed sale on the NJOGIS composite (county tax list), usable sales only (blank SALES_CODE)"
+  "basis": "MOD-IV latest deed (reference only; no arm's-length flag on the composite)"
  }
 }

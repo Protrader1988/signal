@@ -64,18 +64,20 @@
  "backbone": {
   "kind": "nj_modiv",
   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ",
-  "lot_basis": "GIS polygon area of the NJOGIS parcel layer",
+  "lot_basis": "MOD-IV calculated acreage x 43,560 (the layer's own Web Mercator area is not in square feet)",
   "existing_apartments": "^4C$",
   "condo": "^$NEVER",
   "condo_field": "PCLQCODE",
   "condo_field_re": "^C",
   "dwellings_field": "DWELL",
   "dwellings_min": 4,
-  "public": "^(15[A-F]|5A|5B)$"
+  "public": "^(15[A-F]|5A|5B)$",
+  "lot_acres_field": "CALC_ACRE",
+  "owner_missing": "REDACTED on the NJOGIS composite (owner names are withheld statewide under Daniel's Law); route: the municipal tax assessor's record for this block and lot"
  },
  "sales": {
-  "kind": "nj_modiv",
+  "kind": "nj_modiv_ref",
   "since": "2023-01-01",
-  "basis": "MOD-IV deed sale on the NJOGIS composite (county tax list), usable sales only (blank SALES_CODE)"
+  "basis": "MOD-IV latest deed (reference only; no arm's-length flag on the composite)"
  }
 }
