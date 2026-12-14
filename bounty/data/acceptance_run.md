@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-14T18:36:07Z · finished 2026-12-14T18:36:47Z · code 8edb48ba
+Started 2026-12-14T18:46:37Z · finished 2026-12-14T18:47:32Z · code 463285b2
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (13 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 18:36 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 18:47 UTC
 
 ```
 == brief_test.mjs
@@ -411,7 +411,15 @@ PASS  XT6 darien: no blank, None or placeholder field in any brief; every brief 
 PASS  XT7 darien: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 darien: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {} = 0 of 0 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 darien: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
-NOT YET  XT0 dobbs-ferry: rules on file, build waiting on its parcel snapshot (bounty/snapshot/dobbs-ferry/parcels.csv)
+PASS  XT1 dobbs-ferry: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (158 briefs; districts ['B', 'CP', 'DB', 'DG', 'DT'])
+PASS  XT2 dobbs-ferry: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (158/158)
+PASS  XT3 dobbs-ferry: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 dobbs-ferry: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 158 ceiling-only)
+PASS  XT5 dobbs-ferry: one brief file per finder row and no orphan briefs (158 files, 158 rows)
+PASS  XT6 dobbs-ferry: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 dobbs-ferry: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 dobbs-ferry: every parcel in a 6+ district is accounted for: 158 briefs + named set-asides {'public / institutional / exempt': 22, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 26, 'existing apartment buildings (class-411 equivalent)': 74, 'under 6 units as-of-right': 22, 'below the minimum lot area for every 6+ form': 19} = 321 of 321 district parcels; 1 parcels without a district on the layer named
+FAIL  XT9 dobbs-ferry: every district code on the parcel join is ledgered (firm, excluded or held with a reason): unledgered {'WFA': 14, 'OF6': 815, 'MDR1': 368, 'OF5': 397, 'OS': 28, 'OF3': 97, 'OF4': 562, 'OF2': 117, 'MDR2': 75, 'EI': 17, 'OF1': 3, 'MF3': 1, 'MF1': 130, 'WFB': 1, 'MDRH': 16, 'MF2': 5, 'MF4': 4}; held: none
 PASS  XT1 eastchester: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (23 briefs; districts ['M1500', 'M350', 'M700', 'ORB', 'RTD'])
 PASS  XT2 eastchester: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (23/23)
 PASS  XT3 eastchester: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -421,8 +429,24 @@ PASS  XT6 eastchester: no blank, None or placeholder field in any brief; every b
 PASS  XT7 eastchester: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 eastchester: every parcel in a 6+ district is accounted for: 23 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 117, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 30} = 173 of 173 district parcels; 12 parcels without a district on the layer named
 PASS  XT9 eastchester: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: M1 132
-NOT YET  XT0 edgewater: rules on file, build waiting on its parcel snapshot (bounty/snapshot/edgewater/parcels.csv)
-NOT YET  XT0 elmsford: rules on file, build waiting on its parcel snapshot (bounty/snapshot/elmsford/parcels.csv)
+PASS  XT1 edgewater: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
+PASS  XT2 edgewater: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
+PASS  XT3 edgewater: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 edgewater: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 0 ceiling-only)
+PASS  XT5 edgewater: one brief file per finder row and no orphan briefs (0 files, 0 rows)
+PASS  XT6 edgewater: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 edgewater: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 edgewater: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {} = 0 of 0 district parcels; 4595 parcels without a district on the layer named
+PASS  XT9 edgewater: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
+PASS  XT1 elmsford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['B', 'R-3'])
+PASS  XT2 elmsford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
+PASS  XT3 elmsford: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 elmsford: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 32 ceiling-only)
+PASS  XT5 elmsford: one brief file per finder row and no orphan briefs (32 files, 32 rows)
+PASS  XT6 elmsford: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 elmsford: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 elmsford: every parcel in a 6+ district is accounted for: 32 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 1, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 4, 'public / institutional / exempt': 4, 'below the minimum lot area for every 6+ form': 92} = 133 of 133 district parcels; 0 parcels without a district on the layer named
+FAIL  XT9 elmsford: every district code on the parcel join is ledgered (firm, excluded or held with a reason): unledgered {'UNZONED': 18, 'R-0': 85, 'CB': 52, 'LO': 10}; held: none
 PASS  XT1 fairfield: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 fairfield: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
 PASS  XT3 fairfield: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -432,7 +456,15 @@ PASS  XT6 fairfield: no blank, None or placeholder field in any brief; every bri
 PASS  XT7 fairfield: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 fairfield: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {"CAPPED §6.3.2 conversion: residential by conversion of an existing commercial building that was vacant or under 50% occupied for the prior year; yield is capped by the existing building's floor area, which is not in the parcel record: not printable": 421} = 421 of 421 district parcels; 54 parcels without a district on the layer named
 PASS  XT9 fairfield: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: CDBD/A 1, DCD/C 1, C/DCD 1
-NOT YET  XT0 greenburgh: rules on file, build waiting on its parcel snapshot (bounty/snapshot/greenburgh/parcels.csv)
+PASS  XT1 greenburgh: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (30 briefs; districts ['CA', 'M-14', 'M-174', 'M-6'])
+PASS  XT2 greenburgh: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (30/30)
+PASS  XT3 greenburgh: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 greenburgh: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 30 ceiling-only)
+PASS  XT5 greenburgh: one brief file per finder row and no orphan briefs (30 files, 30 rows)
+PASS  XT6 greenburgh: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 greenburgh: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 greenburgh: every parcel in a 6+ district is accounted for: 30 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 2091, 'public / institutional / exempt': 12, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 7, 'below the minimum lot area for every 6+ form': 191, 'under 6 units as-of-right': 6} = 2337 of 2337 district parcels; 12 parcels without a district on the layer named
+PASS  XT9 greenburgh: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 harrison: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['GA', 'MF', 'MFR'])
 PASS  XT2 harrison: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
 PASS  XT3 harrison: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -442,7 +474,15 @@ PASS  XT6 harrison: no blank, None or placeholder field in any brief; every brie
 PASS  XT7 harrison: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 harrison: every parcel in a 6+ district is accounted for: 32 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 105, 'public / institutional / exempt': 3, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'under 6 units as-of-right': 4, 'below the minimum lot area for every 6+ form': 13} = 158 of 158 district parcels; 2 parcels without a district on the layer named
 PASS  XT9 harrison: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
-NOT YET  XT0 hastings-on-hudson: rules on file, build waiting on its parcel snapshot (bounty/snapshot/hastings-on-hudson/parcels.csv)
+PASS  XT1 hastings-on-hudson: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (82 briefs; districts ['CC', 'MR-1.5', 'MR-2.5', 'MR-C', 'MR-O'])
+PASS  XT2 hastings-on-hudson: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (82/82)
+PASS  XT3 hastings-on-hudson: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 hastings-on-hudson: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 82 ceiling-only)
+PASS  XT5 hastings-on-hudson: one brief file per finder row and no orphan briefs (82 files, 82 rows)
+PASS  XT6 hastings-on-hudson: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 hastings-on-hudson: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 hastings-on-hudson: every parcel in a 6+ district is accounted for: 82 briefs + named set-asides {'public / institutional / exempt': 14, 'existing apartment buildings (class-411 equivalent)': 223, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 12, 'under 6 units as-of-right': 60, 'below the minimum lot area for every 6+ form': 69} = 460 of 460 district parcels; 3 parcels without a district on the layer named
+PASS  XT9 hastings-on-hudson: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 hoboken: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (76 briefs; districts ['C-2', 'R-1', 'R-2', 'R-3'])
 PASS  XT2 hoboken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (76/76)
 PASS  XT3 hoboken: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -461,6 +501,15 @@ PASS  XT6 irvington: no blank, None or placeholder field in any brief; every bri
 PASS  XT7 irvington: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 irvington: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 4, 'below the minimum lot area for every 6+ form': 69} = 73 of 73 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 irvington: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: B 110, I 8
+PASS  XT1 jersey-city: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
+PASS  XT2 jersey-city: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
+PASS  XT3 jersey-city: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 jersey-city: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 0 ceiling-only)
+PASS  XT5 jersey-city: one brief file per finder row and no orphan briefs (0 files, 0 rows)
+PASS  XT6 jersey-city: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 jersey-city: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 jersey-city: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {} = 0 of 0 district parcels; 66 parcels without a district on the layer named
+FAIL  XT9 jersey-city: every district code on the parcel join is ledgered (firm, excluded or held with a reason): unledgered {'N.J.S.E.A. / New Jersey Sports and Exposition Authority': 252, 'HC / Highway Commercial': 205, 'R-1 / Neighborhood Housing': 25824, 'RC-2 / Residential Commercial District 2': 1217, 'RC-1 / Residential Commercial District 1': 723, 'Summit Avenue / Summit Avenue': 48, 'NC-1 / Neighborhood Commercial 1': 1475, 'P/O / Parks / Open Space': 80, 'Tonnele Avenue Light Industrial / Tonnele Avenue Light Industrial': 1, 'Cambridge North / Cambridge and North': 29, 'Central Avenue Block 2901 / Central Avenue Block 2901': 24, 'RH-2 / Residential Housing 2': 747, 'RH-1 / Residential Housing 1': 734, 'R-3 / Multi-Unit Mid-Rise': 2487, '325 Palisade / 325 Palisade Avenue': 59, 'G / Government': 8, 'Beacon Avenue / Beacon Avenue': 17, 'R-2 / Multi-Unit Attached Housing': 232, 'Hopkins and Central / Hopkins and Central Avenues': 3, 'RC-3 / Residential Commercial District 3': 1420, 'M / Medical': 67, 'Hoboken Avenue / Hoboken Avenue': 6, 'Jersey Avenue Park / Jersey Avenue Park': 53, 'Jersey Avenue Light Rail / Jersey Avenue Light Rail': 427, 'Journal Square 2060 / Journal Square 2060': 1368, 'R-4 / Multi-Unit High-Rise': 132, "St. John's / St. John's": 843, 'Jersey Avenue Tenth Street / Jersey Avenue Tenth Street': 90, 'Enos Jones / Enos Jones': 156, 'Holland Tunnel / Holland Tunnel': 10, 'Newport / Newport': 1413, 'Hackensack River Edge RDP / Hackensack River Edge': 26, 'I / Industrial': 305, 'NC-3 / Neighborhood Commercial 3': 107, 'Ninth Street II / Ninth Street II': 62, 'H / Historic District': 3435, 'Ninth Street / Ninth Street': 132, 'Hamilton Square / Hamilton Square': 131, 'Betz Brewery / Betz Brewery': 2, 'Fayette-Broadway / Fayette-Broadway': 10, 'Sixth Street Embankment / Sixth Street Embankment': 13, 'Grove Street N.D.P. / Grove Street NDP': 137, 'Luis Munoz Marin / Luis Munoz Marin Boulevard': 16, 'Block 10102 / Block 10102': 2, 'Sip Avenue Gateway / Sip Avenue Gateway': 61, 'C / Cemetery': 12, 'Merseles Street / Merseles Street': 56, 'Village / Village': 209, 'School #2 / School No. 2': 32, '8 Erie / 8 Erie Street': 32, 'Henderson Street South / Henderson Street South': 7, '174 Newark Avenue / 174 Newark Avenue': 1, 'Newark Ave RDP / Newark Avenue Downtown': 42, '244 Bay Street / 244 Bay Street': 1, 'Powerhouse / Powerhouse Arts District': 1392, 'Morgan Grove Marin / Morgan Grove Marin': 25, 'Laurel Saddlewood / Laurel Saddlewood': 39, 'Paulus Hook / Paulus Hook': 2, 'Exchange Place / Exchange Place': 7, 'Exchange Place North / Exchange Place North': 477, 'Harsimus Cove Station / Harsimus Cove Station': 1110, 'Block 11606 / Block 11606': 1, 'Montgomery Street / Montgomery Street': 167, 'Montgomery Gateway / Montgomery Gateway': 128, 'Dixon Crucible / Dixon Crucible': 503, 'Wayne Street / Wayne Street': 7, 'Grove and Mercer / Grove and Mercer': 29, 'Majestic Theater / Majestic Theater': 54, 'Grove Street Station / Grove Street Station': 1, 'Columbus Corner / Columbus Corner': 5, 'Block 239 Lot 47 / Block 239, Lot 47': 1, 'Grove Street II / Grove Street Station II': 70, 'Gregory Park / Gregory Park': 6, 'Block 13102 / Block 13102': 3, 'U / University': 68, 'McGinley Square / McGinley Square East': 42, 'Armory / Armory': 1, 'The Beacon / The Beacon': 340, 'Bates Street / Bates Street': 50, 'Bright and Varick / Bright and Varick': 1, 'Bright Street RDP / Bright Street': 72, 'Liberty Harbor North / Liberty Harbor North': 1100, 'Grand Jersey / Grand Jersey': 45, 'Majestic Theater II / Majestic Theater II': 4, 'Grand Street / Grand Street I': 26, 'Tidewater / Tidewater Basin': 413, 'Colgate / Colgate': 1507, '1 Exchange Place / 1 Exchanage Place': 1, 'Boland Street RDP / Boland Street': 45, 'Jackson Hill / Jackson Hill': 595, 'Summit and Fairmount / Summit and Fairmount': 3, 'Morris Canal / Morris Canal': 1394, 'Lafayette Park / Lafayette Park': 148, 'Liberty Harbor / Liberty Harbor': 110, 'WPD / Waterfront Planned Development': 16, 'Marine Industrial / Marine Industrial': 3, 'Boyd McGuiness Park / Boyd McGuiness': 7, '23-25 Duncan RDP / 23-25 Duncan Avenue': 25, 'Western Gateway / Western Gateway': 5, 'C/A / Commercial / Automotive': 39, 'NC-2 / Neighborhood Commercial 2': 34, 'Communipaw West Community Center / Communipaw West Communtiy Center': 2, 'Jackson Avenue / Jackson Avenue': 87, 'Green Villa / Green Villa': 134, '826 Ocean / 826 Ocean Avnue': 1, 'Canal Crossing / Canal Crossing': 109, 'Water Street / Water Street': 206, 'DT / Destination Tourism': 1, 'Route 440 - Culver / Route 440 Culver': 50, 'West Side Ave / West Side Avenue': 102, 'NJCU West Campus / NJCU West Campus': 22, 'Bayfront I / Bayfront I': 18, 'Ocean/Bayview / Ocean Bayview': 203, 'Garfield Ave / Garfield Avenue': 17, 'Caven Point / Caven Point': 921, 'Claremont Industrial / Claremont': 21, 'Turnkey / Turnkey': 191, 'Droyers Point / Droyers Point': 1420, 'Chapel Avenue Industrial Park / Chapel Avenue Industrial Park': 11, 'Greenville Industrial / Greenville Industrial': 66, 'PI / Port Industrial': 40, 'Ocean Avenue South / Ocean Avenue South': 103, 'Republic Container / Republic Container': 118}; held: none
 PASS  XT1 larchmont: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (25 briefs; districts ['MF', 'RB'])
 PASS  XT2 larchmont: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (25/25)
 PASS  XT3 larchmont: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -533,7 +582,15 @@ PASS  XT6 newark: no blank, None or placeholder field in any brief; every brief 
 PASS  XT7 newark: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 newark: every parcel in a 6+ district is accounted for: 1743 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 288, 'public / institutional / exempt': 433, 'below the minimum lot area for every 6+ form': 4161} = 6625 of 6625 district parcels; 65 parcels without a district on the layer named
 PASS  XT9 newark: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-3 12329
-NOT YET  XT0 north-castle: rules on file, build waiting on its parcel snapshot (bounty/snapshot/north-castle/parcels.csv)
+PASS  XT1 north-castle: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (8 briefs; districts ['CB-A', 'R-MF', 'R-MF-SS'])
+PASS  XT2 north-castle: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (8/8)
+PASS  XT3 north-castle: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 north-castle: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 8 ceiling-only)
+PASS  XT5 north-castle: one brief file per finder row and no orphan briefs (8 files, 8 rows)
+PASS  XT6 north-castle: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 north-castle: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 north-castle: every parcel in a 6+ district is accounted for: 8 briefs + named set-asides {'public / institutional / exempt': 2, 'no parcel key on the parcel layer': 1, 'under 6 units as-of-right': 233, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 10} = 253 of 253 district parcels; 9 parcels without a district on the layer named
+FAIL  XT9 north-castle: every district code on the parcel join is ledgered (firm, excluded or held with a reason): unledgered {'R-2A': 1761, 'R-4A': 243, 'R-1A': 871, 'R-5': 345, 'SC': 2, 'CB': 126, 'R-2F': 338, 'IND-A': 59, 'R-10': 267, 'R-1/2A': 65, 'IND-AA': 20, 'GB': 24, 'CB-B': 14, 'R-1.5A': 256, 'PBO': 16, 'RB': 15, 'PLI': 11, 'OB': 4, 'DOB-20A': 7, 'RELIP': 10, 'OBH': 1, 'R-3/4A': 39, 'PBO-2A': 24, 'RO': 5, 'NB': 1, 'RMF-SCH': 16}; held: none
 PASS  XT1 norwalk: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (161 briefs; districts ['CD-3', 'CD-3C', 'CD-3W', 'CD-4', 'CD-4W'])
 PASS  XT2 norwalk: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (161/161)
 PASS  XT3 norwalk: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -588,7 +645,15 @@ PASS  XT6 rye: no blank, None or placeholder field in any brief; every brief car
 PASS  XT7 rye: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 rye: every parcel in a 6+ district is accounted for: 21 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 55, 'public / institutional / exempt': 6, 'under 6 units as-of-right': 425} = 507 of 507 district parcels; 12 parcels without a district on the layer named
 PASS  XT9 rye: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: B-1 164, RA-5 2, RFWP 23
-NOT YET  XT0 scarsdale: rules on file, build waiting on its parcel snapshot (bounty/snapshot/scarsdale/parcels.csv)
+PASS  XT1 scarsdale: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (5 briefs; districts ['VCO-2.0', 'VCR-2.0'])
+PASS  XT2 scarsdale: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (5/5)
+PASS  XT3 scarsdale: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 scarsdale: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 5 ceiling-only)
+PASS  XT5 scarsdale: one brief file per finder row and no orphan briefs (5 files, 5 rows)
+PASS  XT6 scarsdale: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 scarsdale: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 scarsdale: every parcel in a 6+ district is accounted for: 5 briefs + named set-asides {'public / institutional / exempt': 1, 'under 6 units as-of-right': 15} = 21 of 21 district parcels; 25 parcels without a district on the layer named
+FAIL  XT9 scarsdale: every district code on the parcel join is ledgered (firm, excluded or held with a reason): unledgered {'Res A-2': 822, 'Res A-1': 436, 'Res A-3': 2370, 'Res A-4': 702, 'Res AA-1': 76, 'Res A-2a': 501, 'Bus A': 20, 'B-P': 2, 'Bus C': 1, 'Res A-5': 867, 'Res C': 2, 'PUD 0.8-1.4': 47, 'PUD 1.0': 18, 'VCO-0.8': 12}; held: none
 PASS  XT1 sleepy-hollow: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (94 briefs; districts ['C-2', 'R-5'])
 PASS  XT2 sleepy-hollow: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (94/94)
 PASS  XT3 sleepy-hollow: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -607,7 +672,15 @@ PASS  XT6 somers: no blank, None or placeholder field in any brief; every brief 
 PASS  XT7 somers: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 somers: every parcel in a 6+ district is accounted for: 2 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 4, 'public / institutional / exempt': 1, 'under 6 units as-of-right': 6} = 13 of 13 district parcels; 4 parcels without a district on the layer named
 PASS  XT9 somers: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: NS 67, BC 10, CS 10, MFR-H 122
-NOT YET  XT0 stamford: rules on file, build waiting on its parcel snapshot (bounty/snapshot/stamford/parcels.csv)
+PASS  XT1 stamford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
+PASS  XT2 stamford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
+PASS  XT3 stamford: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
+PASS  XT4 stamford: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict (0 priced, 0 ceiling-only)
+PASS  XT5 stamford: one brief file per finder row and no orphan briefs (0 files, 0 rows)
+PASS  XT6 stamford: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math (0 defective)
+PASS  XT7 stamford: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT8 stamford: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {'no parcel key on the parcel layer': 4147} = 0 of 0 district parcels; 183 parcels without a district on the layer named
+PASS  XT9 stamford: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: MZN 227, CD 11, VC 199, ML 108, HTD 10, BD 5, MXD 28, PD 5, CG 55, MRD 5, MD 4, HCDD 2, CCN 1, CWD 16, SRDN 1, CL/MG 1, SRDS 11, DWD 5
 PASS  XT1 tarrytown: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (4 briefs; districts ['M-1', 'M-2'])
 PASS  XT2 tarrytown: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (4/4)
 PASS  XT3 tarrytown: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -645,12 +718,12 @@ PASS  XT7 yorktown: release state matches town_release.json (HELD: not live unti
 PASS  XT8 yorktown: every parcel in a 6+ district is accounted for: 10 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 695, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 55} = 764 of 764 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 yorktown: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: T 2, CR 5, RSP-1 1013, C-2R 87
 == ui_test.py
-PASS  UI1 every finder row is reachable from search by its print key (14563 town rows + 103 Bronx briefs; print keys unique across towns)
+PASS  UI1 every finder row is reachable from search by its print key (14878 town rows + 103 Bronx briefs; print keys unique across towns)
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
 PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
 PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
 PASS  UI5 owner / developer index: 189,352 names, 319,262 records from 32 sources; the best-known names return records: LUMAJ 295, TINAJ 90, RROKU 11, WESTORCHARD 276
-PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 595 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
+PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 608 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 PASS  UI7 address and name matching: 7 address cases ('8 First Ave' finds the roll's '8 FIRST AV ,S'; a wrong house number does not) and 4 name cases ('Marsha Jackson' finds 'JACKSON, MARSHA') give the expected result in the builder and identically in the page's JS
 == finder_helper_test.py
 PASS  FH1 address search: '8 First Ave', the roll form '8 FIRST AV ,S' and '8 First Ave Mount Vernon' each open the 8 First Ave lot page (3/3); '1720 boone avenue bronx' opens the Boone lot
@@ -670,13 +743,13 @@ PASS  LB sample traced end to end: 61 lots (White Plains 12, Mount Vernon 12, Ne
 PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release record, read log, commit or verification file, DOB / ZAP evidence)
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 103 (now read from MapPLUTO per BBL, summed or joined for assemblies)
-PASS  LM-3 lots with no address or owner: 1975 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Hoboken, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, Norwalk, Ossining, Rye, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
+PASS  LM-3 lots with no address or owner: 1988 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Hoboken, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
 PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 610 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
-PASS  LN no-blanks gate: every field of all 14666 lots is populated from its source, or is a named open item with its route (2051 MISSING items, each with a route); blanks or placeholders: 0
+PASS  LN no-blanks gate: every field of all 14981 lots is populated from its source, or is a named open item with its route (2066 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
 ```
 
 ## Aggregate
 
-TOTAL: 610 PASS / 0 FAIL (counted from the lines above; code 8edb48ba, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 686 PASS / 5 FAIL (counted from the lines above; code 463285b2, clean committed tree for engine, envelope and rules at run start)
