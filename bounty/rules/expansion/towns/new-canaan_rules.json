@@ -1,0 +1,85 @@
+{
+ "town": "New Canaan",
+ "state": "CT",
+ "name": "Town of New Canaan, CT",
+ "verified": "Muse verification 2026-12-12 (new-canaan-verification-2026-12-12.md) + supplement: FIRM 0; CAPPED 2 (Retail Zone, Business Zone, both Summary Review); 13 excluded; 6 discretionary.",
+ "district_field": "Zone",
+ "district_basis": "CT CAMA and Parcel Layer, assessor Zone field (municipal assessor record, the best official per-parcel zoning source on hand; no town zoning GIS layer found): ASSESSOR DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "BUSA": {
+   "cite": "\u00a74.3.C.18 (mixed-use dwelling units, Summary Review); \u00a74.4.A",
+   "sfdu": 1500,
+   "far": 0.6,
+   "note": "CAPPED: mixed-use dwelling units by Summary Review; 1 unit per 1,500 SF of lot (1 per 1,250 SF with the \u00a77.6.C on-site affordable bonus, not priced); max FAR 0.6 for the whole building (the residential share is less, so this is an upper bound); at least 50% of street frontage non-residential; 2.5 stories / 30 ft"
+  },
+  "BUSB": {
+   "cite": "\u00a74.3.C.18 (mixed-use dwelling units, Summary Review); \u00a74.4.A",
+   "sfdu": 1500,
+   "far": 0.6,
+   "note": "CAPPED: mixed-use dwelling units by Summary Review; 1 unit per 1,500 SF of lot (1 per 1,250 SF with the \u00a77.6.C on-site affordable bonus, not priced); max FAR 0.6 for the whole building (the residential share is less, so this is an upper bound); at least 50% of street frontage non-residential; 2.5 stories / 30 ft"
+  },
+  "BUSC": {
+   "cite": "\u00a74.3.C.18 (mixed-use dwelling units, Summary Review); \u00a74.4.A",
+   "sfdu": 1500,
+   "far": 0.6,
+   "note": "CAPPED: mixed-use dwelling units by Summary Review; 1 unit per 1,500 SF of lot (1 per 1,250 SF with the \u00a77.6.C on-site affordable bonus, not priced); max FAR 0.6 for the whole building (the residential share is less, so this is an upper bound); at least 50% of street frontage non-residential; 2.5 stories / 30 ft"
+  },
+  "RETA": {
+   "cite": "\u00a74.2.C.13, \u00a74.2.C.14; \u00a74.4.A",
+   "missing": true,
+   "missing_label": "CAPPED Retail Zone: mixed-use units have no density or FAR in the code; middle housing is capped at 9 units per property (units 750 SF or less) but coverage runs on the \u00a73.5.D sliding table, not modeled: not printable"
+  },
+  "RETB": {
+   "cite": "\u00a74.2.C.13, \u00a74.2.C.14; \u00a74.4.A",
+   "missing": true,
+   "missing_label": "CAPPED Retail Zone: mixed-use units have no density or FAR in the code; middle housing is capped at 9 units per property (units 750 SF or less) but coverage runs on the \u00a73.5.D sliding table, not modeled: not printable"
+  }
+ },
+ "excluded": {
+  "4AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
+  "2AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
+  "1AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
+  ".5AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
+  "33AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
+  "ARES": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
+  "BRES": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
+  "APT": "Apartment Zone: multifamily by Special Permit only (\u00a75.4.C.2; verified exclusion)",
+  "WAVE": "Waveny Zone: no multifamily route (\u00a75.1)",
+  "PRO": "Park, Recreation and Open Space Zone: no multifamily route (\u00a75.2)"
+ },
+ "held_districts": {
+  "900": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "600": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "730": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "700": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "500": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "300": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "850": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "950": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "B-RE": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+ },
+ "flags_all": [
+  "District from the assessor Zone field of the CT CAMA and Parcel Layer (municipal assessor record; not the adopted zoning map): verify against the Official Zoning Map before any decision; the assessor still carries pre-July 2026 Retail A/B and Business A/B/C codes, consolidated into the Retail Zone and Business Zone on July 1, 2026"
+ ],
+ "parking": "per \u00a76.2 (spaces only); parking needs assessment with the Summary Review site plan (\u00a76.2.F.1.a)",
+ "parking_source": "New Canaan Zoning Regulations \u00a76.2",
+ "town_lines": [
+  "CAPPED TOWN: no 6+ multifamily as-of-right by zoning permit; every brief here is a capped Summary Review route",
+  "Inclusionary \u00a77.6.C reaches 5+ unit projects in these zones"
+ ],
+ "backbone": {
+  "kind": "ct_cama",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
+  "lot_basis": "GIS polygon area of the CAMA parcel layer",
+  "existing_apartments": "^(Apartments|Apartments - Com|4 Family)$",
+  "condo": "Condo|Condominium|Planned Community",
+  "public": "^(Mun |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Wtr Treatmnt|CM Sewer|Exempt)"
+ },
+ "sales": {
+  "kind": "ct_opm",
+  "since": "2023-01-01",
+  "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
+  "remarks_is_parcel_id": true
+ }
+}

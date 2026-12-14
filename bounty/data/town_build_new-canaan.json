@@ -1,0 +1,106 @@
+{
+ "town": "Town of New Canaan, CT",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 7659,
+ "parcels_without_district": 112,
+ "parcels_by_district": {
+  "4AC": 972,
+  "2AC": 2597,
+  "1AC": 1094,
+  ".5AC": 149,
+  "BRES": 796,
+  "600": 412,
+  "900": 432,
+  "730": 48,
+  "BUSC": 13,
+  "RETB": 30,
+  "BUSA": 70,
+  "BUSB": 39,
+  "ARES": 391,
+  "RETA": 68,
+  "500": 9,
+  "PRO": 10,
+  "APT": 176,
+  "700": 23,
+  "300": 8,
+  "33AC": 190,
+  "B-RE": 1,
+  "950": 2,
+  "WAVE": 9,
+  "850": 8
+ },
+ "excluded_district_parcels": 6384,
+ "multifamily_district_parcels": 220,
+ "held_district_parcels": {
+  "600": {
+   "parcels": 412,
+   "why": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "900": {
+   "parcels": 432,
+   "why": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "730": {
+   "parcels": 48,
+   "why": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "500": {
+   "parcels": 9,
+   "why": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "700": {
+   "parcels": 23,
+   "why": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "300": {
+   "parcels": 8,
+   "why": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "B-RE": {
+   "parcels": 1,
+   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "950": {
+   "parcels": 2,
+   "why": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  },
+  "850": {
+   "parcels": 8,
+   "why": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 62,
+ "set_aside": {
+  "CAPPED Retail Zone: mixed-use units have no density or FAR in the code; middle housing is capped at 9 units per property (units 750 SF or less) but coverage runs on the \u00a73.5.D sliding table, not modeled: not printable": 91,
+  "public / institutional / exempt": 6,
+  "under 6 units as-of-right": 54
+ },
+ "screen": {
+  "FAIL (> $125/BSF)": 5,
+  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 57
+ },
+ "recorded_sales_in_hand": 548,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 1158,
+ "sources": {
+  "parcels": {
+   "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
+   "where": "Town_Name='New Canaan'",
+   "parcels": 7659,
+   "last_edit": "2026-11-12",
+   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (statewide, municipal CAMA + parcels via the COGs)"
+  },
+  "district_layer": null,
+  "district_layer_last_edit": null,
+  "sales": {
+   "url": "https://data.ct.gov/resource/5mzw-sjtu.json",
+   "where": "town='New Canaan' AND daterecorded>='2020-10-01'",
+   "rows": 1866,
+   "basis": "CT OPM Real Estate Sales listing (CGS \u00a710-261a/b), sales of $2,000+ by grand list year",
+   "latest": "2025-09-30T00:00:00.000"
+  }
+ }
+}

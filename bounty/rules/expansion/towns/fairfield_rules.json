@@ -1,0 +1,72 @@
+{
+ "town": "Fairfield",
+ "state": "CT",
+ "name": "Town of Fairfield, CT",
+ "verified": "Muse verification 2026-12-12 (fairfield-verification-2026-12-12.md): central negative confirmed (0 new-build 6+ as-of-right); \u00a76.3.2 conversion FIRM, CAPPED in CDD/DCD/NDD; \u00a76.3.4 mixed-use PROVISIONAL.",
+ "district_field": "Zone",
+ "district_basis": "CT CAMA and Parcel Layer, assessor Zone field (municipal assessor record, the best official per-parcel zoning source on hand; no town zoning GIS layer found): ASSESSOR DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "CDD": {
+   "cite": "\u00a76.3 row AA; \u00a76.3.2; \u00a76.4",
+   "missing": true,
+   "missing_label": "CAPPED \u00a76.3.2 conversion: residential by conversion of an existing commercial building that was vacant or under 50% occupied for the prior year; yield is capped by the existing building's floor area, which is not in the parcel record: not printable"
+  },
+  "DCD": {
+   "cite": "\u00a76.3 row AA; \u00a76.3.2; \u00a76.4",
+   "missing": true,
+   "missing_label": "CAPPED \u00a76.3.2 conversion: residential by conversion of an existing commercial building that was vacant or under 50% occupied for the prior year; yield is capped by the existing building's floor area, which is not in the parcel record: not printable"
+  },
+  "NDD": {
+   "cite": "\u00a76.3 row AA; \u00a76.3.2; \u00a76.4",
+   "missing": true,
+   "missing_label": "CAPPED \u00a76.3.2 conversion: residential by conversion of an existing commercial building that was vacant or under 50% occupied for the prior year; yield is capped by the existing building's floor area, which is not in the parcel record: not printable"
+  }
+ },
+ "excluded": {
+  "A": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "B": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "R3": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "AAA": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "DRD": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "AA": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "BD": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "C": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "R2": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "DID": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "CDBD": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "NDBD": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "FPD": "no new-build 6+ multifamily as-of-right in any district (verified central negative)",
+  "DR": "no new-build 6+ multifamily as-of-right in any district (verified central negative)"
+ },
+ "held_districts": {
+  "CDBD/A": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map",
+  "DCD/C": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map",
+  "C/DCD": "split-zoned parcel on the assessor record (two zone codes): resolve against the Official Zoning Map"
+ },
+ "flags_all": [
+  "District from the assessor Zone field of the CT CAMA and Parcel Layer (municipal assessor record; not the adopted zoning map): verify against the Official Zoning Map before any decision"
+ ],
+ "parking": "per \u00a725 (spaces only)",
+ "parking_source": "Fairfield Zoning Regulations \u00a725",
+ "town_lines": [
+  "CAPPED TOWN: the only firm route is the \u00a76.3.2 commercial-to-residential conversion (capped by the existing building)",
+  "\u00a76.3.4 mixed-use Summary Review is PROVISIONAL (\u00a76.2 still requires a Special Permit for new construction): not priced",
+  "\u00a715 inclusionary: at least 12% BMR on a net increase of 5 or more units (eff. 5/9/26)",
+  "Commerce Drive consolidation adopted Dec 1, 2026 (open item O-11)"
+ ],
+ "backbone": {
+  "kind": "ct_cama",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
+  "lot_basis": "GIS polygon area of the CAMA parcel layer",
+  "existing_apartments": "^(Apartments|Apartments - Com|4 Family)$",
+  "condo": "Condo|Condominium|Planned Community",
+  "public": "^(Mun |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Wtr Treatmnt|CM Sewer|Exempt)"
+ },
+ "sales": {
+  "kind": "ct_opm",
+  "since": "2023-01-01",
+  "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
+  "remarks_is_parcel_id": true
+ }
+}
