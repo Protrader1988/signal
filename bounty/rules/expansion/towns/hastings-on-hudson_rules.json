@@ -1,0 +1,107 @@
+{
+ "town": "Hastings-on-Hudson",
+ "state": "NY",
+ "name": "Village of Hastings-on-Hudson, NY",
+ "verified": "Muse verification 2026-12-12 (hastings-on-hudson-verification-2026-12-12.md): 6 firm districts confirmed (MR-2.5, MR-1.5, MR-O, MR-C, CC mixed-use, LI by incorporation); 19 excluded.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'HAS'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "MR-2.5": {
+   "cite": "\u00a7295-71A(2), E",
+   "cov": 0.25,
+   "stories": 2,
+   "note": "no minimum lot, no SF per unit and no FAR in the code: building coverage 25% x 2 stories / 35 ft; open space 100 SF per studio plus 200 SF per bedroom"
+  },
+  "MR-1.5": {
+   "cite": "\u00a7295-72A(1), D, E (L.L. 4-2018)",
+   "sfdu": 1500,
+   "far": 0.75,
+   "cov": 0.35,
+   "stories": 3,
+   "note": "1,500 SF per unit; FAR 0.75; building coverage 35%; 3 stories / 40 ft"
+  },
+  "MR-O": {
+   "cite": "\u00a7295-72.1A(4)-(5), D, E (L.L. 8-2021)",
+   "far": 1.37,
+   "cov": 0.55,
+   "stories": 3,
+   "minlot": 3500,
+   "sf_per_unit_of_floor": 1000,
+   "note": "FAR 1.37; coverage 55%; 3 stories / 35 ft; E(5): units = floor area for dwellings / 1,000, rounded"
+  },
+  "MR-C": {
+   "cite": "\u00a7295-72.2A(2), D, E",
+   "cov": 0.8,
+   "stories": 3,
+   "minlot": 2500,
+   "note": "no FAR and no SF per unit in the code: total building coverage 80% x 3 stories / 40 ft (Plane B step-back not applied)"
+  },
+  "CC": {
+   "cite": "\u00a7295-76A(16), D, E",
+   "forms": [
+    {
+     "name": "Mixed-use building (ground floor nonresidential as-of-right)",
+     "cite": "\u00a7295-76A(16)",
+     "cov": 1.0,
+     "stories": 3,
+     "nonres": 1,
+     "minlot": 2500
+    }
+   ],
+   "note": "no FAR and no coverage cap in the code: full lot x upper floors (yards not applied); 3 stories / 40 ft"
+  },
+  "LI": {
+   "cite": "\u00a7295-77A(1), D, E",
+   "forms": [
+    {
+     "name": "Mixed-use building (nonresidential ground floor)",
+     "cite": "\u00a7295-77A(1), E",
+     "cov": 0.15,
+     "stories": 2,
+     "nonres": 1,
+     "minlot": 20000
+    }
+   ],
+   "note": "2 stories / 40 ft; coverage 15% for more than one story"
+  }
+ },
+ "excluded": {
+  "R-20": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-10": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-7.5": "no 6+ multifamily as-of-right (verified exclusion)",
+  "2R": "no 6+ multifamily as-of-right (verified exclusion)",
+  "2R-3.5": "no 6+ multifamily as-of-right (verified exclusion)",
+  "MUPDD": "no 6+ multifamily as-of-right (verified exclusion)",
+  "LO": "no 6+ multifamily as-of-right (verified exclusion)",
+  "CO": "no 6+ multifamily as-of-right (verified exclusion)",
+  "LC": "no 6+ multifamily as-of-right (verified exclusion)",
+  "GI": "no 6+ multifamily as-of-right (verified exclusion)",
+  "MW": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PR": "no 6+ multifamily as-of-right (verified exclusion)",
+  "MW-A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "MW-B": "no 6+ multifamily as-of-right (verified exclusion)",
+  "MPSO": "no 6+ multifamily as-of-right (verified exclusion)"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "multifamily 1.25 spaces per studio, 1.5 per 1BR and more per larger unit (\u00a7295-36); MR-O: none on lots under 40 ft wide, 0.8 per unit on wider lots (\u00a7295-72.1F)",
+ "parking_source": "Hastings-on-Hudson Ch. 295 \u00a7\u00a7295-36, 295-72.1F",
+ "town_lines": [
+  "Inclusionary: none in Ch. 295 (verified)"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

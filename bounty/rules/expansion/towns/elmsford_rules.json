@@ -1,0 +1,70 @@
+{
+ "town": "Elmsford",
+ "state": "NY",
+ "name": "Village of Elmsford, NY",
+ "verified": "Muse verification 2026-12-12 (elmsford-verification-2026-12-12.md): firm R-3 and Business confirmed, 0 corrections; NB provisional.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'ELM'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
+ "unit_divisor": 795,
+ "districts": {
+  "R-3": {
+   "cite": "\u00a7335-7B, C(1)-(6); \u00a7335-4F(4)",
+   "sfdu": 2500,
+   "cov": 0.25,
+   "stories": 2,
+   "minlot": 10000,
+   "note": "2,500 SF of land per unit; coverage 25%; 2.5 stories / 35 ft counted as 2 (\u00a7335-7C(3) controls over \u00a7335-14A(2))"
+  },
+  "B": {
+   "cite": "\u00a7335-9, \u00a7335-9D, \u00a7335-14B",
+   "tiers": [
+    {
+     "max_lot": 40000,
+     "label": "lot under 40,000 SF (allowed only if bordered by two or more streets, not tested): 2,000 SF per unit",
+     "sfdu": 2000,
+     "minlot": 15000
+    },
+    {
+     "label": "lot 40,000 SF and over: 1,200 SF per unit",
+     "sfdu": 1200
+    }
+   ],
+   "cov": 0.4,
+   "stories": 15,
+   "note": "site plan by the Board of Trustees (procedural); height up to 150 ft under \u00a7335-14B conditions (lot width at least 100 ft): read as 15 stories, density governs"
+  }
+ },
+ "excluded": {
+  "R-O": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "RCD": "no 6+ multifamily as-of-right (verified exclusion)",
+  "CBD": "no 6+ multifamily as-of-right (verified exclusion)",
+  "LI": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PO": "no 6+ multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "NB": "PROVISIONAL (\u00a7335-10.1): not priced"
+ },
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "R-3 2 spaces per family (\u00a7335-4F(5)); Business at least 2 per unit plus 10% visitor/service (\u00a7335-9D)",
+ "parking_source": "Elmsford Ch. 335 \u00a7\u00a7335-4F, 335-9D",
+ "town_lines": [
+  "Inclusionary: no village-wide mandate; only special-permit routes carry set-asides (verified)"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

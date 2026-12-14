@@ -1,0 +1,67 @@
+{
+ "town": "Harrison",
+ "state": "NY",
+ "name": "Town/Village of Harrison, NY",
+ "verified": "Muse verification 2026-12-12 (harrison-verification-2026-12-12.md): READY on MF, GA, MFR with the moratorium overlay, the \u00a7235-6 conflict note and the L.L. 2-2026 scope caution.",
+ "district_field": "county_zoning_ecode",
+ "district_basis": "Westchester County Zoning_ecode compilation (MUN 'HAR'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION; districts keyed to Attachments 1-4 (\u00a7235-6 enumeration conflict noted)",
+ "unit_divisor": 795,
+ "districts": {
+  "MF": {
+   "cite": "Attachment 1 (\u00a7235-9A, multiple dwelling P), Attachment 2 (\u00a7235-9B)",
+   "sfdu": 750,
+   "cov": 0.5,
+   "stories": 4,
+   "minlot": 4000,
+   "note": "750 SF of lot per unit; coverage 50%; 4 stories / 45 ft; minimum habitable 600 SF per unit"
+  },
+  "GA": {
+   "cite": "Attachment 1, Attachment 2",
+   "sfdu": 2500,
+   "cov": 0.2,
+   "stories": 2,
+   "minlot": 80000,
+   "note": "2,500 SF per unit; 80,000 SF minimum lot; coverage 20%; 2.5 stories / 26 ft counted as 2"
+  },
+  "MFR": {
+   "cite": "Attachment 3 (\u00a7235-12A, multiple dwelling P), Attachment 4 (\u00a7235-12B, Supp 17, Sep 2025)",
+   "sfdu": 750,
+   "cov": 0.5,
+   "stories": 4,
+   "minlot": 4000,
+   "note": "750 SF per family unit; coverage 50%; 4 stories / 50 ft; no FAR"
+  }
+ },
+ "excluded": {},
+ "address_flags": [
+  {
+   "re": "\\b(OAKLAND AVE|HALSTEAD AVE|CALVERT ST|HARRISON AVE|GRANT AVE)",
+   "flag": "MORATORIUM: multifamily applications frozen through May 28, 2027 within the Areas of Concern (L.L. No. 2 of 2026, as extended); street list from the mirrored law text, UNVERIFIED against the filed law"
+  },
+  {
+   "re": "\\b(LAKE ST|MACY R|PARK LA|PURDY ST|RAILROAD AVE|SUNNYSIDE AVE|UNDERHILL AVE|WEST ST)",
+   "flag": "Moratorium scope unverified for this street (only on the spent 2018 codified list); neither a clean pass nor a freeze until the L.L. 2-2026 text is in hand"
+  }
+ ],
+ "flags_all": [
+  "District from the 2022 county depiction: verify against the adopted map before any decision"
+ ],
+ "parking": "1.5 spaces per unit; 1.25 per unit in the DRTA (\u00a7235-36); no parking fee-in-lieu",
+ "parking_source": "Harrison Ch. 235 \u00a7235-36",
+ "town_lines": [
+  "Inclusionary: none (no set-aside, AMI band or fee-in-lieu, verified)"
+ ],
+ "backbone": {
+  "kind": "westchester_county",
+  "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
+  "lot_basis": "GIS polygon area of the county parcel layer",
+  "existing_apartments": "^411",
+  "condo": "^(41[0-9]\\.?[A-Z]?C|.*CONDO)",
+  "public": "^[6-9]"
+ },
+ "sales": {
+  "kind": "orpts_county",
+  "since": "2023-01-01",
+  "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ }
+}

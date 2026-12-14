@@ -93,6 +93,9 @@ def envelope_simple(R, lot):
     if bsf is None: return None, None, f"{R['cite']}: no FAR or coverage-and-height figure in the verified ledger (units MISSING)"
     if R.get("bsf_cap") and bsf > R["bsf_cap"]: bsf = R["bsf_cap"]; parts.append(f"the {R['bsf_cap']:,} SF floor-area cap per lot")
     u = math.floor(bsf / div); how = "BSF = " + ("lesser of " if len(parts) > 1 else "") + " and ".join(parts)
+    if R.get("sf_per_unit_of_floor"):   # code divisor of residential floor area per unit (e.g. Hastings MR-O §295-72.1E(5): floor area / 1,000, rounded)
+        u2 = round(bsf / R["sf_per_unit_of_floor"])
+        if u2 < u: u = u2; how += f"; units = residential floor area / {R['sf_per_unit_of_floor']:,} rounded (code rule)"
     if R.get("sfdu"):
         u2 = math.floor(lot * R.get("net", 1.0) / R["sfdu"])
         if u2 < u: u, bsf = u2, u2 * div
@@ -214,6 +217,8 @@ def run(slug):
         ov = (p.get(R.get("overlay_field") or "") or "").strip()
         if ov: fl.append(R.get("overlay_flags", {}).get(ov, f"overlay {ov}: standards not in the verified pack (UNREAD)"))
         if d in R.get("district_flags", {}): fl.append(R["district_flags"][d])
+        for af in R.get("address_flags", []):
+            if re.search(af["re"], (p.get("address") or "").upper()): fl.append(af["flag"])
         if rule.get("capped"): fl.append("CAPPED ROUTE: " + rule["capped"])
         env.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=d, district_basis=R["district_basis"], overlay=ov, lot_sf=int(lot),
                         units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl), owner=p.get("owner"), **{"class": p.get("class")}))
