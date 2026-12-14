@@ -16,6 +16,37 @@ PUBLIC_OWNER = re.compile(r"\b(CITY OF|TOWN OF|VILLAGE OF|COUNTY OF|STATE OF|BOR
 REL = json.load(open(os.path.join(ROOT, "rules", "expansion", "towns", "town_release.json")))
 
 def envelope(R, lot):
+    """Form-based districts (no FAR, no density): the platform's massing convention (as for Mount Vernon MVW) per permitted as-of-right
+    building form: BSF = coverage x lot x residential floors; units = BSF / divisor, capped by the form's unit cap; the best form prints."""
+    if R.get("missing"): return None, None, f"{R['cite']}: {R['missing']}"
+    if R.get("forms"):
+        div = R.get("unit_divisor_override") or 795
+        best, notes = None, []
+        for f in R["forms"]:
+            if lot < f.get("minlot", 0): notes.append(f"{f['name']}: below the {f['minlot']:,} SF minimum lot"); continue
+            res = f["stories"] - f.get("nonres", 0)
+            bsf = f["cov"] * lot * res; u = math.floor(bsf / div)
+            if f.get("cap_units") and u > f["cap_units"]: u = f["cap_units"]; bsf = u * div
+            txt = (f"{f['name']} ({f['cite']}): {f['cov']:.0%} coverage x {res} residential floor{'s' if res != 1 else ''}"
+                   + (f" above a ground story of other use" if f.get("nonres") else "") + (f", cap {f['cap_units']} units" if f.get("cap_units") else ", no unit cap") + f" = {u} units")
+            notes.append(txt)
+            if best is None or u > best[0]: best = (u, bsf, txt)
+        if best is None: return None, None, f"{R['cite']}: " + "; ".join(notes)
+        return best[0], best[1], f"{R['cite']}: best as-of-right form: {best[2]}; forms checked: " + " | ".join(notes) + f"; {div} SF/unit divisor" + (f"; {R['note']}" if R.get("note") else "")
+    return envelope_simple(R, lot)
+
+def envelope_simple(R, lot):
+    if R.get("tiers"):   # lot-size tiers (e.g. under 1 acre / 1 acre and over): the tier the lot falls in governs
+        for t in R["tiers"]:
+            if lot < t.get("max_lot", float("inf")):
+                T = dict(R); T.pop("tiers"); T.update(t); T["cite"] = R["cite"] + (f" ({t['label']})" if t.get("label") else "")
+                return envelope_simple(T, lot)
+    if R.get("density_only"):   # the verified figures give land per unit but no residential FAR or coverage: units from density, BSF = units x divisor
+        div = R.get("unit_divisor_override") or 795
+        if lot < R.get("minlot", 0): return None, None, f"below the {R['minlot']:,} SF minimum lot ({R['cite']})"
+        u = math.floor(lot / R["sfdu"])
+        if R.get("cap_units") and u > R["cap_units"]: u = R["cap_units"]
+        return u, u * div, f"{R['cite']}: units = lot / {R['sfdu']:,} SF of land per unit (no residential FAR or coverage in the verified figures); BSF = units x {div}" + (f"; {R['note']}" if R.get("note") else "")
     """Units on the verified figures only: BSF = lesser of FAR x lot and coverage x lot x stories; units = BSF / divisor, capped by land per unit and by any as-of-right unit ceiling."""
     div = R.get("unit_divisor_override") or 795
     if lot < R.get("minlot", 0): return None, None, f"below the {R['minlot']:,} SF minimum lot ({R['cite']})"

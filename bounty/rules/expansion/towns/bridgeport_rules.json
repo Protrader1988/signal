@@ -1,0 +1,233 @@
+{
+ "town": "Bridgeport",
+ "state": "CT",
+ "name": "City of Bridgeport, CT",
+ "verified": "Muse verification 2026-12-12 (bridgeport-verification-2026-12-12.md): READY on the 11 firm districts, stated against the current consolidated code read through the Jul 7, 2025 amendment (Article 15.0 log), with the amended \u00a73.70 Row math (item 25-06, eff. Jun 2, 2025).",
+ "district_field": "city_zoning_2021",
+ "district_basis": "City of Bridgeport ZONE_2021_Parcels (service Zoning___Sept2021_WFL1, BEGIS / services6 mQcEelNKPZjQfrvM; last edited Oct 12, 2021): the PRE-ADOPTION (Sept/Oct 2021) depiction, older than the Nov 29, 2021 adopted map; later map amendments (incl. the Mar 3, 2025 RX2 and I rezonings) are not on it; spatial join at each parcel's representative point",
+ "unit_divisor": 795,
+ "districts": {
+  "DX1": {
+   "cite": "Table 2-2; \u00a73.20.4, \u00a73.20.6, \u00a73.20.9",
+   "forms": [
+    {
+     "name": "Storefront (Household Living upper stories only, no unit limit, 2-10 stories)",
+     "cite": "\u00a73.20.4/.6/.9",
+     "cov": 0.95,
+     "stories": 10,
+     "nonres": 1
+    }
+   ],
+   "note": "+15 high-rise stories per \u00a76.70 not priced (terms not in the verified ledger)"
+  },
+  "DX2": {
+   "cite": "Table 2-2; \u00a73.50.4, \u00a73.50.6, \u00a73.50.9",
+   "forms": [
+    {
+     "name": "General (3 min, no max units; 3-15 stories)",
+     "cite": "\u00a73.50.4/.6/.9",
+     "cov": 0.95,
+     "stories": 15,
+     "nonres": 0
+    }
+   ],
+   "note": "+20 high-rise stories per \u00a76.70 not priced"
+  },
+  "MX1": {
+   "cite": "Table 2-2; \u00a7\u00a73.20, 3.40",
+   "forms": [
+    {
+     "name": "Storefront (upper stories, no limit; 2-3 stories)",
+     "cite": "\u00a73.20.4/.6/.9",
+     "cov": 0.95,
+     "stories": 3,
+     "nonres": 1
+    },
+    {
+     "name": "Commercial House (upper stories, no limit; 1.5-2.5 stories)",
+     "cite": "\u00a73.40.6/.9",
+     "cov": 0.8,
+     "stories": 2,
+     "nonres": 1
+    }
+   ],
+   "note": "+2 stories along major corridors not applied per parcel"
+  },
+  "MX2": {
+   "cite": "Table 2-2; \u00a7\u00a73.20, 3.30, 3.40",
+   "forms": [
+    {
+     "name": "Storefront (upper stories, no limit; 2-3 stories)",
+     "cite": "\u00a73.20.4/.6/.9",
+     "cov": 0.95,
+     "stories": 3,
+     "nonres": 1
+    },
+    {
+     "name": "Commercial Center (upper stories, no limit; 1-3 stories)",
+     "cite": "\u00a73.30.4/.6/.9",
+     "cov": 0.8,
+     "stories": 3,
+     "nonres": 1
+    },
+    {
+     "name": "Commercial House (upper stories, no limit)",
+     "cite": "\u00a73.40.6/.9",
+     "cov": 0.8,
+     "stories": 2,
+     "nonres": 1
+    }
+   ],
+   "note": "+2 stories along major corridors not applied per parcel"
+  },
+  "MXN": {
+   "cite": "Table 2-2; \u00a7\u00a73.20, 3.40; \u00a73.10.5",
+   "forms": [
+    {
+     "name": "Storefront (upper stories, 8 units max; 1-3 stories)",
+     "cite": "\u00a73.20.4/.6/.9",
+     "cov": 0.85,
+     "stories": 3,
+     "nonres": 1,
+     "cap_units": 8
+    },
+    {
+     "name": "Commercial House (upper stories, 6 max)",
+     "cite": "\u00a73.40.6/.9",
+     "cov": 0.8,
+     "stories": 2,
+     "nonres": 1,
+     "cap_units": 6
+    }
+   ],
+   "capped": "MXN caps a Storefront at 8 principal units and a Commercial House at 6 (one principal building per lot by default, \u00a73.10.5)"
+  },
+  "RX1": {
+   "cite": "Table 2-2; \u00a7\u00a73.40, 3.60, 3.70",
+   "forms": [
+    {
+     "name": "Small General (3 min, no max; 1-3 stories)",
+     "cite": "\u00a73.60.4/.6/.9",
+     "cov": 0.85,
+     "stories": 3,
+     "nonres": 0
+    },
+    {
+     "name": "Commercial House (6 max; 2-2.5 stories)",
+     "cite": "\u00a73.40.6/.9",
+     "cov": 0.8,
+     "stories": 2,
+     "nonres": 0,
+     "cap_units": 6
+    }
+   ],
+   "note": "Row (\u00a73.70, 3 per Row House, 12 houses per frontage, 3.5 stories) depends on street frontage and is not priced"
+  },
+  "RX2": {
+   "cite": "Table 2-2; \u00a7\u00a73.40, 3.50, 3.70",
+   "forms": [
+    {
+     "name": "General (3 min, no max; 2-5.5 stories)",
+     "cite": "\u00a73.50.4/.6/.9",
+     "cov": 0.85,
+     "stories": 5,
+     "nonres": 0
+    },
+    {
+     "name": "Commercial House (no limit; 2-2.5 stories)",
+     "cite": "\u00a73.40.6/.9",
+     "cov": 0.8,
+     "stories": 2,
+     "nonres": 0
+    }
+   ],
+   "note": "+3 stories by special permit not priced; Row (frontage-dependent) not priced"
+  },
+  "NX1": {
+   "cite": "Table 2-2; \u00a73.70.4, \u00a73.70.9 as amended by item 25-06",
+   "missing": "Row Building is the only 6+ route and reaches 6 units only at the maximum as-of-right frontage (6 Row Houses x 1 unit, \u00a73.70.4/.9 as amended); street frontage is not measured, so units are MISSING (capped route, never open-ended)"
+  },
+  "NX2": {
+   "cite": "Table 2-2; \u00a7\u00a73.60, 3.70, 3.80",
+   "forms": [
+    {
+     "name": "Small General (6 max; 8 by special permit not priced; 2-3 stories)",
+     "cite": "\u00a73.60.4/.6/.9",
+     "cov": 0.8,
+     "stories": 3,
+     "nonres": 0,
+     "cap_units": 6
+    }
+   ],
+   "capped": "NX2 Small General and Double House A cap at 6 units as-of-right; the Row route (up to 10 per building, frontage-dependent) is not priced",
+   "note": "Double House A (up to 6 in the house + 1 backyard cottage, \u00a73.80.9) not priced separately"
+  },
+  "NX3": {
+   "cite": "Table 2-2; \u00a7\u00a73.50, 3.70",
+   "forms": [
+    {
+     "name": "General (3 min, no max; 2-3.5 stories)",
+     "cite": "\u00a73.50.4/.6/.9",
+     "cov": 0.8,
+     "stories": 3,
+     "nonres": 0
+    }
+   ],
+   "note": "3.5 stories counted as 3 full floors; Row (3 per house, frontage-dependent) not priced"
+  },
+  "NX4": {
+   "cite": "Table 2-2; \u00a7\u00a73.50, 3.70",
+   "forms": [
+    {
+     "name": "General (3 min, no max; 2-5.5 stories)",
+     "cite": "\u00a73.50.4/.6/.9",
+     "cov": 0.85,
+     "stories": 5,
+     "nonres": 0
+    }
+   ],
+   "note": "+7 stepped-back stories (\u00a73.50.10.C) not priced; Row not priced"
+  }
+ },
+ "excluded": {
+  "CX": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "IX": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "I": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "N1": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "N2": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "N3": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "N4": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "P1": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "P2": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "P3": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "P4": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)",
+  "P5": "no 6+ multifamily route as-of-right (verified exclusion, Table 2-2 and building-type unit caps)"
+ },
+ "district_flags": {},
+ "flags_all": [
+  "Site plan: the zoning official decides site plans for a permitted use (\u00a711.70.4, administrative); the as-of-right grade stands",
+  "Master Plan Development gate: a development on 3 acres or more must meet the MPD regulations before subdivision, rezoning or site plan (\u00a75.10.2.A)",
+  "District depiction is the pre-adoption 2021 layer; map amendments after Nov 29, 2021 are not applied per parcel",
+  "OH historic overlay (certificate of appropriateness, \u00a72.50.3.D, CGS \u00a77-147d) not joined per parcel",
+  "PA 25-1 summary-review middle housing not codified in Bridgeport (not counted); CGS \u00a78-30g is an appeals route, never priced"
+ ],
+ "parking": "0 required: the code establishes no minimum off-street parking (\u00a78.20.1); no residential maximum (Table 8-1 is commercial only); bicycle parking 1 space per 2 DU at 13+ DU (Table 8-2)",
+ "parking_source": "Bridgeport Zoning Code \u00a78.20.1, Tables 8-1 and 8-2",
+ "town_lines": [
+  "Inclusionary: none (no set-aside, income band or fee-in-lieu anywhere in the current code, verified)"
+ ],
+ "backbone": {
+  "kind": "ct_cama",
+  "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
+  "lot_basis": "GIS polygon area of the CAMA parcel layer",
+  "existing_apartments": "^(Apartments|Apartments - Com|4 Family|Apartment|Apts|APT)",
+  "condo": "Condo|Condominium|Planned Community",
+  "public": "^(Mun |Municipal|City |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Exempt|Wtr )"
+ },
+ "sales": {
+  "kind": "ct_opm",
+  "since": "2023-01-01",
+  "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
+  "remarks_is_parcel_id": true
+ }
+}

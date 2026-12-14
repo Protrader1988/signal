@@ -121,6 +121,9 @@ def other_backbone(cfg, out, meta, trees):
     S = cfg["parcels"]; F = S["fields"]
     parcels, led = pull(S["url"], where=S.get("where", "1=1"), fields=",".join(sorted({v for x in F.values() for v in (x if isinstance(x, list) else [x])} | set(S.get("extra", [])))))
     meta["parcel_backbone"] = {"url": S["url"], "where": S.get("where"), "parcels": len(parcels), "last_edit": led, "basis": S.get("basis", "")}
+    if cfg.get("save_parcel_geometry"):
+        json.dump({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"printkey": x["properties"].get(F["printkey"])}, "geometry": x["geometry"]} for x in parcels]},
+                  open(os.path.join(out, "layers", "parcels_geometry.geojson"), "w"))
     names = [L["name"] for L in cfg["zoning_layers"] if L["name"] in trees]
     rows, idx = [], {}
     for x in parcels:
