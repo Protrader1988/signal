@@ -1,6 +1,6 @@
 # BOUNTY acceptance run: one vintage
 
-Started 2026-12-14T17:58:48Z · finished 2026-12-14T17:59:36Z · code 0b7dbadc
+Started 2026-12-14T18:04:53Z · finished 2026-12-14T18:05:51Z · code 7b16ee54
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -18,7 +18,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,665 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 9,145 lot sets pass on the DOF proxy: 83 carry a live brief + 8,504 an off-market brief = 8,587 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 108 brief files = 108 briefs.csv rows = 103 with a verdict (13 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 107 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 17:59 UTC
+Briefs generated in this run: 108 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-14 18:05 UTC
 
 ```
 == brief_test.mjs
@@ -421,6 +421,7 @@ PASS  XT6 eastchester: no blank, None or placeholder field in any brief; every b
 PASS  XT7 eastchester: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 eastchester: every parcel in a 6+ district is accounted for: 23 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 117, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 30} = 173 of 173 district parcels; 12 parcels without a district on the layer named
 PASS  XT9 eastchester: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: M1 132
+NOT YET  XT0 edgewater: rules on file, build waiting on its parcel snapshot (bounty/snapshot/edgewater/parcels.csv)
 NOT YET  XT0 elmsford: rules on file, build waiting on its parcel snapshot (bounty/snapshot/elmsford/parcels.csv)
 PASS  XT1 fairfield: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 fairfield: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
@@ -678,4 +679,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 610 PASS / 0 FAIL (counted from the lines above; code 0b7dbadc, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 610 PASS / 0 FAIL (counted from the lines above; code 7b16ee54, clean committed tree for engine, envelope and rules at run start)
