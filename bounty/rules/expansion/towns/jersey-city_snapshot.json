@@ -54,7 +54,7 @@
  ],
  "parcels": {
   "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
-  "where": "MUN_NAME='JERSEY CITY'",
+  "where": "PAMS_PIN LIKE '0906%'",
   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)",
   "fields": {
    "printkey": "PAMS_PIN",
