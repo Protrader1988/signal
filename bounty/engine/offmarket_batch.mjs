@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { brief, DATA_AS_OF } from "./brief.mjs";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? +process.argv[i + 1] : d; };
@@ -32,15 +33,15 @@ const seen = new Set();
     const keep = fs.readFileSync(ef, "utf8").split("\n").filter((l) => l && !/,OM\d /.test(l));
     const e = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
     const add = cand.filter((r) => r.kind === "off-market").map((r) => [r.bbls, r.address, r.district, "", r.lot_sf, "", why(r)?.split(" ")[0] + " " + "offmarket index", why(r)]).filter((x) => x[7]);
-    fs.writeFileSync(ef, [...keep, ...add.map((x) => x.map(e).join(","))].join("\n") + "\n");
+    writeAtomic(ef, [...keep, ...add.map((x) => x.map(e).join(","))].join("\n") + "\n");
   } catch {}
 }
 const pick = cand.filter((r) => !seen.has(r.bbls) && seen.add(r.bbls)).filter((r) => r.price_basis === "DOF market value (proxy)" && r.price_per_bsf !== "" && +r.price_per_bsf <= 120 && !live.has(r.bbls))
   .sort((a, b) => +a.rank - +b.rank)
   .slice(0, LIMIT);
 
-const outTop = path.join(ROOT, "data", "offmarket", "top");
-fs.rmSync(outTop, { recursive: true, force: true }); fs.mkdirSync(outTop, { recursive: true });
+const outTopFinal = path.join(ROOT, "data", "offmarket", "top");
+const outTop = stageDir(outTopFinal);   // Dec 15: the top briefs are built in top.staging and swapped in after the batch completes
 const allDir = process.env.OFFMARKET_ALL_DIR || null;
 const sec = (md, n) => md.split(/\n## /).find((s) => s.startsWith(`${n}.`)) || "";
 const esc = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
@@ -53,7 +54,7 @@ for (const r of pick) {
   // a lot whose brief finds a real price (our letter, a listing ask, a broker figure) is not off-market: it is promoted to the live
   // brief set (full_run reads promote.txt), so it carries one brief, priced on the real figure
   if (!/Basis used for the economics: off-market ceiling/.test(b.md)) { promote.push(b.key); continue; }
-  const fname = `${b.key.replace(/\+/g, "_")}.md`; fs.writeFileSync(path.join(tmp, fname), b.md);
+  const fname = `${b.key.replace(/\+/g, "_")}.md`; writeAtomic(path.join(tmp, fname), b.md);
   const v = /^- (PURSUE|HOLD|PASS|NO RECOMMENDATION):/m.exec(sec(b.md, 10))?.[1] || b.row.recommendation || b.row.state || "";
   const best = Math.max(+(b.row.recycle_breakeven_psf || -1e9), +(b.row.subsidy_best_be || -1e9));
   done.push({ r, b: { key: b.key, row: b.row, md: null }, fname, v, best, ceil: /Off-market ceiling at \$120\/BSF: \$([\d,]+)/.exec(b.md)?.[1]?.replace(/,/g, "") || "",
@@ -73,11 +74,12 @@ for (const [i, d] of done.entries()) {
     row.walk === "" ? "" : +row.walk <= 2000000 ? "cash" : "financed", row.recycle_breakeven_psf, d.best > -1e8 ? (d.best - 200).toFixed(2) : "", row.subsidy_best, row.subsidy_best_be, row.lane, d.blk,
     i < TOP ? `bounty/data/offmarket/top/${d.fname}` : `release asset offmarket-briefs (${batch}/${d.fname})`].map(esc).join(","));
 }
-fs.rmSync(tmp, { recursive: true, force: true });
+fs.rmSync(tmp, { recursive: true, force: true });   // this run's own scratch folder, not an output
+commitDir(outTopFinal, "briefs", LIMIT < Infinity);   // a --limit test run may legitimately hold fewer briefs
 const n = done.length;
-fs.writeFileSync(path.join(ROOT, "data", "offmarket", "promote.txt"), promote.join("\n") + (promote.length ? "\n" : ""));
-fs.writeFileSync(path.join(ROOT, "data", "offmarket", "index.csv"), lines.join("\n") + "\n");
-fs.writeFileSync(path.join(ROOT, "data", "offmarket", "README.md"), [
+writeAtomic(path.join(ROOT, "data", "offmarket", "promote.txt"), promote.join("\n") + (promote.length ? "\n" : ""));
+writeAtomic(path.join(ROOT, "data", "offmarket", "index.csv"), lines.join("\n") + "\n");
+writeAtomic(path.join(ROOT, "data", "offmarket", "README.md"), [
   "# Off-market decision briefs", "", DATA_AS_OF, "",
   `Generated ${new Date().toISOString().slice(0, 10)}. ${n} briefs for finder candidates whose only price is the DOF market-value proxy and that pass the $120/BSF screen on it, ranked by the economics: PURSUE first, then by break-even room over the $200 floor (best of the bank-route recycle and the best market stack), then finder rank. The DOF proxy only selected the rows; it never prices or ranks. ${errs} errors. Lots already carrying a live brief are skipped; ${promote.length} lots whose brief found a real price (our letter, a listing ask, a broker figure) were promoted to the live brief set (promote.txt); duplicate finder rows were briefed once.`, "",
   "Each brief computes our offer. The ceiling is $120/BSF of governing floor area, and the open / settle / walk ladder comes from the break-evens. The DOF proxy is the filter that selected the row, never a price basis.", "",

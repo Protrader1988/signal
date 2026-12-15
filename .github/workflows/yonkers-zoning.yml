@@ -6,6 +6,10 @@ permissions:
 concurrency:
   group: repo-write
   cancel-in-progress: false
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a guarded step that fails is not hidden behind tee (Dec 15)
+
 jobs:
   pull:
     runs-on: ubuntu-latest
@@ -15,16 +19,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: Pull the City of Yonkers zoning layer
-        run: python bounty/snapshot/yonkers_zoning.py
+        run: python3 bounty/guard/guard.py run yonkers_zoning -- python bounty/snapshot/yonkers_zoning.py
       - name: Pull Westchester County parcels for the code-defined districts
-        run: python bounty/snapshot/yonkers_parcels.py
+        run: python3 bounty/guard/guard.py run yonkers_parcels -- python bounty/snapshot/yonkers_parcels.py
       - name: Pull the citywide Yonkers parcel layer and build the address index
-        run: pip install -q shapely && python bounty/snapshot/yonkers_parcels_city.py
+        run: pip install -q shapely && python3 bounty/guard/guard.py run yonkers_parcels_city -- python bounty/snapshot/yonkers_parcels_city.py
       - name: Commit
         run: |
           git config user.name "bounty-bot"
           git config user.email "bounty-bot@users.noreply.github.com"
-          git add bounty/snapshot/yonkers
+          python3 bounty/guard/guard.py commit-ok || exit 1   # Dec 15: a failed commit-blocking guarded step refuses the commit
+          git add bounty/snapshot/yonkers bounty/data/guard
           git diff --cached --quiet && echo "no change" && exit 0
           git commit -m "Yonkers zoning layer snapshot (City of Yonkers GIS)"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

@@ -24,6 +24,10 @@ concurrency:
   group: bounty
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a guarded step that fails is not hidden behind tee (Dec 15)
+
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -34,46 +38,47 @@ jobs:
           python-version: "3.11"
       - name: Zoning radar (DCP ZAP rezonings + municipal news + state tracker)
         continue-on-error: true
-        run: python bounty/engine/zoning_radar.py 2>&1 | tee bounty/data/zoning_run.log
+        run: python3 bounty/guard/guard.py run zoning_radar -- python bounty/engine/zoning_radar.py 2>&1 | tee bounty/data/zoning_run.log
       - name: NYC scan
         continue-on-error: true
-        run: python bounty/engine/nyc_scan.py 2>&1 | tee bounty/data/nyc_run.log
+        run: python3 bounty/guard/guard.py run nyc_scan -- python bounty/engine/nyc_scan.py 2>&1 | tee bounty/data/nyc_run.log
       - name: NY suburbs scan (Westchester/Putnam/Dutchess)
         continue-on-error: true
-        run: python bounty/engine/nys_scan.py 2>&1 | tee bounty/data/nys_run.log
+        run: python3 bounty/guard/guard.py run nys_scan -- python bounty/engine/nys_scan.py 2>&1 | tee bounty/data/nys_run.log
       - name: CT scan (Gold Coast + Stamford/New Haven)
         continue-on-error: true
-        run: python bounty/engine/ct_scan.py 2>&1 | tee bounty/data/ct_run.log
+        run: python3 bounty/guard/guard.py run ct_scan -- python bounty/engine/ct_scan.py 2>&1 | tee bounty/data/ct_run.log
       - name: NYC upzoned and underbuilt (MapPLUTO)
         continue-on-error: true
-        run: python bounty/engine/nyc_rezone.py 2>&1 | tee bounty/data/nyc_rezone_run.log
+        run: python3 bounty/guard/guard.py run nyc_rezone -- python bounty/engine/nyc_rezone.py 2>&1 | tee bounty/data/nyc_rezone_run.log
       - name: Regional zoning scan (all Westchester, Fairfield County, North NJ)
         continue-on-error: true
         env:
           REGION_DEADLINE_S: "2700"
           REGIONS: ${{ github.event.inputs.regions }}
-        run: python bounty/engine/region_scan.py 2>&1 | tee bounty/data/region_run.log
+        run: python3 bounty/guard/guard.py run region_scan -- python bounty/engine/region_scan.py 2>&1 | tee bounty/data/region_run.log
       - name: Hidden potential (Westchester GIS, zoning-checked)
         continue-on-error: true
-        run: python bounty/engine/hidden_potential.py 2>&1 | tee bounty/data/hidden_run.log
+        run: python3 bounty/guard/guard.py run hidden_potential -- python bounty/engine/hidden_potential.py 2>&1 | tee bounty/data/hidden_run.log
       - name: NJ scan (Bergen/Hudson Gold Coast)
         continue-on-error: true
-        run: python bounty/engine/nj_scan.py 2>&1 | tee bounty/data/nj_run.log
+        run: python3 bounty/guard/guard.py run nj_scan -- python bounty/engine/nj_scan.py 2>&1 | tee bounty/data/nj_run.log
       - name: Filings and recordings watcher (Job 4, Bronx snapshot)
         continue-on-error: true
         run: |
-          python bounty/engine/watcher.py 2>&1 | tee bounty/data/watch_run.log
+          python3 bounty/guard/guard.py run watcher -- python bounty/engine/watcher.py 2>&1 | tee bounty/data/watch_run.log
           python bounty/envelope/watcher_test.py   # writes bounty/data/watcher_test.md (replay record incl. NOT YET TESTABLE legs)
       - name: AI deal briefs
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python bounty/engine/ai_briefs.py 2>&1 | tee bounty/data/briefs_run.log
+        run: python3 bounty/guard/guard.py run ai_briefs -- python bounty/engine/ai_briefs.py 2>&1 | tee bounty/data/briefs_run.log
       - name: Commit data
         if: always()
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
+          python3 bounty/guard/guard.py commit-ok || exit 1   # Dec 15: a failed commit-blocking guarded step refuses the commit
           git add bounty/data || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "bounty: daily scan [skip ci]"

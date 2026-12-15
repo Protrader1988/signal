@@ -8,6 +8,7 @@ frame (est. land cost vs walk-away). Interprets ONLY the engine's real numbers
 
 Output: bounty/data/briefs.json
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, os, time, urllib.request, urllib.error, traceback
 from datetime import datetime, timezone
 
@@ -63,13 +64,12 @@ def main():
     os.makedirs("bounty/data", exist_ok=True)
     key=os.environ.get("GEMINI_API_KEY","").strip()
     if not key:
-        json.dump({"available":False,"note":"Add GEMINI_API_KEY secret to enable AI deal briefs."},
-                  open("bounty/data/briefs.json","w"),indent=2); return
+        atomic_write("bounty/data/briefs.json", json.dumps({"available":False,"note":"Add GEMINI_API_KEY secret to enable AI deal briefs."}, indent=2)); return
     d=json.load(open("bounty/data/nyc_deals.json"))
     if d.get("disabled"):
         import os as _os
         if _os.path.exists("bounty/data/BRIEFS_ERROR.txt"): _os.remove("bounty/data/BRIEFS_ERROR.txt")
-        json.dump({"available":False,"note":"AI deal briefs read the legacy NYC screen, which is disabled (Job 16)."},open("bounty/data/briefs.json","w"),indent=2); return
+        atomic_write("bounty/data/briefs.json", json.dumps({"available":False,"note":"AI deal briefs read the legacy NYC screen, which is disabled (Job 16)."}, indent=2)); return
     mk=[x for x in d["deals"] if x.get("action") in ("offer","negotiate")][:10]
     fa=[x for x in d["deals"] if x.get("faith_owned") and x.get("action") in ("offer","negotiate")][:3]
     pr=[x for x in d["deals"] if x.get("action")=="program"][:2]
@@ -92,18 +92,16 @@ def main():
     try:
         txt,model=gemini(key,payload)
         parsed=json.loads(txt)
-        json.dump({"available":True,"generated_utc":datetime.now(timezone.utc).isoformat(),
+        atomic_write("bounty/data/briefs.json", json.dumps({"available":True,"generated_utc":datetime.now(timezone.utc).isoformat(),
                    "model":model,"brief":parsed.get("brief"),"targets":parsed.get("targets",[]),
                    "process_note":parsed.get("process_note"),
-                   "disclaimer":"AI interpretation of the engine's real screening output. Estimates pending diligence — not investment advice."},
-                  open("bounty/data/briefs.json","w"),indent=2)
+                   "disclaimer":"AI interpretation of the engine's real screening output. Estimates pending diligence — not investment advice."}, indent=2))
         print("briefs written:",model)
     except Exception as e:
-        json.dump({"available":False,"note":f"AI briefs temporarily unavailable ({type(e).__name__})."},
-                  open("bounty/data/briefs.json","w"),indent=2)
-        open("bounty/data/BRIEFS_ERROR.txt","w").write(traceback.format_exc()); print("err",e)
+        atomic_write("bounty/data/briefs.json", json.dumps({"available":False,"note":f"AI briefs temporarily unavailable ({type(e).__name__})."}, indent=2))
+        atomic_write("bounty/data/BRIEFS_ERROR.txt", traceback.format_exc()); print("err",e)
 
 if __name__=="__main__":
     try: main()
     except Exception:
-        open("bounty/data/BRIEFS_ERROR.txt","w").write(traceback.format_exc()); raise SystemExit(1)
+        atomic_write("bounty/data/BRIEFS_ERROR.txt", traceback.format_exc()); raise SystemExit(1)

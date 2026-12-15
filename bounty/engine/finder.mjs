@@ -20,6 +20,7 @@ import { loadSnapshotNode, parseCSV } from "../../site/envelope/snapshot_nyc.js"
 import { residentialDistrict } from "../../site/envelope/engine.js";
 import * as R from "../../site/envelope/rules_nyc.js";
 import { churchState } from "../../site/envelope/church.js";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
@@ -149,7 +150,7 @@ for (const [b, p] of S.pluto) {
 {
   const cols = ["bbl", "address", "district", "bldgclass", "lot_sf", "built_far", "filter", "detail"];
   const e = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-  fs.writeFileSync(path.join(ROOT, "data", "universe_exceptions.csv"), [cols.join(","), ...EXC.map((r) => cols.map((k) => e(r[k])).join(","))].join("\n") + "\n");
+  writeAtomic(path.join(ROOT, "data", "universe_exceptions.csv"), [cols.join(","), ...EXC.map((r) => cols.map((k) => e(r[k])).join(","))].join("\n") + "\n");
 }
 
 // ---------- assemblages: consecutive tax lots on a block that touch, combined >= 7,500 SF
@@ -299,7 +300,7 @@ const ldRows = [];
   ldRows.forEach((r, i) => (r.rank = i + 1));
   const cols = ["rank", "kind", "shape", "bbls", "address", "district", "lot_sf", "far_std", "far_qrs", "units_std_795", "units_std_680", "units_qrs_795", "units_qrs_680", "qrs_status", "dof_value", "land_per_unit_std", "land_per_unit_qrs", "under_1m", "owner", "letter_ready", "flags"];
   const e = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-  fs.writeFileSync(path.join(ROOT, "data", "finder_lowdensity.csv"), [cols.join(","), ...ldRows.map((r) => cols.map((k) => e(r[k] ?? "")).join(","))].join("\n") + "\n");
+  writeAtomic(path.join(ROOT, "data", "finder_lowdensity.csv"), [cols.join(","), ...ldRows.map((r) => cols.map((k) => e(r[k] ?? "")).join(","))].join("\n") + "\n");
 }
 
 // ---------- on-market: every Bronx listing
@@ -361,7 +362,7 @@ cand.forEach((r, i) => (r.rank = i + 1));
 const cols = ["rank", "band", "kind", "shape", "bbls", "address", "district", "lot_sf", "bsf_std", "bsf_aff", "units_795", "units_680", "fittable_sf", "fit_verdict",
   "ceiling_120", "price", "price_basis", "price_per_bsf", "under_line_pct", "owner", "owner_check", "letter_ready", "mailing_address", "recent_sale", "flags", "source"];
 const enc = (v) => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
-fs.writeFileSync(path.join(ROOT, "data", "finder_candidates.csv"), [cols.join(","), ...cand.map((r) => cols.map((c) => enc(r[c])).join(","))].join("\n") + "\n");
+writeAtomic(path.join(ROOT, "data", "finder_candidates.csv"), [cols.join(","), ...cand.map((r) => cols.map((c) => enc(r[c])).join(","))].join("\n") + "\n");
 const snap = `MapPLUTO ${S.manifest.datasets.pluto?.publisher_release} (extracted ${String(S.manifest.datasets.pluto?.extracted_utc).slice(0, 10)}); ${acrisGood}; DOF ${S.manifest.datasets.dof?.publisher_release}`;
 const md = [`# BOUNTY finder — ${new Date().toISOString().slice(0, 10)}`, "", `Snapshot: ${snap}`, "",
   `${stats.lots.toLocaleString()} Bronx lots scanned · ${stats.qualifying.toLocaleString()} in R6+ / C-equivalent / MX districts · excluded ${JSON.stringify(stats.excluded)} · ${stats.underbuilt.toLocaleString()} underbuilt`,
@@ -370,5 +371,5 @@ const md = [`# BOUNTY finder — ${new Date().toISOString().slice(0, 10)}`, "", 
   `Price basis for off-market rows is DOF market value (a proxy, not an ask). Letter-ready requires an ACRIS owner match; mailing addresses only where a deed states one.`, "",
   "| # | band | kind | address | district | units @795 | BSF std | ceiling @$120 | $/BSF | owner check |", "|---|---|---|---|---|---|---|---|---|---|",
   ...cand.slice(0, 50).map((r) => `| ${r.rank} | ${r.band} | ${r.kind} · ${r.shape} | ${r.address} | ${r.district} | ${r.units_795} | ${r.bsf_std.toLocaleString()} | $${r.ceiling_120.toLocaleString()} | ${r.price_per_bsf ? "$" + r.price_per_bsf + " (" + r.price_basis + ")" : "—"} | ${r.owner_check.slice(0, 40)} |`)];
-fs.writeFileSync(path.join(ROOT, "data", "finder.md"), md.join("\n") + "\n");
+writeAtomic(path.join(ROOT, "data", "finder.md"), md.join("\n") + "\n");
 console.log(md.slice(0, 7).join("\n"));

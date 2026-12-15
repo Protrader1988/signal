@@ -33,11 +33,11 @@ ok(all("$200 is a floor" in t and "TDC" not in t for t in allb), "TP7b hard cost
 pub = re.compile(r"owner of record (CITY OF|COUNTY OF|STATE OF|DORMITORY|HOUSING AUTH|(THE )?(CITY|WHITE PLAINS|MOUNT VERNON|MT VERNON)( CITY)? \()", re.I)
 ok(not any(pub.search(t) for b in B.values() for t in b.values()) and not any(".." in f for f in wp) , f"TP8 owner filter and condominium set-aside applied (WP {len(wp)} briefs)")
 REL = json.load(open(os.path.join(R, "rules", "expansion", "towns", "town_release.json")))
-HB = "**HELD: schema conversion 2026-12-14 (Nikko's direction); not live until Muse verifies and Nikko releases."
-ok(all(REL[t].get("released") and REL[t].get("schema_conversion", {}).get("held") for t in B) and all(HB in t and "**LIVE:" not in t for tw in B for t in B[tw].values()) and all(r["status"] == "HELD for Muse verification (schema conversion 2026-12-14)" for f in F.values() for r in f),
-   f"TP9 schema conversion (Nikko, Dec 14): White Plains and Mount Vernon briefs and finder rows HELD until Muse verifies and Nikko releases; the Dec 13 release of the prior form stays on record ({sum(len(b) for b in B.values())} briefs)")
+LB = "**LIVE: released by Nikko on 2026-12-15 after Muse's verification of the schema conversion.**"
+ok(all(REL[t]["schema_conversion"].get("released") and not REL[t]["schema_conversion"].get("held") and REL[t]["schema_conversion"].get("released_date") == "2026-12-15" and "2130cbc22" in REL[t]["schema_conversion"].get("basis", "") for t in B) and all(LB in t and "**HELD" not in t for tw in B for t in B[tw].values()) and all(r["status"] == "LIVE (released 2026-12-15)" for f in F.values() for r in f),
+   f"TP9 schema conversion released (Nikko, Dec 15; basis 702/0 at 2130cbc22 and Muse's 32-brief sample): White Plains and Mount Vernon briefs and finder rows LIVE ({sum(len(b) for b in B.values())} briefs)")
 mxb = [t for t in mv.values() if "District MX-1" in t]; mxr = [r for r in F["mount-vernon"] if r["district"] == "MX-1"]
-ok(len(mxb) == len(mxr) and len(mxb) > 0 and REL["mount-vernon"].get("mx1_release", {}).get("released"), f"TP10 MX-1 release recorded ({len(mxb)} briefs, {len(mxr)} rows; HELD under the schema conversion)")
+ok(len(mxb) == len(mxr) and len(mxb) > 0 and REL["mount-vernon"].get("mx1_release", {}).get("released"), f"TP10 MX-1 release recorded ({len(mxb)} briefs, {len(mxr)} rows; released with the schema conversion)")
 isw = lambda t: bool(re.search(r"District MVW", t))
 wb = [t for t in mv.values() if isw(t)]; wr = [r for r in F["mount-vernon"] if r["district"].startswith("MVW")]
 we = [e for e in csv.DictReader(open(os.path.join(R, "data", "mv_envelope.csv"))) if e["district"].startswith("MVW") and e["units"]]

@@ -19,6 +19,7 @@ Data
 
 Outputs bounty/data/hidden_potential.json
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, math, os, sys, time, traceback, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
@@ -294,7 +295,7 @@ def main():
     # Per-town zoning rule (2026-12-08): disabled; see NOTE
     import json as _j, os as _o
     _d = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'data')
-    _s = _j.loads('{"on_market": [], "off_market": [], "counts": {}, "rules": {}}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on Yonkers dimensional rules (Table 43-3) applied to parcels zoned from the county's compiled zoning layer (DataHub 207), not the City's own zoning map, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); _j.dump(_s, open(_o.path.join(_d, 'hidden_potential.json'), 'w'), indent=1)
+    _s = _j.loads('{"on_market": [], "off_market": [], "counts": {}, "rules": {}}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on Yonkers dimensional rules (Table 43-3) applied to parcels zoned from the county's compiled zoning layer (DataHub 207), not the City's own zoning map, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); atomic_write(_o.path.join(_d, 'hidden_potential.json'), _j.dumps(_s, indent=1))
     print('hidden_potential: disabled (per-town zoning rule)'); return
     watch = load_watch()
     allrows, rules_out = [], {}
@@ -352,7 +353,7 @@ def main():
     if False:
         print("no rows this run (county server unreachable?); keeping the previous file")
         return
-    json.dump(out, open(OUT, "w"), indent=1)
+    atomic_write(OUT, json.dumps(out, indent=1))
     print("hidden potential:", out["counts"])
 
 

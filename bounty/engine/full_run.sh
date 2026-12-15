@@ -3,6 +3,9 @@
 # acceptance suite run against that same output; the record carries the input hashes so it verifies one vintage.
 set -u
 cd "$(dirname "$0")/../.."
+# Dec 15 guards: the input diff and the input-size check come first; a trip stops the run before any work and writes nothing.
+if [ -z "${BOUNTY_GUARD_JOB:-}" ]; then exec python3 bounty/guard/guard.py run full_run -- bash "$0" "$@"; fi
+python3 bounty/guard/guard.py preflight full_run --quiet > /tmp/full_guard_pre.md 2>&1 || true
 OUT=bounty/data/acceptance_run.md
 ACC="2030150019 2026000096+2026000099+2026000100 2025260048"        # Job 9 acceptance cases
 # Briefs at finder scale (Muse Job 12, item 3): every finder candidate with a real price (listing ask, letter or off-market figure, not the
@@ -17,23 +20,18 @@ for r in csv.DictReader(open('bounty/data/finder_candidates.csv')):
 # brief keys on record = files on disk + files in the last commit (a crashed run that deleted the folder cannot shrink the set)
 keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD bounty/data/briefs/ 2>/dev/null | grep '\.md$') | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC $FINDER $(cat bounty/data/offmarket/promote.txt 2>/dev/null); do echo $k; done) | sort -u | tr '\n' ' ')
 started=$(date -u +%FT%TZ)
-CODE=$(git rev-parse --short HEAD); TREE=$(git diff --quiet HEAD -- bounty/engine bounty/envelope bounty/rules site/envelope && echo "clean committed tree for engine, envelope and rules" || echo "UNCOMMITTED engine/rules changes present")
+CODE=$(git rev-parse --short HEAD); TREE=$(git diff --quiet HEAD -- bounty/engine bounty/envelope bounty/rules bounty/guard site/envelope && echo "clean committed tree for engine, envelope and rules" || echo "UNCOMMITTED engine/rules changes present")
 node bounty/envelope/brief_test.mjs > bounty/data/briefs_test.log 2>&1   # the Job 8 gate first: it writes acceptance.json, which sets the banner
-# keep the committed briefs until this run has produced a complete set (Dec 15: an OOM run deleted every Bronx brief and the commit step pushed the empty folder)
-BK=$(mktemp -d); cp -p bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv "$BK"/ 2>/dev/null
-rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv
+# Dec 15 replace rule: the briefs are rebuilt in bounty/data/briefs.staging and swapped in only after the build exits 0
+# and its index, csv and brief files check out; on any failure the live folder stays byte-identical and this run fails.
 node bounty/engine/coverage.mjs > /tmp/full_cov.log 2>&1
-node bounty/engine/brief.mjs --top 20 > /tmp/full_top.log 2>&1; TOPRC=$?
-node bounty/engine/brief.mjs $keys > /tmp/full_keys.log 2>&1; KEYRC=$?
-if [ "$TOPRC" != 0 ] || [ "$KEYRC" != 0 ] || [ ! -s bounty/data/briefs/index.json ] || [ ! -s bounty/data/briefs/briefs.csv ]; then
-  echo "BRIEF GENERATION FAILED (exit $TOPRC / $KEYRC): committed briefs restored; this run cannot pass" | tee -a /tmp/full_keys.log
-  rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv; cp -p "$BK"/* bounty/data/briefs/ 2>/dev/null
-  echo "Error: brief generation failed (exit $TOPRC / $KEYRC); briefs restored from the committed set" >> /tmp/full_keys.log
-fi
+BRIEF_FAIL=""; bash bounty/engine/regen_briefs.sh bounty/data/briefs $keys > /tmp/full_regen.log 2>&1 || BRIEF_FAIL="$(tail -1 /tmp/full_regen.log)"
 node bounty/engine/portfolio.mjs > /tmp/portfolio.log 2>&1 || echo "portfolio build failed" >> /tmp/full_keys.log
 BRIEF_CRASH=""; grep -q "^\(ReferenceError\|TypeError\|SyntaxError\|Error\)" /tmp/full_top.log /tmp/full_keys.log && BRIEF_CRASH=1
 {
   echo "# BOUNTY acceptance run: one vintage"
+  echo
+  cat /tmp/full_guard_pre.md 2>/dev/null
   echo
   echo "Started $started · finished $(date -u +%FT%TZ) · code $(git rev-parse --short HEAD)$(git diff --quiet -- bounty/engine site/envelope || echo ' + uncommitted engine changes')"
   echo
@@ -72,10 +70,12 @@ print(f'Brief count reconciliation: {len(have)} brief files = {len(B)} briefs.cs
   for t in brief_test.mjs job9_test.mjs job10_test.mjs job11_test.mjs job13_test.mjs job14_test.mjs acceptance.test.mjs snapshot.test.mjs zola_test.mjs livemap_test.mjs; do echo "== $t"; out=$(node bounty/envelope/$t 2>&1); rc=$?; echo "$out" | grep -E "^(PASS|FAIL|NOT YET)|ACCEPTANCE|PASS$|FAILED"; [ $rc -ne 0 ] && echo "FAIL  $t exited $rc: $(echo "$out" | grep -m1 -E "Error|error" | cut -c1-160) (no silent failures)"; done
   echo "== expansion zoning rule"; node bounty/engine/expansion_coverage.mjs 2>&1 | grep -E "^(PASS|FAIL)"
   echo "== input_register.mjs (Job 16)"; node bounty/engine/input_register.mjs 2>&1 | grep -E "^(PASS|FAIL)|^REGISTER"
-  for t in letter_gate_test ledger_test finder_test watcher_test corrections_test lowdensity_test town_price_test town_build_test yimby_test expansion_town_test ui_test finder_helper_test schema_test legit_audit; do echo "== $t.py"; out=$(python3 bounty/envelope/$t.py 2>&1); rc=$?; echo "$out" | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED"; [ $rc -ne 0 ] && echo "FAIL  $t.py exited $rc: $(echo "$out" | grep -m1 -E "Error|error" | cut -c1-160) (no silent failures)"; done
+  for t in letter_gate_test ledger_test finder_test watcher_test corrections_test lowdensity_test town_price_test town_build_test yimby_test expansion_town_test ui_test finder_helper_test schema_test guard_test legit_audit; do echo "== $t.py"; out=$(python3 bounty/envelope/$t.py 2>&1); rc=$?; echo "$out" | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED"; [ $rc -ne 0 ] && echo "FAIL  $t.py exited $rc: $(echo "$out" | grep -m1 -E "Error|error" | cut -c1-160) (no silent failures)"; done
   echo '```'
 } > $OUT
 np=$(grep -c "^PASS" $OUT); nf=$(grep -c "^FAIL" $OUT)
 printf '\n## Aggregate\n\nTOTAL: %s PASS / %s FAIL (counted from the lines above; code %s, %s at run start)\n' "$np" "$nf" "$CODE" "$TREE" >> $OUT
 grep -c "^FAIL" $OUT | xargs -I{} echo "acceptance run written: $OUT ({} FAIL lines)"
 python3 bounty/engine/acceptance_reconcile.py $OUT
+[ -n "${BRIEF_FAIL:-}" ] && exit 5
+exit 0

@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { _data } from "./brief.mjs";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 const { S, M, parties, docsByBBL, status, EDES, inbox } = _data();
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "diligence");
 const d10 = (x) => String(x || "").slice(0, 10);
@@ -64,7 +65,7 @@ export function pack(bbl, live, demo = false) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const a = process.argv.slice(2); fs.mkdirSync(OUT, { recursive: true });
-  if (a[0] === "--demo") { const md = pack(a[1], null, true); fs.writeFileSync(path.join(OUT, `_template_demo_${a[1]}.md`), md); console.log(`template demo written for ${a[1]}`); }
+  if (a[0] === "--demo") { const md = pack(a[1], null, true); writeAtomic(path.join(OUT, `_template_demo_${a[1]}.md`), md); console.log(`template demo written for ${a[1]}`); }
   else { const L = liveDeals(); if (!L.size) console.log("no live deal (no owner reply, accepted letter or live_deals.csv row): no pack written");
-    for (const [b, live] of L) { const md = pack(b, live); if (md) { fs.writeFileSync(path.join(OUT, `${b}.md`), md); console.log(`pack written: ${b} (${live.trigger})`); } } }
+    for (const [b, live] of L) { const md = pack(b, live); if (md) { writeAtomic(path.join(OUT, `${b}.md`), md); console.log(`pack written: ${b} (${live.trigger})`); } } }
 }

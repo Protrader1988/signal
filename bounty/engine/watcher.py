@@ -12,6 +12,7 @@ themselves" (deed to a development entity, construction loan, zoning-lot or NB /
 Reads only the snapshot (bounty/snapshot/bx). ACRIS Open Data lags: its good-through date is printed on every report,
 so "no new recordings" never reads as "nothing happened".
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, gzip, json, os, re, sys
 from datetime import date, datetime, timezone
 
@@ -124,13 +125,13 @@ def main(argv):
         new_watch = sorted(watch - set(state.get("watch", [])))
         note = f"{len(watch)} watched BBLs" + (f"; {len(new_watch)} newly watched (their history is baseline, not flagged)" if new_watch else "")
         if new_watch: flags = [f for f in flags if f["bbl"] not in new_watch]
-    json.dump({"updated_utc": now, "watch": sorted(watch), "seen": sorted(cur)}, open(STATE, "w"), separators=(",", ":"))
+    atomic_write(STATE, json.dumps({"updated_utc": now, "watch": sorted(watch), "seen": sorted(cur)}, separators=(",", ":")))
     out = report(flags, f"DAILY {now[:10]}", man, note)
     hist_p = os.path.join(DATA, "watch_flags.json")
     hist = json.load(open(hist_p)) if os.path.exists(hist_p) else []
     hist = [{"run_utc": now, "note": note, "flags": [f for f in flags if f["severity"] != "low"], "routine": len([f for f in flags if f["severity"] == "low"])}] + hist[:89]
-    json.dump(hist, open(hist_p, "w"), indent=1)
-    open(os.path.join(DATA, "watch.md"), "w").write(out)
+    atomic_write(hist_p, json.dumps(hist, indent=1))
+    atomic_write(os.path.join(DATA, "watch.md"), out)
     print(out)
 
 if __name__ == "__main__":

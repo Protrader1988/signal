@@ -6,6 +6,7 @@ maximum land) and no verdict. The assessed value prints as a labeled reference l
 Costs: hard $200-250/SF, TDC $350-400/SF on BSF (Nikko convention; $200/SF is a floor). Parking prints as code spaces only; no parking dollars.
 Owner filter at pricing: public / institutional owners and 6xx-9xx property classes are set aside, counted, never priced.
 Output: bounty/data/town_briefs/<town>/<printkey>.md and bounty/data/town_finder_<town>.csv, all HELD for Muse's verification."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write; import guard  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, gzip, json, os, re, sys
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SNAP = os.path.join(ROOT, "snapshot")
@@ -103,6 +104,9 @@ def run(town):
     if sc.get("held"):
         banner = f"**HELD: schema conversion {sc['date']} ({sc['by']}'s direction); not live until Muse verifies and Nikko releases. The prior form was released by {rel_t.get('by')} on {rel_t.get('date')}.**"
         status = f"HELD for Muse verification (schema conversion {sc['date']})"
+    elif sc.get("released"):
+        banner = f"**LIVE: released by {sc['released_by']} on {sc['released_date']} after {sc['verified_by']}'s verification of the schema conversion.**"
+        status = f"LIVE (released {sc['released_date']})"
     else:
         banner = f"**LIVE: released by {rel_t['by']} on {rel_t['date']} after {rel_t['verified_by']}'s verification.**" if rel_t.get("released") else "**HELD: not live until Muse verifies.**"
         status = f"LIVE (released {rel_t['date']})" if rel_t.get("released") else "HELD for Muse verification"
@@ -110,6 +114,7 @@ def run(town):
     rp = os.path.join(SNAP, town, "roll.csv.gz")
     if not os.path.exists(rp): print(f"{town}: roll snapshot MISSING ({rp}); pricing not run"); return
     roll = {r["print_key_code"].strip(): r for r in csv.DictReader(gzip.open(rp, "rt"))}
+    guard.check_derived(f"town_{town}", "roll_parcels", len(roll), "parcels"); guard.check_derived(f"town_{town}", "envelope_rows", len(env), "rows")   # Dec 15 input-size guard, before any work
     global ROLLKEYS
     ROLLKEYS = list(roll)
     SALES = actual_prices(town)
@@ -118,8 +123,8 @@ def run(town):
     eq = eq_from_file(swis) or EQ.get(town)
     meta = json.load(open(os.path.join(SNAP, "manifest.json"))).get("datasets", {}).get(f"nys_roll_{town}", {})
     rel = meta.get("publisher_release", "roll year unread")
-    out_dir = os.path.join(ROOT, "data", "town_briefs", town); os.makedirs(out_dir, exist_ok=True)
-    for f in os.listdir(out_dir): os.remove(os.path.join(out_dir, f))
+    final_dir = os.path.join(ROOT, "data", "town_briefs", town)
+    out_dir = guard.stage_dir(final_dir)     # Dec 15: built beside the live folder and swapped in only after every brief passes
     finder, set_aside, missing, condo, existing_apts = [], 0, 0, 0, 0
     seen = set()
     for e in sorted(env, key=lambda x: -float(x.get("lot_sf") or 0)):   # one brief per print key (largest polygon kept)
@@ -191,11 +196,12 @@ def run(town):
                "ask_position": pos or "", "ceiling": ceil, "ceiling_rate": rate_txt, "offer": PF["offer"], "hard_low_psf": HL, "hard_high_psf": HH,
                "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": row_status}
         TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(town, pk, text)   # fail closed
-        open(os.path.join(out_dir, pk.replace("/", "_") + ".md"), "w").write(text)
+        atomic_write(os.path.join(out_dir, pk.replace("/", "_") + ".md"), text)
         finder.append({k: row[k] for k in TS.FIELDS})
     finder.sort(key=lambda x: (x["ask_per_bsf"] == "", x["ask_per_bsf"] if x["ask_per_bsf"] != "" else 0, -x["bsf"]))
     EXCL[town] = {"existing_apartment_buildings_411": existing_apts, "public_institutional": set_aside, "condominium_units": condo}
-    with open(os.path.join(ROOT, "data", f"town_finder_{town}.csv"), "w", newline="") as fh:
+    guard.commit_dir(final_dir, f"town_{town}", "briefs")   # swap the rebuilt briefs in only now (fails closed on an empty or collapsed build)
+    with atomic_open(os.path.join(ROOT, "data", f"town_finder_{town}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(TS.FIELDS)); w.writeheader(); w.writerows(finder)
     from collections import Counter
     c = Counter(x["screen"] for x in finder)
@@ -206,4 +212,4 @@ _xp = os.path.join(ROOT, "data", "town_exclusions.json")
 try: _x = json.load(open(_xp))
 except Exception: _x = {}
 _x.update(EXCL); _x["_rule"] = "Nikko, Dec 13: existing large apartment buildings (property class 411) are out of the town universe: too expensive to buy and they do not pencil after redevelopment. Vacant land and small teardowns stay in."
-json.dump(_x, open(_xp, "w"), indent=1)
+atomic_write(_xp, json.dumps(_x, indent=1))

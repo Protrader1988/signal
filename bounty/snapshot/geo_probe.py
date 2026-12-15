@@ -1,5 +1,6 @@
 """Geography probe for the expansion build (Dec 14): reads service metadata only (fields, counts, last edits, layer lists) and writes
 bounty/snapshot/geo_probe.json. No parcel data is stored. Run in GitHub Actions (the build workspace cannot reach these hosts)."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, os, sys, time, urllib.parse, urllib.request
 UA = {"User-Agent": "Mozilla/5.0 (BountyEngine public records snapshot)"}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "geo_probe.json")
@@ -56,4 +57,4 @@ for key, spec in cfg.items():
     except Exception as e:
         P[key] = {"error": str(e)[:300]}
     print(key, json.dumps(P[key])[:300])
-json.dump(P, open(OUT, "w"), indent=1)
+atomic_write(OUT, json.dumps(P, indent=1))

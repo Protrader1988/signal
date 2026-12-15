@@ -4,6 +4,7 @@ Pulls the town's Westchester County parcel layer and every City zoning layer nam
 the code of each layer at a representative point, and writes bounty/snapshot/<slug>/parcels.csv, address_index.json,
 layers/<name>.geojson and parcels_meta.json. Disagreements between layers are written per parcel, never resolved here.
 Reference data for the town pack only; nothing in the Bronx engine reads it."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, json, os, re, sys, time, urllib.parse, urllib.request
 from collections import Counter
 from datetime import datetime, timezone
@@ -83,7 +84,7 @@ def main(slug):
             meta["layers"][L["name"] + "_layers"] = [(l["id"], l["name"]) for l in lyrs]
             url = url + "/" + str(hit[0]["id"])
         f, led = pull(url, where=L.get("where", "1=1"))
-        json.dump({"type": "FeatureCollection", "features": f}, open(os.path.join(out, "layers", L["name"] + ".geojson"), "w"))
+        atomic_write(os.path.join(out, "layers", L["name"] + ".geojson"), json.dumps({"type": "FeatureCollection", "features": f}))
         cf = L["code_field"]
         def code(pr):
             if isinstance(cf, list): return " / ".join(str(pr.get(k)) for k in cf if pr.get(k) not in (None, ""))
@@ -108,7 +109,7 @@ def main(slug):
         meta["county_parcels"].append({"url": f"{COUNTY}/{lid}", "name": nm, "parcels": len(ps), "last_edit": led})
     if len(meta["county_parcels"]) == 1: meta["county_parcels"] = meta["county_parcels"][0]
     if cfg.get("save_parcel_geometry"):
-        json.dump({"type": "FeatureCollection", "features": parcels}, open(os.path.join(out, "layers", "county_parcels.geojson"), "w"))
+        atomic_write(os.path.join(out, "layers", "county_parcels.geojson"), json.dumps({"type": "FeatureCollection", "features": parcels}))
     rows, idx, agree = [], {}, Counter()
     names = [L["name"] for L in cfg["zoning_layers"] if L["name"] in trees]
     for x in parcels:
@@ -129,19 +130,18 @@ def main(slug):
         rows.append(r)
         a = norm(p.get("PROPADDRESS"))
         if a: idx.setdefault(a, []).append(p.get("PRINTKEY"))
-    with open(os.path.join(out, "parcels.csv"), "w", newline="") as fh:
+    with atomic_open(os.path.join(out, "parcels.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-    json.dump(idx, open(os.path.join(out, "address_index.json"), "w"))
+    atomic_write(os.path.join(out, "address_index.json"), json.dumps(idx))
     meta["parcels"] = len(rows); meta["addresses_indexed"] = len(idx); meta["layers_agree_counts"] = dict(agree)
-    json.dump(meta, open(os.path.join(out, "parcels_meta.json"), "w"), indent=1)
+    atomic_write(os.path.join(out, "parcels_meta.json"), json.dumps(meta, indent=1))
     print(f"{slug}: {len(rows)} parcels, layers {names}, agree {dict(agree)}")
 def other_backbone(cfg, out, meta, trees):
     S = cfg["parcels"]; F = S["fields"]
     parcels, led = pull(S["url"], where=S.get("where", "1=1"), fields=",".join(sorted({v for x in F.values() for v in (x if isinstance(x, list) else [x])} | set(S.get("extra", [])))))
     meta["parcel_backbone"] = {"url": S["url"], "where": S.get("where"), "parcels": len(parcels), "last_edit": led, "basis": S.get("basis", "")}
     if cfg.get("save_parcel_geometry"):
-        json.dump({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"printkey": x["properties"].get(F["printkey"])}, "geometry": x["geometry"]} for x in parcels]},
-                  open(os.path.join(out, "layers", "parcels_geometry.geojson"), "w"))
+        atomic_write(os.path.join(out, "layers", "parcels_geometry.geojson"), json.dumps({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"printkey": x["properties"].get(F["printkey"])}, "geometry": x["geometry"]} for x in parcels]}))
     names = [L["name"] for L in cfg["zoning_layers"] if L["name"] in trees]
     rows, idx = [], {}
     for x in parcels:
@@ -162,9 +162,9 @@ def other_backbone(cfg, out, meta, trees):
         rows.append(r)
         a = norm(r["address"])
         if a: idx.setdefault(a, []).append(r["printkey"])
-    with open(os.path.join(out, "parcels.csv"), "w", newline="") as fh:
+    with atomic_open(os.path.join(out, "parcels.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-    json.dump(idx, open(os.path.join(out, "address_index.json"), "w"))
+    atomic_write(os.path.join(out, "address_index.json"), json.dumps(idx))
     meta["parcels"] = len(rows); meta["addresses_indexed"] = len(idx)
     Q = cfg.get("sales_socrata")
     if Q:   # official recorded-sales listing (CT OPM 5mzw-sjtu / similar): every row for the town since the given date
@@ -174,15 +174,15 @@ def other_backbone(cfg, out, meta, trees):
             sales += b; off += 50000
             if len(b) < 50000: break
         fl = sorted({k for r in sales for k in r})
-        with open(os.path.join(out, "sales.csv"), "w", newline="") as fh:
+        with atomic_open(os.path.join(out, "sales.csv"), "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=fl); w.writeheader(); w.writerows(sales)
         meta["sales"] = {"url": Q["url"], "where": Q["where"], "rows": len(sales), "basis": Q.get("basis", ""), "latest": max((r.get(Q.get("date_field", "daterecorded")) or "" for r in sales), default="")}
-    json.dump(meta, open(os.path.join(out, "parcels_meta.json"), "w"), indent=1)
+    atomic_write(os.path.join(out, "parcels_meta.json"), json.dumps(meta, indent=1))
     print(f"{cfg['town']}: {len(rows)} parcels, layers {names}, sales {meta.get('sales', {}).get('rows')}")
 if __name__ == "__main__":
     slug = sys.argv[1]
     try: main(slug)
     except Exception as e:
         os.makedirs(os.path.join(HERE, slug), exist_ok=True)
-        json.dump({"failed_utc": datetime.now(timezone.utc).isoformat(), "error": str(e)[:400]}, open(os.path.join(HERE, slug, "parcels_meta.json"), "w"), indent=1)
+        atomic_write(os.path.join(HERE, slug, "parcels_meta.json"), json.dumps({"failed_utc": datetime.now(timezone.utc).isoformat(), "error": str(e)[:400]}, indent=1))
         print(slug, "FAILED", e); sys.exit(0)

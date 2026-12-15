@@ -10,6 +10,7 @@ source URL. Results are AI-plus-search derived and labeled as such on the page; 
 Output: bounty/data/listings.json  {bbl_or_key: {listed, asking_price, broker, url, note, checked}}
 Runs after the scans. Same GEMINI_API_KEY as the digest. Budget: ~12 grounded calls/night.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, os, re, time, urllib.request, urllib.error, traceback
 from datetime import date
 
@@ -82,7 +83,7 @@ def main():
         try: prev = json.load(open(OUT))
         except Exception: prev = {}
     if not key:
-        json.dump(prev or {"_note": "Add GEMINI_API_KEY to enable the on-market cross-check."}, open(OUT, "w"), indent=1); return
+        atomic_write(OUT, json.dumps(prev or {"_note": "Add GEMINI_API_KEY to enable the on-market cross-check."}, indent=1)); return
     today = date.today().isoformat()
     tg = targets()
     # re-check each key at most every 3 days to stay inside the free grounding budget
@@ -100,7 +101,7 @@ def main():
             out["_meta"] = {"generated": today, "targets": len(tg), "checked_today": 0, "listed_now": 0,
                             "error": f"{type(e).__name__}: {str(e)[:160]}",
                             "note": "On-market check did not run: Google Search grounding returned an error. On the free Gemini tier grounding has no quota; enable pay-as-you-go on the key (about $35 per 1,000 grounded prompts, ~12/day here) or leave the board off-market only."}
-            json.dump(out, open(OUT, "w"), indent=1); return
+            atomic_write(OUT, json.dumps(out, indent=1)); return
         arr = parse_json_array(text)
         got = {str(a.get("key")): a for a in arr if isinstance(a, dict)}
         for b in batch:
@@ -115,10 +116,10 @@ def main():
         time.sleep(20)
     out["_meta"] = {"generated": today, "targets": len(tg), "checked_today": len(due), "listed_now": sum(1 for k, v in out.items() if k != "_meta" and v.get("listed") is True),
                     "note": "AI + Google Search derived. A hit means a listing was found in search results for that address; a miss means nothing was found, not that the lot is unavailable."}
-    json.dump(out, open(OUT, "w"), indent=1)
+    atomic_write(OUT, json.dumps(out, indent=1))
     print(f"listings: {out['_meta']}")
 
 if __name__ == "__main__":
     try: main()
     except Exception:
-        open("bounty/data/LISTINGS_ERROR.txt", "w").write(traceback.format_exc()); print("err"); raise SystemExit(1)
+        atomic_write("bounty/data/LISTINGS_ERROR.txt", traceback.format_exc()); print("err"); raise SystemExit(1)

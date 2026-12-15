@@ -1,5 +1,6 @@
 // Job 15: renders the expansion program inventories (reference data, not live) to bounty/data/expansion_program_coverage.md
 import fs from "fs";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 const files = ["westchester_programs", "nj_programs", "ct_programs"];
 const CLASSES = ["PRICED", "STRUCTURE-ONLY", "FLAGGED", "MISSING"];
 const esc = s => String(s ?? "-").replace(/\|/g, "/").replace(/\n/g, " ");
@@ -19,7 +20,7 @@ for (const f of files) {
   out.push(`\n| Program | Agency | Status | Key terms | Sponsor gates | Not published | Source | Read | Reason |\n|---|---|---|---|---|---|---|---|---|\n`);
   for (const p of d.programs) out.push(`| ${esc(p.program)} | ${esc(p.agency)} | ${p.status} | ${esc(p.key_terms.join("; ") || "-")} | ${esc(p.sponsor_gates)} | ${esc(p.not_published)} | ${esc(p.source)} | ${p.read} | ${esc(p.reason)} |\n`);
 }
-fs.writeFileSync("bounty/data/expansion_program_coverage.md", out.join(""));
+writeAtomic("bounty/data/expansion_program_coverage.md", out.join(""));
 console.log(JSON.stringify(counts));
 // Expansion zoning rule (2026-12-08; 6+ test from 2026-12-08 23:26 EST): a town counts as capable (6+ units; 20+ builds first) only with its own code's district and section cited from an official source.
 { const T = JSON.parse(fs.readFileSync("bounty/rules/expansion/town_scope_draft.json", "utf8")), bad = [];

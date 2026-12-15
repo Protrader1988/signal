@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { analyze } from "../../site/envelope/engine.js";
 import { loadSnapshotNode, parseCSV as parsePlain } from "../../site/envelope/snapshot_nyc.js";
 import { churchState } from "../../site/envelope/church.js";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
@@ -90,5 +91,5 @@ for (const r of rows.slice(1)) {
   done++;
   console.log(`✓ ${rec.address} ${res.bbls.join("+")} ${screen} ${psf ? "$" + psf.toFixed(2) : ""}`);
 }
-fs.writeFileSync(FILE, rows.map((r) => r.map((c) => c.raw).join(",")).join(eol) + eol);
+writeAtomic(FILE, rows.map((r) => r.map((c) => c.raw).join(",")).join(eol) + eol);
 console.log(`intake: ${done} Bronx listings evaluated, ${failed} unresolved (named above)`);

@@ -3,6 +3,7 @@ Every item is a LEAD. Before it appears anywhere it is cross-checked against NYC
   DOB NOW job filings (w9ak-ipjd) by house number + street + borough, and ZAP (2iga-a6mk project BBLs -> hgx4-8ukb projects) by the filing's BBL.
 Verification state per item: VERIFIED DOB+ZAP / VERIFIED DOB / VERIFIED ZAP / NO MATCH (lead only) / UNPARSED (no street address in the item) / OUTSIDE NYC.
 Output: bounty/snapshot/yimby_leads.csv (cumulative, one row per article) and bounty/data/yimby_leads.md. Leads never feed a brief or a finder row."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, html, json, os, re, urllib.parse
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -102,7 +103,7 @@ def run(B, m, days=8):
     F = ["date", "title", "link", "address", "borough", "units_reported", "developer_reported", "architect_reported", "verification", "bbl", "units_dob", "dob_filings", "zap_projects", "checked_utc"]
     for r in have.values(): r["verification"] = state_of(r)
     rows = sorted(have.values(), key=lambda r: r["date"], reverse=True)
-    with open(OUTC, "w", newline="") as fh:
+    with atomic_open(OUTC, "w", newline="") as fh:
         w = csv.DictWriter(fh, F); w.writeheader(); w.writerows(rows)
     from collections import Counter
     c = Counter(r["verification"].split(" (")[0] for r in rows)
@@ -112,6 +113,6 @@ def run(B, m, days=8):
          "| date | address | boro | units (reported / DOB) | developer (reported) | architect (reported) | verification | BBL |", "|---|---|---|---|---|---|---|---|"]
     for r in rows[:300]:
         L.append(f"| {r['date']} | [{r['address'] or r['title'][:60]}]({r['link']}) | {r['borough']} | {r['units_reported'] or '-'} / {r['units_dob'] or '-'} | {r['developer_reported'] or '-'} | {r['architect_reported'] or '-'} | {r['verification']} | {r['bbl'] or '-'} |")
-    open(OUTM, "w").write("\n".join(L) + "\n")
+    atomic_write(OUTM, "\n".join(L) + "\n")
     B.entry(m, "yimby", dataset="New York YIMBY (news; leads only)", publisher="New York YIMBY", source=f"{SITE} ({route})", publisher_release=f"swept {datetime.now(timezone.utc):%Y-%m-%d}", rows=len(rows))
     print(f"yimby: {len(its)} items in the window via {route}; {new} new; states {dict(c)}")

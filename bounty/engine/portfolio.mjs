@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SP = JSON.parse(fs.readFileSync(path.join(ROOT, "engine", "subsidy_params.json"), "utf8"));
@@ -74,7 +75,7 @@ const lines = [
   ``,
   `Nothing in this view feeds a letter.`,
 ];
-fs.writeFileSync(path.join(ROOT, "data", "portfolio.md"), lines.join("\n") + "\n");
+writeAtomic(path.join(ROOT, "data", "portfolio.md"), lines.join("\n") + "\n");
 console.log(`portfolio: ${live.length} live briefs written to bounty/data/portfolio.md`);
 
 // Sortable HTML view (site/bounty-portfolio.html): same rows, click a header to sort; filter by verdict and lane.
@@ -100,6 +101,6 @@ document.querySelectorAll('table').forEach(t=>t.tHead.addEventListener('click',e
 const f=()=>{const v=document.getElementById('fv').value,l=document.getElementById('fl').value;document.querySelectorAll('tbody tr').forEach(r=>{r.style.display=(!v||r.dataset.v===v)&&(!l||r.dataset.l===l)?'':'none';});};
 document.getElementById('fv').onchange=f;document.getElementById('fl').onchange=f;
 </script></body></html>`;
-  fs.writeFileSync(path.join(ROOT, "..", "site", "bounty-portfolio.html"), html);
+  writeAtomic(path.join(ROOT, "..", "site", "bounty-portfolio.html"), html);
   console.log("portfolio: site/bounty-portfolio.html written");
 }

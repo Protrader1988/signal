@@ -1,0 +1,396 @@
+{
+ "_note": "Every BOUNTY job that runs on a schedule or in CI, with the shared inputs it reads and the outputs it replaces. bounty/guard/guard.py run <job> enforces the three Dec 15 guards from this file; guard_test.py fails if a workflow step or a guarded script is missing from it. {arg} is the part after @ in a job name (town_parcels@yonkers).",
+ "zoning_radar": {
+  "workflow": "bounty.yml",
+  "inputs": [],
+  "outputs": [
+   "bounty/data/zoning_radar.json",
+   "bounty/data/ZONING_ERROR.txt"
+  ]
+ },
+ "nyc_scan": {
+  "workflow": "bounty.yml",
+  "inputs": [
+   "bounty/data/history.json",
+   "bounty/data/zoning_radar.json"
+  ],
+  "outputs": [
+   "bounty/data/nyc_deals.json",
+   "bounty/data/history.json",
+   "bounty/data/NYC_ERROR.txt"
+  ]
+ },
+ "nys_scan": {
+  "workflow": "bounty.yml",
+  "inputs": [
+   "bounty/data/history.json",
+   "bounty/rules/expansion"
+  ],
+  "outputs": [
+   "bounty/data/nys_deals.json",
+   "bounty/data/history.json",
+   "bounty/data/NYS_ERROR.txt"
+  ]
+ },
+ "ct_scan": {
+  "workflow": "bounty.yml",
+  "inputs": [
+   "bounty/data/history.json",
+   "bounty/rules/expansion"
+  ],
+  "outputs": [
+   "bounty/data/ct_deals.json",
+   "bounty/data/history.json",
+   "bounty/data/CT_ERROR.txt"
+  ]
+ },
+ "nyc_rezone": {
+  "workflow": "bounty.yml",
+  "inputs": [],
+  "outputs": [
+   "bounty/data/nyc_rezone.json"
+  ]
+ },
+ "region_scan": {
+  "workflow": "bounty.yml",
+  "inputs": [
+   "bounty/rules/expansion"
+  ],
+  "outputs": [
+   "bounty/data/westchester_all.json",
+   "bounty/data/ct_fairfield.json",
+   "bounty/data/nj_north.json"
+  ]
+ },
+ "hidden_potential": {
+  "workflow": "bounty.yml",
+  "inputs": [
+   "bounty/data/onmarket_watch.json",
+   "bounty/rules/expansion"
+  ],
+  "outputs": [
+   "bounty/data/hidden_potential.json"
+  ]
+ },
+ "nj_scan": {
+  "workflow": "bounty.yml",
+  "inputs": [
+   "bounty/data/history.json",
+   "bounty/rules/expansion"
+  ],
+  "outputs": [
+   "bounty/data/nj_deals.json",
+   "bounty/data/history.json",
+   "bounty/data/NJ_ERROR.txt"
+  ]
+ },
+ "watcher": {
+  "workflow": "bounty.yml",
+  "inputs": [
+   "bounty/snapshot/bx",
+   "bounty/snapshot/manifest.json",
+   "bounty/inbox/status.csv",
+   "bounty/data/watch_state.json"
+  ],
+  "outputs": [
+   "bounty/data/watch_state.json",
+   "bounty/data/watch_flags.json",
+   "bounty/data/watch.md"
+  ]
+ },
+ "ai_briefs": {
+  "workflow": "bounty.yml",
+  "inputs": [
+   "bounty/data/nyc_deals.json"
+  ],
+  "outputs": [
+   "bounty/data/briefs.json",
+   "bounty/data/BRIEFS_ERROR.txt"
+  ]
+ },
+ "listing_hunter": {
+  "workflow": "bounty-memos.yml",
+  "inputs": [
+   "bounty/data/hunter_config.json",
+   "bounty/data/feasibility_sites.json",
+   "bounty/data/hunter_seen.json",
+   "bounty/rules/standing_corrections.json"
+  ],
+  "outputs": [
+   "bounty/data/feasibility_sites.json",
+   "bounty/data/hunter_seen.json"
+  ]
+ },
+ "feasibility": {
+  "workflow": "bounty-memos.yml",
+  "inputs": [
+   "bounty/data/feasibility_sites.json",
+   "bounty/data/hunter_config.json"
+  ],
+  "outputs": [
+   "bounty/data/feasibility.json",
+   "bounty/data/zoning_queue.csv"
+  ]
+ },
+ "letters": {
+  "workflow": "bounty-memos.yml",
+  "inputs": [
+   "bounty/data/feasibility.json",
+   "bounty/data/hidden_potential.json"
+  ],
+  "outputs": [
+   "bounty/data/letters.json",
+   "bounty/data/letters.csv"
+  ],
+  "nonempty": [
+   "bounty/data/letters.csv"
+  ]
+ },
+ "integrity": {
+  "workflow": "integrity.yml",
+  "inputs": [
+   "bounty/inbox",
+   "bounty/snapshot/bx",
+   "bounty/snapshot/manifest.json"
+  ],
+  "outputs": [
+   "bounty/data/integrity.json",
+   "bounty/data/integrity.md",
+   "bounty/inbox/_schema.json"
+  ],
+  "nonempty": [
+   "bounty/data/integrity.json",
+   "bounty/data/integrity.md"
+  ]
+ },
+ "letter_gate": {
+  "workflow": "letter-gate.yml",
+  "inputs": [
+   "bounty/inbox/letters_log.csv",
+   "bounty/inbox/letter_gate.csv",
+   "bounty/snapshot/bx",
+   "bounty/snapshot/manifest.json"
+  ],
+  "outputs": [
+   "bounty/data/letter_gate.json",
+   "bounty/data/letter_gate.md"
+  ]
+ },
+ "listings": {
+  "workflow": "listings.yml",
+  "inputs": [
+   "bounty/data/nyc_deals.json",
+   "bounty/data/nys_deals.json",
+   "bounty/data/ct_deals.json",
+   "bounty/data/nj_deals.json"
+  ],
+  "outputs": [
+   "bounty/data/listings.json",
+   "bounty/data/LISTINGS_ERROR.txt"
+  ]
+ },
+ "envelope_batch": {
+  "workflow": "envelope.yml",
+  "inputs": [
+   "bounty/inbox/zoning.csv",
+   "bounty/inbox/church_cleared.csv",
+   "bounty/snapshot/bx",
+   "bounty/snapshot/manifest.json"
+  ],
+  "outputs": [
+   "bounty/inbox/zoning.csv"
+  ],
+  "nonempty": [
+   "bounty/inbox/zoning.csv"
+  ]
+ },
+ "listing_intake": {
+  "workflow": "envelope.yml",
+  "inputs": [
+   "bounty/inbox/listings.csv",
+   "bounty/inbox/zoning.csv",
+   "bounty/inbox/church_cleared.csv",
+   "bounty/rules/standing_corrections.json",
+   "bounty/snapshot/bx"
+  ],
+  "outputs": [
+   "bounty/inbox/listings.csv"
+  ],
+  "nonempty": [
+   "bounty/inbox/listings.csv"
+  ]
+ },
+ "finder": {
+  "workflow": "envelope.yml",
+  "inputs": [
+   "bounty/snapshot/bx",
+   "bounty/snapshot/manifest.json",
+   "bounty/rules/claimed_zoning_lots.json",
+   "bounty/inbox/listings.csv",
+   "bounty/inbox/zoning.csv"
+  ],
+  "outputs": [
+   "bounty/data/finder_candidates.csv",
+   "bounty/data/finder.md",
+   "bounty/data/finder_lowdensity.csv",
+   "bounty/data/universe_exceptions.csv"
+  ],
+  "nonempty": [
+   "bounty/data/finder_candidates.csv",
+   "bounty/data/finder.md"
+  ]
+ },
+ "full_run": {
+  "workflow": "envelope.yml",
+  "inputs": [
+   "bounty/inbox",
+   "bounty/snapshot/bx",
+   "bounty/snapshot/manifest.json",
+   "bounty/data/finder_candidates.csv",
+   "bounty/data/offmarket/promote.txt",
+   "bounty/data/offmarket/index.csv",
+   "bounty/data/watch_flags.json",
+   "bounty/rules"
+  ],
+  "outputs": [
+   "bounty/data/briefs",
+   "bounty/data/portfolio.md",
+   "site/bounty-portfolio.html",
+   "bounty/data/program_coverage.md"
+  ],
+  "nonempty": [
+   "bounty/data/briefs/index.json",
+   "bounty/data/briefs/briefs.csv"
+  ],
+  "commit_blocking": true
+ },
+ "diligence": {
+  "workflow": "envelope.yml",
+  "inputs": [
+   "bounty/inbox/live_deals.csv",
+   "bounty/data/briefs"
+  ],
+  "outputs": [
+   "bounty/data/diligence"
+  ]
+ },
+ "offmarket": {
+  "workflow": "offmarket.yml",
+  "inputs": [
+   "bounty/data/finder_candidates.csv",
+   "bounty/data/universe_exceptions.csv",
+   "bounty/data/briefs",
+   "bounty/snapshot/bx"
+  ],
+  "outputs": [
+   "bounty/data/offmarket"
+  ],
+  "nonempty": [
+   "bounty/data/offmarket/index.csv"
+  ],
+  "commit_blocking": true
+ },
+ "snapshot_build": {
+  "workflow": "snapshot.yml",
+  "inputs": [
+   "bounty/inbox",
+   "bounty/data/*.csv",
+   "bounty/data/nyc_deals.json",
+   "bounty/data/onmarket_watch.json",
+   "bounty/data/letters.json",
+   "bounty/data/feasibility.json"
+  ],
+  "outputs": [
+   "bounty/snapshot/bx",
+   "bounty/snapshot/manifest.json"
+  ],
+  "nonempty": [
+   "bounty/snapshot/manifest.json"
+  ],
+  "commit_blocking": true
+ },
+ "yonkers_zoning": {
+  "workflow": "snapshot.yml yonkers-zoning.yml",
+  "inputs": [],
+  "outputs": [
+   "bounty/snapshot/yonkers/zoning.geojson",
+   "bounty/snapshot/yonkers/zoning_meta.json"
+  ]
+ },
+ "tiles": {
+  "workflow": "snapshot.yml",
+  "inputs": [
+   "bounty/snapshot/bx",
+   "bounty/snapshot/manifest.json"
+  ],
+  "outputs": [
+   "site/bx"
+  ],
+  "nonempty": [
+   "site/bx/index.json"
+  ],
+  "commit_blocking": true
+ },
+ "yonkers_parcels": {
+  "workflow": "yonkers-zoning.yml",
+  "inputs": [],
+  "outputs": [
+   "bounty/snapshot/yonkers/override_parcels.geojson",
+   "bounty/snapshot/yonkers/former_districts.geojson",
+   "bounty/snapshot/yonkers/parcels_meta.json"
+  ]
+ },
+ "yonkers_parcels_city": {
+  "workflow": "yonkers-zoning.yml",
+  "inputs": [
+   "bounty/snapshot/yonkers/zoning.geojson",
+   "bounty/rules/yonkers_draft.json"
+  ],
+  "outputs": [
+   "bounty/snapshot/yonkers/parcels.csv",
+   "bounty/snapshot/yonkers/address_index.json",
+   "bounty/snapshot/yonkers/parcels_city_meta.json"
+  ]
+ },
+ "town_parcels": {
+  "workflow": "town-parcels.yml",
+  "inputs": [
+   "bounty/rules/expansion/towns/{arg}_snapshot.json"
+  ],
+  "outputs": [
+   "bounty/snapshot/{arg}"
+  ],
+  "nonempty": [
+   "bounty/snapshot/{arg}/parcels.csv"
+  ]
+ },
+ "geo_probe": {
+  "workflow": "geo-probe.yml",
+  "inputs": [
+   "bounty/snapshot/geo_probe_cfg.json"
+  ],
+  "outputs": [
+   "bounty/snapshot/geo_probe.json"
+  ]
+ },
+ "snapshot_probe": {
+  "workflow": "snapshot-probe.yml",
+  "inputs": [],
+  "outputs": []
+ },
+ "portfolio": {
+  "workflow": "offmarket.yml",
+  "inputs": [
+   "bounty/data/briefs/briefs.csv",
+   "bounty/data/offmarket/index.csv",
+   "bounty/data/offmarket/top"
+  ],
+  "outputs": [
+   "bounty/data/portfolio.md",
+   "site/bounty-portfolio.html"
+  ],
+  "nonempty": [
+   "bounty/data/portfolio.md"
+  ]
+ }
+}

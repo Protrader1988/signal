@@ -20,6 +20,10 @@ concurrency:
 permissions:
   contents: write
 
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a guarded step that fails is not hidden behind tee (Dec 15)
+
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -32,14 +36,15 @@ jobs:
         run: python bounty/envelope/letter_gate_test.py
       - name: Letter gate (live official data)
         run: |
-          if [ -n "${{ github.event.inputs.bbls }}" ]; then python bounty/engine/letter_gate.py --live --bbls "${{ github.event.inputs.bbls }}";
-          elif [ "$(tail -n +2 bounty/inbox/letter_gate.csv | grep -c .)" -gt 0 ]; then python bounty/engine/letter_gate.py --live;
-          else python bounty/engine/letter_gate.py --live --log; fi
+          if [ -n "${{ github.event.inputs.bbls }}" ]; then python3 bounty/guard/guard.py run letter_gate -- python bounty/engine/letter_gate.py --live --bbls "${{ github.event.inputs.bbls }}";
+          elif [ "$(tail -n +2 bounty/inbox/letter_gate.csv | grep -c .)" -gt 0 ]; then python3 bounty/guard/guard.py run letter_gate -- python bounty/engine/letter_gate.py --live;
+          else python3 bounty/guard/guard.py run letter_gate -- python bounty/engine/letter_gate.py --live --log; fi
       - name: Commit result
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
-          git add bounty/data/letter_gate.json bounty/data/letter_gate.md 2>/dev/null || true
+          python3 bounty/guard/guard.py commit-ok || exit 1   # Dec 15: a failed commit-blocking guarded step refuses the commit
+          git add bounty/data/letter_gate.json bounty/data/letter_gate.md bounty/data/guard 2>/dev/null || true
           if git diff --cached --quiet; then echo "no result"; exit 0; fi
           git commit -q -m "bounty: letter gate $(date -u +%FT%H:%MZ) [skip ci]"
           for i in 1 2 3; do if git pull -q --rebase origin main && git push -q; then break; fi; git rebase --abort 2>/dev/null; sleep 5; done

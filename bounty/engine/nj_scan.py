@@ -19,6 +19,7 @@ town-specific ratios (not market) — labeled as such. Owner names = outreach li
 
 Output: bounty/data/nj_deals.json (+ appends to history.json)
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, os, sys, urllib.request, urllib.parse, traceback
 from datetime import datetime, timezone, date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -84,7 +85,7 @@ def main():
     # Per-town zoning rule (2026-12-08): disabled; see NOTE
     import json as _j, os as _o
     _d = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'data')
-    _s = _j.loads('{"deals": []}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on assumed per-town densities (20-55 units/acre), not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); _j.dump(_s, open(_o.path.join(_d, 'nj_deals.json'), 'w'), indent=1)
+    _s = _j.loads('{"deals": []}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on assumed per-town densities (20-55 units/acre), not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); atomic_write(_o.path.join(_d, 'nj_deals.json'), _j.dumps(_s, indent=1))
     print('nj_scan: disabled (per-town zoning rule)'); return
     os.makedirs("bounty/data", exist_ok=True)
     today = date.today().isoformat()
@@ -170,7 +171,7 @@ def main():
         k = f"NJ|{d['town']}|{d['address']}"
         if k not in hist: hist[k] = {"first_seen": today}; new_count += 1
         d["first_seen"] = hist[k]["first_seen"]; d["is_new"] = hist[k]["first_seen"] == today
-    json.dump(hist, open(hp, "w"))
+    atomic_write(hp, json.dumps(hist))
     out = {"generated_utc": datetime.now(timezone.utc).isoformat(),
            "region": "Northern NJ — Bergen/Hudson Gold Coast + GWB corridor",
            "tier_note": "Real NJ MOD-IV parcel data. Max offer is the residual land value at the town's assumed density; the asking proxy is ASSESSED value (NJ ratios vary by town, so headroom here is relative, not absolute). The redevelopment/PILOT flag is the strategic edge.",
@@ -183,12 +184,12 @@ def main():
            "deals": deals[:250]}
     err = "bounty/data/NJ_ERROR.txt"
     if os.path.exists(err): os.remove(err)
-    json.dump(out, open("bounty/data/nj_deals.json", "w"), indent=2)
+    atomic_write("bounty/data/nj_deals.json", json.dumps(out, indent=2))
     print(f"qualified {len(deals)} | vacant {out['counts']['vacant']} | redev {out['counts']['redevelopment']} | new {new_count}")
 
 if __name__ == "__main__":
     try: main()
     except Exception:
         os.makedirs("bounty/data", exist_ok=True)
-        open("bounty/data/NJ_ERROR.txt", "w").write(traceback.format_exc())
+        atomic_write("bounty/data/NJ_ERROR.txt", traceback.format_exc())
         print("FATAL"); raise SystemExit(1)

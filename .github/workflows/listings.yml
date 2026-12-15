@@ -16,6 +16,10 @@ concurrency:
   group: bounty
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a guarded step that fails is not hidden behind tee (Dec 15)
+
 jobs:
   listings:
     runs-on: ubuntu-latest
@@ -28,13 +32,14 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python bounty/engine/listings.py 2>&1 | tee bounty/data/listings_run.log
+        run: python3 bounty/guard/guard.py run listings -- python bounty/engine/listings.py 2>&1 | tee bounty/data/listings_run.log
       - name: Commit data
         if: always()
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
           git pull --rebase origin main || true
+          python3 bounty/guard/guard.py commit-ok || exit 1   # Dec 15: a failed commit-blocking guarded step refuses the commit
           git add bounty/data || true
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -m "bounty: listings check [skip ci]"; for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done; exit 1; fi

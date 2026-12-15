@@ -17,6 +17,7 @@ district has no FAR or density in the county layer say "density per code" instea
 guessing a unit count. The scan rotates through municipalities across daily runs so a slow
 server never stalls the job; results merge into the existing files.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, math, os, re, time, traceback, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
@@ -79,7 +80,7 @@ def load(name):
 
 
 def save(name, obj):
-    json.dump(obj, open(os.path.join(DATA, name), "w"), indent=1)
+    atomic_write(os.path.join(DATA, name), json.dumps(obj, indent=1))
 
 
 RAIL = []
@@ -540,9 +541,9 @@ def main():
     # Per-town zoning rule (2026-12-08): disabled; see NOTE
     import json as _j, os as _o
     _d = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'data')
-    _s = _j.loads('{"munis": {}}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on the county's compiled zoning layer (district FAR) and district-name density parsing for Westchester, assessor zone codes for Fairfield, and directory links for North NJ, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); _j.dump(_s, open(_o.path.join(_d, 'westchester_all.json'), 'w'), indent=1)
-    _s = _j.loads('{"towns": {}}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on the county's compiled zoning layer (district FAR) and district-name density parsing for Westchester, assessor zone codes for Fairfield, and directory links for North NJ, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); _j.dump(_s, open(_o.path.join(_d, 'ct_fairfield.json'), 'w'), indent=1)
-    _s = _j.loads('{"rows": [], "total": 0}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on the county's compiled zoning layer (district FAR) and district-name density parsing for Westchester, assessor zone codes for Fairfield, and directory links for North NJ, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); _j.dump(_s, open(_o.path.join(_d, 'nj_north.json'), 'w'), indent=1)
+    _s = _j.loads('{"munis": {}}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on the county's compiled zoning layer (district FAR) and district-name density parsing for Westchester, assessor zone codes for Fairfield, and directory links for North NJ, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); atomic_write(_o.path.join(_d, 'westchester_all.json'), _j.dumps(_s, indent=1))
+    _s = _j.loads('{"towns": {}}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on the county's compiled zoning layer (district FAR) and district-name density parsing for Westchester, assessor zone codes for Fairfield, and directory links for North NJ, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); atomic_write(_o.path.join(_d, 'ct_fairfield.json'), _j.dumps(_s, indent=1))
+    _s = _j.loads('{"rows": [], "total": 0}'); _s.update(disabled=True, reason="Pulled under the per-town zoning rule (Nikko, 2026-12-08): this regional scan rested on the county's compiled zoning layer (district FAR) and district-name density parsing for Westchester, assessor zone codes for Fairfield, and directory links for North NJ, not on each town's own adopted code read district by district. Output disabled; expansion towns are built per town in bounty/rules/expansion."); atomic_write(_o.path.join(_d, 'nj_north.json'), _j.dumps(_s, indent=1))
     print('region_scan: disabled (per-town zoning rule)'); return
     global DEADLINE_S
     load_rail()

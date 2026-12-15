@@ -11,6 +11,7 @@ The Envelope Engine and every BOUNTY tool read these files instead of calling ci
 A dataset that fails is reported as FAILED in the manifest with the reason and the exit code is non-zero.
 The previous good file is kept, and its age is printed: nothing is skipped silently.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, gzip, hashlib, io, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 
@@ -89,7 +90,7 @@ def load_manifest():
 
 def save_manifest(m):
     m["updated_utc"] = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
-    json.dump(m, open(MANIFEST, "w"), indent=2, sort_keys=True); open(MANIFEST, "a").write("\n")
+    atomic_write(MANIFEST, json.dumps(m, indent=2, sort_keys=True)); open(MANIFEST, "a").write("\n")
 
 def write_csv_gz(name, rows, fields):
     os.makedirs(OUT, exist_ok=True)
@@ -105,7 +106,7 @@ def write_json_gz(name, obj):
 
 def _write(name, data):
     path = os.path.join(OUT, name)
-    with open(path, "wb") as f:
+    with atomic_open(path, "wb") as f:
         with gzip.GzipFile(fileobj=f, mode="wb", mtime=0) as g: g.write(data)   # mtime=0: identical data, identical bytes
     return {"file": f"bounty/snapshot/bx/{name}", "bytes": os.path.getsize(path), "sha256": hashlib.sha256(data).hexdigest()}
 
@@ -206,6 +207,8 @@ def board_bbls():
     out = sorted(x for x in s if re.match(r"^2\d{9}$", x) and 2260 <= int(x[1:6]) <= 5999)
     if len(out) > BOARD_MAX:                       # fail closed: a board this size is an input defect, not a watch list
         raise SystemExit(f"board_bbls: {len(out)} BBLs exceeds the {BOARD_MAX} ceiling; a data or inbox file has widened the board. Snapshot NOT taken.")
+    import guard as _g   # the 5,000 cap is the first instance of the Dec 15 input-size rule: the board is also held to +/-25% of the last good run
+    _g.check_derived("snapshot_build", "board_bbls", len(out), "lots")
     return out
 
 DOB_BIS_COLS = ["job__", "doc__", "borough", "house__", "street_name", "block", "lot", "bin__", "job_type", "job_status", "job_status_descrp",
@@ -482,7 +485,7 @@ def ds_nys_roll(m):
     eq = get(f"{NY}/resource/e6pv-77bh.json", {"$limit": 50000}, tries=3)
     eq = [r for r in eq if str(r.get("county_name", "")).strip().lower() == "westchester"]
     fl = sorted({k for r in eq for k in r})
-    with open(os.path.join(here, "westchester_equalization.csv"), "w", newline="") as fh:
+    with atomic_open(os.path.join(here, "westchester_equalization.csv"), "w", newline="") as fh:
         w = _c.DictWriter(fh, fl); w.writeheader(); w.writerows(eq)
     entry(m, "westchester_equalization", dataset="Equalization Rates", publisher="NYS ORPTS", source=f"{NY}/resource/e6pv-77bh", rows=len(eq))
     print(f"equalization: {len(eq)} Westchester rows; columns {fl}")
@@ -678,6 +681,7 @@ def pluto_release_changed(m):
         return False, f"version check failed: {e}"
 
 def main(argv):
+    board_bbls()   # Dec 15: the board's size guards (5,000 cap, +/-25% of the last good run) run before any dataset is fetched or written
     m = load_manifest()
     forced = [a for a in argv if a in DATASETS]
     if forced: todo = forced

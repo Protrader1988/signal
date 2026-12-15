@@ -19,7 +19,7 @@ import { makeLiveMap } from "./livemap.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
-const OUT = path.join(ROOT, "data", "briefs");
+const OUT = process.env.BRIEFS_OUT || path.join(ROOT, "data", "briefs");   // full_run sets BRIEFS_OUT to a staging folder (Dec 15 replace rule)
 import { CFG, proforma, recycleBreakeven, valueBreakeven, priceAtRecycle, route2Max } from "./proforma.mjs";
 import { voucher, amiRent, parseMix, ADMINS } from "./rents.mjs";
 import { subsidyRoute, subsidyLines, inventoryLines, updateLines, scaleMix, datedSheetLines } from "./subsidy.mjs";
@@ -32,6 +32,7 @@ const DECS = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.g
 const DECR = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "dec_remediation.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const EDES = (() => { try { return new Map(parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "e_designations.csv.gz"))).toString("utf8")).map((r) => [String(r.BBL), r.DESCRIPTION])); } catch { return new Map(); } })();
 import { makeZola } from "./zola.mjs";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 const gz = (f) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, f))).toString("utf8"));
 const inbox = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
 const num = (x) => { const v = +String(x ?? "").replace(/[^\d.-]/g, ""); return isFinite(v) ? v : 0; };
@@ -492,11 +493,11 @@ export function writeBriefs(list) {
   fs.mkdirSync(OUT, { recursive: true });
   const idxP = path.join(OUT, "index.json");
   let idx = {}; try { idx = JSON.parse(fs.readFileSync(idxP, "utf8")); } catch {}
-  for (const b of list) { fs.writeFileSync(path.join(OUT, `${b.key.replace(/\+/g, "_")}.md`), b.md); idx[b.key] = b.row; }
-  fs.writeFileSync(idxP, JSON.stringify(idx, null, 1));
+  for (const b of list) { writeAtomic(path.join(OUT, `${b.key.replace(/\+/g, "_")}.md`), b.md); idx[b.key] = b.row; }
+  writeAtomic(idxP, JSON.stringify(idx, null, 1));
   const cols = [...new Set(Object.values(idx).flatMap((r) => Object.keys(r)))];
   const enc = (v) => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
-  fs.writeFileSync(path.join(OUT, "briefs.csv"), [cols.join(","), ...Object.values(idx).map((r) => cols.map((c) => enc(r[c])).join(","))].join("\n") + "\n");
+  writeAtomic(path.join(OUT, "briefs.csv"), [cols.join(","), ...Object.values(idx).map((r) => cols.map((c) => enc(r[c])).join(","))].join("\n") + "\n");
 }
 
 // ---------------------------------------------------------------- CLI

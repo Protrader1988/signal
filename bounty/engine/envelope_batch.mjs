@@ -9,6 +9,7 @@ import { analyze, csvFields } from "../../site/envelope/engine.js";
 import { loadSnapshotNode } from "../../site/envelope/snapshot_nyc.js";
 import { testFit } from "../../site/envelope/testfit.js";
 import { churchState } from "../../site/envelope/church.js";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FILE = process.env.ZONING_CSV || path.join(HERE, "..", "inbox", "zoning.csv");
@@ -102,7 +103,7 @@ for (const r of rows.slice(1)) {
     console.log(`✓ ${rec.id} ${bbls.join("+")} → ${f.fit_verdict} fittable ${f.fittable_sf} ratio ${f.fit_ratio}`);
   } catch (e) { failed++; console.log(`✗ ${rec.id} ${bbls.join("+")}: ${e.message}`); }
 }
-fs.writeFileSync(FILE, serialize(rows, eol));
+writeAtomic(FILE, serialize(rows, eol));
 console.log(`envelope: ${done} NYC rows written, ${failed} failed, ${skipped} skipped (non-NYC or no BBL)`);
 if (failed > 0) console.log("::warning::envelope write-back: " + failed + " NYC rows could not be computed (named above)");
 if (done === 0 && failed > 0) process.exit(1);

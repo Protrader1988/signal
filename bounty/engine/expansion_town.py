@@ -9,6 +9,7 @@ no rents, taxes or NOI at the town stage (full underwriting is per property at d
 ceiling math where there is no actual price; assessed value a reference line; hard $200-250/SF ($200 floor), TDC $350-400/SF.
 Existing apartment buildings (the class-411 equivalent), condominium units and public / institutional parcels are set aside and counted.
 Nothing here releases a town: status comes from town_release.json (HELD unless released by Nikko after Muse's verification)."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write; import guard  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, json, math, os, re, sys
 from collections import Counter
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -197,6 +198,7 @@ def run(slug):
     R = json.load(open(os.path.join(ROOT, "rules", "expansion", "towns", f"{slug}_rules.json")))
     meta = json.load(open(os.path.join(ROOT, "snapshot", slug, "parcels_meta.json")))
     par = list(csv.DictReader(open(os.path.join(ROOT, "snapshot", slug, "parcels.csv"))))
+    guard.check_derived(f"town_{slug}", "parcels", len(par), "parcels")   # Dec 15 input-size guard, before any work
     B = R["backbone"]; rel = REL.get(slug, {})
     status = f"LIVE (released {rel['date']})" if rel.get("released") else "HELD for Muse verification and Nikko's release"
     banner = (f"**LIVE: released by {rel['by']} on {rel['date']} after {rel['verified_by']}'s verification.**" if rel.get("released")
@@ -263,7 +265,7 @@ def run(slug):
             else:
                 e["envelope_basis"] += f"; {AB['cite']}: most restrictive abutting residential district {worst} ({cap:,} SF/unit) does not bind"
     F = ["printkey", "sbl", "address", "district", "district_basis", "overlay", "lot_sf", "units", "bsf", "envelope_basis", "flags", "owner", "class"] + (["abutting_cap"] if AB else [])
-    with open(os.path.join(ROOT, "data", f"{slug}_envelope.csv"), "w", newline="") as fh:
+    with atomic_open(os.path.join(ROOT, "data", f"{slug}_envelope.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, F); w.writeheader(); w.writerows(env)
     # ---------- pricing and briefs
     SALES = sales_ct(slug, R) if R.get("sales", {}).get("kind") == "ct_opm" else {}
@@ -272,8 +274,8 @@ def run(slug):
         SALES, sales_gap = orpts_sales(slug, R, par)
     ASKS, WITHDRAWN = asks(R, env)
     snap = {p["printkey"]: p for p in par}
-    out_dir = os.path.join(ROOT, "data", "town_briefs", slug); os.makedirs(out_dir, exist_ok=True)
-    for f in os.listdir(out_dir): os.remove(os.path.join(out_dir, f))
+    final_dir = os.path.join(ROOT, "data", "town_briefs", slug)
+    out_dir = guard.stage_dir(final_dir)     # Dec 15: built beside the live folder and swapped in only after every brief passes
     finder, setaside, seen = [], Counter(), set()
     shared = Counter((str(p.get("lot_sf")), str(p.get("lon")), str(p.get("lat"))) for p in par if p.get("lon") not in (None, ""))   # one polygon carried by several parcel keys = units on a common lot (condo / townhouse association)
     for e in sorted(env, key=lambda x: -x["lot_sf"]):
@@ -346,11 +348,12 @@ def run(slug):
                "ask_per_bsf": "" if psf is None else round(psf, 2), "ask_position": pos or "", "ceiling": ceil, "ceiling_rate": rate_txt, "offer": PF["offer"],
                "hard_low_psf": HL, "hard_high_psf": HH, "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": status}
         TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(slug, pk, text)   # fail closed: one violation stops the town build
-        open(os.path.join(out_dir, re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"), "w").write(text)
+        atomic_write(os.path.join(out_dir, re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"), text)
         finder.append({k: row[k] for k in TS.FIELDS})
     finder.sort(key=lambda x: (x["ask_per_bsf"] == "", x["ask_per_bsf"] if x["ask_per_bsf"] != "" else 0, -x["bsf"]))
     cols = list(TS.FIELDS)
-    with open(os.path.join(ROOT, "data", f"town_finder_{slug}.csv"), "w", newline="") as fh:
+    guard.commit_dir(final_dir, f"town_{slug}", "briefs")   # swap the rebuilt briefs in only now (fails closed on an empty or collapsed build)
+    with atomic_open(os.path.join(ROOT, "data", f"town_finder_{slug}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(finder)
     summary = {"town": R["name"], "built": "2026-12-14", "status": status, "parcels": len(par), "parcels_without_district": missing_dist,
                "parcels_by_district": dict(dist_count), "excluded_district_parcels": sum(excl_count.values()),
@@ -360,7 +363,7 @@ def run(slug):
                "screen": dict(Counter(x["screen"] for x in finder)), "recorded_sales_in_hand": len(SALES), "sales_gap": sales_gap, "asks_matched": len(ASKS),
                "units_6plus": sum(x["units"] for x in finder), "sources": {"parcels": meta.get("parcel_backbone"), "district_layer": meta.get("layers", {}).get(R["district_field"], {}).get("url"),
                "district_layer_last_edit": meta.get("layers", {}).get(R["district_field"], {}).get("last_edit"), "sales": meta.get("sales")}}
-    json.dump(summary, open(os.path.join(ROOT, "data", f"town_build_{slug}.json"), "w"), indent=1)
+    atomic_write(os.path.join(ROOT, "data", f"town_build_{slug}.json"), json.dumps(summary, indent=1))
     print(f"{slug}: {len(par)} parcels ({missing_dist} without a district); {len(env)} in multifamily districts; {len(finder)} briefs at 6+ units; set aside {dict(setaside)}; screen {summary['screen']}; sales {len(SALES)}, asks {len(ASKS)}")
 
 if __name__ == "__main__":

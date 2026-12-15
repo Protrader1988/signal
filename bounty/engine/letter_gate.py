@@ -11,6 +11,7 @@ MapPLUTO owner. --live re-pulls ACRIS / DOB / DOF for just these BBLs from NYC O
 otherwise the snapshot is used. Every result carries the coverage date of each source.
 The gate never contacts anyone and never mails anything.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, gzip, json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 
@@ -219,8 +220,8 @@ def main(argv):
     rep["not_gated"] = skipped
     for r, l in zip(rep["results"], letters):
         r["letter_state"] = l.get("letter_state", ""); r["letter_ref"] = l.get("letter_ref", "")
-    json.dump(rep, open(os.path.join(DATA, "letter_gate.json"), "w"), indent=1)
-    open(os.path.join(DATA, "letter_gate.md"), "w").write(to_md(rep))
+    atomic_write(os.path.join(DATA, "letter_gate.json"), json.dumps(rep, indent=1))
+    atomic_write(os.path.join(DATA, "letter_gate.md"), to_md(rep))
     print(to_md(rep))
 
 if __name__ == "__main__":

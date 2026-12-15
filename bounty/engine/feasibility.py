@@ -13,6 +13,7 @@ Two layers, kept separate on purpose:
 
 Output: bounty/data/feasibility.json
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, io, hashlib, json, math, os, re, sys, time, traceback, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
@@ -201,7 +202,7 @@ def compare(ours, theirs):
 
 def write_queue(memos, checks):
     """Worklist for the independent zoning review (Muse): one row per site, BOUNTY's readings for comparison."""
-    with open(os.path.join(DATA, "zoning_queue.csv"), "w", newline="") as fh:
+    with atomic_open(os.path.join(DATA, "zoning_queue.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["id", "address", "town", "state", "parcel_id", "bounty_district", "bounty_lot_sf", "bounty_frontage_ft",
                     "bounty_units", "listing_url", "already_checked"])
@@ -310,7 +311,7 @@ def offmarket_targets(n):
 
 def main():
     # Job 16: disabled (memo economics rested on unsourced estimates)
-    json.dump({"disabled": True, "reason": "Pulled under the Job 16 input rule (Nikko, 2026-12-08): this legacy screen ran on unsourced estimates and is disabled. Priced deals live in the BOUNTY briefs and portfolio.", "memos": []}, open(os.path.join(DATA, "feasibility.json"), "w"), indent=2)
+    atomic_write(os.path.join(DATA, "feasibility.json"), json.dumps({"disabled": True, "reason": "Pulled under the Job 16 input rule (Nikko, 2026-12-08): this legacy screen ran on unsourced estimates and is disabled. Priced deals live in the BOUNTY briefs and portfolio.", "memos": []}, indent=2))
     print("feasibility: disabled (Job 16)"); return
     key = os.environ.get("GEMINI_API_KEY", "")
     cur = load("feasibility_sites.json", {"sites": []})
@@ -385,7 +386,7 @@ def main():
         print(s["id"], "ok" if memo else "facts only")
     write_queue(memos, checks)
     if False:
-     with open(os.path.join(DATA, "zoning_queue.csv"), "w", newline="") as fh:
+     with atomic_open(os.path.join(DATA, "zoning_queue.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["id", "address", "town", "state", "parcel_id", "bounty_district", "bounty_lot_sf", "bounty_frontage_ft",
                     "bounty_units", "listing_url", "already_checked"])
@@ -396,8 +397,8 @@ def main():
                         p.get("street_frontage_ft") or p.get("frontage_ft") or "",
                         "; ".join(f"{k}: {v}" for k, v in (m["facts"].get("scenarios_units") or {}).items()),
                         m["facts"].get("listing_url") or "", "yes" if m["id"] in checks else "no"])
-    json.dump({"generated_utc": datetime.now(timezone.utc).isoformat(), "memos": memos,
-               "method": __doc__.strip()}, open(os.path.join(DATA, "feasibility.json"), "w"), indent=1)
+    atomic_write(os.path.join(DATA, "feasibility.json"), json.dumps({"generated_utc": datetime.now(timezone.utc).isoformat(), "memos": memos,
+               "method": __doc__.strip()}, indent=1))
 
 
 if __name__ == "__main__":

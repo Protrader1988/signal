@@ -6,6 +6,7 @@ site/bx/addr.json       address index for search: exact "num|street" -> bbl, DOF
 
 Derived files only; regenerated whenever the snapshot changes. The CSVs stay the pipeline's source of truth.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write; import guard  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, gzip, json, math, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,27 +49,28 @@ def main():
         cells.setdefault(c, []).append([[num(p.get(k)) if k in ("LotArea", "LotFront", "LotDepth", "BldgArea", "UnitsRes", "YearBuilt", "NumFloors", "AssessTot") else (p.get(k) or "") for k in PF],
                                         [c0.get(k, "") for k in CF], g or []])
         blocks.setdefault(b[1:6].lstrip("0"), set()).add(c)
-    if os.path.isdir(SITE): shutil.rmtree(SITE)
+    global SITE
+    final_site, SITE = SITE, guard.stage_dir(SITE)   # Dec 15: tiles are built in site/bx.staging and swapped in only when complete
     os.makedirs(os.path.join(SITE, "t"))
     idx = {}
     for c, lots in sorted(cells.items()):
         lots.sort(key=lambda x: x[0][0])
-        json.dump({"pf": PF, "cf": CF, "lots": lots}, open(os.path.join(SITE, "t", f"{c}.json"), "w"), separators=(",", ":"))
+        atomic_write(os.path.join(SITE, "t", f"{c}.json"), json.dumps({"pf": PF, "cf": CF, "lots": lots}, separators=(",", ":")))
         xs = [pt[0] for l in lots for ring in l[2] for pt in ring] or [float(l[0][PF.index("Longitude")] or 0) for l in lots]
         ys = [pt[1] for l in lots for ring in l[2] for pt in ring] or [float(l[0][PF.index("Latitude")] or 0) for l in lots]
         idx[c] = {"n": len(lots), "b": [round(min(xs), 5), round(min(ys), 5), round(max(xs), 5), round(max(ys), 5)]}
     ds = man.get("datasets", {})
     snap = {k: {"release": ds[k].get("publisher_release"), "extracted": (ds[k].get("extracted_utc") or "")[:10], "status": ds[k].get("status")}
             for k in ("pluto", "ztld", "dob", "acris_master", "fema_zones", "dof", "zoning_districts", "dcm_streets", "context") if k in ds}
-    json.dump({"cell": CELL, "cells": idx, "blocks": {k: sorted(v) for k, v in sorted(blocks.items())}, "snapshot": snap,
-               "manifest_updated": man.get("updated_utc")}, open(os.path.join(SITE, "index.json"), "w"), separators=(",", ":"))
+    atomic_write(os.path.join(SITE, "index.json"), json.dumps({"cell": CELL, "cells": idx, "blocks": {k: sorted(v) for k, v in sorted(blocks.items())}, "snapshot": snap,
+               "manifest_updated": man.get("updated_utc")}, separators=(",", ":")))
     # centroids for every lot (pipeline markers at any zoom)
     pts = {}
     for c, lots in cells.items():
         for l in lots:
             try: pts[l[0][0]] = [round(float(l[0][PF.index("Longitude")]) * 1e5), round(float(l[0][PF.index("Latitude")]) * 1e5)]
             except Exception: pass
-    json.dump(pts, open(os.path.join(SITE, "pts.json"), "w"), separators=(",", ":"))
+    atomic_write(os.path.join(SITE, "pts.json"), json.dumps(pts, separators=(",", ":")))
     # address index
     exact = {}
     for p in pluto:
@@ -79,9 +81,11 @@ def main():
         st = norm_street(r.get("street_name"))
         lo, hi = re.sub(r"\D", "", r.get("housenum_lo") or ""), re.sub(r"\D", "", r.get("housenum_hi") or "")
         if st and lo and r.get("bbl"): ranges.setdefault(st, set()).add((int(lo), int(hi or lo), r["bbl"]))
-    json.dump({"exact": exact, "ranges": {k: sorted(v) for k, v in sorted(ranges.items())}},
-              open(os.path.join(SITE, "addr.json"), "w"), separators=(",", ":"))
+    atomic_write(os.path.join(SITE, "addr.json"), json.dumps({"exact": exact, "ranges": {k: sorted(v) for k, v in sorted(ranges.items())}}, separators=(",", ":")))
     tot = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(SITE) for f in fs)
+    if not cells or not all(os.path.getsize(os.path.join(SITE, f)) for f in ("index.json", "pts.json", "addr.json")):
+        shutil.rmtree(SITE, ignore_errors=True); raise SystemExit("tiles: staging build incomplete; site/bx kept unchanged")
+    guard.commit_dir(final_site, "tiles", "files"); SITE = final_site
     print(f"tiles: {len(cells)} cells, {sum(len(v) for v in cells.values())} lots, {len(exact)} addresses, {len(ranges)} DOF streets, {tot/1e6:.1f} MB")
 
 if __name__ == "__main__":

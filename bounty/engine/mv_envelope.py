@@ -2,6 +2,7 @@
 Firm set only (pack bounty/rules/expansion/towns/mount-vernon_pack.json): RMF-10, RMF-15, TOD-1, DTOAD, MVW, MX-1 (mixed-use form).
 Lot area: planar area of the delivered parcel polygon (NY State Plane East, feet). Unit divisor: the White Plains envelope's 795 SF (same convention).
 Frontage for MX-1 tiers: NYS roll 'front' (7vem-aaz7) when the roll snapshot is present, else MISSING. Bonuses are flagged, never priced."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, json, math, os
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 G = os.path.join(ROOT, "inbox/mount-vernon-geography-2026-12-13/mv_parcel_zoning.geojson")
@@ -118,7 +119,7 @@ for f in json.load(open(G))["features"]:
                  "county_overlay": p.get("county_overlay") or "", "lot_sf": int(lot), "units": "" if u is None else u, "bsf": "" if bsf is None else int(bsf),
                  "envelope_basis": basis, "flags": flags})
 out = os.path.join(ROOT, "data", "mv_envelope.csv")
-with open(out, "w", newline="") as fh:
+with atomic_open(out, "w", newline="") as fh:
     w = csv.DictWriter(fh, list(rows[0].keys())); w.writeheader(); w.writerows(rows)
 from collections import Counter
 ok = [r for r in rows if r["units"] != "" and r["units"] >= 6]

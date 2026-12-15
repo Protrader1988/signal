@@ -14,6 +14,7 @@ Checks
 
 Output: bounty/data/integrity.json and bounty/data/integrity.md. Exit 0 either way; the report is the result.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, gzip, io, json, os, re, sys
 from datetime import date, datetime, timezone, timedelta
 
@@ -95,7 +96,7 @@ def main():
             if gone: add("schema", fn, f"expected columns missing: {', '.join(gone)}", fix="restore the columns (downstream readers use them)")
     # record the current header set as the schema baseline the first time (additive columns are fine)
     if not schema:
-        json.dump({fn: h for fn, (h, _) in files.items()}, open(schema_path, "w"), indent=1); print("schema baseline written")
+        atomic_write(schema_path, json.dumps({fn: h for fn, (h, _) in files.items()}, indent=1)); print("schema baseline written")
 
     # ---------- BBL per row
     def bbl_of(fn, r):
@@ -273,7 +274,7 @@ def main():
     out = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "verdict": verdict, "count": len(conflicts),
            "acris_good_through": str(acris_good) if acris_good else None, "by_check": {}, "conflicts": conflicts}
     for c in conflicts: out["by_check"][c["check"]] = out["by_check"].get(c["check"], 0) + 1
-    json.dump(out, open(os.path.join(DATA, "integrity.json"), "w"), indent=1)
+    atomic_write(os.path.join(DATA, "integrity.json"), json.dumps(out, indent=1))
     md = [f"# BOUNTY integrity — {out['generated_utc']}", "", f"**{verdict}**" + (f": {len(conflicts)} named conflicts" if conflicts else ""),
           f"ACRIS Open Data good through {acris_good}. Snapshot manifest updated {manifest.get('updated_utc')}.", ""]
     for chk in sorted(out["by_check"]):
@@ -284,7 +285,7 @@ def main():
     if accepted:
         md.append(f"## accepted exceptions ({len(accepted)}, not conflicts)")
         md.extend(f"- {a}" for a in accepted); md.append("")
-    open(os.path.join(DATA, "integrity.md"), "w").write("\n".join(md) + "\n")
+    atomic_write(os.path.join(DATA, "integrity.md"), "\n".join(md) + "\n")
     print("\n".join(md))
 
 if __name__ == "__main__":

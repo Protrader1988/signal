@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SP } from "./subsidy.mjs";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "program_coverage.md");
 const FAM = { A: "Abatements / exemptions", B: "Zoning value", C: "Credits", D: "HDC / HPD shelf", E: "HPD capital", F: "HCR / NYS / FHLB", G: "Federal financing", H: "Operating", I: "Acquisition capital", J: "Energy" };
 const inv = SP.inventory, counts = {};
@@ -15,4 +16,4 @@ for (const f of Object.keys(FAM)) {
   const kp = (o) => Object.entries(o || {}).filter(([k]) => k !== "see").map(([k, v]) => `${k}: ${typeof v === "object" && v !== null ? Object.entries(v).map(([a, b]) => `${a} ${b}`).join("; ") : v === null ? "MISSING" : v}`).join("; ");
   for (const p of rows) md += `| ${esc(p.name)} | ${p.status} | ${esc(p.lane)} | ${esc(p.borrower_gate) || "NOT PUBLISHED / not read"} | ${esc(kp(p.params)) || "-"} | ${esc(p.source)} | ${p.read} | ${esc(p.reason)} |\n`;
 }
-fs.writeFileSync(OUT, md); console.log(`coverage table: ${inv.length} programs (${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", ")}) -> ${OUT}`);
+writeAtomic(OUT, md); console.log(`coverage table: ${inv.length} programs (${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", ")}) -> ${OUT}`);

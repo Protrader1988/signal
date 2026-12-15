@@ -24,6 +24,7 @@ v3 (Oct 2026) — built around one question per parcel: WHAT IS THE NEXT ACTION?
 
 Outputs: bounty/data/nyc_deals.json, bounty/data/history.json
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, os, sys, statistics, urllib.request, urllib.parse, traceback
 from datetime import datetime, timezone, date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -326,7 +327,7 @@ def underwrite(p, comps, rfar_override=None):
 
 def main():
     # Job 16: disabled (its underwriting assumptions were unsourced and are pulled)
-    json.dump({"disabled": True, "reason": "Pulled under the Job 16 input rule (Nikko, 2026-12-08): this legacy screen ran on unsourced estimates and is disabled. Priced deals live in the BOUNTY briefs and portfolio.", "deals": [], "counts": {}}, open("bounty/data/nyc_deals.json", "w"), indent=2)
+    atomic_write("bounty/data/nyc_deals.json", json.dumps({"disabled": True, "reason": "Pulled under the Job 16 input rule (Nikko, 2026-12-08): this legacy screen ran on unsourced estimates and is disabled. Priced deals live in the BOUNTY briefs and portfolio.", "deals": [], "counts": {}}, indent=2))
     if os.path.exists("bounty/data/NYC_ERROR.txt"): os.remove("bounty/data/NYC_ERROR.txt")   # a disabled screen leaves no live-looking error behind
     print("nyc_scan: disabled (Job 16)"); return
     os.makedirs("bounty/data", exist_ok=True)
@@ -415,7 +416,7 @@ def main():
         k = d["bbl"] or d["address"]
         if k not in hist: hist[k] = {"first_seen": today}; new_count += 1
         d["first_seen"] = hist[k]["first_seen"]; d["is_new"] = hist[k]["first_seen"] == today
-    json.dump(hist, open(hist_path,"w"))
+    atomic_write(hist_path, json.dumps(hist))
 
     private = [d for d in deals if d["owner_class"] in ("private", "institutional")]
     actionable = [d for d in private if d["action"] in ("offer", "negotiate")]
@@ -462,7 +463,7 @@ def main():
            "deals": dd}
     err="bounty/data/NYC_ERROR.txt"
     if os.path.exists(err): os.remove(err)
-    json.dump(out, open("bounty/data/nyc_deals.json","w"), indent=2)
+    atomic_write("bounty/data/nyc_deals.json", json.dumps(out, indent=2))
     c = out["counts"]
     print(f"qualified {len(deals)} | actionable {c['actionable']} (offer {c['offer']} / negotiate {c['negotiate']}) | program {c['program']} | pass {c['pass']} | rfp {c['city_owned']} | mailing {c['with_mailing']} | new {new_count} | emitted {len(dd)}")
 
@@ -470,5 +471,5 @@ if __name__ == "__main__":
     try: main()
     except Exception:
         os.makedirs("bounty/data", exist_ok=True)
-        open("bounty/data/NYC_ERROR.txt","w").write(traceback.format_exc())
+        atomic_write("bounty/data/NYC_ERROR.txt", traceback.format_exc())
         print("FATAL"); raise SystemExit(1)

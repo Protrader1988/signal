@@ -3,9 +3,13 @@ on:
   push:
     paths: ["bounty/snapshot/probe.py"]
   workflow_dispatch: {}
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a guarded step that fails is not hidden behind tee (Dec 15)
+
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python bounty/snapshot/probe.py
+      - run: python3 bounty/guard/guard.py run snapshot_probe -- python bounty/snapshot/probe.py

@@ -6,6 +6,7 @@
   reference footprints only. The layer says it is not an officially adopted map; the pack never assigns a district from it.
 Writes bounty/snapshot/yonkers/override_parcels.geojson, former_districts.geojson, parcels_meta.json.
 Reference data for the Yonkers pack only; nothing in the Bronx engine reads it."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, os, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 BASE = "https://giswww.westchestergov.com/arcgis/rest/services/MunicipalTaxParcels_Query/MapServer"
@@ -40,18 +41,18 @@ def main():
             for x in f: x["properties"]["pack_district"] = d; x["properties"]["pack_basis"] = f"Block {b} Lot {l}"
             feats += f; counts[f"{d} {b}-{l}"] = len(f)
     former = q(10, "MUN = 'YON' AND ZONING IN ('CBD','DWD','GCD')")
-    json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(OUT, "override_parcels.geojson"), "w"))
-    json.dump({"type": "FeatureCollection", "features": former}, open(os.path.join(OUT, "former_districts.geojson"), "w"))
+    atomic_write(os.path.join(OUT, "override_parcels.geojson"), json.dumps({"type": "FeatureCollection", "features": feats}))
+    atomic_write(os.path.join(OUT, "former_districts.geojson"), json.dumps({"type": "FeatureCollection", "features": former}))
     meta = {"source": f"{BASE}/483 (Yonkers Parcels) and {BASE}/10 (Generalized Zoning)", "publisher": "Westchester County GIS",
             "fetched_utc": datetime.now(timezone.utc).isoformat(), "parcel_counts": counts, "parcels": len(feats),
             "former_district_polygons": [(x["properties"].get("ZONING"), x["properties"].get("YEARUPDATED")) for x in former],
             "empty": [k for k, v in counts.items() if v == 0],
             "note": "Layer 10 is a county compilation, 'not an officially adopted map'; former_districts.geojson is reference only."}
-    json.dump(meta, open(os.path.join(OUT, "parcels_meta.json"), "w"), indent=1)
+    atomic_write(os.path.join(OUT, "parcels_meta.json"), json.dumps(meta, indent=1))
     print(f"yonkers parcels: {len(feats)} override parcels, {len(former)} former-district polygons, empty: {meta['empty']}")
 if __name__ == "__main__":
     try: main()
     except Exception as e:
         os.makedirs(OUT, exist_ok=True)
-        json.dump({"source": BASE, "failed_utc": datetime.now(timezone.utc).isoformat(), "error": str(e)[:300]}, open(os.path.join(OUT, "parcels_meta.json"), "w"), indent=1)
+        atomic_write(os.path.join(OUT, "parcels_meta.json"), json.dumps({"source": BASE, "failed_utc": datetime.now(timezone.utc).isoformat(), "error": str(e)[:300]}, indent=1))
         print("yonkers parcels: FAILED", e); sys.exit(0)

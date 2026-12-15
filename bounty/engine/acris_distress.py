@@ -29,6 +29,7 @@ ADDITIVE and NON-FATAL: if ACRIS is slow or unreachable, the scan proceeds with
 no flags rather than failing. Every flag is a real recorded document — nothing
 is inferred or simulated.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, os, urllib.request, urllib.parse
 from datetime import date
 
@@ -273,6 +274,6 @@ def annotate(deals, boro_map):
 def _write_debug():
     try:
         os.makedirs("bounty/data", exist_ok=True)
-        json.dump(DEBUG, open("bounty/data/ACRIS_DEBUG.json", "w"), indent=2, default=str)
+        atomic_write("bounty/data/ACRIS_DEBUG.json", json.dumps(DEBUG, indent=2, default=str))
     except Exception:
         pass

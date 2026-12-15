@@ -10,6 +10,10 @@ permissions:
 concurrency:
   group: repo-write
   cancel-in-progress: false
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a guarded step that fails is not hidden behind tee (Dec 15)
+
 jobs:
   pull:
     runs-on: ubuntu-latest
@@ -25,8 +29,9 @@ jobs:
           git config user.name "bounty-bot"
           git config user.email "bounty-bot@users.noreply.github.com"
           for t in $(echo "${{ inputs.town }}" | tr ',' ' '); do
-            timeout 1500 python bounty/snapshot/town_parcels.py "$t" || echo "$t timed out"
-            git add bounty/snapshot/"$t" 2>/dev/null || true
+            python3 bounty/guard/guard.py run town_parcels@$t -- timeout 1500 python bounty/snapshot/town_parcels.py "$t" || echo "$t timed out"
+            python3 bounty/guard/guard.py commit-ok || { echo "$t failed under the guard; not committed"; rm -rf /tmp/bounty_guard/FAILED_*; continue; }
+            git add bounty/snapshot/"$t" bounty/data/guard 2>/dev/null || true
             git diff --cached --quiet || { git commit -q -m "parcel snapshot: $t [skip ci]"; for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done; }
             sleep 20
           done

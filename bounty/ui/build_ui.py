@@ -1,11 +1,15 @@
 """BOUNTY Finder v1 (usability build, spec bounty/docs/usability_spec.md; decisions Dec 13: hosted private page, plain search + fixed
 question patterns, audience Nikko and Muse only). Reads only the platform's own outputs and writes bounty/ui/out/data.json for the page.
 No new data paths: every figure comes from a finder file, a brief index, the release record, the YIMBY leads or the acceptance file."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from names_addr import norm_addr, norm_name
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+FINAL_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+import guard as _guard, shutil as _sh   # Dec 15: the Finder folder is rebuilt in out.staging (seeded with the live files) and swapped in at the end;
+OUT = _guard.stage_dir(FINAL_OUT)          # stale shards are pruned inside the staging copy, never in the live folder
+if os.path.isdir(FINAL_OUT): _sh.copytree(FINAL_OUT, OUT, dirs_exist_ok=True)
 GH = "https://github.com/Protrader1988/signal/blob/main/bounty/"
 TOWNS = {"white-plains": "White Plains", "mount-vernon": "Mount Vernon", "new-rochelle": "New Rochelle", "yonkers": "Yonkers", "peekskill": "Peekskill", "port-chester": "Port Chester"}
 import glob as _g
@@ -147,10 +151,10 @@ os.makedirs(OUT, exist_ok=True)
 NSH = 48   # records sharded by name index, loaded on demand
 for f in os.listdir(OUT):
     if f.startswith("dev"): os.remove(os.path.join(OUT, f))
-json.dump({"names": NAMES, "src": SRC, "shards": NSH}, open(os.path.join(OUT, "dev_names.json"), "w"), separators=(",", ":"))
+atomic_write(os.path.join(OUT, "dev_names.json"), json.dumps({"names": NAMES, "src": SRC, "shards": NSH}, separators=(",", ":")))
 sh = [[] for _ in range(NSH)]
 for r in RECS: sh[r[0] % NSH].append(r)
-for i, x in enumerate(sh): json.dump(x, open(os.path.join(OUT, f"dev_r{i}.json"), "w"), separators=(",", ":"))
+for i, x in enumerate(sh): atomic_write(os.path.join(OUT, f"dev_r{i}.json"), json.dumps(x, separators=(",", ":")))
 big = max(os.path.getsize(os.path.join(OUT, f"dev_r{i}.json")) for i in range(NSH))
 print(f"developer index: {len(NAMES)} names, {len(RECS)} records; names file {os.path.getsize(os.path.join(OUT, 'dev_names.json')) / 1e6:.1f} MB; {NSH} record shards, largest {big / 1e6:.1f} MB")
 # Tracked, not briefed: every Bronx finder row (finder_candidates.csv, finder_lowdensity.csv) without a brief becomes a searchable stub with its real fields.
@@ -173,8 +177,7 @@ def _t(i, v):
     if v not in TIX[i]: TIX[i][v] = len(TAB[i]); TAB[i].append(v)
     return TIX[i][v]
 rows = [[x[1], x[2], _t(3, x[3]), x[4], x[5], x[6], _t(7, x[7]), _t(8, x[8]), _t(9, x[9]), _t(10, x[10])] for x in tracked]
-json.dump({"cols": ["address", "bbls", "district#", "lot_sf", "units_680", "owner", "kind#", "file#", "price_ref#", "flags#"], "tables": {"district": TAB[3], "kind": TAB[7], "file": TAB[8], "price_ref": TAB[9], "flags": TAB[10]}, "rows": rows},
-          open(os.path.join(OUT, "tracked.json"), "w"), separators=(",", ":"))
+atomic_write(os.path.join(OUT, "tracked.json"), json.dumps({"cols": ["address", "bbls", "district#", "lot_sf", "units_680", "owner", "kind#", "file#", "price_ref#", "flags#"], "tables": {"district": TAB[3], "kind": TAB[7], "file": TAB[8], "price_ref": TAB[9], "flags": TAB[10]}, "rows": rows}, separators=(",", ":")))
 data["tracked"] = {"n": len(tracked), "files": "finder_candidates.csv, finder_lowdensity.csv", "note": "Tracked, not briefed: the lot is on a Bronx finder file but has no brief, so it has no verdict and no market price. A brief prices it."}
 print(f"tracked.json: {len(tracked)} Bronx finder rows without a brief, {os.path.getsize(os.path.join(OUT, 'tracked.json')) / 1e6:.1f} MB")
 # Expansion towns (Dec 14 all-towns build) ship as one shard per town, loaded by the page on first need, in this fixed order
@@ -190,7 +193,7 @@ for t in XT:
         if v not in ix: ix[v] = len(tab); tab.append(v)
         return {"$": ix[v]}
     packed = [{k: T(v) for k, v in l.items()} for l in part]
-    fn = f"xt_{t}.json"; json.dump({"tab": tab, "lots": packed}, open(os.path.join(OUT, fn), "w"), separators=(",", ":")); data["xshards"].append(fn)
+    fn = f"xt_{t}.json"; atomic_write(os.path.join(OUT, fn), json.dumps({"tab": tab, "lots": packed}, separators=(",", ":"))); data["xshards"].append(fn)
 data["xanswers"] = []   # town-wide verified answers (district_constant): every parcel of the town answerable, not only 6+ briefs
 for f in os.listdir(OUT):
     if f.startswith("xa_"): os.remove(os.path.join(OUT, f))
@@ -202,9 +205,15 @@ for t in XT:
         a = (p.get("address") or "").strip()
         rows.append([p["printkey"], a or f"Parcel {p['printkey']} (no street address on record)", norm_addr(a), (p.get(RR["district_field"]) or "").strip()])
     fn = f"xa_{t}.json"
-    json.dump({"town": RR["town"], "answer": RR["district_constant"], "why": RR["excluded"][RR["district_constant"]], "basis": RR["district_basis"], "verified": RR["verified"],
-               "lines": RR.get("town_lines", []), "zone_label": f"Assessor zone ({RR['district_field']} field, reference only)", "rows": rows}, open(os.path.join(OUT, fn), "w"), separators=(",", ":"))
+    atomic_write(os.path.join(OUT, fn), json.dumps({"town": RR["town"], "answer": RR["district_constant"], "why": RR["excluded"][RR["district_constant"]], "basis": RR["district_basis"], "verified": RR["verified"],
+               "lines": RR.get("town_lines", []), "zone_label": f"Assessor zone ({RR['district_field']} field, reference only)", "rows": rows}, separators=(",", ":")))
     data["xanswers"].append(fn)
 data["lots"] = core
-json.dump(data, open(os.path.join(OUT, "data.json"), "w"), separators=(",", ":"))
+atomic_write(os.path.join(OUT, "data.json"), json.dumps(data, separators=(",", ":")))
 print(f"data.json: {len(lots)} lots, {len(devs)} developers/architects, {len(leads)} leads; {os.path.getsize(os.path.join(OUT, 'data.json')) / 1e6:.1f} MB; {acc[:60]}")
+_need = ["index.html", "data.json", "tracked.json", "dev_names.json"] + data["xshards"] + data["xanswers"]
+_miss = [f for f in _need if not os.path.isfile(os.path.join(OUT, f)) or os.path.getsize(os.path.join(OUT, f)) == 0]
+if _miss:
+    _sh.rmtree(OUT, ignore_errors=True)
+    raise SystemExit(f"build_ui: staging build is missing {_miss}; bounty/ui/out kept unchanged")
+_guard.commit_dir(FINAL_OUT, "build_ui", "files")

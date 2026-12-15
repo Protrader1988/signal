@@ -3,6 +3,7 @@ Inputs: bounty/snapshot/white-plains/parcels.csv (county Layer 465 x City Zoning
 bounty/rules/expansion/towns/white-plains_envelope.json (§5.3 dimensional schedules). As-of-right base only: footnote bonuses print as flags.
 Units = floor(lot / SF per DU) where a per-DU minimum governs; where only a combined R/N/C FAR governs, BSF = FAR x lot and units = floor(BSF / 795).
 BSF for per-DU districts = min(units x 795, coverage x lot x stories) where stories are set; parking prints as code spaces only (Nikko, Dec 10)."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, json, math, os
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 E = json.load(open(os.path.join(ROOT, "rules/expansion/towns/white-plains_envelope.json")))
@@ -30,7 +31,7 @@ for p in csv.DictReader(open(os.path.join(ROOT, "snapshot/white-plains/parcels.c
                  "class": p.get("class"), "vacant_or_parking": "Y" if vac else "N", "owner": p.get("owner"), "flags": "; ".join(x for x in [d.get("flag", ""), sfdu_note] if x)})
 rows.sort(key=lambda r: -r["units"])
 out = os.path.join(ROOT, "data", "wp_envelope.csv")
-with open(out, "w", newline="") as fh:
+with atomic_open(out, "w", newline="") as fh:
     w = csv.DictWriter(fh, list(rows[0].keys())); w.writeheader(); w.writerows(rows)
 from collections import Counter
 print(f"White Plains envelope: {len(rows)} parcels at 6+ units as-of-right; {sum(r['vacant_or_parking'] == 'Y' for r in rows)} vacant or parking (class 3xx / 438); by district {dict(Counter(r['district'] for r in rows))}")

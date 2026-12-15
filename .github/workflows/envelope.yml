@@ -42,6 +42,10 @@ concurrency:
 permissions:
   contents: write
 
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a guarded step that fails is not hidden behind tee (Dec 15)
+
 jobs:
   envelope:
     runs-on: ubuntu-latest
@@ -57,15 +61,15 @@ jobs:
       - name: Job 1 acceptance (snapshot, network off)
         run: node bounty/envelope/snapshot.test.mjs
       - name: Envelope write-back
-        run: node bounty/engine/envelope_batch.mjs 2>&1 | tee bounty/data/envelope_run.log
+        run: python3 bounty/guard/guard.py run envelope_batch -- node bounty/engine/envelope_batch.mjs 2>&1 | tee bounty/data/envelope_run.log
       - name: Listing intake (every Bronx listing through the engine)
-        run: node bounty/engine/listing_intake.mjs 2>&1 | tee bounty/data/intake_run.log
+        run: python3 bounty/guard/guard.py run listing_intake -- node bounty/engine/listing_intake.mjs 2>&1 | tee bounty/data/intake_run.log
       - name: Bronx-wide finder + acceptance (Job 6)
         id: finder
         continue-on-error: true
         shell: bash
         run: |
-          node bounty/engine/finder.mjs
+          python3 bounty/guard/guard.py run finder -- node bounty/engine/finder.mjs
           python bounty/envelope/finder_test.py | tee bounty/data/finder_test.log
       - name: Python dependencies for the town suites (shapely for the MX-1 width cross-check)
         run: pip install -q shapely playwright && python -m playwright install --with-deps chromium
@@ -78,7 +82,7 @@ jobs:
           cp bounty/data/acceptance_run.md /tmp/acceptance_run.md   # this run's file, kept whole for the commit step
           node bounty/envelope/job9_test.mjs | tee bounty/data/job9_test.log || true
           node bounty/envelope/job10_test.mjs | tee bounty/data/job10_test.log || true
-          node bounty/engine/diligence.mjs | tee bounty/data/diligence_run.log
+          python3 bounty/guard/guard.py run diligence -- node bounty/engine/diligence.mjs | tee bounty/data/diligence_run.log
       - name: Discard finder output that failed its test
         if: steps.finder.outcome == 'failure'
         run: git checkout -- bounty/data/finder_candidates.csv bounty/data/finder.md 2>/dev/null || true; echo "::error::finder test failed; previous candidates kept"
@@ -86,7 +90,8 @@ jobs:
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
-          git add bounty/inbox/zoning.csv bounty/inbox/listings.csv bounty/data/envelope_run.log bounty/data/intake_run.log bounty/data/finder_candidates.csv bounty/data/finder.md bounty/data/finder_test.log bounty/data/briefs bounty/data/briefs_test.log bounty/data/job10_test.log bounty/data/job9_test.log bounty/data/acceptance_run.md bounty/data/portfolio.md site/bounty-portfolio.html bounty/data/program_coverage.md bounty/data/input_register.md bounty/data/input_register.json bounty/data/watcher_test.md bounty/data/diligence bounty/data/diligence_run.log 2>/dev/null || true
+          python3 bounty/guard/guard.py commit-ok || exit 1   # Dec 15: a failed commit-blocking guarded step refuses the commit
+          git add bounty/inbox/zoning.csv bounty/inbox/listings.csv bounty/data/envelope_run.log bounty/data/intake_run.log bounty/data/finder_candidates.csv bounty/data/finder.md bounty/data/finder_test.log bounty/data/briefs bounty/data/briefs_test.log bounty/data/job10_test.log bounty/data/job9_test.log bounty/data/acceptance_run.md bounty/data/portfolio.md site/bounty-portfolio.html bounty/data/program_coverage.md bounty/data/input_register.md bounty/data/input_register.json bounty/data/watcher_test.md bounty/data/diligence bounty/data/diligence_run.log bounty/data/guard 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           # fail closed (Dec 15): never push a deleted brief set or a run that crashed
           nb=$(git ls-files bounty/data/briefs | grep -c '\.md$' || true); hb=$(git ls-tree --name-only HEAD bounty/data/briefs/ | grep -c '\.md$' || true)

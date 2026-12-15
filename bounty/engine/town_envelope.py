@@ -2,6 +2,7 @@
 Muse-verified pack ledger (bounty/rules/expansion/towns/<town>_pack.json, read_and_cited), section-cited per district. Unit divisor 795 SF
 (same convention as White Plains / Mount Vernon). Bonuses, special permits, overlays and floating zones are flagged, never priced.
 Writes bounty/data/<town>_envelope.csv (6+ unit test applied at pricing)."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, math, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DIV = 795
@@ -94,7 +95,7 @@ def build(town):
                 rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis="Village zoning layer 2025-03", county_overlay="", lot_sf=int(lot), units=math.floor(bsf / DIV), bsf=int(bsf),
                                  envelope_basis="Table 345.405.A-11 (SD-PMU, site-specific former United Hospital site): FAR 0.81 (as-of-right); min nonresidential FAR 8% (L.L. 21-2026) not deducted; 8 stories; coverage 90%", flags="; ".join(fl + ["+0.8 FAR for a $3,000,000 Community Planning and Rehabilitation Fund contribution (cap 1.60) not priced", "Board of Trustees site plan approval"]), owner=p.get("owner"), **{"class": p.get("class")}))
     F = ["printkey", "sbl", "address", "district", "district_basis", "county_overlay", "lot_sf", "units", "bsf", "envelope_basis", "flags", "owner", "class"]
-    with open(P(f"data/{town}_envelope.csv"), "w", newline="") as fh:
+    with atomic_open(P(f"data/{town}_envelope.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, F); w.writeheader(); w.writerows(rows)
     from collections import Counter
     six = [r for r in rows if r["units"] != "" and r["units"] >= 6]

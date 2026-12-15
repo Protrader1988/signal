@@ -3,6 +3,7 @@ Fetches each ZoLa layer from its published source with alternates, joins per Bro
 zola_layers.csv.gz (per-lot intersecting layers, ZoLa display names, plus detail) and the context tables
 zap_projects.csv.gz, zap_bbls.csv.gz, dobnow_nb_dm.csv.gz, edes_detail.csv.gz. Any source that cannot be
 reached after its alternates is carried as a named GAP in the manifest entry, never silently dropped."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, re, time, sys
 T0 = time.time()
 def log(msg):
@@ -305,7 +306,7 @@ def run(B, m):
                         "citation": cite(p) if p else "ZR Appendix F (no intersecting area)", "status": "DETERMINED" if layer_in else "UNRESOLVED"})
     import csv as _csv, os as _os
     rp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "appendix_f_register.csv")
-    with open(rp, "w", newline="") as fh:
+    with atomic_open(rp, "w", newline="") as fh:
         w0 = _csv.DictWriter(fh, ["bbl", "address", "program", "dcp_layer", "mapluto", "max_share", "determination", "citation", "status"]); w0.writeheader(); w0.writerows(reg)
     used["appendix_f_register"] = f"bounty/snapshot/appendix_f_register.csv ({len(reg)} rows: {sum(1 for x in reg if x['status'] == 'UNRESOLVED')} UNRESOLVED)"
     log(used["appendix_f_register"])

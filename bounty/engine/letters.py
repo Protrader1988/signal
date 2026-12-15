@@ -12,6 +12,7 @@ Upside score (0-100) favours: more buildable units, vacant/parking/industrial la
 rezoned industrial, redevelopment areas, 8-30g towns; it penalises owners that look institutional.
 Outputs bounty/data/letters.json and bounty/data/letters.csv (mail-merge ready).
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, json, os, re, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
@@ -137,10 +138,10 @@ def main():
         if m:
             r["mailing"], r["deed_owner"], r["deed_date"] = m["mailing"], m["owner"], m["deed_date"]
     out.sort(key=lambda r: -r["score"])
-    json.dump({"generated_utc": datetime.now(timezone.utc).isoformat(), "total": len(out),
+    atomic_write(os.path.join(DATA, "letters.json"), json.dumps({"generated_utc": datetime.now(timezone.utc).isoformat(), "total": len(out),
                "by_region": {reg: sum(1 for r in out if r["region"] == reg) for reg in sorted({r["region"] for r in out})},
-               "method": __doc__.strip(), "rows": out}, open(os.path.join(DATA, "letters.json"), "w"), indent=1)
-    with open(os.path.join(DATA, "letters.csv"), "w", newline="") as fh:
+               "method": __doc__.strip(), "rows": out}, indent=1))
+    with atomic_open(os.path.join(DATA, "letters.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["score", "region", "town", "address", "parcel", "zone", "current_use", "upside", "tags", "owner", "mailing_address"])
         for r in out:

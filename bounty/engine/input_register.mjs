@@ -5,6 +5,7 @@
 // older than national_max_age_days; an input-table row with an empty source or date; a lihtc_equity price not equal to the low
 // end of its NYC observations.
 import fs from "node:fs";
+import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 const R = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), "utf8"));
 const C = R("./input_classes.json"), FILES = { subsidy_params: R("./subsidy_params.json"), cost_params: R("./cost_params.json"), brief_config: R("./brief_config.json") };
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -66,8 +67,8 @@ const md = [`# BOUNTY input register (Job 16)`, ``,
   `## Legacy screens (not briefs)`, ``, ...C.legacy_screens.files.map((f) => `- ${f}`), ``, C.legacy_screens.status, ``,
   `## Param values`, ``, `| Input | Value | Class | Source | Source date |`, `|---|---|---|---|---|`,
   ...rows.map((r) => `| ${r.path} | ${r.value} | ${r.class ?? "**NONE**"} | ${esc((r.source || "").slice(0, 220))} | ${r.date ?? "**NONE**"} |`), ``];
-fs.writeFileSync(new URL("../data/input_register.md", import.meta.url), md.join("\n"));
-fs.writeFileSync(new URL("../data/input_register.json", import.meta.url), JSON.stringify({ generated_utc: new Date().toISOString(), rows, literals: C.literals, tables, fails }, null, 1));
+writeAtomic(new URL("../data/input_register.md", import.meta.url), md.join("\n"));
+writeAtomic(new URL("../data/input_register.json", import.meta.url), JSON.stringify({ generated_utc: new Date().toISOString(), rows, literals: C.literals, tables, fails }, null, 1));
 console.log(`${fails.length ? "FAIL" : "PASS"}  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — ${rows.length + C.literals.length} inputs, ${fails.length} violations`);
 for (const f of fails.slice(0, 25)) console.log(`FAIL  R16. ${f}`);
 console.log(`REGISTER: ${C.classes.map((c) => `${by(c)} ${c}`).join(" · ")}`);

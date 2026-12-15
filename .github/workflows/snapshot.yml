@@ -24,6 +24,10 @@ concurrency:
 permissions:
   contents: write
 
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a guarded step that fails is not hidden behind tee (Dec 15)
+
 jobs:
   snapshot:
     runs-on: ubuntu-latest
@@ -37,16 +41,17 @@ jobs:
       - name: Build snapshots
         id: build
         continue-on-error: true
-        run: python bounty/snapshot/build.py ${{ github.event.inputs.datasets }} 2>&1 | tee bounty/snapshot/build_run.log; exit ${PIPESTATUS[0]}
+        run: python3 bounty/guard/guard.py run snapshot_build -- python bounty/snapshot/build.py ${{ github.event.inputs.datasets }} 2>&1 | tee bounty/snapshot/build_run.log; exit ${PIPESTATUS[0]}
       - name: Yonkers zoning layer (City of Yonkers GIS, pack source)
-        run: python bounty/snapshot/yonkers_zoning.py
+        run: python3 bounty/guard/guard.py run yonkers_zoning -- python bounty/snapshot/yonkers_zoning.py
       - name: Map tiles (site/bx) from the snapshot
-        run: python bounty/snapshot/tiles.py
+        run: python3 bounty/guard/guard.py run tiles -- python bounty/snapshot/tiles.py
       - name: Commit and verify against the live files
         run: |
           git config user.name "bounty-actions"
           git config user.email "actions@github.com"
-          git add bounty/snapshot site/bx
+          python3 bounty/guard/guard.py commit-ok || exit 1   # Dec 15: a failed commit-blocking guarded step refuses the commit
+          git add bounty/snapshot site/bx bounty/data/guard
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -q -m "bounty: Bronx snapshot $(date -u +%F) [skip ci]"
             ok=0; for i in 1 2 3; do if git pull -q --rebase -X theirs origin main && git push -q; then ok=1; break; fi; git rebase --abort 2>/dev/null; sleep 5; done

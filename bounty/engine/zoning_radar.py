@@ -27,6 +27,7 @@ Three layers, each labeled by how real it is:
 
 Output: bounty/data/zoning_radar.json
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, os, re, time, urllib.request, urllib.parse, traceback, html
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, date, timedelta
@@ -318,12 +319,12 @@ def main():
                      "nyc_in_review_or_approved": sum(1 for i in out["nyc"] if i["stage_rank"] >= 3),
                      "nyc_lots_covered": sum(i["lots"] for i in out["nyc"]),
                      "news_items": len(out["news"])}
-    json.dump(out, open("bounty/data/zoning_radar.json", "w"), indent=1)
+    atomic_write("bounty/data/zoning_radar.json", json.dumps(out, indent=1))
     print("zoning radar:", out["counts"])
 
 if __name__ == "__main__":
     try: main()
     except Exception:
         os.makedirs("bounty/data", exist_ok=True)
-        open("bounty/data/ZONING_ERROR.txt", "w").write(traceback.format_exc())
+        atomic_write("bounty/data/ZONING_ERROR.txt", traceback.format_exc())
         print("FATAL"); raise SystemExit(1)

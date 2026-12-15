@@ -4,6 +4,7 @@ Each parcel gets its district from the City zoning layer (bounty/snapshot/yonker
 representative point) and then the pack's block/lot overrides (bounty/rules/yonkers_draft.json layer_reconciliation.overrides).
 Writes bounty/snapshot/yonkers/parcels.csv, address_index.json, parcels_city_meta.json.
 Reference data for the Yonkers pack only; nothing in the Bronx engine reads it."""
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, json, os, re, sys, time, urllib.parse, urllib.request
 from collections import Counter
 from datetime import datetime, timezone
@@ -60,17 +61,17 @@ def main():
         rows.append({"printkey": pk, "sbl": p.get("SBL"), "address": p.get("PROPADDRESS"), "zip": p.get("PROPZIP"), "class": p.get("PROPERTYCLASS"), "owner": p.get("OWNERNAME"),
                      "lot_sf": round(p.get("SHAPE.AREA") or 0), "lon": round(pt.x, 6) if pt else "", "lat": round(pt.y, 6) if pt else "", "district": z, "district_source": src})
         if a: idx.setdefault(a, []).append(pk)
-    with open(os.path.join(OUT, "parcels.csv"), "w", newline="") as fh:
+    with atomic_open(os.path.join(OUT, "parcels.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-    json.dump(idx, open(os.path.join(OUT, "address_index.json"), "w"))
+    atomic_write(os.path.join(OUT, "address_index.json"), json.dumps(idx))
     meta = {"source": L483 + " (Yonkers Parcels, MUN = 'YON')", "publisher": "Westchester County GIS", "fetched_utc": datetime.now(timezone.utc).isoformat(),
             "object_ids": len(ids), "parcels": len(rows), "addresses_indexed": len(idx), "district_counts": dict(cnt.most_common()),
             "note": "District = City Yonkers_Zoning_Map at a representative point, then the pack's block/lot overrides. 'NONE' = no City polygon at the point (rights-of-way, slivers, edges): such parcels never reach a brief without a person check."}
-    json.dump(meta, open(os.path.join(OUT, "parcels_city_meta.json"), "w"), indent=1)
+    atomic_write(os.path.join(OUT, "parcels_city_meta.json"), json.dumps(meta, indent=1))
     print(f"yonkers citywide: {len(rows)} of {len(ids)} parcels, {len(idx)} addresses, NONE {cnt.get('NONE', 0)}")
 if __name__ == "__main__":
     try: main()
     except Exception as e:
         os.makedirs(OUT, exist_ok=True)
-        json.dump({"source": L483, "failed_utc": datetime.now(timezone.utc).isoformat(), "error": str(e)[:300]}, open(os.path.join(OUT, "parcels_city_meta.json"), "w"), indent=1)
+        atomic_write(os.path.join(OUT, "parcels_city_meta.json"), json.dumps({"source": L483, "failed_utc": datetime.now(timezone.utc).isoformat(), "error": str(e)[:300]}, indent=1))
         print("yonkers citywide: FAILED", e); sys.exit(0)

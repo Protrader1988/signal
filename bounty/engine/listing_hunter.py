@@ -16,6 +16,7 @@ Paid search engines (only if HUNTER_SEARCH=1, first that works is used):
 
 Budget: one prompt per area per day (10 areas) and up to 15 results each.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import csv, io, json, os, re, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 
@@ -232,10 +233,10 @@ def main():
         status["areas"][area] = f"{len(hits)} found, {new} new"
         print(area, status["areas"][area])
         time.sleep(3)
-    json.dump(sites, open(SITES, "w"), indent=1)
-    json.dump(seen, open(SEEN, "w"), indent=1)
+    atomic_write(SITES, json.dumps(sites, indent=1))
+    atomic_write(SEEN, json.dumps(seen, indent=1))
     status["added"] = added
-    json.dump(status, open(os.path.join(DATA, "hunter_status.json"), "w"), indent=1)
+    atomic_write(os.path.join(DATA, "hunter_status.json"), json.dumps(status, indent=1))
     print("hunter added", added)
 
 

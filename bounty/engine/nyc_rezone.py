@@ -19,6 +19,7 @@ range: 900 gross sf per apartment (low) to the 680 sf dwelling unit factor
 (high). Check DOB NOW for an active new-building permit before outreach:
 PLUTO lags construction.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, math, os, re, time, traceback, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
@@ -109,7 +110,7 @@ def main():
         c["transit"] += "TRANSIT" in r["tags"]
     res = {"generated_utc": datetime.now(timezone.utc).isoformat(), "method": __doc__.strip(),
            "counts": counts, "total": len(out), "rows": out[:MAX_ROWS]}
-    json.dump(res, open(OUT, "w"), indent=1)
+    atomic_write(OUT, json.dumps(res, indent=1))
     print("nyc rezone:", len(out), counts)
 
 
