@@ -1,0 +1,2929 @@
+{
+ "code": "dd3935ae",
+ "files": {
+  "bounty/inbox/README-underwriting.md": {
+   "bytes": 3565,
+   "n": 3565,
+   "unit": "bytes"
+  },
+  "bounty/inbox/README.md": {
+   "bytes": 1671,
+   "n": 1671,
+   "unit": "bytes"
+  },
+  "bounty/inbox/_schema.json": {
+   "bytes": 2668,
+   "n": 11,
+   "unit": "keys"
+  },
+  "bounty/inbox/address_aliases.csv": {
+   "bytes": 399,
+   "n": 1,
+   "unit": "rows"
+  },
+  "bounty/inbox/ardsley-fetch-pack-2026-12-10/ARDSLEY_FETCH_MEMO.md": {
+   "bytes": 29856,
+   "n": 29856,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ardsley-fetch-pack-2026-12-10/ardsley-supplement-2026-12-12.md": {
+   "bytes": 3447,
+   "n": 3447,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ardsley-fetch-pack-2026-12-10/ardsley-verification-2026-12-12.md": {
+   "bytes": 26009,
+   "n": 26009,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ardsley-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 11988,
+   "n": 11988,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ardsley-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 25938,
+   "n": 25938,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bedford-fetch-pack-2026-12-10/BEDFORD_FETCH_MEMO.md": {
+   "bytes": 27933,
+   "n": 27933,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bedford-fetch-pack-2026-12-10/bedford-verification-2026-12-12.md": {
+   "bytes": 24740,
+   "n": 24740,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bedford-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 8119,
+   "n": 8119,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bedford-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 15802,
+   "n": 15802,
+   "unit": "bytes"
+  },
+  "bounty/inbox/board_export.csv": {
+   "bytes": 114861,
+   "n": 167,
+   "unit": "rows"
+  },
+  "bounty/inbox/briarcliff-manor-fetch-pack-2026-12-10/BRIARCLIFF_FETCH_MEMO.md": {
+   "bytes": 19183,
+   "n": 19183,
+   "unit": "bytes"
+  },
+  "bounty/inbox/briarcliff-manor-fetch-pack-2026-12-10/briarcliff-manor-supplement-2026-12-12.md": {
+   "bytes": 3720,
+   "n": 3720,
+   "unit": "bytes"
+  },
+  "bounty/inbox/briarcliff-manor-fetch-pack-2026-12-10/briarcliff-manor-verification-2026-12-12.md": {
+   "bytes": 16222,
+   "n": 16222,
+   "unit": "bytes"
+  },
+  "bounty/inbox/briarcliff-manor-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 6317,
+   "n": 6317,
+   "unit": "bytes"
+  },
+  "bounty/inbox/briarcliff-manor-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 11302,
+   "n": 11302,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bridgeport-fetch-pack-2026-12-11/BRIDGEPORT_FETCH_MEMO.md": {
+   "bytes": 19025,
+   "n": 19025,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bridgeport-fetch-pack-2026-12-11/bridgeport-verification-2026-12-12.md": {
+   "bytes": 15084,
+   "n": 15084,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bridgeport-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 9914,
+   "n": 9914,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bridgeport-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 12982,
+   "n": 12982,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bronxville-fetch-pack-2026-12-10/BRONXVILLE_FETCH_MEMO.md": {
+   "bytes": 17664,
+   "n": 17664,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bronxville-fetch-pack-2026-12-10/bronxville-verification-2026-12-12.md": {
+   "bytes": 17931,
+   "n": 17931,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bronxville-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 7976,
+   "n": 7976,
+   "unit": "bytes"
+  },
+  "bounty/inbox/bronxville-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 16858,
+   "n": 16858,
+   "unit": "bytes"
+  },
+  "bounty/inbox/church_cleared.csv": {
+   "bytes": 91,
+   "n": 0,
+   "unit": "rows"
+  },
+  "bounty/inbox/clearances-2026-12-11-yonkers-briefs-and-person-check-rule.md": {
+   "bytes": 1521,
+   "n": 1521,
+   "unit": "bytes"
+  },
+  "bounty/inbox/clifton-fetch-pack-2026-12-11/CLIFTON_FETCH_MEMO.md": {
+   "bytes": 23757,
+   "n": 23757,
+   "unit": "bytes"
+  },
+  "bounty/inbox/clifton-fetch-pack-2026-12-11/clifton-aho-closure-2026-12-11.md": {
+   "bytes": 18083,
+   "n": 18083,
+   "unit": "bytes"
+  },
+  "bounty/inbox/clifton-fetch-pack-2026-12-11/clifton-closure-reads-2026-12-11.md": {
+   "bytes": 5094,
+   "n": 5094,
+   "unit": "bytes"
+  },
+  "bounty/inbox/clifton-fetch-pack-2026-12-11/clifton-verification-2026-12-12.md": {
+   "bytes": 25476,
+   "n": 25476,
+   "unit": "bytes"
+  },
+  "bounty/inbox/clifton-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 15484,
+   "n": 15484,
+   "unit": "bytes"
+  },
+  "bounty/inbox/clifton-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 24938,
+   "n": 24938,
+   "unit": "bytes"
+  },
+  "bounty/inbox/comps.csv": {
+   "bytes": 5281,
+   "n": 30,
+   "unit": "rows"
+  },
+  "bounty/inbox/cortlandt-fetch-pack-2026-12-10/CORTLANDT_FETCH_MEMO.md": {
+   "bytes": 20683,
+   "n": 20683,
+   "unit": "bytes"
+  },
+  "bounty/inbox/cortlandt-fetch-pack-2026-12-10/cortlandt-awe-reconciliation-2026-12-12.md": {
+   "bytes": 3074,
+   "n": 3074,
+   "unit": "bytes"
+  },
+  "bounty/inbox/cortlandt-fetch-pack-2026-12-10/cortlandt-verification-2026-12-12.md": {
+   "bytes": 31910,
+   "n": 31910,
+   "unit": "bytes"
+  },
+  "bounty/inbox/cortlandt-fetch-pack-2026-12-10/cortlandt-verification-supplement-2026-12-12.md": {
+   "bytes": 4004,
+   "n": 4004,
+   "unit": "bytes"
+  },
+  "bounty/inbox/cortlandt-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 20619,
+   "n": 20619,
+   "unit": "bytes"
+  },
+  "bounty/inbox/cortlandt-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 21041,
+   "n": 21041,
+   "unit": "bytes"
+  },
+  "bounty/inbox/croton-on-hudson-fetch-pack-2026-12-10/CROTON_FETCH_MEMO.md": {
+   "bytes": 21527,
+   "n": 21527,
+   "unit": "bytes"
+  },
+  "bounty/inbox/croton-on-hudson-fetch-pack-2026-12-10/croton-on-hudson-verification-2026-12-12.md": {
+   "bytes": 25673,
+   "n": 25673,
+   "unit": "bytes"
+  },
+  "bounty/inbox/croton-on-hudson-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 8685,
+   "n": 8685,
+   "unit": "bytes"
+  },
+  "bounty/inbox/croton-on-hudson-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 13427,
+   "n": 13427,
+   "unit": "bytes"
+  },
+  "bounty/inbox/danbury-fetch-pack-2026-12-11/DANBURY_FETCH_MEMO.md": {
+   "bytes": 22235,
+   "n": 22235,
+   "unit": "bytes"
+  },
+  "bounty/inbox/danbury-fetch-pack-2026-12-11/danbury-verification-2026-12-12.md": {
+   "bytes": 35643,
+   "n": 35643,
+   "unit": "bytes"
+  },
+  "bounty/inbox/danbury-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 13239,
+   "n": 13239,
+   "unit": "bytes"
+  },
+  "bounty/inbox/danbury-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 15134,
+   "n": 15134,
+   "unit": "bytes"
+  },
+  "bounty/inbox/darien-fetch-pack-2026-12-11/DARIEN_FETCH_MEMO.md": {
+   "bytes": 33053,
+   "n": 33053,
+   "unit": "bytes"
+  },
+  "bounty/inbox/darien-fetch-pack-2026-12-11/darien-closure-reads-2026-12-11.md": {
+   "bytes": 41187,
+   "n": 41187,
+   "unit": "bytes"
+  },
+  "bounty/inbox/darien-fetch-pack-2026-12-11/darien-verification-2026-12-12.md": {
+   "bytes": 22927,
+   "n": 22927,
+   "unit": "bytes"
+  },
+  "bounty/inbox/darien-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 14692,
+   "n": 14692,
+   "unit": "bytes"
+  },
+  "bounty/inbox/darien-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 21373,
+   "n": 21373,
+   "unit": "bytes"
+  },
+  "bounty/inbox/deal_inputs.csv": {
+   "bytes": 1173,
+   "n": 5,
+   "unit": "rows"
+  },
+  "bounty/inbox/dobbs-ferry-fetch-pack-2026-12-10/DOBBS_FERRY_FETCH_MEMO.md": {
+   "bytes": 25860,
+   "n": 25860,
+   "unit": "bytes"
+  },
+  "bounty/inbox/dobbs-ferry-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 8640,
+   "n": 8640,
+   "unit": "bytes"
+  },
+  "bounty/inbox/dobbs-ferry-fetch-pack-2026-12-10/dobbs-ferry-verification-2026-12-12.md": {
+   "bytes": 21730,
+   "n": 21730,
+   "unit": "bytes"
+  },
+  "bounty/inbox/dobbs-ferry-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 14490,
+   "n": 14490,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/EASTCHESTER_FETCH_MEMO.md": {
+   "bytes": 10113,
+   "n": 10113,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 8682,
+   "n": 8682,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/eastchester-verification-2026-12-12.md": {
+   "bytes": 12004,
+   "n": 12004,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/local-law-1-2026-site-plan.pdf": {
+   "bytes": 595492,
+   "n": 595492,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/mf-layout.txt": {
+   "bytes": 6349,
+   "n": 6349,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/mf-reg.txt": {
+   "bytes": 5036,
+   "n": 5036,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/nonres-layout.txt": {
+   "bytes": 9978,
+   "n": 9978,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/nonres-reg.txt": {
+   "bytes": 3287,
+   "n": 3287,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/res-layout.txt": {
+   "bytes": 9370,
+   "n": 9370,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/res-reg.txt": {
+   "bytes": 5158,
+   "n": 5158,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/schedule-multifamily-regulations-2013.pdf": {
+   "bytes": 11224,
+   "n": 11224,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/schedule-multifamily-uses-2013.pdf": {
+   "bytes": 104127,
+   "n": 104127,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/schedule-nonresidential-regulations-2013.pdf": {
+   "bytes": 8940,
+   "n": 8940,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/schedule-nonresidential-uses-2021.pdf": {
+   "bytes": 133505,
+   "n": 133505,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/schedule-reads-2026-12-11.md": {
+   "bytes": 7601,
+   "n": 7601,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/schedule-residential-regulations-2013.pdf": {
+   "bytes": 55807,
+   "n": 55807,
+   "unit": "bytes"
+  },
+  "bounty/inbox/eastchester-fetch-pack-2026-12-10/schedule-residential-uses-2013.pdf": {
+   "bytes": 31260,
+   "n": 31260,
+   "unit": "bytes"
+  },
+  "bounty/inbox/edgewater-fetch-pack-2026-12-11/EDGEWATER_FETCH_MEMO.md": {
+   "bytes": 29556,
+   "n": 29556,
+   "unit": "bytes"
+  },
+  "bounty/inbox/edgewater-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 10036,
+   "n": 10036,
+   "unit": "bytes"
+  },
+  "bounty/inbox/edgewater-fetch-pack-2026-12-11/ecode360-browser-reads-2026-12-11.md": {
+   "bytes": 3605,
+   "n": 3605,
+   "unit": "bytes"
+  },
+  "bounty/inbox/edgewater-fetch-pack-2026-12-11/edgewater-o4-closure-2026-12-11.md": {
+   "bytes": 18789,
+   "n": 18789,
+   "unit": "bytes"
+  },
+  "bounty/inbox/edgewater-fetch-pack-2026-12-11/edgewater-o4-ordinance-2026-003-read-2026-12-11.md": {
+   "bytes": 6414,
+   "n": 6414,
+   "unit": "bytes"
+  },
+  "bounty/inbox/edgewater-fetch-pack-2026-12-11/edgewater-supplement-2026-12-12.md": {
+   "bytes": 4605,
+   "n": 4605,
+   "unit": "bytes"
+  },
+  "bounty/inbox/edgewater-fetch-pack-2026-12-11/edgewater-verification-2026-12-12.md": {
+   "bytes": 25630,
+   "n": 25630,
+   "unit": "bytes"
+  },
+  "bounty/inbox/edgewater-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 20649,
+   "n": 20649,
+   "unit": "bytes"
+  },
+  "bounty/inbox/elmsford-fetch-pack-2026-12-10/ELMSFORD_FETCH_MEMO.md": {
+   "bytes": 23982,
+   "n": 23982,
+   "unit": "bytes"
+  },
+  "bounty/inbox/elmsford-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 6203,
+   "n": 6203,
+   "unit": "bytes"
+  },
+  "bounty/inbox/elmsford-fetch-pack-2026-12-10/elmsford-verification-2026-12-12.md": {
+   "bytes": 17620,
+   "n": 17620,
+   "unit": "bytes"
+  },
+  "bounty/inbox/elmsford-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 20267,
+   "n": 20267,
+   "unit": "bytes"
+  },
+  "bounty/inbox/engine-fixes-2026-12-11/filings-miss-diagnosis-2026-12-11.md": {
+   "bytes": 19265,
+   "n": 19265,
+   "unit": "bytes"
+  },
+  "bounty/inbox/engine-fixes-2026-12-11/zd1-basis-check-2026-12-11.md": {
+   "bytes": 30022,
+   "n": 30022,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fairfield-fetch-pack-2026-12-11/FAIRFIELD_FETCH_MEMO.md": {
+   "bytes": 30949,
+   "n": 30949,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fairfield-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 10812,
+   "n": 10812,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fairfield-fetch-pack-2026-12-11/fairfield-closure-reads-2026-12-11.md": {
+   "bytes": 29290,
+   "n": 29290,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fairfield-fetch-pack-2026-12-11/fairfield-s25-browser-read-2026-12-11.md": {
+   "bytes": 4627,
+   "n": 4627,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fairfield-fetch-pack-2026-12-11/fairfield-verification-2026-12-12.md": {
+   "bytes": 29380,
+   "n": 29380,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fairfield-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 24828,
+   "n": 24828,
+   "unit": "bytes"
+  },
+  "bounty/inbox/financing_framework_2026.md": {
+   "bytes": 11596,
+   "n": 11596,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fort-lee-fetch-pack-2026-12-11/FORT_LEE_FETCH_MEMO.md": {
+   "bytes": 28225,
+   "n": 28225,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fort-lee-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 22078,
+   "n": 22078,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fort-lee-fetch-pack-2026-12-11/fort-lee-closure-reads-2026-12-11.md": {
+   "bytes": 7966,
+   "n": 7966,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fort-lee-fetch-pack-2026-12-11/fort-lee-supplement-2026-12-12.md": {
+   "bytes": 4867,
+   "n": 4867,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fort-lee-fetch-pack-2026-12-11/fort-lee-verification-2026-12-12.md": {
+   "bytes": 29093,
+   "n": 29093,
+   "unit": "bytes"
+  },
+  "bounty/inbox/fort-lee-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 43188,
+   "n": 43188,
+   "unit": "bytes"
+  },
+  "bounty/inbox/four-pct-equity-hunt-2026-12-09/four-pct-equity-hunt-2026-12-09.md": {
+   "bytes": 12110,
+   "n": 12110,
+   "unit": "bytes"
+  },
+  "bounty/inbox/funding-memos-2026-12-08/bronx-nyc-funding-gap-audit-2026-12-08.md": {
+   "bytes": 26080,
+   "n": 26080,
+   "unit": "bytes"
+  },
+  "bounty/inbox/funding-memos-2026-12-08/fairfield-funding-sources-memo.md": {
+   "bytes": 75088,
+   "n": 75088,
+   "unit": "bytes"
+  },
+  "bounty/inbox/funding-memos-2026-12-08/hif-term-sheet-2026-06-08.pdf": {
+   "bytes": 348681,
+   "n": 348681,
+   "unit": "bytes"
+  },
+  "bounty/inbox/funding-memos-2026-12-08/nhla-term-sheet-2026-06-08.pdf": {
+   "bytes": 293972,
+   "n": 293972,
+   "unit": "bytes"
+  },
+  "bounty/inbox/funding-memos-2026-12-08/north-jersey-funding-sources-memo.md": {
+   "bytes": 209700,
+   "n": 209700,
+   "unit": "bytes"
+  },
+  "bounty/inbox/funding-memos-2026-12-08/westchester-funding-sources-memo.md": {
+   "bytes": 5878,
+   "n": 5878,
+   "unit": "bytes"
+  },
+  "bounty/inbox/greenburgh-fetch-pack-2026-12-10/GREENBURGH_FETCH_MEMO.md": {
+   "bytes": 23405,
+   "n": 23405,
+   "unit": "bytes"
+  },
+  "bounty/inbox/greenburgh-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 16560,
+   "n": 16560,
+   "unit": "bytes"
+  },
+  "bounty/inbox/greenburgh-fetch-pack-2026-12-10/greenburgh-verification-2026-12-12.md": {
+   "bytes": 19435,
+   "n": 19435,
+   "unit": "bytes"
+  },
+  "bounty/inbox/greenwich-fetch-pack-2026-12-11/GREENWICH_FETCH_MEMO.md": {
+   "bytes": 31622,
+   "n": 31622,
+   "unit": "bytes"
+  },
+  "bounty/inbox/greenwich-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 16954,
+   "n": 16954,
+   "unit": "bytes"
+  },
+  "bounty/inbox/greenwich-fetch-pack-2026-12-11/greenwich-verification-2026-12-12.md": {
+   "bytes": 25313,
+   "n": 25313,
+   "unit": "bytes"
+  },
+  "bounty/inbox/greenwich-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 16654,
+   "n": 16654,
+   "unit": "bytes"
+  },
+  "bounty/inbox/harrison-fetch-pack-2026-12-10/HARRISON_FETCH_MEMO.md": {
+   "bytes": 29719,
+   "n": 29719,
+   "unit": "bytes"
+  },
+  "bounty/inbox/harrison-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 6901,
+   "n": 6901,
+   "unit": "bytes"
+  },
+  "bounty/inbox/harrison-fetch-pack-2026-12-10/ecode360-browser-reads-2026-12-10.txt": {
+   "bytes": 23212,
+   "n": 23212,
+   "unit": "bytes"
+  },
+  "bounty/inbox/harrison-fetch-pack-2026-12-10/ecode360-browser-reads-2026-12-11.txt": {
+   "bytes": 7267,
+   "n": 7267,
+   "unit": "bytes"
+  },
+  "bounty/inbox/harrison-fetch-pack-2026-12-10/harrison-verification-2026-12-12.md": {
+   "bytes": 22958,
+   "n": 22958,
+   "unit": "bytes"
+  },
+  "bounty/inbox/harrison-fetch-pack-2026-12-10/harrison-verification-supplement-2026-12-12.md": {
+   "bytes": 3737,
+   "n": 3737,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hastings-on-hudson-fetch-pack-2026-12-10/HASTINGS_FETCH_MEMO.md": {
+   "bytes": 30251,
+   "n": 30251,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hastings-on-hudson-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 12347,
+   "n": 12347,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hastings-on-hudson-fetch-pack-2026-12-10/hastings-on-hudson-verification-2026-12-12.md": {
+   "bytes": 23641,
+   "n": 23641,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hastings-on-hudson-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 21837,
+   "n": 21837,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hoboken-fetch-pack-2026-12-11/HOBOKEN_FETCH_MEMO.md": {
+   "bytes": 19105,
+   "n": 19105,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hoboken-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 10855,
+   "n": 10855,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-closure-reads-2026-12-11.md": {
+   "bytes": 5989,
+   "n": 5989,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-supplement-2-2026-12-12.md": {
+   "bytes": 4958,
+   "n": 4958,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-supplement-2026-12-12.md": {
+   "bytes": 5900,
+   "n": 5900,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-supplement-3-2026-12-12.md": {
+   "bytes": 5704,
+   "n": 5704,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hoboken-fetch-pack-2026-12-11/hoboken-verification-2026-12-12.md": {
+   "bytes": 30478,
+   "n": 30478,
+   "unit": "bytes"
+  },
+  "bounty/inbox/hoboken-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 17861,
+   "n": 17861,
+   "unit": "bytes"
+  },
+  "bounty/inbox/irvington-fetch-pack-2026-12-10/IRVINGTON_FETCH_MEMO.md": {
+   "bytes": 23798,
+   "n": 23798,
+   "unit": "bytes"
+  },
+  "bounty/inbox/irvington-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 8148,
+   "n": 8148,
+   "unit": "bytes"
+  },
+  "bounty/inbox/irvington-fetch-pack-2026-12-10/irvington-supplement-2026-12-12.md": {
+   "bytes": 3352,
+   "n": 3352,
+   "unit": "bytes"
+  },
+  "bounty/inbox/irvington-fetch-pack-2026-12-10/irvington-verification-2026-12-12.md": {
+   "bytes": 22695,
+   "n": 22695,
+   "unit": "bytes"
+  },
+  "bounty/inbox/irvington-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 12954,
+   "n": 12954,
+   "unit": "bytes"
+  },
+  "bounty/inbox/jersey-city-fetch-pack-2026-12-11/JERSEY_CITY_FETCH_MEMO.md": {
+   "bytes": 25329,
+   "n": 25329,
+   "unit": "bytes"
+  },
+  "bounty/inbox/jersey-city-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 14164,
+   "n": 14164,
+   "unit": "bytes"
+  },
+  "bounty/inbox/jersey-city-fetch-pack-2026-12-11/jersey-city-ch188-closure-2026-12-11.md": {
+   "bytes": 16802,
+   "n": 16802,
+   "unit": "bytes"
+  },
+  "bounty/inbox/jersey-city-fetch-pack-2026-12-11/jersey-city-verification-2026-12-12.md": {
+   "bytes": 22843,
+   "n": 22843,
+   "unit": "bytes"
+  },
+  "bounty/inbox/jersey-city-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 37979,
+   "n": 37979,
+   "unit": "bytes"
+  },
+  "bounty/inbox/larchmont-fetch-pack-2026-12-10/LARCHMONT_FETCH_MEMO.md": {
+   "bytes": 14482,
+   "n": 14482,
+   "unit": "bytes"
+  },
+  "bounty/inbox/larchmont-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 4267,
+   "n": 4267,
+   "unit": "bytes"
+  },
+  "bounty/inbox/larchmont-fetch-pack-2026-12-10/larchmont-supplement-2026-12-12.md": {
+   "bytes": 3241,
+   "n": 3241,
+   "unit": "bytes"
+  },
+  "bounty/inbox/larchmont-fetch-pack-2026-12-10/larchmont-verification-2026-12-12.md": {
+   "bytes": 18229,
+   "n": 18229,
+   "unit": "bytes"
+  },
+  "bounty/inbox/larchmont-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 8220,
+   "n": 8220,
+   "unit": "bytes"
+  },
+  "bounty/inbox/letter_gate.csv": {
+   "bytes": 56,
+   "n": 0,
+   "unit": "rows"
+  },
+  "bounty/inbox/letters_log.csv": {
+   "bytes": 16692,
+   "n": 54,
+   "unit": "rows"
+  },
+  "bounty/inbox/listings.csv": {
+   "bytes": 37930,
+   "n": 76,
+   "unit": "rows"
+  },
+  "bounty/inbox/live_deals.csv": {
+   "bytes": 47,
+   "n": 0,
+   "unit": "rows"
+  },
+  "bounty/inbox/mamaroneck-fetch-pack-2026-12-10/MAMARONECK_FETCH_MEMO.md": {
+   "bytes": 27101,
+   "n": 27101,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mamaroneck-fetch-pack-2026-12-10/SOURCE_INDEX.md": {
+   "bytes": 8317,
+   "n": 8317,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mamaroneck-fetch-pack-2026-12-10/TOWN_OF_MAMARONECK_DISTRICT_LEDGER.md": {
+   "bytes": 9536,
+   "n": 9536,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mamaroneck-fetch-pack-2026-12-10/VILLAGE_OF_MAMARONECK_DISTRICT_LEDGER.md": {
+   "bytes": 13176,
+   "n": 13176,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mamaroneck-fetch-pack-2026-12-10/mamaroneck-verification-2026-12-12.md": {
+   "bytes": 34519,
+   "n": 34519,
+   "unit": "bytes"
+  },
+  "bounty/inbox/market.csv": {
+   "bytes": 9303,
+   "n": 64,
+   "unit": "rows"
+  },
+  "bounty/inbox/market_rents.csv": {
+   "bytes": 2447,
+   "n": 27,
+   "unit": "rows"
+  },
+  "bounty/inbox/montclair-fetch-pack-2026-12-11/MONTCLAIR_FETCH_MEMO.md": {
+   "bytes": 23424,
+   "n": 23424,
+   "unit": "bytes"
+  },
+  "bounty/inbox/montclair-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 13942,
+   "n": 13942,
+   "unit": "bytes"
+  },
+  "bounty/inbox/montclair-fetch-pack-2026-12-11/montclair-verification-2026-12-12.md": {
+   "bytes": 27770,
+   "n": 27770,
+   "unit": "bytes"
+  },
+  "bounty/inbox/montclair-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 19579,
+   "n": 19579,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/MOUNT_KISCO_FETCH_MEMO.md": {
+   "bytes": 15638,
+   "n": 15638,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-01-ecode-chapter110-history-dl-currency.md": {
+   "bytes": 2830,
+   "n": 2830,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-02-110-2-enumeration-and-110-3-map.md": {
+   "bytes": 3392,
+   "n": 3392,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-03-110-27.4-downtown-overlay-verbatim.md": {
+   "bytes": 4798,
+   "n": 4798,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-04-district-sections-cn-cl1-rdx-ml.md": {
+   "bytes": 5761,
+   "n": 5761,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-05-110-28-parking-and-attachment2.md": {
+   "bytes": 4118,
+   "n": 4118,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-06-110-45E-parkland-and-A112-fees.md": {
+   "bytes": 1580,
+   "n": 1580,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-07-county-gis-zoning-ecode-mtk.md": {
+   "bytes": 4093,
+   "n": 4093,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-08-county-parcels-layer380.md": {
+   "bytes": 1862,
+   "n": 1862,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-09-ll2-2026-map-amendment-status.md": {
+   "bytes": 2307,
+   "n": 2307,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-10-county-zoning-abstract-mount-kisco-secondary.md": {
+   "bytes": 2505,
+   "n": 2505,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/capture-11-affordable-housing-search-log.md": {
+   "bytes": 1845,
+   "n": 1845,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 12896,
+   "n": 12896,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/ecode360-browser-reads-2026-12-10.txt": {
+   "bytes": 8065,
+   "n": 8065,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/mount-kisco-verification-2026-12-12.md": {
+   "bytes": 31620,
+   "n": 31620,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-kisco-fetch-pack-2026-12-10/mount-kisco-verification-supplement-2026-12-12.md": {
+   "bytes": 2588,
+   "n": 2588,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/MOUNT_PLEASANT_DISTRICT_LEDGER.md": {
+   "bytes": 10546,
+   "n": 10546,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/MOUNT_PLEASANT_FETCH_MEMO.md": {
+   "bytes": 23614,
+   "n": 23614,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/capture-01-schedule-a-residence-districts.txt": {
+   "bytes": 4554,
+   "n": 4554,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/capture-02-hamlet-fbc-key-sections.txt": {
+   "bytes": 7160,
+   "n": 7160,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/capture-03-article-vi-parking.txt": {
+   "bytes": 2055,
+   "n": 2055,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/capture-04-gis-services.txt": {
+   "bytes": 3820,
+   "n": 3820,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/capture-05-currency-and-chain-items.txt": {
+   "bytes": 5752,
+   "n": 5752,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/capture-06-article-i-definitions.txt": {
+   "bytes": 3637,
+   "n": 3637,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/ecode360-browser-reads-2026-12-10.txt": {
+   "bytes": 7705,
+   "n": 7705,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-pleasant-fetch-pack-2026-12-10/mount-pleasant-verification-2026-12-12.md": {
+   "bytes": 29746,
+   "n": 29746,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/MOUNT_VERNON_FETCH_MEMO.md": {
+   "bytes": 15657,
+   "n": 15657,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/adopted-zoning-map-march-2018-sheet.pdf": {
+   "bytes": 4038147,
+   "n": 4038147,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/attachment1-dimensional-residence.pdf": {
+   "bytes": 66971,
+   "n": 66971,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/attachment2-dimensional-nonresidence.pdf": {
+   "bytes": 56555,
+   "n": 56555,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/attachment3-parking-loading.pdf": {
+   "bytes": 73951,
+   "n": 73951,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/attachment4-zoning-map.pdf": {
+   "bytes": 637377,
+   "n": 637377,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/city-gis-services-directory.json": {
+   "bytes": 5952,
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/city-gis-taxparcels-layer-metadata.json": {
+   "bytes": 10043,
+   "n": 76,
+   "unit": "keys"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/city-gis-zoningdistricts2025-attributes.json": {
+   "bytes": 11841,
+   "n": 6,
+   "unit": "keys"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/city-gis-zoningdistricts2025-layer-metadata.json": {
+   "bytes": 10121,
+   "n": 76,
+   "unit": "keys"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 20325,
+   "n": 20325,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/ecode360-browser-reads-2026-12-10.txt": {
+   "bytes": 96258,
+   "n": 96258,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/mount-vernon-verification-2026-12-12.md": {
+   "bytes": 26146,
+   "n": 26146,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/mount-vernon-verification-supplement-2026-12-12.md": {
+   "bytes": 3924,
+   "n": 3924,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/ordinance-2026-05-27-parking-inlieu-fee-reduction.pdf": {
+   "bytes": 2858433,
+   "n": 2858433,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-geography-2026-12-13/build_mv.py": {
+   "bytes": 8050,
+   "n": 8050,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-geography-2026-12-13/mount-vernon-geography-hunt-2026-12-13.md": {
+   "bytes": 11597,
+   "n": 11597,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-geography-2026-12-13/mv_parcel_zoning.csv": {
+   "bytes": 1619193,
+   "n": 11166,
+   "unit": "rows"
+  },
+  "bounty/inbox/mount-vernon-geography-2026-12-13/mv_parcel_zoning.geojson": {
+   "bytes": 11976396,
+   "n": 11976396,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-geography-2026-12-13/mx1-geometry-width-memo-2026-12-13.md": {
+   "bytes": 3269,
+   "n": 3269,
+   "unit": "bytes"
+  },
+  "bounty/inbox/mount-vernon-geography-2026-12-13/mx1-geometry-widths-2026-12-13.csv": {
+   "bytes": 5290,
+   "n": 65,
+   "unit": "rows"
+  },
+  "bounty/inbox/new-canaan-fetch-pack-2026-12-11/NEW_CANAAN_FETCH_MEMO.md": {
+   "bytes": 31588,
+   "n": 31588,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-canaan-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 13489,
+   "n": 13489,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-canaan-fetch-pack-2026-12-11/new-canaan-supplement-2026-12-12.md": {
+   "bytes": 2583,
+   "n": 2583,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-canaan-fetch-pack-2026-12-11/new-canaan-verification-2026-12-12.md": {
+   "bytes": 26529,
+   "n": 26529,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-canaan-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 28297,
+   "n": 28297,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-castle-fetch-pack-2026-12-10/NEW_CASTLE_FETCH_MEMO.md": {
+   "bytes": 23455,
+   "n": 23455,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-castle-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 8197,
+   "n": 8197,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-castle-fetch-pack-2026-12-10/ecode360-browser-reads-2026-12-11.txt": {
+   "bytes": 40003,
+   "n": 40003,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-castle-fetch-pack-2026-12-10/new-castle-verification-2026-12-12.md": {
+   "bytes": 23467,
+   "n": 23467,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-castle-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 10934,
+   "n": 10934,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/331-5-district-list-article-III.md": {
+   "bytes": 7241,
+   "n": 7241,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/INVENTORY-part1.md": {
+   "bytes": 6299,
+   "n": 6299,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/INVENTORY-part2.md": {
+   "bytes": 8783,
+   "n": 8783,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/article-x-floating-zones-pud-ah-pwde.txt": {
+   "bytes": 19388,
+   "n": 19388,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/article-xi-overlay-zones-and-article-xx.txt": {
+   "bytes": 14588,
+   "n": 14588,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/article-xiv-parking-331-125-126.txt": {
+   "bytes": 23187,
+   "n": 23187,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/article-xix-331-152-current-state.txt": {
+   "bytes": 6608,
+   "n": 6608,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/article-xix-affordable-housing-local-law-city.pdf": {
+   "bytes": 96202,
+   "n": 96202,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/attachment-1-residence-dimensional.pdf": {
+   "bytes": 99706,
+   "n": 99706,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/attachment-2-mixed-use-dimensional.pdf": {
+   "bytes": 71193,
+   "n": 71193,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/attachment-3-nonresidence-dimensional.pdf": {
+   "bytes": 66691,
+   "n": 66691,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/claude-reads/ch331-use-lists-2026-12-10.md": {
+   "bytes": 6267,
+   "n": 6267,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/doz-code-city-documentcenter-23172.pdf": {
+   "bytes": 5281095,
+   "n": 5281095,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/doz-pdf-text-extraction.txt": {
+   "bytes": 448575,
+   "n": 448575,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/laws/resolution-2026-157.pdf": {
+   "bytes": 838989,
+   "n": 838989,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/laws/resolution-2026-158.pdf": {
+   "bytes": 215413,
+   "n": 215413,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/map-layers-note.txt": {
+   "bytes": 2972,
+   "n": 2972,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-fetch-pack-2026-12-08/zoning-map-official-city-documentcenter-55.pdf": {
+   "bytes": 6678064,
+   "n": 6678064,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-leftovers-2026-12-10/NR_LEFTOVERS_MEMO.md": {
+   "bytes": 12560,
+   "n": 12560,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-leftovers-2026-12-10/ch133-133-1-affordable-housing-fee-schedule-ecode360.txt": {
+   "bytes": 4026,
+   "n": 4026,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-leftovers-2026-12-10/cr1-2011-hearing-notice-ordinance.pdf": {
+   "bytes": 99962,
+   "n": 99962,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-leftovers-2026-12-10/cr1-331-69-ecode360-text.txt": {
+   "bytes": 4257,
+   "n": 4257,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-leftovers-2026-12-10/doz-district-map-331-175.08G-from-2024-12-03-packet.pdf": {
+   "bytes": 2264994,
+   "n": 2264994,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-leftovers-2026-12-10/exhibit-p104-104.png": {
+   "bytes": 1997533,
+   "n": 1997533,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-leftovers-2026-12-10/ord-2024-193-item-packet-pp96-98-104.pdf": {
+   "bytes": 3402970,
+   "n": 3402970,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-map-hunt-2026-12-09/granicus-cow-packet-2025-07-08-vanguard.pdf": {
+   "bytes": 6523103,
+   "n": 6523103,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-map-hunt-2026-12-09/map-hunt-memo.md": {
+   "bytes": 9524,
+   "n": 9524,
+   "unit": "bytes"
+  },
+  "bounty/inbox/new-rochelle-map-hunt-2026-12-09/vanguard-expansion-item-packet-pp15-19.pdf": {
+   "bytes": 4118583,
+   "n": 4118583,
+   "unit": "bytes"
+  },
+  "bounty/inbox/newark-fetch-pack-2026-12-11/NEWARK_FETCH_MEMO.md": {
+   "bytes": 26743,
+   "n": 26743,
+   "unit": "bytes"
+  },
+  "bounty/inbox/newark-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 10249,
+   "n": 10249,
+   "unit": "bytes"
+  },
+  "bounty/inbox/newark-fetch-pack-2026-12-11/newark-closure-reads-2026-12-11.md": {
+   "bytes": 2295,
+   "n": 2295,
+   "unit": "bytes"
+  },
+  "bounty/inbox/newark-fetch-pack-2026-12-11/newark-verification-2026-12-12.md": {
+   "bytes": 17583,
+   "n": 17583,
+   "unit": "bytes"
+  },
+  "bounty/inbox/newark-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 26009,
+   "n": 26009,
+   "unit": "bytes"
+  },
+  "bounty/inbox/north-castle-fetch-pack-2026-12-10/NORTH_CASTLE_FETCH_MEMO.md": {
+   "bytes": 19919,
+   "n": 19919,
+   "unit": "bytes"
+  },
+  "bounty/inbox/north-castle-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 7998,
+   "n": 7998,
+   "unit": "bytes"
+  },
+  "bounty/inbox/north-castle-fetch-pack-2026-12-10/ecode360-browser-reads-2026-12-11.txt": {
+   "bytes": 18787,
+   "n": 18787,
+   "unit": "bytes"
+  },
+  "bounty/inbox/north-castle-fetch-pack-2026-12-10/north-castle-supplement-2026-12-12.md": {
+   "bytes": 3673,
+   "n": 3673,
+   "unit": "bytes"
+  },
+  "bounty/inbox/north-castle-fetch-pack-2026-12-10/north-castle-verification-2026-12-12.md": {
+   "bytes": 23373,
+   "n": 23373,
+   "unit": "bytes"
+  },
+  "bounty/inbox/north-castle-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 10198,
+   "n": 10198,
+   "unit": "bytes"
+  },
+  "bounty/inbox/norwalk-fetch-pack-2026-12-11/NORWALK_FETCH_MEMO.md": {
+   "bytes": 20332,
+   "n": 20332,
+   "unit": "bytes"
+  },
+  "bounty/inbox/norwalk-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 6691,
+   "n": 6691,
+   "unit": "bytes"
+  },
+  "bounty/inbox/norwalk-fetch-pack-2026-12-11/norwalk-supplement-2-2026-12-12.md": {
+   "bytes": 8736,
+   "n": 8736,
+   "unit": "bytes"
+  },
+  "bounty/inbox/norwalk-fetch-pack-2026-12-11/norwalk-supplement-2026-12-12.md": {
+   "bytes": 4271,
+   "n": 4271,
+   "unit": "bytes"
+  },
+  "bounty/inbox/norwalk-fetch-pack-2026-12-11/norwalk-verification-2026-12-12.md": {
+   "bytes": 22135,
+   "n": 22135,
+   "unit": "bytes"
+  },
+  "bounty/inbox/norwalk-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 12511,
+   "n": 12511,
+   "unit": "bytes"
+  },
+  "bounty/inbox/offmarket.csv": {
+   "bytes": 240825,
+   "n": 249,
+   "unit": "rows"
+  },
+  "bounty/inbox/orpts-sales-2026-12-13/westchester_sales_2023_current_filtered.psv": {
+   "bytes": 431566,
+   "n": 9139,
+   "unit": "rows"
+  },
+  "bounty/inbox/orpts-sales-2026-12-14/westchester_sales_2023_current_briefkeys.psv": {
+   "bytes": 6183,
+   "n": 74,
+   "unit": "rows"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/OSSINING_FETCH_MEMO.md": {
+   "bytes": 16526,
+   "n": 16526,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/capture-200-4-districts-and-map.txt": {
+   "bytes": 2280,
+   "n": 2280,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/capture-appendix-A-tables.txt": {
+   "bytes": 955,
+   "n": 955,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/capture-appendix-B-C-tables.txt": {
+   "bytes": 2795,
+   "n": 2795,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/capture-article-III-key-districts.txt": {
+   "bytes": 8479,
+   "n": 8479,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/capture-article-IV-bulk-and-attachment-2-p1.txt": {
+   "bytes": 3872,
+   "n": 3872,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/capture-article-VI-affordable-and-200-29-parking.txt": {
+   "bytes": 5858,
+   "n": 5858,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/capture-attachment-1-and-new-laws.txt": {
+   "bytes": 2912,
+   "n": 2912,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/capture-ch270-270-5-270-6.txt": {
+   "bytes": 1817,
+   "n": 1817,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/capture-ch62-and-moratorium.txt": {
+   "bytes": 3670,
+   "n": 3670,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/funding-ossining-items.md": {
+   "bytes": 3838,
+   "n": 3838,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/gis-parcel-source.md": {
+   "bytes": 21874,
+   "n": 21874,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/ossining-verification-2026-12-12.md": {
+   "bytes": 35237,
+   "n": 35237,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/town-district-ledger.md": {
+   "bytes": 24170,
+   "n": 24170,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/town-memo-notes.md": {
+   "bytes": 13772,
+   "n": 13772,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/village-district-ledger.md": {
+   "bytes": 24632,
+   "n": 24632,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ossining-fetch-pack-2026-12-10/village-memo-notes.md": {
+   "bytes": 16926,
+   "n": 16926,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-fetch-pack-2026-12-09/INVENTORY-part1.md": {
+   "bytes": 21832,
+   "n": 21832,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-fetch-pack-2026-12-09/INVENTORY-part2.md": {
+   "bytes": 27579,
+   "n": 27579,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-fetch-pack-2026-12-09/chapter-155-affordable-housing.md": {
+   "bytes": 31771,
+   "n": 31771,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-fetch-pack-2026-12-09/laws/PE0161-155-attachment-1.pdf": {
+   "bytes": 103137,
+   "n": 103137,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-fetch-pack-2026-12-09/laws/appendix-a-city-documentcenter-view786.pdf": {
+   "bytes": 258432,
+   "n": 258432,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-fetch-pack-2026-12-09/map-layers-note.txt": {
+   "bytes": 14159,
+   "n": 14159,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-fetch-pack-2026-12-09/peekskill-zoning-city-layer.geojson": {
+   "bytes": 516167,
+   "n": 516167,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part1.md": {
+   "bytes": 55225,
+   "n": 55225,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-fetch-pack-2026-12-09/verbatim-extracts-part2.md": {
+   "bytes": 8632,
+   "n": 8632,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-lot-32-8-4-21/LOT_32_8_4_21_MEMO.md": {
+   "bytes": 10625,
+   "n": 10625,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/PEEKSKILL_MAP_WAVE2_MEMO.md": {
+   "bytes": 9242,
+   "n": 9242,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL12-2015.pdf": {
+   "bytes": 1027040,
+   "n": 1027040,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL15-2015.pdf": {
+   "bytes": 147053,
+   "n": 147053,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL2-2006.pdf": {
+   "bytes": 210893,
+   "n": 210893,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL3-2022.pdf": {
+   "bytes": 146483,
+   "n": 146483,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL4-2018.pdf": {
+   "bytes": 149849,
+   "n": 149849,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL5-2016.pdf": {
+   "bytes": 141351,
+   "n": 141351,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL5-2018.pdf": {
+   "bytes": 185103,
+   "n": 185103,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL5-2019.pdf": {
+   "bytes": 145712,
+   "n": 145712,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL6-2019.pdf": {
+   "bytes": 144747,
+   "n": 144747,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave2-2026-12-09/Peekskill_LL8-2009.pdf": {
+   "bytes": 164984,
+   "n": 164984,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave3-2026-12-09/PEEKSKILL_MAP_WAVE3_MEMO.md": {
+   "bytes": 11663,
+   "n": 11663,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-map-hunt-wave3-2026-12-09/peekskill-zoning-map-april-2009_city-posted-scan.pdf": {
+   "bytes": 3911274,
+   "n": 3911274,
+   "unit": "bytes"
+  },
+  "bounty/inbox/peekskill-partial-captures-2026-12-10/ecode360-browser-reads-2026-12-10.txt": {
+   "bytes": 7527,
+   "n": 7527,
+   "unit": "bytes"
+  },
+  "bounty/inbox/pelham-fetch-pack-2026-12-10/PELHAM_FETCH_MEMO.md": {
+   "bytes": 21764,
+   "n": 21764,
+   "unit": "bytes"
+  },
+  "bounty/inbox/pelham-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 4937,
+   "n": 4937,
+   "unit": "bytes"
+  },
+  "bounty/inbox/pelham-fetch-pack-2026-12-10/pelham-verification-2026-12-12.md": {
+   "bytes": 25312,
+   "n": 25312,
+   "unit": "bytes"
+  },
+  "bounty/inbox/pelham-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 14504,
+   "n": 14504,
+   "unit": "bytes"
+  },
+  "bounty/inbox/person-check-resolution-2026-12-10/RESOLUTION_MEMO.md": {
+   "bytes": 10497,
+   "n": 10497,
+   "unit": "bytes"
+  },
+  "bounty/inbox/person-check-resolution-2026-12-10/new-rochelle-resolution.csv": {
+   "bytes": 317431,
+   "n": 1767,
+   "unit": "rows"
+  },
+  "bounty/inbox/person-check-resolution-2026-12-10/peekskill-resolution.csv": {
+   "bytes": 241946,
+   "n": 1107,
+   "unit": "rows"
+  },
+  "bounty/inbox/person-check-resolution-2026-12-10/person-check-wave4-nr-remainder-2026-12-10.csv": {
+   "bytes": 43649,
+   "n": 290,
+   "unit": "rows"
+  },
+  "bounty/inbox/pipeline.csv": {
+   "bytes": 11049,
+   "n": 33,
+   "unit": "rows"
+  },
+  "bounty/inbox/pleasantville-fetch-pack-2026-12-10/PLEASANTVILLE_FETCH_MEMO.md": {
+   "bytes": 27348,
+   "n": 27348,
+   "unit": "bytes"
+  },
+  "bounty/inbox/pleasantville-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 9770,
+   "n": 9770,
+   "unit": "bytes"
+  },
+  "bounty/inbox/pleasantville-fetch-pack-2026-12-10/pleasantville-supplement-2026-12-12.md": {
+   "bytes": 5077,
+   "n": 5077,
+   "unit": "bytes"
+  },
+  "bounty/inbox/pleasantville-fetch-pack-2026-12-10/pleasantville-verification-2026-12-12.md": {
+   "bytes": 23672,
+   "n": 23672,
+   "unit": "bytes"
+  },
+  "bounty/inbox/pleasantville-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 20684,
+   "n": 20684,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/INVENTORY-part1.md": {
+   "bytes": 14670,
+   "n": 14670,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/INVENTORY-part2.md": {
+   "bytes": 18068,
+   "n": 18068,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/laws/LL-4-2020-form-based-code-adoption.pdf": {
+   "bytes": 10129855,
+   "n": 10129855,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/laws/LL-9-2023-C1-CD4MU-R2F.pdf": {
+   "bytes": 8855617,
+   "n": 8855617,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/laws/local-law-10-2024-public-parking-incentive.pdf": {
+   "bytes": 117020,
+   "n": 117020,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/laws/local-law-18-2026.pdf": {
+   "bytes": 252747,
+   "n": 252747,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/laws/local-law-21-2026.pdf": {
+   "bytes": 299273,
+   "n": 299273,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/map-layers-note.txt": {
+   "bytes": 7009,
+   "n": 7009,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/official-zoning-map-2024-10-07.pdf": {
+   "bytes": 737643,
+   "n": 737643,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md": {
+   "bytes": 14732,
+   "n": 14732,
+   "unit": "bytes"
+  },
+  "bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part2.md": {
+   "bytes": 48002,
+   "n": 48002,
+   "unit": "bytes"
+  },
+  "bounty/inbox/precedents.csv": {
+   "bytes": 12346,
+   "n": 29,
+   "unit": "rows"
+  },
+  "bounty/inbox/price_updates.csv": {
+   "bytes": 239,
+   "n": 1,
+   "unit": "rows"
+  },
+  "bounty/inbox/program_deep_dive_2026-12-07.md": {
+   "bytes": 143119,
+   "n": 143119,
+   "unit": "bytes"
+  },
+  "bounty/inbox/program_gaps_register_2026-12-07.csv": {
+   "bytes": 53914,
+   "n": 129,
+   "unit": "rows"
+  },
+  "bounty/inbox/program_params_update_2026-12-06.csv": {
+   "bytes": 22683,
+   "n": 29,
+   "unit": "rows"
+  },
+  "bounty/inbox/rent_schedule.csv": {
+   "bytes": 298481,
+   "n": 904,
+   "unit": "rows"
+  },
+  "bounty/inbox/ridgefield-fetch-pack-2026-12-11/RIDGEFIELD_FETCH_MEMO.md": {
+   "bytes": 36414,
+   "n": 36414,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ridgefield-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 13527,
+   "n": 13527,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ridgefield-fetch-pack-2026-12-11/ridgefield-verification-2026-12-12.md": {
+   "bytes": 16364,
+   "n": 16364,
+   "unit": "bytes"
+  },
+  "bounty/inbox/ridgefield-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 28209,
+   "n": 28209,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rules.csv": {
+   "bytes": 206100,
+   "n": 125,
+   "unit": "rows"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/RYE_FETCH_MEMO.md": {
+   "bytes": 17701,
+   "n": 17701,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/attachment1-table-a-residence.pdf": {
+   "bytes": 115075,
+   "n": 115075,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/attachment2-table-b-business.pdf": {
+   "bytes": 92415,
+   "n": 92415,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/attachment3-table-c-coastal.pdf": {
+   "bytes": 69739,
+   "n": 69739,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/council-agenda-2026-11-04-moratorium-extension-draft.pdf": {
+   "bytes": 9528690,
+   "n": 9528690,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 9172,
+   "n": 9172,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/ecode360-browser-reads-2026-12-11.txt": {
+   "bytes": 31046,
+   "n": 31046,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/gis-sources.md": {
+   "bytes": 5780,
+   "n": 5780,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/locallaw-10-2026-moratorium.pdf": {
+   "bytes": 4585245,
+   "n": 4585245,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/rye-verification-2026-12-12.md": {
+   "bytes": 23466,
+   "n": 23466,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/rye-verification-supplement-2026-12-12.md": {
+   "bytes": 2945,
+   "n": 2945,
+   "unit": "bytes"
+  },
+  "bounty/inbox/rye-fetch-pack-2026-12-10/source-reads.md": {
+   "bytes": 11271,
+   "n": 11271,
+   "unit": "bytes"
+  },
+  "bounty/inbox/scarsdale-fetch-pack-2026-12-10/SCARSDALE_FETCH_MEMO.md": {
+   "bytes": 22305,
+   "n": 22305,
+   "unit": "bytes"
+  },
+  "bounty/inbox/scarsdale-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 7227,
+   "n": 7227,
+   "unit": "bytes"
+  },
+  "bounty/inbox/scarsdale-fetch-pack-2026-12-10/scarsdale-supplement-2026-12-12.md": {
+   "bytes": 1645,
+   "n": 1645,
+   "unit": "bytes"
+  },
+  "bounty/inbox/scarsdale-fetch-pack-2026-12-10/scarsdale-verification-2026-12-12.md": {
+   "bytes": 21925,
+   "n": 21925,
+   "unit": "bytes"
+  },
+  "bounty/inbox/scarsdale-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 14704,
+   "n": 14704,
+   "unit": "bytes"
+  },
+  "bounty/inbox/scope-update-2026-12-11-brooklyn-queens.md": {
+   "bytes": 1160,
+   "n": 1160,
+   "unit": "bytes"
+  },
+  "bounty/inbox/screen.csv": {
+   "bytes": 83457,
+   "n": 69,
+   "unit": "rows"
+  },
+  "bounty/inbox/sleepy-hollow-fetch-pack-2026-12-10/SLEEPY_HOLLOW_FETCH_MEMO.md": {
+   "bytes": 23794,
+   "n": 23794,
+   "unit": "bytes"
+  },
+  "bounty/inbox/sleepy-hollow-fetch-pack-2026-12-10/VILLAGE_OF_SLEEPY_HOLLOW_DISTRICT_LEDGER.md": {
+   "bytes": 29713,
+   "n": 29713,
+   "unit": "bytes"
+  },
+  "bounty/inbox/sleepy-hollow-fetch-pack-2026-12-10/sleepy-hollow-verification-2026-12-12.md": {
+   "bytes": 17315,
+   "n": 17315,
+   "unit": "bytes"
+  },
+  "bounty/inbox/sleepy-hollow-fetch-pack-2026-12-10/source-captures-and-route-log.md": {
+   "bytes": 12657,
+   "n": 12657,
+   "unit": "bytes"
+  },
+  "bounty/inbox/somers-fetch-pack-2026-12-10/SOMERS_FETCH_MEMO.md": {
+   "bytes": 28706,
+   "n": 28706,
+   "unit": "bytes"
+  },
+  "bounty/inbox/somers-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 10172,
+   "n": 10172,
+   "unit": "bytes"
+  },
+  "bounty/inbox/somers-fetch-pack-2026-12-10/somers-verification-2026-12-12.md": {
+   "bytes": 25911,
+   "n": 25911,
+   "unit": "bytes"
+  },
+  "bounty/inbox/somers-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 17330,
+   "n": 17330,
+   "unit": "bytes"
+  },
+  "bounty/inbox/stamford-fetch-pack-2026-12-11/STAMFORD_FETCH_MEMO.md": {
+   "bytes": 40104,
+   "n": 40104,
+   "unit": "bytes"
+  },
+  "bounty/inbox/stamford-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 23520,
+   "n": 23520,
+   "unit": "bytes"
+  },
+  "bounty/inbox/stamford-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 29099,
+   "n": 29099,
+   "unit": "bytes"
+  },
+  "bounty/inbox/stamford-fetch-pack-2026-12-11/stamford-verification-2026-12-12.md": {
+   "bytes": 21275,
+   "n": 21275,
+   "unit": "bytes"
+  },
+  "bounty/inbox/status.csv": {
+   "bytes": 4147,
+   "n": 11,
+   "unit": "rows"
+  },
+  "bounty/inbox/sub-extraction-2026-12-12/CHANGES.md": {
+   "bytes": 14314,
+   "n": 14314,
+   "unit": "bytes"
+  },
+  "bounty/inbox/sub-extraction-2026-12-12/README.md": {
+   "bytes": 12106,
+   "n": 12106,
+   "unit": "bytes"
+  },
+  "bounty/inbox/sub-extraction-2026-12-12/projects.csv": {
+   "bytes": 49969,
+   "n": 362,
+   "unit": "rows"
+  },
+  "bounty/inbox/sub-extraction-2026-12-12/team.csv": {
+   "bytes": 267725,
+   "n": 1554,
+   "unit": "rows"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/TARRYTOWN_FETCH_MEMO.md": {
+   "bytes": 21780,
+   "n": 21780,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment10-rr-gb-wgbd-wd-id.pdf": {
+   "bytes": 64005,
+   "n": 64005,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment10-rr-gb-wgbd-wd-id.txt": {
+   "bytes": 4765,
+   "n": 4765,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment2-column2-uses.pdf": {
+   "bytes": 97545,
+   "n": 97545,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment2-column2-uses.txt": {
+   "bytes": 21183,
+   "n": 21183,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment3-column3-accessory.pdf": {
+   "bytes": 98091,
+   "n": 98091,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment3-column3-accessory.txt": {
+   "bytes": 22976,
+   "n": 22976,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment4-column4-other-requirements.pdf": {
+   "bytes": 75221,
+   "n": 75221,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment4-column4-other-requirements.txt": {
+   "bytes": 9643,
+   "n": 9643,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment5-single-family-schedule.pdf": {
+   "bytes": 72473,
+   "n": 72473,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment5-single-family-schedule.txt": {
+   "bytes": 8988,
+   "n": 8988,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment6-multifamily-schedule.pdf": {
+   "bytes": 78057,
+   "n": 78057,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment6-multifamily-schedule.txt": {
+   "bytes": 10348,
+   "n": 10348,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment7-ob-schedule.pdf": {
+   "bytes": 73810,
+   "n": 73810,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment7-ob-schedule.txt": {
+   "bytes": 10037,
+   "n": 10037,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment8-mu-schedule.pdf": {
+   "bytes": 61625,
+   "n": 61625,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment8-mu-schedule.txt": {
+   "bytes": 6459,
+   "n": 6459,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment9-lb-ns-hc-schedule.pdf": {
+   "bytes": 64638,
+   "n": 64638,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/attachment9-lb-ns-hc-schedule.txt": {
+   "bytes": 4933,
+   "n": 4933,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 16670,
+   "n": 16670,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tarrytown-fetch-pack-2026-12-10/tarrytown-verification-2026-12-12.md": {
+   "bytes": 27446,
+   "n": 27446,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tuckahoe-fetch-pack-2026-12-10/01-sec-4-4-and-4-5-verbatim.txt": {
+   "bytes": 10202,
+   "n": 10202,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tuckahoe-fetch-pack-2026-12-10/02-article-vi-sec-6-2-verbatim.txt": {
+   "bytes": 4407,
+   "n": 4407,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tuckahoe-fetch-pack-2026-12-10/03-gis-rest-evidence.md": {
+   "bytes": 4112,
+   "n": 4112,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tuckahoe-fetch-pack-2026-12-10/SOURCE_INDEX.md": {
+   "bytes": 5714,
+   "n": 5714,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tuckahoe-fetch-pack-2026-12-10/TUCKAHOE_FETCH_MEMO.md": {
+   "bytes": 24732,
+   "n": 24732,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tuckahoe-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 10355,
+   "n": 10355,
+   "unit": "bytes"
+  },
+  "bounty/inbox/tuckahoe-fetch-pack-2026-12-10/tuckahoe-verification-2026-12-12.md": {
+   "bytes": 16557,
+   "n": 16557,
+   "unit": "bytes"
+  },
+  "bounty/inbox/underwriting.csv": {
+   "bytes": 233939,
+   "n": 89,
+   "unit": "rows"
+  },
+  "bounty/inbox/underwriting_STALE.md": {
+   "bytes": 814,
+   "n": 814,
+   "unit": "bytes"
+  },
+  "bounty/inbox/underwriting_rerun_inputs.csv": {
+   "bytes": 22915,
+   "n": 49,
+   "unit": "rows"
+  },
+  "bounty/inbox/watch_extra.csv": {
+   "bytes": 696,
+   "n": 3,
+   "unit": "rows"
+  },
+  "bounty/inbox/weehawken-fetch-pack-2026-12-11/WEEHAWKEN_FETCH_MEMO.md": {
+   "bytes": 27275,
+   "n": 27275,
+   "unit": "bytes"
+  },
+  "bounty/inbox/weehawken-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 11538,
+   "n": 11538,
+   "unit": "bytes"
+  },
+  "bounty/inbox/weehawken-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 35654,
+   "n": 35654,
+   "unit": "bytes"
+  },
+  "bounty/inbox/weehawken-fetch-pack-2026-12-11/weehawken-closure-reads-2026-12-11.md": {
+   "bytes": 14704,
+   "n": 14704,
+   "unit": "bytes"
+  },
+  "bounty/inbox/weehawken-fetch-pack-2026-12-11/weehawken-verification-2026-12-12.md": {
+   "bytes": 17192,
+   "n": 17192,
+   "unit": "bytes"
+  },
+  "bounty/inbox/westport-fetch-pack-2026-12-11/WESTPORT_FETCH_MEMO.md": {
+   "bytes": 37144,
+   "n": 37144,
+   "unit": "bytes"
+  },
+  "bounty/inbox/westport-fetch-pack-2026-12-11/district-ledger.md": {
+   "bytes": 14071,
+   "n": 14071,
+   "unit": "bytes"
+  },
+  "bounty/inbox/westport-fetch-pack-2026-12-11/source-captures.md": {
+   "bytes": 37984,
+   "n": 37984,
+   "unit": "bytes"
+  },
+  "bounty/inbox/westport-fetch-pack-2026-12-11/westport-verification-2026-12-12.md": {
+   "bytes": 26027,
+   "n": 26027,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/INVENTORY-part1.md": {
+   "bytes": 15508,
+   "n": 15508,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/INVENTORY-part2.md": {
+   "bytes": 16142,
+   "n": 16142,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/appendix-a-amendment-list.txt": {
+   "bytes": 29552,
+   "n": 29552,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/appendix-a-amendments-list.txt": {
+   "bytes": 31411,
+   "n": 31411,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/arhp-regulations-2025-09-15.pdf": {
+   "bytes": 319398,
+   "n": 319398,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/city-gis-density-bonus-zones.geojson": {
+   "bytes": 11601,
+   "n": 11601,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/city-gis-zoning-full-zone-lines-complete.geojson": {
+   "bytes": 361985,
+   "n": 361985,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/city-gis-zoningwp-current.geojson": {
+   "bytes": 400515,
+   "n": 400515,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/laws/council-agenda-2026-08-03.pdf": {
+   "bytes": 151866,
+   "n": 151866,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/laws/council-agenda-2026-09-08.pdf": {
+   "bytes": 152369,
+   "n": 152369,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/laws/council-agenda-2026-10-05.pdf": {
+   "bytes": 147862,
+   "n": 147862,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/map-layers-note.txt": {
+   "bytes": 3802,
+   "n": 3802,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/municipal-code-9-7-adopting-ordinance-pace-copy.pdf": {
+   "bytes": 148440,
+   "n": 148440,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/municipal-code-9-7-adopting-ordinance-pace-copy.txt": {
+   "bytes": 24107,
+   "n": 24107,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-3-1-district-classification.txt": {
+   "bytes": 4569,
+   "n": 4569,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-3-6-to-3-10-special-districts.txt": {
+   "bytes": 11027,
+   "n": 11027,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-4-4-29-affordable-housing.txt": {
+   "bytes": 7607,
+   "n": 7607,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-1-and-5-2-use-regulations.txt": {
+   "bytes": 250226,
+   "n": 250226,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-10-transit-development-td1.txt": {
+   "bytes": 11419,
+   "n": 11419,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-11-planned-residential-development.txt": {
+   "bytes": 16287,
+   "n": 16287,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-12-planned-health-care-campus.txt": {
+   "bytes": 18398,
+   "n": 18398,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-13-transit-development-td2.txt": {
+   "bytes": 28366,
+   "n": 28366,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-3-dimensional-footnotes-affordable-bonus.txt": {
+   "bytes": 19491,
+   "n": 19491,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-3-dimensional-schedules.txt": {
+   "bytes": 64535,
+   "n": 64535,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-7-conservation-development.txt": {
+   "bytes": 45614,
+   "n": 45614,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-8-planned-senior-residential.txt": {
+   "bytes": 21120,
+   "n": 21120,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-5-9-planned-campus-development.txt": {
+   "bytes": 11333,
+   "n": 11333,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/section-8-parking-and-loading.txt": {
+   "bytes": 77452,
+   "n": 77452,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/zoning-ordinance-full-city-documentcenter-8865.pdf": {
+   "bytes": 3392355,
+   "n": 3392355,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-fetch-pack-2026-12-09/zoning-ordinance-full-text.txt": {
+   "bytes": 1002038,
+   "n": 1002038,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/01-rentcafe-ave-hamilton-green-rents.txt": {
+   "bytes": 2276,
+   "n": 2276,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/02-westchester-county-2026-income-rent-limits.txt": {
+   "bytes": 3971,
+   "n": 3971,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/03-property-tax-rates-extract.txt": {
+   "bytes": 6520,
+   "n": 6520,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/03-white-plains-zoning-ordinance-full.pdf": {
+   "bytes": 3392355,
+   "n": 3392355,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/03-white-plains-zoning-ordinance-full.txt": {
+   "bytes": 665800,
+   "n": 665800,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/04-05-land-comps-and-cost-evidence.txt": {
+   "bytes": 6193,
+   "n": 6193,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/05-06-the-parker-hfa-board-book-extract.txt": {
+   "bytes": 4389,
+   "n": 4389,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/06-hfa-term-sheet-winter-2026-extract.txt": {
+   "bytes": 3876,
+   "n": 3876,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/07-parking-fee-in-lieu-extract.txt": {
+   "bytes": 4305,
+   "n": 4305,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/07-white-plains-council-agenda-2021-09-13.pdf": {
+   "bytes": 155494,
+   "n": 155494,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/07-white-plains-zoning-section8-parking.pdf": {
+   "bytes": 375160,
+   "n": 375160,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/08-orpts-sales-web-comps.txt": {
+   "bytes": 5620,
+   "n": 5620,
+   "unit": "bytes"
+  },
+  "bounty/inbox/white-plains-inputs/WP_INPUTS_MEMO.md": {
+   "bytes": 16687,
+   "n": 16687,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2-2026-12-08/INVENTORY.md": {
+   "bytes": 8036,
+   "n": 8036,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2-2026-12-08/article-xv-affordable-housing-current.txt": {
+   "bytes": 26837,
+   "n": 26837,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2-2026-12-08/map-b-height-district-map.pdf": {
+   "bytes": 214790,
+   "n": 214790,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2-2026-12-08/map-g-lmx-heights-district-map.pdf": {
+   "bytes": 491916,
+   "n": 491916,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2-2026-12-08/ord-1-2026-filed-copy-check.md": {
+   "bytes": 3317,
+   "n": 3317,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2-2026-12-08/section-43-47c1g-center-height-findings.md": {
+   "bytes": 2193,
+   "n": 2193,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2-2026-12-08/section-43-48-aass.txt": {
+   "bytes": 9287,
+   "n": 9287,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2-2026-12-08/sections-43-130-and-43-138-train-station-parking.txt": {
+   "bytes": 4358,
+   "n": 4358,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2-2026-12-08/table-43-10.pdf": {
+   "bytes": 85532,
+   "n": 85532,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/INVENTORY.md": {
+   "bytes": 8583,
+   "n": 8583,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/downtown-article-xviii.txt": {
+   "bytes": 45630,
+   "n": 45630,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/l-mx-article.txt": {
+   "bytes": 33849,
+   "n": 33849,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/ll-4-2026.txt": {
+   "bytes": 3242,
+   "n": 3242,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/ord-1-2026.txt": {
+   "bytes": 2388,
+   "n": 2388,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/ord-10-2026.txt": {
+   "bytes": 2655,
+   "n": 2655,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/pdr-pep.md": {
+   "bytes": 19609,
+   "n": 19609,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/pmd-article.txt": {
+   "bytes": 18942,
+   "n": 18942,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/section-43-47.txt": {
+   "bytes": 10025,
+   "n": 10025,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-2.pdf": {
+   "bytes": 206459,
+   "n": 206459,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-4.pdf": {
+   "bytes": 100786,
+   "n": 100786,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-6.pdf": {
+   "bytes": 85024,
+   "n": 85024,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-7.pdf": {
+   "bytes": 71932,
+   "n": 71932,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-8.pdf": {
+   "bytes": 63721,
+   "n": 63721,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-2026-12-08/table-43-9.pdf": {
+   "bytes": 66428,
+   "n": 66428,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-3-2026-12-08/INVENTORY.md": {
+   "bytes": 3953,
+   "n": 3953,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-3-2026-12-08/map-f-lmx-district-map.pdf": {
+   "bytes": 474871,
+   "n": 474871,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-fetch-pack-3-2026-12-08/six-districts-map-check.md": {
+   "bytes": 5482,
+   "n": 5482,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-go10-2016/go10-2016-verification-and-exhaustion-log.md": {
+   "bytes": 11980,
+   "n": 11980,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-go10-2016/section-43-48-as-enacted-by-go10-2016.md": {
+   "bytes": 8799,
+   "n": 8799,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yonkers-map-geometry-hunt-2026-12-09/yonkers-map-geometry-hunt-2026-12-09.md": {
+   "bytes": 17203,
+   "n": 17203,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yorktown-fetch-pack-2026-12-10/YORKTOWN_FETCH_MEMO.md": {
+   "bytes": 22872,
+   "n": 22872,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yorktown-fetch-pack-2026-12-10/district-ledger.md": {
+   "bytes": 8105,
+   "n": 8105,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yorktown-fetch-pack-2026-12-10/source-captures.md": {
+   "bytes": 15526,
+   "n": 15526,
+   "unit": "bytes"
+  },
+  "bounty/inbox/yorktown-fetch-pack-2026-12-10/yorktown-verification-2026-12-12.md": {
+   "bytes": 24009,
+   "n": 24009,
+   "unit": "bytes"
+  },
+  "bounty/inbox/zd1-captures-2026-12/README.md": {
+   "bytes": 1368,
+   "n": 1368,
+   "unit": "bytes"
+  },
+  "bounty/inbox/zd1-captures-2026-12/X01446133_811-e-219th-st.md": {
+   "bytes": 2274,
+   "n": 2274,
+   "unit": "bytes"
+  },
+  "bounty/inbox/zd1-captures-2026-12/X01458360_3866-laconia-ave.md": {
+   "bytes": 1648,
+   "n": 1648,
+   "unit": "bytes"
+  },
+  "bounty/inbox/zd1-captures-2026-12/X01482336_3009-barker-ave.md": {
+   "bytes": 5088,
+   "n": 5088,
+   "unit": "bytes"
+  },
+  "bounty/inbox/zd1-captures-2026-12/X01493821_819-e-221st-st.md": {
+   "bytes": 1765,
+   "n": 1765,
+   "unit": "bytes"
+  },
+  "bounty/inbox/zd1-captures-2026-12/X01497503_422-e-237th-st.md": {
+   "bytes": 1539,
+   "n": 1539,
+   "unit": "bytes"
+  },
+  "bounty/inbox/zd1-captures-2026-12/zd1-portal-captures-2026-12.md": {
+   "bytes": 9253,
+   "n": 9253,
+   "unit": "bytes"
+  },
+  "bounty/inbox/zd1-captures-2026-12/zd1-reconciliation-2026-12-11.md": {
+   "bytes": 6071,
+   "n": 6071,
+   "unit": "bytes"
+  },
+  "bounty/inbox/zoning.csv": {
+   "bytes": 525354,
+   "n": 105,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/acris_doc_types.csv.gz": {
+   "bytes": 2115,
+   "n": 126,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/acris_legals.csv.gz": {
+   "bytes": 258337,
+   "n": 21901,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/acris_master.csv.gz": {
+   "bytes": 317258,
+   "n": 19264,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/acris_parties.csv.gz": {
+   "bytes": 775995,
+   "n": 50569,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dcm_streets.json.gz": {
+   "bytes": 241148,
+   "n": 241148,
+   "unit": "bytes"
+  },
+  "bounty/snapshot/bx/dec_remediation.csv.gz": {
+   "bytes": 83815,
+   "n": 9276,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dec_spills.csv.gz": {
+   "bytes": 547556,
+   "n": 15199,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dob_filings.csv.gz": {
+   "bytes": 11386429,
+   "n": 225318,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dobnow_nb_dm.csv.gz": {
+   "bytes": 681826,
+   "n": 11894,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dof_valuation.csv.gz": {
+   "bytes": 5675713,
+   "n": 218844,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/e_designations.csv.gz": {
+   "bytes": 10356,
+   "n": 1665,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/fema_panels.json.gz": {
+   "bytes": 1328,
+   "n": 1328,
+   "unit": "bytes"
+  },
+  "bounty/snapshot/bx/fema_zones.json.gz": {
+   "bytes": 4625892,
+   "n": 4625892,
+   "unit": "bytes"
+  },
+  "bounty/snapshot/bx/gtz.json.gz": {
+   "bytes": 408912,
+   "n": 408912,
+   "unit": "bytes"
+  },
+  "bounty/snapshot/bx/hud_qct_dda.csv.gz": {
+   "bytes": 233158,
+   "n": 89169,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/lot_context.csv.gz": {
+   "bytes": 1246824,
+   "n": 89169,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/lot_geom.json.gz": {
+   "bytes": 2661686,
+   "n": 2661686,
+   "unit": "bytes"
+  },
+  "bounty/snapshot/bx/mih_areas.json.gz": {
+   "bytes": 11581,
+   "n": 11581,
+   "unit": "bytes"
+  },
+  "bounty/snapshot/bx/pluto.csv.gz": {
+   "bytes": 5803478,
+   "n": 89169,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/special_districts.json.gz": {
+   "bytes": 24758,
+   "n": 24758,
+   "unit": "bytes"
+  },
+  "bounty/snapshot/bx/zap_bbls.csv.gz": {
+   "bytes": 28943,
+   "n": 5928,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/zap_projects.csv.gz": {
+   "bytes": 139749,
+   "n": 2209,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/zola_layers.csv.gz": {
+   "bytes": 549353,
+   "n": 89169,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/zoning_districts.json.gz": {
+   "bytes": 609610,
+   "n": 609610,
+   "unit": "bytes"
+  },
+  "bounty/snapshot/bx/ztld.csv.gz": {
+   "bytes": 488177,
+   "n": 89301,
+   "unit": "rows"
+  },
+  "bounty/snapshot/manifest.json": {
+   "bytes": 19772,
+   "n": 3,
+   "unit": "keys"
+  }
+ },
+ "inputs": {
+  "bounty/inbox": {
+   "n": 511,
+   "unit": "files"
+  },
+  "bounty/inbox/_schema.json": {
+   "n": 11,
+   "unit": "keys"
+  },
+  "bounty/inbox/address_aliases.csv": {
+   "n": 1,
+   "unit": "rows"
+  },
+  "bounty/inbox/board_export.csv": {
+   "n": 167,
+   "unit": "rows"
+  },
+  "bounty/inbox/church_cleared.csv": {
+   "n": 0,
+   "unit": "rows"
+  },
+  "bounty/inbox/comps.csv": {
+   "n": 30,
+   "unit": "rows"
+  },
+  "bounty/inbox/deal_inputs.csv": {
+   "n": 5,
+   "unit": "rows"
+  },
+  "bounty/inbox/letter_gate.csv": {
+   "n": 0,
+   "unit": "rows"
+  },
+  "bounty/inbox/letters_log.csv": {
+   "n": 54,
+   "unit": "rows"
+  },
+  "bounty/inbox/listings.csv": {
+   "n": 76,
+   "unit": "rows"
+  },
+  "bounty/inbox/live_deals.csv": {
+   "n": 0,
+   "unit": "rows"
+  },
+  "bounty/inbox/market.csv": {
+   "n": 64,
+   "unit": "rows"
+  },
+  "bounty/inbox/market_rents.csv": {
+   "n": 27,
+   "unit": "rows"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/city-gis-services-directory.json": {
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/city-gis-taxparcels-layer-metadata.json": {
+   "n": 76,
+   "unit": "keys"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/city-gis-zoningdistricts2025-attributes.json": {
+   "n": 6,
+   "unit": "keys"
+  },
+  "bounty/inbox/mount-vernon-fetch-pack-2026-12-10/city-gis-zoningdistricts2025-layer-metadata.json": {
+   "n": 76,
+   "unit": "keys"
+  },
+  "bounty/inbox/mount-vernon-geography-2026-12-13/mv_parcel_zoning.csv": {
+   "n": 11166,
+   "unit": "rows"
+  },
+  "bounty/inbox/mount-vernon-geography-2026-12-13/mx1-geometry-widths-2026-12-13.csv": {
+   "n": 65,
+   "unit": "rows"
+  },
+  "bounty/inbox/offmarket.csv": {
+   "n": 249,
+   "unit": "rows"
+  },
+  "bounty/inbox/orpts-sales-2026-12-13/westchester_sales_2023_current_filtered.psv": {
+   "n": 9139,
+   "unit": "rows"
+  },
+  "bounty/inbox/orpts-sales-2026-12-14/westchester_sales_2023_current_briefkeys.psv": {
+   "n": 74,
+   "unit": "rows"
+  },
+  "bounty/inbox/person-check-resolution-2026-12-10/new-rochelle-resolution.csv": {
+   "n": 1767,
+   "unit": "rows"
+  },
+  "bounty/inbox/person-check-resolution-2026-12-10/peekskill-resolution.csv": {
+   "n": 1107,
+   "unit": "rows"
+  },
+  "bounty/inbox/person-check-resolution-2026-12-10/person-check-wave4-nr-remainder-2026-12-10.csv": {
+   "n": 290,
+   "unit": "rows"
+  },
+  "bounty/inbox/pipeline.csv": {
+   "n": 33,
+   "unit": "rows"
+  },
+  "bounty/inbox/precedents.csv": {
+   "n": 29,
+   "unit": "rows"
+  },
+  "bounty/inbox/price_updates.csv": {
+   "n": 1,
+   "unit": "rows"
+  },
+  "bounty/inbox/program_gaps_register_2026-12-07.csv": {
+   "n": 129,
+   "unit": "rows"
+  },
+  "bounty/inbox/program_params_update_2026-12-06.csv": {
+   "n": 29,
+   "unit": "rows"
+  },
+  "bounty/inbox/rent_schedule.csv": {
+   "n": 904,
+   "unit": "rows"
+  },
+  "bounty/inbox/rules.csv": {
+   "n": 125,
+   "unit": "rows"
+  },
+  "bounty/inbox/screen.csv": {
+   "n": 69,
+   "unit": "rows"
+  },
+  "bounty/inbox/status.csv": {
+   "n": 11,
+   "unit": "rows"
+  },
+  "bounty/inbox/sub-extraction-2026-12-12/projects.csv": {
+   "n": 362,
+   "unit": "rows"
+  },
+  "bounty/inbox/sub-extraction-2026-12-12/team.csv": {
+   "n": 1554,
+   "unit": "rows"
+  },
+  "bounty/inbox/underwriting.csv": {
+   "n": 89,
+   "unit": "rows"
+  },
+  "bounty/inbox/underwriting_rerun_inputs.csv": {
+   "n": 49,
+   "unit": "rows"
+  },
+  "bounty/inbox/watch_extra.csv": {
+   "n": 3,
+   "unit": "rows"
+  },
+  "bounty/inbox/zoning.csv": {
+   "n": 105,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx": {
+   "n": 25,
+   "unit": "files"
+  },
+  "bounty/snapshot/bx/acris_doc_types.csv.gz": {
+   "n": 126,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/acris_legals.csv.gz": {
+   "n": 21901,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/acris_master.csv.gz": {
+   "n": 19264,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/acris_parties.csv.gz": {
+   "n": 50569,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dec_remediation.csv.gz": {
+   "n": 9276,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dec_spills.csv.gz": {
+   "n": 15199,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dob_filings.csv.gz": {
+   "n": 225318,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dobnow_nb_dm.csv.gz": {
+   "n": 11894,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/dof_valuation.csv.gz": {
+   "n": 218844,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/e_designations.csv.gz": {
+   "n": 1665,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/hud_qct_dda.csv.gz": {
+   "n": 89169,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/lot_context.csv.gz": {
+   "n": 89169,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/pluto.csv.gz": {
+   "n": 89169,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/zap_bbls.csv.gz": {
+   "n": 5928,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/zap_projects.csv.gz": {
+   "n": 2209,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/zola_layers.csv.gz": {
+   "n": 89169,
+   "unit": "rows"
+  },
+  "bounty/snapshot/bx/ztld.csv.gz": {
+   "n": 89301,
+   "unit": "rows"
+  },
+  "bounty/snapshot/manifest.json": {
+   "n": 3,
+   "unit": "keys"
+  }
+ },
+ "run_utc": "2026-12-15T14:33:56Z"
+}
