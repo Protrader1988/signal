@@ -3,7 +3,9 @@ Usage: python expansion_town.py <slug> [<slug> ...]
 Reads the town's verified rules (bounty/rules/expansion/towns/<slug>_rules.json, built only from Muse's verified pack) and its parcel
 snapshot (bounty/snapshot/<slug>/parcels.csv), then writes, in the same formats as the six live towns:
   bounty/data/<slug>_envelope.csv, bounty/data/town_briefs/<slug>/*.md, bounty/data/town_finder_<slug>.csv, bounty/data/town_build_<slug>.json
-Pricing is Nikko's only: actual price (current ask, else recorded arm's-length whole-parcel sale) against the $120 screen and $125 ceiling;
+Pricing is Nikko's only (correction, Dec 14, 2026): ceiling = lawful BSF x $120, or x $125 where approvals are in hand; hard costs $200-250/SF ($200 floor);
+a live ask or broker-confirmed figure prints its $/BSF beside the ceiling (at / under / over); a recorded sale is a dated reference line, never a verdict;
+no rents, taxes or NOI at the town stage (full underwriting is per property at decision stage only);
 ceiling math where there is no actual price; assessed value a reference line; hard $200-250/SF ($200 floor), TDC $350-400/SF.
 Existing apartment buildings (the class-411 equivalent), condominium units and public / institutional parcels are set aside and counted.
 Nothing here releases a town: status comes from town_release.json (HELD unless released by Nikko after Muse's verification)."""
@@ -188,6 +190,7 @@ def asks(R, rows):
         if k not in out or l["date"] > out[k][1]: out[k] = (pr, l["date"], f"listing ask ({l.get('source') or 'listings.csv'})")
     return out, withdrawn
 
+APPROVED = {(r["town"], r["printkey"]): r for r in (csv.DictReader(open(os.path.join(ROOT, "inbox", "approvals_in_hand.csv"))) if os.path.exists(os.path.join(ROOT, "inbox", "approvals_in_hand.csv")) else []) if r.get("source")}
 def run(slug):
     R = json.load(open(os.path.join(ROOT, "rules", "expansion", "towns", f"{slug}_rules.json")))
     meta = json.load(open(os.path.join(ROOT, "snapshot", slug, "parcels_meta.json")))
@@ -297,8 +300,13 @@ def run(slug):
         sale = ASKS.get(pk) or SALES.get(("pid", pk)) or SALES.get(("addr", k))
         acq = sale[0] if sale else None
         psf = acq / bsf if acq is not None and bsf else None
-        c125, c120 = bsf * 125, bsf * 120
-        screen = ("NO ACTUAL PRICE (ceiling math: max land at $125/BSF)" if psf is None else "PASS at $120/BSF" if psf <= 120 else "PASS only with approvals ($125/BSF)" if psf <= 125 else "FAIL (> $125/BSF)")
+        ap = APPROVED.get((slug, pk))
+        rate = 125 if ap else 120
+        ceil = bsf * rate
+        rate_txt = f"${rate}/BSF, " + ("approvals in hand: " + ap["source"] if ap else "approvals not in hand")
+        live = sale is not None and (sale[2].startswith("listing") or "broker" in sale[2])
+        pos = None if psf is None else ("at the ceiling" if abs(psf - rate) < 0.5 else "under the ceiling" if psf < rate else "over the ceiling")
+        screen = (f"LIVE PRICE {pos}" if live else f"CEILING-ONLY (recorded sale {pos}; reference only)" if psf is not None else "CEILING-ONLY")
         av = p.get("Assessed_Total") or p.get("assessed_total") or ""
         av_ref = f"assessed total ${float(av):,.0f} on the {B['basis'].split(' (')[0]} (reference only; not a price; no verdict rests on it)" if str(av).strip() not in ("", "None", "0", "0.0") else "assessed value not on the parcel layer"
         cama_sale = ""
@@ -319,24 +327,24 @@ def run(slug):
         lines += [f"- {x}" for x in R.get("town_lines", [])]
         lines += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",
                   "## 3. Price",
-                  (f"- Acquisition (actual): ${acq:,.0f}, {'ask ' + sale[1] if sale[2].startswith('listing') else 'recorded arm' + chr(39) + 's-length sale ' + sale[1]} ({sale[2]}; LOCAL OBSERVED)" if acq is not None else "- Acquisition: NO ACTUAL PRICE in hand (no recorded arm's-length sale since " + R.get("sales", {}).get("since", "2023-01-01") + ", listing or contract)"),
-                  (f"- Acquisition per buildable SF: ${psf:,.0f}/BSF; screen: {screen}" if psf is not None else f"- Ceiling the site can pay: {int(bsf):,} lawful BSF x $125 = ${c125:,.0f} maximum land (${c120:,.0f} at the $120 as-of-right screen); no verdict without an actual price"),
+                  f"- Ceiling: {int(bsf):,} lawful BSF x ${rate} = ${ceil:,.0f} maximum land ({rate_txt})",
+                  (f"- Live price: ${acq:,.0f}, {'ask ' + sale[1] if sale[2].startswith('listing') else 'broker-confirmed ' + sale[1]} ({sale[2]}); ${psf:,.2f}/BSF, {pos} (${rate}/BSF)" if live else
+                   f"- Recorded sale {sale[1]} (reference only; not a verdict): ${acq:,.0f}, ${psf:,.2f}/BSF, {pos} ({sale[2]})" if psf is not None else
+                   "- No live ask or broker-confirmed figure: off-market, no price assumed"),
                   f"- Assessed value: {av_ref}",
                   *([f"- {cama_sale}"] if cama_sale and acq is None else []),
                   *([f"- {WITHDRAWN[pk]}"] if pk in WITHDRAWN else []),
                   f"- Hard cost: ${bsf * 200:,.0f} to ${bsf * 250:,.0f} ($200 to $250/SF; $200 is a floor)",
-                  f"- TDC: ${bsf * 350:,.0f} to ${bsf * 400:,.0f} ($350 to $400/SF)",
-                  (f"- All-in with acquisition: ${acq + bsf * 350:,.0f} to ${acq + bsf * 400:,.0f} (${(acq + bsf * 350) / units:,.0f} to ${(acq + bsf * 400) / units:,.0f} per unit)" if acq is not None else f"- All-in at the $125 ceiling: ${c125 + bsf * 350:,.0f} to ${c125 + bsf * 400:,.0f} (${(c125 + bsf * 350) / units:,.0f} to ${(c125 + bsf * 400) / units:,.0f} per unit)"),
                   "", "---",
-                  f"- Complete and cited: site, district, envelope, parking rule{', actual acquisition, screen' if psf is not None else ', ceiling math'}, cost conventions",
-                  f"- UNREAD or MISSING: bedroom mix (parking count){'; actual price (no recorded sale, listing or contract)' if psf is None else ''}" + ("; " + "; ".join(x for x in [e['flags']] if 'UNREAD' in x) if 'UNREAD' in e['flags'] else ""),
+                  f"- Complete and cited: site, district, envelope, parking rule, ceiling ({rate_txt}), hard-cost band" + (", live price position" if live else ", recorded-sale reference" if psf is not None else ""),
+                  f"- UNREAD or MISSING: bedroom mix (parking count){'' if live else '; live price (no ask or broker-confirmed figure)'}" + ("; " + "; ".join(x for x in [e['flags']] if 'UNREAD' in x) if 'UNREAD' in e['flags'] else ""),
                   "- Acceptance: see bounty/data/acceptance_run.md"]
         open(os.path.join(out_dir, re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"), "w").write("\n".join(lines) + "\n")
         finder.append({"town": slug, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"],
                        "acq": "" if acq is None else round(acq), "acq_basis": (f"ask {sale[1]}" if sale[2].startswith("listing") else f"recorded sale {sale[1]}") if sale else "NO ACTUAL PRICE",
-                       "acq_per_bsf": "" if psf is None else round(psf, 1), "max_land_125": round(c125), "price_reference": WITHDRAWN.get(pk, ""), "screen": screen, "owner": owner, "class": cls, "status": status})
+                       "acq_per_bsf": "" if psf is None else round(psf, 2), "ceiling": round(ceil), "ceiling_rate": rate_txt, "position": pos or "", "price_kind": ("live" if live else "recorded sale reference" if psf is not None else "off-market"), "price_reference": WITHDRAWN.get(pk, ""), "screen": screen, "owner": owner, "class": cls, "status": status})
     finder.sort(key=lambda x: (x["acq_per_bsf"] == "", x["acq_per_bsf"] if x["acq_per_bsf"] != "" else 0))
-    cols = ["town", "printkey", "address", "district", "units", "bsf", "lot_sf", "acq", "acq_basis", "acq_per_bsf", "max_land_125", "price_reference", "screen", "owner", "class", "status"]
+    cols = ["town", "printkey", "address", "district", "units", "bsf", "lot_sf", "acq", "acq_basis", "acq_per_bsf", "ceiling", "ceiling_rate", "position", "price_kind", "price_reference", "screen", "owner", "class", "status"]
     with open(os.path.join(ROOT, "data", f"town_finder_{slug}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(finder)
     summary = {"town": R["name"], "built": "2026-12-14", "status": status, "parcels": len(par), "parcels_without_district": missing_dist,

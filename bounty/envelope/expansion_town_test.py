@@ -48,20 +48,24 @@ for t in towns:
     ok(not bad3, f"XT3 {t}: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed")
     bad4 = []
     for x in fin:
+        rate = 125 if "approvals in hand:" in x["ceiling_rate"] else 120
+        if abs(int(x["ceiling"]) - int(x["bsf"]) * rate) > 1: bad4.append(x["printkey"]); continue
         if x["acq"]:
             psf = float(x["acq"]) / float(x["bsf"])
-            exp = "PASS at $120/BSF" if psf <= 120 else "PASS only with approvals ($125/BSF)" if psf <= 125 else "FAIL (> $125/BSF)"
-            if abs(psf - float(x["acq_per_bsf"])) > 0.06 or x["screen"] != exp or not re.match(r"(ask|recorded sale) \d{4}-\d{2}-\d{2}$", x["acq_basis"]): bad4.append(x["printkey"])
-        elif x["screen"] != "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)" or int(x["max_land_125"]) != int(x["bsf"]) * 125 or x["acq_basis"] != "NO ACTUAL PRICE": bad4.append(x["printkey"])
-    ok(not bad4, f"XT4 {t}: every verdict rests on an actual price (ask or recorded arm's-length sale, dated) with $/BSF recomputed; no price means ceiling math at $125/BSF and no verdict ({sum(1 for x in fin if x['acq'])} priced, {sum(1 for x in fin if not x['acq'])} ceiling-only)")
+            pos = "at the ceiling" if abs(psf - rate) < 0.5 else "under the ceiling" if psf < rate else "over the ceiling"
+            live = x["price_kind"] == "live"
+            exp = f"LIVE PRICE {pos}" if live else f"CEILING-ONLY (recorded sale {pos}; reference only)"
+            if abs(psf - float(x["acq_per_bsf"])) > 0.01 or x["screen"] != exp or x["position"] != pos or not re.match(r"(ask|recorded sale|broker) \d{4}-\d{2}-\d{2}$", x["acq_basis"]): bad4.append(x["printkey"])
+        elif x["screen"] != "CEILING-ONLY" or x["position"] or x["price_kind"] != "off-market": bad4.append(x["printkey"])
+    ok(not bad4, f"XT4 {t}: ceiling = BSF x $120 (x $125 only with approvals in hand) on every brief; a live price prints its $/BSF position beside the ceiling; a recorded sale is a reference line, never a verdict; off-market carries no price ({sum(1 for x in fin if x['price_kind'] == 'live')} live, {sum(1 for x in fin if x['price_kind'] == 'recorded sale reference')} recorded reference, {sum(1 for x in fin if x['price_kind'] == 'off-market')} off-market)")
     files = {os.path.basename(f)[:-3] for f in glob.glob(os.path.join(bdir, "*.md"))}
     want = {re.sub(r"[^A-Za-z0-9._-]+", "_", x["printkey"]) for x in fin}
     ok(files == want, f"XT5 {t}: one brief file per finder row and no orphan briefs ({len(files)} files, {len(want)} rows)")
     blanks = []
     for f in glob.glob(os.path.join(bdir, "*.md")):
         s = open(f).read()
-        if re.search(r"owner of record ,|district ;|\bNone\b|\bnan\b|: \n|\(\)\s*,", s) or "Hard cost: $" not in s or "Ceiling" not in s and "Acquisition per buildable SF" not in s: blanks.append(os.path.basename(f))
-    ok(not blanks, f"XT6 {t}: no blank, None or placeholder field in any brief; every brief carries cost conventions and either the screen or ceiling math ({len(blanks)} defective)")
+        if re.search(r"owner of record ,|district ;|\bNone\b|\bnan\b|: \n|\(\)\s*,", s) or "Hard cost: $" not in s or "- Ceiling: " not in s or re.search(r"\bTDC\b|\brent\b|\bNOI\b|tax rate", s): blanks.append(os.path.basename(f))
+    ok(not blanks, f"XT6 {t}: no blank, None or placeholder field in any brief; every brief carries the ceiling and the hard-cost band and no rent, tax or NOI input ({len(blanks)} defective)")
     rel = REL.get(t, {})
     held = all(("HELD" in x["status"]) != bool(rel.get("released")) for x in fin)
     ok(held, f"XT7 {t}: release state matches town_release.json ({'released' if rel.get('released') else 'HELD: not live until Muse verifies and Nikko releases'})")

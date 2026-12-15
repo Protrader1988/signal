@@ -12,14 +12,12 @@
 - Inclusionary §7.6.C reaches 5+ unit projects in these zones
 - Parking: per §6.2 (spaces only); parking needs assessment with the Summary Review site plan (§6.2.F.1.a), in spaces (New Canaan Zoning Regulations §6.2); bedroom mix not set, so the count prints as a rule; no parking cost
 ## 3. Price
-- Acquisition: NO ACTUAL PRICE in hand (no recorded arm's-length sale since 2023-01-01, listing or contract)
-- Ceiling the site can pay: 8,745 lawful BSF x $125 = $1,093,125 maximum land ($1,049,400 at the $120 as-of-right screen); no verdict without an actual price
+- Ceiling: 8,745 lawful BSF x $120 = $1,049,400 maximum land ($120/BSF, approvals not in hand)
+- No live ask or broker-confirmed figure: off-market, no price assumed
 - Assessed value: assessed value not on the parcel layer
 - Hard cost: $1,749,000 to $2,186,250 ($200 to $250/SF; $200 is a floor)
-- TDC: $3,060,750 to $3,498,000 ($350 to $400/SF)
-- All-in at the $125 ceiling: $4,153,875 to $4,591,125 ($377,625 to $417,375 per unit)
 
 ---
-- Complete and cited: site, district, envelope, parking rule, ceiling math, cost conventions
-- UNREAD or MISSING: bedroom mix (parking count); actual price (no recorded sale, listing or contract)
+- Complete and cited: site, district, envelope, parking rule, ceiling ($120/BSF, approvals not in hand), hard-cost band
+- UNREAD or MISSING: bedroom mix (parking count); live price (no ask or broker-confirmed figure)
 - Acceptance: see bounty/data/acceptance_run.md

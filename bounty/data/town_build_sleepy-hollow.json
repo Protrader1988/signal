@@ -49,9 +49,9 @@
   "units on a shared common lot (one polygon, several parcel keys: condo / association)": 2
  },
  "screen": {
-  "PASS at $120/BSF": 2,
-  "FAIL (> $125/BSF)": 3,
-  "NO ACTUAL PRICE (ceiling math: max land at $125/BSF)": 89
+  "CEILING-ONLY (recorded sale under the ceiling; reference only)": 2,
+  "CEILING-ONLY (recorded sale over the ceiling; reference only)": 3,
+  "CEILING-ONLY": 89
  },
  "recorded_sales_in_hand": 5,
  "sales_gap": "",
