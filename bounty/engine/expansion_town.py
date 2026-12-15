@@ -299,12 +299,13 @@ def run(slug):
         if re.search(B["public"], cls) or PUBLIC_OWNER.search(owner): setaside["public / institutional / exempt"] += 1; continue
         d, units, bsf = e["district"], e["units"], float(e["bsf"])
         k = norm_addr(e["address"] or "")
-        sale = ASKS.get(pk) or SALES.get(("pid", pk)) or SALES.get(("addr", k))
+        ask = ASKS.get(pk)                                                   # active listing asks only (an ask that is no longer active is not in ASKS)
+        rec = SALES.get(("pid", pk)) or SALES.get(("addr", k))               # recorded sale: display-only background context
         ap = APPROVED.get((slug, pk))
-        live = sale is not None and (sale[2].startswith("listing") or "broker" in sale[2])
-        basis = ("NO ACTUAL PRICE" if sale is None else "BROKER-CONFIRMED" if "broker" in sale[2] else "LIVE ASK" if live else "RECORDED SALE (reference only)")
-        PF = TS.price_fields(bsf, None if sale is None else float(sale[0]), basis, bool(ap))   # the only constructor of price fields (fail-closed)
-        acq, psf, rate, ceil, pos, screen = PF["acq"], PF["psf"], PF["rate"], PF["ceiling"], PF["position"], PF["screen"]
+        basis = "NO ACTUAL PRICE" if ask is None else "BROKER-CONFIRMED" if "broker" in ask[2] else "LIVE ASK"
+        PF = TS.price_fields(bsf, None if ask is None else float(ask[0]), basis, bool(ap))   # the only constructor of price fields; it cannot see `rec`
+        askv, psf, rate, ceil, pos, screen = PF["ask"], PF["psf"], PF["rate"], PF["ceiling"], PF["position"], PF["screen"]
+        ctx = TS.recorded_context(float(rec[0]), rec[1], rec[2]) if rec else ""
         HL, HH = TS.hard_band()
         rate_txt = f"${rate}/BSF, " + ("approvals in hand: " + ap["source"] if ap else "approvals not in hand")
         av = p.get("Assessed_Total") or p.get("assessed_total") or ""
@@ -328,26 +329,26 @@ def run(slug):
         lines += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",
                   "## 3. Price",
                   f"- Ceiling: {int(bsf):,} lawful BSF x ${rate} = ${ceil:,.0f} maximum land ({rate_txt})",
-                  (f"- Live price: ${acq:,.0f}, {'ask ' + sale[1] if sale[2].startswith('listing') else 'broker-confirmed ' + sale[1]} ({sale[2]}); ${psf:,.2f}/BSF, {pos} (${rate}/BSF)" if live else
-                   f"- Recorded sale {sale[1]} (reference only; not a verdict): ${acq:,.0f}, ${psf:,.2f}/BSF, {pos} ({sale[2]})" if psf is not None else
-                   "- No live ask or broker-confirmed figure: off-market, no price assumed"),
+                  f"- Offer: ${PF['offer']:,.0f} (the ceiling math; no price input values the site)",
+                  (f"- Active ask: ${askv:,.0f} ({'broker-confirmed ' if basis == 'BROKER-CONFIRMED' else 'listing '}{ask[1]}; {ask[2]}); ${psf:,.2f}/BSF, {pos} (${rate}/BSF); the live number the offer negotiates against"
+                   if askv is not None else "- No active ask: off-market, no price input"),
+                  *([f"- {ctx}"] if ctx else []),
                   f"- Assessed value: {av_ref}",
-                  *([f"- {cama_sale}"] if cama_sale and acq is None else []),
-                  *([f"- {WITHDRAWN[pk]}"] if pk in WITHDRAWN else []),
+                  *([f"- {cama_sale}"] if cama_sale and not ctx else []),
                   f"- Hard cost: ${bsf * HL:,.0f} to ${bsf * HH:,.0f} (${HL} to ${HH}/SF; $200 is a floor)",
                   "", "---",
-                  f"- Complete and cited: site, district, envelope, parking rule, ceiling ({rate_txt}), hard-cost band" + (", live price position" if live else ", recorded-sale reference" if psf is not None else ""),
-                  f"- UNREAD or MISSING: bedroom mix (parking count){'' if live else '; live price (no ask or broker-confirmed figure)'}" + ("; " + "; ".join(x for x in [e['flags']] if 'UNREAD' in x) if 'UNREAD' in e['flags'] else ""),
+                  f"- Complete and cited: site, district, envelope, parking rule, ceiling and offer ({rate_txt}), hard-cost band" + (", active ask position" if askv is not None else ""),
+                  f"- UNREAD or MISSING: bedroom mix (parking count){'' if askv is not None else '; active ask (none on an active listing or broker figure)'}" + ("; " + "; ".join(x for x in [e['flags']] if 'UNREAD' in x) if 'UNREAD' in e['flags'] else ""),
                   "- Acceptance: see bounty/data/acceptance_run.md"]
         text = "\n".join(lines) + "\n"
         row = {"town": slug, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis,
-               "acq": "" if acq is None else round(acq), "acq_basis": (f"ask {sale[1]}" if sale[2].startswith("listing") else f"broker {sale[1]}" if "broker" in sale[2] else f"recorded sale {sale[1]}") if sale else "NO ACTUAL PRICE",
-               "acq_per_bsf": "" if psf is None else round(psf, 2), "ceiling": round(ceil), "ceiling_rate": rate_txt, "position": pos or "", "price_kind": PF["price_kind"],
-               "hard_low_psf": HL, "hard_high_psf": HH, "price_reference": WITHDRAWN.get(pk, ""), "screen": screen, "owner": owner, "class": cls, "status": status}
+               "ask": "" if askv is None else round(askv), "ask_basis": "" if ask is None else (f"broker-confirmed {ask[1]}" if basis == "BROKER-CONFIRMED" else f"active ask {ask[1]}"),
+               "ask_per_bsf": "" if psf is None else round(psf, 2), "ask_position": pos or "", "ceiling": ceil, "ceiling_rate": rate_txt, "offer": PF["offer"],
+               "hard_low_psf": HL, "hard_high_psf": HH, "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": status}
         TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(slug, pk, text)   # fail closed: one violation stops the town build
         open(os.path.join(out_dir, re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"), "w").write(text)
         finder.append({k: row[k] for k in TS.FIELDS})
-    finder.sort(key=lambda x: (x["acq_per_bsf"] == "", x["acq_per_bsf"] if x["acq_per_bsf"] != "" else 0))
+    finder.sort(key=lambda x: (x["ask_per_bsf"] == "", x["ask_per_bsf"] if x["ask_per_bsf"] != "" else 0, -x["bsf"]))
     cols = list(TS.FIELDS)
     with open(os.path.join(ROOT, "data", f"town_finder_{slug}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(finder)

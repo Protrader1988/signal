@@ -1,8 +1,12 @@
-"""Structural rules for town-stage briefs (Nikko, Dec 14, 2026). Fail-closed: every check raises; nothing is coerced, filled or defaulted.
+"""Structural rules for town-stage briefs (Nikko, Dec 14, 2026; recorded-sale and active-ask doctrine as restated Dec 14). Fail-closed:
+every check raises; nothing is coerced, filled or defaulted.
 
- 1. Price basis is an enumerated field: LIVE ASK / BROKER-CONFIRMED / RECORDED SALE (reference only) / NO ACTUAL PRICE. No other value is writable.
- 2. $/BSF computes only from a real price. With no real price the brief prints ceiling math only; a recorded sale never carries a verdict.
-    Ceiling = lawful BSF x $120, or x $125 only where approvals are in hand (a sourced approvals_in_hand row).
+ 1. Price basis is an enumerated field: LIVE ASK / BROKER-CONFIRMED / NO ACTUAL PRICE. No other value is writable.
+ 2. The offer is the ceiling math alone: lawful BSF x $120, or x $125 only where approvals are in hand (a sourced approvals_in_hand row).
+    An active ask (or broker-confirmed figure) prints with its $/BSF against the ceiling as the live number the offer negotiates against;
+    it never values the site. An ask that is no longer active comes off. Off-market sites carry no price input of any kind.
+    A recorded sale may print as background context only (recorded_sale_context: price and date, display-only): price_fields() takes no
+    recorded-sale argument, so no calculation can read it; no $/BSF is derived from it and no comparison against the ceiling is drawn.
  3. Hard cost is a band of $200-250/SF; any value outside 200-250 is rejected, so a brief below the $200 floor cannot be generated.
  4. Town-stage briefs have no rent, tax, NOI or debt fields: the schema below is closed, and the brief text is checked for those inputs.
  5. Missing inputs render only as named open items ("UNREAD or MISSING: ..."); a blank, None, nan or placeholder value is rejected.
@@ -12,14 +16,15 @@ import re
 class SchemaError(ValueError):
     pass
 
-PRICE_BASIS = ("LIVE ASK", "BROKER-CONFIRMED", "RECORDED SALE (reference only)", "NO ACTUAL PRICE")
+PRICE_BASIS = ("LIVE ASK", "BROKER-CONFIRMED", "NO ACTUAL PRICE")
 RATE_AS_OF_RIGHT, RATE_APPROVED = 120, 125
 HARD_LOW, HARD_HIGH = 200, 250
-FIELDS = ("town", "printkey", "address", "district", "units", "bsf", "lot_sf", "price_basis", "acq", "acq_basis", "acq_per_bsf",
-          "ceiling", "ceiling_rate", "position", "price_kind", "hard_low_psf", "hard_high_psf", "price_reference", "screen", "owner", "class", "status")
+FIELDS = ("town", "printkey", "address", "district", "units", "bsf", "lot_sf", "price_basis", "ask", "ask_basis", "ask_per_bsf", "ask_position",
+          "ceiling", "ceiling_rate", "offer", "hard_low_psf", "hard_high_psf", "recorded_sale_context", "screen", "owner", "class", "status")
+CONTEXT_FORBIDDEN = re.compile(r"/BSF|ceiling|under|over|PASS|FAIL|verdict|screen|per buildable", re.I)
 FORBIDDEN_FIELD = re.compile(r"rent|tax|noi|debt|loan|dscr|stack|cap_?rate|yield|recycle|tdc", re.I)
 FORBIDDEN_TEXT = re.compile(r"\b(rents?|rental income|NOI|net operating income|DSCR|debt|loan|stacked|tax rate|property tax(es)?|cap rate|yield on cost|recycle|TDC)\b", re.I)
-PLACEHOLDER = re.compile(r"\bNone\b|\bnan\b|\bNaN\b|(?i:\bTBD\b|\bn/a\b|\bplaceholder\b|\btemplate\b|\btown average\b|\bproxy\b)")
+PLACEHOLDER = re.compile(r"\bNone\b|\bnan\b|\bNaN\b|(?i:\bTBD\b|\bn/a\b|\bplaceholder\b|\btemplate (rent|price|value)s?\b|\btown average\b|\bproxy (price|value|rent|figure|acquisition)s?\b)")
 
 def hard_band(low=HARD_LOW, high=HARD_HIGH):
     for v in (low, high):
@@ -34,23 +39,28 @@ def ceiling_rate(approved):
 def position(psf, rate):
     return "at the ceiling" if abs(psf - rate) < 0.5 else "under the ceiling" if psf < rate else "over the ceiling"
 
-def price_fields(bsf, price, basis, approved):
-    """The only constructor of a brief's price fields."""
+def price_fields(bsf, ask, basis, approved):
+    """The only constructor of a brief's price fields. There is no recorded-sale parameter: a recorded sale cannot enter any calculation."""
     if basis not in PRICE_BASIS: raise SchemaError(f"price basis {basis!r} is not one of {PRICE_BASIS}")
     if not bsf or bsf <= 0: raise SchemaError("no lawful buildable SF: no brief")
     rate = ceiling_rate(approved)
-    out = {"price_basis": basis, "ceiling": round(bsf * rate), "rate": rate}
+    ceil = round(bsf * rate)
+    out = {"price_basis": basis, "ceiling": ceil, "offer": ceil, "rate": rate}
     if basis == "NO ACTUAL PRICE":
-        if price is not None: raise SchemaError("a price was supplied with basis NO ACTUAL PRICE")
-        out.update({"acq": None, "psf": None, "position": None, "screen": "CEILING-ONLY", "price_kind": "off-market"})
+        if ask is not None: raise SchemaError("a price was supplied with basis NO ACTUAL PRICE (off-market sites carry no price input)")
+        out.update({"ask": None, "psf": None, "position": None, "screen": "CEILING-ONLY"})
         return out
-    if price is None or not isinstance(price, (int, float)) or price <= 0: raise SchemaError(f"basis {basis} needs a real price; got {price!r}")
-    psf = price / bsf; pos = position(psf, rate)
-    if basis == "RECORDED SALE (reference only)":
-        out.update({"acq": price, "psf": psf, "position": pos, "screen": f"CEILING-ONLY (recorded sale {pos}; reference only)", "price_kind": "recorded sale reference"})
-    else:
-        out.update({"acq": price, "psf": psf, "position": pos, "screen": f"LIVE PRICE {pos}", "price_kind": "live"})
+    if ask is None or not isinstance(ask, (int, float)) or ask <= 0: raise SchemaError(f"basis {basis} needs an active ask or broker figure; got {ask!r}")
+    psf = ask / bsf; pos = position(psf, rate)
+    out.update({"ask": ask, "psf": psf, "position": pos, "screen": f"{basis} {pos}; offer at the ceiling"})
     return out
+
+def recorded_context(price, date, source):
+    """Display-only background line for a recorded sale: price and date, nothing derived."""
+    if not (isinstance(price, (int, float)) and price > 0 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(date))): raise SchemaError("recorded sale context needs a price and an ISO date")
+    s = f"Recorded sale {date}: ${price:,.0f} ({source}); background context only"
+    if CONTEXT_FORBIDDEN.search(source): raise SchemaError("recorded-sale source text carries a comparison or verdict word")
+    return s
 
 def check_row(r):
     """Validate one finder row; raises SchemaError naming the brief."""
@@ -68,18 +78,21 @@ def check_row(r):
     rate = ceiling_rate(approved)
     if not str(r["ceiling_rate"]).startswith(f"${rate}/BSF"): bad("ceiling rate text does not match the approvals state")
     if abs(float(r["ceiling"]) - bsf * rate) > 1: bad(f"ceiling {r['ceiling']} is not BSF x ${rate}")
+    if str(r["offer"]) != str(r["ceiling"]): bad("the offer is not the ceiling math")
+    ctx = str(r["recorded_sale_context"] or "")
+    if ctx and (CONTEXT_FORBIDDEN.search(ctx.split("(")[0] + ctx.split(")")[-1]) or not re.fullmatch(r"Recorded sale \d{4}-\d{2}-\d{2}: \$[\d,]+ \(.+\); background context only", ctx)):
+        bad("recorded-sale context is not display-only (it carries a derived figure, comparison or verdict)")
     if r["price_basis"] == "NO ACTUAL PRICE":
-        if any(str(r[k]).strip() for k in ("acq", "acq_per_bsf", "position")): bad("NO ACTUAL PRICE row carries a price, $/BSF or position")
-        if r["screen"] != "CEILING-ONLY" or r["price_kind"] != "off-market": bad("NO ACTUAL PRICE row must print ceiling math only")
+        if any(str(r[k]).strip() for k in ("ask", "ask_basis", "ask_per_bsf", "ask_position")): bad("NO ACTUAL PRICE row carries an ask, $/BSF or position")
+        if r["screen"] != "CEILING-ONLY": bad("NO ACTUAL PRICE row must print ceiling math only")
     else:
-        try: acq = float(r["acq"]); psf = float(r["acq_per_bsf"])
-        except (TypeError, ValueError): bad("priced row without a numeric price and $/BSF")
-        if acq <= 0 or abs(acq / bsf - psf) > 0.01: bad("$/BSF does not compute from the real price")
-        if r["position"] != position(acq / bsf, rate): bad("position does not match $/BSF against the ceiling")
-        if r["price_basis"] == "RECORDED SALE (reference only)":
-            if not r["screen"].startswith("CEILING-ONLY") or "reference only" not in r["screen"] or r["price_kind"] != "recorded sale reference": bad("a recorded sale carries a verdict")
-        elif r["screen"] != f"LIVE PRICE {r['position']}" or r["price_kind"] != "live": bad("live price screen malformed")
-    for k in ("town", "printkey", "district", "units", "bsf", "lot_sf", "ceiling", "ceiling_rate", "screen", "status", "price_basis"):
+        try: ask = float(r["ask"]); psf = float(r["ask_per_bsf"])
+        except (TypeError, ValueError): bad("live row without a numeric ask and $/BSF")
+        if ask <= 0 or abs(ask / bsf - psf) > 0.01: bad("$/BSF does not compute from the active ask")
+        if r["ask_position"] != position(ask / bsf, rate): bad("position does not match $/BSF against the ceiling")
+        if r["screen"] != f"{r['price_basis']} {r['ask_position']}; offer at the ceiling": bad("live screen malformed")
+        if not re.match(r"(active ask|broker-confirmed) \d{4}-\d{2}-\d{2}", str(r["ask_basis"])): bad("ask basis must name an active listing or broker figure with its date")
+    for k in ("town", "printkey", "district", "units", "bsf", "lot_sf", "ceiling", "ceiling_rate", "offer", "screen", "status", "price_basis"):
         v = str(r[k]).strip()
         if not v or PLACEHOLDER.search(v): bad(f"field {k} is blank or a placeholder ({v!r}); a missing input must be a named open item")
     return True
@@ -89,7 +102,10 @@ def check_brief(town, pk, text):
     body = text[text.find("## 2."):] if "## 2." in text else text   # section 1 carries the owner of record verbatim (an owner name may contain "LOAN"); inputs live in 2 onward
     m = FORBIDDEN_TEXT.search(body)
     if m: bad(f"town-stage brief carries a decision-stage input ({m.group(0)!r})")
-    if "\n- Ceiling: " not in text: bad("no ceiling line")
+    if "\n- Ceiling: " not in text or "\n- Offer: " not in text: bad("no ceiling or offer line")
+    for l in text.splitlines():
+        if re.match(r"- Recorded sale \d", l) and (not l.rstrip().endswith("background context only") or CONTEXT_FORBIDDEN.search(re.sub(r"\(.*\)", "", l))): bad(f"recorded-sale line is not display-only: {l!r}")
+        if re.search(r"screen: (PASS|FAIL)|^- All-in|^- TDC", l): bad(f"retired verdict or cost line: {l!r}")
     if "($200 to $250/SF; $200 is a floor)" not in text: bad("no hard-cost band line")
     hc = re.search(r"Hard cost: \$([\d,]+) to \$([\d,]+)", text)
     bsf = re.search(r"; ([\d,]+) SF buildable", text)

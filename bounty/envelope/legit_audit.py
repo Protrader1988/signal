@@ -266,7 +266,7 @@ for l in L:
         if v in (None, "", []) or (isinstance(v, str) and v.strip().lower() in ("standard", "n/a", "tbd", "none", "-", "—")): blank[(l["town"], k)] += 1; defect("N1 blank or placeholder field", f"{l['town']} {l['key']} {k}")
         if isinstance(v, str) and v.startswith("MISSING") and "route:" not in v: blank[(l["town"], k + " (MISSING without route)")] += 1; defect("N1 MISSING without its route", f"{l['town']} {l['key']} {k}")
     if not l.get("cls"): blank[(l["town"], "class")] += 1; defect("N1 blank or placeholder field", f"{l['town']} {l['key']} class")
-    if l["acq"] is None and not (l["screen"].startswith("NO ACTUAL PRICE") or l["tk"] == "bronx"): defect("N1 no price and no ceiling statement", f"{l['town']} {l['key']}")
+    if l["acq"] is None and not (l["screen"].startswith("NO ACTUAL PRICE") or l["screen"] == "CEILING-ONLY" or l["tk"] == "bronx"): defect("N1 no price and no ceiling statement", f"{l['town']} {l['key']}")
 miss = sum(1 for l in L for k in ("owner", "cls") if str(l.get(k) or "").startswith("MISSING"))
 ok(not blank, f"LN no-blanks gate: every field of all {len(L)} lots is populated from its source, or is a named open item with its route ({miss} MISSING items, each with a route); blanks or placeholders: {sum(blank.values())}")
 # ---------------- D. claims with nothing behind them ----------------

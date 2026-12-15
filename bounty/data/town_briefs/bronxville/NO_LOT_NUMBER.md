@@ -12,11 +12,12 @@
 - Parking: Residence B / C / D 1.5 spaces per unit (1.0 in D next to a municipal lot); Central Business A and Service Business B 1 per studio, 2 per other unit, reducible by the Planning Board, in spaces (Bronxville Ch. 310 §§310-11J to 310-15E); bedroom mix not set, so the count prints as a rule; no parking cost
 ## 3. Price
 - Ceiling: 17,019 lawful BSF x $120 = $2,042,280 maximum land ($120/BSF, approvals not in hand)
-- No live ask or broker-confirmed figure: off-market, no price assumed
+- Offer: $2,042,280 (the ceiling math; no price input values the site)
+- No active ask: off-market, no price input
 - Assessed value: assessed value not on the parcel layer
 - Hard cost: $3,403,800 to $4,254,750 ($200 to $250/SF; $200 is a floor)
 
 ---
-- Complete and cited: site, district, envelope, parking rule, ceiling ($120/BSF, approvals not in hand), hard-cost band
-- UNREAD or MISSING: bedroom mix (parking count); live price (no ask or broker-confirmed figure)
+- Complete and cited: site, district, envelope, parking rule, ceiling and offer ($120/BSF, approvals not in hand), hard-cost band
+- UNREAD or MISSING: bedroom mix (parking count); active ask (none on an active listing or broker figure)
 - Acceptance: see bounty/data/acceptance_run.md

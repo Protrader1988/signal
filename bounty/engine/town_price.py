@@ -50,6 +50,9 @@ TOWN_LINES = {
 SWIS_TOWN = {"551700": "white-plains", "550800": "mount-vernon", "551000": "new-rochelle", "551200": "peekskill", "554801": "port-chester", "551800": "yonkers"}
 sys.path.insert(0, os.path.join(ROOT, "ui"))
 from names_addr import norm_addr
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import town_schema as TS
+APPROVED = {(r["town"], r["printkey"]): r for r in (csv.DictReader(open(os.path.join(ROOT, "inbox", "approvals_in_hand.csv"))) if os.path.exists(os.path.join(ROOT, "inbox", "approvals_in_hand.csv")) else []) if r.get("source")}
 WITHDRAWN = {}
 def asks(town, env):
     """Listing asks from the platform's own listings file (bounty/inbox/listings.csv), matched to a parcel by normalized address in the town."""
@@ -64,8 +67,7 @@ def asks(town, env):
         try: pr = float(l.get("price") or 0)
         except ValueError: continue
         k = ix.get(norm_addr(l.get("address", "")))
-        if pr > 0 and k and k in ST:
-            WITHDRAWN[k] = f"Ask ${pr:,.0f} (listing {l['date']}) is not live: {ST[k]['status']} per {ST[k]['source']} ({ST[k]['date']}); reference only, not a price basis"; continue
+        if pr > 0 and k and k in ST: continue   # the listing is no longer active (listing_status.json): the ask comes off (Nikko, Dec 14)
         if pr > 0 and k and (k not in out or l["date"] > out[k][1]): out[k] = (pr, l["date"], f"listing ask ({l.get('source') or 'listings.csv'})")
     return out
 def actual_prices(town):
@@ -97,8 +99,13 @@ def actual_prices(town):
     return out
 def run(town):
     rel_t = REL.get(town, {})
-    banner = f"**LIVE: released by {rel_t['by']} on {rel_t['date']} after {rel_t['verified_by']}'s verification.**" if rel_t.get("released") else "**HELD: not live until Muse verifies.**"
-    status = f"LIVE (released {rel_t['date']})" if rel_t.get("released") else "HELD for Muse verification"
+    sc = rel_t.get("schema_conversion", {})
+    if sc.get("held"):
+        banner = f"**HELD: schema conversion {sc['date']} ({sc['by']}'s direction); not live until Muse verifies and Nikko releases. The prior form was released by {rel_t.get('by')} on {rel_t.get('date')}.**"
+        status = f"HELD for Muse verification (schema conversion {sc['date']})"
+    else:
+        banner = f"**LIVE: released by {rel_t['by']} on {rel_t['date']} after {rel_t['verified_by']}'s verification.**" if rel_t.get("released") else "**HELD: not live until Muse verifies.**"
+        status = f"LIVE (released {rel_t['date']})" if rel_t.get("released") else "HELD for Muse verification"
     env = list(csv.DictReader(open(os.path.join(ROOT, "data", {"white-plains": "wp_envelope.csv", "mount-vernon": "mv_envelope.csv"}.get(town, f"{town}_envelope.csv")))))
     rp = os.path.join(SNAP, town, "roll.csv.gz")
     if not os.path.exists(rp): print(f"{town}: roll snapshot MISSING ({rp}); pricing not run"); return
@@ -133,28 +140,32 @@ def run(town):
         if PUBLIC.search(owner) or re.fullmatch(r"\s*(THE )?(CITY|WHITE PLAINS|MOUNT VERNON|MT VERNON|WESTCHESTER)( CITY| COUNTY)?\s*", owner, re.I) or cls[:1] in ("6", "7", "8", "9") or str((r or {}).get("roll_section") or "").strip() == "8":
             set_aside += 1; continue
         bsf = float(e["bsf"])
-        sale = ASKS.get(pk) or SALES.get(pk)    # a current ask is the market's price today; a recorded sale is the price it last traded at
-        acq = sale[0] if sale else None
-        psf = acq / bsf if acq is not None and bsf else None
-        ceil125, ceil120 = bsf * 125, bsf * 120
-        screen = ("NO ACTUAL PRICE (ceiling math: max land at $125/BSF)" if psf is None else "PASS at $120/BSF" if psf <= 120 else "PASS only with approvals ($125/BSF)" if psf <= 125 else "FAIL (> $125/BSF)")
-        if psf is None: missing += 1
+        ask = ASKS.get(pk)        # active listing asks only
+        rec = SALES.get(pk)       # recorded sale: display-only background context
+        ap = APPROVED.get((town, pk))
+        basis_p = "NO ACTUAL PRICE" if ask is None else "BROKER-CONFIRMED" if "broker" in ask[2] else "LIVE ASK"
+        PF = TS.price_fields(bsf, None if ask is None else float(ask[0]), basis_p, bool(ap))   # cannot see `rec`
+        askv, psf, rate, ceil, pos, screen = PF["ask"], PF["psf"], PF["rate"], PF["ceiling"], PF["position"], PF["screen"]
+        ctx = TS.recorded_context(float(rec[0]), rec[1], rec[2]) if rec else ""
+        HL, HH = TS.hard_band()
+        rate_txt = f"${rate}/BSF, " + ("approvals in hand: " + ap["source"] if ap else "approvals not in hand")
+        if askv is None: missing += 1
         av_ref = (f"assessed total ${float(r['assessment_total']):,.0f} on the NYS {rel} (reference only; not a price; no verdict rests on it)" if r and (r.get("assessment_total") or "").strip() else "assessed value not on the roll")
         pk_txt, pk_src = PARK[town](d)
         basis = e.get("district_basis") or "City zoning layer (ZoningWPcurrent) joined to county parcels; Muse-verified pack"
         flags = "; ".join(x for x in [e.get("flags", ""), "district depiction: COUNTY DEPICTION" if "COUNTY DEPICTION" in basis else "", "RMF-SC overlay text on this parcel; overlay footprint not parcel-accurate" if "RMF-SC" in (e.get("county_overlay") or "") else ""] if x)
         held_d = d in rel_t.get("held_districts", [])
         rp = rel_t.get("repricing", {})
-        if held_d and rel_t.get("mvw", {}).get("held", True) is not False:
+        if held_d and rel_t.get("mvw", {}).get("held", True) is not False and not sc.get("held"):
             row_banner, row_status = f"**HELD: not live until Muse verifies ({d}, Option 3 massing convention adopted Dec 13).**", "HELD for Muse verification"
         else:
             row_banner, row_status = banner, status
-            if rp.get("held"):
+            if rp.get("held") and not sc.get("held"):
                 row_banner += f"\n\n**Re-pricing {rp['date']} (Nikko's conventions only; no proxy acquisition): HELD for Muse's verification.**"
                 row_status += "; re-pricing HELD for Muse verification"
         lines = [f"# {e['address']} ({pk}), {NAMES[town]}, NY",
                  "", row_banner, "",
-                 "## 1. Site", f"- Print key {pk}; lot {int(float(e['lot_sf'])):,} SF; property class {cls or 'n/a'}; owner of record {owner or 'n/a'} (NYS {rel})",
+                 "## 1. Site", f"- Print key {pk}; lot {int(float(e['lot_sf'])):,} SF; property class {cls or 'MISSING on the roll'}; owner of record {owner or 'MISSING on the roll'} (NYS {rel})",
                  f"- District {d}; basis: {basis}",
                  "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e.get('envelope_basis') or e.get('basis')}; 795 SF/unit divisor)"]
         if flags: lines.append(f"- Flags (not priced): {flags}")
@@ -165,31 +176,30 @@ def run(town):
             lines.append("- Parking fee-in-lieu: 50% reduction applies to approvals Nov 1, 2025 to Jan 31, 2027 (Zoning Amendment 2026-05-27); stated as a fact, not priced")
         lines += [f"- Parking: {pk_txt}, in spaces ({pk_src}); bedroom mix not set, so the per-bedroom term prints as a rule; no parking cost",
                   "## 3. Price",
-                  (f"- Acquisition (actual): ${acq:,.0f}, {'ask ' + sale[1] if sale[2].startswith('listing') else 'recorded arm' + chr(39) + 's-length sale ' + sale[1]} ({sale[2]}; LOCAL OBSERVED)" if acq is not None else "- Acquisition: NO ACTUAL PRICE in hand (no recorded sale, listing or contract)"),
-                  (f"- Acquisition per buildable SF: ${psf:,.0f}/BSF; screen: {screen}" if psf is not None else f"- Ceiling the site can pay: {int(bsf):,} lawful BSF x $125 = ${ceil125:,.0f} maximum land (${ceil120:,.0f} at the $120 as-of-right screen); no verdict without an actual price"),
+                  f"- Ceiling: {int(bsf):,} lawful BSF x ${rate} = ${ceil:,.0f} maximum land ({rate_txt})",
+                  f"- Offer: ${PF['offer']:,.0f} (the ceiling math; no price input values the site)",
+                  (f"- Active ask: ${askv:,.0f} (listing {ask[1]}; {ask[2]}); ${psf:,.2f}/BSF, {pos} (${rate}/BSF); the live number the offer negotiates against" if askv is not None else "- No active ask: off-market, no price input"),
+                  *([f"- {ctx}"] if ctx else []),
                   f"- Assessed value: {av_ref}",
-                  *([f"- {WITHDRAWN[pk]}"] if pk in WITHDRAWN else []),
-                  f"- Hard cost: ${bsf * 200:,.0f} to ${bsf * 250:,.0f} ($200 to $250/SF; $200 is a floor)",
-                  f"- TDC: ${bsf * 350:,.0f} to ${bsf * 400:,.0f} ($350 to $400/SF)",
-                  (f"- All-in with acquisition: ${acq + bsf * 350:,.0f} to ${acq + bsf * 400:,.0f} (${(acq + bsf * 350) / units:,.0f} to ${(acq + bsf * 400) / units:,.0f} per unit)" if acq is not None else f"- All-in at the $125 ceiling: ${ceil125 + bsf * 350:,.0f} to ${ceil125 + bsf * 400:,.0f} (${(ceil125 + bsf * 350) / units:,.0f} to ${(ceil125 + bsf * 400) / units:,.0f} per unit)")]
-        if town == "white-plains":
-            lines += ["## 4. Market evidence (reference, not underwritten)",
-                      "- Asking rents, AVE Hamilton Green, 5 Cottage Pl (RentCafe, read Dec 10, 2026; LOCAL OBSERVED): studio $3,142; 1BR $3,463 to $4,460; 3BR $7,595 to $8,040",
-                      "- Land comps (LOCAL OBSERVED): 90-114 Westmoreland Ave, about $198/SF land (County BOL 2026-400/401/402); 60 S Kensico Ave, $1,030,000 on 8,712 SF, about $118/SF land, 12 approved units (Apr 3, 2025)"]
-        lines += ["", "---", f"- Complete and cited: site, district, envelope, parking rule{', actual acquisition, screen' if psf is not None else ', ceiling math'}, cost conventions",
-                  f"- UNREAD or MISSING: bedroom mix (parking count){'; actual price (no recorded sale, listing or contract)' if psf is None else ''}",
+                  f"- Hard cost: ${bsf * HL:,.0f} to ${bsf * HH:,.0f} (${HL} to ${HH}/SF; $200 is a floor)"]
+        lines += ["", "---", f"- Complete and cited: site, district, envelope, parking rule, ceiling and offer ({rate_txt}), hard-cost band" + (", active ask position" if askv is not None else ""),
+                  f"- UNREAD or MISSING: bedroom mix (parking count){'' if askv is not None else '; active ask (none on an active listing)'}",
                   "- Acceptance: see bounty/data/acceptance_run.md"]
-        fn = pk.replace("/", "_") + ".md"
-        open(os.path.join(out_dir, fn), "w").write("\n".join(lines) + "\n")
-        finder.append({"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"],
-                       "acq": "" if acq is None else round(acq), "acq_basis": (f"ask {sale[1]}" if sale[2].startswith("listing") else f"recorded sale {sale[1]}") if sale else "NO ACTUAL PRICE", "acq_per_bsf": "" if psf is None else round(psf, 1), "max_land_125": round(ceil125), "price_reference": WITHDRAWN.get(pk, ""), "screen": screen, "owner": owner, "class": cls, "status": row_status})
-    finder.sort(key=lambda x: (x["acq_per_bsf"] == "", x["acq_per_bsf"] if x["acq_per_bsf"] != "" else 0))
+        text = "\n".join(lines) + "\n"
+        row = {"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis_p,
+               "ask": "" if askv is None else round(askv), "ask_basis": "" if ask is None else f"active ask {ask[1]}", "ask_per_bsf": "" if psf is None else round(psf, 2),
+               "ask_position": pos or "", "ceiling": ceil, "ceiling_rate": rate_txt, "offer": PF["offer"], "hard_low_psf": HL, "hard_high_psf": HH,
+               "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": row_status}
+        TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(town, pk, text)   # fail closed
+        open(os.path.join(out_dir, pk.replace("/", "_") + ".md"), "w").write(text)
+        finder.append({k: row[k] for k in TS.FIELDS})
+    finder.sort(key=lambda x: (x["ask_per_bsf"] == "", x["ask_per_bsf"] if x["ask_per_bsf"] != "" else 0, -x["bsf"]))
     EXCL[town] = {"existing_apartment_buildings_411": existing_apts, "public_institutional": set_aside, "condominium_units": condo}
     with open(os.path.join(ROOT, "data", f"town_finder_{town}.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, list(finder[0].keys())); w.writeheader(); w.writerows(finder)
+        w = csv.DictWriter(fh, list(TS.FIELDS)); w.writeheader(); w.writerows(finder)
     from collections import Counter
     c = Counter(x["screen"] for x in finder)
-    print(f"{town}: {len(finder)} priced briefs ({status}); owner filter set aside {set_aside}; condominium unit parcels set aside {condo}; existing apartment buildings (class 411) excluded {existing_apts}; acquisition MISSING {missing}; screen {dict(c)}; recorded sales in hand {len(SALES)}; asks matched {len(ASKS)}")
+    print(f"{town}: {len(finder)} briefs ({status}); owner filter set aside {set_aside}; condominium unit parcels set aside {condo}; existing apartment buildings (class 411) excluded {existing_apts}; active ask MISSING {missing}; screen {dict(c)}; recorded sales in hand {len(SALES)}; asks matched {len(ASKS)}")
 EXCL = {}
 for t in (sys.argv[1:] or ["white-plains", "mount-vernon", "new-rochelle", "peekskill", "port-chester", "yonkers"]): run(t)
 _xp = os.path.join(ROOT, "data", "town_exclusions.json")
