@@ -1,7 +1,7 @@
-# BOUNTY integrity — 2026-12-15T08:58:53Z
+# BOUNTY integrity — 2026-12-15T12:25:11Z
 
-**CONFLICTS**: 70 named conflicts
-ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T06:30:37Z.
+**CONFLICTS**: 72 named conflicts
+ACRIS Open Data good through 2026-10-31. Snapshot manifest updated 2026-12-15T06:30:37Z.
 
 ## board (3)
 - **board_export.csv** line 10 · 4638 White Plains Rd · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
@@ -18,14 +18,16 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T06
 - **zoning.csv** line 44 · 1074 University Ave · BBL 2025260048: BBL 2025260048 appears on lines 42 and 44 → merge the rows or mark one superseded
 - **zoning.csv** line 70 · 1331-1343 Intervale Ave · BBL 2029650225: BBL 2029650225 appears on lines 39 and 70 → merge the rows or mark one superseded
 
-## sale-price (7)
-- **comps.csv** line 4 · 2302 Andrews Avenue North · BBL 2032180022: no ACRIS deed within 120 days of 2026-11-10 (last deed 2022-11-10) → verify the sale or drop the comp
-- **comps.csv** line 5 · 1077 Intervale Avenue · BBL 2027000048: no ACRIS deed within 120 days of 2026-10-29 (last deed 2006-03-07) → verify the sale or drop the comp
-- **comps.csv** line 18 · 3022 Cruger Avenue · BBL 2045690011: no ACRIS deed within 120 days of 2026-11-18 (last deed 2026-07-17) → verify the sale or drop the comp
-- **comps.csv** line 19 · 2449 Grand Avenue · BBL 2032130040: no ACRIS deed within 120 days of 2026-11-23 (last deed 1988-12-22) → verify the sale or drop the comp
-- **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: no ACRIS deed within 120 days of 2026-11-17 (last deed 2006-07-21) → verify the sale or drop the comp
-- **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: no ACRIS deed within 120 days of 2026-11-25 (last deed 2005-04-21) → verify the sale or drop the comp
-- **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
+## sale-price (9)
+- **comps.csv** line 4 · 2302 Andrews Avenue North · BBL 2032180022: sale 2026-11-10 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
+- **comps.csv** line 5 · 1077 Intervale Avenue · BBL 2027000048: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 16 · 721 Saint Ouen Street · BBL 2051130011: no ACRIS deed within 120 days of 2026-10-30 (last deed 2002-03-08) → verify the sale or drop the comp
+- **comps.csv** line 18 · 3022 Cruger Avenue · BBL 2045690011: sale 2026-11-18 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
+- **comps.csv** line 19 · 2449 Grand Avenue · BBL 2032130040: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 20 · 2923 Bruckner Boulevard · BBL 2053090047: sale 2026-11-23 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
+- **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
+- **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: sale 2026-11-17 is after ACRIS Open Data good-through 2026-10-31: UNVERIFIABLE until published
 
 ## schema (53)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
