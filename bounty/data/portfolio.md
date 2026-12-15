@@ -1,6 +1,6 @@
 # BOUNTY portfolio view
 
-**Data as of:** briefs regenerated 2026-12-15; each brief prints its own city-snapshot and ACRIS dates (ACRIS recordings through 2026-10-31).
+**Data as of:** briefs regenerated 2026-12-15; each brief prints its own city-snapshot and ACRIS dates (ACRIS recordings through 2026-11-30).
 
 Generated 2026-12-15 from bounty/data/briefs/briefs.csv (same regeneration as the briefs; acceptance run bounty/data/acceptance_run.md). 107 live briefs; KILLED briefs excluded. Sequenced PURSUE, then HOLD, then PASS; within each, by the best market-route break-even, highest first.
 
