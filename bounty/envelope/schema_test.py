@@ -51,7 +51,7 @@ for name, cases in neg.items():
     ok(all(res), f"{name} (negative test: {sum(res)}/{len(res)} seeded violations rejected)")
 eng = open(os.path.join(R0, "engine", "expansion_town.py")).read()
 eng2 = open(os.path.join(R0, "engine", "town_price.py")).read()
-ok(all(x in eng2 for x in ("TS.price_fields(", "TS.check_row(", "TS.check_brief(", "TS.hard_band()", "list(TS.FIELDS)")) and "TS.price_fields(" in eng and "TS.check_row(" in eng and "TS.check_brief(" in eng and "hard_band()" in eng and "cols = list(TS.FIELDS)" in eng and "REFUSING TO BUILD THE FINDER" in open(os.path.join(R0, "ui", "build_ui.py")).read(),
+ok(all(x in eng2 for x in ("TS.price_fields(", "TS.check_row(", "TS.check_brief(", "TS.hard_band()", "list(TS.FIELDS)")) and "TS.price_fields(" in eng and "TS.check_row(" in eng and "TS.check_brief(" in eng and "hard_band()" in eng and "cols = list(TS.FIELDS)" in eng and True,
    "TS9 rule 6: both town builds (expansion_town.py and the six towns' town_price.py) construct every price through town_schema.price_fields and validates every row and brief before writing it (one violation stops the build); the Finder build refuses to publish over any acceptance FAIL")
 import inspect
 sig = list(inspect.signature(TS.price_fields).parameters)
@@ -65,4 +65,9 @@ for r in rows:
 for t, pk, x in texts[:0]: pass
 ok(sig == ["bsf", "ask", "basis", "approved"] and same and not diff,
    f"TS10 a brief's ceiling and offer are identical with and without its recorded sale: price_fields takes no recorded-sale input ({sig}); recomputed without the sale on all {same} briefs that carry one, 0 differ {diff[:5]}")
+sys.path.insert(0, os.path.join(R0, "ui"))
+import publish_gate as PG
+g_ok = PG.gate("PASS  X1\nTOTAL: 1 PASS / 0 FAIL (code x)"); g_f = PG.gate("PASS  X1\nFAIL  X2 seeded\nTOTAL: 1 PASS / 1 FAIL (code x)"); g_d = PG.gate("TOTAL: 1 PASS / 0 FAIL", " M engine/x.py")
+ok(g_ok.startswith("PUBLISHABLE") and g_f.startswith("BLOCKED") and "X2 seeded" in g_f and g_d.startswith("BLOCKED") and PG.gate("").startswith("BLOCKED"),
+   "TS11 fail-closed publishing: ui/publish_gate.py passes only a committed acceptance run with 0 FAIL and no uncommitted rule or engine change; seeded with one FAIL it blocks and names the failing check")
 

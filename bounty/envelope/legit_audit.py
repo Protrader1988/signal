@@ -93,8 +93,8 @@ for line in open(P("inbox", "white-plains-inputs", "08-orpts-sales-web-comps.txt
     if m and not re.search(r"part of parcel|P/O", line, re.I): muse.setdefault(m.group(1), []).append((float(m.group(3).replace(",", "")), f"{m.group(2)[6:]}-{m.group(2)[:2]}-{m.group(2)[3:5]}"))
 priced = [l for l in L if l["tk"] in TOWNS and l["acq"] is not None]
 for l in priced:
-    dt = l["acqb"].replace("recorded sale ", "").replace("ask ", "")
-    if l["acqb"].startswith("ask "):
+    dt = l["acqb"].replace("recorded sale ", "").replace("active ask ", "").replace("ask ", "")
+    if l["acqb"].startswith("ask ") or l["acqb"].startswith("active ask "):
         if not any(a[0] == l["acq"] and a[1] == dt for a in asks.get(norm_addr(l["addr"]), [])): defect("A3 town ask not traceable to its listing row", f"{l['town']} {l['key']} {l['acq']} {dt}")
         if abs(l["acq"] / l["bsf"] - l["psf"]) > 0.06: defect("A3 $/BSF does not recompute", f"{l['town']} {l['key']}")
         continue
@@ -199,7 +199,7 @@ def recompute(l):
 def brief_vals(path):
     tx = open(path).read()
     u = re.search(r"- (\d+) units; ([\d,]+) SF buildable", tx); c = re.search(r"= \$([\d,]+) maximum land", tx)
-    a = re.search(r"Acquisition \(actual\): \$([\d,]+)", tx); st = "LIVE" if "**LIVE:" in tx else "HELD" if "**HELD" in tx else "?"
+    a = re.search(r"(?:Acquisition \(actual\)|- Active ask): \$([\d,]+)", tx); st = "LIVE" if "**LIVE:" in tx else "HELD" if "**HELD" in tx else "?"
     return (int(u.group(1)) if u else None, int(u.group(2).replace(",", "")) if u else None, int(c.group(1).replace(",", "")) if c else None, float(a.group(1).replace(",", "")) if a else None, st)
 rnd = random.Random(20261213); traced = 0; recomputed = 0
 SAMPLE = []
@@ -210,7 +210,7 @@ for l in SAMPLE:
     fr = next(r for r in FR[t] if r["printkey"] == k)
     bu, bb, bc, ba, bst = brief_vals(P("data", "town_briefs", t, k.replace("/", "_") + ".md"))
     if (l["units"], l["bsf"]) != (int(fr["units"]), int(fr["bsf"])) or (bu, bb) != (l["units"], l["bsf"]): defect("B1 UI / brief / finder figures disagree", f"{l['town']} {k}: UI {l['units']}/{l['bsf']} brief {bu}/{bb} finder {fr['units']}/{fr['bsf']}")
-    if bc is not None and abs(bc - l["bsf"] * 125) > 1: defect("B1 ceiling does not recompute (BSF x $125)", f"{l['town']} {k}")
+    if bc is not None and abs(bc - l["bsf"] * (125 if "approvals in hand:" in (l.get("crate") or "") else 120)) > 1: defect("B1 ceiling does not recompute (BSF x $120; $125 only with approvals in hand)", f"{l['town']} {k}")
     if (ba or None) != (l["acq"] or None): defect("B1 brief acquisition differs from the Finder", f"{l['town']} {k}")
     if not l["status"].startswith(bst): defect("B1 brief release banner differs from the finder status", f"{l['town']} {k}")
     lot, dist, u, bsf = recompute(l)
@@ -225,7 +225,7 @@ ok(not any(n.startswith("B") for n in DEF), f"LB sample traced end to end: {trac
 REL = json.load(open(P("rules", "expansion", "towns", "town_release.json")))
 for l in L:
     if l["tk"] in TOWNS and l["status"].startswith("LIVE") and not REL.get(l["tk"], {}).get("released"): defect("C1 LIVE label without a release record", f"{l['town']} {l['key']}")
-    if l["tk"] in TOWNS and l["status"].startswith("HELD") and REL.get(l["tk"], {}).get("released") and not REL[l["tk"]].get("held_districts"): defect("C1 HELD label on a released town", f"{l['town']} {l['key']}")
+    if l["tk"] in TOWNS and l["status"].startswith("HELD") and REL.get(l["tk"], {}).get("released") and not REL[l["tk"]].get("held_districts") and not REL[l["tk"]].get("schema_conversion", {}).get("held"): defect("C1 HELD label on a released town", f"{l['town']} {l['key']}")
 slug_of = lambda f: f.replace("_pack.json", "")
 packs = {"White Plains": "white-plains_pack.json", "Port Chester": "port-chester_pack.json", "Peekskill": "peekskill_pack.json", "New Rochelle": "new-rochelle_pack.json", "Mount Vernon": "mount-vernon_pack.json"}
 INBOX = os.listdir(P("inbox"))

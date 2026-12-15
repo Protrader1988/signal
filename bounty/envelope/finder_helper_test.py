@@ -40,7 +40,7 @@ ok(len(mv) == 3 and bo[0].startswith("#lot-") and "BOONE" in bo[1].upper(), f"FH
 la = res["3914 Laconia Ave"][1].upper()
 ok("JACKSON, MARSHA" in res["Marsha Jackson"][1].upper() and "TRACKED, NOT BRIEFED" in la and "3914 LACONIA" in la, "FH2 name search is word-order tolerant ('Marsha Jackson' finds 'JACKSON, MARSHA'), and 3914 Laconia Ave returns its tracked-not-briefed Bronx finder rows")
 dn = res["127 Downing St"][1]
-ok("NO PRICE YET" in dn.upper() and "OFF-MARKET" in dn.upper() and "127 Downing" not in res["passing sites in Yonkers"][1], "FH3 127 Downing St opens with no price (ceiling math), its withdrawn ask printed as an OFF-MARKET reference line, and it is gone from 'passing sites in Yonkers'")
+ok("OFF-MARKET, NO PRICE INPUT" in dn.upper() and "OFFER " in dn.upper() and "ACTIVE ASK $" not in dn.upper() and "127 Downing" not in res["passing sites in Yonkers"][1], "FH3 127 Downing St (listing no longer active) opens off-market with its offer at the ceiling math and no ask: an inactive ask comes off (Nikko, Dec 14); it is not among 'passing sites in Yonkers'")
 nf = res["zzqx nothing here"][1]
 ok("tracked Bronx finder rows" in nf and "finder files, briefs" not in nf and "priced sites" not in home and " priced" in home and not errs, f"FH4 the not-found answer names exactly what was searched; town cards read 'sites' with the priced count beside it; no page errors ({len(errs)})")
 ol = res["15 Olean St Norwalk"]
