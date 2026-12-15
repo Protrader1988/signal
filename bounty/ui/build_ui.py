@@ -68,10 +68,13 @@ gate = [x for x in lots if x["tk"] == "bronx" and x.get("rec") in ("PURSUE", "HO
 scope = json.load(open(os.path.join(R, "rules/expansion/town_scope_draft.json")))
 layerless = [t["town"] for g in scope["sequence"] for t in g["towns"] if "VERIFIED by Muse against own live code" in str(t.get("zoning")) and not t.get("pack")]
 # build stamp: the aggregate line of the last COMMITTED acceptance run (the working file may be mid-run)
-import subprocess
+import subprocess, sys
 _txt = subprocess.run(["git", "-C", os.path.join(R, ".."), "show", "HEAD:bounty/data/acceptance_run.md"], capture_output=True, text=True).stdout or open(os.path.join(R, "data/acceptance_run.md")).read()
 _m = re.findall(r"^TOTAL: .*$", _txt, re.M)
 acc = _m[-1] if _m else "acceptance aggregate not found in the committed acceptance_run.md"
+_f = re.search(r"/ (\d+) FAIL", acc)
+if not _f or int(_f.group(1)) > 0:   # fail closed (Nikko, Dec 14): one acceptance failure and nothing publishes
+    sys.exit(f"REFUSING TO BUILD THE FINDER: committed acceptance is not clean ({acc}); fix the named failures first")
 waiting = [{"what": f"{len(held)} briefs HELD for Muse's verification", "n": len(held)},
            {"what": f"{len(gate)} Bronx decision-stage lots await a live map read", "n": len(gate)},
            {"what": "Towns with verified code but no parcel-district layer: " + ", ".join(layerless), "n": len(layerless)},

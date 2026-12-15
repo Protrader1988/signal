@@ -1,6 +1,6 @@
 # Legitimacy audit
 
-Run on the rebuilt Finder data (TOTAL: 697 PASS / 0 FAIL (counted from the lines above; code 65d95c71c). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
+Run on the rebuilt Finder data (TOTAL: 698 PASS / 0 FAIL (counted from the lines above; code bff6dd053). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
 
 ## Checks
 
@@ -15,11 +15,54 @@ Run on the rebuilt Finder data (TOTAL: 697 PASS / 0 FAIL (counted from the lines
 - PASS: LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 - PASS: LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 103 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 - PASS: LM-3 lots with no address or owner: 2566 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-- PASS: LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 697 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+- PASS: LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 698 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 - PASS: LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
 - PASS: LN no-blanks gate: every field of all 16115 lots is populated from its source, or is a named open item with its route (2684 MISSING items, each with a route); blanks or placeholders: 0
 - PASS: LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
 
 ## Defects by name (count, then instances)
 
-None.
+### N1 no price and no ceiling statement: 11459
+
+- Bedford 82.12-1-5
+- Bedford 84.14-1-1
+- Bedford 84.7-2-5
+- Bedford 72.5-1-51
+- Bedford 84.14-1-2
+- Bedford 49.19-2-19
+- Bedford 60.11-3-24
+- Bedford 60.7-2-37
+- Bedford 49.19-2-31
+- Bedford 84.14-1-4
+- Bedford 71.12-2-3
+- Bedford 60.10-3-35
+- Bedford 60.7-2-38
+- Bedford 60.13-1-24
+- Bedford 71.12-2-12
+- Bedford 60.11-3-22
+- Bedford 60.10-3-26
+- Bedford 71.12-2-27
+- Bedford 60.11-3-21
+- Bedford 60.13-1-23
+- Bedford 60.14-5-12
+- Bedford 60.10-3-36
+- Bedford 72.5-1-3
+- Bedford 60.15-2-39
+- Bedford 60.11-3-25
+- Bedford 72.5-1-9
+- Bedford 60.11-3-26
+- Bedford 60.15-2-40
+- Bedford 71.12-2-21
+- Bedford 71.12-2-29
+- Bedford 84.7-1-12
+- Bedford 49.19-1-1
+- Bedford 71.12-2-42
+- Bedford 60.10-3-37
+- Bedford 71.8-2-39
+- Bedford 71.12-2-20
+- Bedford 72.5-1-41
+- Bedford 72.5-1-32
+- Bedford 49.11-2-14
+- Bedford 72.5-1-29
+- … 11419 more
+

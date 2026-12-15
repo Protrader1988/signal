@@ -14,6 +14,8 @@ from collections import Counter
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "ui"))
 from names_addr import norm_addr
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import town_schema as TS
 PUBLIC_OWNER = re.compile(r"\b(CITY OF|TOWN OF|VILLAGE OF|COUNTY OF|STATE OF|BOROUGH OF|TOWNSHIP OF|UNITED STATES|HOUSING AUTH|BOARD OF ED|SCHOOL DIST|REDEVELOPMENT AGENCY|PARKING AUTH|CHURCH|DIOCESE|SYNAGOGUE|TEMPLE|HOSPITAL|CEMETERY)\b", re.I)
 REL = json.load(open(os.path.join(ROOT, "rules", "expansion", "towns", "town_release.json")))
 
@@ -199,7 +201,7 @@ def run(slug):
     status = f"LIVE (released {rel['date']})" if rel.get("released") else "HELD for Muse verification and Nikko's release"
     banner = (f"**LIVE: released by {rel['by']} on {rel['date']} after {rel['verified_by']}'s verification.**" if rel.get("released")
               else "**HELD: built Dec 14, 2026 on the verified pack; not live until Muse verifies this build and Nikko releases it.**")
-    vintage = f"{B['basis']} (last edited {meta.get('parcel_backbone', {}).get('last_edit') or 'n/a'})"
+    vintage = f"{B['basis']} (last edited {meta.get('parcel_backbone', {}).get('last_edit') or 'date not published on the layer'})"
     # ---------- envelope
     env, dist_count, excl_count, missing_dist = [], Counter(), Counter(), 0
     held_count, other_count = Counter(), Counter()
@@ -298,27 +300,25 @@ def run(slug):
         d, units, bsf = e["district"], e["units"], float(e["bsf"])
         k = norm_addr(e["address"] or "")
         sale = ASKS.get(pk) or SALES.get(("pid", pk)) or SALES.get(("addr", k))
-        acq = sale[0] if sale else None
-        psf = acq / bsf if acq is not None and bsf else None
         ap = APPROVED.get((slug, pk))
-        rate = 125 if ap else 120
-        ceil = bsf * rate
-        rate_txt = f"${rate}/BSF, " + ("approvals in hand: " + ap["source"] if ap else "approvals not in hand")
         live = sale is not None and (sale[2].startswith("listing") or "broker" in sale[2])
-        pos = None if psf is None else ("at the ceiling" if abs(psf - rate) < 0.5 else "under the ceiling" if psf < rate else "over the ceiling")
-        screen = (f"LIVE PRICE {pos}" if live else f"CEILING-ONLY (recorded sale {pos}; reference only)" if psf is not None else "CEILING-ONLY")
+        basis = ("NO ACTUAL PRICE" if sale is None else "BROKER-CONFIRMED" if "broker" in sale[2] else "LIVE ASK" if live else "RECORDED SALE (reference only)")
+        PF = TS.price_fields(bsf, None if sale is None else float(sale[0]), basis, bool(ap))   # the only constructor of price fields (fail-closed)
+        acq, psf, rate, ceil, pos, screen = PF["acq"], PF["psf"], PF["rate"], PF["ceiling"], PF["position"], PF["screen"]
+        HL, HH = TS.hard_band()
+        rate_txt = f"${rate}/BSF, " + ("approvals in hand: " + ap["source"] if ap else "approvals not in hand")
         av = p.get("Assessed_Total") or p.get("assessed_total") or ""
         av_ref = f"assessed total ${float(av):,.0f} on the {B['basis'].split(' (')[0]} (reference only; not a price; no verdict rests on it)" if str(av).strip() not in ("", "None", "0", "0.0") else "assessed value not on the parcel layer"
         cama_sale = ""
         if R.get("sales", {}).get("kind") == "nj_modiv_ref" and str(p.get("SALE_PRICE") or "").strip() not in ("", "0", "None"):
-            cama_sale = (f"Latest deed on the MOD-IV record: ${float(p['SALE_PRICE']):,.0f} (deed date {p.get('DEED_DATE') or 'n/a'}, YYMMDD; sales code {str(p.get('SALES_CODE') or '').strip() or 'blank'}); "
+            cama_sale = (f"Latest deed on the MOD-IV record: ${float(p['SALE_PRICE']):,.0f} (deed date {p.get('DEED_DATE') or 'not on the record'}, YYMMDD; sales code {str(p.get('SALES_CODE') or '').strip() or 'blank'}); "
                          "the MOD-IV sales-price code is not an arm's-length flag, so reference only (route: NJ Treasury SR1A sales file for this parcel)")
         if p.get("Sale_Price") not in (None, "", "0", "0.0", "None"):
-            cama_sale = f"Assessor's last sale on the CAMA record: ${float(p['Sale_Price']):,.0f} ({(p.get('Sale_Date') or '')[:10] or 'date n/a'}); no arm's-length flag on the CAMA layer, so reference only"
+            cama_sale = f"Assessor's last sale on the CAMA record: ${float(p['Sale_Price']):,.0f} ({(p.get('Sale_Date') or '')[:10] or 'sale date not on the record'}); no arm's-length flag on the CAMA layer, so reference only"
         addr = e["address"] or f"Parcel {pk} (no street address on the parcel layer)"
         lines = [f"# {addr} ({pk}), {R['name']}", "", banner, "",
                  "## 1. Site",
-                 f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'n/a'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
+                 f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'MISSING on the parcel layer'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
                  f"- District {d}; basis: {R['district_basis']}",
                  "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e['envelope_basis']})"]
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")
@@ -334,17 +334,21 @@ def run(slug):
                   f"- Assessed value: {av_ref}",
                   *([f"- {cama_sale}"] if cama_sale and acq is None else []),
                   *([f"- {WITHDRAWN[pk]}"] if pk in WITHDRAWN else []),
-                  f"- Hard cost: ${bsf * 200:,.0f} to ${bsf * 250:,.0f} ($200 to $250/SF; $200 is a floor)",
+                  f"- Hard cost: ${bsf * HL:,.0f} to ${bsf * HH:,.0f} (${HL} to ${HH}/SF; $200 is a floor)",
                   "", "---",
                   f"- Complete and cited: site, district, envelope, parking rule, ceiling ({rate_txt}), hard-cost band" + (", live price position" if live else ", recorded-sale reference" if psf is not None else ""),
                   f"- UNREAD or MISSING: bedroom mix (parking count){'' if live else '; live price (no ask or broker-confirmed figure)'}" + ("; " + "; ".join(x for x in [e['flags']] if 'UNREAD' in x) if 'UNREAD' in e['flags'] else ""),
                   "- Acceptance: see bounty/data/acceptance_run.md"]
-        open(os.path.join(out_dir, re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"), "w").write("\n".join(lines) + "\n")
-        finder.append({"town": slug, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"],
-                       "acq": "" if acq is None else round(acq), "acq_basis": (f"ask {sale[1]}" if sale[2].startswith("listing") else f"recorded sale {sale[1]}") if sale else "NO ACTUAL PRICE",
-                       "acq_per_bsf": "" if psf is None else round(psf, 2), "ceiling": round(ceil), "ceiling_rate": rate_txt, "position": pos or "", "price_kind": ("live" if live else "recorded sale reference" if psf is not None else "off-market"), "price_reference": WITHDRAWN.get(pk, ""), "screen": screen, "owner": owner, "class": cls, "status": status})
+        text = "\n".join(lines) + "\n"
+        row = {"town": slug, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis,
+               "acq": "" if acq is None else round(acq), "acq_basis": (f"ask {sale[1]}" if sale[2].startswith("listing") else f"broker {sale[1]}" if "broker" in sale[2] else f"recorded sale {sale[1]}") if sale else "NO ACTUAL PRICE",
+               "acq_per_bsf": "" if psf is None else round(psf, 2), "ceiling": round(ceil), "ceiling_rate": rate_txt, "position": pos or "", "price_kind": PF["price_kind"],
+               "hard_low_psf": HL, "hard_high_psf": HH, "price_reference": WITHDRAWN.get(pk, ""), "screen": screen, "owner": owner, "class": cls, "status": status}
+        TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(slug, pk, text)   # fail closed: one violation stops the town build
+        open(os.path.join(out_dir, re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"), "w").write(text)
+        finder.append({k: row[k] for k in TS.FIELDS})
     finder.sort(key=lambda x: (x["acq_per_bsf"] == "", x["acq_per_bsf"] if x["acq_per_bsf"] != "" else 0))
-    cols = ["town", "printkey", "address", "district", "units", "bsf", "lot_sf", "acq", "acq_basis", "acq_per_bsf", "ceiling", "ceiling_rate", "position", "price_kind", "price_reference", "screen", "owner", "class", "status"]
+    cols = list(TS.FIELDS)
     with open(os.path.join(ROOT, "data", f"town_finder_{slug}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(finder)
     summary = {"town": R["name"], "built": "2026-12-14", "status": status, "parcels": len(par), "parcels_without_district": missing_dist,
