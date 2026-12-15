@@ -1,1 +1,17 @@
+## Input changes since last run (nyc_rezone)
+
+Last run: no previous run at code n/a. Inputs watched: 0 files under none (network sources only).
+Threshold for a resize line: more than 1% in bytes.
+
+- Baseline: first guarded run; 0 input files recorded.
+
+## Input-size guard (nyc_rezone)
+
+Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
+
+PASS: 0 inputs within the rule (baseline run)
+
+## Run (nyc_rezone)
+
+$ python bounty/engine/nyc_rezone.py
 nyc rezone: 1834 {'Astoria / LIC': {'lots': 114, 'rezoned_industrial': 51, 'transit': 93}, 'Bronx': {'lots': 1568, 'rezoned_industrial': 158, 'transit': 1310}, 'Williamsburg / Greenpoint': {'lots': 94, 'rezoned_industrial': 35, 'transit': 90}, 'DUMBO / Downtown Brooklyn': {'lots': 58, 'rezoned_industrial': 6, 'transit': 58}}

@@ -1,0 +1,989 @@
+{
+ "code": "10e1b8e6",
+ "files": {
+  "bounty/data/history.json": {
+   "bytes": 469674,
+   "n": 7534,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/ct_programs.json": {
+   "bytes": 27848,
+   "n": 11,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/nj_programs.json": {
+   "bytes": 25953,
+   "n": 11,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/town_corrections.json": {
+   "bytes": 5926,
+   "n": 6,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/town_scope_draft.json": {
+   "bytes": 19654,
+   "n": 8,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ardsley_rules.json": {
+   "bytes": 2043,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ardsley_snapshot.json": {
+   "bytes": 511,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bedford_rules.json": {
+   "bytes": 5002,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bedford_snapshot.json": {
+   "bytes": 508,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/briarcliff-manor_rules.json": {
+   "bytes": 3306,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/briarcliff-manor_snapshot.json": {
+   "bytes": 529,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bridgeport_rules.json": {
+   "bytes": 9575,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bridgeport_snapshot.json": {
+   "bytes": 1220,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bronxville_rules.json": {
+   "bytes": 3582,
+   "n": 15,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bronxville_snapshot.json": {
+   "bytes": 517,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/clifton_snapshot.json": {
+   "bytes": 1102,
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/cortlandt_rules.json": {
+   "bytes": 5008,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/cortlandt_snapshot.json": {
+   "bytes": 512,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/croton-on-hudson_rules.json": {
+   "bytes": 2785,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/croton-on-hudson_snapshot.json": {
+   "bytes": 529,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/danbury_rules.json": {
+   "bytes": 11884,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/danbury_snapshot.json": {
+   "bytes": 1126,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/darien_rules.json": {
+   "bytes": 1994,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/darien_snapshot.json": {
+   "bytes": 1123,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/dobbs-ferry_rules.json": {
+   "bytes": 6321,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/dobbs-ferry_snapshot.json": {
+   "bytes": 1213,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/eastchester_rules.json": {
+   "bytes": 4617,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/eastchester_snapshot.json": {
+   "bytes": 516,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/edgewater_rules.json": {
+   "bytes": 5934,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/edgewater_snapshot.json": {
+   "bytes": 1074,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/elmsford_rules.json": {
+   "bytes": 2992,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/elmsford_snapshot.json": {
+   "bytes": 1204,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/fairfield_rules.json": {
+   "bytes": 4835,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/fairfield_snapshot.json": {
+   "bytes": 1132,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/greenburgh_rules.json": {
+   "bytes": 6026,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/greenburgh_snapshot.json": {
+   "bytes": 1207,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/greenwich_rules.json": {
+   "bytes": 11201,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/greenwich_snapshot.json": {
+   "bytes": 1271,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/harrison_rules.json": {
+   "bytes": 3948,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/harrison_snapshot.json": {
+   "bytes": 518,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/hastings-on-hudson_rules.json": {
+   "bytes": 4127,
+   "n": 15,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/hastings-on-hudson_snapshot.json": {
+   "bytes": 1234,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/hoboken_rules.json": {
+   "bytes": 4974,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/hoboken_snapshot.json": {
+   "bytes": 1006,
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/irvington_rules.json": {
+   "bytes": 2985,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/irvington_snapshot.json": {
+   "bytes": 515,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/jersey-city_rules.json": {
+   "bytes": 26837,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/jersey-city_snapshot.json": {
+   "bytes": 1719,
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/larchmont_rules.json": {
+   "bytes": 2557,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/larchmont_snapshot.json": {
+   "bytes": 515,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mamaroneck_rules.json": {
+   "bytes": 6770,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mamaroneck_snapshot.json": {
+   "bytes": 618,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/montclair_rules.json": {
+   "bytes": 7130,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/montclair_snapshot.json": {
+   "bytes": 983,
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-kisco_rules.json": {
+   "bytes": 4645,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-kisco_snapshot.json": {
+   "bytes": 524,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-pleasant_rules.json": {
+   "bytes": 6952,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-pleasant_snapshot.json": {
+   "bytes": 522,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-vernon_pack.json": {
+   "bytes": 4777,
+   "n": 12,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-vernon_snapshot.json": {
+   "bytes": 782,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-canaan_rules.json": {
+   "bytes": 6071,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-canaan_snapshot.json": {
+   "bytes": 1135,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-castle_rules.json": {
+   "bytes": 3885,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-castle_snapshot.json": {
+   "bytes": 514,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-rochelle_pack.json": {
+   "bytes": 15711,
+   "n": 10,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-rochelle_snapshot.json": {
+   "bytes": 124,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/newark_rules.json": {
+   "bytes": 8830,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/newark_snapshot.json": {
+   "bytes": 1118,
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/north-castle_rules.json": {
+   "bytes": 4586,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/north-castle_snapshot.json": {
+   "bytes": 1213,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/norwalk_rules.json": {
+   "bytes": 6635,
+   "n": 18,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/norwalk_snapshot.json": {
+   "bytes": 1640,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ossining_rules.json": {
+   "bytes": 7132,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ossining_snapshot.json": {
+   "bytes": 612,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/peekskill_pack.json": {
+   "bytes": 13878,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/peekskill_snapshot.json": {
+   "bytes": 137,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/pelham_rules.json": {
+   "bytes": 3183,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/pelham_snapshot.json": {
+   "bytes": 509,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/pleasantville_rules.json": {
+   "bytes": 3424,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/pleasantville_snapshot.json": {
+   "bytes": 523,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/port-chester_pack.json": {
+   "bytes": 10576,
+   "n": 14,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/port-chester_snapshot.json": {
+   "bytes": 521,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ridgefield_rules.json": {
+   "bytes": 1812,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ridgefield_snapshot.json": {
+   "bytes": 1135,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/rye_rules.json": {
+   "bytes": 3717,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/rye_snapshot.json": {
+   "bytes": 505,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/scarsdale_rules.json": {
+   "bytes": 3625,
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/scarsdale_snapshot.json": {
+   "bytes": 1207,
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/sleepy-hollow_rules.json": {
+   "bytes": 3505,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/sleepy-hollow_snapshot.json": {
+   "bytes": 523,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/somers_rules.json": {
+   "bytes": 2472,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/somers_snapshot.json": {
+   "bytes": 506,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/stamford_rules.json": {
+   "bytes": 12452,
+   "n": 20,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/stamford_snapshot.json": {
+   "bytes": 1276,
+   "n": 6,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/tarrytown_rules.json": {
+   "bytes": 5585,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/tarrytown_snapshot.json": {
+   "bytes": 515,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/town_release.json": {
+   "bytes": 9992,
+   "n": 7,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/tuckahoe_rules.json": {
+   "bytes": 2070,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/tuckahoe_snapshot.json": {
+   "bytes": 513,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/verification_records.md": {
+   "bytes": 1592,
+   "n": 1592,
+   "unit": "bytes"
+  },
+  "bounty/rules/expansion/towns/westport_rules.json": {
+   "bytes": 14057,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/westport_snapshot.json": {
+   "bytes": 1129,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/white-plains_envelope.json": {
+   "bytes": 3292,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/white-plains_pack.json": {
+   "bytes": 18068,
+   "n": 14,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/white-plains_snapshot.json": {
+   "bytes": 1103,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/yorktown_rules.json": {
+   "bytes": 2846,
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/yorktown_snapshot.json": {
+   "bytes": 510,
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/westchester_backbone.json": {
+   "bytes": 261,
+   "n": 6,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/westchester_programs.json": {
+   "bytes": 13149,
+   "n": 10,
+   "unit": "keys"
+  }
+ },
+ "inputs": {
+  "bounty/data/history.json": {
+   "n": 7534,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion": {
+   "n": 108,
+   "unit": "files"
+  },
+  "bounty/rules/expansion/ct_programs.json": {
+   "n": 11,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/nj_programs.json": {
+   "n": 11,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/town_corrections.json": {
+   "n": 6,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/town_scope_draft.json": {
+   "n": 8,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ardsley_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ardsley_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bedford_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bedford_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/briarcliff-manor_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/briarcliff-manor_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bridgeport_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bridgeport_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bronxville_rules.json": {
+   "n": 15,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/bronxville_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/clifton_snapshot.json": {
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/cortlandt_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/cortlandt_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/croton-on-hudson_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/croton-on-hudson_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/danbury_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/danbury_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/darien_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/darien_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/dobbs-ferry_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/dobbs-ferry_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/eastchester_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/eastchester_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/edgewater_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/edgewater_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/elmsford_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/elmsford_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/fairfield_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/fairfield_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/greenburgh_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/greenburgh_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/greenwich_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/greenwich_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/harrison_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/harrison_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/hastings-on-hudson_rules.json": {
+   "n": 15,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/hastings-on-hudson_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/hoboken_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/hoboken_snapshot.json": {
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/irvington_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/irvington_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/jersey-city_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/jersey-city_snapshot.json": {
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/larchmont_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/larchmont_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mamaroneck_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mamaroneck_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/montclair_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/montclair_snapshot.json": {
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-kisco_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-kisco_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-pleasant_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-pleasant_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-vernon_pack.json": {
+   "n": 12,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/mount-vernon_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-canaan_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-canaan_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-castle_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-castle_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-rochelle_pack.json": {
+   "n": 10,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/new-rochelle_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/newark_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/newark_snapshot.json": {
+   "n": 3,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/north-castle_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/north-castle_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/norwalk_rules.json": {
+   "n": 18,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/norwalk_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ossining_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ossining_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/peekskill_pack.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/peekskill_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/pelham_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/pelham_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/pleasantville_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/pleasantville_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/port-chester_pack.json": {
+   "n": 14,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/port-chester_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ridgefield_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/ridgefield_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/rye_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/rye_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/scarsdale_rules.json": {
+   "n": 17,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/scarsdale_snapshot.json": {
+   "n": 5,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/sleepy-hollow_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/sleepy-hollow_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/somers_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/somers_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/stamford_rules.json": {
+   "n": 20,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/stamford_snapshot.json": {
+   "n": 6,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/tarrytown_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/tarrytown_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/town_release.json": {
+   "n": 7,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/tuckahoe_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/tuckahoe_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/westport_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/westport_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/white-plains_envelope.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/white-plains_pack.json": {
+   "n": 14,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/white-plains_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/yorktown_rules.json": {
+   "n": 16,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/yorktown_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/westchester_backbone.json": {
+   "n": 6,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/westchester_programs.json": {
+   "n": 10,
+   "unit": "keys"
+  }
+ },
+ "run_utc": "2026-12-15T12:56:00Z"
+}

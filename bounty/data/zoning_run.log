@@ -1,5 +1,19 @@
+## Input changes since last run (zoning_radar)
+
+Last run: no previous run at code n/a. Inputs watched: 0 files under none (network sources only).
+Threshold for a resize line: more than 1% in bytes.
+
+- Baseline: first guarded run; 0 input files recorded.
+
+## Input-size guard (zoning_radar)
+
+Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
+
+PASS: 0 inputs within the rule (baseline run)
+
+## Run (zoning_radar)
+
+$ python bounty/engine/zoning_radar.py
 ZAP: 186 map/text amendments since 730d
-  news Harrison: HTTP Error 429: Too Many Requests
-  news New Canaan: HTTP Error 429: Too Many Requests
-news radar: 40 scored items
-zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5774, 'news_items': 40}
+news radar: 43 scored items
+zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5774, 'news_items': 43}
