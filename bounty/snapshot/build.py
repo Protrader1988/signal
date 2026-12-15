@@ -171,6 +171,8 @@ def ds_ztld(m):
           publisher_release=md["rows_updated"], rows=len(rows), **e)
     print(f"ztld: {len(rows)} rows (updated {md['rows_updated']})")
 
+BOARD_EXCLUDE = {"finder_lowdensity.csv", "universe_exceptions.csv"}
+BOARD_MAX = 5000
 def board_bbls():
     """Every Bronx BBL the pipeline touches: inbox CSVs, letters, deal board, on-market watch."""
     txt = ""
@@ -179,6 +181,8 @@ def board_bbls():
             if fn == "finder_candidates.csv":       # only the top of the finder's ranking joins the watch (keeps ACRIS pulls small)
                 rows = list(csv.DictReader(open(os.path.join(ROOT, d, fn), encoding="utf-8")))
                 txt += " ".join(r["bbls"] for r in rows if r.get("band") in ("pipeline band", "listing") and int(r.get("rank") or 9e9) <= 300) + "\n"
+            elif fn in BOARD_EXCLUDE or fn.startswith(("town_", "xt_")) or fn.endswith("_envelope.csv"):
+                continue                                # analysis universes and town-stage outputs are not the board (Dec 15: they widened ACRIS 28x and ran Node out of memory)
             elif fn.endswith(".csv") or fn in ("nyc_deals.json", "onmarket_watch.json", "letters.json", "feasibility.json"):
                 txt += open(os.path.join(ROOT, d, fn), encoding="utf-8", errors="ignore").read() + "\n"
     s = set(re.findall(r"(?<!\d)(2\d{9})(?:\.0+)?(?!\d)", txt))
@@ -199,7 +203,10 @@ def board_bbls():
                     if hit and hit.get("method") != "fuzzy": s.add(hit["bbl"])
     except FileNotFoundError:
         pass                                    # first build: no PLUTO snapshot yet
-    return sorted(x for x in s if re.match(r"^2\d{9}$", x) and 2260 <= int(x[1:6]) <= 5999)
+    out = sorted(x for x in s if re.match(r"^2\d{9}$", x) and 2260 <= int(x[1:6]) <= 5999)
+    if len(out) > BOARD_MAX:                       # fail closed: a board this size is an input defect, not a watch list
+        raise SystemExit(f"board_bbls: {len(out)} BBLs exceeds the {BOARD_MAX} ceiling; a data or inbox file has widened the board. Snapshot NOT taken.")
+    return out
 
 DOB_BIS_COLS = ["job__", "doc__", "borough", "house__", "street_name", "block", "lot", "bin__", "job_type", "job_status", "job_status_descrp",
                 "latest_action_date", "pre__filing_date", "approved", "fully_permitted", "signoff_date", "proposed_no_of_stories",

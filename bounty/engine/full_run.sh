@@ -19,10 +19,17 @@ keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD 
 started=$(date -u +%FT%TZ)
 CODE=$(git rev-parse --short HEAD); TREE=$(git diff --quiet HEAD -- bounty/engine bounty/envelope bounty/rules site/envelope && echo "clean committed tree for engine, envelope and rules" || echo "UNCOMMITTED engine/rules changes present")
 node bounty/envelope/brief_test.mjs > bounty/data/briefs_test.log 2>&1   # the Job 8 gate first: it writes acceptance.json, which sets the banner
+# keep the committed briefs until this run has produced a complete set (Dec 15: an OOM run deleted every Bronx brief and the commit step pushed the empty folder)
+BK=$(mktemp -d); cp -p bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv "$BK"/ 2>/dev/null
 rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv
 node bounty/engine/coverage.mjs > /tmp/full_cov.log 2>&1
-node bounty/engine/brief.mjs --top 20 > /tmp/full_top.log 2>&1
-node bounty/engine/brief.mjs $keys > /tmp/full_keys.log 2>&1
+node bounty/engine/brief.mjs --top 20 > /tmp/full_top.log 2>&1; TOPRC=$?
+node bounty/engine/brief.mjs $keys > /tmp/full_keys.log 2>&1; KEYRC=$?
+if [ "$TOPRC" != 0 ] || [ "$KEYRC" != 0 ] || [ ! -s bounty/data/briefs/index.json ] || [ ! -s bounty/data/briefs/briefs.csv ]; then
+  echo "BRIEF GENERATION FAILED (exit $TOPRC / $KEYRC): committed briefs restored; this run cannot pass" | tee -a /tmp/full_keys.log
+  rm -f bounty/data/briefs/*.md bounty/data/briefs/index.json bounty/data/briefs/briefs.csv; cp -p "$BK"/* bounty/data/briefs/ 2>/dev/null
+  echo "Error: brief generation failed (exit $TOPRC / $KEYRC); briefs restored from the committed set" >> /tmp/full_keys.log
+fi
 node bounty/engine/portfolio.mjs > /tmp/portfolio.log 2>&1 || echo "portfolio build failed" >> /tmp/full_keys.log
 BRIEF_CRASH=""; grep -q "^\(ReferenceError\|TypeError\|SyntaxError\|Error\)" /tmp/full_top.log /tmp/full_keys.log && BRIEF_CRASH=1
 {
