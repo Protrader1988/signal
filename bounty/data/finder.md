@@ -1,6 +1,6 @@
 # BOUNTY finder — 2026-12-15
 
-Snapshot: MapPLUTO 26v3 (extracted 2026-12-06); ACRIS Open Data good through 2026-10-31 (recordings after that date are not yet published); DOF roll 2027; updated 2026-09-14
+Snapshot: MapPLUTO 26v3 (extracted 2026-12-06); ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published); DOF roll 2027; updated 2026-09-14
 
 89,169 Bronx lots scanned · 30,404 in R6+ / C-equivalent / MX districts · excluded {"occupied multifamily":6493,"land use 08":351,"public owner":1187,"church-held":830,"regulated housing company / co-op":1568,"land use 09":70,"transport / utility":37,"condominium":198} · 11,056 underbuilt
 12,665 candidates: 11110 single lots, 1551 assemblages / clusters, 689 same-owner zoning lots, 5 filed zoning lots (DOB NOW, claimed), 19432 R4A/R5 screen rows (finder_lowdensity.csv), 34 listings
@@ -11,7 +11,7 @@ Price basis for off-market rows is DOF market value (a proxy, not an ask). Lette
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | pipeline band | off-market · coverage 24% | 771 EAST 182 STREET | R7-1 | 150 | 120,000 | $14,400,000 | $38.13 (DOF market value (proxy)) | ACRIS-confirmed |
 | 2 | pipeline band | off-market · pre-1970 low-rise (1965, 1 fl) | 3151 WESTCHESTER AVENUE | R6 | 150 | 119,713 | $14,365,560 | $40.96 (DOF market value (proxy)) | ACRIS-confirmed |
-| 3 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 541 EAST 149 STREET + 501 EAST 149 STREET | R6 | 150 | 119,850 | $14,382,000 | $25.46 (DOF market value (proxy)) | pending: not in the ACRIS watch yet (add |
+| 3 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 541 EAST 149 STREET + 501 EAST 149 STREET | R6 | 150 | 119,850 | $14,382,000 | $25.46 (DOF market value (proxy)) | ACRIS-confirmed |
 | 4 | pipeline band | off-market · one-story | 499 EAST 163 STREET | M1-1/R7-2 | 149 | 118,469 | $14,216,280 | $33.22 (DOF market value (proxy)) | ACRIS-confirmed |
 | 5 | pipeline band | off-market · pre-1970 low-rise (1956, 1 fl) | 1701 STORY AVENUE | R6 | 148 | 118,426 | $14,211,120 | $34.74 (DOF market value (proxy)) | ACRIS-confirmed |
 | 6 | pipeline band | off-market · vacant | 1428 EDGEWATER ROAD | R7-3 | 147 | 117,475 | $14,097,000 | $4.47 (DOF market value (proxy)) | ACRIS-confirmed |
@@ -32,7 +32,7 @@ Price basis for off-market rows is DOF market value (a proxy, not an ask). Lette
 | 21 | pipeline band | off-market · assemblage (4 lots) | 2477 WEBSTER AVENUE + 2475 WEBSTER AVENUE + 2473 WEBSTER AVENUE + 2469 WEBSTER AVENUE | R7-1 | 141 | 112,800 | $13,536,000 | $38.92 (DOF market value (proxy)) | ACRIS-confirmed |
 | 22 | pipeline band | off-market · vacant | 945 WHITE PLAINS ROAD | R6 | 140 | 111,692 | $13,403,040 | $16.53 (DOF market value (proxy)) | ACRIS-confirmed |
 | 23 | pipeline band | off-market · assemblage (8 lots) | 1491 BASSETT AVENUE + 1485 BASSETT AVENUE + 1465 BASSETT AVENUE + 1461 BASSETT AVENUE + 1459 BASSETT AVENUE + 1455 BASSETT AVENUE + 1439 BASSETT AVENUE + 1437 BASSETT AVENUE | C4-4 | 140 | 111,800 | $13,416,000 | $24.51 (DOF market value (proxy)) | pending: not in the ACRIS watch yet (add |
-| 24 | pipeline band | off-market · same-owner zoning lot (6 lots, owner-matched; vacant/garage lots included) | 1116 WASHINGTON AVENUE + 1122 WASHINGTON AVENUE + 3421 3 AVENUE + 3417 3 AVENUE + 3415 3 AVENUE + 3413 3 AVENUE | M1-1/R7-2 | 140 | 111,435 | $13,372,200 | $22.32 (DOF market value (proxy)) | pending: not in the ACRIS watch yet (add |
+| 24 | pipeline band | off-market · same-owner zoning lot (6 lots, owner-matched; vacant/garage lots included) | 1116 WASHINGTON AVENUE + 1122 WASHINGTON AVENUE + 3421 3 AVENUE + 3417 3 AVENUE + 3415 3 AVENUE + 3413 3 AVENUE | M1-1/R7-2 | 140 | 111,435 | $13,372,200 | $22.32 (DOF market value (proxy)) | ACRIS-confirmed |
 | 25 | pipeline band | off-market · assemblage (3 lots) | 255 EAST TREMONT AVENUE + 251 EAST TREMONT AVENUE + 239 EAST TREMONT AVENUE | R8 | 139 | 110,837 | $13,300,440 | $28.09 (DOF market value (proxy)) | ACRIS mismatch: last deed to 255 E. TREM |
 | 26 | pipeline band | off-market · coverage 13% | 85 BRUCKNER BOULEVARD | M1-2/R6A | 138 | 110,400 | $13,248,000 | $18.57 (DOF market value (proxy)) | ACRIS-confirmed |
 | 27 | pipeline band | off-market · pre-1970 low-rise (1959, 2 fl) | 2500 CROTONA AVENUE | C4-5D | 138 | 109,887 | $13,186,440 | $43.46 (DOF market value (proxy)) | ACRIS-confirmed |
@@ -47,15 +47,15 @@ Price basis for off-market rows is DOF market value (a proxy, not an ask). Lette
 | 36 | pipeline band | off-market · pre-1970 low-rise (1957, 2 fl) | 110 EAST 138TH STREET | R7-2 | 133 | 105,973 | $12,716,760 | $16.36 (DOF market value (proxy)) | ACRIS-confirmed |
 | 37 | pipeline band | off-market · vacant |  SEDGWICK AVENUE | R7-1/C8-1 | 133 | 106,255 | $12,750,600 | $29.43 (DOF market value (proxy)) | ACRIS-confirmed |
 | 38 | pipeline band | off-market · assemblage (6 lots) | 1364 PLIMPTON AVENUE + 1366 PLIMPTON AVENUE + 1368 PLIMPTON AVENUE + 1372 PLIMPTON AVENUE + 1376 PLIMPTON AVENUE + 1380 PLIMPTON AVENUE | R7-1/R8A | 133 | 106,283 | $12,753,960 | $41.48 (DOF market value (proxy)) | ACRIS-confirmed |
-| 39 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 2070 JEROME AVENUE + 2080 JEROME AVENUE | R7A | 133 | 106,500 | $12,780,000 | $25.02 (DOF market value (proxy)) | pending: not in the ACRIS watch yet (add |
+| 39 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 2070 JEROME AVENUE + 2080 JEROME AVENUE | R7A | 133 | 106,500 | $12,780,000 | $25.02 (DOF market value (proxy)) | ACRIS-confirmed |
 | 40 | pipeline band | off-market · vacant | 4428 3 AVENUE | R7-1 | 132 | 105,408 | $12,648,960 | $25.25 (DOF market value (proxy)) | ACRIS-confirmed |
 | 41 | pipeline band | off-market · pre-1970 low-rise (1931, 1 fl) | 4226 3 AVENUE | C4-5X | 131 | 104,625 | $12,555,000 | $5.13 (DOF market value (proxy)) | ACRIS-confirmed |
 | 42 | pipeline band | off-market · assemblage (5 lots) | 642 TRINITY AVENUE + 644 WESTCHESTER AVENUE + 654 WESTCHESTER AVENUE + 660 WESTCHESTER AVENUE + 651 JACKSON AVENUE | R7-1 | 131 | 104,612 | $12,553,440 | $42.53 (DOF market value (proxy)) | ACRIS mismatch: last deed to none / JANE |
-| 43 | pipeline band | off-market · same-owner zoning lot (3 lots, owner-matched; vacant/garage lots included) | 3701 RIVERDALE AVENUE +  TULFAN TERRACE + 3601 RIVERDALE AVENUE | R6 | 137 | 109,473 | $13,136,760 | $56.77 (DOF market value (proxy)) | pending: not in the ACRIS watch yet (add |
+| 43 | pipeline band | off-market · same-owner zoning lot (3 lots, owner-matched; vacant/garage lots included) | 3701 RIVERDALE AVENUE +  TULFAN TERRACE + 3601 RIVERDALE AVENUE | R6 | 137 | 109,473 | $13,136,760 | $56.77 (DOF market value (proxy)) | ACRIS-confirmed |
 | 44 | pipeline band | off-market · coverage 26% | 51 EAST 161 STREET | C6-3D | 130 | 103,527 | $12,423,240 | $13.83 (DOF market value (proxy)) | ACRIS-confirmed |
 | 45 | pipeline band | off-market · assemblage (4 lots) | 1496 INWOOD AVENUE + 1500 INWOOD AVENUE + 1504 INWOOD AVENUE + 1508 INWOOD AVENUE | R7A | 130 | 103,764 | $12,451,680 | $14.77 (DOF market value (proxy)) | ACRIS-confirmed |
 | 46 | pipeline band | off-market · assemblage (4 lots) | 570 EAST FORDHAM ROAD + 578 EAST FORDHAM ROAD + 580 EAST FORDHAM ROAD + 588 EAST FORDHAM ROAD | C4-5D/R6 | 130 | 103,577 | $12,429,240 | $44.98 (DOF market value (proxy)) | ACRIS-confirmed |
 | 47 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 2940 WHITE PLAINS ROAD + 2950 WHITE PLAINS ROAD | R6 | 130 | 103,466 | $12,415,920 | $14.55 (DOF market value (proxy)) | ACRIS-confirmed |
 | 48 | pipeline band | off-market · vacant | 1300 WEST 169 STREET | R7-1 | 129 | 103,200 | $12,384,000 | $25.15 (DOF market value (proxy)) | ACRIS-confirmed |
-| 49 | pipeline band | off-market · same-owner zoning lot (5 lots, owner-matched; vacant/garage lots included) | EAST 160 STREET + EAST 160 STREET + EAST 160 STREET + EAST 160 STREET + 815 WESTCHESTER AVENUE | R6 | 128 | 101,818 | $12,218,160 | $42.04 (DOF market value (proxy)) | pending: not in the ACRIS watch yet (add |
+| 49 | pipeline band | off-market · same-owner zoning lot (5 lots, owner-matched; vacant/garage lots included) | EAST 160 STREET + EAST 160 STREET + EAST 160 STREET + EAST 160 STREET + 815 WESTCHESTER AVENUE | R6 | 128 | 101,818 | $12,218,160 | $42.04 (DOF market value (proxy)) | ACRIS-confirmed |
 | 50 | pipeline band | off-market · pre-1970 low-rise (1925, 1 fl) | 1526 GRAND CONCOURSE | R8 | 127 | 101,750 | $12,210,000 | $30.29 (DOF market value (proxy)) | ACRIS-confirmed |
