@@ -48,4 +48,4 @@ jobs:
           if git diff --cached --quiet; then echo "no result"; exit 0; fi
           git commit -q -m "bounty: letter gate $(date -u +%FT%H:%MZ) [skip ci]"
           for i in 1 2 3; do if git pull -q --rebase origin main && git push -q; then break; fi; git rebase --abort 2>/dev/null; sleep 5; done
-          git fetch -q origin main && git show origin/main:bounty/data/letter_gate.md | head -3
+          git fetch -q origin main && git show origin/main:bounty/data/letter_gate.md > /tmp/live_lg.md; head -3 /tmp/live_lg.md
