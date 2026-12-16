@@ -1,11 +1,11 @@
-# Guarded run: full_run (2026-12-16T15:37:31Z)
+# Guarded run: full_run (2026-12-16T15:49:56Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-16T15:31:07Z at code d281c8c18. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-16T15:37:31Z at code 85cdfab63. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/zoning.csv: 525,354 bytes, 105 rows -> 545,194 bytes, 108 rows
 
 ## Input-size guard (full_run)
 
