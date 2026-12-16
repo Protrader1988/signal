@@ -2,7 +2,7 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-16T15:24:20Z at code 8ce9a60df. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-16T15:31:07Z at code d281c8c18. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 178 inputs within the rule
 
-Started 2026-12-16T15:25:11Z · finished 2026-12-16T15:26:41Z · code d281c8c18
+Started 2026-12-16T15:33:00Z · finished 2026-12-16T15:34:01Z · code 85cdfab63
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,666 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 9,146 lot sets pass on the DOF proxy: 84 carry a live brief + 8,504 an off-market brief = 8,588 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 109 brief files = 109 briefs.csv rows = 104 with a verdict (14 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 108 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-16 15:26 UTC
+Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-16 15:33 2026-12-16 15:34 UTC
 
 ```
 == brief_test.mjs
@@ -796,7 +796,7 @@ PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 104 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2566 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 720 PASS / 6 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 723 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 14 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is HOLD."
 PASS  LN no-blanks gate: every field of all 16116 lots is populated from its source, or is a named open item with its route (2684 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
@@ -804,4 +804,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 723 PASS / 2 FAIL (counted from the lines above; code d281c8c18, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 723 PASS / 2 FAIL (counted from the lines above; code 85cdfab63, clean committed tree for engine, envelope and rules at run start)
