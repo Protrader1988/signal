@@ -1,11 +1,11 @@
-# Guarded run: integrity (2026-12-16T03:00:08Z)
+# Guarded run: integrity (2026-12-16T05:15:34Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-16T00:46:30Z at code 0d62f8a9. Inputs watched: 538 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-16T03:00:08Z at code 945f033a. Inputs watched: 538 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/_schema.json: 2,668 bytes, 11 keys -> 2,909 bytes, 12 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (integrity)
 
