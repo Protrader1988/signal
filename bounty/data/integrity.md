@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-16T13:12:02Z
+# BOUNTY integrity — 2026-12-16T13:15:43Z
 
-**CONFLICTS**: 79 named conflicts
+**CONFLICTS**: 78 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -27,8 +27,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 
-## schema (62)
-- **evaluated.csv** line 74: blank line at line 74 → delete the blank line
+## schema (61)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
