@@ -1,6 +1,6 @@
 {
  "id": "expansion_town_scope",
- "status": "DRAFT",
+ "status": "DRAFT scope; town entries checked against the repo 2026-12-16 (state, rules path, brief count, release) and held there by envelope/scope_test.py",
  "scope_rule": "Not live. Nikko's scope (2026-12-08). Bronx only until Nikko opens a geography; each town becomes its own rule pack (bounty/rules/<id>.json) through NEW_GEOGRAPHY_CHECKLIST.md. The Job 15 inventories are each pack's program layer. Scope decisions of 2026-12-08 (Muse 2026-12-09 04:43 UTC) supersede the earlier town lists: towns not listed are out and get no pack.",
  "sequence": [
   {
@@ -15,7 +15,7 @@
      "town": "Yonkers",
      "order": 1,
      "pack": "bounty/rules/yonkers_draft.json",
-     "zoning": "VERIFIED by Muse 2026-12-09 at de24815; citywide parcel snapshot and address index built 2026-12-10 || BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 2857 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (1949)",
+     "zoning": "BUILT AND RELEASED by Nikko on 2026-12-15: 2857 briefs and finder rows LIVE (Doctrine v2 town schema)",
      "zoning_record": {
       "official_source_url": "https://ecode360.com/15113784",
       "district": [
@@ -31,17 +31,25 @@
        "UR-HD",
        "SB (Core, North, South)"
       ],
-      "code_section": "Table 43-1; Table 43-3; Table 43-6; Tables 43-8, 43-9; \u00a7 43-45; \u00a7\u00a7 43-236 to 43-245; \u00a7 43-47",
+      "code_section": "Table 43-1; Table 43-3; Table 43-6; Tables 43-8, 43-9; § 43-45; §§ 43-236 to 43-245; § 43-47",
       "read_date": "2026-12-09"
      },
      "as_of_right_20_plus": true,
-     "as_of_right_6_plus": true
+     "as_of_right_6_plus": true,
+     "history": "VERIFIED by Muse 2026-12-09 at de24815; citywide parcel snapshot and address index built 2026-12-10 || BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 2857 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (1949)",
+     "slug": "yonkers",
+     "state": "RELEASED",
+     "briefs": 2857,
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-15"
+     }
     },
     {
      "town": "New Rochelle",
      "order": 2,
      "pack": "bounty/rules/expansion/towns/new-rochelle_pack.json",
-     "zoning": "PACK 5 of 5 on a DERIVED district layer; 15,944 parcels: 14,176 DERIVED, 1,266 EVIDENCE, 248 CITY DEPICTION, 139 COUNTY DEPICTION, 73 INFERENCE, 42 REMAINDER (named fetch items); DOZ overlay membership digitized from \u00a7331-175.08G (2026-12-13): 56 DO-1, 375 DO-2, 113 DO-3, 21 DO-4, 76 DO-5, 65 DO-6, 159 DO-8, 481 DOZ REMAINDER (boundary parcels); DOZ digitization built 2026-12-13 (commit 4334db5e) and verified by Muse the same day; pack verified by Muse 5 of 5 in the Dec 12 round (record: bounty/rules/expansion/towns/verification_records.md) || BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 576 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (915)",
+     "zoning": "BUILT AND RELEASED by Nikko on 2026-12-15: 576 briefs and finder rows LIVE (Doctrine v2 town schema)",
      "as_of_right_6_plus": true,
      "as_of_right_20_plus": true,
      "zoning_record": {
@@ -61,15 +69,23 @@
        "NB-2.0",
        "DB"
       ],
-      "code_section": "\u00a7\u00a7331-39 to 331-44 A(3); \u00a7331-47A(2); \u00a7331-48A(1); \u00a7331-54.1A(1); \u00a7331-54.2A(11)-(12); \u00a7\u00a7331-56, 331-56.1, 331-57; 331 Attachments 1-3; \u00a7331-73.2",
+      "code_section": "§§331-39 to 331-44 A(3); §331-47A(2); §331-48A(1); §331-54.1A(1); §331-54.2A(11)-(12); §§331-56, 331-56.1, 331-57; 331 Attachments 1-3; §331-73.2",
       "read_date": "2026-12-10"
+     },
+     "history": "PACK 5 of 5 on a DERIVED district layer; 15,944 parcels: 14,176 DERIVED, 1,266 EVIDENCE, 248 CITY DEPICTION, 139 COUNTY DEPICTION, 73 INFERENCE, 42 REMAINDER (named fetch items); DOZ overlay membership digitized from §331-175.08G (2026-12-13): 56 DO-1, 375 DO-2, 113 DO-3, 21 DO-4, 76 DO-5, 65 DO-6, 159 DO-8, 481 DOZ REMAINDER (boundary parcels); DOZ digitization built 2026-12-13 (commit 4334db5e) and verified by Muse the same day; pack verified by Muse 5 of 5 in the Dec 12 round (record: bounty/rules/expansion/towns/verification_records.md) || BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 576 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (915)",
+     "slug": "new-rochelle",
+     "state": "RELEASED",
+     "briefs": 576,
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-15"
      }
     },
     {
      "town": "White Plains",
      "order": 3,
      "pack": "bounty/rules/expansion/towns/white-plains_pack.json",
-     "zoning": "VERIFIED by Muse 2026-12-10 at bf097f0 (5 of 5). BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 361 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; condominium units and existing apartment buildings (class 411, 169) excluded",
+     "zoning": "BUILT AND RELEASED by Nikko on 2026-12-15: 361 briefs and finder rows LIVE (Doctrine v2 town schema)",
      "as_of_right_20_plus": true,
      "as_of_right_6_plus": true,
      "zoning_record": {
@@ -96,15 +112,23 @@
        "UR-4",
        "LI-M2"
       ],
-      "code_section": "Zoning Ordinance \u00a75.2 (List of Use Regulations), \u00a75.3 (Schedules of Dimensional Regulations)",
+      "code_section": "Zoning Ordinance §5.2 (List of Use Regulations), §5.3 (Schedules of Dimensional Regulations)",
       "read_date": "2026-12-10"
+     },
+     "history": "VERIFIED by Muse 2026-12-10 at bf097f0 (5 of 5). BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 361 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; condominium units and existing apartment buildings (class 411, 169) excluded",
+     "slug": "white-plains",
+     "state": "RELEASED",
+     "briefs": 361,
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-15"
      }
     },
     {
      "town": "Port Chester (village)",
      "order": 4,
      "pack": "bounty/rules/expansion/towns/port-chester_pack.json",
-     "zoning": "VERIFIED by Muse 2026-12-10 (5 of 5). Briefs and finder rows may proceed under the standing gates once their own inputs are sourced || BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 1 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (1)",
+     "zoning": "BUILT AND RELEASED by Nikko on 2026-12-15: 1 briefs and finder rows LIVE (Doctrine v2 town schema)",
      "as_of_right_6_plus": true,
      "as_of_right_20_plus": true,
      "zoning_record": {
@@ -121,13 +145,21 @@
       ],
       "code_section": "Table 345.405.K-1; Tables 345.405.A-5 to A-9, A-11, A-13, A-15",
       "read_date": "2026-12-10"
+     },
+     "history": "VERIFIED by Muse 2026-12-10 (5 of 5). Briefs and finder rows may proceed under the standing gates once their own inputs are sourced || BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 1 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (1)",
+     "slug": "port-chester",
+     "state": "RELEASED",
+     "briefs": 1,
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-15"
      }
     },
     {
      "town": "Peekskill",
      "order": 5,
      "pack": "bounty/rules/expansion/towns/peekskill_pack.json",
-     "zoning": "PACK COMPLETE 5 of 5 on a DERIVED district layer (6,449 county features = 6,438 tax lots + 11 ROW polygons; 84 tax lots REMAINDER, named fetch items); verified by Muse in the Dec 12 round || BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 18 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (18)",
+     "zoning": "BUILT AND RELEASED by Nikko on 2026-12-15: 12 briefs and finder rows LIVE (Doctrine v2 town schema)",
      "as_of_right_6_plus": true,
      "as_of_right_20_plus": true,
      "zoning_record": {
@@ -137,189 +169,350 @@
        "R-5",
        "R-6"
       ],
-      "code_section": "\u00a7575-25A(2), \u00a7575-26A(1), \u00a7575-27A(1); dimensions \u00a7\u00a7575-25D-J, 575-26D, 575-27D-F",
+      "code_section": "§575-25A(2), §575-26A(1), §575-27A(1); dimensions §§575-25D-J, 575-26D, 575-27D-F",
       "read_date": "2026-12-10"
+     },
+     "history": "PACK COMPLETE 5 of 5 on a DERIVED district layer (6,449 county features = 6,438 tax lots + 11 ROW polygons; 84 tax lots REMAINDER, named fetch items); verified by Muse in the Dec 12 round || BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): 18 briefs and finder rows LIVE; priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (18)",
+     "slug": "peekskill",
+     "state": "RELEASED",
+     "briefs": 12,
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-15"
      }
     },
     {
      "town": "Mount Vernon",
      "order": 6,
      "pack": "bounty/rules/expansion/towns/mount-vernon_pack.json",
-     "zoning": "PACK 5 of 5, BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): parcel-district layer from Muse's geography build (commit 10ad73c; base districts COUNTY DEPICTION, TOD-1 / DTOAD / MX-1 from the adopted law's parcel tables); 122 briefs and finder rows LIVE, including MX-1 under the GEOMETRY-MEASURED width convention and MVW on the \u00a7267-19B building-type regulations read on eCode360 (Dec 13). Priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (79)."
+     "zoning": "BUILT AND RELEASED by Nikko on 2026-12-15: 121 briefs and finder rows LIVE (Doctrine v2 town schema)",
+     "history": "PACK 5 of 5, BUILT AND RELEASED (Nikko, Dec 13, after Muse's verification): parcel-district layer from Muse's geography build (commit 10ad73c; base districts COUNTY DEPICTION, TOD-1 / DTOAD / MX-1 from the adopted law's parcel tables); 122 briefs and finder rows LIVE, including MX-1 under the GEOMETRY-MEASURED width convention and MVW on the §267-19B building-type regulations read on eCode360 (Dec 13). Priced on recorded sales where a whole-parcel arm's-length sale exists, ceiling math elsewhere; existing apartment buildings (class 411) excluded (79).",
+     "slug": "mount-vernon",
+     "state": "RELEASED",
+     "briefs": 121,
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-15"
+     }
     },
     {
      "town": "Rye",
      "order": 7,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/rye_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 21 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "rye",
+     "state": "BUILT-HELD",
+     "briefs": 21,
+     "released": null
     },
     {
      "town": "Ossining",
      "order": 8,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/ossining_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 22 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "ossining",
+     "state": "BUILT-HELD",
+     "briefs": 22,
+     "released": null
     },
     {
      "town": "Tarrytown",
      "order": 9,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/tarrytown_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 4 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "tarrytown",
+     "state": "BUILT-HELD",
+     "briefs": 4,
+     "released": null
     },
     {
      "town": "Sleepy Hollow",
      "order": 10,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/sleepy-hollow_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 94 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "sleepy-hollow",
+     "state": "BUILT-HELD",
+     "briefs": 94,
+     "released": null
     },
     {
      "town": "Mamaroneck",
      "order": 11,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/mamaroneck_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 28 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "mamaroneck",
+     "state": "BUILT-HELD",
+     "briefs": 28,
+     "released": null
     },
     {
      "town": "Harrison",
      "order": 12,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/harrison_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 32 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "harrison",
+     "state": "BUILT-HELD",
+     "briefs": 32,
+     "released": null
     },
     {
      "town": "Greenburgh",
      "order": 13,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/greenburgh_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 30 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "greenburgh",
+     "state": "BUILT-HELD",
+     "briefs": 30,
+     "released": null
     },
     {
      "town": "Elmsford",
      "order": 14,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/elmsford_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 32 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "elmsford",
+     "state": "BUILT-HELD",
+     "briefs": 32,
+     "released": null
     },
     {
      "town": "Dobbs Ferry",
      "order": 15,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/dobbs-ferry_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 163 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "dobbs-ferry",
+     "state": "BUILT-HELD",
+     "briefs": 163,
+     "released": null
     },
     {
      "town": "Hastings-on-Hudson",
      "order": 16,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/hastings-on-hudson_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 82 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "hastings-on-hudson",
+     "state": "BUILT-HELD",
+     "briefs": 82,
+     "released": null
     },
     {
      "town": "Irvington",
      "order": 17,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/irvington_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14, 0 briefs: 73 parcels in multifamily districts: 69 below the minimum lot area for every 6+ form, 4 existing apartment buildings",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "irvington",
+     "state": "BUILT-HELD-0-BRIEFS",
+     "briefs": 0,
+     "released": null
     },
     {
      "town": "Mount Kisco",
      "order": 18,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/mount-kisco_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 16 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "mount-kisco",
+     "state": "BUILT-HELD",
+     "briefs": 16,
+     "released": null
     },
     {
      "town": "Briarcliff Manor",
      "order": 19,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/briarcliff-manor_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14, 0 briefs: 136 parcels in multifamily districts: 131 under 6 units as-of-right, 5 existing apartment buildings",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "briarcliff-manor",
+     "state": "BUILT-HELD-0-BRIEFS",
+     "briefs": 0,
+     "released": null
     },
     {
      "town": "Pleasantville",
      "order": 20,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/pleasantville_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 64 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "pleasantville",
+     "state": "BUILT-HELD",
+     "briefs": 64,
+     "released": null
     },
     {
      "town": "Croton-on-Hudson",
      "order": 21,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/croton-on-hudson_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14, 0 briefs: 105 parcels in multifamily districts: 101 below the minimum lot area for every 6+ form, the rest existing apartments, exempt or unkeyed",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "croton-on-hudson",
+     "state": "BUILT-HELD-0-BRIEFS",
+     "briefs": 0,
+     "released": null
     },
     {
      "town": "Cortlandt",
      "order": 22,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/cortlandt_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 33 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "cortlandt",
+     "state": "BUILT-HELD",
+     "briefs": 33,
+     "released": null
     },
     {
      "town": "Yorktown",
      "order": 23,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/yorktown_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 10 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "yorktown",
+     "state": "BUILT-HELD",
+     "briefs": 10,
+     "released": null
     },
     {
      "town": "Mount Pleasant",
      "order": 24,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/mount-pleasant_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14, 0 briefs: 191 parcels in multifamily districts: 190 below the minimum lot area for every 6+ form, 1 unkeyed",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "mount-pleasant",
+     "state": "BUILT-HELD-0-BRIEFS",
+     "briefs": 0,
+     "released": null
     },
     {
      "town": "New Castle",
      "order": 25,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/new-castle_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 4 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "new-castle",
+     "state": "BUILT-HELD",
+     "briefs": 4,
+     "released": null
     },
     {
      "town": "Bedford",
      "order": 26,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/bedford_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 129 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "bedford",
+     "state": "BUILT-HELD",
+     "briefs": 129,
+     "released": null
     },
     {
      "town": "Somers",
      "order": 27,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/somers_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 2 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "somers",
+     "state": "BUILT-HELD",
+     "briefs": 2,
+     "released": null
     },
     {
      "town": "North Castle",
      "order": 28,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/north-castle_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 8 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "north-castle",
+     "state": "BUILT-HELD",
+     "briefs": 8,
+     "released": null
     },
     {
      "town": "Eastchester",
      "order": 29,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/eastchester_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 23 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "eastchester",
+     "state": "BUILT-HELD",
+     "briefs": 23,
+     "released": null
     },
     {
      "town": "Scarsdale",
      "order": 30,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/scarsdale_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 17 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "scarsdale",
+     "state": "BUILT-HELD",
+     "briefs": 17,
+     "released": null
     },
     {
      "town": "Bronxville",
      "order": 31,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/bronxville_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 45 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "bronxville",
+     "state": "BUILT-HELD",
+     "briefs": 45,
+     "released": null
     },
     {
      "town": "Tuckahoe",
      "order": 32,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/tuckahoe_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 4 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "tuckahoe",
+     "state": "BUILT-HELD",
+     "briefs": 4,
+     "released": null
     },
     {
      "town": "Pelham",
      "order": 33,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/pelham_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 32 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "pelham",
+     "state": "BUILT-HELD",
+     "briefs": 32,
+     "released": null
     },
     {
      "town": "Larchmont",
      "order": 34,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/larchmont_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 25 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "larchmont",
+     "state": "BUILT-HELD",
+     "briefs": 25,
+     "released": null
     },
     {
      "town": "Ardsley",
      "order": 35,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/ardsley_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14, 0 briefs: 1,755 parcels; none in a multifamily district",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "ardsley",
+     "state": "BUILT-HELD-0-BRIEFS",
+     "briefs": 0,
+     "released": null
     }
    ],
    "removed": [
@@ -339,62 +532,119 @@
      "town": "Stamford",
      "order": 1,
      "8_30g": "MISSING: 2025 list not read",
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 353 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "stamford",
+     "state": "BUILT-HELD",
+     "pack": "bounty/rules/expansion/towns/stamford_rules.json",
+     "briefs": 353,
+     "released": null
     },
     {
      "town": "Bridgeport",
      "order": 2,
      "8_30g": "exempt on 2023 list (20.68%); 2025 not read",
-     "zoning": "UNBUILT: own code not yet read district by district || BUILT Dec 14, 2026 (HELD): 7,651 briefs on DX1/DX2/MX1/MX2/MXN/RX1/RX2/NX2/NX3/NX4 (form-based massing convention); NX1 frontage-dependent, units MISSING; CT CAMA + city ZONE_2021 depiction (pre-adoption 2021) + OPM sales",
-     "pack": "bounty/rules/expansion/towns/bridgeport_rules.json"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 7650 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "pack": "bounty/rules/expansion/towns/bridgeport_rules.json",
+     "history": "UNBUILT: own code not yet read district by district || BUILT Dec 14, 2026 (HELD): 7,651 briefs on DX1/DX2/MX1/MX2/MXN/RX1/RX2/NX2/NX3/NX4 (form-based massing convention); NX1 frontage-dependent, units MISSING; CT CAMA + city ZONE_2021 depiction (pre-adoption 2021) + OPM sales",
+     "slug": "bridgeport",
+     "state": "BUILT-HELD",
+     "briefs": 7650,
+     "released": null
     },
     {
      "town": "Danbury",
      "order": 3,
      "8_30g": "exempt on 2023 list (10.51%); 2025 not read",
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 93 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "danbury",
+     "state": "BUILT-HELD",
+     "pack": "bounty/rules/expansion/towns/danbury_rules.json",
+     "briefs": 93,
+     "released": null
     },
     {
      "town": "Greenwich",
      "order": 4,
      "8_30g": "MISSING: 2025 list not read",
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 285 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "greenwich",
+     "state": "BUILT-HELD",
+     "pack": "bounty/rules/expansion/towns/greenwich_rules.json",
+     "briefs": 285,
+     "released": null
     },
     {
      "town": "Westport",
      "order": 5,
      "8_30g": "MISSING; has held a moratorium (OLR 2025-R-0143), current status MISSING",
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 182 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "westport",
+     "state": "BUILT-HELD",
+     "pack": "bounty/rules/expansion/towns/westport_rules.json",
+     "briefs": 182,
+     "released": null
     },
     {
      "town": "Darien",
      "order": 6,
      "8_30g": "MISSING; has held moratoria, current status MISSING",
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14, 0 briefs: town-wide verified negative: zero as-of-right 6+ routes",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "darien",
+     "state": "BUILT-HELD-0-BRIEFS",
+     "pack": "bounty/rules/expansion/towns/darien_rules.json",
+     "briefs": 0,
+     "released": null
     },
     {
      "town": "New Canaan",
      "order": 7,
      "8_30g": "MISSING: 2025 list not read",
-     "zoning": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 62 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side",
+     "slug": "new-canaan",
+     "state": "BUILT-HELD",
+     "pack": "bounty/rules/expansion/towns/new-canaan_rules.json",
+     "briefs": 62,
+     "released": null
     },
     {
      "town": "Ridgefield",
      "order": 8,
      "8_30g": "MISSING; has held a moratorium, current status MISSING",
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14, 0 briefs: town-wide verified negative: zero as-of-right 6+ routes",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "ridgefield",
+     "state": "BUILT-HELD-0-BRIEFS",
+     "pack": "bounty/rules/expansion/towns/ridgefield_rules.json",
+     "briefs": 0,
+     "released": null
     },
     {
      "town": "Norwalk",
      "order": 9,
      "pack": "bounty/rules/expansion/towns/norwalk_rules.json",
-     "zoning": "VERIFIED by Muse against own live code (fetch pack + supplements); corrections ingested in town_corrections.json; WS-Overlay (Wall Street) parcels held; pack not yet built on Claude side || BUILT Dec 14, 2026 (HELD for Muse's verification and Nikko's release): 161 briefs on CD-3 / CD-3C / CD-3W (capped 6) / CD-4 / CD-4W from the CT CAMA parcel layer joined to the city Zoning_Map_21924 depiction; engine/expansion_town.py; rules bounty/rules/expansion/towns/norwalk_rules.json"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 161 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "VERIFIED by Muse against own live code (fetch pack + supplements); corrections ingested in town_corrections.json; WS-Overlay (Wall Street) parcels held; pack not yet built on Claude side || BUILT Dec 14, 2026 (HELD for Muse's verification and Nikko's release): 161 briefs on CD-3 / CD-3C / CD-3W (capped 6) / CD-4 / CD-4W from the CT CAMA parcel layer joined to the city Zoning_Map_21924 depiction; engine/expansion_town.py; rules bounty/rules/expansion/towns/norwalk_rules.json",
+     "slug": "norwalk",
+     "state": "BUILT-HELD",
+     "briefs": 161,
+     "released": null
     },
     {
      "town": "Fairfield",
      "order": 10,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/fairfield_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14, 0 briefs: 421 parcels in multifamily districts, all set aside (capped conversion and other narrow forms)",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "fairfield",
+     "state": "BUILT-HELD-0-BRIEFS",
+     "briefs": 0,
+     "released": null
     }
    ],
    "existing_data": "bounty/data/ct_fairfield.json and ct_deals.json predate this scope; untouched",
@@ -426,47 +676,90 @@
     {
      "town": "Newark",
      "order": 1,
-     "zoning": "UNBUILT: own code not yet read district by district || BUILT Dec 14, 2026 (HELD): 1,743 briefs, ceiling math only (no arm's-length sale flag on MOD-IV; owner names redacted statewide); NJOGIS MOD-IV composite + City 2021 zoning depiction; R-3 conditional held",
-     "pack": "bounty/rules/expansion/towns/newark_rules.json"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 1727 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "pack": "bounty/rules/expansion/towns/newark_rules.json",
+     "history": "UNBUILT: own code not yet read district by district || BUILT Dec 14, 2026 (HELD): 1,743 briefs, ceiling math only (no arm's-length sale flag on MOD-IV; owner names redacted statewide); NJOGIS MOD-IV composite + City 2021 zoning depiction; R-3 conditional held",
+     "slug": "newark",
+     "state": "BUILT-HELD",
+     "briefs": 1727,
+     "released": null
     },
     {
      "town": "Jersey City",
      "order": 2,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 495 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "jersey-city",
+     "state": "BUILT-HELD",
+     "pack": "bounty/rules/expansion/towns/jersey-city_rules.json",
+     "briefs": 495,
+     "released": null
     },
     {
      "town": "Fort Lee",
      "order": 3,
-     "zoning": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side"
+     "zoning": "Zoning verified by Muse (fetch pack + Dec 12 supplement); NOT BUILT: no zoning geography to standard. No Borough or Bergen County zoning GIS exists; the adopted map is the Kasler map of Jan 4, 1979 plus the §410-9A-N rezoning chain (posted PDF reportedly dated July 1999, unverified, O-7). Route: a current digital depiction fetched by Muse; a raster 1979 map plus amendment chain is not assembled",
+     "history": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side",
+     "slug": "fort-lee",
+     "state": "GEOGRAPHY-MISSING",
+     "pack": null,
+     "briefs": 0,
+     "released": null
     },
     {
      "town": "Edgewater",
      "order": 4,
-     "zoning": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side"
+     "zoning": "Rules built (edgewater_rules.json) from Muse's verified pack; NOT BUILT: no zoning geography to standard. The Borough publishes no zoning GIS; Bergen County publishes none; the 'Zoning_2022' layer found earlier is another Edgewater (0 of 4,595 parcels overlap). Adopted map: CME Associates, Jan 12, 2018, as amended (§240-93), on file at the Borough and posted only as map images. Route: a digital depiction (Borough engineer's GIS export or a vector map file) fetched by Muse; a raster map is not assembled",
+     "history": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side",
+     "slug": "edgewater",
+     "state": "GEOGRAPHY-MISSING",
+     "pack": "bounty/rules/expansion/towns/edgewater_rules.json",
+     "briefs": 0,
+     "released": null
     },
     {
      "town": "Hoboken",
      "order": 5,
-     "pack": null,
-     "zoning": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side"
+     "pack": "bounty/rules/expansion/towns/hoboken_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 76 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side",
+     "slug": "hoboken",
+     "state": "BUILT-HELD",
+     "briefs": 76,
+     "released": null
     },
     {
      "town": "Weehawken",
      "order": 6,
      "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "Zoning verified by Muse (READY, Dec 12); NOT BUILT: geography cannot be checked to the build basis. Hudson County parcels (April 2026) carry a county zoning depiction (Zone_: B-2, B-3, R-1 to R-5, RB-1, RB-2, SW) but it predates RA-1 (Ord. 2-2003/3-2003) and carries the legacy R-5 row, so county R-4 parcels cannot be checked against RA-1 Exhibit A as Muse's build basis requires. Route: RA-1 Exhibit A ('Proposed RA-1 Zone', eCode360 Ch. 23 attachment) fetched by Muse; with it the Mount Vernon treatment applies (county depiction + the law's own geography for RA-1 and the Willow Avenue R-3 carve-out)",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "weehawken",
+     "state": "GEOGRAPHY-MISSING",
+     "briefs": 0,
+     "released": null
     },
     {
      "town": "Montclair",
      "order": 7,
-     "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "pack": "bounty/rules/expansion/towns/montclair_rules.json",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 80 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "montclair",
+     "state": "BUILT-HELD",
+     "briefs": 80,
+     "released": null
     },
     {
      "town": "Clifton",
      "order": 8,
      "pack": null,
-     "zoning": "UNBUILT: own code not yet read district by district"
+     "zoning": "Zoning verified by Muse (fetch pack + Dec 11-12 closures); NOT BUILT: no zoning geography to standard. The configured 'Clifton_Base_Layers' layer is streets, not zoning; Passaic County GIS publishes no zoning field (PC_Parcel_091025 checked); the adopted map (May 1, 1979, §461-3) is on file with the City Clerk. Route: a digital depiction fetched by Muse; not assembled from a raster map",
+     "history": "UNBUILT: own code not yet read district by district",
+     "slug": "clifton",
+     "state": "GEOGRAPHY-MISSING",
+     "briefs": 0,
+     "released": null
     }
    ],
    "removed": [

@@ -310,7 +310,10 @@ const listingRows = csvIn("listings.csv").filter((r) => TOWN_RE.test((r.town || 
 let listed = 0; const listingMiss = [];
 for (const r of listingRows) {
   const m = (r.url + " " + r.notes).match(/(?<!\d)2\d{9}(?!\d)/g);
-  let bbls = m ? [...new Set(m)].filter((b) => S.pluto.has(b)) : [];
+  // Dec 16: the intake's resolution (bbl_resolved: every lot of a package, standing corrections applied) wins; resolving the
+  // address here took only the first lot of 3 multi-lot listings, so their works-at figure covered one lot
+  const intake = String(r.bbl_resolved || "").split("+").filter((b) => /^2\d{9}$/.test(b) && S.pluto.has(b));
+  let bbls = intake.length ? intake : m ? [...new Set(m)].filter((b) => S.pluto.has(b)) : [];
   if (!bbls.length) { const A = await addrResolve(r.address); if (A) bbls = Array.isArray(A) ? A : [A]; }
   bbls = bbls.filter((b) => S.pluto.has(b));
   if (!bbls.length) { listingMiss.push(r.address); continue; }

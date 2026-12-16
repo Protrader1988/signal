@@ -1,5 +1,5 @@
 {
- "_note": "Every BOUNTY job that runs on a schedule or in CI, with the shared inputs it reads and the outputs it replaces. bounty/guard/guard.py run <job> enforces the three Dec 15 guards from this file; guard_test.py fails if a workflow step or a guarded script is missing from it. {arg} is the part after @ in a job name (town_parcels@yonkers).",
+ "_note": "Every BOUNTY job that runs on a schedule or in CI, with the shared inputs it reads and the outputs it replaces. bounty/guard/guard.py run <job> enforces the three Dec 15 guards from this file; guard_test.py fails if a workflow step or a guarded script is missing from it. {arg} is the part after @ in a job name (town_parcels@yonkers). append_only: intake logs that grow every day (Muse's evaluated.csv, Dec 15); growth is printed, never a stop; a shrink still stops the job.",
  "zoning_radar": {
   "workflow": "bounty.yml",
   "inputs": [],
@@ -161,6 +161,9 @@
   "nonempty": [
    "bounty/data/integrity.json",
    "bounty/data/integrity.md"
+  ],
+  "append_only": [
+   "bounty/inbox/evaluated.csv"
   ]
  },
  "letter_gate": {
@@ -262,7 +265,10 @@
    "bounty/data/briefs/index.json",
    "bounty/data/briefs/briefs.csv"
   ],
-  "commit_blocking": true
+  "commit_blocking": true,
+  "append_only": [
+   "bounty/inbox/evaluated.csv"
+  ]
  },
  "diligence": {
   "workflow": "envelope.yml",
@@ -307,7 +313,10 @@
   "nonempty": [
    "bounty/snapshot/manifest.json"
   ],
-  "commit_blocking": true
+  "commit_blocking": true,
+  "append_only": [
+   "bounty/inbox/evaluated.csv"
+  ]
  },
  "yonkers_zoning": {
   "workflow": "snapshot.yml yonkers-zoning.yml",

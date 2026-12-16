@@ -172,7 +172,7 @@ def ds_ztld(m):
           publisher_release=md["rows_updated"], rows=len(rows), **e)
     print(f"ztld: {len(rows)} rows (updated {md['rows_updated']})")
 
-BOARD_EXCLUDE = {"finder_lowdensity.csv", "universe_exceptions.csv"}
+BOARD_EXCLUDE = {"finder_lowdensity.csv", "universe_exceptions.csv", "evaluated.csv"}   # evaluated.csv: Muse's intake log (Dec 15) spans every borough; its block/lot text is not Bronx
 BOARD_MAX = 5000
 def board_bbls():
     """Every Bronx BBL the pipeline touches: inbox CSVs, letters, deal board, on-market watch."""
@@ -197,7 +197,7 @@ def board_bbls():
         from lookup import Resolver
         R = Resolver()
         for fn in sorted(os.listdir(os.path.join(ROOT, "inbox"))):
-            if not fn.endswith(".csv"): continue
+            if not fn.endswith(".csv") or fn in BOARD_EXCLUDE: continue
             for r in csv.DictReader(open(os.path.join(ROOT, "inbox", fn), encoding="utf-8", errors="ignore")):
                 if (r.get("town") or "").strip().lower() in ("bronx", "the bronx") or fn == "status.csv":
                     hit = R.resolve(r.get("address") or "")

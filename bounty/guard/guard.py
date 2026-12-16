@@ -164,6 +164,9 @@ def preflight(job, write=True):
     trips, named = [], []
     pin = st.get("inputs", {})
     for k, v in sorted(inputs.items()):
+        if k in pin and pin[k]["unit"] == v["unit"] and v["n"] > pin[k]["n"] and any(fnmatch.fnmatch(k, a) for a in jobdef(job).get("append_only", [])):
+            named.append(f"- {k}: {pin[k]['n']:,} -> {v['n']:,} {v['unit']}; append-only log (growth expected; a shrink still stops the job)")
+            continue
         if k in pin and pin[k]["unit"] == v["unit"] and tripped(pin[k]["n"], v["n"]):
             r = named_reason(job, k, v["n"])
             if r:
