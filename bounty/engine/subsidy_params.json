@@ -1,7 +1,7 @@
 {
  "_about": "Job 9 Part B subsidy-route parameters. Every value carries its official source and the date it was read. A null value is MISSING: any stack that needs it does not price. Rents never live here: they come only from bounty/inbox/rent_schedule.csv at the band the program allows.",
  "485x": {
-  "source": "NY Real Property Tax Law \u00a7485-x (nysenate.gov/legislation/laws/RPT/485-X, read 2026-12-07)",
+  "source": "NY Real Property Tax Law §485-x (nysenate.gov/legislation/laws/RPT/485-X, read 2026-12-07)",
   "option_b_modest": {
    "min_units": 6,
    "max_units": 99,
@@ -11,7 +11,7 @@
    "band_max_ami": 100,
    "benefit_years": 35,
    "full_exemption_years": 25,
-   "cite": "\u00a7485-x 1(b), 1(ee), 1(qq), subd. 2"
+   "cite": "§485-x 1(b), 1(ee), 1(qq), subd. 2"
   },
   "option_a_large": {
    "min_units": 100,
@@ -21,12 +21,12 @@
    "band_max_ami": 100,
    "benefit_years": 35,
    "full_exemption_years": 35,
-   "cite": "\u00a7485-x 1(a)(i), 1(bb), 1(qq)"
+   "cite": "§485-x 1(a)(i), 1(bb), 1(qq)"
   },
   "option_a_very_large": {
    "min_units": 150,
    "zones": "Zone A / Zone B only (Manhattan below 96th St and listed Brooklyn / Queens areas): not available in the Bronx",
-   "cite": "\u00a7485-x 1(a)(ii), 1(ss), 1(uu), 1(vv)"
+   "cite": "§485-x 1(a)(ii), 1(ss), 1(uu), 1(vv)"
   },
   "option_c_small": {
    "min_units": 6,
@@ -34,7 +34,7 @@
    "max_residential_floor_area_sf": 12500,
    "share_rent_stabilized": 0.5,
    "benefit_years": 10,
-   "cite": "\u00a7485-x 1(c), 1(oo)"
+   "cite": "§485-x 1(c), 1(oo)"
   },
   "wage": {
    "applies_min_units": 100,
@@ -43,15 +43,15 @@
    "escalation_start": "2025-07-01",
    "rate_on_2026_12_07": 42.025,
    "rate_note": "exact escalation ($40 x 1.025 x 1.025); the statute pulled states no rounding rule",
-   "cite": "\u00a7485-x subd. 3(a); 3(h)-(i) exclusions (project labor agreement, waiving CBA)",
+   "cite": "§485-x subd. 3(a); 3(h)-(i) exclusions (project labor agreement, waiving CBA)",
    "cost_input_note": "The statute sets the wage floor. What it adds to hard cost is a cost assumption: Nikko's figure (wage_premium_pct_of_hard below). Null = a 100+ unit 485-x stack does not price.",
    "wage_premium_pct_of_hard": null
   },
-  "unit_mix_rule": "affordable mix proportional to market units, or at least 50% two-bedroom-plus and no more than 25% under one bedroom (\u00a7485-x 8(b))",
+  "unit_mix_rule": "affordable mix proportional to market units, or at least 50% two-bedroom-plus and no more than 25% under one bedroom (§485-x 8(b))",
   "tax_treatment_in_model": "485-x exemption modeled with the stacked-case tax convention ($500/unit, Muse Dec 4 conventions)"
  },
  "uap": {
-  "source": "NYC Zoning Resolution \u00a727-11 (affordable floor area, UAP sites) and HPD UAP Fact Sheet 2025 (zr.planning.nyc.gov; nyc.gov/assets/hpd/downloads/pdfs/services/UAP-FACT-SHEET-2025.pdf; read 2026-12-07)",
+  "source": "NYC Zoning Resolution §27-11 (affordable floor area, UAP sites) and HPD UAP Fact Sheet 2025 (zr.planning.nyc.gov; nyc.gov/assets/hpd/downloads/pdfs/services/UAP-FACT-SHEET-2025.pdf; read 2026-12-07)",
   "weighted_avg_ami_max": 60,
   "max_bands": 3,
   "band_max_ami": 100,
@@ -65,7 +65,7 @@
   "affordable_floor_area_in_model": "the UAP bonus floor area (affordable tier minus standard tier), never less than what 485-x requires"
  },
  "mih": {
-  "source": "NYC Zoning Resolution \u00a727-131(a)(3)-(5) (zr.planning.nyc.gov, read 2026-12-07)",
+  "source": "NYC Zoning Resolution §27-131(a)(3)-(5) (zr.planning.nyc.gov, read 2026-12-07)",
   "options": {
    "Option 1": {
     "share_of_residential_floor_area": 0.25,
@@ -106,7 +106,7 @@
   "mandatory": "MIH applies to any development in an MIH area above the exemption; the standard-tier-only stack is not available there"
  },
  "lihtc_4pct": {
-  "source": "IRC \u00a742(b)(3) (4% floor, Consolidated Appropriations Act 2021); IRC \u00a742(h)(4) as amended by P.L. 119-21 (One Big Beautiful Bill Act, 2025-07-04): bond test 25% of aggregate basis for buildings placed in service after 2025-12-31 with at least 5% of basis financed by bonds issued after 2025-12-31 (statute summaries read 2026-12-07)",
+  "source": "IRC §42(b)(3) (4% floor, Consolidated Appropriations Act 2021); IRC §42(h)(4) as amended by P.L. 119-21 (One Big Beautiful Bill Act, 2025-07-04): bond test 25% of aggregate basis for buildings placed in service after 2025-12-31 with at least 5% of basis financed by bonds issued after 2025-12-31 (statute summaries read 2026-12-07)",
   "credit_rate": 0.04,
   "bond_test_share_of_basis": 0.25,
   "min_post_2025_bond_share": 0.05,
@@ -139,7 +139,7 @@
   "missing_note": "HDC K/L/M Preliminary OS (Dec 2, 2026) anticipated terms (vintage); 4% equity price MISSING (Job 16: national $0.82 removed, no NYC 4% closing documents equity and credits); QCT/DDA boost not pulled; HPD NCF Table 2 subsidy excluded pending the PDF column check; construction-period rate MISSING (planning band used)"
  },
  "lihtc_9pct": {
-  "source": "IRC \u00a742(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS HCR Multifamily Finance 9% LIHTC RFP (hcr.ny.gov/multifamily, read 2026-12-07: applications twice annually; TA session required within 12 months of the due date per governor.ny.gov)",
+  "source": "IRC §42(b)(2) (9% floor); HPD NCF Term Sheet July 1, 2025 Table 2; NYS HCR Multifamily Finance 9% LIHTC RFP (hcr.ny.gov/multifamily, read 2026-12-07: applications twice annually; TA session required within 12 months of the due date per governor.ny.gov)",
   "credit_rate": 0.09,
   "hpd_ncf_subsidy_per_unit_9pct_under_120_units": {
    "100% LIHTC (avg 50% AMI)": 380000,
@@ -158,11 +158,11 @@
  },
  "pbv": {
   "source": "HPD PBV RFP page https://www.nyc.gov/site/hpd/services-and-information/project-based-vouchers-rfp.page; 24 CFR 983.56; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
-  "project_cap": "greater of 25 units or 25% of dwelling units (\u00a7983.54(a)); greater of 25 units or 40% where vouchers are difficult to use (\u00a7983.54(b)); elderly and supportive-services units excepted (\u00a7983.54(c)(2))",
+  "project_cap": "greater of 25 units or 25% of dwelling units (§983.54(a)); greater of 25 units or 40% where vouchers are difficult to use (§983.54(b)); elderly and supportive-services units excepted (§983.54(c)(2))",
   "davis_bacon_min_assisted_units": 9,
-  "davis_bacon_cite": "\u00a7983.4 (development of a project with nine or more assisted units; 29 CFR part 5)",
-  "rent_to_owner": "lowest of 110% of FMR (or exception payment standard) minus utility allowance, the reasonable rent, and the owner's request (\u00a7983.301(b))",
-  "hap_term": "initial up to 20 years; extensions up to 20 years each, total remaining term never above 40 years (\u00a7983.205)",
+  "davis_bacon_cite": "§983.4 (development of a project with nine or more assisted units; 29 CFR part 5)",
+  "rent_to_owner": "lowest of 110% of FMR (or exception payment standard) minus utility allowance, the reasonable rent, and the owner's request (§983.301(b))",
+  "hap_term": "initial up to 20 years; extensions up to 20 years each, total remaining term never above 40 years (§983.205)",
   "davis_bacon_premium_pct_of_hard": null,
   "model_note": "The rent to owner is capped by the reasonable rent (the market check) and by 110% FMR. The brief's market leg is already the lower of the payment standard and the market check, so a PBV slice adds no NOI on this rent case; it adds Davis-Bacon at 9+ PBV units, a cost input that is Nikko's.",
   "status": "NO OPEN HPD WINDOW: Summer and Fall 2025 cycles cancelled for lack of federal funding; Winter/Spring 2026 TBD with no dates",
@@ -187,14 +187,14 @@
    "name": "485-x (Options A/B; C small; very-large Zone A/B)",
    "status": "PRICED",
    "lane": "B1 / any rental",
-   "source": "RPTL \u00a7485-x (nysenate.gov)",
+   "source": "RPTL §485-x (nysenate.gov)",
    "read": "2026-12-07",
    "params": {
     "see": "subsidy_params 485x"
    },
    "reason": "priced in every brief; wage premium at 100+ units is Nikko's cost figure",
    "applies": {},
-   "borrower_gate": "none: no HDFC, borrower-type or track-record requirement (audit 2026-12-07 (program_deep_dive_2026-12-07.md) \u00a72)"
+   "borrower_gate": "none: no HDFC, borrower-type or track-record requirement (audit 2026-12-07 (program_deep_dive_2026-12-07.md) §2)"
   },
   {
    "id": "420c",
@@ -202,7 +202,7 @@
    "name": "420-c exemption (LIHTC projects)",
    "status": "STRUCTURE-ONLY",
    "lane": "LIHTC lane",
-   "source": "RPTL \u00a7420-c (law.justia.com 2019 text); HPD 420-c page (nyc.gov/site/hpd/services-and-information/tax-incentives-420-c.page)",
+   "source": "RPTL §420-c (law.justia.com 2019 text); HPD 420-c page (nyc.gov/site/hpd/services-and-information/tax-incentives-420-c.page)",
    "read": "2026-12-07",
    "params": {
     "requires": "HDFC or non-profit-controlled owner participating in federal LIHTC; NCF: 420-c needs 70%+ units funded with LIHTC"
@@ -245,7 +245,7 @@
    "name": "467-m (commercial-to-residential conversions)",
    "status": "FLAGGED",
    "lane": "conversion lane",
-   "source": "RPTL \u00a7467-m; HPD 467-m page; HPD 485-x/467-m announcement",
+   "source": "RPTL §467-m; HPD 467-m page; HPD 485-x/467-m announcement",
    "read": "2026-12-07",
    "params": {
     "affordable_share": 0.25,
@@ -263,14 +263,14 @@
    "name": "MIH Options 1, 2, 3 (Deep Affordability), 4 (Workforce)",
    "status": "PRICED",
    "lane": "MIH areas",
-   "source": "ZR \u00a727-131(a)(3)-(5)",
+   "source": "ZR §27-131(a)(3)-(5)",
    "read": "2026-12-07",
    "params": {
-    "note": "ZR \u00a727-131 (2024) names Options 1-4; 'Deep Affordability' and 'Workforce' are the pre-2024 names of the 20%@40% and 30%@115% options, which match Options 3 and 4 term for term"
+    "note": "ZR §27-131 (2024) names Options 1-4; 'Deep Affordability' and 'Workforce' are the pre-2024 names of the 20%@40% and 30%@115% options, which match Options 3 and 4 term for term"
    },
    "reason": "Options 1-3 price; Option 4 needs bands above 100% AMI that rent_schedule.csv does not publish",
    "applies": {},
-   "borrower_gate": "none: no borrower requirement (audit 2026-12-07 (program_deep_dive_2026-12-07.md) \u00a74)"
+   "borrower_gate": "none: no borrower requirement (audit 2026-12-07 (program_deep_dive_2026-12-07.md) §4)"
   },
   {
    "id": "uap",
@@ -278,12 +278,12 @@
    "name": "UAP",
    "status": "PRICED",
    "lane": "R6-R10 outside MIH",
-   "source": "ZR \u00a727-11; HPD UAP Fact Sheet 2025",
+   "source": "ZR §27-11; HPD UAP Fact Sheet 2025",
    "read": "2026-12-07",
    "params": {},
    "reason": "priced",
    "applies": {},
-   "borrower_gate": "none: no HDFC, borrower-type or track-record requirement (audit 2026-12-07 (program_deep_dive_2026-12-07.md) \u00a73)"
+   "borrower_gate": "none: no HDFC, borrower-type or track-record requirement (audit 2026-12-07 (program_deep_dive_2026-12-07.md) §3)"
   },
   {
    "id": "ih_legacy",
@@ -303,12 +303,12 @@
    "name": "4% LIHTC + tax-exempt bonds",
    "status": "PRICED",
    "lane": "B2 / JOHN",
-   "source": "IRC \u00a742; P.L. 119-21",
+   "source": "IRC §42; P.L. 119-21",
    "read": "2026-12-07",
    "params": {},
    "reason": "priced as a SCENARIO: 4% equity at $0.92 NYC OBSERVED (HFA Board Book Nov 12, 2026: Alafia Phase 4 and Atlantic West at $0.92; low point $0.88); HDC 2026 Series G/H terms, 80% LTV, COI, MIP, reserves, 25% bond test and the $525,000 / $675,000 basis caps",
    "applies": {},
-   "borrower_gate": "for-profit and nonprofit both eligible; HPD sponsor review / adverse-findings threshold (QAP \u00a7VIII.A.9); application fee $3,000 for-profit / $2,000 nonprofit"
+   "borrower_gate": "for-profit and nonprofit both eligible; HPD sponsor review / adverse-findings threshold (QAP §VIII.A.9); application fee $3,000 for-profit / $2,000 nonprofit"
   },
   {
    "id": "lihtc9",
@@ -354,10 +354,10 @@
   {
    "id": "htc_fed",
    "family": "C",
-   "name": "Federal historic tax credit (20%, IRC \u00a747)",
+   "name": "Federal historic tax credit (20%, IRC §47)",
    "status": "FLAGGED",
    "lane": "landmark lane",
-   "source": "IRC \u00a747",
+   "source": "IRC §47",
    "read": "2026-12-07",
    "params": {},
    "reason": "applies only to certified rehabilitation of historic structures: flags lots with a landmark or historic district; ground-up new construction does not qualify",
@@ -390,7 +390,7 @@
   {
    "id": "48_geo",
    "family": "C",
-   "name": "Geothermal heat pump credit (IRC \u00a748)",
+   "name": "Geothermal heat pump credit (IRC §48)",
    "status": "FLAGGED",
    "lane": "energy",
    "source": "P.L. 119-21 summaries (no change to the current-law phase-out)",
@@ -508,7 +508,7 @@
    },
    "reason": "Jan 2025 sheet: 100+ units (50-99 case-by-case), first at bond rate (latest sale: June 11, 2026, Bronx 5.875%-6.100%), 30/30, 1.15x overall; second $65,000/unit to $20M at 1%",
    "applies": {},
-   "borrower_gate": "no HDFC requirement in the sheet (HDFC enters only if electing 420-c / Article XI); track record or JV; financial stability and liquidity (audit 2026-12-07 (program_deep_dive_2026-12-07.md) \u00a75)"
+   "borrower_gate": "no HDFC requirement in the sheet (HDFC enters only if electing 420-c / Article XI); track record or JV; financial stability and liquidity (audit 2026-12-07 (program_deep_dive_2026-12-07.md) §5)"
   },
   {
    "id": "lamp_plp",
@@ -1248,13 +1248,13 @@
   "second_mortgage_per_unit_max": 65000,
   "second_mortgage_project_max": 20000000,
   "first_mortgage_rate": {
-   "vintage": "2026-12-02",
-   "label": "HDC 2026 Series K/L/M Preliminary Official Statement dated Dec 2, 2026 (anticipated permanent mortgage-loan rates, New Construction chart)",
+   "vintage": "2026-12-09",
+   "label": "HDC 2026 Series K/L/M Official Statement dated Dec 9, 2026 (final; anticipated permanent mortgage-loan rates, New Construction chart)",
    "bronx_low": 0.07,
    "bronx_high": 0.071,
    "range_all_nyc": [
     0.06775,
-    0.07578
+    0.071
    ],
    "observations": {
     "3083 Webster Avenue (Bronx, 138 u, SONYMA)": [
@@ -1272,10 +1272,6 @@
     "Win Powers Phase 2 (Bronx, 233 u)": [
      0.071,
      40
-    ],
-    "Hillside Phase 1 (Queens, 400 u, Freddie Mac)": [
-     0.07578,
-     30
     ],
     "Ikos Senior Living (Queens, 167 u, FHA)": [
      0.06875,
@@ -1313,8 +1309,8 @@
    "commitment_fee_pct": 0.01,
    "servicing_fee_min": 0.0025,
    "fee_source": "HDC Board memo May 28, 2026 (Series G-K authorizing resolution): 1.00% upfront commitment fee; annual servicing fee of at least 0.25% on first permanent loans (whether the OS rate includes it is not stated)",
-   "source": "HDC Multi-Family Housing Revenue Bonds 2026 Series K-1/K-2/K-3/L/M Preliminary Official Statement dated December 2, 2026 ($981,525,000*), PLAN OF FINANCING, '2026 Series K/L New Construction Mortgage Loans' chart (OS p. 12): https://emma.msrb.org/P22061137.pdf (read 2026-12-13 in Nikko's Chrome, with his approval)",
-   "superseded_when": "the final K/L/M Official Statement (pricing 12/7-12/8, delivery 12/15/2026) is read: anticipated rates become final",
+   "source": "HDC Multi-Family Housing Revenue Bonds 2026 Series K-1-A, K-1-B, K-2, K-3, L and M Official Statement dated December 9, 2026 ($962,725,000; delivered 12/15/2026), PLAN OF FINANCING, '2026 Series K/L New Construction Mortgage Loans' table: https://www.nychdc.com/sites/default/files/2026-12/NYNYCHousing08a-FIN.pdf (listed at nychdc.com/debt-issuance; read 2026-12-16)",
+   "superseded_when": "MET 2026-12-16: final OS read; rates are the final OS's anticipated permanent rates",
    "amort_note": "OS loans amortize over 35-40 yrs, but the January 2025 term sheet underwrites 30/30: priced at the term sheet",
    "construction_rate_attempts": [
     "2026-12-07: HDC 2026 Series G/H/I Official Statement (June 11, 2026): construction bonds G-2 at 3.00% / 3.15% to 2029 / 2030 tenders; no construction-period mortgage rate stated",
@@ -1325,8 +1321,8 @@
    "swap": {
     "date": "2026-12-13",
     "ordered_by": "Nikko (via Muse), Dec 13: swap now, not Dec 16",
-    "status": "EXECUTED on the K/L/M Preliminary OS (Dec 2, 2026)",
-    "route_line": "Series K/L/M swap executed 2026-12-13 on the 2026 K/L/M Preliminary OS dated Dec 2, 2026 (anticipated permanent rates; Bronx 7.000%-7.100%); final OS not yet read",
+    "status": "EXECUTED on the K/L/M Preliminary OS (Dec 2, 2026); vintage moved to the final OS (Dec 9, 2026) on 2026-12-16, Bronx rates unchanged",
+    "route_line": "vintage change 2026-12-16: final 2026 K/L/M OS dated Dec 9, 2026 replaces the Preliminary OS of Dec 2, 2026; Bronx 7.000%-7.100% unchanged",
     "replaces": "2026 Series G/H OS (June 11, 2026; Bronx 5.875%-6.100%), kept under prior_vintage"
    },
    "prior_vintage": {
@@ -1357,7 +1353,70 @@
      ]
     },
     "source": "HDC Multi-Family Housing Revenue Bonds 2026 Series G/H/I Official Statement dated June 11, 2026 (delivered 6/16-6/18/2026), 'PLAN OF FINANCING' new construction mortgage loan chart: https://www.nychdc.com/sites/default/files/2026-06/2026%20GHI%202021%20F3%20OS_06152026.pdf (read 2026-12-07)"
-   }
+   },
+   "preliminary_vintage": {
+    "vintage": "2026-12-02",
+    "label": "HDC 2026 Series K/L/M Preliminary Official Statement dated Dec 2, 2026 (anticipated permanent mortgage-loan rates, New Construction chart)",
+    "bronx_low": 0.07,
+    "bronx_high": 0.071,
+    "range_all_nyc": [
+     0.06775,
+     0.07578
+    ],
+    "observations": {
+     "3083 Webster Avenue (Bronx, 138 u, SONYMA)": [
+      0.07,
+      35
+     ],
+     "Renova East (Bronx, 347 u, REMIC)": [
+      0.07,
+      35
+     ],
+     "Stevenson B3 (Bronx, 241 u)": [
+      0.07,
+      35
+     ],
+     "Win Powers Phase 2 (Bronx, 233 u)": [
+      0.071,
+      40
+     ],
+     "Hillside Phase 1 (Queens, 400 u, Freddie Mac)": [
+      0.07578,
+      30
+     ],
+     "Ikos Senior Living (Queens, 167 u, FHA)": [
+      0.06875,
+      40
+     ],
+     "Kingsborough Village (Brooklyn, 244 u, FHA)": [
+      0.06775,
+      35
+     ],
+     "RHG D C (Brooklyn, 144 u, REMIC)": [
+      0.07,
+      35
+     ],
+     "Spring Creek Phase 5A (Brooklyn, 360 u)": [
+      0.07,
+      35
+     ],
+     "Spring Creek Phase 5B (Brooklyn, 200 u)": [
+      0.07,
+      35
+     ],
+     "The Beacon (Manhattan, 282 u)": [
+      0.07,
+      35
+     ],
+     "The Jamaica Tabernacle (Queens, 267 u)": [
+      0.07,
+      35
+     ]
+    },
+    "source": "HDC Multi-Family Housing Revenue Bonds 2026 Series K-1/K-2/K-3/L/M Preliminary Official Statement dated December 2, 2026 ($981,525,000*), PLAN OF FINANCING, '2026 Series K/L New Construction Mortgage Loans' chart (OS p. 12): https://emma.msrb.org/P22061137.pdf (read 2026-12-13 in Nikko's Chrome, with his approval)",
+    "status": "SUPERSEDED 2026-12-16 by the final OS dated Dec 9, 2026"
+   },
+   "vintage_change": "2026-12-16: Preliminary OS (Dec 2, 2026) -> final OS (Dec 9, 2026). Bronx new-construction rates unchanged (3083 Webster Ave, Renova East, Stevenson B3 at 7.000%; Win Powers Phase 2 at 7.100%). Hillside Phase 1 (Queens, 7.578%, Freddie Mac) is not in the final chart, so the all-NYC range narrows to 6.775%-7.100%; the issue fell from $981,525,000* to $962,725,000."
   },
   "note": "Nov 2024 unified sheet for second-mortgage caps; first-mortgage rate = latest published HDC sale (vintage dated)",
   "term_sheet": {
@@ -1375,7 +1434,7 @@
    "second_rate_perm": 0.01,
    "second_term": "30 yrs or coterminous",
    "developer_fee": "tax credit deals only: 15% of improvement costs, 10% of acquisition (HPD QAP); up to 10% of paid portion at closing; rest deferred",
-   "ltv_note": "flat 80% on the HDC first and overall (Nov 2024 sheet); 85% appears nowhere (audit \u00a7A.4.10a)",
+   "ltv_note": "flat 80% on the HDC first and overall (Nov 2024 sheet); 85% appears nowhere (audit §A.4.10a)",
    "project_types": {
     "ELLA": "70-100% LIHTC",
     "Mix & Match": "40-60% LIHTC"
@@ -1568,7 +1627,7 @@
  "qap_2026": {
   "source": "HPD QAP dated Feb 23, 2026: https://www.nyc.gov/assets/hpd/downloads/pdfs/services/qualified-allocation-plan.pdf; Muse program deep-dive audit 2026-12-07 (bounty/inbox/audit.md; gaps register bounty/inbox/program_gaps_register_2026-12-07.csv)",
   "bond_test": 0.25,
-  "bond_test_note": "25% of aggregate basis for bonds issued after Dec 31, 2025 (QAP \u00a7VIII.A.3(c), P.L. 119-21); the 50% test is superseded",
+  "bond_test_note": "25% of aggregate basis for bonds issued after Dec 31, 2025 (QAP §VIII.A.3(c), P.L. 119-21); the 50% test is superseded",
   "basis_cap_9pct": 300000,
   "basis_cap_4pct_prevailing_wage": 675000,
   "basis_cap_4pct_no_prevailing_wage": 525000,
@@ -1622,7 +1681,7 @@
  },
  "ncp_label": "HPD Neighborhood Construction Program (NCP) is not HCR's New Construction Capital Program (NCCP), which NCF names as a stacking source",
  "developer_fee": {
-  "source": "HPD QAP Feb 23, 2026 \u00a7IX; HDC NC sheet (Nov 2024 / Jan 2025) \u00a77; NCF July 2025 Table 4; NCP sheet; audit 2026-12-07 (program_deep_dive_2026-12-07.md)",
+  "source": "HPD QAP Feb 23, 2026 §IX; HDC NC sheet (Nov 2024 / Jan 2025) §7; NCF July 2025 Table 4; NCP sheet; audit 2026-12-07 (program_deep_dive_2026-12-07.md)",
   "cap_improvement": 0.15,
   "cap_acquisition": 0.1,
   "improvement_excludes": "developer fee, reserves, syndication and partnership expenses",
