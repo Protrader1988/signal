@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-16T13:15:43Z
+# BOUNTY integrity — 2026-12-16T14:33:56Z
 
-**CONFLICTS**: 78 named conflicts
+**CONFLICTS**: 87 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -13,8 +13,9 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **underwriting.csv** line 57 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
 - **zoning.csv** line 46 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
 
-## duplicate (3)
+## duplicate (4)
 - **offmarket.csv** line 235 · 1240 Edward L Grant Highway · BBL 2028710002: BBL 2028710002 appears on lines 203 and 235 → merge the rows or mark one superseded
+- **offmarket.csv** line 254 · 2968 3 Avenue · BBL 2023620150: BBL 2023620150 appears on lines 25 and 254 → merge the rows or mark one superseded
 - **zoning.csv** line 44 · 1074 University Ave · BBL 2025260048: BBL 2025260048 appears on lines 42 and 44 → merge the rows or mark one superseded
 - **zoning.csv** line 70 · 1331-1343 Intervale Ave · BBL 2029650225: BBL 2029650225 appears on lines 39 and 70 → merge the rows or mark one superseded
 
@@ -27,7 +28,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 
-## schema (61)
+## schema (69)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
@@ -89,6 +90,14 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **offmarket.csv** line 248 · 2929 Colden Avenue: line 248 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 249 · 2542 Radcliff Avenue: line 249 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 250 · 2064 Hering Avenue: line 250 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 251 · 642 Trinity Avenue: line 251 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 252 · 250 Willis Avenue: line 252 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 253 · 334 Walton Avenue: line 253 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 254 · 2968 3 Avenue: line 254 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 255 · 749 Westchester Avenue: line 255 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 256 · 868 East 219 Street: line 256 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 257 · 3232 Bruner Avenue: line 257 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 258 · 1123 East 211 Street: line 258 has 13 fields, header has 14 → quote any value containing a comma
 
 ## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
