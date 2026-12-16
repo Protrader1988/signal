@@ -1,9 +1,9 @@
 {
- "code": "eef2aeae7",
+ "code": "9f91383fa",
  "files": {
   "bounty/data/finder_candidates.csv": {
-   "bytes": 3900588,
-   "n": 12665,
+   "bytes": 3901090,
+   "n": 12666,
    "unit": "rows"
   },
   "bounty/data/offmarket/index.csv": {
@@ -17,8 +17,8 @@
    "unit": "bytes"
   },
   "bounty/data/watch_flags.json": {
-   "bytes": 8722816,
-   "n": 8722816,
+   "bytes": 9345123,
+   "n": 9345123,
    "unit": "bytes"
   },
   "bounty/inbox/README-underwriting.md": {
@@ -32,8 +32,8 @@
    "unit": "bytes"
   },
   "bounty/inbox/_schema.json": {
-   "bytes": 2668,
-   "n": 11,
+   "bytes": 2909,
+   "n": 12,
    "unit": "keys"
   },
   "bounty/inbox/address_aliases.csv": {
@@ -475,6 +475,11 @@
    "bytes": 30022,
    "n": 30022,
    "unit": "bytes"
+  },
+  "bounty/inbox/evaluated.csv": {
+   "bytes": 9534,
+   "n": 39,
+   "unit": "rows"
   },
   "bounty/inbox/fairfield-fetch-pack-2026-12-11/FAIRFIELD_FETCH_MEMO.md": {
    "bytes": 30949,
@@ -1362,8 +1367,8 @@
    "unit": "bytes"
   },
   "bounty/inbox/offmarket.csv": {
-   "bytes": 230864,
-   "n": 241,
+   "bytes": 240825,
+   "n": 249,
    "unit": "rows"
   },
   "bounty/inbox/orpts-sales-2026-12-13/westchester_sales_2023_current_filtered.psv": {
@@ -2612,7 +2617,7 @@
    "unit": "keys"
   },
   "bounty/rules/expansion/town_scope_draft.json": {
-   "bytes": 19654,
+   "bytes": 37814,
    "n": 8,
    "unit": "keys"
   },
@@ -3304,7 +3309,7 @@
  },
  "inputs": {
   "bounty/data/finder_candidates.csv": {
-   "n": 12665,
+   "n": 12666,
    "unit": "rows"
   },
   "bounty/data/offmarket/index.csv": {
@@ -3312,11 +3317,11 @@
    "unit": "rows"
   },
   "bounty/inbox": {
-   "n": 511,
+   "n": 512,
    "unit": "files"
   },
   "bounty/inbox/_schema.json": {
-   "n": 11,
+   "n": 12,
    "unit": "keys"
   },
   "bounty/inbox/address_aliases.csv": {
@@ -3337,6 +3342,10 @@
   },
   "bounty/inbox/deal_inputs.csv": {
    "n": 5,
+   "unit": "rows"
+  },
+  "bounty/inbox/evaluated.csv": {
+   "n": 39,
    "unit": "rows"
   },
   "bounty/inbox/letter_gate.csv": {
@@ -3388,7 +3397,7 @@
    "unit": "rows"
   },
   "bounty/inbox/offmarket.csv": {
-   "n": 241,
+   "n": 249,
    "unit": "rows"
   },
   "bounty/inbox/orpts-sales-2026-12-13/westchester_sales_2023_current_filtered.psv": {
@@ -4012,5 +4021,5 @@
    "unit": "keys"
   }
  },
- "run_utc": "2026-12-15T13:01:38Z"
+ "run_utc": "2026-12-16T02:59:21Z"
 }
