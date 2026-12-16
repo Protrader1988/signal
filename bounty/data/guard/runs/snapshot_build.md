@@ -1,13 +1,11 @@
-# Guarded run: snapshot_build (2026-12-16T03:00:07Z)
+# Guarded run: snapshot_build (2026-12-16T04:16:00Z)
 
 ## Input changes since last run (snapshot_build)
 
-Last run: 2026-12-15T12:54:03Z at code 10e1b8e6. Inputs watched: 620 files under bounty/inbox, bounty/data/*.csv, bounty/data/nyc_deals.json, bounty/data/onmarket_watch.json, bounty/data/letters.json, bounty/data/feasibility.json.
+Last run: 2026-12-16T03:00:07Z at code 945f033a. Inputs watched: 620 files under bounty/inbox, bounty/data/*.csv, bounty/data/nyc_deals.json, bounty/data/onmarket_watch.json, bounty/data/letters.json, bounty/data/feasibility.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/evaluated.csv (9,534 bytes, 39 rows)
-- RESIZED bounty/inbox/_schema.json: 2,668 bytes, 11 keys -> 2,909 bytes, 12 keys
-- RESIZED bounty/inbox/offmarket.csv: 230,864 bytes, 241 rows -> 240,825 bytes, 249 rows
+- No input file added, removed or resized.
 
 ## Input-size guard (snapshot_build)
 
