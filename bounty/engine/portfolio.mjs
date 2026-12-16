@@ -65,6 +65,7 @@ const lines = [
   ``,
   ...CAL.map(([k, d]) => `- ${d}: ${k}`),
   `- Dec 13, 2026: HDC 2026 Series K/L/M swap EXECUTED early (Nikko); priced on the K/L/M Preliminary OS of Dec 2, 2026 (anticipated Bronx rates 7.000%-7.100%, replacing June G/H 5.875%-6.100%); final OS terms replace it when read`,
+  `- Dec 16, 2026: HDC K/L/M final OS (dated Dec 9, 2026; delivered Dec 15) read: Bronx new-construction rates unchanged at 7.000%-7.100%; vintage moved to the final OS`,
   `- MISSING: HCR 2027 9% round dates (not published)`,
   ``,
   `## Partner lanes (signed off by Nikko 2026-12-06)`,
@@ -93,7 +94,7 @@ ${rowsH.map((r) => `<tr data-v="${esc(r[2])}" data-l="${esc(r[3])}">${r.map((c, 
 ${OM.length ? `<h2 style="font-size:16px">Off-market: our computed offers (${OM.length.toLocaleString()} lots, ranked)</h2><p>No seller price exists. Our ceiling is $120/BSF; the ladder comes from the break-evens. Ranked PURSUE first, then by break-even room over the $200 floor; the DOF proxy only selected them. Full briefs: ranks 1-500 in bounty/data/offmarket/top/, all ranks in the GitHub release "offmarket-briefs".</p><div class="wrap"><table id="t2"><thead><tr>${["Rank", "Site", "Verdict", "Units", "Our ceiling", "Open", "Settle", "Walk", "Recycle break-even", "Room over $200", "Best stack", "Lane"].map((c, i) => `<th data-i="${i}">${esc(c)}</th>`).join("")}</tr></thead><tbody>
 ${OM.map((r) => `<tr data-v="${esc(r.verdict)}" data-l="${esc(r.lane)}">${[r.om_rank, `${r.address} (${r.key})`, r.verdict, r.units_680, $(r.our_ceiling), $(r.open), $(r.settle), $(r.walk), psf(r.recycle_breakeven_psf), r.room_over_floor_psf === "" ? "n/a" : "$" + r.room_over_floor_psf, `${r.best_stack || "n/a"} (${psf(r.best_stack_be)})`, r.lane].map((c, i) => `<td class="${i === 2 ? esc(c) : /^[-$\d]/.test(String(c)) ? "n" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("\n")}
 </tbody></table></div>` : ""}
-<h2 style="font-size:16px">Funding calendar</h2><ul><li>Dec 13, 2026 (swap executed early on the K/L/M Preliminary OS of Dec 2, 2026; final OS pending). Dec 15, 2026: HDC 2026 Series K/L/M delivers (4% route swaps to its final terms)</li><li>Jan 8, 2027: FHLBNY AHP member participation agreement due</li><li>Jan 20, 2027: NYSERDA Buildings of Excellence Round 7 due</li><li>Feb 8, 2027: AHP round opens</li><li>MISSING: HCR 2027 9% round dates and TA sessions (not published)</li><li>Site-control deadlines: none on record (no deal in letters_log.csv or live_deals.csv carries one)</li></ul>
+<h2 style="font-size:16px">Funding calendar</h2><ul><li>Dec 13, 2026 (swap executed early on the K/L/M Preliminary OS of Dec 2, 2026; final OS pending). Dec 15, 2026: HDC 2026 Series K/L/M delivered; Dec 16: final OS (dated Dec 9) read, Bronx rates unchanged (7.000%-7.100%), vintage moved to the final OS</li><li>Jan 8, 2027: FHLBNY AHP member participation agreement due</li><li>Jan 20, 2027: NYSERDA Buildings of Excellence Round 7 due</li><li>Feb 8, 2027: AHP round opens</li><li>MISSING: HCR 2027 9% round dates and TA sessions (not published)</li><li>Site-control deadlines: none on record (no deal in letters_log.csv or live_deals.csv carries one)</li></ul>
 <script>
 let dir={};
 const val=(td)=>{const s=td.textContent.trim();const m=s.replace(/[$,]/g,'').match(/^-?\\d+(\\.\\d+)?/);return m&&/^[-$\\d]/.test(s)?parseFloat(m[0]):s.toLowerCase();};

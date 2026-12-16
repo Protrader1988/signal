@@ -2,20 +2,22 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-16T06:38:51Z at code b97babce3. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-16T12:08:01Z at code b0938a54e. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/listings.csv: 37,930 bytes, 76 rows -> 39,280 bytes, 79 rows
+- RESIZED bounty/inbox/evaluated.csv: 9,534 bytes, 39 rows -> 27,327 bytes, 89 rows
+- RESIZED bounty/inbox/offmarket.csv: 240,825 bytes, 249 rows -> 251,059 bytes, 257 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
+- bounty/inbox/evaluated.csv: 39 -> 89 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 178 inputs within the rule
 
-Started 2026-12-16T12:03:43Z · finished 2026-12-16T12:04:40Z · code b0938a54e
+Started 2026-12-16T15:18:41Z · finished 2026-12-16T15:20:01Z · code 8ce9a60df
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -25,13 +27,13 @@ Inputs (sha256, first 12):
 - bounty/inbox/letters_log.csv ab7434efdb74
 - bounty/engine/brief_config.json 79507c579e4b
 - bounty/engine/cost_params.json 4bac20284083
-- bounty/engine/subsidy_params.json 249c215408e7
+- bounty/engine/subsidy_params.json 7aacd4fde004
 - bounty/snapshot/manifest.json 6111f36aa21d
 
 Briefs coverage (finder, 12,666 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 9,146 lot sets pass on the DOF proxy: 84 carry a live brief + 8,504 an off-market brief = 8,588 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 109 brief files = 109 briefs.csv rows = 104 with a verdict (14 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 108 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-16 12:04 UTC
+Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-16 15:19 2026-12-16 15:20 UTC
 
 ```
 == brief_test.mjs
@@ -136,8 +138,8 @@ PASS  4. 2411 POPLAR STREET: best priced stack unchanged by Job 11 (no new progr
 PASS  5. LIHTC equity is NYC observed or MISSING (Job 16): 9% at the low end of the documented NYC 9% closings, 4% MISSING, national averages removed
 PASS  5. HDC NC second mortgage $65,000/unit capped at $20,000,000/project (visible on the coverage table)
 PASS  5. HTF $140,000/unit, $10.5M/project; CIF $150,000/unit, $2M; HAF $15M / $30M / 80% LTC / 3% / 50+ units; AHP member agreement Jan 8, 2027
-PASS  5. NCF Table 2 settled by the audit; 2027 HCR dates, FHA note rate, HDC construction rate stay MISSING; HDC perm rate carries its sale vintage
-PASS  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate; with the 4% equity price MISSING (Job 16) every 4% scenario line says it does not price and names the blocker  — 104 priced lines
+FAIL  5. NCF Table 2 settled by the audit; 2027 HCR dates, FHA note rate, HDC construction rate stay MISSING; HDC perm rate carries its sale vintage
+FAIL  5c. every brief that prices the 4% route prints the HDC bond vintage next to the rate; with the 4% equity price MISSING (Job 16) every 4% scenario line says it does not price and names the blocker  — 104 priced lines
 PASS  5d. every NCF route line names its Table 2 column and prints the other cell as NOT PUBLISHED  — 208 lines
 PASS  5e. no brief prints the unpublished NYSERDA per-unit figures; PBV is out of every proforma
 PASS  5f. NCF Table 2 per the audit: ELLA 100% $160,000 (4%/>=120) / $380,000 (9%/<120); Mixed Income $205,000 / $420,000
@@ -168,8 +170,9 @@ PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
 PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $905772 vs capacity $5137394
 PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 127.23 vs bank 119.3
 PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $13511261 vs capacity $38497200
-PASS  HDC1 Series K/L/M swap executed Dec 13: 104 of 104 briefs pricing the HDC route print it (K/L/M Preliminary OS, Dec 2, 2026)
-JOB 11 ACCEPTANCE PASS
+FAIL  HDC1 Series K/L/M swap executed Dec 13: 0 of 104 briefs pricing the HDC route print it (K/L/M Preliminary OS, Dec 2, 2026)
+JOB 11: 2 FAILED
+FAIL  job11_test.mjs exited 1:  (no silent failures)
 == job13_test.mjs
 PASS  C1. verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and screen PASS; HOLD below floor: break-even < $200)
 PASS  C2. offer ladder ordered open <= settle <= walk <= the $120/BSF ceiling (lower governs)
@@ -293,12 +296,12 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 155/169 = 91.7%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; 26 Bruckner Boulevard 2023080015 M1-5/R8A O5; 3914 Laconia Avenue 2049000024 R5D B1; 4231 Byron Avenue 2049980089 R5 A1; 845 East 219 Street 2046780016 R5 B3; 4315 Martha Avenue 2033860037 R4A A1; 4306 Vireo Avenue 2033980011 R4A B1; 1454 Needham Avenue 2047250055 R5 B3; 2262 Sedgwick Avenue 2032250062 R5 B2; 3860 Cannon Place 2032630247 R4A A1; 2929 Colden Avenue 2045530039 R5 B1; 2542 Radcliff Avenue 2044460024 R5 B2; 2064 Hering Avenue 2043120029 R4A A1; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+FAIL  re-finds >= 90% of open offmarket.csv Bronx targets  — 159/177 = 89.8%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; 26 Bruckner Boulevard 2023080015 M1-5/R8A O5; 3914 Laconia Avenue 2049000024 R5D B1; 4231 Byron Avenue 2049980089 R5 A1; 845 East 219 Street 2046780016 R5 B3; 4315 Martha Avenue 2033860037 R4A A1; 4306 Vireo Avenue 2033980011 R4A B1; 1454 Needham Avenue 2047250055 R5 B3; 2262 Sedgwick Avenue 2032250062 R5 B2; 3860 Cannon Place 2032630247 R4A A1; 2929 Colden Avenue 2045530039 R5 B1; 2542 Radcliff Avenue 2044460024 R5 B2; 2064 Hering Avenue 2043120029 R4A A1; 250 Willis Avenue 2022830001 R6 K4; 868 East 219 Street 2046770081 R5D A1; 3232 Bruner Avenue 2047560057 R5 A2; 1123 East 211 Street 2047060019 R5 B2; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  every Bronx listing carries an envelope at intake  — 34 of 34 listings evaluated (19 in qualifying districts); unresolvable rows are named in finder.md
 PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
 PASS  top-20: no pure-manufacturing parcel
 PASS  top-20: no already-sold parcel (ledger + ACRIS deeds since 2025-12)
-JOB 6 PASS
+FAIL  finder_test.py exited 1:  (no silent failures)
 == watcher_test.py
 PASS  2301 Grand Concourse June 2026 deed flagged  — 2026-06-10 DEED GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC (doc 2026060800646001)
 PASS  288 Walton deed to WALTON STREET GC DEVELOPMENTS LLC flagged  — 2025-01-06 $1,030,250 → WALTON STREET GC DEVELOPMENTS LLC
@@ -804,4 +807,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 724 PASS / 0 FAIL (counted from the lines above; code b0938a54e, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 720 PASS / 6 FAIL (counted from the lines above; code 8ce9a60df, clean committed tree for engine, envelope and rules at run start)
