@@ -630,6 +630,7 @@ No seller price exists for these lots. Each brief computes our offer: the ceilin
 - Jan 20, 2027: Buildings of Excellence R7
 - Feb 8, 2027: AHP round opens
 - Dec 13, 2026: HDC 2026 Series K/L/M swap EXECUTED early (Nikko); priced on the K/L/M Preliminary OS of Dec 2, 2026 (anticipated Bronx rates 7.000%-7.100%, replacing June G/H 5.875%-6.100%); final OS terms replace it when read
+- Dec 16, 2026: HDC K/L/M final OS (dated Dec 9, 2026; delivered Dec 15) read: Bronx new-construction rates unchanged at 7.000%-7.100%; vintage moved to the final OS
 - MISSING: HCR 2027 9% round dates (not published)
 
 ## Partner lanes (signed off by Nikko 2026-12-06)
