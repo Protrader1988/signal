@@ -1,52 +1,52 @@
 {
-  "generated_utc": "2026-12-15T15:59:06+00:00",
+  "generated_utc": "2026-12-16T09:47:32+00:00",
   "blended": {
-    "PSX": 0.0602,
-    "COP": 0.0537,
-    "TGT": 0.0531,
-    "ABNB": 0.05,
-    "VLO": 0.0499,
-    "MRK": 0.0457,
+    "PSX": 0.0597,
+    "VLO": 0.0578,
+    "TGT": 0.0525,
+    "COP": 0.0522,
     "XLB": 0.0416,
     "XLI": 0.0416,
-    "INTC": 0.0324,
-    "TXN": 0.0312,
-    "AMD": 0.0287,
-    "MU": 0.0286,
-    "AAPL": 0.025,
-    "PFE": 0.025,
-    "KO": 0.0167,
-    "COST": 0.0167,
+    "FDX": 0.0378,
+    "MRK": 0.0369,
+    "INTC": 0.0322,
+    "TXN": 0.0309,
+    "AMD": 0.0285,
+    "MU": 0.0284,
+    "COST": 0.025,
+    "ABBV": 0.025,
+    "MA": 0.025,
     "PG": 0.0167,
-    "ABBV": 0.0167,
+    "AAPL": 0.0167,
     "V": 0.0167,
     "AMGN": 0.0167,
+    "ABNB": 0.0167,
     "GILD": 0.0167,
-    "BLK": 0.0167,
-    "TMO": 0.0167,
+    "CVX": 0.0167,
+    "PYPL": 0.0167,
+    "EMR": 0.0167,
+    "KO": 0.0083,
+    "PFE": 0.0083,
     "COF": 0.0083,
     "AXP": 0.0083,
-    "BAC": 0.0083,
     "DIS": 0.0083,
-    "MA": 0.0083,
-    "MO": 0.0083,
     "VZ": 0.0083,
+    "MO": 0.0083,
     "CL": 0.0083,
-    "PYPL": 0.0083,
-    "JNJ": 0.0083,
-    "IBM": 0.0083,
-    "MMM": 0.0083,
+    "BLK": 0.0083,
+    "UPS": 0.0083,
+    "TMO": 0.0083,
     "LLY": 0.0083,
     "MDT": 0.0083
   },
   "blended_invested_pct": 83.3,
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-14",
   "started": "2026-10-08",
   "n_books": 13,
   "live_days": 43,
   "phantom_purge": {
     "removed": 3,
-    "on": "2026-12-15"
+    "on": "2026-12-16"
   },
   "rules": {
     "cost_bps": 5.0,
@@ -68,22 +68,22 @@
       "status": "live",
       "positions": {
         "MU": 0.1,
-        "VLO": 0.1,
         "AMD": 0.1,
-        "PSX": 0.1,
+        "VLO": 0.1,
         "TXN": 0.1,
+        "PSX": 0.1,
         "TGT": 0.1,
         "MRK": 0.1,
-        "COP": 0.1,
         "INTC": 0.1,
-        "ABNB": 0.1
+        "COP": 0.1,
+        "FDX": 0.1
       },
       "turnover": 0.2,
       "weight": 0.0837,
       "live": {
         "days": 30,
         "cum_pct": -23.05,
-        "ann_pct": -88.92,
+        "ann_pct": -88.93,
         "vol_pct": 41.04,
         "sharpe": -5.14,
         "max_dd_pct": -22.99,
@@ -94,14 +94,14 @@
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": 57.62,
-        "ann_pct": 25.6,
-        "vol_pct": 29.09,
-        "sharpe": 0.93,
+        "cum_pct": 60.56,
+        "ann_pct": 26.77,
+        "vol_pct": 29.1,
+        "sharpe": 0.96,
         "max_dd_pct": -23.27,
-        "hit_pct": 55.9,
-        "t_stat": 1.31,
-        "years_to_prove": 10.0,
+        "hit_pct": 56.1,
+        "t_stat": 1.36,
+        "years_to_prove": 9.4,
         "proven": false
       },
       "signal": {
@@ -157,7 +157,7 @@
         0.018656,
         -0.035027,
         0.001933,
-        -0.021233
+        -0.021333
       ]
     },
     {
@@ -170,37 +170,37 @@
         "COST": 0.1,
         "PG": 0.1,
         "ABBV": 0.1,
+        "PFE": 0.1,
         "COF": 0.1,
         "AAPL": 0.1,
-        "AXP": 0.1,
-        "PFE": 0.1,
         "V": 0.1,
-        "BAC": 0.1
+        "AXP": 0.1,
+        "MA": 0.1
       },
-      "turnover": 0.0,
+      "turnover": 0.2,
       "weight": 0.0833,
       "live": {
         "days": 36,
-        "cum_pct": -4.2,
-        "ann_pct": -25.94,
-        "vol_pct": 15.86,
-        "sharpe": -1.81,
-        "max_dd_pct": -8.72,
+        "cum_pct": -4.21,
+        "ann_pct": -25.99,
+        "vol_pct": 15.87,
+        "sharpe": -1.82,
+        "max_dd_pct": -8.73,
         "hit_pct": 38.9,
-        "t_stat": -0.68,
+        "t_stat": -0.69,
         "years_to_prove": 2.6,
         "proven": false
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": -3.35,
-        "ann_pct": -1.69,
-        "vol_pct": 14.11,
-        "sharpe": -0.05,
+        "cum_pct": -2.16,
+        "ann_pct": -1.09,
+        "vol_pct": 14.07,
+        "sharpe": -0.01,
         "max_dd_pct": -15.07,
         "hit_pct": 50.9,
-        "t_stat": -0.07,
-        "years_to_prove": 3457.4,
+        "t_stat": -0.01,
+        "years_to_prove": 86436.0,
         "proven": false
       },
       "signal": {
@@ -262,7 +262,7 @@
         -0.003218,
         -0.017998,
         -0.009049,
-        -0.008438
+        -0.008538
       ]
     },
     {
@@ -272,25 +272,25 @@
       "status": "live",
       "positions": {
         "DIS": 0.1,
-        "PG": 0.1,
         "AMGN": 0.1,
-        "V": 0.1,
+        "PG": 0.1,
         "ABNB": 0.1,
+        "V": 0.1,
         "MA": 0.1,
-        "MO": 0.1,
         "VZ": 0.1,
-        "CL": 0.1,
-        "KO": 0.1
+        "MO": 0.1,
+        "ABBV": 0.1,
+        "CL": 0.1
       },
-      "turnover": 0.6,
+      "turnover": 0.2,
       "weight": 0.0833,
       "live": {
         "days": 41,
-        "cum_pct": -7.9,
-        "ann_pct": -39.71,
+        "cum_pct": -7.91,
+        "ann_pct": -39.74,
         "vol_pct": 14.81,
         "sharpe": -3.34,
-        "max_dd_pct": -8.96,
+        "max_dd_pct": -8.97,
         "hit_pct": 22.0,
         "t_stat": -1.35,
         "years_to_prove": 0.8,
@@ -298,14 +298,14 @@
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": 1.09,
-        "ann_pct": 0.54,
+        "cum_pct": 3.26,
+        "ann_pct": 1.62,
         "vol_pct": 15.96,
-        "sharpe": 0.11,
-        "max_dd_pct": -18.82,
-        "hit_pct": 50.1,
-        "t_stat": 0.16,
-        "years_to_prove": 714.3,
+        "sharpe": 0.18,
+        "max_dd_pct": -17.98,
+        "hit_pct": 50.3,
+        "t_stat": 0.25,
+        "years_to_prove": 266.8,
         "proven": false
       },
       "signal": {
@@ -372,7 +372,7 @@
         -0.00313,
         -0.021702,
         -0.004971,
-        -0.00824
+        -0.00834
       ]
     },
     {
@@ -381,25 +381,25 @@
       "why": "Pullbacks within names above their 200-day.",
       "status": "live",
       "positions": {
-        "GILD": 0.1,
         "COP": 0.1,
-        "PSX": 0.1,
+        "GILD": 0.1,
+        "CVX": 0.1,
         "BLK": 0.1,
-        "PYPL": 0.1,
+        "PSX": 0.1,
         "AAPL": 0.1,
-        "PFE": 0.1,
+        "PYPL": 0.1,
         "VLO": 0.1,
-        "COST": 0.1,
-        "JNJ": 0.1
+        "EMR": 0.1,
+        "COST": 0.1
       },
-      "turnover": 0.8,
+      "turnover": 0.4,
       "weight": 0.0833,
       "live": {
         "days": 42,
-        "cum_pct": -16.13,
-        "ann_pct": -65.2,
+        "cum_pct": -16.15,
+        "ann_pct": -65.24,
         "vol_pct": 23.94,
-        "sharpe": -4.28,
+        "sharpe": -4.29,
         "max_dd_pct": -17.33,
         "hit_pct": 33.3,
         "t_stat": -1.75,
@@ -408,14 +408,14 @@
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": 8.28,
-        "ann_pct": 4.07,
-        "vol_pct": 21.04,
-        "sharpe": 0.29,
+        "cum_pct": 9.21,
+        "ann_pct": 4.51,
+        "vol_pct": 21.02,
+        "sharpe": 0.32,
         "max_dd_pct": -21.28,
         "hit_pct": 54.5,
-        "t_stat": 0.41,
-        "years_to_prove": 102.8,
+        "t_stat": 0.45,
+        "years_to_prove": 84.4,
         "proven": false
       },
       "signal": {
@@ -483,80 +483,7 @@
         -0.00099,
         -0.033153,
         0.005481,
-        -0.003734
-      ]
-    },
-    {
-      "key": "trend_abs",
-      "label": "Trend-filtered momentum",
-      "why": "Momentum, flat while SPY is below its 200-day.",
-      "status": "live",
-      "positions": {},
-      "turnover": 0,
-      "weight": 0.0833,
-      "live": {
-        "days": 21,
-        "cum_pct": -14.77,
-        "ann_pct": -85.32,
-        "vol_pct": 41.72,
-        "sharpe": -4.38,
-        "max_dd_pct": -16.62,
-        "hit_pct": 28.6,
-        "t_stat": -1.26,
-        "years_to_prove": 0.5,
-        "proven": false
-      },
-      "hindsight": {
-        "days": 503,
-        "cum_pct": 36.16,
-        "ann_pct": 16.72,
-        "vol_pct": 25.74,
-        "sharpe": 0.73,
-        "max_dd_pct": -21.61,
-        "hit_pct": 48.1,
-        "t_stat": 1.03,
-        "years_to_prove": 16.2,
-        "proven": false
-      },
-      "signal": {
-        "days": 19,
-        "kind": "spread vs universe",
-        "mean": -0.00321,
-        "t_stat": -0.73,
-        "hit_pct": 42.1,
-        "too_early": true
-      },
-      "ic": {
-        "days": 18,
-        "kind": "rank IC",
-        "mean": -0.02471,
-        "t_stat": -0.45,
-        "hit_pct": 44.4,
-        "too_early": true
-      },
-      "retired_reason": null,
-      "curve": [
-        -0.004425,
-        -0.010312,
-        -0.0001,
-        -0.038068,
-        -0.031448,
-        0.009184,
-        -0.015402,
-        -0.083885,
-        0.020789,
-        -0.007125,
-        0.042156,
-        0.009356,
-        -0.032376,
-        -0.005882,
-        -0.015481,
-        -0.015489,
-        -0.0005,
-        0.028455,
-        0.010866,
-        -0.012499,
-        0.0
+        -0.003934
       ]
     },
     {
@@ -584,14 +511,14 @@
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": 15.73,
-        "ann_pct": 7.59,
-        "vol_pct": 18.21,
-        "sharpe": 0.49,
+        "cum_pct": 16.38,
+        "ann_pct": 7.9,
+        "vol_pct": 18.2,
+        "sharpe": 0.51,
         "max_dd_pct": -16.95,
         "hit_pct": 52.9,
-        "t_stat": 0.69,
-        "years_to_prove": 36.0,
+        "t_stat": 0.72,
+        "years_to_prove": 33.2,
         "proven": false
       },
       "signal": {
@@ -643,46 +570,118 @@
       ]
     },
     {
-      "key": "rev_5d",
-      "label": "5-day reversal",
-      "why": "Weekly losers inside long-term uptrends.",
+      "key": "trend_abs",
+      "label": "Trend-filtered momentum",
+      "why": "Momentum, flat while SPY is below its 200-day.",
       "status": "live",
-      "positions": {
-        "GILD": 0.1,
-        "COP": 0.1,
-        "IBM": 0.1,
-        "PSX": 0.1,
-        "AAPL": 0.1,
-        "TMO": 0.1,
-        "PFE": 0.1,
-        "TGT": 0.1,
-        "MMM": 0.1,
-        "BLK": 0.1
-      },
-      "turnover": 1.4,
+      "positions": {},
+      "turnover": 0,
       "weight": 0.0833,
       "live": {
-        "days": 43,
-        "cum_pct": -15.86,
-        "ann_pct": -63.65,
-        "vol_pct": 21.88,
-        "sharpe": -4.51,
-        "max_dd_pct": -14.79,
-        "hit_pct": 27.9,
-        "t_stat": -1.86,
+        "days": 20,
+        "cum_pct": -14.77,
+        "ann_pct": -86.66,
+        "vol_pct": 42.72,
+        "sharpe": -4.49,
+        "max_dd_pct": -16.62,
+        "hit_pct": 30.0,
+        "t_stat": -1.26,
         "years_to_prove": 0.4,
         "proven": false
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": 10.19,
-        "ann_pct": 4.98,
-        "vol_pct": 21.36,
-        "sharpe": 0.33,
+        "cum_pct": 38.06,
+        "ann_pct": 17.54,
+        "vol_pct": 25.75,
+        "sharpe": 0.76,
+        "max_dd_pct": -21.61,
+        "hit_pct": 48.3,
+        "t_stat": 1.07,
+        "years_to_prove": 15.0,
+        "proven": false
+      },
+      "signal": {
+        "days": 19,
+        "kind": "spread vs universe",
+        "mean": -0.00321,
+        "t_stat": -0.73,
+        "hit_pct": 42.1,
+        "too_early": true
+      },
+      "ic": {
+        "days": 18,
+        "kind": "rank IC",
+        "mean": -0.02471,
+        "t_stat": -0.45,
+        "hit_pct": 44.4,
+        "too_early": true
+      },
+      "retired_reason": null,
+      "curve": [
+        -0.004425,
+        -0.010312,
+        -0.0001,
+        -0.038068,
+        -0.031448,
+        0.009184,
+        -0.015402,
+        -0.083885,
+        0.020789,
+        -0.007125,
+        0.042156,
+        0.009356,
+        -0.032376,
+        -0.005882,
+        -0.015481,
+        -0.015489,
+        -0.0005,
+        0.028455,
+        0.010866,
+        -0.012499
+      ]
+    },
+    {
+      "key": "rev_5d",
+      "label": "5-day reversal",
+      "why": "Weekly losers inside long-term uptrends.",
+      "status": "live",
+      "positions": {
+        "TGT": 0.1,
+        "GILD": 0.1,
+        "COP": 0.1,
+        "CVX": 0.1,
+        "UPS": 0.1,
+        "PSX": 0.1,
+        "PYPL": 0.1,
+        "VLO": 0.1,
+        "COST": 0.1,
+        "EMR": 0.1
+      },
+      "turnover": 1.2,
+      "weight": 0.0833,
+      "live": {
+        "days": 43,
+        "cum_pct": -15.91,
+        "ann_pct": -63.78,
+        "vol_pct": 21.9,
+        "sharpe": -4.52,
+        "max_dd_pct": -14.84,
+        "hit_pct": 27.9,
+        "t_stat": -1.87,
+        "years_to_prove": 0.4,
+        "proven": false
+      },
+      "hindsight": {
+        "days": 503,
+        "cum_pct": 11.52,
+        "ann_pct": 5.61,
+        "vol_pct": 21.34,
+        "sharpe": 0.36,
         "max_dd_pct": -25.47,
         "hit_pct": 53.9,
-        "t_stat": 0.47,
-        "years_to_prove": 79.4,
+        "t_stat": 0.51,
+        "years_to_prove": 66.7,
         "proven": false
       },
       "signal": {
@@ -751,7 +750,7 @@
         0.003602,
         -0.031396,
         0.002207,
-        -0.014277
+        -0.014877
       ]
     },
     {
@@ -760,26 +759,26 @@
       "why": "Momentum names sized inverse to volatility.",
       "status": "live",
       "positions": {
-        "MU": 0.0478,
-        "VLO": 0.103,
-        "AMD": 0.0488,
-        "PSX": 0.1266,
-        "TXN": 0.0793,
-        "TGT": 0.1417,
-        "MRK": 0.1534,
-        "COP": 0.1495,
-        "INTC": 0.0459,
-        "ABNB": 0.104
+        "MU": 0.0455,
+        "AMD": 0.0462,
+        "VLO": 0.0976,
+        "TXN": 0.0752,
+        "PSX": 0.121,
+        "TGT": 0.1345,
+        "MRK": 0.1472,
+        "INTC": 0.0433,
+        "COP": 0.1315,
+        "FDX": 0.1579
       },
-      "turnover": 0.317,
+      "turnover": 0.316,
       "weight": 0.0833,
       "live": {
         "days": 43,
-        "cum_pct": -19.1,
-        "ann_pct": -71.13,
-        "vol_pct": 26.47,
+        "cum_pct": -19.12,
+        "ann_pct": -71.16,
+        "vol_pct": 26.48,
         "sharpe": -4.55,
-        "max_dd_pct": -19.06,
+        "max_dd_pct": -19.08,
         "hit_pct": 20.9,
         "t_stat": -1.88,
         "years_to_prove": 0.4,
@@ -787,14 +786,14 @@
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": 40.56,
-        "ann_pct": 18.6,
-        "vol_pct": 23.54,
-        "sharpe": 0.84,
+        "cum_pct": 43.71,
+        "ann_pct": 19.92,
+        "vol_pct": 23.55,
+        "sharpe": 0.89,
         "max_dd_pct": -20.99,
-        "hit_pct": 52.9,
-        "t_stat": 1.19,
-        "years_to_prove": 12.2,
+        "hit_pct": 53.1,
+        "t_stat": 1.26,
+        "years_to_prove": 10.9,
         "proven": false
       },
       "signal": {
@@ -863,7 +862,7 @@
         0.00765,
         -0.027957,
         -0.006318,
-        -0.016465
+        -0.016623
       ]
     },
     {
@@ -873,22 +872,22 @@
       "status": "live",
       "positions": {
         "TMO": 0.1,
-        "VLO": 0.1,
         "PSX": 0.1,
+        "VLO": 0.1,
         "LLY": 0.1,
-        "AMGN": 0.1,
         "ABBV": 0.1,
+        "AMGN": 0.1,
         "ABNB": 0.1,
+        "MA": 0.1,
         "MDT": 0.1,
-        "TGT": 0.1,
-        "MRK": 0.1
+        "TGT": 0.1
       },
       "turnover": 0.2,
       "weight": 0.0833,
       "live": {
         "days": 37,
-        "cum_pct": -23.32,
-        "ann_pct": -83.61,
+        "cum_pct": -23.33,
+        "ann_pct": -83.62,
         "vol_pct": 37.58,
         "sharpe": -4.61,
         "max_dd_pct": -23.91,
@@ -899,14 +898,14 @@
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": 24.13,
-        "ann_pct": 11.44,
+        "cum_pct": 28.07,
+        "ann_pct": 13.2,
         "vol_pct": 27.91,
-        "sharpe": 0.53,
+        "sharpe": 0.58,
         "max_dd_pct": -23.66,
-        "hit_pct": 56.3,
-        "t_stat": 0.75,
-        "years_to_prove": 30.8,
+        "hit_pct": 56.5,
+        "t_stat": 0.82,
+        "years_to_prove": 25.7,
         "proven": false
       },
       "signal": {
@@ -969,7 +968,7 @@
         -0.001448,
         -0.021747,
         -0.002982,
-        -0.004332
+        -0.004432
       ]
     },
     {
@@ -979,22 +978,22 @@
       "status": "live",
       "positions": {
         "MU": 0.1,
-        "VLO": 0.1,
         "AMD": 0.1,
-        "PSX": 0.1,
+        "VLO": 0.1,
         "TXN": 0.1,
+        "PSX": 0.1,
         "TGT": 0.1,
         "MRK": 0.1,
-        "COP": 0.1,
         "INTC": 0.1,
-        "ABNB": 0.1
+        "COP": 0.1,
+        "FDX": 0.1
       },
       "turnover": 0.2,
       "weight": 0.0833,
       "live": {
         "days": 30,
         "cum_pct": -23.05,
-        "ann_pct": -88.92,
+        "ann_pct": -88.93,
         "vol_pct": 41.04,
         "sharpe": -5.14,
         "max_dd_pct": -22.99,
@@ -1005,14 +1004,14 @@
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": 57.62,
-        "ann_pct": 25.6,
-        "vol_pct": 29.09,
-        "sharpe": 0.93,
+        "cum_pct": 60.56,
+        "ann_pct": 26.77,
+        "vol_pct": 29.1,
+        "sharpe": 0.96,
         "max_dd_pct": -23.27,
-        "hit_pct": 55.9,
-        "t_stat": 1.31,
-        "years_to_prove": 10.0,
+        "hit_pct": 56.1,
+        "t_stat": 1.36,
+        "years_to_prove": 9.4,
         "proven": false
       },
       "signal": {
@@ -1068,7 +1067,7 @@
         0.018656,
         -0.035027,
         0.001933,
-        -0.021233
+        -0.021333
       ]
     },
     {
@@ -1078,22 +1077,22 @@
       "status": "live",
       "positions": {
         "MU": 0.0952,
-        "VLO": 0.0952,
         "AMD": 0.0952,
-        "PSX": 0.0952,
+        "VLO": 0.0952,
         "TXN": 0.0952,
+        "PSX": 0.0952,
         "TGT": 0.0952,
         "MRK": 0.0952,
-        "COP": 0.0952,
         "INTC": 0.1429,
-        "ABNB": 0.0952
+        "COP": 0.0952,
+        "FDX": 0.0952
       },
       "turnover": 0.191,
       "weight": 0.0833,
       "live": {
         "days": 31,
         "cum_pct": -24.76,
-        "ann_pct": -90.09,
+        "ann_pct": -90.1,
         "vol_pct": 42.49,
         "sharpe": -5.21,
         "max_dd_pct": -24.55,
@@ -1104,14 +1103,14 @@
       },
       "hindsight": {
         "days": 503,
-        "cum_pct": 58.03,
-        "ann_pct": 25.77,
-        "vol_pct": 29.98,
-        "sharpe": 0.91,
+        "cum_pct": 60.92,
+        "ann_pct": 26.91,
+        "vol_pct": 29.99,
+        "sharpe": 0.94,
         "max_dd_pct": -24.17,
-        "hit_pct": 55.9,
-        "t_stat": 1.29,
-        "years_to_prove": 10.4,
+        "hit_pct": 56.1,
+        "t_stat": 1.33,
+        "years_to_prove": 9.8,
         "proven": false
       },
       "signal": {
@@ -1168,7 +1167,7 @@
         0.018613,
         -0.036933,
         0.001895,
-        -0.022649
+        -0.022744
       ]
     },
     {
@@ -1180,9 +1179,9 @@
       "turnover": 0,
       "weight": 0.0833,
       "live": {
-        "days": 19,
+        "days": 18,
         "cum_pct": -12.35,
-        "needs_days": 1,
+        "needs_days": 2,
         "too_early": true
       },
       "hindsight": {
@@ -1232,8 +1231,7 @@
         0.01718,
         0.028455,
         0.010866,
-        -0.012499,
-        0.0
+        -0.012499
       ]
     },
     {
@@ -1245,7 +1243,7 @@
       "turnover": 0,
       "weight": 0.0,
       "live": {
-        "days": 1
+        "days": 0
       },
       "hindsight": {
         "days": 503,
@@ -1265,9 +1263,7 @@
         "kind": "rank IC"
       },
       "retired_reason": null,
-      "curve": [
-        0.0
-      ]
+      "curve": []
     }
   ],
   "allocator": {
@@ -1312,15 +1308,15 @@
       "proven": false
     },
     "benchmark": {
-      "days": 48,
-      "cum_pct": -10.74,
-      "ann_pct": -44.94,
-      "vol_pct": 23.04,
-      "sharpe": -2.47,
+      "days": 47,
+      "cum_pct": -10.27,
+      "ann_pct": -44.05,
+      "vol_pct": 23.28,
+      "sharpe": -2.38,
       "max_dd_pct": -11.4,
-      "hit_pct": 43.8,
-      "t_stat": -1.08,
-      "years_to_prove": 0.6,
+      "hit_pct": 44.7,
+      "t_stat": -1.03,
+      "years_to_prove": 0.7,
       "proven": false
     },
     "curve": [
@@ -1353,12 +1349,12 @@
       -0.004978,
       -0.007585,
       -0.005315,
-      -0.006735
+      -0.006751
     ]
   },
   "context": {
     "spy_above_200": false,
-    "breadth": 0.506,
+    "breadth": 0.529,
     "breadth_rising": false,
     "vol_regime": 27.2
   },

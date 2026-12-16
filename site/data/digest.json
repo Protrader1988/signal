@@ -1,4 +1,40 @@
 {
-  "available": false,
-  "note": "AI digest temporarily unavailable (RuntimeError). The real headlines below are unaffected."
+  "available": true,
+  "generated_utc": "2026-12-16T09:48:16.856293+00:00",
+  "model": "gemini-3.6-flash",
+  "market": {
+    "lean": "leaning bearish",
+    "confidence": "medium",
+    "summary": "Markets are grappling with hawkish monetary policy after the Federal Reserve raised interest rates by 25 basis points despite political pressure, alongside a surprise drop of 6,000 U.S. jobs in November. Although tech shares and stock futures are attempting a rebound following an 800-point Dow drop that erased 2026 gains, economic warnings keep risk sentiment subdued.",
+    "bull": "Stock futures and tech shares are staging a rebound attempt, supported by selective individual stock strength in retail and healthcare.",
+    "bear": "Ongoing Fed rate hikes, a surprise contraction in November jobs, and broad economic warnings threaten further downside and could erase year-to-date market gains.",
+    "watch": "Federal Reserve policy signals on future rate hikes and incoming employment data following November's negative jobs print."
+  },
+  "takes": [
+    {
+      "topic": "Federal Reserve & Interest Rates",
+      "lean": "bearish",
+      "confidence": "high",
+      "note": "The Fed raised interest rates by 25 basis points and plans for more hikes, standing firm despite email demands from Trump aides for rate cuts. Persistent tightening alongside a surprise job loss of 6,000 in November creates severe macro headwinds for equities."
+    },
+    {
+      "topic": "Tech Sector & Market Volatility",
+      "lean": "neutral",
+      "confidence": "medium",
+      "note": "Tech is trying to lead a market rebound after Nvidia shares dragged the Dow down nearly 800 points and wiped out 2026 gains. While futures are bouncing, continued drops in Bitcoin suggest overall risk appetite remains fragile."
+    },
+    {
+      "topic": "Target (TGT)",
+      "lean": "bullish",
+      "confidence": "medium",
+      "note": "Target is highlighted as a stock to watch due to strong price action and positive earnings growth momentum. It stands out as a fundamental bright spot despite broader economic uncertainty."
+    },
+    {
+      "topic": "AbbVie (ABBV)",
+      "lean": "leaning bullish",
+      "confidence": "medium",
+      "note": "AbbVie is framed as potentially undervalued despite delivering a massive 168% run over the past five years. Investors are actively weighing its valuation against its strong multi-year momentum."
+    }
+  ],
+  "disclaimer": "AI interpretation of real public headlines. Not a forecast, not investment advice \u2014 markets can move against any read. Confidence levels reflect genuine uncertainty."
 }
