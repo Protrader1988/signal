@@ -2,10 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-16T03:05:28Z at code 945f033ad. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-16T06:38:51Z at code b97babce3. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/listings.csv: 37,930 bytes, 76 rows -> 39,280 bytes, 79 rows
 
 ## Input-size guard (full_run)
 
@@ -13,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 178 inputs within the rule
 
-Started 2026-12-16T06:34:39Z · finished 2026-12-16T06:35:32Z · code b97babce3
+Started 2026-12-16T12:03:43Z · finished 2026-12-16T12:04:40Z · code b0938a54e
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,666 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 9,146 lot sets pass on the DOF proxy: 84 carry a live brief + 8,504 an off-market brief = 8,588 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 109 brief files = 109 briefs.csv rows = 104 with a verdict (14 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 108 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-16 06:35 UTC
+Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-16 12:04 UTC
 
 ```
 == brief_test.mjs
@@ -781,7 +781,7 @@ SCOPE TESTS: PASS
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = ask or DOF proxy, no deed amount; town price_fields(bsf, ask, basis, approved) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
-PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (34 resolved, 15 screening over $125) is in the finder with its $120 works-at figure; all 1 town rows with an ask carry ceiling and offer (gaps: none)
+PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (37 resolved, 15 screening over $125) is in the finder with its $120 works-at figure; all 1 town rows with an ask carry ceiling and offer (gaps: none)
 PASS  DR2 negative: a seeded finder that drops one over-screen listing (2049020075) is caught
 DOCTRINE TESTS: PASS
 == legit_audit.py
@@ -804,4 +804,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 724 PASS / 0 FAIL (counted from the lines above; code b97babce3, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 724 PASS / 0 FAIL (counted from the lines above; code b0938a54e, clean committed tree for engine, envelope and rules at run start)
