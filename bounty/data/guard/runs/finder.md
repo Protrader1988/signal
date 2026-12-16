@@ -1,8 +1,8 @@
-# Guarded run: finder (2026-12-16T03:00:24Z)
+# Guarded run: finder (2026-12-16T06:33:50Z)
 
 ## Input changes since last run (finder)
 
-Last run: 2026-12-16T02:55:03Z at code 15b6826f4. Inputs watched: 29 files under bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/rules/claimed_zoning_lots.json, bounty/inbox/listings.csv, bounty/inbox/zoning.csv.
+Last run: 2026-12-16T03:00:24Z at code 945f033ad. Inputs watched: 29 files under bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/rules/claimed_zoning_lots.json, bounty/inbox/listings.csv, bounty/inbox/zoning.csv.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
