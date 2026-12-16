@@ -1,5 +1,5 @@
 {
- "code": "dd3935ae",
+ "code": "0d62f8a9",
  "files": {
   "bounty/inbox/README-underwriting.md": {
    "bytes": 3565,
@@ -455,6 +455,11 @@
    "bytes": 30022,
    "n": 30022,
    "unit": "bytes"
+  },
+  "bounty/inbox/evaluated.csv": {
+   "bytes": 9534,
+   "n": 39,
+   "unit": "rows"
   },
   "bounty/inbox/fairfield-fetch-pack-2026-12-11/FAIRFIELD_FETCH_MEMO.md": {
    "bytes": 30949,
@@ -2689,7 +2694,7 @@
  },
  "inputs": {
   "bounty/inbox": {
-   "n": 511,
+   "n": 512,
    "unit": "files"
   },
   "bounty/inbox/_schema.json": {
@@ -2714,6 +2719,10 @@
   },
   "bounty/inbox/deal_inputs.csv": {
    "n": 5,
+   "unit": "rows"
+  },
+  "bounty/inbox/evaluated.csv": {
+   "n": 39,
    "unit": "rows"
   },
   "bounty/inbox/letter_gate.csv": {
@@ -2925,5 +2934,5 @@
    "unit": "keys"
   }
  },
- "run_utc": "2026-12-15T14:33:56Z"
+ "run_utc": "2026-12-16T00:46:30Z"
 }
