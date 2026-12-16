@@ -1,6 +1,6 @@
 ## Input changes since last run (zoning_radar)
 
-Last run: 2026-12-15T12:56:00Z at code 10e1b8e6. Inputs watched: 0 files under none (network sources only).
+Last run: 2026-12-16T03:02:06Z at code 945f033a. Inputs watched: 0 files under none (network sources only).
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -15,17 +15,5 @@ PASS: 0 inputs within the rule (baseline run)
 
 $ python bounty/engine/zoning_radar.py
 ZAP: 186 map/text amendments since 730d
-  news Fishkill: HTTP Error 429: Too Many Requests
-  news Hyde Park: HTTP Error 429: Too Many Requests
-  news Rhinebeck: HTTP Error 429: Too Many Requests
-  news Red Hook: HTTP Error 429: Too Many Requests
-  news Pawling: HTTP Error 429: Too Many Requests
-  news Westport: HTTP Error 429: Too Many Requests
-  news Norwalk: HTTP Error 429: Too Many Requests
-  news Leonia: HTTP Error 429: Too Many Requests
-  news Hackensack: HTTP Error 429: Too Many Requests
-  news Teaneck: HTTP Error 429: Too Many Requests
-  news Hoboken: HTTP Error 429: Too Many Requests
-  news ULURP rezoning Bronx: HTTP Error 429: Too Many Requests
-news radar: 31 scored items
-zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5774, 'news_items': 31}
+news radar: 45 scored items
+zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5774, 'news_items': 45}

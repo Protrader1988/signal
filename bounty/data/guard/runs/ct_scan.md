@@ -1,11 +1,11 @@
-# Guarded run: ct_scan (2026-12-16T03:02:06Z)
+# Guarded run: ct_scan (2026-12-16T04:50:57Z)
 
 ## Input changes since last run (ct_scan)
 
-Last run: 2026-12-15T12:56:01Z at code 10e1b8e6. Inputs watched: 109 files under bounty/data/history.json, bounty/rules/expansion.
+Last run: 2026-12-16T03:02:06Z at code 945f033a. Inputs watched: 109 files under bounty/data/history.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/town_scope_draft.json: 19,654 bytes, 8 keys -> 37,814 bytes, 8 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (ct_scan)
 

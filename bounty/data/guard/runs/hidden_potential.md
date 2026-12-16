@@ -1,11 +1,11 @@
-# Guarded run: hidden_potential (2026-12-16T03:02:09Z)
+# Guarded run: hidden_potential (2026-12-16T04:51:00Z)
 
 ## Input changes since last run (hidden_potential)
 
-Last run: 2026-12-15T12:56:03Z at code 10e1b8e6. Inputs watched: 109 files under bounty/data/onmarket_watch.json, bounty/rules/expansion.
+Last run: 2026-12-16T03:02:09Z at code 945f033a. Inputs watched: 109 files under bounty/data/onmarket_watch.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/town_scope_draft.json: 19,654 bytes, 8 keys -> 37,814 bytes, 8 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (hidden_potential)
 
