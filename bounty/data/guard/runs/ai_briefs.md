@@ -1,8 +1,8 @@
-# Guarded run: ai_briefs (2026-12-17T17:57:48Z)
+# Guarded run: ai_briefs (2026-12-17T18:51:49Z)
 
 ## Input changes since last run (ai_briefs)
 
-Last run: 2026-12-17T17:10:45Z at code 6a57f4f6. Inputs watched: 1 files under bounty/data/nyc_deals.json.
+Last run: 2026-12-17T17:57:48Z at code 164dcc82. Inputs watched: 1 files under bounty/data/nyc_deals.json.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.

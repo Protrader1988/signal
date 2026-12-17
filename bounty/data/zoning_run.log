@@ -1,6 +1,6 @@
 ## Input changes since last run (zoning_radar)
 
-Last run: 2026-12-17T17:10:35Z at code 6a57f4f6. Inputs watched: 0 files under none (network sources only).
+Last run: 2026-12-17T17:57:36Z at code 164dcc82. Inputs watched: 0 files under none (network sources only).
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -15,5 +15,9 @@ PASS: 0 inputs within the rule (baseline run)
 
 $ python bounty/engine/zoning_radar.py
 ZAP: 186 map/text amendments since 730d
-news radar: 43 scored items
-zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5774, 'news_items': 43}
+  news Hackensack: HTTP Error 429: Too Many Requests
+  news North Bergen: HTTP Error 429: Too Many Requests
+  news Weehawken: HTTP Error 429: Too Many Requests
+  news HPD RFP affordable housing site: HTTP Error 429: Too Many Requests
+news radar: 44 scored items
+zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5774, 'news_items': 44}
