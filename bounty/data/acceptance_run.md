@@ -2,20 +2,19 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-17T15:50:22Z at code 84574a039. Inputs watched: 662 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-17T16:45:22Z at code d1415a442. Inputs watched: 662 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/polygon-2047050060.json (361 bytes, 1 keys)
-- RESIZED bounty/inbox/listings.csv: 43,230 bytes, 82 rows -> 46,434 bytes, 82 rows
-- RESIZED bounty/rules/standing_corrections.json: 6,606 bytes, 2 keys -> 7,651 bytes, 2 keys
+- RESIZED bounty/inbox/evaluated.csv: 57,589 bytes, 120 rows -> 63,108 bytes, 135 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
+- bounty/inbox/evaluated.csv: 120 -> 135 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 179 inputs within the rule
 
-Started 2026-12-17T16:39:44Z · finished 2026-12-17T16:41:24Z · code d1415a442 + uncommitted engine changes
+Started 2026-12-17T16:46:20Z · finished 2026-12-17T16:47:47Z · code a3d87fe0d
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -33,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,011 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 145 brief files = 145 briefs.csv rows = 140 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 144 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 145 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 16:40 2026-12-17 16:41 UTC
+Briefs generated in this run: 145 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 16:47 UTC
 
 ```
 == brief_test.mjs
@@ -208,15 +207,14 @@ PASS  4. M1-2 portion (no MX pairing) contributes zero  — M1-2: residential us
 PASS  4. total not double-counted (42,120, not 67,000 or 83,730)  — 42120
 PASS  4. affordable tier on R7X only: 50,544  — 50544
 PASS  6. one merged envelope  — 60 ft x 135.65 ft, 8139 SF
-FAIL  6. one combined BSF ~ 31,362 (pipeline)  — 27998 BSF, wide-street blend
-PASS  6. per-lot contributions shown and sum to total  — 745 E 180th St 9333, 747 E 180th St 9333, 749 E 180th St 9333
+PASS  6. one combined BSF ~ 31,362 (pipeline)  — 31358 BSF, wide-street blend
+PASS  6. per-lot contributions shown and sum to total  — 745 E 180th St 10453, 747 E 180th St 10453, 749 E 180th St 10453
 PASS  5. compliant rear yard: clean plate  — 19 units, typical floor 4 units, efficiency 64%
 PASS  5. 5 ft rear yard: affected floors flagged, no clean plate  — 5 floors flagged; units 19 -> 9; e.g. floor 1: rear windows 5 ft from the rear lot line; ZR §23-372 needs 20 ft; 2 rear units not counted
 PASS  5. shallow lot (60 ft): window distance follows the shallow rear yard (min 10 ft), still clean  — rear yard 10 ft
 PASS  7. Inwood (J, narrow, MIH): 125 ft standard / 145 ft affordable  — 95/125 std, 105/145 aff (ZR §23-432 R8A)
 PASS  7. J R8A on a wide street outside MIH: R8 wide-street rules (§141-22 / §141-25)  — FAR 6.6846 / 8.011, height 135 std, 175 aff
-1 FAILED
-FAIL  acceptance.test.mjs exited 1:  (no silent failures)
+ALL ACCEPTANCE TESTS PASS (spec 1-6, plus 7: Jerome height regression)
 == snapshot.test.mjs
 PASS  0. manifest: pluto  — OK · 89169 rows · release 26v3 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: lot_geom  — OK · 89169 rows · release 26v3 · extracted 2026-12-06T16:07:22Z
@@ -821,14 +819,14 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13010 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (145) unit-basis lines, tier lines and 795 labels: 2074 figures checked, 0 wrong
-PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 237 figures checked, 0 wrong
+FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 244 figures checked, 7 wrong; first: evaluated.csv 2026-12-17 1380 White Plains Rd: 17,325 SF -> 21 (want 25)
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 33 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 41 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 124 figures checked, 0 wrong
 PASS  UV8 deal_inputs.csv modeled design counts labeled: 1 figures checked, 0 wrong
 PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)
 PASS  UV10a engine seeds: verified 100 ft street takes the wide row (40,000 SF on an R7-1 10,000 SF lot); unverified width, a lot flagged wide without a verified width, a verified 60 ft street and a side-street-only corner all take the base row (34,400 SF); every tier basis names its row (6/6)
-FAIL  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 219 figures checked, 19 wrong; first: brief 2023440017.md: no FAR-row label
+PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 214 figures checked, 0 wrong
 units_test: FAILED (1 failing)
 FAIL  units_test.py exited 1:  (no silent failures)
 == legit_audit.py
@@ -843,7 +841,7 @@ PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 140 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2566 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 752 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 753 PASS / 4 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
 PASS  LN no-blanks gate: every field of all 16152 lots is populated from its source, or is a named open item with its route (2684 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
@@ -851,4 +849,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 753 PASS / 4 FAIL (counted from the lines above; code d1415a442, UNCOMMITTED engine/rules changes present at run start)
+TOTAL: 754 PASS / 2 FAIL (counted from the lines above; code a3d87fe0d, clean committed tree for engine, envelope and rules at run start)
