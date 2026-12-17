@@ -1,6 +1,6 @@
 # Legitimacy audit
 
-Run on the rebuilt Finder data (TOTAL: 771 PASS / 2 FAIL (counted from the lines above; code bcee3c14d). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
+Run on the rebuilt Finder data (TOTAL: 774 PASS / 0 FAIL (counted from the lines above; code 131afcfa8). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
 
 ## Checks
 
@@ -14,10 +14,10 @@ Run on the rebuilt Finder data (TOTAL: 771 PASS / 2 FAIL (counted from the lines
 - PASS: LC every LIVE / HELD / READ / VERIFIED label points at its record (release record, read log, commit or verification file, DOB / ZAP evidence)
 - PASS: LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 - PASS: LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 142 (now read from MapPLUTO per BBL, summed or joined for assemblies)
-- PASS: LM-3 lots with no address or owner: 2606 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Edgewater, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-- PASS: LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 771 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+- PASS: LM-3 lots with no address or owner: 2607 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Edgewater, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
+- PASS: LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 774 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 - PASS: LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
-- PASS: LN no-blanks gate: every field of all 16194 lots is populated from its source, or is a named open item with its route (2724 MISSING items, each with a route); blanks or placeholders: 0
+- PASS: LN no-blanks gate: every field of all 16195 lots is populated from its source, or is a named open item with its route (2725 MISSING items, each with a route); blanks or placeholders: 0
 - PASS: LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
 
 ## Defects by name (count, then instances)
