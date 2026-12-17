@@ -1,0 +1,40 @@
+{
+ "town": "Borough of Fort Lee, NJ",
+ "zoning_layers": [],
+ "parcels": {
+  "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+  "where": "MUN_NAME='FORT LEE BORO' OR PAMS_PIN LIKE '0219%'",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)",
+  "fields": {
+   "printkey": "PAMS_PIN",
+   "address": [
+    "PROP_LOC"
+   ],
+   "owner": "OWNER_NAME",
+   "class": "PROP_CLASS",
+   "lot_sf": "Shape__Area"
+  },
+  "extra": [
+   "PCLBLOCK",
+   "PCLLOT",
+   "PCLQCODE",
+   "LAND_VAL",
+   "IMPRVT_VAL",
+   "NET_VALUE",
+   "CALC_ACRE",
+   "BLDG_DESC",
+   "LAND_DESC",
+   "PROP_USE",
+   "BLDG_CLASS",
+   "DEED_DATE",
+   "SALE_PRICE",
+   "SALES_CODE",
+   "DWELL",
+   "COMM_DWELL",
+   "YR_CONSTR",
+   "ADD_LOTS1"
+  ]
+ },
+ "save_parcel_geometry": true,
+ "note": "No Borough or Bergen County zoning GIS. Geography to be traced from the adopted Kasler map (Jan 4, 1979, as amended) onto these parcels, with the \u00a7410-9 rezoning chain applied from ordinance text."
+}

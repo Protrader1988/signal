@@ -1,0 +1,47 @@
+{
+ "town": "Township of Weehawken, NJ",
+ "zoning_layers": [
+  {
+   "name": "county_zoning_depiction",
+   "url": "https://services3.arcgis.com/Stu7jwuXrnM0myT0/ArcGIS/rest/services/Hudson_County_Parcels_April_2026/FeatureServer/0",
+   "where": "UPPER(MUNICIPALITY) LIKE '%WEEHAWKEN%' OR UPPER(Muni) LIKE '%WEEHAWKEN%'",
+   "code_field": "Zone_",
+   "label": "Hudson County Division of Planning parcels, April 2026, field Zone_: a county depiction of municipal zoning (predates RA-1, Ord. 2-2003/3-2003; RA-1 Exhibit A governs where it differs)"
+  }
+ ],
+ "parcels": {
+  "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+  "where": "MUN_NAME='WEEHAWKEN TWP' OR PAMS_PIN LIKE '0911%'",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)",
+  "fields": {
+   "printkey": "PAMS_PIN",
+   "address": [
+    "PROP_LOC"
+   ],
+   "owner": "OWNER_NAME",
+   "class": "PROP_CLASS",
+   "lot_sf": "Shape__Area"
+  },
+  "extra": [
+   "PCLBLOCK",
+   "PCLLOT",
+   "PCLQCODE",
+   "LAND_VAL",
+   "IMPRVT_VAL",
+   "NET_VALUE",
+   "CALC_ACRE",
+   "BLDG_DESC",
+   "LAND_DESC",
+   "PROP_USE",
+   "BLDG_CLASS",
+   "DEED_DATE",
+   "SALE_PRICE",
+   "SALES_CODE",
+   "DWELL",
+   "COMM_DWELL",
+   "YR_CONSTR",
+   "ADD_LOTS1"
+  ]
+ },
+ "save_parcel_geometry": true
+}
