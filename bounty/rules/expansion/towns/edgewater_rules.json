@@ -4,7 +4,7 @@
  "name": "Borough of Edgewater, NJ",
  "verified": "Muse verification 2026-12-12 (edgewater-verification-2026-12-12.md): READY; 7 firm confirmed (R-3, R-4, R-5, CBD, MXD-1, MXD-2, MXD-3); narrow-firm MCRD and B-2 Shadyside; SRH capped; 8 excluded. Dec 17: geography traced from the adopted map supplied by Muse.",
  "district_field": "district_traced",
- "district_basis": "TRACED FROM THE ADOPTED MAP: Borough of Edgewater Zoning Map, CME Associates (Michael J. McClelland, P.E., Borough Engineer), dated January 12, 2018, 4 sheets, adopted March 18, 2019 by Ord. No. 2019-001 (§240-93); file edgewater-zoning-map-4-sheets.pdf supplied Dec 17, 2026. Method: each vector sheet georeferenced to the NJOGIS parcels (similarity fit on the map's block labels, refined by matching the map's lot lines to the parcel lines), then each parcel sampled against the map's district colors (legend on sheet 1). A district is assigned only where at least 80% of the parcel's sampled area reads one district; lot-line agreement after the fit: sheet 1: median 11.7 ft, 80th percentile 49.2 ft; sheet 2: median 14.2 ft, 80th percentile 48.2 ft; sheet 3: median 17.5 ft, 80th percentile 160.8 ft; sheet 4: median 12.4 ft, 80th percentile 33.2 ft. Parcels under 80% are left without a district (fail closed).",
+ "district_basis": "TRACED FROM THE ADOPTED MAP: Borough of Edgewater Zoning Map, CME Associates (Michael J. McClelland, P.E., Borough Engineer), dated January 12, 2018, 4 sheets, title block on each sheet: 'Adopted March 18, 2019 - ORD NO. 2019-001' (§240-93); file edgewater-zoning-map-4-sheets.pdf supplied Dec 17, 2026. Method: each vector sheet georeferenced to the NJOGIS parcels (similarity fit on the map's block labels, refined by matching the map's lot lines to the parcel lines), then each parcel sampled against the map's district colors (legend on sheet 1). A district is assigned only where at least 80% of the parcel's sampled area reads one district; lot-line agreement after the fit: sheet 1: median 11.7 ft, 80th percentile 49.2 ft; sheet 2: median 14.2 ft, 80th percentile 48.2 ft; sheet 3: median 17.5 ft, 80th percentile 160.8 ft; sheet 4: median 12.4 ft, 80th percentile 33.2 ft. Parcels under 80% are left without a district (fail closed). Law-named exception: Block 91 Lot 2 is R-3 by Ord. No. 2022-017 (adopted Nov 21, 2022), applied over the trace.",
  "unit_divisor": 795,
  "districts": {
   "R-3": {
@@ -160,8 +160,8 @@
   "SWR": "Southern Waterfront Redevelopment Zone (on the adopted map, §240-92): no regulating text in the verified pack (UNREAD); a redevelopment zone is plan-governed, never priced as a firm general district"
  },
  "flags_all": [
-  "District traced from the adopted CME map (Jan 12, 2018; Ord. 2019-001), labeled as traced; disputed lines are for the Board of Adjustment (§240-93)",
-  "Ord. No. 2022-017 (Block 91 Lot 2 rezoning) was proposed and tabled, never adopted (court record: East-West Funding, LLC v. 339 River Road Holdings, LLC, App. Div. Aug 17, 2026); Block 91 Lot 2 keeps its adopted-map district"
+  "District traced from the adopted CME map (Jan 12, 2018; Ord. No. 2019-001, adopted March 18, 2019 per the sheets' title block), labeled as traced; disputed lines are for the Board of Adjustment (§240-93)",
+  "Ord. No. 2022-017 adopted Nov 21, 2022 (Disposition List, Ch. DL), text in inbox: Block 91 Lot 2 (339 River Road) rezoned B-3 to R-3, applied over the traced map"
  ],
  "parking": "RSIS for residential (spaces only)",
  "parking_source": "N.J.A.C. 5:21 (RSIS)",
@@ -199,5 +199,9 @@
    "re": "RIPARIAN",
    "why": "riparian grant parcel (tidelands, land under the Hudson): not a buildable site without an NJDEP tidelands instrument; not priced"
   }
- ]
+ ],
+ "parcel_districts": {
+  "0213_91_2": "R-3"
+ },
+ "parcel_districts_basis": "Ord. No. 2022-017, adopted Nov 21, 2022 (Borough Code Disposition List, Ch. DL: 'Zoning Map Amendment', disposition NCM, Supp 30), Section 1: Block 91, Lot 2 (339 River Road) rezoned from B-3 Business to the R-3 Multi-Family Residential District; full text in bounty/inbox/edgewater-ord-2022-017.docx. Supersedes the Jan 12, 2018 map sheet for this parcel."
 }

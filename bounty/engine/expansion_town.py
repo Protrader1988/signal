@@ -239,7 +239,7 @@ def run(slug):
         for af in R.get("address_flags", []):
             if re.search(af["re"], (p.get("address") or "").upper()): fl.append(af["flag"])
         if rule.get("capped"): fl.append("CAPPED ROUTE: " + rule["capped"])
-        env.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=d, district_basis=R["district_basis"], overlay=ov, lot_sf=int(lot),
+        env.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=d, district_basis=(R.get("parcel_districts_basis") if p["printkey"] in R.get("parcel_districts", {}) and R.get("parcel_districts_basis") else R["district_basis"]), overlay=ov, lot_sf=int(lot),
                         units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl), owner=p.get("owner"), **{"class": p.get("class")}))
     AB = R.get("abutting_cap")
     if AB:   # a code rule capping density by the most restrictive ABUTTING residential district (e.g. Stamford App B fn 11): parcel geometry adjacency
@@ -329,7 +329,7 @@ def run(slug):
         lines = [f"# {addr} ({pk}), {R['name']}", "", banner, "",
                  "## 1. Site",
                  f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'MISSING on the parcel layer'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
-                 f"- District {d}; basis: {R['district_basis']}",
+                 f"- District {d}; basis: {e['district_basis']}",
                  "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e['envelope_basis']})"]
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")
         lines += [f"- {x}" for x in R.get("flags_all", [])]
