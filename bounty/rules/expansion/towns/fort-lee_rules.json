@@ -1,0 +1,194 @@
+{
+ "town": "Fort Lee",
+ "state": "NJ",
+ "name": "Borough of Fort Lee, NJ",
+ "verified": "Muse verification 2026-12-12 (fort-lee-verification-2026-12-12.md): READY; 12 firm (R-5A, R-6A, R-10A, C-1B, R-5, R-6, R-7, R-8A, R-9, R-10, R-11, PCR-1), 4 capped (R-12, R-7B, R-8, C-1A), C-3 conditional only, 15 excluded, R-7A affordable-restricted, D-1/D-5 ledgered separately; supplement 2026-12-12 closes §410-86E (10%) and §410-93 (repealer) and corrects R-10A. Dec 17: geography traced from the adopted map supplied by Muse.",
+ "district_field": "district_traced",
+ "district_basis": "TRACED FROM THE ADOPTED MAP: Zoning Map, Borough of Fort Lee, Boswell McClave Engineering (Stephen T. Boswell, P.E.), July 1999, scale 1\"=500', revision block through 04-16-10 ('ADD R-7B'; earlier rows 2-10-04 add C-1A, D-1, R-6A, delete PUD; 9-2-05 add R-5A, R-7A, C-1B, D-5; 12-20-05 add D-3; 11-02-06 add D-6; 06-21-08 add overlay areas), eCode360 Ch. 410 Attachment 5 (the map §410-8/§410-9 makes part of the chapter), file fort-lee-zoning-map-ecode360-attachment5.pdf supplied Dec 17, 2026. Method: the raster sheet fitted to the NJOGIS parcels (fit on the sheet's street names, refined by matching the sheet's black lot lines to the parcel lines in 200 px tiles; lot-line agreement median 12.0 ft, 80th percentile 26.6 ft), district areas read from the sheet's red district lines and red labels (leader-arrow labels resolved to the area each arrow tip sits in), then each parcel sampled against those areas. A district is assigned only where at least 80% of the parcel's readable map area falls in one district; parcels wholly under map linework or label text read the 6 px surround and carry a HALO note; everything else is left without a district (fail closed). The map's revision block postdates every §410-9 subsection (A-N, latest 7-21-2005), so the sheet is the operative depiction of that chain.",
+ "unit_divisor": 795,
+ "districts": {
+  "R-5": {
+   "cite": "Schedule IV-1 (use) and Schedule IV-2 (bulk), §410 Attachments 1-2",
+   "forms": [
+    {
+     "name": "Garden apartment",
+     "cite": "Schedule IV-2",
+     "cov": 0.3,
+     "stories": 2,
+     "minlot": 21780,
+     "sfdu": 1500
+    }
+   ],
+   "note": "1,500 SF of lot per family (about 29 DU/ac); 35 ft / 2.5 stories priced as 2 full residential floors; parking 2.0/DU (§410-40)"
+  },
+  "R-6": {
+   "cite": "Schedule IV-1 (use) and Schedule IV-2 (bulk), §410 Attachments 1-2",
+   "forms": [
+    {
+     "name": "Mid-rise apartment",
+     "cite": "Schedule IV-2",
+     "cov": 0.3,
+     "stories": 6,
+     "minlot": 43560,
+     "sfdu": 870
+    },
+    {
+     "name": "Garden apartment",
+     "cite": "Schedule IV-2",
+     "cov": 0.3,
+     "stories": 2,
+     "minlot": 21780,
+     "sfdu": 1500
+    }
+   ],
+   "note": "mid-rise 870 SF of lot per family (about 50 DU/ac), 70 ft / 6 stories; parking 2.0/DU (§410-40)"
+  },
+  "R-7": {
+   "cite": "Schedule IV-1 (use) and Schedule IV-2 (bulk)",
+   "cov": 0.3,
+   "stories": 8,
+   "minlot": 43560,
+   "sfdu": 726,
+   "note": "mid-rise 726 SF of lot per family (about 60 DU/ac), 90 ft / 8 stories; parking 2.0/DU (§410-40)"
+  },
+  "R-8A": {
+   "cite": "Schedule IV-1 (use) and Schedule IV-2 (bulk); §410-35C planned groups",
+   "forms": [
+    {
+     "name": "Low-rise 3 stories",
+     "cite": "Schedule IV-2",
+     "cov": 0.45,
+     "stories": 3,
+     "minlot": 21780,
+     "sfdu": 975
+    },
+    {
+     "name": "Low-rise 4 stories",
+     "cite": "Schedule IV-2",
+     "cov": 0.45,
+     "stories": 4,
+     "minlot": 21780,
+     "sfdu": 940
+    },
+    {
+     "name": "Low-rise 5 stories",
+     "cite": "Schedule IV-2",
+     "cov": 0.45,
+     "stories": 5,
+     "minlot": 21780,
+     "sfdu": 905
+    }
+   ],
+   "note": "high-rise sliding scale (835 to 482 SF/family to 250 ft / 24 stories) not priced: tier coverage not in hand row by row; the schedule note caps R-8A at 477 dwelling units district-wide (not allocable per parcel); parking 2.0/DU (§410-40)"
+  },
+  "R-9": {
+   "cite": "Schedule IV-1 (use) and Schedule IV-2 (bulk)",
+   "cov": 0.3,
+   "stories": 6,
+   "minlot": 43560,
+   "sfdu": 870,
+   "note": "mid-rise row; high-rise tiers (835 to 590 SF/family, 80 to 150 ft, coverage 27% to 20%) not priced; parking 2.0/DU (§410-40)"
+  },
+  "R-10": {
+   "cite": "Schedule IV-1 (use) and Schedule IV-2 (bulk); §410-18A corroboration",
+   "cov": 0.3,
+   "stories": 6,
+   "minlot": 43560,
+   "sfdu": 870,
+   "note": "870 SF of lot per family at every tier (mid-rise and high-rise to 160 ft / 15 stories), so the mid-rise row prices the same unit count; parking 2.0/DU (§410-40)"
+  },
+  "R-11": {
+   "cite": "Schedule IV-1 (use) and Schedule IV-2 (bulk)",
+   "density_only": true,
+   "minlot": 43560,
+   "sfdu": 870,
+   "note": "mid-rise row (870 SF/family, 70 ft / 6 stories); coverage for the row not in hand, so units come from land per unit; higher tiers (855 to 726 SF/family, to 310 ft / 30 stories, min lot to 87,120 SF) not priced; parking 2.0/DU (§410-40)"
+  },
+  "PCR-1": {
+   "cite": "Art. V (§§410-14 to 410-16) and Schedule IV-1",
+   "forms": [
+    {
+     "name": "Mid-rise apartment (planned group)",
+     "cite": "§410-14",
+     "cov": 0.5,
+     "stories": 6,
+     "minlot": 435600,
+     "sfdu": 870
+    },
+    {
+     "name": "Garden apartment (planned group)",
+     "cite": "§410-14",
+     "cov": 0.5,
+     "stories": 3,
+     "minlot": 435600,
+     "sfdu": 1500
+    }
+   ],
+   "note": "planned multifamily groups need a 10-acre site (§410-16A, closure read) and 300 ft of site frontage (§410-16); parking 2.0/DU (§410-40)"
+  }
+ },
+ "excluded": {
+  "R-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-1A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-2A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-3": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-3A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-4": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PARK": "no 6+ multifamily as-of-right (verified exclusion)",
+  "C-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "C-2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "C-4": "no 6+ multifamily as-of-right (verified exclusion)",
+  "C-5": "no 6+ multifamily as-of-right (verified exclusion)",
+  "C-6": "no 6+ multifamily as-of-right (verified exclusion)",
+  "C-7": "no 6+ multifamily as-of-right (verified exclusion)",
+  "I-1": "no 6+ multifamily as-of-right (verified exclusion)"
+ },
+ "held_districts": {
+  "C-3": "CONDITIONAL ONLY: multifamily is a conditional use in C-3 (§410-35E: mid-rise planned group, 10-acre lot, 1,600 SF/family, Planning Board authorization); not as-of-right; not priced",
+  "C-3/D-1": "C-3 (multifamily conditional only, §410-35E) under the D-1 Redevelopment Overlay (§410-81: offices, retail, restaurants, day care; no residential use); not priced",
+  "R-7A": "AFFORDABLE-RESTRICTED: §410-84A(5) restricts the district's multifamily to low- and moderate-income units (verification 2026-12-12 §2.5); not a general-market district; not priced",
+  "R-12": "CAPPED / single designated site: Block 3302 Lots 2C and 3 per §410-9F (pre-renumbering block): 4.5-acre minimum lot, 375 SF/family, 120 DU/ac or 538 units whichever is less, affordable per the East/West Venture court agreement (§410-21C); not a general geography; not priced",
+  "R-7B": "CAPPED / single site: 69 Main Street (Block 4355 Lot 17), exactly 140 units of which 90 affordable (§410-84.1A); not priced",
+  "R-8": "CAPPED: high-rise apartments only on a 31.7-acre minimum lot (Schedule IV-2); one site in practice; not priced",
+  "C-1A": "CAPPED / planned district: 500,000 SF minimum tract, 20% affordable and 225 residential units total (§410-37G); not priced",
+  "D-5": "LEDGERED SEPARATELY, plan-governed: §410-82 incorporates the Redevelopment Plan for Area 5 (July 2004, as amended through February 2005); plan not read; not priced",
+  "D-3": "NAMED HOLD: D-3 Redevelopment District appears on the adopted map (revision 12-20-05 'ADD D-3') but in no section of the verified pack; regulating plan UNREAD; not priced",
+  "D-6": "NAMED HOLD: D-6 Redevelopment District appears on the adopted map (revision 11-02-06 'ADD D-6') but in no section of the verified pack; regulating plan UNREAD; not priced",
+  "R-5A": "NAMED HOLD, §410-9 chain area: R-5A was created by the §410-9 chain in the Main Street / Kaufer Lane / Bridge Plaza blocks (§410-9E, I, K, L, N), whose block and lot lists use the pre-renumbering tax map (Blocks 4302-4305, 4804-4806; no current NJOGIS parcel carries those block numbers). The traced sheet conflicts with the documented current lots there: Block 4355 Lot 2 (1639 Kaufer Lane) traces R-7A but the Borough planner's PB 1-25 letter places it in R-5A, and Block 4856 traces R-7B though R-7B is the single 69 Main Street site (Block 4355 Lot 17). District text is verified (firm); geography is not, so not priced. Route: the Borough tax assessor's old-to-new block/lot concordance for Blocks 4302-4305 and 4801-4806, or the zoning officer's district letter per lot.",
+  "R-6A": "NAMED HOLD, §410-9 chain area: R-6A was created by the §410-9 chain in the Main Street / Kaufer Lane / Bridge Plaza blocks (§410-9E, I, K, L, N), whose block and lot lists use the pre-renumbering tax map (Blocks 4302-4305, 4804-4806; no current NJOGIS parcel carries those block numbers). The traced sheet conflicts with the documented current lots there: Block 4355 Lot 2 (1639 Kaufer Lane) traces R-7A but the Borough planner's PB 1-25 letter places it in R-5A, and Block 4856 traces R-7B though R-7B is the single 69 Main Street site (Block 4355 Lot 17). District text is verified (firm); geography is not, so not priced. Route: the Borough tax assessor's old-to-new block/lot concordance for Blocks 4302-4305 and 4801-4806, or the zoning officer's district letter per lot.",
+  "R-10A": "NAMED HOLD, §410-9 chain area: R-10A was created by the §410-9 chain in the Main Street / Kaufer Lane / Bridge Plaza blocks (§410-9E, I, K, L, N), whose block and lot lists use the pre-renumbering tax map (Blocks 4302-4305, 4804-4806; no current NJOGIS parcel carries those block numbers). The traced sheet conflicts with the documented current lots there: Block 4355 Lot 2 (1639 Kaufer Lane) traces R-7A but the Borough planner's PB 1-25 letter places it in R-5A, and Block 4856 traces R-7B though R-7B is the single 69 Main Street site (Block 4355 Lot 17). District text is verified (firm); geography is not, so not priced. Route: the Borough tax assessor's old-to-new block/lot concordance for Blocks 4302-4305 and 4801-4806, or the zoning officer's district letter per lot.",
+  "C-1B": "NAMED HOLD, §410-9 chain area: C-1B was created by the §410-9 chain in the Main Street / Kaufer Lane / Bridge Plaza blocks (§410-9E, I, K, L, N), whose block and lot lists use the pre-renumbering tax map (Blocks 4302-4305, 4804-4806; no current NJOGIS parcel carries those block numbers). The traced sheet conflicts with the documented current lots there: Block 4355 Lot 2 (1639 Kaufer Lane) traces R-7A but the Borough planner's PB 1-25 letter places it in R-5A, and Block 4856 traces R-7B though R-7B is the single 69 Main Street site (Block 4355 Lot 17). District text is verified (firm); geography is not, so not priced. Route: the Borough tax assessor's old-to-new block/lot concordance for Blocks 4302-4305 and 4801-4806, or the zoning officer's district letter per lot."
+ },
+ "flags_all": [
+  "District traced from the adopted Boswell McClave map (July 1999, revised through 04-16-10; eCode360 Ch. 410 Attachment 5), labeled as traced",
+  "§410-86E(1) (verbatim, supplement 2026-12-12): any multifamily development of 5+ new units through Planning Board approval carries an affordable set-aside of at least 10% of all units; payment in lieu for fractional units only (§410-86E(3)(d)); applies to every brief here",
+  "Parking 2.0 spaces per dwelling unit (§410-40 Table 1), no fee in lieu; district overrides noted on the district line",
+  "Code current through 12-11-2025 (publisher's stamp, FO1867); no moratorium found (searched, not certified)"
+ ],
+ "parking": "2.0 spaces per dwelling unit (§410-40 Table 1); district overrides: R-10A mid-rise 1.63/DU (§410-20B), R-6A per RSIS (§410-37.1H)",
+ "parking_source": "Fort Lee Ch. 410 §410-40",
+ "town_lines": [],
+ "backbone": {
+  "kind": "nj_modiv",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ",
+  "lot_basis": "MOD-IV calculated acreage x 43,560 (the layer's own Web Mercator area is not in square feet)",
+  "existing_apartments": "^4C$",
+  "condo": "^$NEVER",
+  "condo_field": "PCLQCODE",
+  "condo_field_re": "^C",
+  "dwellings_field": "DWELL",
+  "dwellings_min": 4,
+  "public": "^(15[A-F]|5A|5B)$",
+  "lot_acres_field": "CALC_ACRE",
+  "owner_missing": "REDACTED on the NJOGIS composite (owner names are withheld statewide under Daniel's Law); route: the municipal tax assessor's record for this block and lot",
+  "land_desc_field": "LAND_DESC"
+ },
+ "sales": {
+  "kind": "nj_modiv_ref",
+  "since": "2023-01-01",
+  "basis": "MOD-IV latest deed (reference only; no arm's-length flag on the composite)"
+ },
+ "built": "Dec 17, 2026",
+ "traced_file": "traced_zoning.csv"
+}

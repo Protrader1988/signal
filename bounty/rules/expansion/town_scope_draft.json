@@ -698,14 +698,13 @@
     {
      "town": "Fort Lee",
      "order": 3,
-     "zoning": "Zoning verified by Muse (fetch pack + Dec 12 supplement); NOT BUILT: no zoning geography to standard. No Borough or Bergen County zoning GIS exists; the adopted map is the Kasler map of Jan 4, 1979 plus the §410-9A-N rezoning chain (posted PDF reportedly dated July 1999, unverified, O-7). Route: a current digital depiction fetched by Muse; a raster 1979 map plus amendment chain is not assembled",
-     "history": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side",
+     "zoning": "Zoning verified by Muse (fetch pack + Dec 12 verification + Dec 12 supplement). BUILT Dec 17: districts TRACED from the adopted Boswell McClave map (July 1999, revision block through 04-16-10; eCode360 Ch. 410 Attachment 5) onto 9,694 NJOGIS parcels (raster sheet fitted by street names, refined on lot lines in 200 px tiles: lot-line agreement median 12.0 ft, 80th percentile 26.6 ft; leader-arrow labels resolved to the area each arrow tip sits in; a district assigned only at 80%+ of a parcel's readable map area; 1,588 parcels without a district, fail closed). The revision block postdates every §410-9 subsection, so the sheet is the operative depiction of the chain; §410-9's lot lists use the pre-renumbering tax map and were applied as a check only. Held: R-5A, R-6A, R-10A, C-1B (named §410-9 chain-area hold: trace conflicts with documented current lots), R-12, R-7B, R-8, C-1A (capped), C-3 and C-3/D-1 (conditional only), R-7A (affordable-restricted), D-3, D-5, D-6 (redevelopment). §410-86E 10% set-aside flagged on every brief. 2 briefs, HELD.",
+     "history": "VERIFIED by Muse; built by Claude Dec 17 on the traced adopted map",
      "slug": "fort-lee",
-     "state": "GEOGRAPHY-MISSING",
-     "pack": null,
-     "briefs": 0,
-     "released": null,
-     "geography_sourcing_dec17": "Sought Dec 17 under Nikko's sourcing direction. NJOGIS parcels pulled (snapshot fort-lee, geometry saved for tracing). No Borough or Bergen County zoning GIS. The adopted map (Kasler, Jan 4, 1979, as amended) is an attachment to Ch. 410 on eCode360 (§410-9: 'attached hereto') and a PDF on the Building Department page; neither file is reachable from Claude's workspace (network allowlist; the web reader returns text summaries, not files). The §410-9 rezoning chain names blocks and lots, but the only read available was a lossy summary ('and so on'), so no parcel was assigned from it. Named files: (1) the Ch. 410 zoning map attachment or the Building Department zoning map PDF; (2) §410-9 verbatim (eCode360 print or PDF)."
+     "state": "BUILT-HELD",
+     "pack": "bounty/rules/expansion/towns/fort-lee_rules.json",
+     "briefs": 2,
+     "released": null
     },
     {
      "town": "Edgewater",
