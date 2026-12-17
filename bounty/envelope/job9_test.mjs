@@ -16,7 +16,7 @@ const sec = (md) => { const i = md.indexOf("## 7"); return md.slice(i, md.indexO
   check(2, "860-870 E 147th: 108 units trips the 485-x wage floor (cost MISSING, does not price); the 99-unit variant prices and names the trade-off", /at 108 units, §485-x 3\(a\)/.test(md) && /built to 99 units: 99 units.*recycle break-even/.test(md) && /fewer units/.test(md));
   check(2, "860-870 E 147th: verdict names the best stack and says whether it clears", /SUBSIDY ROUTE \(Job 9\): (BEST|NO STACK CLEARS)/.test(md), (md.match(/SUBSIDY ROUTE[^\n]*/) || [""])[0].slice(0, 160)); }
 { const md = sec(brief(["2025260048"]).md);
-  check(3, "1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80% AMI from the HPD AMR table", /485-x only \(standard tier\): 25 units.*20\.0% affordable at 485-x \(avg 80%\).*Option B/.test(md));
-  check(3, "1074 University: verdict picks the best priced stack", /BEST: 485-x only \(standard tier\)/.test(md)); }
+  check(3, "1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80% AMI from the HPD AMR table (verified lot 2,361 SF, Dec 17: 11 standard-tier units)", /485-x only \(standard tier\): 11 units on 8,122 SF.*20\.0% affordable at 485-x \(avg 80%\).*Option B/.test(md));
+  check(3, "1074 University: the verdict names the best priced stack (verified lot: UAP + 485-x on the affordable tier; none clears the $200 floor at 17 units)", /NO STACK CLEARS: best is UAP \+ 485-x \(affordable tier\)/.test(md)); }
 console.log(fails ? `JOB 9: ${fails} FAILED` : "JOB 9 PART B ACCEPTANCE PASS");
 process.exit(fails ? 1 : 0);

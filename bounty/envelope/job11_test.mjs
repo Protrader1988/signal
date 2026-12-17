@@ -10,7 +10,7 @@ for (const [f, list] of Object.entries(required)) { const miss = list.filter((x)
 const bad = inv.filter((p) => !["PRICED", "STRUCTURE-ONLY", "FLAGGED", "MISSING"].includes(p.status) || !p.source || !p.read || !p.reason);
 check(0, "every program has a status, a source, a read date and a reason", !bad.length, bad.map((p) => p.id).join(", "));
 check(0, "coverage table published", fs.existsSync(new URL("../data/program_coverage.md", import.meta.url)));
-for (const [n, k, best] of [[1, "2030150019", "UAP + 485-x"], [2, "2026000096+2026000099+2026000100", "MIH Option 1 + 485-x"], [3, "2025260048", "485-x only"], [4, "2040620023", "MIH Option 2 + 485-x"]]) {
+for (const [n, k, best] of [[1, "2030150019", "UAP + 485-x"], [2, "2026000096+2026000099+2026000100", "MIH Option 1 + 485-x"], [3, "2025260048", "UAP + 485-x"], [4, "2040620023", "MIH Option 2 + 485-x"]]) {
   const b = brief(k.split("+")), md = b.md;
   check(n, `${b.row.address.slice(0, 26)}: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)`, /FHA 221\(d\)\(4\): MISSING: insured note rate.*Deciding numbers: less equity in.*at a note rate at or below/.test(md), `FHA beats bank on equity in at <= ${b.row.fha_beats_bank_cashin_at_rate || "none"}%, on trapped cash at <= ${b.row.fha_beats_bank_trapped_at_rate || "never"}`);
   check(n, `${b.row.address.slice(0, 26)}: best priced stack unchanged by Job 11 (no new program prices): ${best}`, (b.row.subsidy_best || "").startsWith(best), b.row.subsidy_best);
@@ -45,7 +45,7 @@ check("5i", "SARA / SHLP from their term sheets; NYCAF open to for-profits; NCP 
   const DS = B.flatMap((b) => b.split("\n").filter((l) => /06\/21\/2016|3\.10\.2020/.test(l)));
   check("R1", "readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label", DS.length > 0 && DS.every((l) => /confirm availability before relying/.test(l)), `${DS.length} lines`);
   const uni = fs.readFileSync(new URL("2025260048.md", dir), "utf8").split("\n").find((l) => /NCP \(terms per/.test(l)) || "";
-  check("R1b", "readiness 1: University NCP line states the 30-vs-45 cap conflict at 36 affordable-tier units (25 standard-tier), unresolved", /25 units on the standard tier, 36 on the qualifying affordable tier/.test(uni) && /affordable tier: CAP CONFLICT UNRESOLVED: 36 units is over the 30-unit cap on HPD's current NCP page and under the 45-unit cap in the 2016 sheet/.test(uni), uni.slice(0, 120));
+  check("R1b", "readiness 1: University NCP line states its tier counts against both caps (verified lot 2,361 SF, Dec 17: 11 standard, 17 affordable, under both the 30 and 45 caps, so no conflict to resolve)", /11 units on the standard tier, 17 on the qualifying affordable tier/.test(uni) && /affordable tier: 17 units is under both caps \(30 on HPD's page, 45 in the 2016 sheet\)/.test(uni) && !/CAP CONFLICT/.test(uni), uni.slice(0, 120));
   const boone = fs.readFileSync(new URL("2030150019.md", dir), "utf8");
   check("R4", "readiness 4: 1720 Boone prices on $5,900,000, broker-confirmed (Charles Wong, by phone to Nikko, 2026-12-07)", /broker-confirmed/.test(boone) && /\$5,900,000/.test(boone) && /Charles Wong/.test(boone));
   const port = fs.readFileSync(new URL("../data/portfolio.md", import.meta.url), "utf8");

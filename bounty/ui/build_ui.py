@@ -34,6 +34,7 @@ for t, name in TOWNS.items():
                      "ceil": num(r["ceiling"]), "offer_px": num(r["offer"]), "crate": r["ceiling_rate"], "pos": r["ask_position"], "pkind": "live" if r["ask"] else "off-market", "rctx": r["recorded_sale_context"], "pref": "", "screen": r["screen"], "status": r["status"], "owner": r["owner"], "cls": r["class"],
                      "env": e.get("envelope_basis") or e.get("basis") or "", "flags": e.get("flags", ""), "brief": GH + f"data/town_briefs/{t}/{r['printkey'].replace('/', '_')}.md"})
 idx = json.load(open(os.path.join(R, "data/briefs/index.json")))
+LOTFIX = {str(c["lot"]["bbl"]): float(c["lot"]["lot_sf"]) for c in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules", "standing_corrections.json"))).get("corrections", []) if c.get("lot")}
 PL = {str(x["BBL"]).split(".")[0]: x for x in csv.DictReader(gzip.open(os.path.join(R, "snapshot", "bx", "pluto.csv.gz"), "rt"))}
 LIVE_READS = json.load(open(os.path.join(R, "rules", "live_map_reads.json")))["reads"]
 def GATE_NA(b):
@@ -44,11 +45,13 @@ for b in idx.values():
     if not b.get("recommendation"): continue
     pl = [PL.get(x) for x in b["key"].split("+")]
     dist = "; ".join(sorted({"/".join(z for z in (x.get("ZoneDist1"), x.get("ZoneDist2")) if z) for x in pl if x})) or "MISSING (BBL not in MapPLUTO)"
-    lot = sum(int(float(x.get("LotArea") or 0)) for x in pl if x) or None
+    # Dec 17: "ceil" is the $125 figure only with approvals in hand (max_land_125 is blank otherwise), else the $120 works-at figure;
+    # a lot with a verified area in standing_corrections.json shows that area, not MapPLUTO's
+    lot = sum(int(LOTFIX.get(k, float(x.get("LotArea") or 0))) for k, x in zip(b["key"].split("+"), pl) if x) or None
     cls = "; ".join(sorted({x.get("BldgClass") for x in pl if x and x.get("BldgClass")}))
     lots.append({"id": f"bronx:{b['key']}", "town": "Bronx", "tk": "bronx", "key": b["key"], "addr": (b.get("address") or "").strip(), "dist": dist, "basis": f"MapPLUTO ({b.get('snapshot', '')}); envelope tier {b.get('tier_basis', '')}",
                  "units": int(num(b.get("units_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
-                 "ceil": num(b.get("max_land_125")) or num(b.get("ceiling_120")) or 0,   # Dec 17: $125 only with approvals in hand; otherwise the $120 works-at figure "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": cls or "MISSING: no building class in MapPLUTO for this BBL (route: DOF property record)", "offer": b.get("offer_reference", ""),
+                 "ceil": num(b.get("max_land_125")) or num(b.get("ceiling_120")) or 0, "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": cls or "MISSING: no building class in MapPLUTO for this BBL (route: DOF property record)", "offer": b.get("offer_reference", ""),
                  "rec": b["recommendation"], "gate": b.get("live_map_read") or GATE_NA(b), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
                  "brief": GH + f"data/briefs/{b['key'].replace('+', '_')}.md"})
 for l in lots:
