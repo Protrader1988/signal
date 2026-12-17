@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-17T14:04:48Z
+# BOUNTY integrity — 2026-12-17T14:34:23Z
 
-**CONFLICTS**: 91 named conflicts
+**CONFLICTS**: 89 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -11,13 +11,11 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 ## church (3)
 - **listings.csv** line 77 · 690 & 698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
 - **underwriting.csv** line 57 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
-- **zoning.csv** line 46 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
+- **zoning.csv** line 44 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
 
-## duplicate (4)
+## duplicate (2)
 - **offmarket.csv** line 235 · 1240 Edward L Grant Highway · BBL 2028710002: BBL 2028710002 appears on lines 203 and 235 → merge the rows or mark one superseded
 - **offmarket.csv** line 254 · 2968 3 Avenue · BBL 2023620150: BBL 2023620150 appears on lines 25 and 254 → merge the rows or mark one superseded
-- **zoning.csv** line 44 · 1074 University Ave · BBL 2025260048: BBL 2025260048 appears on lines 42 and 44 → merge the rows or mark one superseded
-- **zoning.csv** line 70 · 1331-1343 Intervale Ave · BBL 2029650225: BBL 2029650225 appears on lines 39 and 70 → merge the rows or mark one superseded
 
 ## sale-price (8)
 - **comps.csv** line 4 · 2302 Andrews Avenue North · BBL 2032180022: no ACRIS deed within 120 days of 2026-11-10 (last deed 2022-11-10) → verify the sale or drop the comp
