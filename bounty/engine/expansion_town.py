@@ -198,6 +198,11 @@ def run(slug):
     R = json.load(open(os.path.join(ROOT, "rules", "expansion", "towns", f"{slug}_rules.json")))
     meta = json.load(open(os.path.join(ROOT, "snapshot", slug, "parcels_meta.json")))
     par = list(csv.DictReader(open(os.path.join(ROOT, "snapshot", slug, "parcels.csv"))))
+    if R.get("traced_file"):   # Dec 17: district traced from the adopted map onto these parcels (bounty/snapshot/<slug>/<file>); its columns join by printkey
+        TR = {r["printkey"]: r for r in csv.DictReader(open(os.path.join(ROOT, "snapshot", slug, R["traced_file"])))}
+        for p in par:
+            t = TR.get(p.get("printkey"))
+            if t: p.update({k: v for k, v in t.items() if k != "printkey"})
     guard.check_derived(f"town_{slug}", "parcels", len(par), "parcels")   # Dec 15 input-size guard, before any work
     B = R["backbone"]; rel = REL.get(slug, {})
     status = f"LIVE (released {rel['date']})" if rel.get("released") else "HELD for Muse verification and Nikko's release"
@@ -299,6 +304,8 @@ def run(slug):
             if a2 > 0 and not (1 / 3 <= lot_of(p, B) / a2 <= 3): setaside["lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)"] += 1; continue
         if shared.get((str(p.get("lot_sf")), str(p.get("lon")), str(p.get("lat"))), 0) > 1: setaside["units on a shared common lot (one polygon, several parcel keys: condo / association)"] += 1; continue
         if re.search(B["public"], cls) or PUBLIC_OWNER.search(owner): setaside["public / institutional / exempt"] += 1; continue
+        sa = next((a for a in R.get("address_setaside", []) if re.search(a["re"], (p.get("address") or "").upper())), None)
+        if sa: setaside[sa["why"]] += 1; continue   # e.g. riparian grants (land under water): named, never priced
         d, units, bsf = e["district"], e["units"], float(e["bsf"])
         k = norm_addr(e["address"] or "")
         ask = ASKS.get(pk)                                                   # active listing asks only (an ask that is no longer active is not in ASKS)

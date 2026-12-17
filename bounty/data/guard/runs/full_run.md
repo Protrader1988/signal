@@ -1,19 +1,11 @@
-# Guarded run: full_run (2026-12-17T18:32:43Z)
+# Guarded run: full_run (2026-12-17T18:44:55Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-17T18:08:19Z at code 164dcc827. Inputs watched: 676 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-17T18:44:42Z at code 30d7f8f08. Inputs watched: 676 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/clifton-zoning-map.pdf (1,057,424 bytes)
-- ADDED bounty/inbox/edgewater-zoning-map-4-sheets.pdf (4,774,814 bytes)
-- ADDED bounty/inbox/fort-lee-410-9-verbatim-ecode360.txt (8,182 bytes)
-- ADDED bounty/inbox/fort-lee-zoning-map-ecode360-attachment5.pdf (355,694 bytes)
-- ADDED bounty/inbox/weehawken-chapter23-opra-full.pdf (1,378,185 bytes)
-- ADDED bounty/inbox/weehawken-minutes-2025-01-22.pdf (407,565 bytes)
-- ADDED bounty/inbox/weehawken-ordinance-2-2025.txt (3,279 bytes)
-- ADDED bounty/inbox/weehawken-ra1-exhibit-a.pdf (287,214 bytes)
-- ADDED bounty/inbox/weehawken-zoning-maps-attachment2-with-ra1-exhibit-a.pdf (286,583 bytes)
+- RESIZED bounty/rules/expansion/towns/edgewater_rules.json: 7,773 bytes, 20 keys -> 7,970 bytes, 21 keys
 
 ## Input-size guard (full_run)
 

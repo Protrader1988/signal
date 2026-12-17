@@ -2,17 +2,17 @@
  "town": "Edgewater",
  "state": "NJ",
  "name": "Borough of Edgewater, NJ",
- "verified": "Muse verification 2026-12-12 (edgewater-verification-2026-12-12.md): READY; 7 firm confirmed (R-3, R-4, R-5, CBD, MXD-1, MXD-2, MXD-3); narrow-firm MCRD and B-2 Shadyside; SRH capped; 8 excluded.",
- "district_field": "borough_zoning",
- "district_basis": "Borough of Edgewater Edgewater_Geodatabase layer 11 'Zoning_2022' (EdgewaterGIS), spatial join at each parcel's representative point: BOROUGH GIS DEPICTION (2022)",
+ "verified": "Muse verification 2026-12-12 (edgewater-verification-2026-12-12.md): READY; 7 firm confirmed (R-3, R-4, R-5, CBD, MXD-1, MXD-2, MXD-3); narrow-firm MCRD and B-2 Shadyside; SRH capped; 8 excluded. Dec 17: geography traced from the adopted map supplied by Muse.",
+ "district_field": "district_traced",
+ "district_basis": "TRACED FROM THE ADOPTED MAP: Borough of Edgewater Zoning Map, CME Associates (Michael J. McClelland, P.E., Borough Engineer), dated January 12, 2018, 4 sheets, adopted March 18, 2019 by Ord. No. 2019-001 (§240-93); file edgewater-zoning-map-4-sheets.pdf supplied Dec 17, 2026. Method: each vector sheet georeferenced to the NJOGIS parcels (similarity fit on the map's block labels, refined by matching the map's lot lines to the parcel lines), then each parcel sampled against the map's district colors (legend on sheet 1). A district is assigned only where at least 80% of the parcel's sampled area reads one district; lot-line agreement after the fit: sheet 1: median 11.7 ft, 80th percentile 49.2 ft; sheet 2: median 14.2 ft, 80th percentile 48.2 ft; sheet 3: median 17.5 ft, 80th percentile 160.8 ft; sheet 4: median 12.4 ft, 80th percentile 33.2 ft. Parcels under 80% are left without a district (fail closed).",
  "unit_divisor": 795,
  "districts": {
   "R-3": {
-   "cite": "Schedule X-1 (\u00a7240-126); Schedule X-2 (\u00a7240 Attachment 2)",
+   "cite": "Schedule X-1 (§240-126); Schedule X-2 (§240 Attachment 2)",
    "forms": [
     {
      "name": "Garden apartments / townhouses",
-     "cite": "Schedule X-2 (\u00a7240 Attachment 2)",
+     "cite": "Schedule X-2 (§240 Attachment 2)",
      "cov": 0.4,
      "stories": 3,
      "minlot": 40000,
@@ -22,11 +22,11 @@
    "note": "12 du/ac; 3 stories / 35 ft; garden-apartment / townhouse form only (Trachtenberg)"
   },
   "R-4": {
-   "cite": "Schedule X-1 (\u00a7240-126); Schedule X-2 (\u00a7240 Attachment 2)",
+   "cite": "Schedule X-1 (§240-126); Schedule X-2 (§240 Attachment 2)",
    "forms": [
     {
      "name": "Garden apartments / townhouses",
-     "cite": "Schedule X-2 (\u00a7240 Attachment 2)",
+     "cite": "Schedule X-2 (§240 Attachment 2)",
      "cov": 0.4,
      "stories": 3,
      "minlot": 40000,
@@ -34,7 +34,7 @@
     },
     {
      "name": "Mid-rise dwellings",
-     "cite": "Schedule X-2 (\u00a7240 Attachment 2)",
+     "cite": "Schedule X-2 (§240 Attachment 2)",
      "cov": 0.35,
      "stories": 6,
      "minlot": 80000,
@@ -44,11 +44,11 @@
    "note": "12 du/ac (garden) or 30 du/ac (mid-rise)"
   },
   "R-5": {
-   "cite": "Schedule X-1 (\u00a7240-126); Schedule X-2 (\u00a7240 Attachment 2)",
+   "cite": "Schedule X-1 (§240-126); Schedule X-2 (§240 Attachment 2)",
    "forms": [
     {
      "name": "Mid-rise",
-     "cite": "Schedule X-2 (\u00a7240 Attachment 2)",
+     "cite": "Schedule X-2 (§240 Attachment 2)",
      "cov": 0.35,
      "stories": 6,
      "minlot": 80000,
@@ -57,7 +57,7 @@
     },
     {
      "name": "High-rise",
-     "cite": "Schedule X-2 (\u00a7240 Attachment 2)",
+     "cite": "Schedule X-2 (§240 Attachment 2)",
      "cov": 0.55,
      "stories": 20,
      "minlot": 80000,
@@ -68,11 +68,11 @@
    "note": "tiers are not blended; FAR +0.25 only with 15% affordable (Note 4), not priced; senior tier not priced"
   },
   "CBD": {
-   "cite": "Schedule X-1 (\u00a7240-126); Schedule X-2 (\u00a7240 Attachment 2)",
+   "cite": "Schedule X-1 (§240-126); Schedule X-2 (§240 Attachment 2)",
    "forms": [
     {
      "name": "Multifamily above a commercial first story",
-     "cite": "Schedule X-2 (\u00a7240 Attachment 2)",
+     "cite": "Schedule X-2 (§240 Attachment 2)",
      "cov": 0.25,
      "stories": 2,
      "minlot": 40000,
@@ -83,11 +83,11 @@
    "note": "12 du/ac; 2 stories / 30 ft"
   },
   "MXD-1": {
-   "cite": "Schedule X-1; Schedule X-2 (\u00a7240 Attachment 2)",
+   "cite": "Schedule X-1; Schedule X-2 (§240 Attachment 2)",
    "forms": [
     {
      "name": "Multifamily above the first floor",
-     "cite": "Schedule X-2 (\u00a7240 Attachment 2)",
+     "cite": "Schedule X-2 (§240 Attachment 2)",
      "cov": 0.75,
      "stories": 5,
      "minlot": 20000,
@@ -99,11 +99,11 @@
    "note": "50 du/ac; FAR 3.0 (+0.25 with 15% affordable, not priced); 5 stories / 60 ft"
   },
   "MXD-2": {
-   "cite": "Schedule X-1; Schedule X-2 (\u00a7240 Attachment 2)",
+   "cite": "Schedule X-1; Schedule X-2 (§240 Attachment 2)",
    "forms": [
     {
      "name": "Multifamily above the first floor",
-     "cite": "Schedule X-2 (\u00a7240 Attachment 2)",
+     "cite": "Schedule X-2 (§240 Attachment 2)",
      "cov": 0.7,
      "stories": 14,
      "minlot": 40000,
@@ -115,11 +115,11 @@
    "note": "100 du/ac; FAR 3.25 (+0.25 with 15% affordable, not priced); 14 stories / 150 ft"
   },
   "MXD-3": {
-   "cite": "Schedule X-1; Schedule X-2 (\u00a7240 Attachment 2)",
+   "cite": "Schedule X-1; Schedule X-2 (§240 Attachment 2)",
    "forms": [
     {
      "name": "Multifamily above the first floor",
-     "cite": "Schedule X-2 (\u00a7240 Attachment 2)",
+     "cite": "Schedule X-2 (§240 Attachment 2)",
      "cov": 0.75,
      "stories": 9,
      "minlot": 20000,
@@ -131,14 +131,14 @@
    "note": "50 du/ac; FAR 3.0; 9 stories / 110 ft"
   },
   "B-2": {
-   "cite": "\u00a7240-130B(1), D(7), D(8)",
+   "cite": "§240-130B(1), D(7), D(8)",
    "density_only": true,
    "sfdu": 1245,
    "minlot": 2500,
    "note": "B-2 Shadyside: multifamily above the first story; 35 du/ac; 4 stories / 45 ft; no FAR or coverage stated, so no floor-area check"
   },
   "MCRD": {
-   "cite": "\u00a7240-123B, C(1), D(1)(f), E",
+   "cite": "§240-123B, C(1), D(1)(f), E",
    "density_only": true,
    "sfdu": 1742,
    "minlot": 653400,
@@ -156,10 +156,12 @@
   "P": "no 6+ multifamily as-of-right (verified exclusion)"
  },
  "held_districts": {
-  "SRH": "CAPPED / narrow: density and FAR unstated in Schedule X-2; not priced"
+  "SRH": "CAPPED / narrow: density and FAR unstated in Schedule X-2; not priced",
+  "SWR": "Southern Waterfront Redevelopment Zone (on the adopted map, §240-92): no regulating text in the verified pack (UNREAD); a redevelopment zone is plan-governed, never priced as a firm general district"
  },
  "flags_all": [
-  "District from the borough's 2022 zoning GIS layer: verify against the adopted map before any decision"
+  "District traced from the adopted CME map (Jan 12, 2018; Ord. 2019-001), labeled as traced; disputed lines are for the Board of Adjustment (§240-93)",
+  "Ord. No. 2022-017 (Block 91 Lot 2 rezoning) was proposed and tabled, never adopted (court record: East-West Funding, LLC v. 339 River Road Holdings, LLC, App. Div. Aug 17, 2026); Block 91 Lot 2 keeps its adopted-map district"
  ],
  "parking": "RSIS for residential (spaces only)",
  "parking_source": "N.J.A.C. 5:21 (RSIS)",
@@ -183,5 +185,19 @@
   "kind": "nj_modiv_ref",
   "since": "2023-01-01",
   "basis": "MOD-IV latest deed (reference only; no arm's-length flag on the composite)"
- }
+ },
+ "traced_file": "traced_zoning.csv",
+ "overlay_field": "overlay_traced",
+ "overlay_flags": {
+  "AHO": "AHO Affordable Housing Overlay Zone (map hatch): overlay standards not in the verified pack (UNREAD); base district priced, overlay not priced",
+  "AH-MANDATORY": "Map pattern 'includes mandatory provision for affordable housing': a set-aside applies under the borough's affordable housing provisions; not priced either way (verification §D flag)",
+  "AHO+AH-MANDATORY": "AHO overlay (UNREAD) and the map's mandatory affordable housing pattern: neither priced (verification §D flag)"
+ },
+ "built": "Dec 17, 2026",
+ "address_setaside": [
+  {
+   "re": "RIPARIAN",
+   "why": "riparian grant parcel (tidelands, land under the Hudson): not a buildable site without an NJDEP tidelands instrument; not priced"
+  }
+ ]
 }

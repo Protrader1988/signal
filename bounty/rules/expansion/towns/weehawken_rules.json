@@ -2,9 +2,9 @@
  "town": "Weehawken",
  "state": "NJ",
  "name": "Township of Weehawken, NJ",
- "verified": "Muse verification 2026-12-12 (weehawken-verification-2026-12-12.md, verdict READY; build basis §8), fetch pack of 2026-12-11 and the Dec 11 Schedule A closure file. Figures used only as §8 states them.",
+ "verified": "Muse verification 2026-12-12 (weehawken-verification-2026-12-12.md, verdict READY; build basis §8), fetch pack of 2026-12-11 and the Dec 11 Schedule A closure file. Figures used only as §8 states them. Dec 17 supply: RA-1 Exhibit A and Ch. 23 Attachment 2 (Supp 26, Dec 2018); Ord. No. 2-2025 read in full (Jan 22, 2025 council minutes): it adds a 4,000 SF living-space cap to one-family dwellings in R-1 (§23-5.2a.1) only, so it does not touch any 6+ route. 'Attachment 1' files circulating for Weehawken are another town's map and are not used.",
  "district_field": "county_zoning_depiction",
- "district_basis": "DEPICTION, not the adopted map: Hudson County Division of Planning parcels, April 2026 (Hudson_County_Parcels_April_2026, field Zone_), a county depiction of municipal zoning, joined at each NJOGIS parcel's representative point. It predates RA-1 (Ord. 2-2003/3-2003, delineated on Exhibit A to Ch. 23, §23-4.2b) and the Willow Avenue R-4 to R-3 carve-out, so every county R-4 parcel is HELD until Exhibit A is in hand; R/B-1 and R/B-2 parcels are priced on the depiction, labeled as such.",
+ "district_basis": "DEPICTION, not the adopted map: Hudson County Division of Planning parcels, April 2026 (Hudson_County_Parcels_April_2026, field Zone_, last edited 2026-05-12), joined at each NJOGIS parcel's representative point; checked against the adopted Zoning Map (Ch. 23 Attachment 2:1, Jan 1979 rev. through July 1984; Supp 26, Dec 2018) and corrected by the law's own geography: RA-1 Exhibit A (Attachment 2:2) traced onto the parcels, and §23-4.2a (R-4 west of the Willow Avenue centerline, south of Union City, at the Hoboken line, reassigned to R-3), which the county depiction already reflects as R-3.",
  "district_alias": {
   "RB-1": "R/B-1",
   "RB-2": "R/B-2",
@@ -27,6 +27,14 @@
    "sfdu": 484,
    "minlot": 0,
    "note": "Schedule A density tiers 120 / 100 / 90 DU/ac by unit type; priced at the lowest tier, 90 DU/ac (484 SF of land per unit), because the unit mix is not set; heights 50 ft / 5 st base to 140 ft / 14 st (Schedule A). §23-5.7a.2 conditions: landscaped open area 100 SF/unit incl. 25 SF/unit play area; parking 2/unit on site or within 100 ft, at least 50% in a garage. Senior overlay (135 DU/ac, 18 st / 190 ft) not priced"
+  },
+  "R-4": {
+   "cite": "§23-5.5 (multi-family dwellings a permitted principal use, §23-5.5a.2); Schedule A; §23-11 Table 1",
+   "cov": 0.4,
+   "stories": 4,
+   "minlot": 4356,
+   "max_du_acre": 40,
+   "note": "40 DU/ac; 40 ft / 4 stories; 40% coverage (55% including garage, not priced); min lot 4,356 SF (Schedule A, verified Dec 12). §23-5.5a.2 conditions: no parking between building front and street above 6 units; landscaped open area 200 SF/unit; parking and driveways at most 45% of the lot"
   }
  },
  "excluded": {
@@ -43,13 +51,11 @@
   "I/O": "listed in §23-4.1 with no use section in Ch. 23 (verified, O-2 closed): excluded"
  },
  "held_districts": {
-  "R-4": "FIRM district (§23-5.5, 40 DU/ac, 4 st, 40%/55% incl. garage, min lot 4,356 SF) but HELD on geography: the county depiction predates RA-1 (Ord. 2-2003/3-2003), carved out of R-4 and delineated only on Exhibit A to Ch. 23 (§23-4.2b), and the Willow Avenue R-4 to R-3 carve-out. Blocker: RA-1 Exhibit A ('Proposed RA-1 Zone', eCode360 Ch. 23 attachment). Steep Slope overlay (§23-11) applies to R-4 only",
-  "R-5": "county depiction label with no R-5 district in §23-4.1 or §23-5 (a legacy Schedule A row only); held, nothing priced"
+  "R-5": "county depiction label with no R-5 district in §23-4.1 or §23-5. The adopted map (Attachment 2:1, rev. through July 1984) and Exhibit A show B-1 at 4100 Park Ave (Block 46); Blocks 11-13 (Park Ave / Willow Ave at the Hoboken line) fall in the area §23-4.2a reassigns from R-4 to R-3. Neither is a 6+ route, but the depiction label is not traced parcel by parcel, so these 19 parcels stay held, nothing priced"
  },
  "flags_all": [
   "§23-10B: a project creating new residential units carries a 20% set-aside or payment in lieu of $120,000 per low-income unit and $80,000 per moderate-income unit, 20-year controls as adopted (Conflicts C-2/C-3/C-4 printed, not resolved)",
-  "District from the Hudson County April 2026 depiction (not the adopted map); RA-1 Exhibit A governs where it differs",
-  "Ord. No. 2-2025 (Zoning Amendment, adopted Feb 26, 2025, Ch. 23) is listed by the codifier and was not read in the Dec 12 verification: open item"
+  "District from the Hudson County April 2026 depiction, checked against the adopted map and Exhibit A (labeled)"
  ],
  "parking": "§23-9.2: 1.5 / 2 spaces per unit by type, 2 per high-rise unit; R/B-2 2 per unit with at least 50% garaged (§23-5.7a.2); no parking fee-in-lieu",
  "parking_source": "Weehawken Ch. 23 §23-9.2 and §23-5.7a.2",
@@ -74,5 +80,16 @@
   "since": "2023-01-01",
   "basis": "MOD-IV latest deed (reference only; no arm's-length flag on the composite)"
  },
- "built": "Dec 17, 2026"
+ "built": "Dec 17, 2026",
+ "parcel_districts": {
+  "0911_56_9": "RA-1",
+  "0911_53_12": "RA-1",
+  "0911_56_10": "RA-1",
+  "0911_53_10": "RA-1",
+  "0911_53_11": "RA-1"
+ },
+ "parcel_districts_basis": "RA-1 Exhibit A ('Proposed RA-1 Zone', Ch. 23 Attachment 2:2, Supp 26, Dec 2018; §23-4.2b, Ord. 2-2003/3-2003) traced onto the NJOGIS parcels: two RA-1 areas. (1) Belle Ave to Dyer Pl between the Bonn Pl / King Ave mid-block line and Boulevard East: the county depiction already shows these parcels as R-2 (both excluded; difference named, no pricing effect). (2) The Boulevard East frontage from Clifton Terrace to the street east of Columbia Terrace (Blocks 53 and 56): the county depiction shows R-4; Exhibit A governs, so these parcels are RA-1 (one-, two- and three-family only).",
+ "district_flags": {
+  "R-4": "STEEP SLOPE (§23-11): the Steep Slope District covers designated portions of R-4; its boundary is on the §23-11 map, which is not traced. A lot inside it needs the §23-11.4 special approval and loses density by the slope factor (Table 2: 100% / 70% / 40% / 10% by average slope). UNREAD per parcel; the unit count assumes the full 40 DU/ac"
+ }
 }

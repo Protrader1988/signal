@@ -1,0 +1,69 @@
+{
+ "town": "Borough of Edgewater, NJ",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 4595,
+ "parcels_without_district": 304,
+ "parcels_by_district": {
+  "R-2": 895,
+  "MXD-1": 21,
+  "R-3": 1587,
+  "B-2": 22,
+  "P": 43,
+  "B-3": 22,
+  "B-1": 61,
+  "R-40": 66,
+  "CBD": 5,
+  "R-1": 127,
+  "OR-1": 2,
+  "B-4": 3,
+  "SRH": 2,
+  "R-4": 34,
+  "R-5": 797,
+  "MCRD": 353,
+  "MXD-2": 3,
+  "MXD-3": 9,
+  "SWR": 239
+ },
+ "excluded_district_parcels": 1219,
+ "multifamily_district_parcels": 2831,
+ "held_district_parcels": {
+  "SRH": {
+   "parcels": 2,
+   "why": "CAPPED / narrow: density and FAR unstated in Schedule X-2; not priced"
+  },
+  "SWR": {
+   "parcels": 239,
+   "why": "Southern Waterfront Redevelopment Zone (on the adopted map, \u00a7240-92): no regulating text in the verified pack (UNREAD); a redevelopment zone is plan-governed, never priced as a firm general district"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 24,
+ "set_aside": {
+  "public / institutional / exempt": 4,
+  "existing apartment buildings (class-411 equivalent)": 12,
+  "condominium units / common elements": 792,
+  "riparian grant parcel (tidelands, land under the Hudson): not a buildable site without an NJDEP tidelands instrument; not priced": 4,
+  "below the minimum lot area for every 6+ form": 1979,
+  "under 6 units as-of-right": 16
+ },
+ "screen": {
+  "CEILING-ONLY": 24
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 1767,
+ "sources": {
+  "parcels": {
+   "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+   "where": "PAMS_PIN LIKE '0213%'",
+   "parcels": 4595,
+   "last_edit": "2026-11-05",
+   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+  },
+  "district_layer": null,
+  "district_layer_last_edit": null,
+  "sales": null
+ }
+}

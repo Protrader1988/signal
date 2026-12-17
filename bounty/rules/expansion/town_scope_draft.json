@@ -710,14 +710,13 @@
     {
      "town": "Edgewater",
      "order": 4,
-     "zoning": "Rules built (edgewater_rules.json) from Muse's verified pack; NOT BUILT: no zoning geography to standard. The Borough publishes no zoning GIS; Bergen County publishes none; the 'Zoning_2022' layer found earlier is another Edgewater (0 of 4,595 parcels overlap). Adopted map: CME Associates, Jan 12, 2018, as amended (§240-93), on file at the Borough and posted only as map images. Route: a digital depiction (Borough engineer's GIS export or a vector map file) fetched by Muse; a raster map is not assembled",
-     "history": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side",
+     "zoning": "Zoning verified by Muse. BUILT Dec 17: districts TRACED from the adopted CME map (Jan 12, 2018; 4 sheets; adopted Mar 18, 2019 by Ord. 2019-001) onto 4,595 NJOGIS parcels (vector sheets georeferenced to the parcels by block labels and lot lines; a district assigned only at 80%+ of a parcel's sampled area; 304 parcels below that, fail closed). SWR (239 parcels, redevelopment zone, no text in the pack) and SRH held; AHO overlay and the map's mandatory-affordable pattern flagged, not priced; riparian grant parcels set aside. Ord. 2022-017 proposed and tabled, never adopted (court record). 24 briefs, HELD.",
+     "history": "VERIFIED by Muse; built by Claude Dec 17 on the traced adopted map",
      "slug": "edgewater",
-     "state": "GEOGRAPHY-MISSING",
+     "state": "BUILT-HELD",
      "pack": "bounty/rules/expansion/towns/edgewater_rules.json",
-     "briefs": 0,
-     "released": null,
-     "geography_sourcing_dec17": "Sought Dec 17. NJOGIS parcels on file (geometry saved for tracing). Adopted map: CME Associates, Jan 12, 2018, as amended (§240-93, Ord. 2019-001); the Borough posts it as four map sheets on its 'Zoning Maps' page (edgewaternj.org/304/View); a later depiction appears as Figure C-8 of the Municipal Stormwater Management Plan (Neglia, Oct 27, 2020). Neither file is reachable from Claude's workspace. The one law-named district parcel (MCRD, Block 91 Lot 1) is below the 15-acre MCRD minimum and exempt-class, so no brief. Named files: the four zoning map sheets; Ord. 2022-017 (Block 91 Lot 2 rezoning) text."
+     "briefs": 24,
+     "released": null
     },
     {
      "town": "Hoboken",
@@ -734,7 +733,7 @@
      "town": "Weehawken",
      "order": 6,
      "pack": "bounty/rules/expansion/towns/weehawken_rules.json",
-     "zoning": "Zoning verified by Muse (READY, Dec 12). BUILT Dec 17 on the Mount Vernon method: district from the Hudson County Division of Planning parcels, April 2026 (field Zone_, last edited 2026-05-12), labeled DEPICTION, joined to 3,555 NJOGIS parcels (composite last edited 2026-11-05). R/B-1 (32 parcels) and R/B-2 (68) priced on the depiction; R-4 (97) HELD: the depiction predates RA-1, which is delineated only on Exhibit A to Ch. 23 (named file: RA-1 Exhibit A, eCode360 Ch. 23 attachment); R-5 (19) held as a legacy label; 1,603 parcels carry no county zoning value (fail closed). 16 briefs at 6+ units, HELD for Muse and Nikko. Open: Ord. No. 2-2025 (Ch. 23 zoning amendment, Feb 26, 2025) not read.",
+     "zoning": "Zoning verified by Muse (READY, Dec 12). BUILT Dec 17: district from the Hudson County April 2026 Zone_ depiction (labeled), checked against the adopted map (Ch. 23 Attachment 2:1) and corrected by the law's own geography: RA-1 Exhibit A (Attachment 2:2, Supp 26, Dec 2018) traced onto the parcels (Blocks 53 and 56 Boulevard East frontage, county R-4, now RA-1; the Belle Ave to Dyer Pl area already R-2 on the depiction) and §23-4.2a (already R-3 on the depiction). R-4 released and priced (92 parcels; none reaches 6 units on its lot); R/B-1 and R/B-2 priced; R-5 (19, legacy label) held; 1,603 parcels carry no county value (fail closed). Ord. 2-2025 read: R-1 one-family 4,000 SF cap only. 16 briefs, HELD.",
      "history": "VERIFIED by Muse (Dec 12, READY); built by Claude Dec 17 on the county depiction with R-4 held for RA-1 Exhibit A",
      "slug": "weehawken",
      "state": "BUILT-HELD",
