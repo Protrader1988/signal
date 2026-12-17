@@ -2,19 +2,18 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-17T12:09:52Z at code 9798006af. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-17T13:58:07Z at code 8572a8cbc. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/evaluated.csv: 38,446 bytes, 112 rows -> 42,635 bytes, 120 rows
+- RESIZED bounty/inbox/listings.csv: 41,510 bytes, 82 rows -> 42,027 bytes, 82 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 112 -> 120 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 178 inputs within the rule
 
-Started 2026-12-17T13:53:27Z · finished 2026-12-17T13:54:25Z · code 8572a8cbc
+Started 2026-12-17T14:05:20Z · finished 2026-12-17T14:06:19Z · code 4fdb0c48a
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -32,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,674 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 9,151 lot sets pass on the DOF proxy: 84 carry a live brief + 8,504 an off-market brief = 8,588 (563 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 109 brief files = 109 briefs.csv rows = 104 with a verdict (14 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 108 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 13:54 UTC
+Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 14:05 2026-12-17 14:06 UTC
 
 ```
 == brief_test.mjs
@@ -807,4 +806,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 726 PASS / 0 FAIL (counted from the lines above; code 8572a8cbc, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 726 PASS / 0 FAIL (counted from the lines above; code 4fdb0c48a, clean committed tree for engine, envelope and rules at run start)
