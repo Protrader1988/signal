@@ -2,13 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-17T13:58:07Z at code 8572a8cbc. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-17T14:24:42Z at code 6e514a604. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/data/finder_candidates.csv: 3,903,668 bytes, 12,674 rows -> 3,486,034 bytes, 12,677 rows
-- RESIZED bounty/inbox/listings.csv: 41,510 bytes, 82 rows -> 42,346 bytes, 82 rows
-- RESIZED bounty/inbox/zoning.csv: 545,194 bytes, 108 rows -> 524,818 bytes, 104 rows
-- RESIZED bounty/rules/standing_corrections.json: 796 bytes, 2 keys -> 1,635 bytes, 2 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (full_run)
 
@@ -16,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 178 inputs within the rule
 
-Started 2026-12-17T14:17:55Z · finished 2026-12-17T14:19:26Z · code 6e514a604
+Started 2026-12-17T14:26:54Z · finished 2026-12-17T14:28:45Z · code f929db4b7
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -34,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,677 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 123 brief files = 123 briefs.csv rows = 118 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 122 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 123 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 14:18 2026-12-17 14:19 UTC
+Briefs generated in this run: 123 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 14:28 UTC
 
 ```
 == brief_test.mjs
@@ -96,10 +93,9 @@ PASS  1. 1720 Boone: route verdict names the best stack in one line  — SUBSIDY
 PASS  2. 860-870 E 147th: MIH mandatory (Options 1 and 3), no standard-tier-only stack
 PASS  2. 860-870 E 147th: 108 units trips the 485-x wage floor (cost MISSING, does not price); the 99-unit variant prices and names the trade-off
 PASS  2. 860-870 E 147th: verdict names the best stack and says whether it clears  — SUBSIDY ROUTE (Job 9): BEST: MIH Option 1 + 485-x (MIH tier), built to 99 units: recycles up to $208.19/SF, trapped none at $200; it carries the most hard cost 
-FAIL  3. 1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80% AMI from the HPD AMR table
-FAIL  3. 1074 University: verdict picks the best priced stack
-JOB 9: 2 FAILED
-FAIL  job9_test.mjs exited 1:  (no silent failures)
+PASS  3. 1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80% AMI from the HPD AMR table (verified lot 2,361 SF, Dec 17: 11 standard-tier units)
+PASS  3. 1074 University: the verdict names the best priced stack (verified lot: UAP + 485-x on the affordable tier; none clears the $200 floor at 17 units)
+JOB 9 PART B ACCEPTANCE PASS
 == job10_test.mjs
 PASS  1. 771 E 182: offer-letter basis retired (Nikko LA4, Dec 13); economics run at the $120 ceiling as a cap test: recycle break-even 185.86/SF (was $255.69 on the letter price); no verdict  — $185.86
 PASS  1. 771 E 182 requirement block: 44 required, fit at grade and shortfall stated  — BINDS: 44 spaces required on the standard tier (+0 on affordable-tier units at 0%) · 20 fit at grade (open lot 6,000 SF 
@@ -134,7 +130,7 @@ PASS  1. 1720 BOONE AVENUE: best priced stack unchanged by Job 11 (no new progra
 PASS  2. 860 EAST 147 STREET + 868 : inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 9.21%, on trapped cash at <= never
 PASS  2. 860 EAST 147 STREET + 868 : best priced stack unchanged by Job 11 (no new program prices): MIH Option 1 + 485-x  — MIH Option 1 + 485-x (MIH tier), built to 99 units
 PASS  3. 1074 UNIVERSITY AVENUE: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 7.96%, on trapped cash at <= 7.64
-FAIL  3. 1074 UNIVERSITY AVENUE: best priced stack unchanged by Job 11 (no new program prices): 485-x only  — UAP + 485-x (affordable tier)
+PASS  3. 1074 UNIVERSITY AVENUE: best priced stack unchanged by Job 11 (no new program prices): UAP + 485-x  — UAP + 485-x (affordable tier)
 PASS  4. 2411 POPLAR STREET: inventory block prints FHA 221(d)(4) deciding numbers (cash-in and trapped thresholds)  — FHA beats bank on equity in at <= 8.27%, on trapped cash at <= 7.62
 PASS  4. 2411 POPLAR STREET: best priced stack unchanged by Job 11 (no new program prices): MIH Option 2 + 485-x  — MIH Option 2 + 485-x (MIH tier)
 PASS  5. LIHTC equity is NYC observed or MISSING (Job 16): 9% at the low end of the documented NYC 9% closings, 4% MISSING, national averages removed
@@ -152,7 +148,7 @@ PASS  5j. gaps register worked: all 129 rows carry a status (CLOSED, RECORDED or
 PASS  5k. every priced tax-credit route prints its developer fee line: total, paid, deferred, basis effect, break-even with vs without  — 472 fee lines / 472 routes
 PASS  5l. every brief prints per-route borrower gates; HDFC appears only on HPD city capital (NCF, NCP), not on HDC, 4%/9% LIHTC, HAF or the market stacks  — 118 briefs with a subsidy block (KILLED briefs carry none)
 PASS  R1. readiness 1: every brief line that prices or references a dated term sheet carries the confirm-availability label  — 236 lines
-FAIL  R1b. readiness 1: University NCP line states the 30-vs-45 cap conflict at 36 affordable-tier units (25 standard-tier), unresolved  — -   NCP (terms per HPD's published sheet dated 06/21/2016; not on the agency's current index: confirm availability befor
+PASS  R1b. readiness 1: University NCP line states its tier counts against both caps (verified lot 2,361 SF, Dec 17: 11 standard, 17 affordable, under both the 30 and 45 caps, so no conflict to resolve)  — -   NCP (terms per HPD's published sheet dated 06/21/2016; not on the agency's current index: confirm availability befor
 PASS  R4. readiness 4: 1720 Boone prices on $5,900,000, broker-confirmed (Charles Wong, by phone to Nikko, 2026-12-07)
 PASS  P5. portfolio view lists every live brief with verdict, break-even, cash in, trapped / cash out, lane and funding gates  — 122 rows / 122 live briefs
 PASS  B10. block 10 terms line reads 'cash terms at or under $2,000,000, financed above' on every brief that prints block 10  — 118 briefs
@@ -173,8 +169,7 @@ PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED
 PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 127.23 vs bank 119.3
 PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $13511261 vs capacity $38497200
 PASS  HDC1 Series K/L/M swap (Dec 13) moved to the final OS (Dec 9, 2026) on Dec 16: 118 of 118 briefs pricing the HDC route print the vintage change
-JOB 11: 2 FAILED
-FAIL  job11_test.mjs exited 1:  (no silent failures)
+JOB 11 ACCEPTANCE PASS
 == job13_test.mjs
 PASS  C1. verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and screen PASS; PASS below floor: break-even < $200; Dec 17 doctrine labels)
 PASS  C2. offer ladder ordered open <= settle <= walk <= the $120/BSF ceiling (lower governs)
@@ -738,7 +733,13 @@ PASS  XT7 yorktown: release state matches town_release.json (HELD: not live unti
 PASS  XT8 yorktown: every parcel in a 6+ district is accounted for: 10 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 695, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 55} = 764 of 764 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 yorktown: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: T 2, CR 5, RSP-1 1013, C-2R 87
 == ui_test.py
-FAIL  ui_test.py exited 1:     raise CalledProcessError(retcode, process.args, (no silent failures)
+PASS  UI1 every finder row is reachable from search by its print key (16012 town rows + 118 Bronx briefs; print keys unique across towns)
+PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
+PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
+PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
+PASS  UI5 owner / developer index: 188,319 names, 316,999 records from 32 sources; the best-known names return records: LUMAJ 295, TINAJ 90, RROKU 11, WESTORCHARD 276
+PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 654 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
+PASS  UI7 address and name matching: 7 address cases ('8 First Ave' finds the roll's '8 FIRST AV ,S'; a wrong house number does not) and 4 name cases ('Marsha Jackson' finds 'JACKSON, MARSHA') give the expected result in the builder and identically in the page's JS
 == finder_helper_test.py
 PASS  FH1 address search: '8 First Ave', the roll form '8 FIRST AV ,S' and '8 First Ave Mount Vernon' each open the 8 First Ave lot page (3/3); '1720 boone avenue bronx' opens the Boone lot
 PASS  FH2 name search is word-order tolerant ('Marsha Jackson' finds 'JACKSON, MARSHA'), and 3914 Laconia Ave returns its tracked-not-briefed Bronx finder rows
@@ -798,9 +799,23 @@ PASS  AP2 every seeded defect is refused with the target byte-identical and the 
 PASS  AP3 the inbox-append workflow runs the route under the guard (byte-identical rollback on failure) and commits only after commit-ok
 APPEND TESTS: PASS
 == legit_audit.py
-FAIL  legit_audit.py exited 1:     raise CalledProcessError(retcode, process.args, (no silent failures)
+PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 2857, Peekskill 12, Port Chester 1)
+PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 35 names, 295 records (DOB filing (Bronx) 187; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 20 names, 90 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 11 records (Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, Yonkers) 3; DOB filing (Bronx) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 276 records (DOB filing (Bronx) 256; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
+PASS  LA3 prices: all 1 town acquisitions trace to their market source, a recorded arm's-length whole-parcel sale row or a listing ask (same price and date: 0 asks), and their $/BSF recomputes
+PASS  LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {'NO': 72, 'ask': 44, 'broker-confirmed': 2}; verdicts on the lot's own ceiling 0, on an offer letter 0; 72 lots NO ACTUAL PRICE with ceiling math only, no screen, no price
+PASS  LA5 gates: 1 READ labels each point at a logged session in live_map_reads.json; 45 NOT READ have none
+PASS  LA6 towns: every lot sits in a district its town's own code ledger reads and cites
+PASS  LB sample traced end to end: 61 lots (White Plains 12, Mount Vernon 12, New Rochelle 12, Yonkers 12, Peekskill 12, Port Chester 1); UI = brief = finder row; lot area and district re-read from the source layer; units and BSF recomputed independently on 61 (the rest have no independent recompute: Peekskill R-5, whose land-per-unit is net of unmeasured rock and slope deductions)
+PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release record, read log, commit or verification file, DOB / ZAP evidence)
+PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
+PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 118 (now read from MapPLUTO per BBL, summed or joined for assemblies)
+PASS  LM-3 lots with no address or owner: 2566 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 710 PASS / 8 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
+PASS  LN no-blanks gate: every field of all 16130 lots is populated from its source, or is a named open item with its route (2684 MISSING items, each with a route); blanks or placeholders: 0
+PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
 ```
 
 ## Aggregate
 
-TOTAL: 710 PASS / 8 FAIL (counted from the lines above; code 6e514a604, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 736 PASS / 0 FAIL (counted from the lines above; code f929db4b7, clean committed tree for engine, envelope and rules at run start)
