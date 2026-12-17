@@ -236,6 +236,11 @@
       "date": "2026-12-14",
       "value": 77539.35,
       "spy": 90617.69
+    },
+    {
+      "date": "2026-12-15",
+      "value": 76481.05,
+      "spy": 89466.5
     }
   ],
   "trades": [
@@ -290,57 +295,57 @@
   ],
   "spy_start": 769.6400146484375,
   "start_value": 100000.0,
-  "updated": "2026-12-14",
-  "value": 77539.35,
-  "return_pct": -22.46,
-  "spy_return_pct": -9.38,
-  "max_drawdown_pct": -23.1,
-  "days_tracked": 45,
+  "updated": "2026-12-15",
+  "value": 76481.05,
+  "return_pct": -23.52,
+  "spy_return_pct": -10.53,
+  "max_drawdown_pct": -23.41,
+  "days_tracked": 46,
   "holdings": [
     {
       "ticker": "AMGN",
       "shares": 19.6039,
-      "price": 474.83,
-      "value": 9308.52,
-      "weight_pct": 12.0
+      "price": 464.08,
+      "value": 9097.77,
+      "weight_pct": 11.9
     },
     {
       "ticker": "MRK",
       "shares": 66.262,
-      "price": 138.99,
-      "value": 9209.76,
-      "weight_pct": 11.9
+      "price": 135.94,
+      "value": 9007.66,
+      "weight_pct": 11.8
     },
     {
       "ticker": "VLO",
       "shares": 26.5108,
-      "price": 331.09,
-      "value": 8777.45,
+      "price": 327.2,
+      "value": 8674.32,
       "weight_pct": 11.3
     },
     {
       "ticker": "PSX",
       "shares": 37.4102,
-      "price": 234.33,
-      "value": 8766.33,
-      "weight_pct": 11.3
+      "price": 229.95,
+      "value": 8602.47,
+      "weight_pct": 11.2
     },
     {
       "ticker": "TGT",
       "shares": 53.6532,
-      "price": 162.87,
-      "value": 8738.5,
-      "weight_pct": 11.3
+      "price": 158.61,
+      "value": 8509.94,
+      "weight_pct": 11.1
     },
     {
       "ticker": "COP",
       "shares": 67.2229,
-      "price": 125.27,
-      "value": 8421.01,
-      "weight_pct": 10.9
+      "price": 123.04,
+      "value": 8271.11,
+      "weight_pct": 10.8
     }
   ],
-  "cash_pct": 31.4,
+  "cash_pct": 31.8,
   "label": "TRACKED, NOT TRADED. A calculation on real closing prices with trading costs charged; no orders are placed.",
   "rule": "70% in the top 10% of momentum stocks, 30% in Bitcoin while it is above its 150-day average (cash otherwise). Rebalanced monthly.",
   "backtest": "2018 to 2026 backtest: 41% a year, worst drop -31%, more than two years underwater at one point; lost 14% in 2018. Treat as an upper bound: the stock list was picked with hindsight."
