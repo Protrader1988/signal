@@ -1,6 +1,6 @@
 ## Input changes since last run (envelope_batch)
 
-Last run: 2026-12-17T15:31:22Z at code 65c64202d. Inputs watched: 28 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-17T16:39:08Z at code d1415a442. Inputs watched: 28 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -14,7 +14,7 @@ PASS: 21 inputs within the rule
 ## Run (envelope_batch)
 
 $ node bounty/engine/envelope_batch.mjs
-✓ bx-3848-bailey 2032630037 → UPSIDE FOUND fittable 39176 ratio 1.592
+✓ bx-3848-bailey 2032630037 → FITS fittable 39176 ratio 1.592
 ✓ bx-1901-harrison 2028680164 → FITS fittable 13025 ratio 1.352
 ✓ bx-927-home 2029740177 → FITS fittable 14193 ratio 1.413
 ✓ bx-1185-grant 2024520066 → FITS fittable 11875 ratio 1.381
@@ -28,22 +28,22 @@ $ node bounty/engine/envelope_batch.mjs
 ✓ nyc-2023200066 2023200066 → FITS fittable 130500 ratio 2.270
 ✓ nyc-2030550047 2030550047 → FITS fittable 86480 ratio 1.600
 ✓ hunt-3729-paulding-ave-bronx 2046880072 → FITS fittable  ratio 
-✓ LIST-2026-11-22-INT 2029650225+2029650226+2029650227+2029650228+2029650229+2029650230+2029650231 → UPSIDE FOUND fittable 82195 ratio 1.565
+✓ LIST-2026-11-22-INT 2029650225+2029650226+2029650227+2029650228+2029650229+2029650230+2029650231 → FITS fittable 82195 ratio 1.565
 ✓ hunt-1001-summit-ave-bronx 2025230257 → FITS fittable 7464 ratio 1.375
 ✓ hunt-1730-hunt-ave-bronx 2040340039 → FITS fittable  ratio 
 ✓ LIST-2026-11-23-UNI 2025260048 → FITS fittable 12277 ratio 1.512
 ✓ LIST-2026-11-23-SOU 2026000030 → FITS fittable 94950 ratio 2.251
-✓ LIST-2026-11-23-E166 2026400024+2026400027 → UPSIDE FOUND fittable 96883 ratio 2.460
+✓ LIST-2026-11-23-E166 2026400024+2026400027 → FITS fittable 96883 ratio 2.460
 ✓ hunt-4165-laconia-ave-bronx 2048780082 → FITS fittable  ratio 
 ✓ hunt-1148-e-211th-st-bronx 2047050060 → FITS fittable  ratio 
 ✓ hunt-1720-boone-ave-bronx 2030150019 → FITS fittable 102966 ratio 1.949
-✓ hunt-2769-reservoir-ave-bronx 2032490034 → UPSIDE FOUND fittable 23126 ratio 1.954
+✓ hunt-2769-reservoir-ave-bronx 2032490034 → FITS fittable 23126 ratio 1.954
 ✓ hunt-6029-huxley-ave-bronx 2058750892 → VERIFY fittable  ratio 
 ✓ hunt-408-e-154th-st-bronx 2023750009 → FITS fittable 19250 ratio 1.750
 ✓ hunt-2889-zulette-ave-bronx 2053880038 → FITS fittable  ratio 
 ✓ hunt-1865-barnes-ave-bronx 2040530043 → FITS fittable  ratio 
 ✓ hunt-2819-roebling-ave-bronx 2053860055 → FITS fittable  ratio 
-✓ hunt-13471351-intervale-ave-3lot-package-1347-1349-1351-bronx 2029650221+2029650222+2029650223 → UPSIDE FOUND fittable 40055 ratio 1.605
+✓ hunt-13471351-intervale-ave-3lot-package-1347-1349-1351-bronx 2029650221+2029650222+2029650223 → FITS fittable 40055 ratio 1.605
 ✓ hunt-4638-white-plains-rd-bronx 2050870055 → FITS fittable 32721 ratio 1.600
 ✓ hunt-675-east-223rd-st-bronx 2048250020 → FITS fittable 31383 ratio 1.831
 ✓ hunt-742-east-214th-st-bronx 2046610051 → FITS fittable 13625 ratio 1.363
