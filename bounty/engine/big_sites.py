@@ -16,6 +16,11 @@ NYC = {"bronx", "brooklyn", "queens", "manhattan", "new york", "staten island"}
 CLOSED = re.compile(r"SOLD|KILLED|UNDER CONTRACT", re.I)
 rows = list(csv.DictReader(open(os.path.join(R, "inbox", "offmarket.csv"))))
 fc = {r["bbls"]: r for r in csv.DictReader(open(os.path.join(R, "data", "finder_candidates.csv")))}
+SC = json.load(open(os.path.join(R, "rules", "standing_corrections.json")))
+GEOM = {c["lot"]["bbl"]: c for c in SC.get("corrections", []) if c.get("lot") and "tax-map geometry" in c["lot"].get("basis", "")}
+# Dec 17 follow-up: verified geometry with a narrow-street FAR that the engine reads differently (ZR §23-22 fn 1 wide-street row).
+# Both figures print; neither is picked until Nikko rules. Muse's figures (narrow row) | engine on the same geometry (wide row within 100 ft).
+FAR_ROW = {"1603 Unionport Road": (112514, 124475), "1597 Unionport Road": (None, 147764), "1439 Unionport Road": (117110, 134950), "771 East 182 Street": (107184, 123984)}
 latest = {}
 for r in rows:
     if (r.get("town") or "").strip().lower() not in NYC or CLOSED.search(r.get("status") or ""): continue
@@ -37,7 +42,10 @@ for r in latest.values():
                 "bsf_std": int(round(bsf)), "lawful_units_std": law, "bsf_aff": int(round(aff)) if aff else "",
                 "lawful_units_aff": law_a if law_a is not None else "", "aff_source": "finder envelope (bsf_aff), same lot" if aff else "no finder row for this exact lot set: affordable tier not computed",
                 "ceiling_120": ceil, "land_per_unit": round(ceil / law), "prior_units_795": old, "prior_land_per_unit_795": round(ceil / old) if old else "",
-                "resurrected": "Y" if old < 150 <= law else "", "cite": U.CITE})
+                "resurrected": "Y" if old < 150 <= law else "",
+                "geometry_check": (f"verified tax-map geometry on file ({GEOM[bbl]['lot']['lot_sf']:,} SF)" if bbl in GEOM else "no verified geometry on file: MapPLUTO lot"),
+                "far_row_ruling": (lambda m: f"RULING PENDING: narrow row {m[0]:,} SF -> {U.lawful_units(m[0])} u (Muse) | wide-street row {m[1]:,} SF -> {U.lawful_units(m[1])} u (engine, ZR §23-22 fn 1)" if m[0] else f"RULING PENDING: wide-street row {m[1]:,} SF -> {U.lawful_units(m[1])} u (engine); narrow figure not supplied") (FAR_ROW[r["address"]]) if r["address"] in FAR_ROW else "",
+                "cite": U.CITE})
 out.sort(key=lambda x: -x["lawful_units_std"])
 cols = list(out[0].keys())
 import io

@@ -3,8 +3,8 @@ import { brief } from "../engine/brief.mjs";
 let fails = 0; const check = (n, name, ok, detail = "") => { console.log(`${ok ? "PASS" : "FAIL"}  ${n}. ${name}${detail ? "  — " + detail : ""}`); if (!ok) fails++; };
 { const b = brief(["2031120018"]), r = b.row, md = b.md;
   check(1, `771 E 182: offer-letter basis retired (Nikko LA4, Dec 13); economics run at the $120 ceiling as a cap test: recycle break-even ${r.recycle_breakeven_psf}/SF (was $255.69 on the letter price); no verdict`, r.price_basis === "NO ACTUAL PRICE" && r.recommendation === "NO ACTUAL PRICE" && typeof r.recycle_breakeven_psf === "number" && /Economics below are run at the \$120 ceiling/.test(md), `$${r.recycle_breakeven_psf}`);
-  check(1, "771 E 182 requirement block: 44 required, fit at grade and shortfall stated", /BINDS: 44 spaces required.*fit at grade.*shortfall \d+/.test(md), (md.match(/BINDS:[^\n]*/) || [""])[0].slice(0, 120));
-  check(1, "771 E 182 verdict line carries the parking qualifier in-line", /Verdict: \w[\w ]* \(break-even excludes parking: 44 required/.test(md));
+  check(1, "771 E 182 requirement block: 46 required on the verified tax-map lot (31,158 SF, Muse Dec 17; was 44 on the MapPLUTO lot), fit at grade and shortfall stated", /BINDS: 46 spaces required.*fit at grade.*shortfall \d+/.test(md), (md.match(/BINDS:[^\n]*/) || [""])[0].slice(0, 120));
+  check(1, "771 E 182 verdict line carries the parking qualifier in-line (46 required on the verified lot)", /Verdict: \w[\w ]* \(break-even excludes parking: 46 required/.test(md));
   check(1, "771 E 182 no parking cost in uses (no Nikko figure)", !/parking at Nikko/.test(md)); }
 { const b = brief(["2028640021"]), r = b.row, md = b.md;
   check(2, `1337 Inwood: offer-letter basis retired (Nikko LA4, Dec 13); economics at the $120 ceiling: recycle break-even ${r.recycle_breakeven_psf}/SF (was $216.04 on the letter price); no verdict`, r.price_basis === "NO ACTUAL PRICE" && r.recommendation === "NO ACTUAL PRICE" && typeof r.recycle_breakeven_psf === "number" && /Economics below are run at the \$120 ceiling/.test(md), `$${r.recycle_breakeven_psf}`);
