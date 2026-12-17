@@ -65,7 +65,7 @@ function qualifies(p) {
   const res = ds.map((d) => residentialDistrict(d).district).filter((d) => d && /^R(6|7|8|9|10|11|12)/.test(d));
   return res.length ? res : null;
 }
-const EXCL_OWNER = new Set(["C", "M", "O", "P"]);           // city, mixed city/private, other public, public authority
+const EXCL_OWNER = new Set(["C", "M", "O"]);                // MapPLUTO OwnerType: C city, M mixed city & private, O public authority / state / federal. P is PRIVATE (DCP data dictionary): until Dec 17 it was excluded here as "public", dropping 66 private Bronx lots (D-6)
 function exclusion(p, c) {
   if (c.church === "Y" && !churchState(p.BBL, true, CLEARED).target) return "church-held";
   if (EXCL_OWNER.has(String(p.OwnerType || "").trim())) return `public owner (type ${p.OwnerType})`;
