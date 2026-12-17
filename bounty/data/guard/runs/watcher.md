@@ -1,11 +1,11 @@
-# Guarded run: watcher (2026-12-17T16:51:27Z)
+# Guarded run: watcher (2026-12-17T17:10:45Z)
 
 ## Input changes since last run (watcher)
 
-Last run: 2026-12-17T15:39:56Z at code 4fbe8032. Inputs watched: 28 files under bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/inbox/status.csv, bounty/data/watch_state.json.
+Last run: 2026-12-17T16:51:27Z at code a3d87fe0. Inputs watched: 28 files under bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/inbox/status.csv, bounty/data/watch_state.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/data/watch_state.json: 958,170 bytes, 3 keys -> 808,234 bytes, 3 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (watcher)
 
