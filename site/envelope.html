@@ -249,8 +249,8 @@ function render(site) {
     ["Standard ZFA", fmt(s.zfa) + " SF", `Level 0 read ${fmt(r.level0)} SF`],
     ["Fittable (std)", s.fittable == null ? "n/a" : fmt(s.fittable) + " SF", s.fitRatio == null ? (s.note || "") : `fit ratio ${s.fitRatio.toFixed(2)}`],
     ["Governing BSF", fmt(s.governing) + " SF", gov ? "envelope governs" : "FAR governs"],
-    ["Units (std)", `${fmt(s.governingUnitsPlanning)} <span class="muted" style="font-size:12px">@795</span>`, `${fmt(s.governingUnitsDUF)} legal max @680 (§23-52)`],
-    [`${affLabel} BSF`, fmt(u.governing) + " SF", `${fmt(u.governingUnitsPlanning)} @795 · ${fmt(u.governingUnitsDUF)} @680`],
+    ["Units (std)", `${fmt(s.governingUnitsLawful)} <span class="muted" style="font-size:12px">lawful max, ZR §23-52</span>`, `${fmt(s.governingUnitsDesign795)} design scenario @795 SF avg gross (not as-of-right)`],
+    [`${affLabel} BSF`, fmt(u.governing) + " SF", `${fmt(u.governingUnitsLawful)} lawful max (§23-52) · ${fmt(u.governingUnitsDesign795)} design @795`],
     ...(r.price ? [["Price / BSF", "$" + fmt(r.price.perFittable), `${r.price.pass} · $${fmt(r.price.perBSF)} per ZFA SF · line $120 ($125 w/ approvals)`]] : []),
   ].map(([k, v, sub]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(sub)}</div></div>`).join("");
 
@@ -266,8 +266,8 @@ function render(site) {
     ${row("Fittable SF (geometric envelope)", (t) => t.fittable == null ? "n/a" : fmt(t.fittable))}
     ${row("Fit ratio", (t) => t.fitRatio == null ? "—" : `<span class="${t.fitRatio < 1 ? "down" : "em"}">${t.fitRatio.toFixed(2)}</span>`)}
     ${row("Governing BSF", (t) => `<b>${fmt(t.governing)}</b>`)}
-    ${row("Units, legal max @680 · §23-52", (t) => fmt(t.governingUnitsDUF))}
-    ${row("Units, planning @795 gross", (t) => fmt(t.governingUnitsPlanning))}
+    ${row("Units, lawful max · ZR §23-52 (BSF ÷ 680, ≥0.75 rounds up)", (t) => fmt(t.governingUnitsLawful))}
+    ${row("Units, design scenario @795 SF avg gross (not as-of-right)", (t) => fmt(t.governingUnitsDesign795))}
     ${r.price ? row("Price per governing BSF", (t) => "$" + fmt(r.price.ask / Math.max(1, t.governing), 2)) : ""}
   </tbody></table>`;
   const up = r.upside.length

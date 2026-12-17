@@ -50,7 +50,7 @@ for b in idx.values():
     lot = sum(int(LOTFIX.get(k, float(x.get("LotArea") or 0))) for k, x in zip(b["key"].split("+"), pl) if x) or None
     cls = "; ".join(sorted({x.get("BldgClass") for x in pl if x and x.get("BldgClass")}))
     lots.append({"id": f"bronx:{b['key']}", "town": "Bronx", "tk": "bronx", "key": b["key"], "addr": (b.get("address") or "").strip(), "dist": dist, "basis": f"MapPLUTO ({b.get('snapshot', '')}); envelope tier {b.get('tier_basis', '')}",
-                 "units": int(num(b.get("units_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
+                 "units": int(num(b.get("units_design_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
                  "ceil": num(b.get("max_land_125")) or num(b.get("ceiling_120")) or 0, "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": cls or "MISSING: no building class in MapPLUTO for this BBL (route: DOF property record)", "offer": b.get("offer_reference", ""),
                  "rec": b["recommendation"], "gate": b.get("live_map_read") or GATE_NA(b), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
                  "brief": GH + f"data/briefs/{b['key'].replace('+', '_')}.md"})
@@ -164,7 +164,7 @@ print(f"developer index: {len(NAMES)} names, {len(RECS)} records; names file {os
 from names_addr import norm_addr as _na
 BRIEFED = {l["key"] for l in lots if l["tk"] == "bronx"}
 TR = {}
-for fn, kindf, uf in (("finder_candidates.csv", "kind", "units_680"), ("finder_lowdensity.csv", "kind", "units_std_680")):
+for fn, kindf, uf in (("finder_candidates.csv", "kind", "units_lawful"), ("finder_lowdensity.csv", "kind", "units_std_lawful")):
     for r in csv.DictReader(open(os.path.join(R, "data", fn))):
         if any(b in BRIEFED for b in r["bbls"].split("+")): continue
         t = TR.get(r["bbls"])
@@ -180,7 +180,7 @@ def _t(i, v):
     if v not in TIX[i]: TIX[i][v] = len(TAB[i]); TAB[i].append(v)
     return TIX[i][v]
 rows = [[x[1], x[2], _t(3, x[3]), x[4], x[5], x[6], _t(7, x[7]), _t(8, x[8]), _t(9, x[9]), _t(10, x[10])] for x in tracked]
-atomic_write(os.path.join(OUT, "tracked.json"), json.dumps({"cols": ["address", "bbls", "district#", "lot_sf", "units_680", "owner", "kind#", "file#", "price_ref#", "flags#"], "tables": {"district": TAB[3], "kind": TAB[7], "file": TAB[8], "price_ref": TAB[9], "flags": TAB[10]}, "rows": rows}, separators=(",", ":")))
+atomic_write(os.path.join(OUT, "tracked.json"), json.dumps({"cols": ["address", "bbls", "district#", "lot_sf", "units_lawful", "owner", "kind#", "file#", "price_ref#", "flags#"], "tables": {"district": TAB[3], "kind": TAB[7], "file": TAB[8], "price_ref": TAB[9], "flags": TAB[10]}, "rows": rows}, separators=(",", ":")))
 data["tracked"] = {"n": len(tracked), "files": "finder_candidates.csv, finder_lowdensity.csv", "note": "Tracked, not briefed: the lot is on a Bronx finder file but has no brief, so it has no verdict and no market price. A brief prices it."}
 print(f"tracked.json: {len(tracked)} Bronx finder rows without a brief, {os.path.getsize(os.path.join(OUT, 'tracked.json')) / 1e6:.1f} MB")
 # Expansion towns (Dec 14 all-towns build) ship as one shard per town, loaded by the page on first need, in this fixed order

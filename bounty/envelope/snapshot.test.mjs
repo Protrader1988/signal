@@ -28,7 +28,7 @@ for (const k of need) {
 {
   const l = S.lot("2028640021"); const t = run([l]).result.tiers.std;
   check("1. 1337 Inwood Ave 76,430 SF std", t.zfa === 76430, `${t.zfa} (${l.zonedist}, ${l.lotArea} SF, ${l.wideSource})`);
-  check("1. 1337 Inwood Ave 96 units @795", t.unitsPlanning === 96, `${t.unitsPlanning}`);
+  check("1. 1337 Inwood Ave 96 units @795", t.unitsDesign795 === 96, `${t.unitsDesign795}`);
 }
 // 2. 121 E 169th St — CONFLICT NAMED (Dec 6, 2026): the pipeline's 25,284 SF / 31 units assumed a narrow street.
 //    The official City Map (DCP Digital City Map) maps East 169th Street at 80 ft, a WIDE street (ZR §12-10: 75 ft or more),
@@ -39,7 +39,7 @@ for (const k of need) {
   const l = S.lot("2028390081"); const s = run([l]); const t = s.result.tiers.std;
   check("2. 121 E 169th St read as a wide street from the City Map snapshot", l.wide === true, l.wideSource);
   check("2. 121 E 169th St 30,240 SF std (R8 wide-street row)", t.zfa === 30240, `${t.zfa} · pipeline 25,284 was narrow-street`);
-  check("2. 121 E 169th St 38 units @795 (pipeline said 31)", t.unitsPlanning === 38, `${t.unitsPlanning}`);
+  check("2. 121 E 169th St 38 units @795 (pipeline said 31)", t.unitsDesign795 === 38, `${t.unitsDesign795}`);
   check("2. 121 E 169th St affordable tier 36,288 (8.64, outside MIH)", s.result.tiers.uap.zfa === 36288, `${s.result.tiers.uap.zfa}`);
   check("2. 121 E 169th St: 7.20 labeled as the STANDARD tier's wide-street row (site attribute), affordable tier labeled UAP / not MIH",
         /^standard · wide-street row/.test(t.basis) && /UAP \(lot not in an MIH area\)/.test(s.result.tiers.uap.basis), `${t.basis} | ${s.result.tiers.uap.basis}`);

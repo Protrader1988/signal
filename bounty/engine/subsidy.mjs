@@ -1,3 +1,4 @@
+import { lawfulUnits } from "../../site/envelope/units.js";
 // BOUNTY subsidy route (Job 9 Part B). Enumerates the stacks a lot qualifies for and prices each through the
 // same pro forma (same land basis, bank-rule refi, $200 floor). Every program figure comes from subsidy_params.json
 // with its source; rents only from rent_schedule.csv at the bands the program allows. A stack that needs a MISSING
@@ -37,7 +38,7 @@ export function subsidyRoute(x) {
   // x: { bsfStd, bsfAff, mixStd, mktBR (Map br -> market-leg rent), price, inMIH, mihOptions: [..], borough: "Bronx", fheps:false }
   const P485 = SP["485x"], out = [], lines = [];
   const unitsOf = (m) => m.reduce((t, [, n]) => t + n, 0);
-  const mixAff = scaleMix(x.mixStd, Math.floor(x.bsfAff / 680));
+  const mixAff = scaleMix(x.mixStd, lawfulUnits(x.bsfAff));
   const legalStd = unitsOf(x.mixStd), legalAff = unitsOf(mixAff);
   const mktOf = (mix) => mix.reduce((t, [br, n]) => t + n * (x.mktBR.get(br) || 0), 0);
   const opt485 = (u) => u >= P485.option_a_large.min_units ? ["Option A (large rental)", P485.option_a_large] : u >= P485.option_b_modest.min_units && u <= P485.option_b_modest.max_units ? ["Option B (modest rental)", P485.option_b_modest] : null;

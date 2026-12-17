@@ -14,20 +14,20 @@ const has = (b, re) => re.test(b.md);
 
 // 1. Inwood
 { const b = brief(["2028640021"]); const r = b.row;
-  check(1, "Inwood 76,430 SF std / 91,411 MIH-UAP / 96 units @795", r.zfa_std === 76430 && r.bsf_aff === 91411 && r.units_795 === 96 && has(b, /MIH \/ UAP/), `${r.zfa_std} / ${r.bsf_aff} / ${r.units_795}`);
+  check(1, "Inwood 76,430 SF std / 91,411 MIH-UAP / 96 units @795", r.zfa_std === 76430 && r.bsf_aff === 91411 && r.units_design_795 === 96 && has(b, /MIH \/ UAP/), `${r.zfa_std} / ${r.bsf_aff} / ${r.units_design_795}`);
   check(1, "Inwood letter: built, not mailed, $4,127,220 financed", has(b, /INW-01 2026-12-05: built_not_mailed · \$4,127,220 financed/), (b.md.match(/Letter INW-01[^\n]*/) || [""])[0]);
   check(1, "Inwood E-442 named as a blocker covered by the 45-day diligence", has(b, /E-442[^\n]*covered by the 45-day diligence period/), (b.md.match(/\(E\) designation[^\n]*/) || [""])[0]); }
 // 2. E 169th
 { const b = brief(["2028390081"]); const r = b.row;
-  check(2, "E 169th 30,240 SF / 38 units on the standard wide-street tier", r.bsf_std === 30240 && r.units_795 === 38 && /wide-street row/.test(r.tier_basis), r.tier_basis.slice(0, 40));
+  check(2, "E 169th 30,240 SF / 38 units on the standard wide-street tier", r.bsf_std === 30240 && r.units_design_795 === 38 && /wide-street row/.test(r.tier_basis), r.tier_basis.slice(0, 40));
   check(2, "E 169th ceiling $3,628,800", r.ceiling_120 === 3628800, `$${r.ceiling_120.toLocaleString()}`);
   const line = (b.md.match(/letter E169-01 \([^\n]*/) || [""])[0];
   check(2, "E 169th: the $1,365,336 letter is Nikko's offer, printed as a reference line only; no price basis, no screen (Nikko's LA4 ruling, Dec 13)", /Nikko's offer, [^\n]*\$1,365,336\): not a price basis/.test(b.md) && r.price_basis === "NO ACTUAL PRICE" && r.recommendation === "NO ACTUAL PRICE", r.price_basis); }
 // 3. 742 E 214th
 { const b = brief(["2046610051"]); const r = b.row;
   check(3, "742 E 214th NOT SOLD / live candidate, owner Stalin Abreu, $98.00/BSF at $980,000, ~12 units",
-    r.status === "NOT SOLD" && has(b, /live candidate/) && /ABREU, STALIN/.test(r.deed_owner) && r.price === 980000 && r.price_per_bsf === 98 && r.units_795 === 12,
-    `${r.status} · ${r.deed_owner} · $${r.price_per_bsf}/BSF · ${r.units_795} units`); }
+    r.status === "NOT SOLD" && has(b, /live candidate/) && /ABREU, STALIN/.test(r.deed_owner) && r.price === 980000 && r.price_per_bsf === 98 && r.units_design_795 === 12,
+    `${r.status} · ${r.deed_owner} · $${r.price_per_bsf}/BSF · ${r.units_design_795} units`); }
 // 4. Calibration (Job 8 completion package §3): the three calibration deals in bounty/inbox/deal_inputs.csv (case = calibration),
 //    CD market rents and the $1,600 affordable figure; these validate mechanics only and never feed a brief. Tolerance ±$8,100.
 { const cal = parseCSV(fs.readFileSync(path.join(HERE, "..", "inbox", "deal_inputs.csv"), "utf8")).filter((r) => r.case === "calibration");

@@ -20,6 +20,7 @@ import { makeLiveMap } from "./livemap.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
 const OUT = process.env.BRIEFS_OUT || path.join(ROOT, "data", "briefs");   // full_run sets BRIEFS_OUT to a staging folder (Dec 15 replace rule)
+import { lawfulUnits, designUnits, CITE as UNIT_CITE } from "../../site/envelope/units.js";
 import { CFG, proforma, recycleBreakeven, valueBreakeven, priceAtRecycle, route2Max } from "./proforma.mjs";
 import { voucher, amiRent, parseMix, ADMINS } from "./rents.mjs";
 import { subsidyRoute, subsidyLines, inventoryLines, updateLines, scaleMix, datedSheetLines } from "./subsidy.mjs";
@@ -150,7 +151,7 @@ export function brief(bbls) {
   }
 
   // 2. Envelope ------------------------------------------------------------------
-  const u795 = (t) => Math.floor(t.governing / 795), u680 = (t) => Math.floor(t.governing / 680);
+  const u795 = (t) => designUnits(t.governing), u680 = (t) => lawfulUnits(t.governing);   // Dec 17: lawful max per ZR §23-52 (>=0.75 rounds up); 795 is a design scenario only
   const upside = site.result.upside.filter((x) => x.site);
   if (site.summary.lotType === "corner") upside.push({ tier: "corner lot (100% coverage, no rear yard)", delta: null });
   if (site.summary.lotType === "through") upside.push({ tier: "through lot (rear-yard equivalent instead of a rear yard)", delta: null });
@@ -175,7 +176,7 @@ export function brief(bbls) {
   else if (pz.length !== 1) parkLines = [`Parking: ${MISSING("parking read", pz.length ? `lots fall in more than one transit zone (${pz.join(", ")})` : /25-241/.test(tzRaw) ? `MapPLUTO TrnstZone reads "${tzRaw}": the lot is under the special parking provisions of ZR §25-241, whose code read has not been done; not assumed waived` : `transit zone not on the lot record (MapPLUTO TrnstZone "${tzRaw || "blank"}"); not assumed waived`)}`];
   else {
     const pk = site.result.parking.find((x) => x.zone === pz[0]);
-    const u = std.governing ? Math.floor(std.governing / 680) : 0;
+    const u = std.governing ? lawfulUnits(std.governing) : 0;
     const word = pk.rate === 0 ? "WAIVED / NONE" : pk.spacesStandardTier === 0 ? "WAIVED / NONE" : pk.affordableRate < pk.rate ? "REQUIRED (REDUCED for income-restricted units)" : "REQUIRED";
     const why = pk.rate === 0 ? `no requirement in the ${pk.label} (${pk.cite}, City of Yes)` : pk.spacesStandardTier === 0 ? `${(pk.rate * 100).toFixed(0)}% of units would be required, but the count falls within the waiver (${pk.cite})` : `${(pk.rate * 100).toFixed(0)}% of dwelling units (${pk.cite}); income-restricted units ${(pk.affordableRate * 100).toFixed(0)}%`;
     parkLines = [`Parking: ${word}: ${why} · transit zone ${pk.label} (MapPLUTO TrnstZone "${tzRaw}", DCP City of Yes transit zones)`,
@@ -190,14 +191,14 @@ export function brief(bbls) {
     Object.assign(row, { parking: word, parking_spaces: pk.spacesStandardTier });
   }
   blocks.push(["2. Envelope (verified)", [
-    `Standard tier · ${std.basis}: ${sf(std.zfa)} zoning floor area; governing ${sf(std.governing)} → ${u680(std)} units legal max @680 · ${u795(std)} planning @795`,
-    `Affordable tier · ${aff.basis}: ${sf(aff.governing)} → ${u680(aff)} @680 · ${u795(aff)} @795 (program tier: shown, never counted as upside)`,
+    `Standard tier · ${std.basis}: ${sf(std.zfa)} zoning floor area; governing ${sf(std.governing)} → ${u680(std)} units lawful max (${UNIT_CITE}) · ${u795(std)} design scenario @795 SF avg gross (not an as-of-right count)`,
+    `Affordable tier · ${aff.basis}: ${sf(aff.governing)} → ${u680(aff)} units lawful max (§23-52) · ${u795(aff)} design @795 (program tier: shown, never counted as upside)`,
     `Fit: ${site.result.verdict} · fit ratio ${std.fitRatio ?? "n/a"} (fittable ${std.fittable == null ? "n/a" : sf(std.fittable)}) · height ${std.heights ? `${std.heights.base}' base / ${std.heights.height}' max` : "n/a"}`,
     `Site-driven upside: ${upside.length ? upside.map((x) => `${x.tier}${x.delta ? " +" + sf(x.delta) : ""}`).join("; ") : "none"}`,
     "Street classification:", ...streetLines,
     ...parkLines,
   ]]);
-  Object.assign(row, { zfa_std: std.zfa, bsf_std: std.governing, bsf_aff: aff.governing, units_795: u795(std), units_680: u680(std), tier_basis: std.basis, fit_verdict: site.result.verdict });
+  Object.assign(row, { zfa_std: std.zfa, bsf_std: std.governing, bsf_aff: aff.governing, units_design_795: u795(std), units_lawful: u680(std), tier_basis: std.basis, fit_verdict: site.result.verdict });
 
   // 3. Ownership and status ----------------------------------------------------------
   const deeds = bbls.map((b) => (docsByBBL.get(b) || []).filter((m) => String(m.doc_type).startsWith("DEED")).sort((a, b2) => (a.recorded_datetime || "").localeCompare(b2.recorded_datetime || "")).pop());
@@ -338,11 +339,11 @@ export function brief(bbls) {
   const qual = () => [parkFit && parkFit.short > 0 ? (parkCost ? `includes parking at Nikko's ${$(nikkoPark)}/space (${parkFit.short} spaces)` : `break-even excludes parking: ${parkFit.req} required, ${parkFit.fit} fit at grade`) : "",
     eRows.length ? (envNikko ? `includes (E) remediation at the high end ${$(envHigh)} (Nikko's figure; low ${$(envLow)})` : "break-even excludes (E) remediation: no remediation figure (Nikko's to set)") : "",
     marketCapped ? "market leg MARKET-CAPPED on at least one bedroom type" : marketMissing.length ? "market leg rests on the payment standard alone (no sourced market comp pull for this ZIP)" : ""].filter(Boolean);
-  const mixLine = mix.length ? `Bedroom mix used: ${mix.map(([b, n]) => `${n} x ${b}`).join(", ")} = ${units} units (${mixFromDeal ? `deal_inputs.csv${di.source ? ", " + di.source : ""}` : `default: Level 2 test-fit mix 20% studio / 50% 1BR / 30% 2BR on the ${u680(std)}-unit legal max @680, largest-remainder rounding`})` : MISSING("bedroom mix", "no deal_inputs.csv row with a mix for this site");
+  const mixLine = mix.length ? `Bedroom mix used: ${mix.map(([b, n]) => `${n} x ${b}`).join(", ")} = ${units} units (${mixFromDeal ? `deal_inputs.csv${di.source ? ", " + di.source : ""}` : `default: Level 2 test-fit mix 20% studio / 50% 1BR / 30% 2BR on the ${u680(std)}-unit lawful max (ZR §23-52), largest-remainder rounding`}). Two counts (Nikko, Dec 17): lawful max ${u680(std)} units (${UNIT_CITE}); modeled design count ${units} (${mixFromDeal ? "design assumption from deal_inputs.csv" : "no site model on file: the default mix is sized to the lawful max"}); the underwriting runs on the modeled count.` : MISSING("bedroom mix", "no deal_inputs.csv row with a mix for this site");
   if (need.length) {
     blocks.push(["5. Economics at the planning band", [...need.map((n) => MISSING("rent input", n)), ...(mix.length ? [mixLine] : []),
       ...(refStd.length ? ["Sourced voucher payment standards at this ZIP (reference, not yet applied):", ...refStd] : [MISSING("ZIP", "no ZIP on the lot record")]),
-      `Program reference: ${u680(std)} units legal max @680, ${u795(std)} planning @795`]]);
+      `Program reference: ${u680(std)} units lawful max (§23-52), ${u795(std)} design scenario @795`]]);
     blocks.push(["6. Cost ladder and break-evens", [MISSING("ladder and break-evens", "rent inputs missing (see block 5)")]]);
     blocks.push(["7. Routes", [MISSING("SUBSIDY route", "rent inputs missing"), MISSING("FINANCING route", "rent inputs missing"), MISSING("RECYCLE route", "rent inputs missing")]]);
   } else {
@@ -382,11 +383,11 @@ export function brief(bbls) {
       ...(() => { const R = subsidyRoute({ bsfStd: std.governing, bsfAff: aff.governing, mixStd: mix, mktBR, price: land,
           inMIH: lots.some((l) => l.mih.inMIH), mihOptions: [...new Set(lots.flatMap((l) => String(l.mih.options || "").split(/,\s*/).filter(Boolean)))] });
         subsidyR = R; Object.assign(row, { subsidy_verdict: R.verdict.split(":")[0], subsidy_best: R.best ? R.best.name : "", subsidy_best_be: R.best?.be == null ? "" : +R.best.be.toFixed(2) });
-        const I = inventoryLines({ dec: decHits == null ? null : decHits.map(decTxt), decDate: String(M.dec_remediation?.extracted_utc || "").slice(0, 10), units, unitsAff: Math.floor(aff.governing / 680), inMIH: lots.some((l) => l.mih.inMIH), landmark: P.some((p) => p.Landmark || p.HistDist), conversion: false, D });
+        const I = inventoryLines({ dec: decHits == null ? null : decHits.map(decTxt), decDate: String(M.dec_remediation?.extracted_utc || "").slice(0, 10), units, unitsAff: lawfulUnits(aff.governing), inMIH: lots.some((l) => l.mih.inMIH), landmark: P.some((p) => p.Landmark || p.HistDist), conversion: false, D });
         Object.assign(row, { fha_beats_bank_trapped_at_rate: I.fha.rate == null ? "" : +(I.fha.rate * 100).toFixed(2), fha_beats_bank_cashin_at_rate: I.fha.cashInRate == null ? "" : +(I.fha.cashInRate * 100).toFixed(2) });
         const qctdda = QD ? (bbls.map((k) => QD.get(k)).find(Boolean) || null) : null;
-        const U = updateLines({ qctdda, price: land, mixAff: scaleMix(mix, Math.floor(aff.governing / 680)), bsfAff: aff.governing, bsfStd: std.governing, unitsStd: units }, R);
-        const DS = datedSheetLines({ qctdda, price: land, mixAff: scaleMix(mix, Math.floor(aff.governing / 680)), mixStd: scaleMix(mix, units), bsfAff: aff.governing, bsfStd: std.governing }, R);
+        const U = updateLines({ qctdda, price: land, mixAff: scaleMix(mix, lawfulUnits(aff.governing)), bsfAff: aff.governing, bsfStd: std.governing, unitsStd: units }, R);
+        const DS = datedSheetLines({ qctdda, price: land, mixAff: scaleMix(mix, lawfulUnits(aff.governing)), mixStd: scaleMix(mix, units), bsfAff: aff.governing, bsfStd: std.governing }, R);
         const hafBest = R.stacks.filter((s) => s.haf && s.haf.be != null).sort((a, b) => b.haf.be - a.haf.be)[0];
         Object.assign(row, { haf_best: hafBest ? hafBest.name : "", haf_best_be: hafBest ? +hafBest.haf.be.toFixed(2) : "", nine_be: R.nine?.be == null ? "" : +R.nine.be.toFixed(2), nine_be_ahp: R.nine?.beA == null ? "" : +R.nine.beA.toFixed(2), nine_need_200: R.nine ? Math.round(R.nine.need) : "", nine_capacity_200: R.nine ? Math.round(R.nine.cap) : "", four_be: R.four?.be == null ? "" : +R.four.be.toFixed(2), four_be_5875: R.four?.beLo == null ? "" : +R.four.beLo.toFixed(2), four_beats_best: R.four ? (R.four.small ? "UNDER_50_UNITS" : (R.four.beats ? "Y" : "N") + (R.four.elig === "case-by-case" ? "_CASE_BY_CASE" : "")) : "", four_gap_200: R.four ? Math.round(R.four.gap) : "", ncf_ella_be: R.dated?.ELLA?.be == null ? "" : +R.dated.ELLA.be.toFixed(2), ncf_mixed_be: R.dated?.MIXED?.be == null ? "" : +R.dated.MIXED.be.toFixed(2), ncf_path: R.dated?.ELLA?.path ?? "", ncf_ella_be_pw: R.dated?.ELLA?.beP == null ? "" : +R.dated.ELLA.beP.toFixed(2), four_be_pw: R.four?.bePW == null ? "" : +R.four.bePW.toFixed(2), ncp_ref_cash_in_200: R.dated?.ncp ? Math.round(R.dated.ncp.cashIn) : "" });
         return [...subsidyLines(R), ...I.lines, "JOB 11 UPDATE (Muse sweep 2026-12-06)", ...U, "NCF TABLE 2 ROUTES AND DATED SHEETS (audit 2026-12-07)", ...DS]; })(),
@@ -435,8 +436,8 @@ export function brief(bbls) {
   // Unit-count basis on every subsidy line (Muse Job 12, 2b): each "N units" a line multiplies is tagged with the tier and divisor that produced it
   { const R7 = blocks.find(([h]) => h === "7. Routes");
     if (R7) { const uS = u680(std), uA = u680(aff), lab = new Map();
-      lab.set(uA, `qualifying affordable tier, ${aff.governing.toLocaleString()} SF / 680 SF per unit`);
-      lab.set(uS, `standard tier, ${std.governing.toLocaleString()} SF / 680 SF per unit${typeof units === "number" && units === uS ? " (also the bedroom mix in block 5)" : ""}`);
+      lab.set(uA, `qualifying affordable tier, ${aff.governing.toLocaleString()} SF / 680 per ZR §23-52, a fraction of 0.75 or more rounding up`);
+      lab.set(uS, `standard tier, ${std.governing.toLocaleString()} SF / 680 per ZR §23-52, a fraction of 0.75 or more rounding up${typeof units === "number" && units === uS ? " (also the bedroom mix in block 5)" : ""}`);
       if (typeof units === "number" && !lab.has(units)) lab.set(units, `bedroom mix used for the economics (block 5)`);
       { const p = Math.max(25, Math.floor(0.25 * uA)); if (!lab.has(p)) lab.set(p, `PBV cap: greater of 25 units or 25% of the ${uA}-unit affordable tier`); }
       if (!lab.has(99)) lab.set(99, `built-to-99 variant: floor area scaled down at the same unit size`);

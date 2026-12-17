@@ -89,7 +89,8 @@ export const REAR = {
   throughLow: 40, throughHigh: 60, throughFull: 190, throughMin: 20,
 };
 
-// ZR §23-52: dwelling unit factor, R6-R12. Pipeline planning basis: ~795 SF gross per unit.
+// ZR §23-52 (City of Yes): dwelling unit factor 680 in every district; units = BSF / 680, a fraction >= 0.75 rounds up (units.js).
+// 795 SF is a design-scenario average gross unit size only, never an as-of-right divisor (Nikko, Dec 17).
 export const DUF = 680;
 export const PLANNING_SF_PER_UNIT = 795;
 export const FLOOR_TO_FLOOR = 10;   // stated assumption (spec §3.2)

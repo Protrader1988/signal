@@ -192,8 +192,8 @@ async function openLot(bbl, shift) {
       <tr><td>Fittable SF</td><td class="n">${t.fittable == null ? "n/a" : fmt(t.fittable)}</td><td class="n">${u.fittable == null ? "n/a" : fmt(u.fittable)}</td></tr>
       <tr><td>Fit ratio</td><td class="n">${t.fitRatio?.toFixed(2) ?? "—"}</td><td class="n">${u.fitRatio?.toFixed(2) ?? "—"}</td></tr>
       <tr><td>Base / max height</td><td class="n">${t.heights ? `${t.heights.base}' / ${t.heights.height}'` : "—"}</td><td class="n">${u.heights ? `${u.heights.base}' / ${u.heights.height}'` : "—"}</td></tr>
-      <tr><td>Units @680 legal max</td><td class="n">${fmt(t.governingUnitsDUF)}</td><td class="n">${fmt(u.governingUnitsDUF)}</td></tr>
-      <tr><td>Units @795 planning</td><td class="n">${fmt(t.governingUnitsPlanning)}</td><td class="n">${fmt(u.governingUnitsPlanning)}</td></tr>
+      <tr><td>Lawful max units (ZR §23-52: BSF ÷ 680, ≥0.75 rounds up)</td><td class="n">${fmt(t.governingUnitsLawful)}</td><td class="n">${fmt(u.governingUnitsLawful)}</td></tr>
+      <tr><td>Design scenario units (795 SF avg gross; not an as-of-right count)</td><td class="n">${fmt(t.governingUnitsDesign795)}</td><td class="n">${fmt(u.governingUnitsDesign795)}</td></tr>
       <tr><td><b>Ceiling @ $${LINE}/BSF</b></td><td class="n"><b>$${fmt(t.governing * LINE)}</b></td><td class="n">$${fmt(u.governing * LINE)}</td></tr></table>
     ${r.upside.length ? `<div class="hint" style="margin-top:6px">${r.upside.map((x) => `${x.site ? "UPSIDE" : "tier"}: ${esc(x.tier)} +${fmt(x.delta)} SF`).join(" · ")}</div>` : ""}
     <div class="hint">${esc(t.basis)} · ${esc(u.basis)}</div>
@@ -252,7 +252,7 @@ function renderAsm() {
       <tr><td colspan="2"><b>Merged</b> ${fmt(site.summary.frontage, 1)} × ${fmt(site.summary.depth, 1)} ft</td><td class="n"><b>${fmt(site.summary.lotArea)}</b></td><td class="n"><b>${fmt(t.zfa)}</b></td></tr></table>
     <div class="kv" style="margin-top:8px"><div>Fittable / ratio</div><div>${t.fittable == null ? "n/a" : fmt(t.fittable)} / ${t.fitRatio?.toFixed(2) ?? "—"}</div>
       <div>Governing BSF</div><div>${fmt(t.governing)} std · ${fmt(u.governing)} aff</div>
-      <div>Units @795 / @680</div><div>${fmt(t.governingUnitsPlanning)} / ${fmt(t.governingUnitsDUF)}</div>
+      <div>Lawful max units (§23-52) · design @795</div><div>${fmt(t.governingUnitsLawful)} · ${fmt(t.governingUnitsDesign795)}</div>
       <div><b>Combined ceiling</b></div><div><b>$${fmt(t.governing * LINE)}</b> at $${LINE}/BSF</div></div>
     <div style="display:flex;gap:6px;margin-top:8px"><input id="aprice" placeholder="combined price"><button id="ago">Screen</button></div><div id="ares"></div>
     <div class="hint" style="margin-top:6px"><a href="envelope.html?bbl=${ASM.map((a) => a.bbl).join(",")}" target="_blank">3D massing of the merged envelope ↗</a></div></div>`;

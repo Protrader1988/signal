@@ -34,7 +34,7 @@ check("C2", "offer ladder ordered open <= settle <= walk <= the $120/BSF ceiling
 
 // C3 every count a subsidy line multiplies carries its unit basis
 check("C3", "every subsidy-route line that prints the standard- or affordable-tier unit count carries its [unit basis] label", B.flatMap((b) => {
-  const u = num(b.row.units_680), ua = b.row.bsf_aff ? Math.floor(num(b.row.bsf_aff) / 680) : null;
+  const u = num(b.row.units_lawful), ua = b.row.bsf_aff ? Math.floor(num(b.row.bsf_aff) / 680) : null;
   return sec(b.md, 7).split("\n").filter((l) => [u, ua].filter(Boolean).some((n) => new RegExp(`(^|[^\\d,])${n} units`).test(l)) && !/\[unit basis:/.test(l) && !/(under|over|at|minimum|of|(?<!built )to|than|first) \d+ units/.test(l)).map((l) => `${b.key}: ${l.slice(4, 70)}`); }));
 
 // C4 provenance: price basis and status provenance on every brief

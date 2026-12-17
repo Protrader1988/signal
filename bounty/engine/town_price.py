@@ -172,7 +172,7 @@ def run(town):
                  "", row_banner, "",
                  "## 1. Site", f"- Print key {pk}; lot {int(float(e['lot_sf'])):,} SF; property class {cls or 'MISSING on the roll'}; owner of record {owner or 'MISSING on the roll'} (NYS {rel})",
                  f"- District {d}; basis: {basis}",
-                 "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e.get('envelope_basis') or e.get('basis')}; 795 SF/unit divisor)"]
+                 "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e.get('envelope_basis') or e.get('basis')}; 795 SF/unit design divisor: a design scenario, the town code governs the count)"]
         if flags: lines.append(f"- Flags (not priced): {flags}")
         lines += [f"- {x}" for x in TOWN_LINES.get(town, [])]
         if town == "mount-vernon":

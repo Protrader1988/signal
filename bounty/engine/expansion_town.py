@@ -54,7 +54,7 @@ def envelope(R, lot):
             notes.append(txt)
             if best is None or u > best[0]: best = (u, bsf, txt)
         if best is None: return None, None, f"{R['cite']}: " + "; ".join(notes)
-        return best[0], best[1], f"{R['cite']}: best as-of-right form: {best[2]}; forms checked: " + " | ".join(notes) + f"; {div} SF/unit divisor" + (f"; {R['note']}" if R.get("note") else "")
+        return best[0], best[1], f"{R['cite']}: best as-of-right form: {best[2]}; forms checked: " + " | ".join(notes) + f"; {div} SF/unit design divisor (a design scenario; ZR §23-52 is NYC law and the town code governs the count)" + (f"; {R['note']}" if R.get("note") else "")
     return envelope_simple(R, lot)
 
 def envelope_simple(R, lot):
@@ -111,7 +111,7 @@ def envelope_simple(R, lot):
         how += f"; units capped at {R['max_du_acre']} DU per acre"
     if R.get("cap_units") and u > R["cap_units"]:
         u, bsf = R["cap_units"], R["cap_units"] * div; how += f"; as-of-right ceiling {R['cap_units']} DU per development"
-    return u, bsf, f"{R['cite']}: {how}; {div} SF/unit divisor" + (f"; {R['note']}" if R.get("note") else "")
+    return u, bsf, f"{R['cite']}: {how}; {div} SF/unit design divisor (a design scenario; ZR §23-52 is NYC law and the town code governs the count)" + (f"; {R['note']}" if R.get("note") else "")
 
 def sales_ct(slug, R):
     """CT OPM recorded sales (latest arm's-length sale per normalized address since the rules' 'since' date)."""

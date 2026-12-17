@@ -15,13 +15,14 @@ Tags:
   TRANSIT             within half a mile of a subway station
 
 Source: NYC MapPLUTO (DCP) and MTA subway stations (data.ny.gov). Units are a
-range: 900 gross sf per apartment (low) to the 680 sf dwelling unit factor
+range: a 900 gross SF design scenario (low) to the lawful max under ZR §23-52 (BSF / 680, a fraction of 0.75 or more rounding up)
 (high). Check DOB NOW for an active new-building permit before outreach:
 PLUTO lags construction.
 """
 import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
 import json, math, os, re, time, traceback, urllib.parse, urllib.request
 from datetime import datetime, timezone
+import sys as _s2, os as _o2; _s2.path.insert(0, _o2.path.dirname(_o2.path.abspath(__file__))); import units as U   # Dec 17 unit rule
 
 PLUTO = "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/MAPPLUTO/FeatureServer/0/query"
 STATIONS = "https://data.ny.gov/resource/39hk-dx4f.json?$limit=1000"
@@ -75,7 +76,7 @@ def main():
     out = []
     for a in rows:
         fa = round(a["LotArea"] * a["ResidFAR"])
-        lo, hi = fa // 900, fa // 680
+        lo, hi = U.design_units(fa, 900), U.lawful_units(fa)   # Dec 17: hi = lawful max (ZR §23-52, >=0.75 rounds up); lo = a 900 SF design scenario
         if lo < 10 or hi > 150:  # BOUNTY target: 10 to ~100 units
             continue
         z = a["ZoneDist1"] or ""

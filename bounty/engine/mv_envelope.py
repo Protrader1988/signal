@@ -73,7 +73,7 @@ def env(d, lot, pk, geom=None):
         bsf = cov * lot * (st - 1)   # mixed-use form: ground floor commercial, residential above
         mr = MROW.get(pk)
         if mr and (mr.get("res_gsf") or "").strip():   # Muse's verified envelope: residential GSF = min(coverage x lot, plate cap) x (stories - 1)
-            bsf = float(mr["res_gsf"]); u = int(float(mr["units_795"]))
+            bsf = float(mr["res_gsf"]); u = int(float(mr["units_795"]))   # the White Plains envelope file's own column (a town design count, not ZR §23-52)
             return u, bsf, f"§267-19.A {t} (GEOMETRY-MEASURED width {f:.1f} ft): {st} stories, {cov:.0%} coverage with the tier plate cap ({int(float(mr['plate_sf'])):,} SF plate); residential on floors 2-{st} (ground floor commercial); envelope per Muse's mx1-geometry-widths file", cond + "; Planning Board story bonus discretionary, not priced; " + "; ".join(xf)
         return math.floor(bsf / DIV), bsf, f"§267-19.A {t} (GEOMETRY-MEASURED width {f:.1f} ft): {st} stories, {cov:.0%} coverage; residential on floors 2-{st} (ground floor commercial)", cond + "; Planning Board story bonus discretionary, not priced; " + "; ".join(xf)
     if d.startswith("MVW"):

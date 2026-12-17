@@ -45,7 +45,7 @@ const outTop = stageDir(outTopFinal);   // Dec 15: the top briefs are built in t
 const allDir = process.env.OFFMARKET_ALL_DIR || null;
 const sec = (md, n) => md.split(/\n## /).find((s) => s.startsWith(`${n}.`)) || "";
 const esc = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-const cols = ["om_rank", "finder_rank", "key", "address", "district", "units_680", "price_basis", "verdict", "our_ceiling", "open", "settle", "walk", "terms", "recycle_breakeven_psf", "room_over_floor_psf", "best_stack", "best_stack_be", "lane", "blockers", "brief"];
+const cols = ["om_rank", "finder_rank", "key", "address", "district", "units_lawful", "price_basis", "verdict", "our_ceiling", "open", "settle", "walk", "terms", "recycle_breakeven_psf", "room_over_floor_psf", "best_stack", "best_stack_be", "lane", "blockers", "brief"];
 const t0 = Date.now(); let errs = 0; const done = [], promote = [];
 // 1. brief every selected row (md kept only where it will be written)
 const tmp = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || "/tmp", "om-"));
@@ -70,7 +70,7 @@ for (const [i, d] of done.entries()) {
   const batch = `b${String(Math.floor(i / BATCH) + 1).padStart(2, "0")}`, src = path.join(tmp, d.fname), row = d.b.row;
   if (i < TOP) fs.copyFileSync(src, path.join(outTop, d.fname));
   if (allDir) { fs.mkdirSync(path.join(allDir, batch), { recursive: true }); fs.copyFileSync(src, path.join(allDir, batch, d.fname)); }
-  lines.push([i + 1, d.r.rank, d.b.key, row.address, d.r.district, d.r.units_680, d.basis, d.v, d.ceil, row.open, row.settle, row.walk,
+  lines.push([i + 1, d.r.rank, d.b.key, row.address, d.r.district, d.r.units_lawful, d.basis, d.v, d.ceil, row.open, row.settle, row.walk,
     row.walk === "" ? "" : +row.walk <= 2000000 ? "cash" : "financed", row.recycle_breakeven_psf, d.best > -1e8 ? (d.best - 200).toFixed(2) : "", row.subsidy_best, row.subsidy_best_be, row.lane, d.blk,
     i < TOP ? `bounty/data/offmarket/top/${d.fname}` : `release asset offmarket-briefs (${batch}/${d.fname})`].map(esc).join(","));
 }

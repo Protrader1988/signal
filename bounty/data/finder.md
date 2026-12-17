@@ -3,59 +3,59 @@
 Snapshot: MapPLUTO 26v3 (extracted 2026-12-06); ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published); DOF roll 2027; updated 2026-09-14
 
 89,169 Bronx lots scanned · 30,404 in R6+ / C-equivalent / MX districts · excluded {"occupied multifamily":6495,"land use 08":382,"public owner":1122,"church-held":830,"regulated housing company / co-op":1583,"land use 09":70,"transport / utility":37,"condominium":199} · 11,064 underbuilt
-12,677 candidates: 11121 single lots, 1553 assemblages / clusters, 690 same-owner zoning lots, 5 filed zoning lots (DOB NOW, claimed), 19438 R4A/R5 screen rows (finder_lowdensity.csv), 34 listings
-Ranking: the pipeline band (10-150 units @795) first, by units weighted by distance under the $120 line; then every listing; then larger and smaller sites.
+13,011 candidates: 11455 single lots, 1553 assemblages / clusters, 691 same-owner zoning lots, 5 filed zoning lots (DOB NOW, claimed), 42734 R4A/R5 screen rows (finder_lowdensity.csv), 34 listings
+Ranking: the pipeline band (10-150 lawful units, ZR §23-52) first, by units weighted by distance under the $120 line, a lot set with an ACRIS deed since 2025-12 after the unsold ones; then every listing; then larger and smaller sites.
 Price basis for off-market rows is DOF market value (a proxy, not an ask). Letter-ready requires an ACRIS owner match; mailing addresses only where a deed states one.
 
-| # | band | kind | address | district | units @795 | BSF std | ceiling @$120 | $/BSF | owner check |
+| # | band | kind | address | district | lawful units (§23-52) | BSF std | ceiling @$120 | $/BSF | owner check |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | pipeline band | off-market · coverage 24% | 771 EAST 182 STREET | R7-1 | 150 | 120,000 | $14,400,000 | — | ACRIS-confirmed |
-| 2 | pipeline band | off-market · pre-1970 low-rise (1965, 1 fl) | 3151 WESTCHESTER AVENUE | R6 | 150 | 119,713 | $14,365,560 | — | ACRIS-confirmed |
-| 3 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 541 EAST 149 STREET + 501 EAST 149 STREET | R6 | 150 | 119,850 | $14,382,000 | — | ACRIS-confirmed |
-| 4 | pipeline band | off-market · one-story | 499 EAST 163 STREET | M1-1/R7-2 | 149 | 118,469 | $14,216,280 | — | ACRIS-confirmed |
-| 5 | pipeline band | off-market · assemblage (8 lots) | 3989 SAXON AVENUE + 3987 SAXON AVENUE + 3985 SAXON AVENUE + 3983 SAXON AVENUE + 3981 SAXON AVENUE + 3977 SAXON AVENUE + 3975 SAXON AVENUE + 3973 SAXON AVENUE | R7-1 | 149 | 118,904 | $14,268,480 | — | ACRIS-confirmed |
-| 6 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 46 EAST 167 STREET + 50 EAST 167 STREET | R9A/R8A/R8 | 149 | 118,964 | $14,275,680 | — | ACRIS mismatch: last deed to ER EAST 167 |
-| 7 | pipeline band | off-market · pre-1970 low-rise (1956, 1 fl) | 1701 STORY AVENUE | R6 | 148 | 118,426 | $14,211,120 | — | ACRIS-confirmed |
-| 8 | pipeline band | off-market · vacant | 1428 EDGEWATER ROAD | R7-3 | 147 | 117,475 | $14,097,000 | — | ACRIS-confirmed |
-| 9 | pipeline band | off-market · vacant | 2742 WEBSTER AVENUE | C4-5D | 147 | 117,390 | $14,086,800 | — | ACRIS-confirmed |
-| 10 | pipeline band | off-market · assemblage (7 lots) | 1710 TOWNSEND AVENUE + 1712 TOWNSEND AVENUE + 1714 TOWNSEND AVENUE + 1716 TOWNSEND AVENUE + 1720 TOWNSEND AVENUE + 1722 TOWNSEND AVENUE + 1724 TOWNSEND AVENUE | R8 | 146 | 116,493 | $13,979,160 | — | ACRIS-confirmed |
-| 11 | pipeline band | off-market · assemblage (5 lots) | 1847 WASHINGTON AVENUE + 1837 WASHINGTON AVENUE + 1835 WASHINGTON AVENUE + 1833 WASHINGTON AVENUE + 1827 WASHINGTON AVENUE | M1-4/R7A | 146 | 116,144 | $13,937,280 | — | ACRIS mismatch: last deed to NYC PUBLIC  |
-| 12 | pipeline band | off-market · pre-1970 low-rise (1931, 2 fl) | 356 WALTON AVENUE | C6-2A | 145 | 115,668 | $13,880,160 | — | ACRIS-confirmed |
-| 13 | pipeline band | off-market · one-story | 801 EAST GUN HILL ROAD | R6A | 145 | 115,881 | $13,905,720 | — | ACRIS-confirmed |
-| 14 | pipeline band | off-market · assemblage (3 lots) | 253 EAST 204 STREET + 243 EAST 204 STREET + 241 EAST 204 STREET | R8 | 145 | 115,742 | $13,889,040 | — | ACRIS mismatch: last deed to CZERNY 204  |
-| 15 | pipeline band | off-market · vacant | 2136 CROTONA PARKWAY | R8 | 144 | 114,621 | $13,754,520 | — | ACRIS-confirmed |
-| 16 | pipeline band | off-market · assemblage (3 lots) | 14 WEST BURNSIDE AVENUE + 2 WEST BURNSIDE AVENUE + 2021 JEROME AVENUE | C4-4D | 144 | 115,030 | $13,803,600 | — | ACRIS-confirmed |
-| 17 | pipeline band | off-market · coverage 14% | 481 EAST 163 STREET | M1-1/R7-2 | 143 | 114,309 | $13,717,080 | — | ACRIS mismatch: last deed to NYC ECONOMI |
-| 18 | pipeline band | off-market · vacant |  STORY AVENUE | R6 | 143 | 114,220 | $13,706,400 | — | ACRIS-confirmed |
-| 19 | pipeline band | off-market · vacant |  LAFAYETTE AVENUE | R6 | 143 | 114,217 | $13,706,040 | — | ACRIS-confirmed |
-| 20 | pipeline band | off-market · assemblage (4 lots) | 286 EAST BURNSIDE AVENUE + 292 EAST BURNSIDE AVENUE + 294 EAST BURNSIDE AVENUE + 1969 RYER AVENUE | R8/R7-1 | 143 | 114,329 | $13,719,480 | — | ACRIS-confirmed |
-| 21 | pipeline band | off-market · assemblage (6 lots) | 3562 JEROME AVENUE + 3566 JEROME AVENUE + 3568 JEROME AVENUE + 3570 JEROME AVENUE + 3578 JEROME AVENUE + 3584 JEROME AVENUE | R7-1 | 143 | 114,160 | $13,699,200 | — | ACRIS-confirmed |
-| 22 | pipeline band | off-market · vacant | 112 EAST 167 STREET | R8A/R8 | 142 | 113,561 | $13,627,320 | — | ACRIS-confirmed |
-| 23 | pipeline band | off-market · assemblage (4 lots) | 2477 WEBSTER AVENUE + 2475 WEBSTER AVENUE + 2473 WEBSTER AVENUE + 2469 WEBSTER AVENUE | R7-1 | 141 | 112,800 | $13,536,000 | — | ACRIS-confirmed |
-| 24 | pipeline band | off-market · vacant | 945 WHITE PLAINS ROAD | R6 | 140 | 111,692 | $13,403,040 | — | ACRIS-confirmed |
-| 25 | pipeline band | off-market · assemblage (8 lots) | 1491 BASSETT AVENUE + 1485 BASSETT AVENUE + 1465 BASSETT AVENUE + 1461 BASSETT AVENUE + 1459 BASSETT AVENUE + 1455 BASSETT AVENUE + 1439 BASSETT AVENUE + 1437 BASSETT AVENUE | C4-4 | 140 | 111,800 | $13,416,000 | — | pending: not in the ACRIS watch yet (add |
-| 26 | pipeline band | off-market · same-owner zoning lot (6 lots, owner-matched; vacant/garage lots included) | 1116 WASHINGTON AVENUE + 1122 WASHINGTON AVENUE + 3421 3 AVENUE + 3417 3 AVENUE + 3415 3 AVENUE + 3413 3 AVENUE | M1-1/R7-2 | 140 | 111,435 | $13,372,200 | — | ACRIS-confirmed |
-| 27 | pipeline band | off-market · assemblage (3 lots) | 255 EAST TREMONT AVENUE + 251 EAST TREMONT AVENUE + 239 EAST TREMONT AVENUE | R8 | 139 | 110,837 | $13,300,440 | — | ACRIS mismatch: last deed to 255 E. TREM |
-| 28 | pipeline band | off-market · coverage 13% | 85 BRUCKNER BOULEVARD | M1-2/R6A | 138 | 110,400 | $13,248,000 | — | ACRIS-confirmed |
-| 29 | pipeline band | off-market · pre-1970 low-rise (1937, 1 fl) | 62 EAST 161 STREET | C6-3D | 138 | 109,710 | $13,165,200 | — | ACRIS mismatch: last deed to none |
-| 30 | pipeline band | off-market · pre-1970 low-rise (1959, 2 fl) | 2500 CROTONA AVENUE | C4-5D | 138 | 109,887 | $13,186,440 | — | ACRIS-confirmed |
-| 31 | pipeline band | off-market · coverage 8% | 2543 EAST TREMONT AVENUE | R6-1 | 138 | 110,202 | $13,224,240 | — | ACRIS-confirmed |
-| 32 | pipeline band | off-market · assemblage (2 lots) | 1311 UNIVERSITY AVENUE + 1300 WEST 169 STREET | R7-1 | 138 | 110,190 | $13,222,800 | — | ACRIS-confirmed |
-| 33 | pipeline band | off-market · assemblage (6 lots) | 540 ST PAULS PLACE + 544 ST PAULS PLACE + 548 ST PAULS PLACE + 552 ST PAULS PLACE + 556 ST PAULS PLACE + 1417 FULTON AVENUE | R7-1 | 137 | 108,923 | $13,070,760 | — | ACRIS mismatch: last deed to NYC PUBLIC  |
-| 34 | pipeline band | off-market · same-owner zoning lot (3 lots, owner-matched; vacant/garage lots included) | 3701 RIVERDALE AVENUE +  TULFAN TERRACE + 3601 RIVERDALE AVENUE | R6 | 137 | 109,473 | $13,136,760 | — | ACRIS-confirmed |
-| 35 | pipeline band | off-market · one-story | 620 EAST FORDHAM ROAD | C4-5D | 136 | 108,191 | $12,982,920 | — | ACRIS mismatch: last deed to COMMERCE BA |
-| 36 | pipeline band | off-market · assemblage (8 lots) | 1178 GRANT AVENUE + 1180 GRANT AVENUE + 1182 GRANT AVENUE + 1184 GRANT AVENUE + 1186 GRANT AVENUE + 1188 GRANT AVENUE + 1190 GRANT AVENUE + 250 EAST 167 STREET | R7-1 | 136 | 108,367 | $13,004,040 | — | pending: not in the ACRIS watch yet (add |
-| 37 | pipeline band | off-market · assemblage (2 lots) | 2330 GRAND CONCOURSE + 2332 GRAND CONCOURSE | R8 | 136 | 108,203 | $12,984,360 | — | ACRIS-confirmed |
-| 38 | pipeline band | off-market · assemblage (2 lots) | 2879 VALENTINE AVENUE + 2873 VALENTINE AVENUE | R8 | 136 | 108,360 | $13,003,200 | — | ACRIS-confirmed |
-| 39 | pipeline band | off-market · assemblage (4 lots) | 79 EAST KINGSBRIDGE RD + 69 EAST KINGSBRIDGE RD + 61 EAST KINGSBRIDGE RD + 57 EAST KINGSBRIDGE RD | R8 | 134 | 106,675 | $12,801,000 | — | ACRIS-confirmed |
-| 40 | pipeline band | off-market · pre-1970 low-rise (1957, 2 fl) | 110 EAST 138TH STREET | R7-2 | 133 | 105,973 | $12,716,760 | — | ACRIS-confirmed |
-| 41 | pipeline band | off-market · vacant |  SEDGWICK AVENUE | R7-1/C8-1 | 133 | 106,255 | $12,750,600 | — | ACRIS-confirmed |
-| 42 | pipeline band | off-market · assemblage (6 lots) | 1364 PLIMPTON AVENUE + 1366 PLIMPTON AVENUE + 1368 PLIMPTON AVENUE + 1372 PLIMPTON AVENUE + 1376 PLIMPTON AVENUE + 1380 PLIMPTON AVENUE | R7-1/R8A | 133 | 106,283 | $12,753,960 | — | ACRIS-confirmed |
-| 43 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 2070 JEROME AVENUE + 2080 JEROME AVENUE | R7A | 133 | 106,500 | $12,780,000 | — | ACRIS-confirmed |
-| 44 | pipeline band | off-market · vacant | 4428 3 AVENUE | R7-1 | 132 | 105,408 | $12,648,960 | — | ACRIS-confirmed |
-| 45 | pipeline band | off-market · pre-1970 low-rise (1961, 1 fl) | 863 SOUNDVIEW AVENUE | R6 | 132 | 105,490 | $12,658,800 | — | ACRIS-confirmed |
-| 46 | pipeline band | off-market · assemblage (7 lots) | 2981 VALENTINE AVENUE + 2979 VALENTINE AVENUE + 2977 VALENTINE AVENUE + 2975 VALENTINE AVENUE + 2973 VALENTINE AVENUE + 2971 VALENTINE AVENUE + 2969 VALENTINE AVENUE | R8 | 132 | 105,452 | $12,654,240 | — | ACRIS mismatch: last deed to 2981 VALENT |
-| 47 | pipeline band | off-market · same-owner zoning lot (4 lots, owner-matched; vacant/garage lots included) | 300 EAST FORDHAM ROAD + 302 EAST FORDHAM ROAD + 306 EAST FORDHAM ROAD + 308 EAST FORDHAM ROAD | C4-4 | 132 | 104,960 | $12,595,200 | — | pending: not in the ACRIS watch yet (add |
-| 48 | pipeline band | off-market · pre-1970 low-rise (1931, 1 fl) | 4226 3 AVENUE | C4-5X | 131 | 104,625 | $12,555,000 | — | ACRIS-confirmed |
-| 49 | pipeline band | off-market · assemblage (5 lots) | 642 TRINITY AVENUE + 644 WESTCHESTER AVENUE + 654 WESTCHESTER AVENUE + 660 WESTCHESTER AVENUE + 651 JACKSON AVENUE | R7-1 | 131 | 104,612 | $12,553,440 | — | ACRIS mismatch: last deed to none / JANE |
-| 50 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 565 WEST 235 STREET + 3501 JOHNSON AVENUE | R6A | 131 | 104,625 | $12,555,000 | — | pending: not in the ACRIS watch yet (add |
+| 1 | pipeline band | off-market · pre-1970 low-rise (1925, 1 fl) | 1526 GRAND CONCOURSE | R8 | 149 | 101,750 | $12,210,000 | — | ACRIS-confirmed |
+| 2 | pipeline band | off-market · assemblage (2 lots) | 1783 WEST FARMS ROAD + 1775 WEST FARMS ROAD | R7X/R7A | 149 | 101,442 | $12,173,040 | — | ACRIS-confirmed |
+| 3 | pipeline band | off-market · assemblage (4 lots) | 753 EAST TREMONT AVENUE + 751 EAST TREMONT AVENUE + 741 EAST TREMONT AVENUE + 737 EAST TREMONT AVENUE | C4-4A | 149 | 101,224 | $12,146,880 | — | ACRIS-confirmed |
+| 4 | pipeline band | off-market · assemblage (3 lots) | 212 WEST 231 STREET + 202 WEST 231 STREET + 5547 BROADWAY | R6 | 149 | 101,738 | $12,208,560 | — | ACRIS mismatch: last deed to GODWIN TERR |
+| 5 | pipeline band | off-market · same-owner zoning lot (5 lots, owner-matched; vacant/garage lots included) | EAST 160 STREET + EAST 160 STREET + EAST 160 STREET + EAST 160 STREET + 815 WESTCHESTER AVENUE | R6 | 149 | 101,818 | $12,218,160 | — | ACRIS-confirmed |
+| 6 | pipeline band | off-market · coverage 16% | 925 HUNTS POINT AVENUE | C4-5X | 148 | 100,505 | $12,060,600 | — | ACRIS-confirmed |
+| 7 | pipeline band | off-market · vacant |  CLAREMONT PARKWAY | R7-1 | 148 | 101,136 | $12,136,320 | — | ACRIS-confirmed |
+| 8 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 2409 JEROME AVENUE +  JEROME AVENUE | R7-1 | 148 | 100,725 | $12,087,000 | — | ACRIS-confirmed |
+| 9 | pipeline band | off-market · coverage 29% | 50 EAST 167 STREET | R8A/R9A/R8 | 147 | 100,164 | $12,019,680 | — | ACRIS-confirmed |
+| 10 | pipeline band | off-market · one-story | 980 SOUTHERN BOULEVARD | C4-4 | 147 | 99,856 | $11,982,720 | — | ACRIS-confirmed |
+| 11 | pipeline band | off-market · pre-1970 low-rise (1928, 2 fl) | 1370 JEROME AVENUE | R8A | 147 | 100,353 | $12,042,360 | — | ACRIS-confirmed |
+| 12 | pipeline band | off-market · pre-1970 low-rise (1968, 2 fl) | 1733 EASTCHESTER ROAD | C4-4 | 147 | 100,253 | $12,030,360 | — | ACRIS-confirmed |
+| 13 | pipeline band | off-market · assemblage (3 lots) | 2515 WEBSTER AVENUE + 2511 WEBSTER AVENUE + 2489 WEBSTER AVENUE | C4-4/R7-1 | 147 | 99,981 | $11,997,720 | — | ACRIS-confirmed |
+| 14 | pipeline band | off-market · assemblage (6 lots) | 2758 MORRIS AVENUE + 2760 MORRIS AVENUE + 2762 MORRIS AVENUE + 2764 MORRIS AVENUE +  MORRIS AVENUE + 2778 MORRIS AVENUE | R8 | 147 | 100,353 | $12,042,360 | — | ACRIS-confirmed |
+| 15 | pipeline band | off-market · assemblage (3 lots) | 3509 JEROME AVENUE + 3491 JEROME AVENUE + 3469 JEROME AVENUE | R7-1 | 147 | 100,000 | $12,000,000 | — | ACRIS-confirmed |
+| 16 | pipeline band | off-market · assemblage (5 lots) |  WEBSTER AVENUE + 2470 WEBSTER AVENUE + 2472 WEBSTER AVENUE + 408 EAST 189 STREET + 416 EAST 189 STREET | C4-5X | 146 | 99,655 | $11,958,600 | — | ACRIS-confirmed |
+| 17 | pipeline band | off-market · assemblage (5 lots) | 52 EAST KINGSBRIDGE RD + 54 EAST KINGSBRIDGE RD + 56 EAST KINGSBRIDGE RD + 58 EAST KINGSBRIDGE RD + 60 EAST KINGSBRIDGE RD | R8 | 146 | 99,574 | $11,948,880 | — | ACRIS-confirmed |
+| 18 | pipeline band | off-market · same-owner zoning lot (2 lots, owner-matched; vacant/garage lots included) | 927 SOUTHERN BOULEVARD + 911 SOUTHERN BOULEVARD | R7-1 | 146 | 99,711 | $11,965,320 | — | ACRIS-confirmed |
+| 19 | pipeline band | off-market · pre-1970 low-rise (1948, 2 fl) | 2265 EAST TREMONT AVENUE | R7-2 | 145 | 98,584 | $11,830,080 | — | ACRIS-confirmed |
+| 20 | pipeline band | off-market · assemblage (6 lots) | 1042 WASHINGTON AVENUE + 1046 WASHINGTON AVENUE + 1048 WASHINGTON AVENUE + 1054 WASHINGTON AVENUE + 1056 WASHINGTON AVENUE + 1060 WASHINGTON AVENUE | M1-1/R7-2 | 145 | 98,769 | $11,852,280 | — | ACRIS mismatch: last deed to MHDN MANAGE |
+| 21 | pipeline band | off-market · same-owner zoning lot (4 lots, owner-matched; vacant/garage lots included) | 1472 JEROME AVENUE + 1474 JEROME AVENUE + 1480 JEROME AVENUE +  JEROME AVENUE | R7A/R8 | 145 | 99,055 | $11,886,600 | — | ACRIS-confirmed |
+| 22 | pipeline band | off-market · pre-1970 low-rise (1928, 2 fl) | 367 GRAND CONCOURSE | C6-2A | 144 | 98,126 | $11,775,120 | — | ACRIS-confirmed |
+| 23 | pipeline band | off-market · pre-1970 low-rise (1915, 2 fl) | 1026 SOUTHERN BOULEVARD | C4-4/R7-1 | 143 | 97,727 | $11,727,240 | — | ACRIS-confirmed |
+| 24 | pipeline band | off-market · pre-1970 low-rise (1952, 2 fl) | 34 MARCONI STREET | C4-4 | 142 | 97,008 | $11,640,960 | — | ACRIS-confirmed |
+| 25 | pipeline band | off-market · assemblage (2 lots) | 4225 WEBSTER AVENUE + 4219 WEBSTER AVENUE | R7A | 142 | 96,868 | $11,624,160 | — | ACRIS-confirmed |
+| 26 | pipeline band | off-market · pre-1970 low-rise (1962, 1 fl) | 302 RIDER AVENUE | M1-4/R7A | 141 | 96,088 | $11,530,560 | — | ACRIS-confirmed |
+| 27 | pipeline band | off-market · pre-1970 low-rise (1950, 2 fl) | 59 EAST 167 STREET | R8A | 141 | 96,105 | $11,532,600 | — | ACRIS-confirmed |
+| 28 | pipeline band | off-market · assemblage (2 lots) | 4300 WHITE PLAINS ROAD + 4332 WHITE PLAINS ROAD | R6 | 141 | 96,300 | $11,556,000 | — | ACRIS mismatch: last deed to 42-43 WHITE |
+| 29 | pipeline band | off-market · vacant | 395 GRAND CONCOURSE | C6-2A | 140 | 95,375 | $11,445,000 | — | ACRIS-confirmed |
+| 30 | pipeline band | off-market · vacant |  EXTERIOR STREET | R7-2 | 140 | 95,432 | $11,451,840 | — | ACRIS mismatch: last deed to none |
+| 31 | pipeline band | off-market · vacant |  DR KAZIMIROFF BLVD | R6 | 140 | 95,044 | $11,405,280 | — | ACRIS-confirmed |
+| 32 | pipeline band | off-market · one-story | 3510 BRONXWOOD AVENUE | R6A | 140 | 95,700 | $11,484,000 | — | ACRIS-confirmed |
+| 33 | pipeline band | off-market · pre-1970 low-rise (1933, 1 fl) |  BRUCKNER BOULEVARD | M1-5/R8A | 139 | 94,755 | $11,370,600 | — | ACRIS mismatch: last deed to none |
+| 34 | pipeline band | off-market · assemblage (8 lots) | 879 MACY PLACE + 877 MACY PLACE + 873 MACY PLACE + 871 MACY PLACE + 867 MACY PLACE + 863 MACY PLACE + 861 MACY PLACE + 859 MACY PLACE | R7-1 | 139 | 94,600 | $11,352,000 | — | ACRIS-confirmed |
+| 35 | pipeline band | off-market · assemblage (3 lots) | 7 EAST 172 STREET + 1506 JEROME AVENUE + 1510 JEROME AVENUE | R8/R7A | 139 | 94,528 | $11,343,360 | — | ACRIS-confirmed |
+| 36 | pipeline band | off-market · assemblage (3 lots) | 1885 BATHGATE AVENUE + 1873 BATHGATE AVENUE + 1869 BATHGATE AVENUE | M1-4/R7A | 139 | 94,416 | $11,329,920 | — | ACRIS-confirmed |
+| 37 | pipeline band | off-market · assemblage (7 lots) | 900 EAST GUN HILL ROAD + 908 EAST GUN HILL ROAD + 910 EAST GUN HILL ROAD + 914 EAST GUN HILL ROAD +  EAST GUN HILL ROAD +  EAST GUN HILL ROAD + 938 EAST GUN HILL ROAD | R6A/R4 | 139 | 94,823 | $11,378,760 | — | ACRIS mismatch: last deed to STEPHEN A R |
+| 38 | pipeline band | off-market · pre-1970 low-rise (1950, 1 fl) | 2262 GRAND CONCOURSE | R8 | 138 | 94,213 | $11,305,560 | — | ACRIS-confirmed |
+| 39 | pipeline band | off-market · assemblage (3 lots) | 16 WEST MT EDEN AVENUE + 2 WEST MT EDEN AVENUE + 1565 JEROME AVENUE | R7A | 138 | 93,696 | $11,243,520 | — | ACRIS-confirmed |
+| 40 | pipeline band | off-market · same-owner zoning lot (3 lots, owner-matched; vacant/garage lots included) | 2964 JEROME AVENUE + 2 BEDFORD PARK BLVD + 18 BEDFORD PARK BLVD | R8 | 138 | 93,715 | $11,245,800 | — | ACRIS-confirmed |
+| 41 | pipeline band | off-market · pre-1970 low-rise (1927, 1 fl) | 76 EAST 161 STREET | C6-3D | 137 | 93,384 | $11,206,080 | — | ACRIS-confirmed |
+| 42 | pipeline band | off-market · vacant | 4241 WEBSTER AVENUE | R7A | 137 | 93,000 | $11,160,000 | — | ACRIS-confirmed |
+| 43 | pipeline band | off-market · assemblage (4 lots) | 1552 INWOOD AVENUE + 1558 INWOOD AVENUE + 1560 INWOOD AVENUE + 1562 INWOOD AVENUE | R7A | 137 | 93,600 | $11,232,000 | — | ACRIS mismatch: last deed to INWOOD REDI |
+| 44 | pipeline band | off-market · assemblage (7 lots) | 101 EAST 196 STREET + 2720 CRESTON AVENUE + 2722 CRESTON AVENUE + 2724 CRESTON AVENUE + 2726 CRESTON AVENUE + 2728 CRESTON AVENUE + 2730 CRESTON AVENUE | R8 | 137 | 93,611 | $11,233,320 | — | ACRIS mismatch: last deed to RAYSON REAL |
+| 45 | pipeline band | off-market · assemblage (4 lots) | 3733 RIVERDALE AVENUE + 3701 RIVERDALE AVENUE + 511 TULFAN TERRACE + 515 TULFAN TERRACE | R6 | 137 | 93,406 | $11,208,720 | — | ACRIS mismatch: last deed to 3733 RIVERD |
+| 46 | pipeline band | off-market · one-story | 2111 CLINTON AVENUE | R7-1 | 136 | 92,911 | $11,149,320 | — | ACRIS-confirmed |
+| 47 | pipeline band | off-market · assemblage (6 lots) | 1464 SOUTHERN BOULEVARD + 1466 SOUTHERN BOULEVARD +  SOUTHERN BOULEVARD + 1478 SOUTHERN BOULEVARD + 1482 SOUTHERN BOULEVARD + 1486 SOUTHERN BOULEVARD | R7-1 | 136 | 92,404 | $11,088,480 | — | ACRIS-confirmed |
+| 48 | pipeline band | off-market · assemblage (6 lots) | 2803 MORRIS AVENUE + 2801 MORRIS AVENUE + 2797 MORRIS AVENUE + 2795 MORRIS AVENUE +  MORRIS AVENUE + 2789 MORRIS AVENUE | R8 | 136 | 92,413 | $11,089,560 | — | ACRIS mismatch: last deed to SMV NOTARY  |
+| 49 | pipeline band | off-market · assemblage (2 lots) | 1816 EASTCHESTER ROAD + 1820 EASTCHESTER ROAD | C4-4 | 136 | 92,644 | $11,117,280 | — | ACRIS-confirmed |
+| 50 | pipeline band | off-market · same-owner zoning lot (3 lots, owner-matched; vacant/garage lots included) | 1842 EASTCHESTER ROAD + 1848 EASTCHESTER ROAD + 1850 EASTCHESTER ROAD | C4-4 | 136 | 92,760 | $11,131,200 | — | ACRIS-confirmed |

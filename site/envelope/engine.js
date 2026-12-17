@@ -5,6 +5,7 @@
 // 10 ft floor-to-floor; plates below the base height are cut by lot coverage and the rear yard; plates
 // above the base also set back from every street wall. Lots are judged AS IF VACANT.
 import * as R from "./rules_nyc.js";
+import { lawfulUnits, designUnits } from "./units.js";
 
 const round = (x, d = 0) => { const k = 10 ** d; return Math.round(x * k) / k; };
 
@@ -182,7 +183,7 @@ export function analyze(lots, opts = {}) {
     const basis = t === "std"
       ? (wideLots.length ? `standard · wide-street row (ZR §23-22 fn 1, site attribute: ${wideLots.length === site.lots.length ? "whole site" : wideLots.length + " of " + site.lots.length + " lots"} within 100 ft of a wide street)` : "standard")
       : (anyMIH ? "affordable · MIH / UAP (lot in an MIH area)" : "affordable · UAP (lot not in an MIH area)");
-    const tier = { basis, zfa: z, unitsDUF: Math.floor(z / R.DUF), unitsPlanning: Math.floor(z / R.PLANNING_SF_PER_UNIT), cite: R.SRC.far };
+    const tier = { basis, zfa: z, unitsLawful: lawfulUnits(z), unitsDesign795: designUnits(z), cite: R.SRC.far };
     if (gov && !R.LOW_DENSITY.test(gov.district) && R.HEIGHT[gov.district]) {
       const jxH = lots.some((l) => jeromeR8A(gov.district, l, opts.inMIH));
       const h = jxH ? { ...heightRow("R8", true, t, false), note: "ZR §141-25: R8 wide-street height and setback" } : heightRow(gov.district, wide, t, opts.inMIH);
@@ -202,8 +203,8 @@ export function analyze(lots, opts = {}) {
       tier.fittable = null; tier.fitRatio = null; tier.governing = z;
       tier.note = gov ? `${gov.district}: envelope geometry for R1-R5 (ZR §23-42) not modelled in Phase 1` : "no residential portion";
     }
-    tier.governingUnitsDUF = Math.floor(tier.governing / R.DUF);
-    tier.governingUnitsPlanning = Math.floor(tier.governing / R.PLANNING_SF_PER_UNIT);
+    tier.governingUnitsLawful = lawfulUnits(tier.governing);   // ZR §23-52: BSF / 680, fraction >= 0.75 rounds up (Dec 17)
+    tier.governingUnitsDesign795 = designUnits(tier.governing);   // design scenario at 795 SF average gross: never the as-of-right count
     result.tiers[t] = tier;
   }
   site.cites.add(R.SRC.duf);
@@ -243,12 +244,12 @@ export function analyze(lots, opts = {}) {
   // --- parking (constraint line) ---
   if (gov && !R.LOW_DENSITY.test(gov.district)) {
     result.parking = Object.entries(R.PARKING).map(([k, p]) => {
-      const u = s.governingUnitsDUF;
+      const u = s.governingUnitsLawful;
       const rate = p.std(gov.district, lotArea);
       let spaces = Math.ceil(u * rate);
       const waiver = p.waiver(gov.district, lotArea);
       if (spaces <= waiver) spaces = 0;
-      const uapAff = Math.max(0, result.tiers.uap.governingUnitsDUF - u);
+      const uapAff = Math.max(0, result.tiers.uap.governingUnitsLawful - u);
       return { zone: k, label: p.label, cite: p.cite, rate, spacesStandardTier: spaces,
                affordableRate: p.aff(gov.district), spacesOnAffordableUnits: Math.ceil(uapAff * p.aff(gov.district)),
                fitsAtGrade: spaces * 300 <= Math.max(0, lotArea - (s.geometry ? s.geometry.floors[0]?.plate || 0 : 0)) };

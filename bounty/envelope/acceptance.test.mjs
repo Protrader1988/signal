@@ -13,7 +13,7 @@ function check(name, ok, detail) { console.log(`${ok ? "PASS" : "FAIL"}  ${name}
   const s = analyze([{ bbl: "2028640021", address: "1337 Inwood Ave", lotArea: 12696, frontage: 72, depth: 177.56, lotType: "interior", zonedist: "R8A", wide: false }]);
   const t = s.result.tiers.std;
   check("1. 1337 Inwood Ave standard ZFA = 76,430 BSF", t.zfa === 76430, `${t.zfa} BSF`);
-  check("1. 1337 Inwood Ave ~96 units @795", t.unitsPlanning === 96, `${t.unitsPlanning} units @795, ${t.unitsDUF} legal max @680`);
+  check("1. 1337 Inwood Ave ~96 units @795", t.unitsDesign795 === 96, `${t.unitsDesign795} units @795, ${t.unitsLawful} legal max @680`);
   console.log(`      fittable ${t.fittable} SF, ratio ${t.fitRatio}, verdict ${s.result.verdict}`);
 }
 // 2. 121 E 169th St, Bronx — BBL 2028390081, R8 (narrow street), 4,200 SF, 50 x 84 ft
@@ -21,7 +21,7 @@ function check(name, ok, detail) { console.log(`${ok ? "PASS" : "FAIL"}  ${name}
   const s = analyze([{ bbl: "2028390081", address: "121 E 169th St", lotArea: 4200, frontage: 50, depth: 84, lotType: "interior", zonedist: "R8", wide: false }]);
   const t = s.result.tiers.std;
   check("2. 121 E 169th St standard ZFA ~ 25,280 BSF", near(t.zfa, 25280, 10), `${t.zfa} BSF (4,200 x 6.02)`);
-  check("2. 121 E 169th St ~31 units @795", t.unitsPlanning === 31, `${t.unitsPlanning} units`);
+  check("2. 121 E 169th St: lawful max 37 (25,284 / 680 = 37.18, ZR §23-52); design scenario @795 = 31.80, rounds up to 32 under the Dec 17 >= 0.75 rule", t.unitsLawful === 37 && t.unitsDesign795 === 32, `${t.unitsLawful} lawful / ${t.unitsDesign795} design`);
   console.log(`      fittable ${t.fittable} SF, ratio ${t.fitRatio}, verdict ${s.result.verdict}`);
 }
 // 3. Any R6 lot reads 2.20 / 3.90, never 2.43 (narrow street; ZR §23-22). PLUTO residfar 2.43 is ignored.
