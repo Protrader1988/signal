@@ -1,13 +1,11 @@
-# Guarded run: integrity (2026-12-17T18:26:18Z)
+# Guarded run: integrity (2026-12-17T18:32:15Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-17T18:16:30Z at code ee57597f. Inputs watched: 550 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-17T18:26:18Z at code 5fa50e54. Inputs watched: 551 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/weehawken-chapter23-opra-full.pdf (1,378,185 bytes)
-- ADDED bounty/inbox/weehawken-ra1-exhibit-a.pdf (287,214 bytes)
-- ADDED bounty/inbox/weehawken-zoning-maps-attachment2-with-ra1-exhibit-a.pdf (286,583 bytes)
+- ADDED bounty/inbox/edgewater-ord-2022-017.docx (26,543 bytes)
 
 ## Input-size guard (integrity)
 
