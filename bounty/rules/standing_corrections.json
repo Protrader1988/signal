@@ -142,6 +142,33 @@
    "set": {},
    "basis": "Verified tax-map geometry 3,292 SF replaces the MapPLUTO lot area for 761 E 182nd St.",
    "confirmed_by": "Muse, Dec 17, 2026 follow-up supply (relayed by Nikko)"
+  },
+  {
+   "id": "SC-2026-12-17-geom-2047050060",
+   "match": {
+    "address": "1148 E 211th St",
+    "town": "Bronx",
+    "bbl": "2047050060"
+   },
+   "lot": {
+    "bbl": "2047050060",
+    "lot_sf": 1950,
+    "basis": "DOF Digital Tax Map polygon (dataset i38t-6if2, record in bounty/inbox/polygon-2047050060.json, Muse commit e6bebbf) governs lot size: 1,950 SF (EPSG:2263 shoelace 1,950.2; PLUTO's 2,023 SF corroborates within 3.7%)",
+    "portions": [
+     {
+      "district": "R5",
+      "area": 1113.9
+     },
+     {
+      "district": "C8-1",
+      "area": 836.3
+     }
+    ],
+    "portions_source": "tax-map polygon x DCP zoning districts (snapshot zoning_districts.json.gz) intersected in EPSG:2263 on Dec 17, 2026: R5 1,113.9 SF + C8-1 836.3 SF = 1,950.2 SF (re-run, not rescaled)"
+   },
+   "set": {},
+   "basis": "Verified tax-map polygon 1,950 SF and its district intersection replace the MapPLUTO lot and the superseded 1,153 SF R5 portion for 1148 E 211th St.",
+   "confirmed_by": "Muse, Dec 17, 2026 B8 supply (relayed by Nikko)"
   }
  ]
 }

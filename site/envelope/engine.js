@@ -44,7 +44,32 @@ function heightRow(d, wide, tier, inMIH) {
  *  100 ft of a wide street and OUTSIDE Mandatory Inclusionary Housing areas takes the R8 wide-street floor area and
  *  height-and-setback rules. Everywhere else in J the underlying R8A rules apply. */
 export function jeromeR8A(district, lot, inMIH) {
-  return (lot?.special || []).includes("J") && district === "R8A" && !!lot?.wide && inMIH === false;
+  return (lot?.special || []).includes("J") && district === "R8A" && !!lot?.wide && lot?.streetInfo?.frontWidth != null && inMIH === false;   // verified wide only (Dec 17 ruling)
+}
+
+/** Nikko's wide-street ruling (Dec 17, 2026): the ZR §23-22 footnote row governs the part of a lot within 100 ft of a street
+ *  VERIFIED at 75 ft or more mapped width (Digital City Map); the remainder takes the base row; an unverified street width is
+ *  narrow-assumed. Front street: share of depth within 100 ft. A corner lot's verified-wide side street: share of frontage within
+ *  100 ft. Both: the union. Returns 0 when no verified-wide street touches the lot. */
+export function wideShareOf(lot, depth, opts = {}) {
+  const sw = lot.streetInfo || {};
+  const front = lot.wide && sw.frontWidth != null ? (depth > 0 ? Math.min(R.WIDE_REACH_FT, depth) / depth : 1) : 0;
+  // A corner lot's verified-wide SIDE street is held for a ruling (Dec 17): the engine figures Nikko adopted are front-street
+  // only. opts.withSide computes the side-street reading for the report; it never feeds an envelope until ruled.
+  const side = opts.withSide && lot.sideWide && sw.crossWidth != null && lot.lotType === "corner" && lot.frontage > 0 ? Math.min(R.WIDE_REACH_FT, lot.frontage) / lot.frontage : 0;
+  return 1 - (1 - front) * (1 - side);
+}
+/** The FAR-row label every envelope figure prints (fail-closed: the validator requires one of these three forms). */
+export function farRowLabel(lots, computed = []) {
+  return lots.map((lot, i) => {
+    const sw = lot.streetInfo || {}, d = lot.depth || 0, ws = wideShareOf(lot, d);
+    const streets = sw.street ? `${sw.street} ${sw.frontWidth ?? "?"} ft` : "front street";
+    const hasWideRow = (computed[i]?.portions || []).some((p) => p.wideShare);   // the wide row actually moved this lot's FAR
+    if (ws > 0 && !hasWideRow) return `FAR row: single row (district has no ZR §23-22 wide-street row; ${streets} mapped, DCM)`;
+    if (ws > 0) return `FAR row: wide-street (ZR §23-22 fn 1) on ${Math.round(ws * 100)}% of the lot within 100 ft of a verified wide street (${streets} mapped, DCM), base row on the remainder`;
+    if (sw.frontWidth != null) return `FAR row: base (street verified narrow: ${streets} mapped, DCM)`;
+    return "FAR row: base, narrow-assumed (street width not verified)";
+  }).filter((v, i, a) => a.indexOf(v) === i).join("; ");
 }
 
 /** FAR for one district portion of a lot, blending the wide-street row over the first 100 ft of depth. */
@@ -59,7 +84,7 @@ export function portionFAR(district, opts) {
   if (district === "R8" && tier === "uap" && inMIH !== false) wideVal = narrowRow[idx];
   const blended = wide && wideRow !== narrowRow;
   if (!blended) return { far: narrowRow[idx], wideShare: 0, cite: district === "R6" && !wide ? R.SRC.r6 : R.SRC.far };
-  const share = depth > 0 ? Math.min(R.WIDE_REACH_FT, depth) / depth : 1;
+  const share = opts.share != null ? opts.share : depth > 0 ? Math.min(R.WIDE_REACH_FT, depth) / depth : 1;
   return { far: share * wideVal + (1 - share) * narrowRow[idx], wideShare: share, wideFar: wideVal, narrowFar: narrowRow[idx],
            cite: `${R.SRC.far} (wide-street row within ${R.WIDE_REACH_FT} ft)` };
 }
@@ -142,8 +167,9 @@ export function analyze(lots, opts = {}) {
         districtsSeen.add(rd.district);
         const jx = jeromeR8A(rd.district, lot, opts.inMIH);
         if (jx) { row.special = "ZR §141-22: R8 wide-street floor area (Special Jerome Corridor, outside MIH)"; site.cites.add("ZR §141-22"); }
+        const ws = wideShareOf(lot, depth);
         for (const t of tiers) {
-          const f = jx ? portionFAR("R8", { wide: true, depth, tier: t, inMIH: false }) : portionFAR(rd.district, { wide: lot.wide, depth, tier: t, inMIH: opts.inMIH });
+          const f = jx ? portionFAR("R8", { wide: true, depth, tier: t, inMIH: false }) : portionFAR(rd.district, { wide: ws > 0, share: ws, depth, tier: t, inMIH: opts.inMIH });
           row.far[t] = round(f.far, 4); row.zfa[t] = area * f.far; row.farCite = f.cite;
           if (f.wideShare) row.wideShare = round(f.wideShare, 4);
           site.cites.add(f.cite);
@@ -175,6 +201,7 @@ export function analyze(lots, opts = {}) {
   site.summary = { lotArea: round(lotArea), frontage: round(frontage, 2), depth: round(depth, 2), lotType, wide, residentialArea: round(resArea) };
 
   const result = { tiers: {}, verdict: null };
+  site.farRow = farRowLabel(lots, site.lots);
   // basis labels: wide-street FAR is a SITE attribute of the standard tier (like corner / through), never an affordable tier
   const wideLots = site.lots.filter((l) => l.portions.some((p) => p.wideShare));
   const anyMIH = opts.inMIH === true;
@@ -183,7 +210,7 @@ export function analyze(lots, opts = {}) {
     const basis = t === "std"
       ? (wideLots.length ? `standard · wide-street row (ZR §23-22 fn 1, site attribute: ${wideLots.length === site.lots.length ? "whole site" : wideLots.length + " of " + site.lots.length + " lots"} within 100 ft of a wide street)` : "standard")
       : (anyMIH ? "affordable · MIH / UAP (lot in an MIH area)" : "affordable · UAP (lot not in an MIH area)");
-    const tier = { basis, zfa: z, unitsLawful: lawfulUnits(z), unitsDesign795: designUnits(z), cite: R.SRC.far };
+    const tier = { basis: `${basis} · ${site.farRow}`, farRow: site.farRow, zfa: z, unitsLawful: lawfulUnits(z), unitsDesign795: designUnits(z), cite: R.SRC.far };
     if (gov && !R.LOW_DENSITY.test(gov.district) && R.HEIGHT[gov.district]) {
       const jxH = lots.some((l) => jeromeR8A(gov.district, l, opts.inMIH));
       const h = jxH ? { ...heightRow("R8", true, t, false), note: "ZR §141-25: R8 wide-street height and setback" } : heightRow(gov.district, wide, t, opts.inMIH);
@@ -219,18 +246,18 @@ export function analyze(lots, opts = {}) {
 
   // --- understatement check: every bonus the lot qualifies for vs the Level 0 standard read ---
   const level0 = round(zfaNarrowOnly.std);
-  const upside = [];
+  const upside = [], included = [];
   const material = Math.max(0.10 * level0, 1000);
   const gStd = s.governing, gUap = result.tiers.uap.governing;
   if (wide && gStd - Math.min(level0, s.fittable ?? Infinity) > material)
-    upside.push({ tier: "wide-street FAR", delta: round(gStd - Math.min(level0, s.fittable ?? Infinity)), cite: R.SRC.far, site: true });
+    included.push({ tier: "wide-street FAR", delta: round(gStd - Math.min(level0, s.fittable ?? Infinity)), cite: R.SRC.far, site: true });   // Dec 17 ruling: counted in governing, so "included", never "upside"
   if (gUap - gStd > material) upside.push({ tier: opts.inMIH ? "MIH / UAP affordable tier" : "UAP affordable tier", delta: round(gUap - gStd), cite: R.SRC.far, site: false });
   if (lots.length > 1) {
     const solo = lots.map((l) => analyze([l], { ...opts, _inner: true }).result.tiers.std.governing).reduce((a, b) => a + b, 0);
     if (gStd - solo > material) upside.push({ tier: "assemblage (merged envelope)", delta: round(gStd - solo), cite: R.SRC.coverage, site: true });
   }
   result.level0 = level0;
-  result.upside = upside;
+  result.upside = upside; result.included = included;
   // verdict: site-driven upside only (wide street, assemblage); the affordable tier is shown, never a verdict trigger
   if (upside.some((u) => u.site) && result.verdict === "FITS") result.verdict = "UPSIDE FOUND";
 

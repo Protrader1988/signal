@@ -98,6 +98,8 @@ for (const r of rows.slice(1)) {
       `governing ${s.governing} SF std (${s.governingUnitsLawful} u lawful max, ZR §23-52 / ${s.governingUnitsDesign795} design @795)`,
       !fit2.error ? `Level 2 plate ${fit2.totalUnits} u (typical floor ${fit2.typical.units}, efficiency ${Math.round(fit2.efficiency * 100)}%${fit2.flags.length ? "; " + fit2.flags.map((x) => x.code).join(", ") : ""})` : "",
       site.result.upside.length ? "upside: " + site.result.upside.map((u) => `${u.tier} +${u.delta}`).join("; ") : "",
+      (site.result.included || []).length ? "included: " + site.result.included.map((u) => `${u.tier} +${u.delta} (in governing)`).join("; ") : "",
+      site.farRow,
       s.note || "", ...[...new Set(lots.map((l) => [l.splitNote, l.streetNote].filter(Boolean).join(", ")))],   // Dec 17 (Part B2): one line per distinct street / split note, not one per lot
       cs ? `${cs.state}: ${cs.note}` : "",
       `snapshot MapPLUTO ${snapDate}`,

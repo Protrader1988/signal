@@ -16,7 +16,10 @@ export function applyLotOverrides(S) {
     const l = base(b), o = LOT_OVERRIDES.get(String(b));
     if (!l || !o) return l;
     const pluto = l.lotArea;
-    return { ...l, lotArea: +o.lot_sf, depth: l.frontage ? +o.lot_sf / l.frontage : l.depth, lot_override: { pluto_sf: pluto, verified_sf: +o.lot_sf, basis: o.basis, id: o.id } };
+    const out = { ...l, lotArea: +o.lot_sf, depth: l.frontage ? +o.lot_sf / l.frontage : l.depth, lot_override: { pluto_sf: pluto, verified_sf: +o.lot_sf, basis: o.basis, id: o.id } };
+    // a verified split (district x verified polygon intersection) replaces the snapshot portions; never rescaled by hand
+    if (Array.isArray(o.portions) && o.portions.length) { out.portions = o.portions.map((p) => ({ district: p.district, area: +p.area })); out.portionSource = o.portions_source || o.basis; }
+    return out;
   };
   return S;
 }

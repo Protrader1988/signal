@@ -42,7 +42,7 @@ for (const [area, front] of [[5000, 50], [4278, 31], [2500, 25]]) {
 }
 // 6. Assemblage, E 180th St pattern — 745 / 747 / 749 E 180th St, each 20 x 135.67 ft, 2,713 SF, R7-1, E 180th wide (80 ft)
 {
-  const lot = (n, lotno) => ({ bbl: `203096000${lotno}`, address: `${n} E 180th St`, lotArea: 2713, frontage: 20, depth: 135.67, lotType: "interior", zonedist: "R7-1", wide: true });
+  const lot = (n, lotno) => ({ bbl: `203096000${lotno}`, address: `${n} E 180th St`, lotArea: 2713, frontage: 20, depth: 135.67, lotType: "interior", zonedist: "R7-1", wide: true, streetInfo: { street: "East 180 Street", frontWidth: 80 } });   // E 180th verified 80 ft (Dec 17 ruling: the wide row needs a verified width)
   const s = analyze([lot(745, 7), lot(747, 8), lot(749, 9)]);
   const t = s.result.tiers.std;
   check("6. one merged envelope", s.summary.frontage === 60 && s.summary.lotArea === 8139, `${s.summary.frontage} ft x ${s.summary.depth} ft, ${s.summary.lotArea} SF`);
@@ -76,7 +76,7 @@ for (const [area, front] of [[5000, 50], [4278, 31], [2500, 25]]) {
   const s = analyze([inwood], { inMIH: true });
   check("7. Inwood (J, narrow, MIH): 125 ft standard / 145 ft affordable", s.result.tiers.std.heights.height === 125 && s.result.tiers.uap.heights.height === 145,
         `${s.result.tiers.std.heights.base}/${s.result.tiers.std.heights.height} std, ${s.result.tiers.uap.heights.base}/${s.result.tiers.uap.heights.height} aff (ZR §23-432 R8A)`);
-  const w = analyze([{ ...inwood, wide: true }], { inMIH: false });
+  const w = analyze([{ ...inwood, wide: true, streetInfo: { street: "seed wide street", frontWidth: 100 } }], { inMIH: false });   // verified width (Dec 17 ruling)
   const share = 100 / 177.56, blend = Math.round((share * 7.2 + (1 - share) * 6.02) * 1e4) / 1e4;   // 7.20 on the first 100 ft (§141-22 -> §23-22 fn 1)
   check("7. J R8A on a wide street outside MIH: R8 wide-street rules (§141-22 / §141-25)", w.lots[0].portions[0].far.std === blend && w.result.tiers.std.heights.height === 135 && w.cites.includes("ZR §141-25"),
         `FAR ${w.lots[0].portions[0].far.std} / ${w.lots[0].portions[0].far.uap}, height ${w.result.tiers.std.heights.height} std, ${w.result.tiers.uap.heights.height} aff`);

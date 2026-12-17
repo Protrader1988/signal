@@ -18,9 +18,6 @@ rows = list(csv.DictReader(open(os.path.join(R, "inbox", "offmarket.csv"))))
 fc = {r["bbls"]: r for r in csv.DictReader(open(os.path.join(R, "data", "finder_candidates.csv")))}
 SC = json.load(open(os.path.join(R, "rules", "standing_corrections.json")))
 GEOM = {c["lot"]["bbl"]: c for c in SC.get("corrections", []) if c.get("lot") and "tax-map geometry" in c["lot"].get("basis", "")}
-# Dec 17 follow-up: verified geometry with a narrow-street FAR that the engine reads differently (ZR §23-22 fn 1 wide-street row).
-# Both figures print; neither is picked until Nikko rules. Muse's figures (narrow row) | engine on the same geometry (wide row within 100 ft).
-FAR_ROW = {"1603 Unionport Road": (112514, 124475), "1597 Unionport Road": (None, 147764), "1439 Unionport Road": (117110, 134950), "771 East 182 Street": (107184, 123984)}
 latest = {}
 for r in rows:
     if (r.get("town") or "").strip().lower() not in NYC or CLOSED.search(r.get("status") or ""): continue
@@ -44,7 +41,7 @@ for r in latest.values():
                 "ceiling_120": ceil, "land_per_unit": round(ceil / law), "prior_units_795": old, "prior_land_per_unit_795": round(ceil / old) if old else "",
                 "resurrected": "Y" if old < 150 <= law else "",
                 "geometry_check": (f"verified tax-map geometry on file ({GEOM[bbl]['lot']['lot_sf']:,} SF)" if bbl in GEOM else "no verified geometry on file: MapPLUTO lot"),
-                "far_row_ruling": (lambda m: f"RULING PENDING: narrow row {m[0]:,} SF -> {U.lawful_units(m[0])} u (Muse) | wide-street row {m[1]:,} SF -> {U.lawful_units(m[1])} u (engine, ZR §23-22 fn 1)" if m[0] else f"RULING PENDING: wide-street row {m[1]:,} SF -> {U.lawful_units(m[1])} u (engine); narrow figure not supplied") (FAR_ROW[r["address"]]) if r["address"] in FAR_ROW else "",
+                "far_row": (lambda m: m.group(0) if m else "")(re.search(r"FAR row: [^=;]*", r.get("notes", ""))),
                 "cite": U.CITE})
 out.sort(key=lambda x: -x["lawful_units_std"])
 cols = list(out[0].keys())
@@ -58,8 +55,9 @@ def need(units):   # the BSF range that yields a lawful count
 def by(addr): return next((x for x in out if x["address"].lower().startswith(addr.lower())), None) or \
                      next((latest[k] for k in latest if k.startswith(addr.lower())), None)
 REF = [("1240 Edward L Grant Highway", "std", 566, 662), ("1058 Union Avenue", "std", 236, 276), ("1058 Union Avenue", "aff", 419, 490),
-       ("1597 Unionport Road + 1603 Unionport Road", "std", 312, 365), ("771 East 182 Street + 761 East 182 Street", "std", 149, 174),
-       ("1439 Unionport Road", "std", 147, 172), ("1603 Unionport Road", "std", 141, 165)]
+       # Nikko's wide-street ruling (Dec 17): the engine figures on verified geometry govern for the wide-street sites
+       ("1597 Unionport Road + 1603 Unionport Road", "std", 312, 400), ("1439 Unionport Road", "std", 147, 198),
+       ("1603 Unionport Road", "std", 141, 183), ("771 East 182 Street", "std", 149, 182)]
 lines = []
 for addr, tier, was, now in REF:
     parts = [a.strip() for a in addr.split("+")]

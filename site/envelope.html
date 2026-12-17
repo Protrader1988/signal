@@ -328,7 +328,8 @@ function render(site) {
 
   const cf = csvFields(site);
   $("csv").textContent = `fittable_sf,fit_ratio,fit_verdict,plate_units\n${cf.fittable_sf},${cf.fit_ratio},${cf.fit_verdict},${cf.plate_units}` +
-    (r.upside.length ? `\n# upside: ${r.upside.map((x) => `${x.tier} +${x.delta}`).join("; ")}` : "");
+    (r.upside.length ? `\n# upside: ${r.upside.map((x) => `${x.tier} +${x.delta}`).join("; ")}` : "") +
+    ((r.included || []).length ? `\n# included: ${r.included.map((x) => `${x.tier} +${x.delta} (in governing)`).join("; ")}` : "");
 
   renderPlate(site);
   if (!VIEW) VIEW = new MassingView($("view"));

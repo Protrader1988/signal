@@ -95,7 +95,7 @@ for (const r of rows.slice(1)) {
   const cs = lots.map((l) => churchState(l.bbl, l.church, CLEARED)).find((c) => c.state !== "none");
   set({ bbl_resolved: res.bbls.join("+"), fittable_sf: t.fittable ?? "", bsf_governing: t.governing, price_per_bsf: psf ? psf.toFixed(2) : "",
         screen: cs && !cs.target ? "CHURCH-HELD" : cs ? `${screen} (CHURCH-CLEARED)` : screen, fit_verdict: site.result.verdict,
-        intake_note: `${corr0 ? `standing correction ${corr0.id} (${corr0.confirmed_by}): ${corr0.basis}; ` : ""}${res.how}; standard tier ${t.governingUnitsLawful} u lawful max (ZR §23-52) / ${t.governingUnitsDesign795} design @795; affordable ${site.result.tiers.uap.governing} BSF; ${lots[0].wideSource}; ${rel}` });
+        intake_note: `${corr0 ? `standing correction ${corr0.id} (${corr0.confirmed_by}): ${corr0.basis}; ` : ""}${res.how}; ${site.farRow}; standard tier ${t.governingUnitsLawful} u lawful max (ZR §23-52) / ${t.governingUnitsDesign795} design @795; affordable ${site.result.tiers.uap.governing} BSF; ${lots[0].wideSource}; ${rel}` });
   done++;
   console.log(`✓ ${rec.address} ${res.bbls.join("+")} ${screen} ${psf ? "$" + psf.toFixed(2) : ""}`);
 }

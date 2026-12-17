@@ -164,7 +164,7 @@ export function brief(bbls) {
     const cls = (w) => w == null ? "width not in the snapshot: NARROW ASSUMED (conservative)" : `${w} ft, ${w >= 75 ? "WIDE" : "NARROW"} (wide = 75 ft or more, ZR §12-10)`;
     out.push(`${l.address}: front ${si.street || "street not named in the snapshot"}: ${cls(si.frontWidth)}`);
     if (si.crossStreet) out.push(`  cross ${si.crossStreet}: ${cls(si.crossWidth)}`);
-    const governs = si.crossStreet ? `front street governs the FAR tier${l.sideWide && !l.wide ? "; NOTE the cross street is wide: wide-street FAR within 100 ft of it is NOT applied by the engine (verify; possible upside)" : ""}; the cross street sets the side setback` : "single frontage";
+    const governs = si.crossStreet ? `front street governs the FAR tier${l.sideWide && !l.wide ? "; NOTE the cross street is wide: wide-street FAR within 100 ft of it is NOT applied (a corner lot's wide side street is held for Nikko's ruling, Dec 17; possible upside, not priced)" : ""}; the cross street sets the side setback` : "single frontage";
     out.push(`  ${governs} · tier triggered: ${std.basis.includes("wide-street") ? "wide-street row" : "narrow-street row"} (${std.basis}) · source ${dcmSrc}`);
     return out;
   }).flat();
@@ -194,6 +194,7 @@ export function brief(bbls) {
     `Standard tier · ${std.basis}: ${sf(std.zfa)} zoning floor area; governing ${sf(std.governing)} → ${u680(std)} units lawful max (${UNIT_CITE}) · ${u795(std)} design scenario @795 SF avg gross (not an as-of-right count)`,
     `Affordable tier · ${aff.basis}: ${sf(aff.governing)} → ${u680(aff)} units lawful max (§23-52) · ${u795(aff)} design @795 (program tier: shown, never counted as upside)`,
     `Fit: ${site.result.verdict} · fit ratio ${std.fitRatio ?? "n/a"} (fittable ${std.fittable == null ? "n/a" : sf(std.fittable)}) · height ${std.heights ? `${std.heights.base}' base / ${std.heights.height}' max` : "n/a"}`,
+    `Included in governing: ${(site.result.included || []).length ? site.result.included.map((x) => `${x.tier} +${sf(x.delta)}`).join("; ") : "none"} · ${site.farRow}`,
     `Site-driven upside: ${upside.length ? upside.map((x) => `${x.tier}${x.delta ? " +" + sf(x.delta) : ""}`).join("; ") : "none"}`,
     "Street classification:", ...streetLines,
     ...parkLines,

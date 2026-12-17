@@ -143,6 +143,28 @@ sd = [U.special_density(bbl="1000010001", cd="101"), U.special_density(bbl="3001
 ok = all(sd); fails += not ok
 print(f"{'PASS' if ok else 'FAIL'}  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)")
 
+
+# UV10 wide-street ruling (Nikko, Dec 17): the ZR §23-22 fn 1 row only on a VERIFIED wide street (75 ft+ mapped, DCM) within
+# 100 ft, base row on the remainder, narrow-assumed where width is not verified; every envelope figure names its FAR row.
+import json as _json, subprocess as _sp
+E = _json.loads(_sp.run(["node", os.path.join(H, "far_row_check.mjs")], capture_output=True, text=True, check=True).stdout)
+eng = [E["wide"]["zfa"] == 40000 and "wide-street" in E["wide"]["row"], E["unverified"]["zfa"] == 34400 and "narrow-assumed" in E["unverified"]["row"],
+       E["narrow"]["zfa"] == 34400 and "verified narrow" in E["narrow"]["row"], E["sideOnly"]["zfa"] == 34400,
+       E["flaggedUnverified"]["zfa"] == 34400 and "narrow-assumed" in E["flaggedUnverified"]["row"], all("FAR row:" in v["basis"] for v in E.values())]
+ok = all(eng); fails += not ok
+print(f"{'PASS' if ok else 'FAIL'}  UV10a engine seeds: verified 100 ft street takes the wide row (40,000 SF on an R7-1 10,000 SF lot); unverified width, a lot flagged wide without a verified width, a verified 60 ft street and a side-street-only corner all take the base row (34,400 SF); every tier basis names its row ({sum(eng)}/6)")
+RXROW = re.compile(r"FAR row: (wide-street \(ZR §23-22 fn 1\) on \d+%|base \(street verified narrow|base, narrow-assumed|single row)")
+def uv10(items):
+    bad, n = [], 0
+    for name, text in items:
+        n += 1
+        if not RXROW.search(text): bad.append(f"{name}: no FAR-row label")
+        if re.search(r"upside: [^|\n]*wide-street FAR", text): bad.append(f"{name}: wide-street FAR printed as upside (it is included in governing)")
+    return bad, n
+# closed/killed briefs carry no envelope, so only briefs with a zoning floor area figure are checked
+items = [(f"brief {n}", t) for n, t in T if "zoning floor area" in t] + [(f"zoning {r['id']}", r.get("envelope_note") or "") for r in Z if "governing" in (r.get("envelope_note") or "")] + \
+        [(f"listing {r['address']}", r.get("intake_note") or "") for r in LI if num(r.get("bsf_governing") or "")]
+report("UV10b", "every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside", *uv10(items), len(uv10([("seed", "governing 1 SF std | upside: wide-street FAR +3052")])[0]) == 2)
 print("EXCLUDED, named: expansion-town outputs (ZR §23-52 is New York City law; each town's code governs its count and rounding: held for a ruling); "
       "underwriting.csv / screen.csv / comps.csv / precedents.csv carry Muse's modeled or third-party counts with no BSF column to check against")
 print(f"units_test: {'FAILED' if fails else 'all passed'} ({fails} failing)")

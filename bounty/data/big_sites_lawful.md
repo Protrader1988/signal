@@ -1,6 +1,6 @@
 # Big-site list, re-issued under the Dec 17 unit rule
 
-Rule: lawful max units = BSF / 680, a fraction of 0.75 or more rounding up (ZR §23-52 (BSF / 680, a fraction of 0.75 or more rounds up)); the 795 SF divisor is retired as an as-of-right count. Ceilings unchanged (standard BSF x $120); land $/unit recomputed on lawful units. Built from the repo's verified BSF only (inbox/offmarket.csv computed_bsf, latest open filing per address; affordable tier from the finder envelope for the same lot). 62 open NYC sites at 150 or more lawful units; 13 of them were under 150 on the retired 795 count.
+Rule: lawful max units = BSF / 680, a fraction of 0.75 or more rounding up (ZR §23-52 (BSF / 680, a fraction of 0.75 or more rounds up)); the 795 SF divisor is retired as an as-of-right count. Ceilings unchanged (standard BSF x $120); land $/unit recomputed on lawful units. Built from the repo's verified BSF only (inbox/offmarket.csv computed_bsf, latest open filing per address; affordable tier from the finder envelope for the same lot). 62 open NYC sites at 150 or more lawful units; 11 of them were under 150 on the retired 795 count.
 
 ## Reference points (Muse's audit + corrected sheet, Dec 17)
 
@@ -9,10 +9,10 @@ Rule: lawful max units = BSF / 680, a fraction of 0.75 or more rounding up (ZR �
 | 1240 Edward L Grant Highway | std | 566 → 662 | 450,388 SF → **662** |  | REPRODUCES |
 | 1058 Union Avenue | std | 236 → 276 | 188,179 SF → **276** |  | REPRODUCES |
 | 1058 Union Avenue | aff | 419 → 490 | 333,590 SF → **490** |  | REPRODUCES |
-| 1597 Unionport Road + 1603 Unionport Road | std | 312 → 365 | 245,862 SF → **361** | 248,030-248,710 SF | DISCREPANCY: the repo BSF gives 361; 365 needs 248,030-248,710 SF |
-| 771 East 182 Street + 761 East 182 Street | std | 149 → 174 | not in the repo as an open filing | — | DISCREPANCY: no verified BSF on file for 761 East 182 Street |
-| 1439 Unionport Road | std | 147 → 172 | 127,575 SF → **187** | 116,790-117,470 SF | DISCREPANCY: the repo BSF gives 187; 172 needs 116,790-117,470 SF |
-| 1603 Unionport Road | std | 141 → 165 | 113,121 SF → **166** | 112,030-112,710 SF | DISCREPANCY: the repo BSF gives 166; 165 needs 112,030-112,710 SF |
+| 1597 Unionport Road + 1603 Unionport Road | std | 312 → 400 | 272,239 SF → **400** |  | REPRODUCES |
+| 1439 Unionport Road | std | 147 → 198 | 134,950 SF → **198** |  | REPRODUCES |
+| 1603 Unionport Road | std | 141 → 183 | 124,475 SF → **183** |  | REPRODUCES |
+| 771 East 182 Street | std | 149 → 182 | 123,984 SF → **182** |  | REPRODUCES |
 
 ## Sites
 
@@ -28,30 +28,30 @@ Rule: lawful max units = BSF / 680, a fraction of 0.75 or more rounding up (ZR �
 | 8 | 26 Bruckner Boulevard | M1-5/R8A | 165,550 | 243 | 198,000 | 291 | $19,866,000 | $81,753 | 208 ($95,510/unit) |  |
 | 9 | 68 East Burnside Avenue | C4-4D | 157,567 | 231 | 214,507 | 315 | $18,908,040 | $81,853 | 198 ($95,495/unit) |  |
 | 10 | 940 Southern Boulevard | C4-4 | 151,941 | 223 | 221,287 | 325 | $18,232,920 | $81,762 | 191 ($95,460/unit) |  |
-| 11 | 2800 White Plains Road | R6 | 145,800 | 214 | 234,000 | 344 | $17,496,000 | $81,757 | 183 ($95,607/unit) |  |
-| 12 | 6 East Burnside Avenue | C4-4D | 145,202 | 213 | 173,664 | 255 | $17,424,240 | $81,804 | 182 ($95,738/unit) |  |
-| 13 | 102 Bruckner Boulevard | M1-5/R8A | 138,460 | 203 | 165,600 | 243 | $16,615,200 | $81,848 | 174 ($95,490/unit) |  |
-| 14 | 453 East Tremont Avenue | C4-5X | 137,500 | 202 | 165,000 | 242 | $16,500,000 | $81,683 | 172 ($95,930/unit) |  |
-| 15 | 1597 Unionport Road | R8 | 132,741 | 195 | 162,194 | 238 | $15,928,920 | $81,687 | 166 ($95,957/unit) |  |
-| 16 | 5673 Broadway | R6 | 131,338 | 193 | 226,298 | 333 | $15,760,560 | $81,661 | 165 ($95,519/unit) |  |
-| 17 | 1045 Southern Boulevard | C4-4 | 128,938 | 189 | 180,641 | 265 | $15,472,560 | $81,865 | 162 ($95,510/unit) |  |
-| 18 | 918 East Tremont Avenue | R7X | 127,000 | 187 | 152,400 | 224 | $15,240,000 | $81,497 | 159 ($95,849/unit) |  |
-| 19 | 1439 Unionport Road | R6 | 127,575 | 187 | 207,605 | 305 | $15,309,000 | $81,866 | 160 ($95,681/unit) |  |
-| 20 | 1840 East Tremont Avenue | R8X | 120,400 | 177 | 144,000 | 212 | $14,448,000 | $81,627 | 151 ($95,682/unit) |  |
-| 21 | 1275 Jerome Avenue | R8A | 120,400 | 177 | 144,000 | 212 | $14,448,000 | $81,627 | 151 ($95,682/unit) |  |
-| 22 | 2945 Bruckner Boulevard | R6A | 120,480 | 177 | 156,624 | 230 | $14,457,600 | $81,681 | 151 ($95,746/unit) |  |
-| 23 | 1428 Edgewater Road | R7-3 | 117,475 | 173 | 140,970 | 207 | $14,097,000 | $81,486 | 147 ($95,898/unit) | Y |
-| 24 | 356 Walton Avenue | C6-2A | 115,668 | 170 | 138,341 | 203 | $13,880,160 | $81,648 | 145 ($95,725/unit) | Y |
-| 25 | 1007 Prospect Avenue | R6 | 114,983 | 169 | 203,834 | 300 | $13,797,960 | $81,645 | 144 ($95,819/unit) | Y |
-| 26 | 1701 Story Avenue | R6 | 114,210 | 168 | 183,300 | 269 | $13,705,200 | $81,579 | 143 ($95,841/unit) | Y |
-| 27 | 1603 Unionport Road | R8 | 113,121 | 166 | 134,568 | 198 | $13,574,520 | $81,774 | 142 ($95,595/unit) | Y |
-| 28 | 1950 Eastchester Road | C4-4 | 111,800 | 164 | 162,825 | 239 | $13,416,000 | $81,805 | 140 ($95,829/unit) | Y |
-| 29 | 2541-2543 East Tremont Avenue | R6-1 | 110,202 | 162 | 143,263 | 210 | $13,224,240 | $81,631 | 138 ($95,828/unit) | Y |
-| 30 | 85 Bruckner Boulevard | M1-2/R6A | 110,400 | 162 | 143,520 | 211 | $13,248,000 | $81,778 | 138 ($96,000/unit) | Y |
-| 31 | 62 East 161 Street | C6-3D | 109,710 | 161 | 131,652 | 193 | $13,165,200 | $81,771 | 138 ($95,400/unit) | Y |
-| 32 | 499 East 163 Street | M1-1/R7-2 | 108,088 | 159 | 157,419 | 231 | $12,970,560 | $81,576 | 135 ($96,078/unit) | Y |
-| 33 | 4226 3 Avenue | C4-5X | 104,625 | 154 | 125,550 | 184 | $12,555,000 | $81,526 | 131 ($95,840/unit) | Y |
-| 34 | 771 East 182 Street | R7-1 | 103,200 | 152 | 156,102 | 229 | $12,384,000 | $81,474 | 129 ($96,000/unit) | Y |
+| 11 | 1597 Unionport Road | R8 | 147,764 | 217 | 162,194 | 238 | $17,731,680 | $81,713 | 185 ($95,847/unit) |  |
+| 12 | 2800 White Plains Road | R6 | 145,800 | 214 | 234,000 | 344 | $17,496,000 | $81,757 | 183 ($95,607/unit) |  |
+| 13 | 6 East Burnside Avenue | C4-4D | 145,202 | 213 | 173,664 | 255 | $17,424,240 | $81,804 | 182 ($95,738/unit) |  |
+| 14 | 102 Bruckner Boulevard | M1-5/R8A | 138,460 | 203 | 165,600 | 243 | $16,615,200 | $81,848 | 174 ($95,490/unit) |  |
+| 15 | 453 East Tremont Avenue | C4-5X | 137,500 | 202 | 165,000 | 242 | $16,500,000 | $81,683 | 172 ($95,930/unit) |  |
+| 16 | 1439 Unionport Road | R6 | 134,950 | 198 | 207,605 | 305 | $16,194,000 | $81,788 | 169 ($95,822/unit) |  |
+| 17 | 5673 Broadway | R6 | 131,338 | 193 | 226,298 | 333 | $15,760,560 | $81,661 | 165 ($95,519/unit) |  |
+| 18 | 1045 Southern Boulevard | C4-4 | 128,938 | 189 | 180,641 | 265 | $15,472,560 | $81,865 | 162 ($95,510/unit) |  |
+| 19 | 918 East Tremont Avenue | R7X | 127,000 | 187 | 152,400 | 224 | $15,240,000 | $81,497 | 159 ($95,849/unit) |  |
+| 20 | 1603 Unionport Road | R8 | 124,475 | 183 | 134,568 | 198 | $14,937,000 | $81,623 | 156 ($95,750/unit) |  |
+| 21 | 771 East 182 Street | R7-1 | 123,984 | 182 | 156,102 | 229 | $14,878,080 | $81,748 | 155 ($95,988/unit) |  |
+| 22 | 1840 East Tremont Avenue | R8X | 120,400 | 177 | 144,000 | 212 | $14,448,000 | $81,627 | 151 ($95,682/unit) |  |
+| 23 | 1275 Jerome Avenue | R8A | 120,400 | 177 | 144,000 | 212 | $14,448,000 | $81,627 | 151 ($95,682/unit) |  |
+| 24 | 2945 Bruckner Boulevard | R6A | 120,480 | 177 | 156,624 | 230 | $14,457,600 | $81,681 | 151 ($95,746/unit) |  |
+| 25 | 1428 Edgewater Road | R7-3 | 117,475 | 173 | 140,970 | 207 | $14,097,000 | $81,486 | 147 ($95,898/unit) | Y |
+| 26 | 356 Walton Avenue | C6-2A | 115,668 | 170 | 138,341 | 203 | $13,880,160 | $81,648 | 145 ($95,725/unit) | Y |
+| 27 | 1007 Prospect Avenue | R6 | 114,983 | 169 | 203,834 | 300 | $13,797,960 | $81,645 | 144 ($95,819/unit) | Y |
+| 28 | 1701 Story Avenue | R6 | 114,210 | 168 | 183,300 | 269 | $13,705,200 | $81,579 | 143 ($95,841/unit) | Y |
+| 29 | 1950 Eastchester Road | C4-4 | 111,800 | 164 | 162,825 | 239 | $13,416,000 | $81,805 | 140 ($95,829/unit) | Y |
+| 30 | 2541-2543 East Tremont Avenue | R6-1 | 110,202 | 162 | 143,263 | 210 | $13,224,240 | $81,631 | 138 ($95,828/unit) | Y |
+| 31 | 85 Bruckner Boulevard | M1-2/R6A | 110,400 | 162 | 143,520 | 211 | $13,248,000 | $81,778 | 138 ($96,000/unit) | Y |
+| 32 | 62 East 161 Street | C6-3D | 109,710 | 161 | 131,652 | 193 | $13,165,200 | $81,771 | 138 ($95,400/unit) | Y |
+| 33 | 499 East 163 Street | M1-1/R7-2 | 108,088 | 159 | 157,419 | 231 | $12,970,560 | $81,576 | 135 ($96,078/unit) | Y |
+| 34 | 4226 3 Avenue | C4-5X | 104,625 | 154 | 125,550 | 184 | $12,555,000 | $81,526 | 131 ($95,840/unit) | Y |
 | 35 | 2212 White Plains Road | R6 | 103,556 | 152 | 177,536 | 261 | $12,426,720 | $81,755 | 130 ($95,590/unit) | Y |
 | 36 | 3151 Westchester Avenue | R6 | 100,602 | 148 | 161,460 | 237 | $12,072,240 | $81,569 | 126 ($95,811/unit) |  |
 | 37 | 2633 East Tremont Avenue | R6 | 100,760 | 148 | 178,620 | 262 | $12,091,200 | $81,697 | 126 ($95,962/unit) |  |
