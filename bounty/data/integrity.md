@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-17T14:49:47Z
+# BOUNTY integrity — 2026-12-17T15:31:31Z
 
-**CONFLICTS**: 98 named conflicts
+**CONFLICTS**: 26 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -27,88 +27,16 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (81)
+## schema (9)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
-- **offmarket.csv** line 193 · 3509 Webster Avenue: line 193 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 194 · 205 West Fordham Road: line 194 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 195 · 3428 Jerome Avenue: line 195 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 196 · 305 East Kingsbridge Road: line 196 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 197 · 233 East 204 Street: line 197 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 198 · 1058 Union Avenue: line 198 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 199 · 1660 Southern Boulevard: line 199 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 200 · 5235 Broadway: line 200 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 201 · 5564 Broadway: line 201 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 202 · 5645 Broadway: line 202 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 203 · 1240 Edward L Grant Highway: line 203 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 204 · 1370 Jerome Avenue: line 204 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 205 · 1392 Ogden Avenue: line 205 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 206 · 1165 Ogden Avenue: line 206 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 207 · 1427 Webster Avenue: line 207 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 208 · 453 East Tremont Avenue: line 208 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 209 · 4226 3 Avenue: line 209 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 210 · 2633 East Tremont Avenue: line 210 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 211 · 2460 East Tremont Avenue: line 211 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 212 · 2703 East Tremont Avenue: line 212 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 213 · 1603 Unionport Road: line 213 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 214 · 1428 Edgewater Road: line 214 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 215 · 4387 White Plains Road: line 215 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 216 · 4275 White Plains Road: line 216 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 217 · 815 Burke Avenue: line 217 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 218 · 500 Gerard Avenue: line 218 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 219 · 3706 3 Avenue: line 219 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 220 · 26 Bruckner Boulevard: line 220 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 221 · 1007 Prospect Avenue: line 221 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 222 · 499 East 163 Street: line 222 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 223 · 3914 Laconia Avenue: line 223 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 224 · 4231 Byron Avenue: line 224 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 225 · 845 East 219 Street: line 225 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 226 · 68 East Burnside Avenue: line 226 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 227 · 6 East Burnside Avenue: line 227 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 228 · 2111 Clinton Avenue: line 228 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 229 · 2241 Southern Boulevard: line 229 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 230 · 681 East Tremont Avenue: line 230 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 231 · 668 Crescent Avenue: line 231 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 232 · 4315 Martha Avenue: line 232 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 233 · 4306 Vireo Avenue: line 233 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 234 · 1454 Needham Avenue: line 234 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 235 · 1240 Edward L Grant Highway: line 235 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 236 · 880 River Avenue: line 236 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 237 · 5673 Broadway: line 237 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 238 · 12 East 167 Street: line 238 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 239 · 59 East 167 Street: line 239 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 240 · 1388 Jesup Avenue: line 240 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 241 · 2262 Sedgwick Avenue: line 241 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 242 · 3860 Cannon Place: line 242 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 243 · 1045 Southern Boulevard: line 243 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 244 · 2212 White Plains Road: line 244 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 245 · 724 Lydig Avenue: line 245 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 246 · 615 Thwaites Place: line 246 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 247 · 2528 White Plains Road: line 247 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 248 · 2929 Colden Avenue: line 248 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 249 · 2542 Radcliff Avenue: line 249 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 250 · 2064 Hering Avenue: line 250 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 251 · 642 Trinity Avenue: line 251 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 252 · 250 Willis Avenue: line 252 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 253 · 334 Walton Avenue: line 253 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 254 · 2968 3 Avenue: line 254 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 255 · 749 Westchester Avenue: line 255 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 256 · 868 East 219 Street: line 256 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 257 · 3232 Bruner Avenue: line 257 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 258 · 1123 East 211 Street: line 258 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 259 · 386 East Fordham Road: line 259 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 260 · 2332 Grand Concourse: line 260 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 261 · 2029 Grand Concourse: line 261 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 262 · 2055 Jerome Avenue: line 262 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 263 · 1749 Jerome Avenue: line 263 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 264 · 1946 Jerome Avenue: line 264 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 265 · 3805 Barnes Avenue: line 265 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 266 · 4041 Bell Avenue: line 266 has 13 fields, header has 14 → quote any value containing a comma
-- **offmarket.csv** line 267 · 4217 Herkimer Place: line 267 has 13 fields, header has 14 → quote any value containing a comma
 - **pipeline.csv** line 35: line 35 has 9 fields, header has 8 → quote any value containing a comma
 - **pipeline.csv** line 36: line 36 has 9 fields, header has 8 → quote any value containing a comma
 - **pipeline.csv** line 37: line 37 has 9 fields, header has 8 → quote any value containing a comma
+- **zoning.csv** line 106 · 290-298 Warburton Ave: line 106 has 25 fields, header has 30 → quote any value containing a comma
+- **zoning.csv** line 107 · 558 S Broadway: line 107 has 25 fields, header has 30 → quote any value containing a comma
+- **zoning.csv** line 108 · 775-785 Warburton Ave: line 108 has 25 fields, header has 30 → quote any value containing a comma
 
 ## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
