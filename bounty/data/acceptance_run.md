@@ -2,11 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-17T18:44:55Z at code 30d7f8f08. Inputs watched: 677 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-17T18:54:19Z at code bcee3c14d. Inputs watched: 677 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/edgewater-ord-2022-017.docx (26,543 bytes)
-- RESIZED bounty/rules/expansion/town_scope_draft.json: 39,878 bytes, 8 keys -> 39,247 bytes, 8 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (full_run)
 
@@ -14,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 184 inputs within the rule
 
-Started 2026-12-17T18:49:13Z · finished 2026-12-17T18:50:28Z · code bcee3c14d
+Started 2026-12-17T18:54:56Z · finished 2026-12-17T18:56:21Z · code 131afcfa8
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -32,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 147 brief files = 147 briefs.csv rows = 142 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 146 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 18:50 UTC
+Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 18:55 2026-12-17 18:56 UTC
 
 ```
 == brief_test.mjs
@@ -460,14 +459,14 @@ PASS  XT6 eastchester: no blank, None or placeholder field in any brief; every b
 PASS  XT7 eastchester: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 eastchester: every parcel in a 6+ district is accounted for: 23 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 117, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 30} = 173 of 173 district parcels; 12 parcels without a district on the layer named
 PASS  XT9 eastchester: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: M1 132
-FAIL  XT1 edgewater: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (24 briefs; districts ['B-2', 'CBD', 'MXD-1', 'MXD-2', 'MXD-3', 'R-3', 'R-4', 'R-5'])
+PASS  XT1 edgewater: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (24 briefs; districts ['B-2', 'CBD', 'MXD-1', 'MXD-2', 'MXD-3', 'R-3', 'R-4', 'R-5'])
 PASS  XT2 edgewater: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (24/24)
 PASS  XT3 edgewater: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 edgewater: offer = ceiling math (BSF x $120; $125 only with approvals in hand) on every row; active asks only, with $/BSF against the ceiling; recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 edgewater: one brief file per finder row and no orphan briefs (24 files, 24 rows)
 PASS  XT6 edgewater: no blank, None or placeholder field in any brief; every brief carries the ceiling and the hard-cost band and no rent, tax or NOI input (0 defective)
 PASS  XT7 edgewater: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-FAIL  XT8 edgewater: every parcel in a 6+ district is accounted for: 24 briefs + named set-asides {'public / institutional / exempt': 4, 'existing apartment buildings (class-411 equivalent)': 12, 'condominium units / common elements': 792, 'riparian grant parcel (tidelands, land under the Hudson): not a buildable site without an NJDEP tidelands instrument; not priced': 4, 'below the minimum lot area for every 6+ form': 1979, 'under 6 units as-of-right': 16} = 2831 of 0 district parcels; 304 parcels without a district on the layer named
+PASS  XT8 edgewater: every parcel in a 6+ district is accounted for: 24 briefs + named set-asides {'public / institutional / exempt': 4, 'existing apartment buildings (class-411 equivalent)': 12, 'condominium units / common elements': 792, 'riparian grant parcel (tidelands, land under the Hudson): not a buildable site without an NJDEP tidelands instrument; not priced': 4, 'below the minimum lot area for every 6+ form': 1979, 'under 6 units as-of-right': 16} = 2831 of 2831 district parcels; 304 parcels without a district on the layer named
 PASS  XT9 edgewater: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: SRH 2, SWR 239
 PASS  XT1 elmsford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['B', 'R-3'])
 PASS  XT2 elmsford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
@@ -766,6 +765,7 @@ PASS  XT6 yorktown: no blank, None or placeholder field in any brief; every brie
 PASS  XT7 yorktown: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 yorktown: every parcel in a 6+ district is accounted for: 10 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 695, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 55} = 764 of 764 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 yorktown: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: T 2, CR 5, RSP-1 1013, C-2R 87
+PASS  XT-TR edgewater: 4291 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 == ui_test.py
 PASS  UI1 every finder row is reachable from search by its print key (16052 town rows + 142 Bronx briefs; print keys unique across towns)
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
@@ -856,7 +856,7 @@ PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 142 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2606 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Edgewater, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 764 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 771 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
 PASS  LN no-blanks gate: every field of all 16194 lots is populated from its source, or is a named open item with its route (2724 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
@@ -864,4 +864,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 771 PASS / 2 FAIL (counted from the lines above; code bcee3c14d, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 774 PASS / 0 FAIL (counted from the lines above; code 131afcfa8, clean committed tree for engine, envelope and rules at run start)
