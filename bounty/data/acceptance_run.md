@@ -2,10 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-17T16:56:54Z at code ea454e886. Inputs watched: 662 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-17T17:06:55Z at code 4ae7c7319. Inputs watched: 662 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/listings.csv: 46,434 bytes, 82 rows -> 47,670 bytes, 82 rows
+- No input file added, removed or resized.
 
 ## Input-size guard (full_run)
 
@@ -13,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 179 inputs within the rule
 
-Started 2026-12-17T17:01:35Z · finished 2026-12-17T17:02:57Z · code 4ae7c7319 + uncommitted engine changes
+Started 2026-12-17T17:07:43Z · finished 2026-12-17T17:09:12Z · code 6a57f4f62
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 147 brief files = 147 briefs.csv rows = 142 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 146 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 17:02 UTC
+Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 17:08 2026-12-17 17:09 UTC
 
 ```
 == brief_test.mjs
@@ -236,15 +236,14 @@ PASS  2. 121 E 169th St 30,240 SF std (R8 wide-street row)  — 30240 · pipelin
 PASS  2. 121 E 169th St 38 units @795 (pipeline said 31)  — 38
 PASS  2. 121 E 169th St affordable tier 36,288 (8.64, outside MIH)  — 36288
 PASS  2. 121 E 169th St: 7.20 labeled as the STANDARD tier's wide-street row (site attribute), affordable tier labeled UAP / not MIH  — standard · wide-street row (ZR §23-22 fn 1, site attribute: whole site within 100 ft of a wide street) · FAR row: wide-street (ZR §23-22 fn 1) on 100% of the lot (union of the 100 ft strips, overlap once), base row on the remainder [front East 169 Street 80 ft mapped, DCM, wide: 100 ft strip] | affordable · UAP (lot not in an MIH area) · FAR row: wide-street (ZR §23-22 fn 1) on 100% of the lot (union of the 100 ft strips, overlap once), base row on the remainder [front East 169 Street 80 ft mapped, DCM, wide: 100 ft strip]
-FAIL  2. 121 E 169th St narrow-street arithmetic still 25,284  — fixture
-FAIL  3. R6 2.20 / 3.90 on all 8338 narrow-street single-district R6 lots  — 2022650045 3/3.9, 2022660020 3/3.9, 2022670001 3/3.9, 2022670057 3/3.9, 2022720022 2.6/3.9
+PASS  2. 121 E 169th St narrow-street arithmetic still 25,284  — fixture (front street set to a verified 60 ft)
+PASS  3. R6 2.20 / 3.90 on all 7924 single-district R6 lots with no verified-wide frontage (front, corner cross or through rear)
 PASS  4. 458 Southern split from GIS  — R7X 8472 / M1-2 8342 · DCP zoning districts x lot polygon (snapshot)
 PASS  4. 458 Southern M portion contributes zero  — M1-2: residential use not permitted
 PASS  4. 458 Southern 42,120 SF std (±0.5%)  — 42189
 PASS  6. E 180th lots found in snapshot  — 2030960009, 2030960008, 2030960006
 PASS  6. E 180th assemblage 31,358 SF std  — 31358 · 2030960009 10453, 2030960008 10453, 2030960006 10453 · East 180 Street: 80 ft mapped (DCM snapshot)
-2 FAILED
-FAIL  snapshot.test.mjs exited 1:  (no silent failures)
+JOB 1 ACCEPTANCE PASS: manifest complete; Phase 1 values reproduced from the snapshot with the network off
 == zola_test.mjs
 PASS  ZL1 1720 Boone Ave prints exactly Inclusionary Housing Zone, FRESH Zone, Coastal Zone, Environmental Designation, Appendix I (ZoLa: Inclusionary Housing Zone, FRESH Zone, Coastal Zone, Environmental Designation, Appendix I)
 PASS  ZL1 Boone E-designation carries hxm3-23vy detail: Environmental Designation: E-277 (Hazardous Materials, Air Quality, Noise; effective 2011-10-05; CEQR 10DCP017X; ULURP C100310ZMX): Air Quality - HVAC fuel limi
@@ -826,9 +825,7 @@ PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/u
 PASS  UV8 deal_inputs.csv modeled design counts labeled: 1 figures checked, 0 wrong
 PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)
 PASS  UV10a engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage: 12 figures checked, 0 wrong
-FAIL  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 216 figures checked, 92 wrong; first: brief 2023450014.md: no FAR-row label
-units_test: FAILED (1 failing)
-FAIL  units_test.py exited 1:  (no silent failures)
+PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 216 figures checked, 0 wrong
 == legit_audit.py
 PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 2857, Peekskill 12, Port Chester 1)
 PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 35 names, 295 records (DOB filing (Bronx) 187; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 20 names, 90 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 11 records (Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, Yonkers) 3; DOB filing (Bronx) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 276 records (DOB filing (Bronx) 256; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
@@ -841,7 +838,7 @@ PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 142 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2566 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 755 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 752 PASS / 5 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
 PASS  LN no-blanks gate: every field of all 16154 lots is populated from its source, or is a named open item with its route (2684 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
@@ -849,4 +846,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 752 PASS / 5 FAIL (counted from the lines above; code 4ae7c7319, UNCOMMITTED engine/rules changes present at run start)
+TOTAL: 755 PASS / 0 FAIL (counted from the lines above; code 6a57f4f62, clean committed tree for engine, envelope and rules at run start)
