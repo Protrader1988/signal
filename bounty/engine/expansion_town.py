@@ -202,7 +202,7 @@ def run(slug):
     B = R["backbone"]; rel = REL.get(slug, {})
     status = f"LIVE (released {rel['date']})" if rel.get("released") else "HELD for Muse verification and Nikko's release"
     banner = (f"**LIVE: released by {rel['by']} on {rel['date']} after {rel['verified_by']}'s verification.**" if rel.get("released")
-              else "**HELD: built Dec 14, 2026 on the verified pack; not live until Muse verifies this build and Nikko releases it.**")
+              else f"**HELD: built {R.get('built', 'Dec 14, 2026')} on the verified pack; not live until Muse verifies this build and Nikko releases it.**")
     vintage = f"{B['basis']} (last edited {meta.get('parcel_backbone', {}).get('last_edit') or 'date not published on the layer'})"
     # ---------- envelope
     env, dist_count, excl_count, missing_dist = [], Counter(), Counter(), 0

@@ -1,0 +1,78 @@
+{
+ "town": "Weehawken",
+ "state": "NJ",
+ "name": "Township of Weehawken, NJ",
+ "verified": "Muse verification 2026-12-12 (weehawken-verification-2026-12-12.md, verdict READY; build basis §8), fetch pack of 2026-12-11 and the Dec 11 Schedule A closure file. Figures used only as §8 states them.",
+ "district_field": "county_zoning_depiction",
+ "district_basis": "DEPICTION, not the adopted map: Hudson County Division of Planning parcels, April 2026 (Hudson_County_Parcels_April_2026, field Zone_), a county depiction of municipal zoning, joined at each NJOGIS parcel's representative point. It predates RA-1 (Ord. 2-2003/3-2003, delineated on Exhibit A to Ch. 23, §23-4.2b) and the Willow Avenue R-4 to R-3 carve-out, so every county R-4 parcel is HELD until Exhibit A is in hand; R/B-1 and R/B-2 parcels are priced on the depiction, labeled as such.",
+ "district_alias": {
+  "RB-1": "R/B-1",
+  "RB-2": "R/B-2",
+  "R/B1": "R/B-1",
+  "R/B2": "R/B-2"
+ },
+ "unit_divisor": 795,
+ "districts": {
+  "R/B-1": {
+   "cite": "§23-5.6 (all R-4 principal uses incl. multi-family dwellings, §23-5.6a.1); Schedule A; §23-11 Table 1",
+   "cov": 0.55,
+   "stories": 4,
+   "minlot": 2500,
+   "max_du_acre": 40,
+   "note": "40 DU/ac; 40 ft / 4 stories; 55% coverage; min lot 2,500 SF (Schedule A, verified Dec 12). Senior overlay §23-7.4 (to 135 DU/ac) is a modifier for approved senior projects only, not priced"
+  },
+  "R/B-2": {
+   "cite": "§23-5.7 (high-rise multi-family dwellings a permitted principal use, §23-5.7a.2); Schedule A",
+   "density_only": true,
+   "sfdu": 484,
+   "minlot": 0,
+   "note": "Schedule A density tiers 120 / 100 / 90 DU/ac by unit type; priced at the lowest tier, 90 DU/ac (484 SF of land per unit), because the unit mix is not set; heights 50 ft / 5 st base to 140 ft / 14 st (Schedule A). §23-5.7a.2 conditions: landscaped open area 100 SF/unit incl. 25 SF/unit play area; parking 2/unit on site or within 100 ft, at least 50% in a garage. Senior overlay (135 DU/ac, 18 st / 190 ft) not priced"
+  }
+ },
+ "excluded": {
+  "R-1": "one-family only (§23-5.2; verified exclusion)",
+  "R-2": "caps at three units per lot (§23-5.3a.2; verified exclusion)",
+  "R-3": "CAPPED/NARROW: townhouses only, not a multi-family dwelling as defined (§23-5.4a.2, §23-3.1); 27 DU/ac townhouse tier not priced as a 6+ multifamily route",
+  "RA-1": "one-, two- and three-family only (§23-5.15; verified exclusion)",
+  "B-1": "no residential principal use (§23-5.8)",
+  "B-2": "outdoor recreation; residential only via PD (§23-5.9, §23-10)",
+  "B-3": "office park; residential only via PD (§23-5.10a.6)",
+  "I": "industrial park; residential only via PD (§23-5.11)",
+  "SW": "special waterfront; residential only via PD or an Appendix D plan (§23-5.12)",
+  "PD": "planned development: Planning Board approval under §23-10.4, at least 250 units; never firm (SEPARATE)",
+  "I/O": "listed in §23-4.1 with no use section in Ch. 23 (verified, O-2 closed): excluded"
+ },
+ "held_districts": {
+  "R-4": "FIRM district (§23-5.5, 40 DU/ac, 4 st, 40%/55% incl. garage, min lot 4,356 SF) but HELD on geography: the county depiction predates RA-1 (Ord. 2-2003/3-2003), carved out of R-4 and delineated only on Exhibit A to Ch. 23 (§23-4.2b), and the Willow Avenue R-4 to R-3 carve-out. Blocker: RA-1 Exhibit A ('Proposed RA-1 Zone', eCode360 Ch. 23 attachment). Steep Slope overlay (§23-11) applies to R-4 only",
+  "R-5": "county depiction label with no R-5 district in §23-4.1 or §23-5 (a legacy Schedule A row only); held, nothing priced"
+ },
+ "flags_all": [
+  "§23-10B: a project creating new residential units carries a 20% set-aside or payment in lieu of $120,000 per low-income unit and $80,000 per moderate-income unit, 20-year controls as adopted (Conflicts C-2/C-3/C-4 printed, not resolved)",
+  "District from the Hudson County April 2026 depiction (not the adopted map); RA-1 Exhibit A governs where it differs",
+  "Ord. No. 2-2025 (Zoning Amendment, adopted Feb 26, 2025, Ch. 23) is listed by the codifier and was not read in the Dec 12 verification: open item"
+ ],
+ "parking": "§23-9.2: 1.5 / 2 spaces per unit by type, 2 per high-rise unit; R/B-2 2 per unit with at least 50% garaged (§23-5.7a.2); no parking fee-in-lieu",
+ "parking_source": "Weehawken Ch. 23 §23-9.2 and §23-5.7a.2",
+ "town_lines": [],
+ "backbone": {
+  "kind": "nj_modiv",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ",
+  "lot_basis": "MOD-IV calculated acreage x 43,560 (the layer's own Web Mercator area is not in square feet)",
+  "existing_apartments": "^4C$",
+  "condo": "^$NEVER",
+  "condo_field": "PCLQCODE",
+  "condo_field_re": "^C",
+  "dwellings_field": "DWELL",
+  "dwellings_min": 4,
+  "public": "^(15[A-F]|5A|5B)$",
+  "lot_acres_field": "CALC_ACRE",
+  "owner_missing": "REDACTED on the NJOGIS composite (owner names are withheld statewide under Daniel's Law); route: the municipal tax assessor's record for this block and lot",
+  "land_desc_field": "LAND_DESC"
+ },
+ "sales": {
+  "kind": "nj_modiv_ref",
+  "since": "2023-01-01",
+  "basis": "MOD-IV latest deed (reference only; no arm's-length flag on the composite)"
+ },
+ "built": "Dec 17, 2026"
+}

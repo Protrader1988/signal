@@ -704,7 +704,8 @@
      "state": "GEOGRAPHY-MISSING",
      "pack": null,
      "briefs": 0,
-     "released": null
+     "released": null,
+     "geography_sourcing_dec17": "Sought Dec 17 under Nikko's sourcing direction. NJOGIS parcels pulled (snapshot fort-lee, geometry saved for tracing). No Borough or Bergen County zoning GIS. The adopted map (Kasler, Jan 4, 1979, as amended) is an attachment to Ch. 410 on eCode360 (§410-9: 'attached hereto') and a PDF on the Building Department page; neither file is reachable from Claude's workspace (network allowlist; the web reader returns text summaries, not files). The §410-9 rezoning chain names blocks and lots, but the only read available was a lossy summary ('and so on'), so no parcel was assigned from it. Named files: (1) the Ch. 410 zoning map attachment or the Building Department zoning map PDF; (2) §410-9 verbatim (eCode360 print or PDF)."
     },
     {
      "town": "Edgewater",
@@ -715,7 +716,8 @@
      "state": "GEOGRAPHY-MISSING",
      "pack": "bounty/rules/expansion/towns/edgewater_rules.json",
      "briefs": 0,
-     "released": null
+     "released": null,
+     "geography_sourcing_dec17": "Sought Dec 17. NJOGIS parcels on file (geometry saved for tracing). Adopted map: CME Associates, Jan 12, 2018, as amended (§240-93, Ord. 2019-001); the Borough posts it as four map sheets on its 'Zoning Maps' page (edgewaternj.org/304/View); a later depiction appears as Figure C-8 of the Municipal Stormwater Management Plan (Neglia, Oct 27, 2020). Neither file is reachable from Claude's workspace. The one law-named district parcel (MCRD, Block 91 Lot 1) is below the 15-acre MCRD minimum and exempt-class, so no brief. Named files: the four zoning map sheets; Ord. 2022-017 (Block 91 Lot 2 rezoning) text."
     },
     {
      "town": "Hoboken",
@@ -731,12 +733,12 @@
     {
      "town": "Weehawken",
      "order": 6,
-     "pack": null,
-     "zoning": "Zoning verified by Muse (READY, Dec 12); NOT BUILT: geography cannot be checked to the build basis. Hudson County parcels (April 2026) carry a county zoning depiction (Zone_: B-2, B-3, R-1 to R-5, RB-1, RB-2, SW) but it predates RA-1 (Ord. 2-2003/3-2003) and carries the legacy R-5 row, so county R-4 parcels cannot be checked against RA-1 Exhibit A as Muse's build basis requires. Route: RA-1 Exhibit A ('Proposed RA-1 Zone', eCode360 Ch. 23 attachment) fetched by Muse; with it the Mount Vernon treatment applies (county depiction + the law's own geography for RA-1 and the Willow Avenue R-3 carve-out)",
-     "history": "UNBUILT: own code not yet read district by district",
+     "pack": "bounty/rules/expansion/towns/weehawken_rules.json",
+     "zoning": "Zoning verified by Muse (READY, Dec 12). BUILT Dec 17 on the Mount Vernon method: district from the Hudson County Division of Planning parcels, April 2026 (field Zone_, last edited 2026-05-12), labeled DEPICTION, joined to 3,555 NJOGIS parcels (composite last edited 2026-11-05). R/B-1 (32 parcels) and R/B-2 (68) priced on the depiction; R-4 (97) HELD: the depiction predates RA-1, which is delineated only on Exhibit A to Ch. 23 (named file: RA-1 Exhibit A, eCode360 Ch. 23 attachment); R-5 (19) held as a legacy label; 1,603 parcels carry no county zoning value (fail closed). 16 briefs at 6+ units, HELD for Muse and Nikko. Open: Ord. No. 2-2025 (Ch. 23 zoning amendment, Feb 26, 2025) not read.",
+     "history": "VERIFIED by Muse (Dec 12, READY); built by Claude Dec 17 on the county depiction with R-4 held for RA-1 Exhibit A",
      "slug": "weehawken",
-     "state": "GEOGRAPHY-MISSING",
-     "briefs": 0,
+     "state": "BUILT-HELD",
+     "briefs": 16,
      "released": null
     },
     {
@@ -759,7 +761,8 @@
      "slug": "clifton",
      "state": "GEOGRAPHY-MISSING",
      "briefs": 0,
-     "released": null
+     "released": null,
+     "geography_sourcing_dec17": "Sought Dec 17. NJOGIS parcels on file (geometry saved for tracing). Passaic County publishes no zoning field; no City zoning GIS or posted map PDF found in a search of the City and county sites; the adopted map (Ord. 4502-79, May 1, 1979, as amended) is on file with the City. Named file: the City's current zoning map (Engineering or City Clerk). (The Schedule is closed for pricing per Muse's Dec 12 verification.)"
     }
    ],
    "removed": [

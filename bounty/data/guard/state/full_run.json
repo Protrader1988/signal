@@ -1,5 +1,5 @@
 {
- "code": "6a57f4f62",
+ "code": "27b8bccc0",
  "files": {
   "bounty/data/finder_candidates.csv": {
    "bytes": 3553930,
@@ -17,8 +17,8 @@
    "unit": "bytes"
   },
   "bounty/data/watch_flags.json": {
-   "bytes": 9346316,
-   "n": 9346316,
+   "bytes": 9346480,
+   "n": 9346480,
    "unit": "bytes"
   },
   "bounty/inbox/README-underwriting.md": {
@@ -1766,9 +1766,19 @@
    "n": 28209,
    "unit": "bytes"
   },
+  "bounty/inbox/rules-norwalk-2026-12-16.csv": {
+   "bytes": 39441,
+   "n": 12,
+   "unit": "rows"
+  },
+  "bounty/inbox/rules-stamford-2026-12-16.csv": {
+   "bytes": 121915,
+   "n": 34,
+   "unit": "rows"
+  },
   "bounty/inbox/rules.csv": {
-   "bytes": 206530,
-   "n": 125,
+   "bytes": 367332,
+   "n": 171,
    "unit": "rows"
   },
   "bounty/inbox/rye-fetch-pack-2026-12-10/RYE_FETCH_MEMO.md": {
@@ -2677,8 +2687,8 @@
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/clifton_snapshot.json": {
-   "bytes": 1102,
-   "n": 3,
+   "bytes": 1133,
+   "n": 4,
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/cortlandt_rules.json": {
@@ -2747,8 +2757,8 @@
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/edgewater_snapshot.json": {
-   "bytes": 1074,
-   "n": 4,
+   "bytes": 1105,
+   "n": 5,
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/elmsford_rules.json": {
@@ -2769,6 +2779,11 @@
   "bounty/rules/expansion/towns/fairfield_snapshot.json": {
    "bytes": 1132,
    "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/fort-lee_snapshot.json": {
+   "bytes": 1079,
+   "n": 5,
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/greenburgh_rules.json": {
@@ -3101,6 +3116,16 @@
    "n": 1592,
    "unit": "bytes"
   },
+  "bounty/rules/expansion/towns/weehawken_rules.json": {
+   "bytes": 5158,
+   "n": 18,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/weehawken_snapshot.json": {
+   "bytes": 1357,
+   "n": 4,
+   "unit": "keys"
+  },
   "bounty/rules/expansion/towns/westport_rules.json": {
    "bytes": 14057,
    "n": 16,
@@ -3147,7 +3172,7 @@
    "unit": "keys"
   },
   "bounty/rules/input_reasons.json": {
-   "bytes": 297,
+   "bytes": 521,
    "n": 2,
    "unit": "keys"
   },
@@ -3322,7 +3347,7 @@
    "unit": "rows"
   },
   "bounty/inbox": {
-   "n": 513,
+   "n": 515,
    "unit": "files"
   },
   "bounty/inbox/_schema.json": {
@@ -3453,8 +3478,16 @@
    "n": 904,
    "unit": "rows"
   },
+  "bounty/inbox/rules-norwalk-2026-12-16.csv": {
+   "n": 12,
+   "unit": "rows"
+  },
+  "bounty/inbox/rules-stamford-2026-12-16.csv": {
+   "n": 34,
+   "unit": "rows"
+  },
   "bounty/inbox/rules.csv": {
-   "n": 125,
+   "n": 171,
    "unit": "rows"
   },
   "bounty/inbox/screen.csv": {
@@ -3490,7 +3523,7 @@
    "unit": "rows"
   },
   "bounty/rules": {
-   "n": 119,
+   "n": 122,
    "unit": "files"
   },
   "bounty/rules/bronx.json": {
@@ -3558,7 +3591,7 @@
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/clifton_snapshot.json": {
-   "n": 3,
+   "n": 4,
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/cortlandt_rules.json": {
@@ -3614,7 +3647,7 @@
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/edgewater_snapshot.json": {
-   "n": 4,
+   "n": 5,
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/elmsford_rules.json": {
@@ -3631,6 +3664,10 @@
   },
   "bounty/rules/expansion/towns/fairfield_snapshot.json": {
    "n": 4,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/fort-lee_snapshot.json": {
+   "n": 5,
    "unit": "keys"
   },
   "bounty/rules/expansion/towns/greenburgh_rules.json": {
@@ -3893,6 +3930,14 @@
    "n": 4,
    "unit": "keys"
   },
+  "bounty/rules/expansion/towns/weehawken_rules.json": {
+   "n": 18,
+   "unit": "keys"
+  },
+  "bounty/rules/expansion/towns/weehawken_snapshot.json": {
+   "n": 4,
+   "unit": "keys"
+  },
   "bounty/rules/expansion/towns/westport_rules.json": {
    "n": 16,
    "unit": "keys"
@@ -4030,5 +4075,5 @@
    "unit": "keys"
   }
  },
- "run_utc": "2026-12-17T17:13:09Z"
+ "run_utc": "2026-12-17T17:54:23Z"
 }
