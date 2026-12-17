@@ -1,4 +1,13 @@
 {
  "_note": "Named reasons for an input change of more than 25% (Dec 15 input-size guard). One entry per intended change: job, input (path or derived name, glob allowed), to (the new size exactly), reason, by, date. A change with no entry stops the job before it does any work.",
- "reasons": []
+ "reasons": [
+  {
+   "job": "*",
+   "input": "bounty/inbox/rules.csv",
+   "to": 171,
+   "by": "inbox_append (manifest)",
+   "date": "2026-12-17",
+   "reason": "rules 2026-12-16: 46 rows appended through the chunked route (2 parts)"
+  }
+ ]
 }

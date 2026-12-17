@@ -1,0 +1,1 @@
+- 2026-12-17T17:50:12Z rules-2026-12-16: 46 rows appended to rules.csv (125 -> 171); commit "rules 2026-12-16"
