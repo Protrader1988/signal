@@ -1,11 +1,11 @@
-# Guarded run: listing_hunter (2026-12-17T15:37:36Z)
+# Guarded run: listing_hunter (2026-12-17T16:06:43Z)
 
 ## Input changes since last run (listing_hunter)
 
-Last run: 2026-12-17T15:31:19Z at code 65c64202. Inputs watched: 4 files under bounty/data/hunter_config.json, bounty/data/feasibility_sites.json, bounty/data/hunter_seen.json, bounty/rules/standing_corrections.json.
+Last run: 2026-12-17T15:37:36Z at code 4fbe8032. Inputs watched: 4 files under bounty/data/hunter_config.json, bounty/data/feasibility_sites.json, bounty/data/hunter_seen.json, bounty/rules/standing_corrections.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/standing_corrections.json: 1,635 bytes, 2 keys -> 6,606 bytes, 2 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (listing_hunter)
 

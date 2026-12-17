@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-17T15:37:45.795971+00:00",
- "total": 320,
+ "generated_utc": "2026-12-17T16:07:06.296302+00:00",
+ "total": 326,
  "by_region": {
-  "NYC Astoria / LIC": 70,
+  "NYC Astoria / LIC": 72,
   "NYC Bronx": 150,
-  "NYC DUMBO / Downtown Brooklyn": 29,
-  "NYC Williamsburg / Greenpoint": 71
+  "NYC DUMBO / Downtown Brooklyn": 30,
+  "NYC Williamsburg / Greenpoint": 74
  },
  "method": "BOUNTY letter list: off-market sites with the biggest zoning upside, one list across all regions,\nwith owner name and mailing address, ready for letters or door knocks.\n\nSources (all produced by the other engines from official data):\n  Yonkers        hidden_potential.json  (verified Yonkers code)\n  Westchester    westchester_all.json   (county zoning layer)\n  Fairfield CT   ct_fairfield.json      (state assessor data, 8-30g status)\n  North NJ       nj_north.json          (redevelopment areas, rail)\n  NYC            nyc_rezone.json        (MapPLUTO) + owner mailing address from the latest ACRIS deed\n\nUpside score (0-100) favours: more buildable units, vacant/parking/industrial land, transit,\nrezoned industrial, redevelopment areas, 8-30g towns; it penalises owners that look institutional.\nOutputs bounty/data/letters.json and bounty/data/letters.csv (mail-merge ready).",
  "rows": [
@@ -61,8 +61,8 @@
    "zone": "M1-4/R8A",
    "use": "parking",
    "lot_sf": 11837,
-   "upside": "79 to 104 units",
-   "units": 104,
+   "upside": "79 to 105 units",
+   "units": 105,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -71,7 +71,7 @@
    "basis": "FAR 6.02",
    "owner": "PUBLIC STORAGE",
    "mailing": "701 WESTERN AVENUE, DEPARTMENT 99083, GLENDALE, CA, 91201",
-   "score": 73,
+   "score": 74,
    "deed_owner": "PUBLIC STORAGE",
    "deed_date": "2012-10-10"
   },
@@ -83,8 +83,8 @@
    "zone": "M1-4/R9",
    "use": "industrial",
    "lot_sf": 11554,
-   "upside": "96 to 127 units",
-   "units": 127,
+   "upside": "96 to 128 units",
+   "units": 128,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -127,7 +127,7 @@
    "zone": "M1-4/R7A",
    "use": "commercial",
    "lot_sf": 24022,
-   "upside": "106 to 141 units",
+   "upside": "107 to 141 units",
    "units": 141,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -191,8 +191,8 @@
    "zone": "M1-4/R7A",
    "use": "commercial",
    "lot_sf": 21744,
-   "upside": "96 to 127 units",
-   "units": 127,
+   "upside": "96 to 128 units",
+   "units": 128,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -213,8 +213,8 @@
    "zone": "M1-5/R8A",
    "use": "transport/utility",
    "lot_sf": 13770,
-   "upside": "92 to 121 units",
-   "units": 121,
+   "upside": "92 to 122 units",
+   "units": 122,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -235,8 +235,8 @@
    "zone": "R7A/C2-4",
    "use": "industrial",
    "lot_sf": 25135,
-   "upside": "111 to 147 units",
-   "units": 147,
+   "upside": "111 to 148 units",
+   "units": 148,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -278,7 +278,7 @@
    "zone": "C6-2A",
    "use": "parking",
    "lot_sf": 15843,
-   "upside": "105 to 140 units",
+   "upside": "106 to 140 units",
    "units": 140,
    "tags": [
     "UAP",
@@ -320,8 +320,8 @@
    "zone": "R7A",
    "use": "parking",
    "lot_sf": 23250,
-   "upside": "103 to 136 units",
-   "units": 136,
+   "upside": "103 to 137 units",
+   "units": 137,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -383,8 +383,8 @@
    "zone": "C6-4.5",
    "use": "vacant",
    "lot_sf": 8837,
-   "upside": "98 to 129 units",
-   "units": 129,
+   "upside": "98 to 130 units",
+   "units": 130,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -425,7 +425,7 @@
    "zone": "R8/C2-4",
    "use": "vacant",
    "lot_sf": 17016,
-   "upside": "113 to 150 units",
+   "upside": "114 to 150 units",
    "units": 150,
    "tags": [
     "UAP",
@@ -509,7 +509,7 @@
    "zone": "R8A",
    "use": "vacant",
    "lot_sf": 12696,
-   "upside": "84 to 112 units",
+   "upside": "85 to 112 units",
    "units": 112,
    "tags": [
     "UAP",
@@ -551,7 +551,7 @@
    "zone": "R7A",
    "use": "industrial",
    "lot_sf": 18638,
-   "upside": "82 to 109 units",
+   "upside": "83 to 109 units",
    "units": 109,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -594,8 +594,8 @@
    "zone": "R8/C2-4",
    "use": "vacant",
    "lot_sf": 12511,
-   "upside": "83 to 110 units",
-   "units": 110,
+   "upside": "83 to 111 units",
+   "units": 111,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -615,7 +615,7 @@
    "zone": "M1-4/R7X",
    "use": "parking",
    "lot_sf": 11500,
-   "upside": "63 to 84 units",
+   "upside": "64 to 84 units",
    "units": 84,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -637,7 +637,7 @@
    "zone": "R7-1/C2-2",
    "use": "parking",
    "lot_sf": 21420,
-   "upside": "81 to 108 units",
+   "upside": "82 to 108 units",
    "units": 108,
    "tags": [
     "UAP",
@@ -675,8 +675,8 @@
    "zone": "R7-3/C2-4",
    "use": "parking",
    "lot_sf": 14411,
-   "upside": "80 to 105 units",
-   "units": 105,
+   "upside": "80 to 106 units",
+   "units": 106,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -740,8 +740,8 @@
    "zone": "M1-2/R6A",
    "use": "vacant",
    "lot_sf": 18125,
-   "upside": "60 to 79 units",
-   "units": 79,
+   "upside": "60 to 80 units",
+   "units": 80,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -784,8 +784,8 @@
    "zone": "R7X/C2-3",
    "use": "commercial",
    "lot_sf": 16425,
-   "upside": "91 to 120 units",
-   "units": 120,
+   "upside": "91 to 121 units",
+   "units": 121,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -805,7 +805,7 @@
    "zone": "R7-1",
    "use": "vacant",
    "lot_sf": 19830,
-   "upside": "75 to 100 units",
+   "upside": "76 to 100 units",
    "units": 100,
    "tags": [
     "UAP",
@@ -817,27 +817,6 @@
    "score": 62,
    "deed_owner": "ANNA DEVELOPMENT LLC",
    "deed_date": "2014-06-02"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "1955 SOUTHERN BOULEVARD",
-   "town": "Bronx",
-   "parcel": "2031170001",
-   "zone": "R7X/C1-4",
-   "use": "commercial",
-   "lot_sf": 20515,
-   "upside": "113 to 150 units",
-   "units": 150,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 5",
-   "owner": "SOBO EAST TREMONT REALTY CORP.",
-   "mailing": "59 S. TERRACE AVENUE, MOUNT VERNON, NY, 10550",
-   "score": 62,
-   "deed_owner": "SOBO EAST TREMONT REALTY CORP.",
-   "deed_date": "2011-02-01"
   },
   {
    "region": "NYC Bronx",
@@ -868,8 +847,8 @@
    "zone": "R6/C2-4",
    "use": "commercial",
    "lot_sf": 41400,
-   "upside": "111 to 147 units",
-   "units": 147,
+   "upside": "112 to 148 units",
+   "units": 148,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -889,7 +868,7 @@
    "zone": "C4-4",
    "use": "commercial",
    "lot_sf": 28200,
-   "upside": "107 to 142 units",
+   "upside": "108 to 142 units",
    "units": 142,
    "tags": [
     "UAP",
@@ -910,7 +889,7 @@
    "zone": "R7-3/C2-4",
    "use": "commercial",
    "lot_sf": 19070,
-   "upside": "105 to 140 units",
+   "upside": "106 to 140 units",
    "units": 140,
    "tags": [
     "UAP",
@@ -994,7 +973,7 @@
    "zone": "C6-3D",
    "use": "commercial",
    "lot_sf": 10376,
-   "upside": "103 to 137 units",
+   "upside": "104 to 137 units",
    "units": 137,
    "tags": [
     "UAP",
@@ -1120,8 +1099,8 @@
    "zone": "R8A/C2-4",
    "use": "commercial",
    "lot_sf": 14675,
-   "upside": "98 to 129 units",
-   "units": 129,
+   "upside": "98 to 130 units",
+   "units": 130,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -1225,7 +1204,7 @@
    "zone": "R9A/C1-4",
    "use": "commercial",
    "lot_sf": 11000,
-   "upside": "91 to 121 units",
+   "upside": "92 to 121 units",
    "units": 121,
    "tags": [
     "UAP",
@@ -1246,8 +1225,8 @@
    "zone": "C6-3D",
    "use": "commercial",
    "lot_sf": 9061,
-   "upside": "90 to 119 units",
-   "units": 119,
+   "upside": "90 to 120 units",
+   "units": 120,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -1309,8 +1288,8 @@
    "zone": "R7A/C2-4",
    "use": "commercial",
    "lot_sf": 24478,
-   "upside": "108 to 143 units",
-   "units": 143,
+   "upside": "109 to 144 units",
+   "units": 144,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -1372,7 +1351,7 @@
    "zone": "R6",
    "use": "vacant",
    "lot_sf": 27709,
-   "upside": "74 to 99 units",
+   "upside": "75 to 99 units",
    "units": 99,
    "tags": [
     "UAP",
@@ -1407,6 +1386,48 @@
    "deed_date": "2005-02-04"
   },
   {
+   "region": "NYC DUMBO / Downtown Brooklyn",
+   "address": "236 GOLD STREET",
+   "town": "DUMBO / Downtown Brooklyn",
+   "parcel": "3001210033",
+   "zone": "C6-2A",
+   "use": "parking",
+   "lot_sf": 11054,
+   "upside": "74 to 98 units",
+   "units": 98,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 6.02",
+   "owner": "236-242 GOLD ST LLC",
+   "mailing": "183 WILSON ST #133, BROOKLYN, NY, 11211",
+   "score": 61,
+   "deed_owner": "236-242 GOLD ST LLC",
+   "deed_date": "2025-03-18"
+  },
+  {
+   "region": "NYC DUMBO / Downtown Brooklyn",
+   "address": "REMSEN STREET",
+   "town": "DUMBO / Downtown Brooklyn",
+   "parcel": "3002550012",
+   "zone": "C5-2A",
+   "use": "vacant",
+   "lot_sf": 6658,
+   "upside": "74 to 98 units",
+   "units": 98,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 10",
+   "owner": "BK ACQUISITION THREE L.L.C.",
+   "mailing": "C/O: HUNTON ANDREWS KURTH LLP, ATTN: ANTHONY BONAN, 200 PARK AVENUE, NEW YORK, NY, 10166",
+   "score": 61,
+   "deed_owner": "BK ACQUISITION THREE L.L.C.",
+   "deed_date": "2023-03-31"
+  },
+  {
    "region": "NYC Bronx",
    "address": "200 EAST TREMONT AVENUE",
    "town": "Bronx",
@@ -1435,8 +1456,8 @@
    "zone": "M1-4/R7A",
    "use": "commercial",
    "lot_sf": 15638,
-   "upside": "69 to 91 units",
-   "units": 91,
+   "upside": "69 to 92 units",
+   "units": 92,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -1457,8 +1478,8 @@
    "zone": "R9A/C1-4",
    "use": "commercial",
    "lot_sf": 10488,
-   "upside": "87 to 115 units",
-   "units": 115,
+   "upside": "87 to 116 units",
+   "units": 116,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -1492,48 +1513,6 @@
    "deed_date": "2014-04-25"
   },
   {
-   "region": "NYC DUMBO / Downtown Brooklyn",
-   "address": "236 GOLD STREET",
-   "town": "DUMBO / Downtown Brooklyn",
-   "parcel": "3001210033",
-   "zone": "C6-2A",
-   "use": "parking",
-   "lot_sf": 11054,
-   "upside": "73 to 97 units",
-   "units": 97,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 6.02",
-   "owner": "236-242 GOLD ST LLC",
-   "mailing": "183 WILSON ST #133, BROOKLYN, NY, 11211",
-   "score": 60,
-   "deed_owner": "236-242 GOLD ST LLC",
-   "deed_date": "2025-03-18"
-  },
-  {
-   "region": "NYC DUMBO / Downtown Brooklyn",
-   "address": "REMSEN STREET",
-   "town": "DUMBO / Downtown Brooklyn",
-   "parcel": "3002550012",
-   "zone": "C5-2A",
-   "use": "vacant",
-   "lot_sf": 6658,
-   "upside": "73 to 97 units",
-   "units": 97,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 10",
-   "owner": "BK ACQUISITION THREE L.L.C.",
-   "mailing": "C/O: HUNTON ANDREWS KURTH LLP, ATTN: ANTHONY BONAN, 200 PARK AVENUE, NEW YORK, NY, 10166",
-   "score": 60,
-   "deed_owner": "BK ACQUISITION THREE L.L.C.",
-   "deed_date": "2023-03-31"
-  },
-  {
    "region": "NYC Bronx",
    "address": "3172 3 AVENUE",
    "town": "Bronx",
@@ -1563,7 +1542,7 @@
    "zone": "R8A/C2-4",
    "use": "transport/utility",
    "lot_sf": 12691,
-   "upside": "84 to 112 units",
+   "upside": "85 to 112 units",
    "units": 112,
    "tags": [
     "UAP",
@@ -1670,7 +1649,7 @@
    "zone": "R7A/C2-4",
    "use": "parking",
    "lot_sf": 15500,
-   "upside": "68 to 91 units",
+   "upside": "69 to 91 units",
    "units": 91,
    "tags": [
     "UAP",
@@ -1712,7 +1691,7 @@
    "zone": "M1-4/R7A",
    "use": "transport/utility",
    "lot_sf": 14800,
-   "upside": "65 to 87 units",
+   "upside": "66 to 87 units",
    "units": 87,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -1776,8 +1755,8 @@
    "zone": "R6/C2-2",
    "use": "vacant",
    "lot_sf": 40525,
-   "upside": "109 to 144 units",
-   "units": 144,
+   "upside": "109 to 145 units",
+   "units": 145,
    "tags": [
     "UAP"
    ],
@@ -1816,8 +1795,8 @@
    "zone": "C4-4",
    "use": "parking",
    "lot_sf": 24107,
-   "upside": "92 to 121 units",
-   "units": 121,
+   "upside": "92 to 122 units",
+   "units": 122,
    "tags": [
     "UAP"
    ],
@@ -1836,8 +1815,8 @@
    "zone": "M1-1/R7-2",
    "use": "commercial",
    "lot_sf": 22925,
-   "upside": "87 to 115 units",
-   "units": 115,
+   "upside": "87 to 116 units",
+   "units": 116,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP"
@@ -1857,7 +1836,7 @@
    "zone": "R9A/C2-4",
    "use": "commercial",
    "lot_sf": 10045,
-   "upside": "83 to 111 units",
+   "upside": "84 to 111 units",
    "units": 111,
    "tags": [
     "UAP",
@@ -1871,130 +1850,26 @@
    "deed_date": "2026-03-17"
   },
   {
-   "region": "NYC Bronx",
-   "address": "1688 WESTCHESTER AVENUE",
-   "town": "Bronx",
-   "parcel": "2037480002",
-   "zone": "R6/C1-2",
-   "use": "commercial",
-   "lot_sf": 31236,
-   "upside": "84 to 111 units",
-   "units": 111,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "1688 ROJAV REALTY LLC",
-   "mailing": "1221 FTELEY AVENUE, BRONX, NY, 10472",
-   "score": 58,
-   "deed_owner": "1688 ROJAV REALTY LLC",
-   "deed_date": "2008-05-23"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "1980 WESTCHESTER AVENUE",
-   "town": "Bronx",
-   "parcel": "2037960014",
-   "zone": "R6/C2-2",
-   "use": "commercial",
-   "lot_sf": 31200,
-   "upside": "84 to 111 units",
-   "units": 111,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "MCDONALD'S REAL ESTATE COMPANY",
-   "mailing": "P.O. BOX 66207, AMF O'HARE, CHICAGO, IL, 60666",
-   "score": 58,
-   "deed_owner": "MCDONALD'S REAL ESTATE COMPANY",
-   "deed_date": "2012-05-23"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "4387 WHITE PLAINS ROAD",
-   "town": "Bronx",
-   "parcel": "2050420029",
-   "zone": "R6/C2-2",
-   "use": "commercial",
-   "lot_sf": 31120,
-   "upside": "84 to 111 units",
-   "units": 111,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "P & S MANAGEMENT CO LLC",
-   "mailing": "00000",
-   "score": 58,
-   "deed_owner": "P&S MANAGEMENT COMPANY",
-   "deed_date": "1982-06-18"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "1946 JEROME AVENUE",
-   "town": "Bronx",
-   "parcel": "2028530017",
-   "zone": "C4-4D",
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "497 MEEKER AVENUE",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3027270001",
+   "zone": "M1-2/R6A",
    "use": "transport/utility",
-   "lot_sf": 12500,
-   "upside": "83 to 110 units",
-   "units": 110,
+   "lot_sf": 19440,
+   "upside": "65 to 86 units",
+   "units": 86,
    "tags": [
+    "REZONED INDUSTRIAL",
     "UAP",
     "TRANSIT"
    ],
-   "basis": "FAR 6.02",
-   "owner": "UPTOWN STORAGE CO.,INC.",
-   "mailing": "00000",
+   "basis": "FAR 3",
+   "owner": "497 MEEKER AVE, LLC",
+   "mailing": "134-01 20TH AVE, 2ND FLOOR STAPLES, COLLEGE POINT, NY, 11356",
    "score": 58,
-   "deed_owner": "UPTOWN STORAGE CO.,INC.",
-   "deed_date": "1985-06-05"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "1749 JEROME AVENUE",
-   "town": "Bronx",
-   "parcel": "2028610074",
-   "zone": "R8A/C2-4",
-   "use": "commercial",
-   "lot_sf": 12514,
-   "upside": "83 to 110 units",
-   "units": 110,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 6.02",
-   "owner": "1749 EQUITIES INC",
-   "mailing": "CITY HALL, NY, NY, 00000",
-   "score": 58,
-   "deed_owner": "CITY OF NEW YORK",
-   "deed_date": "1993-10-05"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "1401 CROMWELL AVENUE",
-   "town": "Bronx",
-   "parcel": "2028720082",
-   "zone": "R8A/C2-4",
-   "use": "transport/utility",
-   "lot_sf": 12474,
-   "upside": "83 to 110 units",
-   "units": 110,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 6.02",
-   "owner": "1415 CROMWELL LLC",
-   "mailing": "1415 CROMWELL AVENUE, BRONX, NY, 10452",
-   "score": 58,
-   "deed_owner": "1415 CROMWELL LLC",
-   "deed_date": "2022-03-14"
+   "deed_owner": "497 MEEKER AVE, LLC",
+   "deed_date": "2015-04-14"
   },
   {
    "region": "NYC Bronx",
@@ -2046,7 +1921,7 @@
    "zone": "R8",
    "use": "parking",
    "lot_sf": 10002,
-   "upside": "66 to 88 units",
+   "upside": "67 to 88 units",
    "units": 88,
    "tags": [
     "UAP",
@@ -2067,7 +1942,7 @@
    "zone": "C4-4D",
    "use": "parking",
    "lot_sf": 10000,
-   "upside": "66 to 88 units",
+   "upside": "67 to 88 units",
    "units": 88,
    "tags": [
     "UAP",
@@ -2088,7 +1963,7 @@
    "zone": "R8A/C2-4",
    "use": "parking",
    "lot_sf": 10000,
-   "upside": "66 to 88 units",
+   "upside": "67 to 88 units",
    "units": 88,
    "tags": [
     "UAP",
@@ -2109,7 +1984,7 @@
    "zone": "R8/C2-3",
    "use": "vacant",
    "lot_sf": 10000,
-   "upside": "66 to 88 units",
+   "upside": "67 to 88 units",
    "units": 88,
    "tags": [
     "UAP",
@@ -2167,111 +2042,6 @@
    "deed_date": "2025-11-12"
   },
   {
-   "region": "NYC Bronx",
-   "address": "4184 PARK AVENUE",
-   "town": "Bronx",
-   "parcel": "2029090008",
-   "zone": "C4-5X",
-   "use": "transport/utility",
-   "lot_sf": 14884,
-   "upside": "82 to 109 units",
-   "units": 109,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 5",
-   "owner": "RIVERSIDE RADIO DISPATCHERS, INC.",
-   "mailing": "1642 NICHOLAS AVE, NEW YORK, NY, 10040",
-   "score": 57,
-   "deed_owner": "RIVERSIDE RADIO DISPATCHERS, INC.",
-   "deed_date": "2003-12-09"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "1210 JEROME AVENUE",
-   "town": "Bronx",
-   "parcel": "2024890001",
-   "zone": "R9A/C1-4",
-   "use": "commercial",
-   "lot_sf": 9807,
-   "upside": "81 to 108 units",
-   "units": 108,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 7.52",
-   "owner": "1-9 EAST 167 REAL ESTATE CORP.",
-   "mailing": "SOL ORBUCH, ESQ., 42  WEST 38TH ST., NY, NY",
-   "score": 57,
-   "deed_owner": "1-9 EAST 167 REAL ESTATE CORP.",
-   "deed_date": "2001-05-15"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "3901 WHITE PLAINS ROAD",
-   "town": "Bronx",
-   "parcel": "2048240007",
-   "zone": "R6A/C2-4",
-   "use": "commercial",
-   "lot_sf": 24651,
-   "upside": "82 to 108 units",
-   "units": 108,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 3",
-   "owner": "WF BRONX LLC",
-   "mailing": "C/O ROBERT A. KORREN, PLLC, 1 BARKER AVENUE, SUITE, 485, WHITE PLAINS, NY, 10601",
-   "score": 57,
-   "deed_owner": "WF BRONX LLC",
-   "deed_date": "2015-05-14"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "881 EAST TREMONT AVENUE",
-   "town": "Bronx",
-   "parcel": "2031210002",
-   "zone": "R7X/C1-4",
-   "use": "commercial",
-   "lot_sf": 14650,
-   "upside": "81 to 107 units",
-   "units": 107,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 5",
-   "owner": "7 H REALTY, L.L.C.",
-   "mailing": "885 TREMONT AVENUE, BRONX, NY, 10464",
-   "score": 57,
-   "deed_owner": "7 H REALTY, L.L.C.",
-   "deed_date": "2011-06-03"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "2528 WHITE PLAINS ROAD",
-   "town": "Bronx",
-   "parcel": "2044330011",
-   "zone": "R6/C2-3",
-   "use": "commercial",
-   "lot_sf": 30000,
-   "upside": "81 to 107 units",
-   "units": 107,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "GOLDEN ARCH REALTY CORPORATION",
-   "mailing": "",
-   "score": 57,
-   "deed_owner": "GOLDEN ARCH REALTY CORPORATION",
-   "deed_date": "1973-03-27"
-  },
-  {
    "region": "NYC DUMBO / Downtown Brooklyn",
    "address": "95 ROCKWELL PLACE",
    "town": "DUMBO / Downtown Brooklyn",
@@ -2293,28 +2063,6 @@
    "deed_date": "2025-05-02"
   },
   {
-   "region": "NYC Williamsburg / Greenpoint",
-   "address": "497 MEEKER AVENUE",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3027270001",
-   "zone": "M1-2/R6A",
-   "use": "transport/utility",
-   "lot_sf": 19440,
-   "upside": "64 to 85 units",
-   "units": 85,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 3",
-   "owner": "497 MEEKER AVE, LLC",
-   "mailing": "134-01 20TH AVE, 2ND FLOOR STAPLES, COLLEGE POINT, NY, 11356",
-   "score": 57,
-   "deed_owner": "497 MEEKER AVE, LLC",
-   "deed_date": "2015-04-14"
-  },
-  {
    "region": "NYC Bronx",
    "address": "1783 WEST FARMS ROAD",
    "town": "Bronx",
@@ -2322,8 +2070,8 @@
    "zone": "R7X",
    "use": "vacant",
    "lot_sf": 11802,
-   "upside": "65 to 86 units",
-   "units": 86,
+   "upside": "65 to 87 units",
+   "units": 87,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -2334,48 +2082,6 @@
    "score": 56,
    "deed_owner": "1779 WEST FARMS LLC",
    "deed_date": "2024-12-11"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "1962 BOSTON ROAD",
-   "town": "Bronx",
-   "parcel": "2030160042",
-   "zone": "R8X/C2-4",
-   "use": "commercial",
-   "lot_sf": 11928,
-   "upside": "79 to 105 units",
-   "units": 105,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 6.02",
-   "owner": "SHRI SAINATH",
-   "mailing": "C/O MUKESH R. GHEEWALA, 19 S. TALLAHASSEE AVENUE, ATLANTIC CITY, NJ, 084015620",
-   "score": 56,
-   "deed_owner": "SHRI SAINATH, LLC",
-   "deed_date": "2003-04-18"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "781 EAST TREMONT AVENUE",
-   "town": "Bronx",
-   "parcel": "2031060052",
-   "zone": "C4-4A",
-   "use": "commercial",
-   "lot_sf": 17860,
-   "upside": "79 to 105 units",
-   "units": 105,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 4",
-   "owner": "GLOBAL MANAGEMENT ENTERPRISES,",
-   "mailing": "20 WEST 47TH STREET, NEW YORK, NY, 00000",
-   "score": 56,
-   "deed_owner": "GLOBAL MANAGEMENT ENTERPRISES, LLC",
-   "deed_date": "2003-12-30"
   },
   {
    "region": "NYC Astoria / LIC",
@@ -2398,27 +2104,6 @@
    "score": 55,
    "deed_owner": "FHL INOQ LLC",
    "deed_date": "2026-03-16"
-  },
-  {
-   "region": "NYC Astoria / LIC",
-   "address": "32-14 31 STREET",
-   "town": "Astoria / LIC",
-   "parcel": "4005870043",
-   "zone": "C4-5",
-   "use": "commercial",
-   "lot_sf": 20600,
-   "upside": "78 to 104 units",
-   "units": 104,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 3.44",
-   "owner": "3214 THIRTY FIRST STREET",
-   "mailing": "640 FIFTH AVENUE, NEW YORK, NY, 10019",
-   "score": 55,
-   "deed_owner": "3214 THIRTY FIRST STREET LLC",
-   "deed_date": "2003-08-08"
   },
   {
    "region": "NYC Bronx",
@@ -2470,7 +2155,7 @@
    "zone": "R8",
    "use": "parking",
    "lot_sf": 9405,
-   "upside": "62 to 83 units",
+   "upside": "63 to 83 units",
    "units": 83,
    "tags": [
     "UAP",
@@ -2482,27 +2167,6 @@
    "score": 55,
    "deed_owner": "65 GARDEN LLC",
    "deed_date": "2026-06-11"
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "41 EAST 167 STREET",
-   "town": "Bronx",
-   "parcel": "2024890033",
-   "zone": "R9A/C1-4",
-   "use": "commercial",
-   "lot_sf": 9409,
-   "upside": "78 to 104 units",
-   "units": 104,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 7.52",
-   "owner": "M S CHOI LLC",
-   "mailing": "P.O. BOX 109, NORWOOD, NJ",
-   "score": 55,
-   "deed_owner": "M & S CHOI, LLC",
-   "deed_date": "2002-06-11"
   },
   {
    "region": "NYC DUMBO / Downtown Brooklyn",
@@ -2555,16 +2219,18 @@
    "zone": "R7-1",
    "use": "parking",
    "lot_sf": 16182,
-   "upside": "61 to 81 units",
-   "units": 81,
+   "upside": "62 to 82 units",
+   "units": 82,
    "tags": [
     "UAP",
     "TRANSIT"
    ],
    "basis": "FAR 3.44",
    "owner": "164 PROPERTY GROUP LLC",
-   "mailing": "",
-   "score": 54
+   "mailing": "11 BRIARWOOD LANE, SUFFERN, NY, 10901",
+   "score": 54,
+   "deed_owner": "164 PROPERTY GROUP LLC",
+   "deed_date": "2019-06-06"
   },
   {
    "region": "NYC Bronx",
@@ -2583,8 +2249,10 @@
    ],
    "basis": "FAR 6.02",
    "owner": "122 BLVD 134 ST LLC",
-   "mailing": "",
-   "score": 54
+   "mailing": "162 MANHATTAN AVENUE, BROOKLYN, NY, 11206",
+   "score": 54,
+   "deed_owner": "122 BLVD 134 ST LLC",
+   "deed_date": "2026-06-12"
   },
   {
    "region": "NYC Bronx",
@@ -2603,26 +2271,10 @@
    ],
    "basis": "FAR 5",
    "owner": "NINE POINT WEST FARMS LP",
-   "mailing": "",
-   "score": 54
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "1538 STILLWELL AVENUE",
-   "town": "Bronx",
-   "parcel": "2042190016",
-   "zone": "C4-4",
-   "use": "parking",
-   "lot_sf": 22050,
-   "upside": "84 to 111 units",
-   "units": 111,
-   "tags": [
-    "UAP"
-   ],
-   "basis": "FAR 3.44",
-   "owner": "RLF II STILLWELL, LLC",
-   "mailing": "",
-   "score": 54
+   "mailing": "209 GARTH ROAD, SCARSDALE, NY, 10583",
+   "score": 54,
+   "deed_owner": "NINE POINT WEST FARMS LP",
+   "deed_date": "2025-11-20"
   },
   {
    "region": "NYC Bronx",
@@ -2641,8 +2293,10 @@
    ],
    "basis": "FAR 4",
    "owner": "CC CONTROLLED COMBSTN CO",
-   "mailing": "",
-   "score": 53
+   "mailing": "2377  WASHINGTON AVE., BX, NY, 10458",
+   "score": 53,
+   "deed_owner": "CC CONTROLLED COMBSTN CO",
+   "deed_date": "1986-12-30"
   },
   {
    "region": "NYC Bronx",
@@ -2661,8 +2315,10 @@
    ],
    "basis": "FAR 3",
    "owner": "BRUCKNER DEVELOPMENT LLC",
-   "mailing": "",
-   "score": 53
+   "mailing": "924 WEST STREET, PELHAM, NY, 10803",
+   "score": 53,
+   "deed_owner": "BRUCKNER DEVELOPMENT LLC",
+   "deed_date": "2008-03-18"
   },
   {
    "region": "NYC Bronx",
@@ -2672,7 +2328,7 @@
    "zone": "R7A/C2-4",
    "use": "parking",
    "lot_sf": 13698,
-   "upside": "60 to 80 units",
+   "upside": "61 to 80 units",
    "units": 80,
    "tags": [
     "UAP",
@@ -2680,8 +2336,10 @@
    ],
    "basis": "FAR 4",
    "owner": "JPMK,",
-   "mailing": "",
-   "score": 53
+   "mailing": "1545  JEROME AVE, BX, NY",
+   "score": 53,
+   "deed_owner": "JPMK, LLC",
+   "deed_date": "1997-11-03"
   },
   {
    "region": "NYC Bronx",
@@ -2699,8 +2357,10 @@
    ],
    "basis": "FAR 6.02",
    "owner": "1963 CONCOURSE HOLDI",
-   "mailing": "",
-   "score": 53
+   "mailing": "32 FARMSTEAD LANE, BROOKVILLE, NY, 11545",
+   "score": 53,
+   "deed_owner": "1963 CONCOURSE HOLDINGS, LLC",
+   "deed_date": "2005-02-04"
   },
   {
    "region": "NYC Bronx",
@@ -2738,8 +2398,10 @@
    ],
    "basis": "FAR 4",
    "owner": "T. WYMBS HOLDINGS LLC",
-   "mailing": "",
-   "score": 53
+   "mailing": "20 MANCINI DRIVE, YORKTOWN HEIGHTS, NY, 10598",
+   "score": 53,
+   "deed_owner": "T. WYMBS HOLDINGS LLC",
+   "deed_date": "2025-12-31"
   },
   {
    "region": "NYC Astoria / LIC",
@@ -2758,8 +2420,10 @@
    ],
    "basis": "FAR 5",
    "owner": "BRAUSE PLAZA 2704 LLC",
-   "mailing": "",
-   "score": 52
+   "mailing": "C/O BRAUSE REALTY INC. 52 VANDERBILT AVENUE, NEW YORK, NY, 10017",
+   "score": 52,
+   "deed_owner": "BRAUSE PLAZA 2704 LLC",
+   "deed_date": "2023-10-05"
   },
   {
    "region": "NYC Astoria / LIC",
@@ -2778,8 +2442,10 @@
    ],
    "basis": "FAR 5",
    "owner": "DOMAIN 41ST STREET SITE A LLC",
-   "mailing": "",
-   "score": 52
+   "mailing": "120 BROADWAY STE 1340, NEW YORK, NY, 102711600",
+   "score": 52,
+   "deed_owner": "DOMAIN 41ST STREET SITE A LLC",
+   "deed_date": "2025-08-05"
   },
   {
    "region": "NYC Astoria / LIC",
@@ -2809,8 +2475,8 @@
    "zone": "M1-3/R8",
    "use": "vacant",
    "lot_sf": 6085,
-   "upside": "40 to 53 units",
-   "units": 53,
+   "upside": "40 to 54 units",
+   "units": 54,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -2838,8 +2504,10 @@
    ],
    "basis": "FAR 4.66",
    "owner": "100 WEST 33RD STREET CORP",
-   "mailing": "",
-   "score": 52
+   "mailing": "11 MAJESTIC DRIVE, TINTON, NJ, 07724",
+   "score": 52,
+   "deed_owner": "100 WEST 33RD STREET CORP",
+   "deed_date": "2019-11-26"
   },
   {
    "region": "NYC Bronx",
@@ -2857,8 +2525,10 @@
    ],
    "basis": "FAR 3.44",
    "owner": "EML TIC LLC",
-   "mailing": "",
-   "score": 52
+   "mailing": "C/O: THE OLNICK ORGANIZATION INC, 135 EAST 57TH STREET, 22ND FLOOR, NEW YORK, NY, 10022",
+   "score": 52,
+   "deed_owner": "ROL TIC LLC",
+   "deed_date": "2024-12-30"
   },
   {
    "region": "NYC Bronx",
@@ -2868,7 +2538,7 @@
    "zone": "C4-4",
    "use": "vacant",
    "lot_sf": 15160,
-   "upside": "57 to 76 units",
+   "upside": "58 to 76 units",
    "units": 76,
    "tags": [
     "UAP",
@@ -2876,8 +2546,10 @@
    ],
    "basis": "FAR 3.44",
    "owner": "RELATED RETAIL HUB, LLC",
-   "mailing": "",
-   "score": 52
+   "mailing": "110 WILLIAM STREET, NEW YORK, NY, 10038",
+   "score": 52,
+   "deed_owner": "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION",
+   "deed_date": "2006-02-16"
   },
   {
    "region": "NYC Bronx",
@@ -2927,8 +2599,8 @@
    "zone": "R8",
    "use": "vacant",
    "lot_sf": 8448,
-   "upside": "56 to 74 units",
-   "units": 74,
+   "upside": "56 to 75 units",
+   "units": 75,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -2986,8 +2658,8 @@
    "zone": "M1-3A/R7X",
    "use": "industrial",
    "lot_sf": 9500,
-   "upside": "52 to 69 units",
-   "units": 69,
+   "upside": "53 to 70 units",
+   "units": 70,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -3040,6 +2712,26 @@
   },
   {
    "region": "NYC Astoria / LIC",
+   "address": "29-37 41 AVENUE",
+   "town": "Astoria / LIC",
+   "parcel": "4004030011",
+   "zone": "M1-6/R10",
+   "use": "commercial",
+   "lot_sf": 4471,
+   "upside": "49 to 66 units",
+   "units": 66,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 10",
+   "owner": "QPP LLC",
+   "mailing": "",
+   "score": 50
+  },
+  {
+   "region": "NYC Astoria / LIC",
    "address": "25-11 41 AVENUE",
    "town": "Astoria / LIC",
    "parcel": "4004060002",
@@ -3086,8 +2778,8 @@
    "zone": "R6/C2-3",
    "use": "vacant",
    "lot_sf": 20407,
-   "upside": "55 to 72 units",
-   "units": 72,
+   "upside": "55 to 73 units",
+   "units": 73,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -3162,7 +2854,7 @@
    "zone": "R7A/C2-4",
    "use": "industrial",
    "lot_sf": 11646,
-   "upside": "51 to 68 units",
+   "upside": "52 to 68 units",
    "units": 68,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -3192,26 +2884,6 @@
    "owner": "BERKSHIRE EQUITY LLC",
    "mailing": "",
    "score": 50
-  },
-  {
-   "region": "NYC Astoria / LIC",
-   "address": "29-37 41 AVENUE",
-   "town": "Astoria / LIC",
-   "parcel": "4004030011",
-   "zone": "M1-6/R10",
-   "use": "commercial",
-   "lot_sf": 4471,
-   "upside": "49 to 65 units",
-   "units": 65,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 10",
-   "owner": "QPP LLC",
-   "mailing": "",
-   "score": 49
   },
   {
    "region": "NYC Bronx",
@@ -3260,7 +2932,7 @@
    "zone": "R6/C2-2",
    "use": "parking",
    "lot_sf": 19600,
-   "upside": "52 to 70 units",
+   "upside": "53 to 70 units",
    "units": 70,
    "tags": [
     "UAP",
@@ -3273,13 +2945,32 @@
   },
   {
    "region": "NYC Bronx",
+   "address": "PARK AVENUE",
+   "town": "Bronx",
+   "parcel": "2030320037",
+   "zone": "C4-5X",
+   "use": "parking",
+   "lot_sf": 9375,
+   "upside": "52 to 69 units",
+   "units": 69,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 5",
+   "owner": "100 FORDHAM PL, LLC",
+   "mailing": "",
+   "score": 49
+  },
+  {
+   "region": "NYC Bronx",
    "address": "970 COLGATE AVENUE",
    "town": "Bronx",
    "parcel": "2036490027",
    "zone": "R6",
    "use": "industrial",
    "lot_sf": 18106,
-   "upside": "48 to 64 units",
+   "upside": "49 to 64 units",
    "units": 64,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -3313,6 +3004,26 @@
   },
   {
    "region": "NYC Bronx",
+   "address": "107 BRUCKNER BOULEVARD",
+   "town": "Bronx",
+   "parcel": "2022780061",
+   "zone": "M1-2/R6A",
+   "use": "parking",
+   "lot_sf": 9500,
+   "upside": "31 to 42 units",
+   "units": 42,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3",
+   "owner": "405 RIDER AVENUE REALTY,    .",
+   "mailing": "",
+   "score": 48
+  },
+  {
+   "region": "NYC Bronx",
    "address": "4277 3 AVENUE",
    "town": "Bronx",
    "parcel": "2030440082",
@@ -3338,8 +3049,8 @@
    "zone": "M1-4/R7A",
    "use": "vacant",
    "lot_sf": 12408,
-   "upside": "55 to 72 units",
-   "units": 72,
+   "upside": "55 to 73 units",
+   "units": 73,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP"
@@ -3370,32 +3081,13 @@
   },
   {
    "region": "NYC Bronx",
-   "address": "PARK AVENUE",
-   "town": "Bronx",
-   "parcel": "2030320037",
-   "zone": "C4-5X",
-   "use": "parking",
-   "lot_sf": 9375,
-   "upside": "52 to 68 units",
-   "units": 68,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 5",
-   "owner": "100 FORDHAM PL, LLC",
-   "mailing": "",
-   "score": 48
-  },
-  {
-   "region": "NYC Bronx",
    "address": "2873 VALENTINE AVENUE",
    "town": "Bronx",
    "parcel": "2033050062",
    "zone": "R8/C1-3",
    "use": "vacant",
    "lot_sf": 7750,
-   "upside": "51 to 68 units",
+   "upside": "52 to 68 units",
    "units": 68,
    "tags": [
     "UAP",
@@ -3452,7 +3144,7 @@
    "zone": "R8",
    "use": "vacant",
    "lot_sf": 7474,
-   "upside": "49 to 66 units",
+   "upside": "50 to 66 units",
    "units": 66,
    "tags": [
     "UAP",
@@ -3498,6 +3190,45 @@
    ],
    "basis": "FAR 6.02",
    "owner": "CELESTE LUNA, INC.",
+   "mailing": "",
+   "score": 48
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "1880 EAST TREMONT AVENUE",
+   "town": "Bronx",
+   "parcel": "2039520008",
+   "zone": "R8/C2-4",
+   "use": "vacant",
+   "lot_sf": 7429,
+   "upside": "49 to 66 units",
+   "units": 66,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 6.02",
+   "owner": "ZP REALTY LLC",
+   "mailing": "",
+   "score": 48
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "420 JACKSON AVENUE",
+   "town": "Bronx",
+   "parcel": "2025780001",
+   "zone": "R7-1",
+   "use": "industrial",
+   "lot_sf": 12225,
+   "upside": "46 to 62 units",
+   "units": 62,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3.44",
+   "owner": "ZERO INTERNATIONAL REALTY COMPANY INC.",
    "mailing": "",
    "score": 48
   },
@@ -3568,7 +3299,7 @@
    "zone": "M1-4/R6A",
    "use": "transport/utility",
    "lot_sf": 13769,
-   "upside": "45 to 60 units",
+   "upside": "46 to 60 units",
    "units": 60,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -3577,26 +3308,6 @@
    ],
    "basis": "FAR 3",
    "owner": "TT & R REALTY LLC",
-   "mailing": "",
-   "score": 47
-  },
-  {
-   "region": "NYC Bronx",
-   "address": "107 BRUCKNER BOULEVARD",
-   "town": "Bronx",
-   "parcel": "2022780061",
-   "zone": "M1-2/R6A",
-   "use": "parking",
-   "lot_sf": 9500,
-   "upside": "31 to 41 units",
-   "units": 41,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 3",
-   "owner": "405 RIDER AVENUE REALTY,    .",
    "mailing": "",
    "score": 47
   },
@@ -3640,32 +3351,13 @@
   },
   {
    "region": "NYC Bronx",
-   "address": "1880 EAST TREMONT AVENUE",
-   "town": "Bronx",
-   "parcel": "2039520008",
-   "zone": "R8/C2-4",
-   "use": "vacant",
-   "lot_sf": 7429,
-   "upside": "49 to 65 units",
-   "units": 65,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 6.02",
-   "owner": "ZP REALTY LLC",
-   "mailing": "",
-   "score": 47
-  },
-  {
-   "region": "NYC Bronx",
    "address": "1111 FOX STREET",
    "town": "Bronx",
    "parcel": "2027180048",
    "zone": "R7-1",
    "use": "vacant",
    "lot_sf": 12766,
-   "upside": "48 to 64 units",
+   "upside": "49 to 64 units",
    "units": 64,
    "tags": [
     "UAP",
@@ -3673,6 +3365,25 @@
    ],
    "basis": "FAR 3.44",
    "owner": "FORT APACHE RESIDENCES, LLC",
+   "mailing": "",
+   "score": 47
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "3120 ALBANY CRESCENT",
+   "town": "Bronx",
+   "parcel": "2032670015",
+   "zone": "R6/C2-3",
+   "use": "parking",
+   "lot_sf": 17890,
+   "upside": "48 to 64 units",
+   "units": 64,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 2.43",
+   "owner": "WINIFRED O'DWYER AS TRUSTEE",
    "mailing": "",
    "score": 47
   },
@@ -3716,26 +3427,6 @@
   },
   {
    "region": "NYC Bronx",
-   "address": "420 JACKSON AVENUE",
-   "town": "Bronx",
-   "parcel": "2025780001",
-   "zone": "R7-1",
-   "use": "industrial",
-   "lot_sf": 12225,
-   "upside": "46 to 61 units",
-   "units": 61,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 3.44",
-   "owner": "ZERO INTERNATIONAL REALTY COMPANY INC.",
-   "mailing": "",
-   "score": 47
-  },
-  {
-   "region": "NYC Bronx",
    "address": "670 SOUTHERN BOULEVARD",
    "town": "Bronx",
    "parcel": "2026030173",
@@ -3762,8 +3453,8 @@
    "zone": "M1-3/R8",
    "use": "vacant",
    "lot_sf": 4400,
-   "upside": "29 to 38 units",
-   "units": 38,
+   "upside": "29 to 39 units",
+   "units": 39,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -3782,7 +3473,7 @@
    "zone": "R7-1/C2-4",
    "use": "parking",
    "lot_sf": 12510,
-   "upside": "47 to 63 units",
+   "upside": "48 to 63 units",
    "units": 63,
    "tags": [
     "UAP",
@@ -3795,20 +3486,20 @@
   },
   {
    "region": "NYC Bronx",
-   "address": "3120 ALBANY CRESCENT",
+   "address": "WEBSTER AVENUE",
    "town": "Bronx",
-   "parcel": "2032670015",
-   "zone": "R6/C2-3",
+   "parcel": "2033570012",
+   "zone": "R7D/C2-4",
    "use": "parking",
-   "lot_sf": 17890,
-   "upside": "48 to 63 units",
-   "units": 63,
+   "lot_sf": 9013,
+   "upside": "46 to 62 units",
+   "units": 62,
    "tags": [
     "UAP",
     "TRANSIT"
    ],
-   "basis": "FAR 2.43",
-   "owner": "WINIFRED O'DWYER AS TRUSTEE",
+   "basis": "FAR 4.66",
+   "owner": "3120  WEBSTER AVE  ASSOCIATES,",
    "mailing": "",
    "score": 46
   },
@@ -3839,8 +3530,8 @@
    "zone": "M1-4/R8A",
    "use": "industrial",
    "lot_sf": 6534,
-   "upside": "43 to 57 units",
-   "units": 57,
+   "upside": "43 to 58 units",
+   "units": 58,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -3873,6 +3564,45 @@
   },
   {
    "region": "NYC Astoria / LIC",
+   "address": "30-75 21 STREET",
+   "town": "Astoria / LIC",
+   "parcel": "4005510019",
+   "zone": "R7A/C2-3",
+   "use": "vacant",
+   "lot_sf": 10000,
+   "upside": "44 to 59 units",
+   "units": 59,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "UNIONSTONE DEVELOPMENT LLC",
+   "mailing": "",
+   "score": 45
+  },
+  {
+   "region": "NYC Astoria / LIC",
+   "address": "35-49 STEINWAY STREET",
+   "town": "Astoria / LIC",
+   "parcel": "4006690003",
+   "zone": "M1-4/R7A",
+   "use": "transport/utility",
+   "lot_sf": 9500,
+   "upside": "42 to 56 units",
+   "units": 56,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "HHB 49, LLC",
+   "mailing": "",
+   "score": 45
+  },
+  {
+   "region": "NYC Astoria / LIC",
    "address": "35-31 STEINWAY STREET",
    "town": "Astoria / LIC",
    "parcel": "4006690008",
@@ -3888,26 +3618,6 @@
    ],
    "basis": "FAR 4",
    "owner": "HHB 35, LLC",
-   "mailing": "",
-   "score": 45
-  },
-  {
-   "region": "NYC Astoria / LIC",
-   "address": "35-49 STEINWAY STREET",
-   "town": "Astoria / LIC",
-   "parcel": "4006690003",
-   "zone": "M1-4/R7A",
-   "use": "transport/utility",
-   "lot_sf": 9500,
-   "upside": "42 to 55 units",
-   "units": 55,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 4",
-   "owner": "HHB 49, LLC",
    "mailing": "",
    "score": 45
   },
@@ -3958,8 +3668,8 @@
    "zone": "R7-1",
    "use": "vacant",
    "lot_sf": 26261,
-   "upside": "100 to 132 units",
-   "units": 132,
+   "upside": "100 to 133 units",
+   "units": 133,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -4009,39 +3719,78 @@
   },
   {
    "region": "NYC Bronx",
-   "address": "WEBSTER AVENUE",
-   "town": "Bronx",
-   "parcel": "2033570012",
-   "zone": "R7D/C2-4",
-   "use": "parking",
-   "lot_sf": 9013,
-   "upside": "46 to 61 units",
-   "units": 61,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 4.66",
-   "owner": "3120  WEBSTER AVE  ASSOCIATES,",
-   "mailing": "",
-   "score": 45
-  },
-  {
-   "region": "NYC Bronx",
    "address": "1917 MORRIS AVENUE",
    "town": "Bronx",
    "parcel": "2028280029",
    "zone": "R8",
    "use": "parking",
    "lot_sf": 6750,
-   "upside": "45 to 59 units",
-   "units": 59,
+   "upside": "45 to 60 units",
+   "units": 60,
    "tags": [
     "UAP",
     "TRANSIT"
    ],
    "basis": "FAR 6.02",
    "owner": "1917 MORRIS LLC",
+   "mailing": "",
+   "score": 45
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "1712 JEROME AVENUE",
+   "town": "Bronx",
+   "parcel": "2028490005",
+   "zone": "R7A/C2-4",
+   "use": "parking",
+   "lot_sf": 10000,
+   "upside": "44 to 59 units",
+   "units": 59,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "1712 JEROME,",
+   "mailing": "",
+   "score": 45
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "1732 JEROME AVENUE",
+   "town": "Bronx",
+   "parcel": "2028490009",
+   "zone": "R7A/C2-4",
+   "use": "parking",
+   "lot_sf": 10002,
+   "upside": "44 to 59 units",
+   "units": 59,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "LVC JEROME, LLC",
+   "mailing": "",
+   "score": 45
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "3128 WEBSTER AVENUE",
+   "town": "Bronx",
+   "parcel": "2033570018",
+   "zone": "R7D/C2-4",
+   "use": "industrial",
+   "lot_sf": 8167,
+   "upside": "42 to 56 units",
+   "units": 56,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4.66",
+   "owner": "MAURICE SARKISSIAN",
    "mailing": "",
    "score": 45
   },
@@ -4066,45 +3815,6 @@
    "score": 45
   },
   {
-   "region": "NYC Bronx",
-   "address": "3128 WEBSTER AVENUE",
-   "town": "Bronx",
-   "parcel": "2033570018",
-   "zone": "R7D/C2-4",
-   "use": "industrial",
-   "lot_sf": 8167,
-   "upside": "42 to 55 units",
-   "units": 55,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 4.66",
-   "owner": "MAURICE SARKISSIAN",
-   "mailing": "",
-   "score": 45
-  },
-  {
-   "region": "NYC Astoria / LIC",
-   "address": "30-75 21 STREET",
-   "town": "Astoria / LIC",
-   "parcel": "4005510019",
-   "zone": "R7A/C2-3",
-   "use": "vacant",
-   "lot_sf": 10000,
-   "upside": "44 to 58 units",
-   "units": 58,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 4",
-   "owner": "UNIONSTONE DEVELOPMENT LLC",
-   "mailing": "",
-   "score": 44
-  },
-  {
    "region": "NYC Astoria / LIC",
    "address": "21-16 24 AVENUE",
    "town": "Astoria / LIC",
@@ -4112,8 +3822,8 @@
    "zone": "R6A/C1-4",
    "use": "parking",
    "lot_sf": 13106,
-   "upside": "43 to 57 units",
-   "units": 57,
+   "upside": "43 to 58 units",
+   "units": 58,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -4150,8 +3860,8 @@
    "zone": "M1-6/R10",
    "use": "commercial",
    "lot_sf": 3662,
-   "upside": "40 to 53 units",
-   "units": 53,
+   "upside": "40 to 54 units",
+   "units": 54,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -4170,8 +3880,8 @@
    "zone": "M1-5/R9-1",
    "use": "commercial",
    "lot_sf": 4000,
-   "upside": "40 to 52 units",
-   "units": 52,
+   "upside": "40 to 53 units",
+   "units": 53,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -4184,22 +3894,252 @@
   },
   {
    "region": "NYC Bronx",
-   "address": "1712 JEROME AVENUE",
+   "address": "2030 BOSTON ROAD",
    "town": "Bronx",
-   "parcel": "2028490005",
+   "parcel": "2031390019",
+   "zone": "R8/C1-4",
+   "use": "vacant",
+   "lot_sf": 13200,
+   "upside": "88 to 117 units",
+   "units": 117,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 6.02",
+   "owner": "BOSTON TREMONT HOUSING DEV. FUND CORPORA TION",
+   "mailing": "",
+   "score": 44
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "1480 JEROME AVENUE",
+   "town": "Bronx",
+   "parcel": "2028440009",
    "zone": "R7A/C2-4",
    "use": "parking",
-   "lot_sf": 10000,
-   "upside": "44 to 58 units",
-   "units": 58,
+   "lot_sf": 9723,
+   "upside": "43 to 57 units",
+   "units": 57,
    "tags": [
     "UAP",
     "TRANSIT"
    ],
    "basis": "FAR 4",
-   "owner": "1712 JEROME,",
+   "owner": "STEVEN JEROME BRONX, LLC",
    "mailing": "",
    "score": 44
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "299 EAST BURNSIDE AVENUE",
+   "town": "Bronx",
+   "parcel": "2031490001",
+   "zone": "R7-1/C1-4",
+   "use": "parking",
+   "lot_sf": 11273,
+   "upside": "43 to 57 units",
+   "units": 57,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3.44",
+   "owner": "299 EAST BURNSIDE LLC",
+   "mailing": "",
+   "score": 44
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "2131 JEROME AVENUE",
+   "town": "Bronx",
+   "parcel": "2031920042",
+   "zone": "R7A/C2-4",
+   "use": "parking",
+   "lot_sf": 9688,
+   "upside": "43 to 57 units",
+   "units": 57,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "PALMANA REALTY CORP.",
+   "mailing": "",
+   "score": 44
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "21 EAST 198 STREET",
+   "town": "Bronx",
+   "parcel": "2033190024",
+   "zone": "R8/C1-3",
+   "use": "vacant",
+   "lot_sf": 6480,
+   "upside": "43 to 57 units",
+   "units": 57,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 6.02",
+   "owner": "21 E 198 REALTY LLC",
+   "mailing": "",
+   "score": 44
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "590 WALES AVENUE",
+   "town": "Bronx",
+   "parcel": "2026530023",
+   "zone": "R7-1",
+   "use": "industrial",
+   "lot_sf": 10541,
+   "upside": "40 to 53 units",
+   "units": 53,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3.44",
+   "owner": "590 WALES AVE LLC",
+   "mailing": "",
+   "score": 44
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "1680 BOONE AVENUE",
+   "town": "Bronx",
+   "parcel": "2030150003",
+   "zone": "R7A",
+   "use": "industrial",
+   "lot_sf": 8976,
+   "upside": "40 to 53 units",
+   "units": 53,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "1674 FARMS REALTY LLC",
+   "mailing": "",
+   "score": 44
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "852 EAST 176 STREET",
+   "town": "Bronx",
+   "parcel": "2029580210",
+   "zone": "R7-1",
+   "use": "vacant",
+   "lot_sf": 11083,
+   "upside": "42 to 56 units",
+   "units": 56,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3.44",
+   "owner": "EAST 176 RESIDENCE L.P.",
+   "mailing": "",
+   "score": 43
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "BROADWAY",
+   "town": "Bronx",
+   "parcel": "2032670088",
+   "zone": "R7-3/C2-3",
+   "use": "parking",
+   "lot_sf": 7651,
+   "upside": "42 to 56 units",
+   "units": 56,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 5",
+   "owner": "5600 LLC",
+   "mailing": "",
+   "score": 43
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "3743 WHITE PLAINS ROAD",
+   "town": "Bronx",
+   "parcel": "2046510067",
+   "zone": "R7A/C2-4",
+   "use": "vacant",
+   "lot_sf": 9579,
+   "upside": "42 to 56 units",
+   "units": 56,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "MAAMIN DEVELOPMENT GROUP LLC",
+   "mailing": "",
+   "score": 43
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "DR M L KING JR BLVD",
+   "town": "Bronx",
+   "parcel": "2025330120",
+   "zone": "R7-1",
+   "use": "vacant",
+   "lot_sf": 10891,
+   "upside": "41 to 55 units",
+   "units": 55,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3.44",
+   "owner": "EML TIC LLC",
+   "mailing": "",
+   "score": 43
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "29 MT HOPE PLACE",
+   "town": "Bronx",
+   "parcel": "2028520032",
+   "zone": "R8",
+   "use": "vacant",
+   "lot_sf": 6250,
+   "upside": "42 to 55 units",
+   "units": 55,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 6.02",
+   "owner": "MT HOPE 27 LLC",
+   "mailing": "",
+   "score": 43
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "23 MT HOPE PLACE",
+   "town": "Bronx",
+   "parcel": "2028520035",
+   "zone": "R8",
+   "use": "vacant",
+   "lot_sf": 6250,
+   "upside": "42 to 55 units",
+   "units": 55,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 6.02",
+   "owner": "MT HOPE 23 LLC",
+   "mailing": "",
+   "score": 43
   },
   {
    "region": "NYC Williamsburg / Greenpoint",
@@ -4221,6 +4161,46 @@
    "score": 43
   },
   {
+   "region": "NYC Bronx",
+   "address": "2491 3 AVENUE",
+   "town": "Bronx",
+   "parcel": "2023200051",
+   "zone": "M1-4/R7A",
+   "use": "parking",
+   "lot_sf": 5125,
+   "upside": "23 to 30 units",
+   "units": 30,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "247 EAST 136 ST CORP",
+   "mailing": "",
+   "score": 42
+  },
+  {
+   "region": "NYC Bronx",
+   "address": "383 MORRIS AVENUE",
+   "town": "Bronx",
+   "parcel": "2023340062",
+   "zone": "M1-4/R7A",
+   "use": "parking",
+   "lot_sf": 4738,
+   "upside": "21 to 28 units",
+   "units": 28,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "MORRIS VAJA LLC",
+   "mailing": "",
+   "score": 42
+  },
+  {
    "region": "NYC Astoria / LIC",
    "address": "41-41 24 STREET",
    "town": "Astoria / LIC",
@@ -4228,7 +4208,7 @@
    "zone": "M1-5/R9",
    "use": "vacant",
    "lot_sf": 2504,
-   "upside": "20 to 27 units",
+   "upside": "21 to 27 units",
    "units": 27,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -4248,8 +4228,8 @@
    "zone": "R6/C2-4",
    "use": "vacant",
    "lot_sf": 14208,
-   "upside": "38 to 50 units",
-   "units": 50,
+   "upside": "38 to 51 units",
+   "units": 51,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -4405,8 +4385,8 @@
    "zone": "M1-2/R6A",
    "use": "vacant",
    "lot_sf": 5625,
-   "upside": "18 to 24 units",
-   "units": 24,
+   "upside": "19 to 25 units",
+   "units": 25,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -4445,7 +4425,7 @@
    "zone": "M1-2/R6A",
    "use": "vacant",
    "lot_sf": 4773,
-   "upside": "15 to 21 units",
+   "upside": "16 to 21 units",
    "units": 21,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -4564,7 +4544,7 @@
    "zone": "M1-5/R7-3",
    "use": "parking",
    "lot_sf": 2506,
-   "upside": "13 to 18 units",
+   "upside": "14 to 18 units",
    "units": 18,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -4584,7 +4564,7 @@
    "zone": "M1-5/R7-3",
    "use": "parking",
    "lot_sf": 2504,
-   "upside": "13 to 18 units",
+   "upside": "14 to 18 units",
    "units": 18,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -4604,7 +4584,7 @@
    "zone": "C4-3",
    "use": "vacant",
    "lot_sf": 12520,
-   "upside": "33 to 44 units",
+   "upside": "34 to 44 units",
    "units": 44,
    "tags": [
     "UAP",
@@ -4612,6 +4592,86 @@
    ],
    "basis": "FAR 2.43",
    "owner": "ANISKA31 REALTY, LLC",
+   "mailing": "",
+   "score": 38
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "DRIGGS AVENUE",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3023660025",
+   "zone": "M1-2/R6A",
+   "use": "parking",
+   "lot_sf": 4060,
+   "upside": "13 to 18 units",
+   "units": 18,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3",
+   "owner": "DENNIS TOMKINS",
+   "mailing": "",
+   "score": 38
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "67 HOPE STREET",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3023690038",
+   "zone": "M1-2/R6A",
+   "use": "parking",
+   "lot_sf": 4025,
+   "upside": "13 to 18 units",
+   "units": 18,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3",
+   "owner": "HOPE STREET OWNER LLC",
+   "mailing": "",
+   "score": 38
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "402 MANHATTAN AVE",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3027340002",
+   "zone": "M1-2/R6",
+   "use": "vacant",
+   "lot_sf": 5000,
+   "upside": "13 to 18 units",
+   "units": 18,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 2.43",
+   "owner": "404 MANHATTAN AVE LLC",
+   "mailing": "",
+   "score": 38
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "36 WITHERS STREET",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3027410015",
+   "zone": "M1-2/R6",
+   "use": "parking",
+   "lot_sf": 5000,
+   "upside": "13 to 18 units",
+   "units": 18,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 2.43",
+   "owner": "36-38 WITHERS STREET LLC",
    "mailing": "",
    "score": 38
   },
@@ -4636,14 +4696,33 @@
   },
   {
    "region": "NYC Astoria / LIC",
+   "address": "14-27 BROADWAY",
+   "town": "Astoria / LIC",
+   "parcel": "4005310012",
+   "zone": "R7A/C2-3",
+   "use": "vacant",
+   "lot_sf": 6785,
+   "upside": "30 to 40 units",
+   "units": 40,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "1427 PACIFIC PROPERTIES INC.",
+   "mailing": "",
+   "score": 37
+  },
+  {
+   "region": "NYC Astoria / LIC",
    "address": "28-12 41 AVENUE",
    "town": "Astoria / LIC",
    "parcel": "4004170020",
    "zone": "M1-5/R7-3",
    "use": "industrial",
    "lot_sf": 5000,
-   "upside": "27 to 36 units",
-   "units": 36,
+   "upside": "28 to 37 units",
+   "units": 37,
    "tags": [
     "REZONED INDUSTRIAL",
     "UAP",
@@ -4662,7 +4741,7 @@
    "zone": "M1-2/R6A",
    "use": "transport/utility",
    "lot_sf": 8064,
-   "upside": "26 to 35 units",
+   "upside": "27 to 35 units",
    "units": 35,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -4676,12 +4755,12 @@
   },
   {
    "region": "NYC Williamsburg / Greenpoint",
-   "address": "DRIGGS AVENUE",
+   "address": "88 HAVEMEYER STREET",
    "town": "Williamsburg / Greenpoint",
-   "parcel": "3023660025",
+   "parcel": "3023680026",
    "zone": "M1-2/R6A",
    "use": "parking",
-   "lot_sf": 4060,
+   "lot_sf": 3825,
    "upside": "13 to 17 units",
    "units": 17,
    "tags": [
@@ -4690,67 +4769,7 @@
     "TRANSIT"
    ],
    "basis": "FAR 3",
-   "owner": "DENNIS TOMKINS",
-   "mailing": "",
-   "score": 37
-  },
-  {
-   "region": "NYC Williamsburg / Greenpoint",
-   "address": "67 HOPE STREET",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3023690038",
-   "zone": "M1-2/R6A",
-   "use": "parking",
-   "lot_sf": 4025,
-   "upside": "13 to 17 units",
-   "units": 17,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 3",
-   "owner": "HOPE STREET OWNER LLC",
-   "mailing": "",
-   "score": 37
-  },
-  {
-   "region": "NYC Williamsburg / Greenpoint",
-   "address": "402 MANHATTAN AVE",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3027340002",
-   "zone": "M1-2/R6",
-   "use": "vacant",
-   "lot_sf": 5000,
-   "upside": "13 to 17 units",
-   "units": 17,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "404 MANHATTAN AVE LLC",
-   "mailing": "",
-   "score": 37
-  },
-  {
-   "region": "NYC Williamsburg / Greenpoint",
-   "address": "36 WITHERS STREET",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3027410015",
-   "zone": "M1-2/R6",
-   "use": "parking",
-   "lot_sf": 5000,
-   "upside": "13 to 17 units",
-   "units": 17,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "36-38 WITHERS STREET LLC",
+   "owner": "HAVEM LLC",
    "mailing": "",
    "score": 37
   },
@@ -4775,45 +4794,6 @@
    "score": 37
   },
   {
-   "region": "NYC Williamsburg / Greenpoint",
-   "address": "88 HAVEMEYER STREET",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3023680026",
-   "zone": "M1-2/R6A",
-   "use": "parking",
-   "lot_sf": 3825,
-   "upside": "12 to 16 units",
-   "units": 16,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 3",
-   "owner": "HAVEM LLC",
-   "mailing": "",
-   "score": 37
-  },
-  {
-   "region": "NYC Astoria / LIC",
-   "address": "14-27 BROADWAY",
-   "town": "Astoria / LIC",
-   "parcel": "4005310012",
-   "zone": "R7A/C2-3",
-   "use": "vacant",
-   "lot_sf": 6785,
-   "upside": "30 to 39 units",
-   "units": 39,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 4",
-   "owner": "1427 PACIFIC PROPERTIES INC.",
-   "mailing": "",
-   "score": 36
-  },
-  {
    "region": "NYC Astoria / LIC",
    "address": "25-08 ASTORIA BOULEVARD",
    "town": "Astoria / LIC",
@@ -4821,7 +4801,7 @@
    "zone": "R6A/C2-3",
    "use": "parking",
    "lot_sf": 8696,
-   "upside": "28 to 38 units",
+   "upside": "29 to 38 units",
    "units": 38,
    "tags": [
     "UAP",
@@ -4892,6 +4872,25 @@
    "score": 36
   },
   {
+   "region": "NYC DUMBO / Downtown Brooklyn",
+   "address": "366 FULTON STREET",
+   "town": "DUMBO / Downtown Brooklyn",
+   "parcel": "3001540014",
+   "zone": "C6-4.5",
+   "use": "vacant",
+   "lot_sf": 2571,
+   "upside": "28 to 38 units",
+   "units": 38,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 10",
+   "owner": "FEIL FULTON OWNER LLC",
+   "mailing": "",
+   "score": 36
+  },
+  {
    "region": "NYC Williamsburg / Greenpoint",
    "address": "213 NORTH 8 STREET",
    "town": "Williamsburg / Greenpoint",
@@ -4913,6 +4912,45 @@
   },
   {
    "region": "NYC Astoria / LIC",
+   "address": "31-01 37 AVENUE",
+   "town": "Astoria / LIC",
+   "parcel": "4006000007",
+   "zone": "M1-2/R6A",
+   "use": "vacant",
+   "lot_sf": 2929,
+   "upside": "10 to 13 units",
+   "units": 13,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3",
+   "owner": "VENTURA LAND ACQUISITIONS, LLC",
+   "mailing": "",
+   "score": 35
+  },
+  {
+   "region": "NYC Astoria / LIC",
+   "address": "27-28 21 STREET",
+   "town": "Astoria / LIC",
+   "parcel": "4005390037",
+   "zone": "R7X/C2-3",
+   "use": "vacant",
+   "lot_sf": 5000,
+   "upside": "28 to 37 units",
+   "units": 37,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 5",
+   "owner": "PROSPECTUS ASTORIA LLC",
+   "mailing": "",
+   "score": 35
+  },
+  {
+   "region": "NYC Astoria / LIC",
    "address": "14-37 BROADWAY",
    "town": "Astoria / LIC",
    "parcel": "4005310009",
@@ -4927,44 +4965,6 @@
    ],
    "basis": "FAR 4",
    "owner": "BROADWAY REAL PROPERTY CORP",
-   "mailing": "",
-   "score": 35
-  },
-  {
-   "region": "NYC Astoria / LIC",
-   "address": "27-28 21 STREET",
-   "town": "Astoria / LIC",
-   "parcel": "4005390037",
-   "zone": "R7X/C2-3",
-   "use": "vacant",
-   "lot_sf": 5000,
-   "upside": "27 to 36 units",
-   "units": 36,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 5",
-   "owner": "PROSPECTUS ASTORIA LLC",
-   "mailing": "",
-   "score": 35
-  },
-  {
-   "region": "NYC DUMBO / Downtown Brooklyn",
-   "address": "366 FULTON STREET",
-   "town": "DUMBO / Downtown Brooklyn",
-   "parcel": "3001540014",
-   "zone": "C6-4.5",
-   "use": "vacant",
-   "lot_sf": 2571,
-   "upside": "28 to 37 units",
-   "units": 37,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 10",
-   "owner": "FEIL FULTON OWNER LLC",
    "mailing": "",
    "score": 35
   },
@@ -4986,6 +4986,26 @@
    "owner": "WILLIAMSBURG COURT HOUSING DEVELOPMENT F UND CORP.",
    "mailing": "",
    "score": 35
+  },
+  {
+   "region": "NYC Astoria / LIC",
+   "address": "35-53 STEINWAY STREET",
+   "town": "Astoria / LIC",
+   "parcel": "4006690001",
+   "zone": "M1-4/R7A",
+   "use": "industrial",
+   "lot_sf": 4750,
+   "upside": "21 to 28 units",
+   "units": 28,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "HHB 53, LLC",
+   "mailing": "",
+   "score": 34
   },
   {
    "region": "NYC Williamsburg / Greenpoint",
@@ -5046,26 +5066,6 @@
    "owner": "76 THROOP AVE LLC",
    "mailing": "",
    "score": 34
-  },
-  {
-   "region": "NYC Astoria / LIC",
-   "address": "35-53 STEINWAY STREET",
-   "town": "Astoria / LIC",
-   "parcel": "4006690001",
-   "zone": "M1-4/R7A",
-   "use": "industrial",
-   "lot_sf": 4750,
-   "upside": "21 to 27 units",
-   "units": 27,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 4",
-   "owner": "HHB 53, LLC",
-   "mailing": "",
-   "score": 33
   },
   {
    "region": "NYC DUMBO / Downtown Brooklyn",
@@ -5192,7 +5192,7 @@
    "zone": "C4-3",
    "use": "parking",
    "lot_sf": 7700,
-   "upside": "20 to 27 units",
+   "upside": "21 to 27 units",
    "units": 27,
    "tags": [
     "UAP",
@@ -5200,6 +5200,25 @@
    ],
    "basis": "FAR 2.43",
    "owner": "YLSL F687 LLC",
+   "mailing": "",
+   "score": 31
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "452 BERRY STREET",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3021560123",
+   "zone": "R6",
+   "use": "vacant",
+   "lot_sf": 7260,
+   "upside": "19 to 26 units",
+   "units": 26,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 2.43",
+   "owner": "BERRY WYTHE ESTATES, LLC",
    "mailing": "",
    "score": 31
   },
@@ -5242,6 +5261,25 @@
    "owner": "FRIEDMAN, MORRIS",
    "mailing": "",
    "score": 31
+  },
+  {
+   "region": "NYC Astoria / LIC",
+   "address": "27-11 30 AVENUE",
+   "town": "Astoria / LIC",
+   "parcel": "4005750023",
+   "zone": "R6A/C1-3",
+   "use": "vacant",
+   "lot_sf": 5200,
+   "upside": "17 to 23 units",
+   "units": 23,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3",
+   "owner": "NN30 REALTY, LLC",
+   "mailing": "",
+   "score": 30
   },
   {
    "region": "NYC Astoria / LIC",
@@ -5310,7 +5348,7 @@
    "zone": "M1-5/R7-3",
    "use": "industrial",
    "lot_sf": 2504,
-   "upside": "13 to 18 units",
+   "upside": "14 to 18 units",
    "units": 18,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -5344,32 +5382,13 @@
   },
   {
    "region": "NYC Williamsburg / Greenpoint",
-   "address": "452 BERRY STREET",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3021560123",
-   "zone": "R6",
-   "use": "vacant",
-   "lot_sf": 7260,
-   "upside": "19 to 25 units",
-   "units": 25,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "BERRY WYTHE ESTATES, LLC",
-   "mailing": "",
-   "score": 30
-  },
-  {
-   "region": "NYC Williamsburg / Greenpoint",
    "address": "391 FLUSHING AVENUE",
    "town": "Williamsburg / Greenpoint",
    "parcel": "3022610030",
    "zone": "R7-1/C1-5",
    "use": "vacant",
    "lot_sf": 4959,
-   "upside": "18 to 25 units",
+   "upside": "19 to 25 units",
    "units": 25,
    "tags": [
     "UAP",
@@ -5420,23 +5439,24 @@
    "score": 30
   },
   {
-   "region": "NYC Astoria / LIC",
-   "address": "27-11 30 AVENUE",
-   "town": "Astoria / LIC",
-   "parcel": "4005750023",
-   "zone": "R6A/C1-3",
-   "use": "vacant",
-   "lot_sf": 5200,
-   "upside": "17 to 22 units",
-   "units": 22,
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "546 METROPOLITAN AVENUE",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3027610018",
+   "zone": "R7A/C2-4",
+   "use": "industrial",
+   "lot_sf": 3052,
+   "upside": "13 to 18 units",
+   "units": 18,
    "tags": [
+    "REZONED INDUSTRIAL",
     "UAP",
     "TRANSIT"
    ],
-   "basis": "FAR 3",
-   "owner": "NN30 REALTY, LLC",
+   "basis": "FAR 4",
+   "owner": "546 METRO SPE LLC",
    "mailing": "",
-   "score": 29
+   "score": 30
   },
   {
    "region": "NYC Astoria / LIC",
@@ -5503,7 +5523,7 @@
    "zone": "R6/C2-4",
    "use": "parking",
    "lot_sf": 6288,
-   "upside": "16 to 22 units",
+   "upside": "17 to 22 units",
    "units": 22,
    "tags": [
     "UAP",
@@ -5522,7 +5542,7 @@
    "zone": "R7-1",
    "use": "vacant",
    "lot_sf": 4167,
-   "upside": "15 to 21 units",
+   "upside": "16 to 21 units",
    "units": 21,
    "tags": [
     "UAP",
@@ -5541,7 +5561,7 @@
    "zone": "R7-1",
    "use": "vacant",
    "lot_sf": 4167,
-   "upside": "15 to 21 units",
+   "upside": "16 to 21 units",
    "units": 21,
    "tags": [
     "UAP",
@@ -5549,26 +5569,6 @@
    ],
    "basis": "FAR 3.44",
    "owner": "YESHIVAH BEIS LEIVY,",
-   "mailing": "",
-   "score": 29
-  },
-  {
-   "region": "NYC Williamsburg / Greenpoint",
-   "address": "546 METROPOLITAN AVENUE",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3027610018",
-   "zone": "R7A/C2-4",
-   "use": "industrial",
-   "lot_sf": 3052,
-   "upside": "13 to 17 units",
-   "units": 17,
-   "tags": [
-    "REZONED INDUSTRIAL",
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 4",
-   "owner": "546 METRO SPE LLC",
    "mailing": "",
    "score": 29
   },
@@ -5588,6 +5588,25 @@
    ],
    "basis": "FAR 4",
    "owner": "1447 BROADWAY LLC",
+   "mailing": "",
+   "score": 28
+  },
+  {
+   "region": "NYC Astoria / LIC",
+   "address": "30-81 21 STREET",
+   "town": "Astoria / LIC",
+   "parcel": "4005510017",
+   "zone": "R7A/C2-3",
+   "use": "parking",
+   "lot_sf": 3360,
+   "upside": "15 to 20 units",
+   "units": 20,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "30-81 21ST STREET REALTY LLC",
    "mailing": "",
    "score": 28
   },
@@ -5631,33 +5650,14 @@
   },
   {
    "region": "NYC Astoria / LIC",
-   "address": "30-81 21 STREET",
-   "town": "Astoria / LIC",
-   "parcel": "4005510017",
-   "zone": "R7A/C2-3",
-   "use": "parking",
-   "lot_sf": 3360,
-   "upside": "14 to 19 units",
-   "units": 19,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 4",
-   "owner": "30-81 21ST STREET REALTY LLC",
-   "mailing": "",
-   "score": 28
-  },
-  {
-   "region": "NYC Astoria / LIC",
    "address": "42-01 28 AVENUE",
    "town": "Astoria / LIC",
    "parcel": "4007010006",
    "zone": "R6A/C1-2",
    "use": "vacant",
    "lot_sf": 4500,
-   "upside": "15 to 19 units",
-   "units": 19,
+   "upside": "15 to 20 units",
+   "units": 20,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -5694,7 +5694,7 @@
    "zone": "M1-2/R6A",
    "use": "commercial",
    "lot_sf": 3230,
-   "upside": "10 to 14 units",
+   "upside": "11 to 14 units",
    "units": 14,
    "tags": [
     "REZONED INDUSTRIAL",
@@ -5806,6 +5806,25 @@
   },
   {
    "region": "NYC Williamsburg / Greenpoint",
+   "address": "55 HEYWARD STREET",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3022240044",
+   "zone": "R6",
+   "use": "vacant",
+   "lot_sf": 5000,
+   "upside": "13 to 18 units",
+   "units": 18,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 2.43",
+   "owner": "HEYWARD ESTATES LLC",
+   "mailing": "",
+   "score": 28
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
    "address": "62 THROOP AVENUE",
    "town": "Williamsburg / Greenpoint",
    "parcel": "3022500032",
@@ -5885,6 +5904,26 @@
    "score": 28
   },
   {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "244 SKILLMAN AVENUE",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3028930025",
+   "zone": "R6A",
+   "use": "industrial",
+   "lot_sf": 3120,
+   "upside": "10 to 14 units",
+   "units": 14,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3",
+   "owner": "LA TEMPA, VINCENZA",
+   "mailing": "",
+   "score": 28
+  },
+  {
    "region": "NYC Astoria / LIC",
    "address": "23-32 31 AVENUE",
    "town": "Astoria / LIC",
@@ -5924,25 +5963,6 @@
   },
   {
    "region": "NYC Williamsburg / Greenpoint",
-   "address": "55 HEYWARD STREET",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3022240044",
-   "zone": "R6",
-   "use": "vacant",
-   "lot_sf": 5000,
-   "upside": "13 to 17 units",
-   "units": 17,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "HEYWARD ESTATES LLC",
-   "mailing": "",
-   "score": 27
-  },
-  {
-   "region": "NYC Williamsburg / Greenpoint",
    "address": "170 NORTH 10 STREET",
    "town": "Williamsburg / Greenpoint",
    "parcel": "3023050011",
@@ -5957,6 +5977,25 @@
    ],
    "basis": "FAR 3",
    "owner": "168 NORTH 10 ST LLC",
+   "mailing": "",
+   "score": 27
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "199 BROADWAY",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3024460091",
+   "zone": "C4-3",
+   "use": "parking",
+   "lot_sf": 4475,
+   "upside": "12 to 16 units",
+   "units": 16,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 2.43",
+   "owner": "PETER LUGER INC",
    "mailing": "",
    "score": 27
   },
@@ -5981,12 +6020,31 @@
   },
   {
    "region": "NYC Williamsburg / Greenpoint",
-   "address": "244 SKILLMAN AVENUE",
+   "address": "436 UNION AVENUE",
    "town": "Williamsburg / Greenpoint",
-   "parcel": "3028930025",
-   "zone": "R6A",
+   "parcel": "3027610004",
+   "zone": "R7A/C2-4",
+   "use": "vacant",
+   "lot_sf": 2683,
+   "upside": "12 to 16 units",
+   "units": 16,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 4",
+   "owner": "436 UNION AVE LLC",
+   "mailing": "",
+   "score": 27
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "301 WYTHE AVENUE",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3024040005",
+   "zone": "R6",
    "use": "industrial",
-   "lot_sf": 3120,
+   "lot_sf": 3654,
    "upside": "10 to 13 units",
    "units": 13,
    "tags": [
@@ -5994,8 +6052,8 @@
     "UAP",
     "TRANSIT"
    ],
-   "basis": "FAR 3",
-   "owner": "LA TEMPA, VINCENZA",
+   "basis": "FAR 2.43",
+   "owner": "299 WYTHE ASSOCIATES, LLC",
    "mailing": "",
    "score": 27
   },
@@ -6007,8 +6065,8 @@
    "zone": "C4-4A",
    "use": "vacant",
    "lot_sf": 2542,
-   "upside": "11 to 14 units",
-   "units": 14,
+   "upside": "11 to 15 units",
+   "units": 15,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -6026,7 +6084,7 @@
    "zone": "C4-3",
    "use": "vacant",
    "lot_sf": 4000,
-   "upside": "10 to 14 units",
+   "upside": "11 to 14 units",
    "units": 14,
    "tags": [
     "UAP",
@@ -6159,7 +6217,7 @@
    "zone": "R6",
    "use": "parking",
    "lot_sf": 4387,
-   "upside": "11 to 15 units",
+   "upside": "12 to 15 units",
    "units": 15,
    "tags": [
     "UAP",
@@ -6172,39 +6230,20 @@
   },
   {
    "region": "NYC Williamsburg / Greenpoint",
-   "address": "199 BROADWAY",
+   "address": "2 WHIPPLE STREET",
    "town": "Williamsburg / Greenpoint",
-   "parcel": "3024460091",
+   "parcel": "3022740001",
    "zone": "C4-3",
-   "use": "parking",
-   "lot_sf": 4475,
-   "upside": "12 to 15 units",
-   "units": 15,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "PETER LUGER INC",
-   "mailing": "",
-   "score": 26
-  },
-  {
-   "region": "NYC Williamsburg / Greenpoint",
-   "address": "436 UNION AVENUE",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3027610004",
-   "zone": "R7A/C2-4",
    "use": "vacant",
-   "lot_sf": 2683,
+   "lot_sf": 4167,
    "upside": "11 to 15 units",
    "units": 15,
    "tags": [
     "UAP",
     "TRANSIT"
    ],
-   "basis": "FAR 4",
-   "owner": "436 UNION AVE LLC",
+   "basis": "FAR 2.43",
+   "owner": "F681 LLC",
    "mailing": "",
    "score": 26
   },
@@ -6262,25 +6301,6 @@
    ],
    "basis": "FAR 4",
    "owner": "55 BARTLETT NY LLC",
-   "mailing": "",
-   "score": 26
-  },
-  {
-   "region": "NYC Williamsburg / Greenpoint",
-   "address": "2 WHIPPLE STREET",
-   "town": "Williamsburg / Greenpoint",
-   "parcel": "3022740001",
-   "zone": "C4-3",
-   "use": "vacant",
-   "lot_sf": 4167,
-   "upside": "11 to 14 units",
-   "units": 14,
-   "tags": [
-    "UAP",
-    "TRANSIT"
-   ],
-   "basis": "FAR 2.43",
-   "owner": "F681 LLC",
    "mailing": "",
    "score": 26
   },
@@ -6361,6 +6381,101 @@
    "score": 25
   },
   {
+   "region": "NYC Astoria / LIC",
+   "address": "31-06 43 STREET",
+   "town": "Astoria / LIC",
+   "parcel": "4006920045",
+   "zone": "R6A/C1-3",
+   "use": "vacant",
+   "lot_sf": 2980,
+   "upside": "10 to 13 units",
+   "units": 13,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3",
+   "owner": "NATAL LLC",
+   "mailing": "",
+   "score": 25
+  },
+  {
+   "region": "NYC Astoria / LIC",
+   "address": "31-08 43 STREET",
+   "town": "Astoria / LIC",
+   "parcel": "4006920046",
+   "zone": "R6A/C1-3",
+   "use": "vacant",
+   "lot_sf": 2980,
+   "upside": "10 to 13 units",
+   "units": 13,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3",
+   "owner": "NATAL LLC",
+   "mailing": "",
+   "score": 25
+  },
+  {
+   "region": "NYC DUMBO / Downtown Brooklyn",
+   "address": "95 HICKS STREET",
+   "town": "DUMBO / Downtown Brooklyn",
+   "parcel": "3002260002",
+   "zone": "R7-1",
+   "use": "parking",
+   "lot_sf": 2566,
+   "upside": "10 to 13 units",
+   "units": 13,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 3.44",
+   "owner": "45-55 PINEAPPLE ST OWNER",
+   "mailing": "",
+   "score": 25
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "56 MESEROLE STREET",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3030500007",
+   "zone": "R6",
+   "use": "parking",
+   "lot_sf": 3616,
+   "upside": "10 to 13 units",
+   "units": 13,
+   "tags": [
+    "UAP",
+    "TRANSIT"
+   ],
+   "basis": "FAR 2.43",
+   "owner": "MESEROLE LORIMER REALTY LLC",
+   "mailing": "",
+   "score": 25
+  },
+  {
+   "region": "NYC Williamsburg / Greenpoint",
+   "address": "SOUTH 2 STREET",
+   "town": "Williamsburg / Greenpoint",
+   "parcel": "3024150119",
+   "zone": "M1-4/R6A",
+   "use": "parking",
+   "lot_sf": 2975,
+   "upside": "10 to 13 units",
+   "units": 13,
+   "tags": [
+    "REZONED INDUSTRIAL",
+    "UAP"
+   ],
+   "basis": "FAR 3",
+   "owner": "54 S. SECOND STREET, LLC",
+   "mailing": "",
+   "score": 23
+  },
+  {
    "region": "NYC Williamsburg / Greenpoint",
    "address": "172 MONTROSE AVENUE",
    "town": "Williamsburg / Greenpoint",
@@ -6368,8 +6483,8 @@
    "zone": "R6",
    "use": "vacant",
    "lot_sf": 17000,
-   "upside": "45 to 60 units",
-   "units": 60,
+   "upside": "46 to 61 units",
+   "units": 61,
    "tags": [
     "UAP",
     "TRANSIT"
@@ -6387,7 +6502,7 @@
    "zone": "M1-3/R7X",
    "use": "vacant",
    "lot_sf": 3207,
-   "upside": "17 to 23 units",
+   "upside": "18 to 23 units",
    "units": 23,
    "tags": [
     "REZONED INDUSTRIAL",
