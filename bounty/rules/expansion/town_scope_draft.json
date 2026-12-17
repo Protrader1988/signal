@@ -698,12 +698,12 @@
     {
      "town": "Fort Lee",
      "order": 3,
-     "zoning": "Zoning verified by Muse (fetch pack + Dec 12 verification + Dec 12 supplement). BUILT Dec 17: districts TRACED from the adopted Boswell McClave map (July 1999, revision block through 04-16-10; eCode360 Ch. 410 Attachment 5) onto 9,694 NJOGIS parcels (raster sheet fitted by street names, refined on lot lines in 200 px tiles: lot-line agreement median 12.0 ft, 80th percentile 26.6 ft; leader-arrow labels resolved to the area each arrow tip sits in; a district assigned only at 80%+ of a parcel's readable map area; 1,588 parcels without a district, fail closed). The revision block postdates every §410-9 subsection, so the sheet is the operative depiction of the chain; §410-9's lot lists use the pre-renumbering tax map and were applied as a check only. Held: R-5A, R-6A, R-10A, C-1B (named §410-9 chain-area hold: trace conflicts with documented current lots), R-12, R-7B, R-8, C-1A (capped), C-3 and C-3/D-1 (conditional only), R-7A (affordable-restricted), D-3, D-5, D-6 (redevelopment). §410-86E 10% set-aside flagged on every brief. 2 briefs, HELD.",
+     "zoning": "Zoning verified by Muse (fetch pack + Dec 12 verification + Dec 12 supplement). BUILT Dec 17: districts TRACED from the adopted Boswell McClave map (July 1999, revision block through 04-16-10; eCode360 Ch. 410 Attachment 5) onto 9,694 NJOGIS parcels (raster sheet fitted by street names, refined on lot lines in 200 px tiles: lot-line agreement median 12.0 ft, 80th percentile 26.6 ft; leader-arrow labels resolved to the area each arrow tip sits in; a district assigned only at 80%+ of a parcel's readable map area; 1,588 parcels without a district, fail closed). The revision block postdates every §410-9 subsection, so the sheet is the operative depiction of the chain; §410-9's lot lists use the pre-renumbering tax map and were applied as a check only. Held: R-5A, R-6A, R-10A, C-1B (named §410-9 chain-area hold: trace conflicts with documented current lots), R-12, R-7B, R-8, C-1A (capped), C-3 and C-3/D-1 (conditional only), R-7A (affordable-restricted), D-3, D-5, D-6 (redevelopment). §410-86E 10% set-aside flagged on every brief. Every brief parcel checked by eye against the sheet (1 removed: 461-469 West St crosses the R-5 / C-5 line). 1 brief, HELD.",
      "history": "VERIFIED by Muse; built by Claude Dec 17 on the traced adopted map",
      "slug": "fort-lee",
      "state": "BUILT-HELD",
      "pack": "bounty/rules/expansion/towns/fort-lee_rules.json",
-     "briefs": 2,
+     "briefs": 1,
      "released": null
     },
     {
@@ -753,14 +753,13 @@
     {
      "town": "Clifton",
      "order": 8,
-     "pack": null,
-     "zoning": "Zoning verified by Muse (fetch pack + Dec 11-12 closures); NOT BUILT: no zoning geography to standard. The configured 'Clifton_Base_Layers' layer is streets, not zoning; Passaic County GIS publishes no zoning field (PC_Parcel_091025 checked); the adopted map (May 1, 1979, §461-3) is on file with the City Clerk. Route: a digital depiction fetched by Muse; not assembled from a raster map",
-     "history": "UNBUILT: own code not yet read district by district",
+     "pack": "bounty/rules/expansion/towns/clifton_rules.json",
+     "zoning": "Zoning verified by Muse (fetch pack + Dec 11-12 closures + Dec 12 verification). BUILT Dec 17: districts TRACED from the adopted map (Ord. 4502-79, May 1, 1979; sheet dated January 1, 2005; amendment table through Ord. 6377-03) onto 23,602 NJOGIS parcels (vector sheet fitted on its lot lines in 150 pt tiles; 272 district labels read from the sheet's lettering; a district assigned only at 80%+ of a parcel's readable map area; 2,295 parcels without a district, fail closed). The sheet's district lines break in places, so every brief parcel was checked by eye (1 removed: 1 Clifton Blvd lies across the City line). Held: B-A1, PD-2, PD-3, PCRD, PRC, PSRC, ASCH (capped). Ord. 8090-26 20% set-aside flagged on every 10+ unit brief. Zoning map amendments after Ord. 6377-03 not on the sheet: flagged. 3 briefs, HELD.",
+     "history": "VERIFIED by Muse; built by Claude Dec 17 on the traced adopted map",
      "slug": "clifton",
-     "state": "GEOGRAPHY-MISSING",
-     "briefs": 0,
-     "released": null,
-     "geography_sourcing_dec17": "Sought Dec 17. NJOGIS parcels on file (geometry saved for tracing). Passaic County publishes no zoning field; no City zoning GIS or posted map PDF found in a search of the City and county sites; the adopted map (Ord. 4502-79, May 1, 1979, as amended) is on file with the City. Named file: the City's current zoning map (Engineering or City Clerk). (The Schedule is closed for pricing per Muse's Dec 12 verification.)"
+     "state": "BUILT-HELD",
+     "briefs": 3,
+     "released": null
     }
    ],
    "removed": [

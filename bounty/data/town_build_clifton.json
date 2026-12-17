@@ -1,0 +1,94 @@
+{
+ "town": "City of Clifton, NJ",
+ "built": "2026-12-14",
+ "status": "HELD for Muse verification and Nikko's release",
+ "parcels": 23602,
+ "parcels_without_district": 2295,
+ "parcels_by_district": {
+  "B-?": 492,
+  "R-A3": 3963,
+  "R-B1": 4201,
+  "M-1": 218,
+  "B-B": 798,
+  "B-C": 1728,
+  "R-B2": 2266,
+  "B-A": 944,
+  "R-A1": 1441,
+  "R-HR": 43,
+  "R-A2": 1788,
+  "M-2": 1284,
+  "PD-3": 168,
+  "M-3": 271,
+  "R-B3": 224,
+  "B-D": 318,
+  "B-A1": 330,
+  "PRC": 428,
+  "PD-1": 123,
+  "PSRC": 47,
+  "PD-2": 55,
+  "M-?": 18,
+  "ASCH": 8,
+  "PD-HC": 13,
+  "P-MU": 6,
+  "PCRD": 132
+ },
+ "excluded_district_parcels": 17606,
+ "multifamily_district_parcels": 2533,
+ "held_district_parcels": {
+  "PD-3": {
+   "parcels": 168,
+   "why": "CAPPED + conflict C-2: \u00a7461-13O (townhouses / 3-story flats, 8 DU/ac) and \u00a7461-13.1S(1)(a) (6+ story elevator groups) both stand; not priced"
+  },
+  "B-A1": {
+   "parcels": 330,
+   "why": "CAPPED / derivative: any use of the least restrictive adjoining residence district, including density (\u00a7461-13.1I); parcel-specific; not priced"
+  },
+  "PRC": {
+   "parcels": 428,
+   "why": "CAPPED: single planned community, 30-acre minimum (\u00a7461-13S); not priced"
+  },
+  "PSRC": {
+   "parcels": 47,
+   "why": "CAPPED: affordable senior / handicapped housing only (\u00a7461-13T); not priced"
+  },
+  "PD-2": {
+   "parcels": 55,
+   "why": "CAPPED: district-wide mix shares (garden apartments at most 26% of all units; \u00a7461-13.1R(1)); not priced"
+  },
+  "ASCH": {
+   "parcels": 8,
+   "why": "CAPPED: affordable senior / handicapped housing only (\u00a7461-13.1BB); not priced"
+  },
+  "PCRD": {
+   "parcels": 132,
+   "why": "CAPPED: residential only on Lot 9.02, Block 56-04 (\u00a7461-13.1U(2)(a)); not priced"
+  }
+ },
+ "unledgered_district_codes": {},
+ "briefs": 3,
+ "set_aside": {
+  "existing apartment buildings (class-411 equivalent)": 9,
+  "public / institutional / exempt": 4,
+  "below the minimum lot area for every 6+ form": 2511,
+  "under 6 units as-of-right": 6
+ },
+ "screen": {
+  "CEILING-ONLY": 3
+ },
+ "recorded_sales_in_hand": 0,
+ "sales_gap": "",
+ "asks_matched": 0,
+ "units_6plus": 87,
+ "sources": {
+  "parcels": {
+   "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+   "where": "MUN_NAME='CLIFTON CITY'",
+   "parcels": 23602,
+   "last_edit": "2026-11-05",
+   "basis": "NJOGIS Parcels and MOD-IV Composite of NJ (statewide parcels joined to the county MOD-IV tax list)"
+  },
+  "district_layer": null,
+  "district_layer_last_edit": null,
+  "sales": null
+ }
+}

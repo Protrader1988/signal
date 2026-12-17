@@ -1,0 +1,117 @@
+{
+ "town": "Clifton",
+ "state": "NJ",
+ "name": "City of Clifton, NJ",
+ "verified": "Muse verification 2026-12-12 (clifton-verification-2026-12-12.md): READY; firm R-B3, R-HR, R-B2 (garden-apartment groups only), RA-B2; 7 capped (B-A1, PD-2, PD-3, PCRD, PRC, PSRC, ASCH); 19 excluded. Dec 17: geography traced from the adopted map supplied by Muse.",
+ "district_field": "district_traced",
+ "district_basis": "TRACED FROM THE ADOPTED MAP: Zoning Map, City of Clifton, New Jersey, certified as part of Ordinance No. 4502-79, adopted May 1, 1979 (§461-3), prepared by the Planning Association of North Jersey, sheet dated January 1, 2005, amendment table through Ord. No. 6377-03 (11/5/2003); file clifton-zoning-map.pdf supplied Dec 17, 2026. Method: the vector sheet's lot lines fitted to the NJOGIS parcels (similarity fit refined on lot lines in 150 pt tiles), district areas read from the sheet's district boundary lines and district labels (labels read from the sheet's lettering; a label whose letters could not all be read is not used, except that an unread B- or M- suffix still marks an excluded business or industrial district), then each parcel sampled against those areas. A district is assigned only where at least 80% of the parcel's readable map area falls in one district (fail closed). Where the sheet's district lines break, the reading follows the nearest label on the map, so every priced brief was also checked by eye against the sheet.",
+ "unit_divisor": 795,
+ "districts": {
+  "R-B3": {
+   "cite": "§461-13.1F (principal permitted: multifamily apartment building); Schedule of Regulations Col. 3 (closure read)",
+   "cov": 0.25,
+   "stories": 3,
+   "minlot": 10000,
+   "sfdu": 2178,
+   "note": "2,178 SF of lot per unit (20 DU/ac); 3 stories / 35 ft; parking 2.0/DU (§461-60.1A)"
+  },
+  "R-B2": {
+   "cite": "§461-13.1E (garden-apartment dwelling groups, §461-19; townhouse groups, §461-21)",
+   "forms": [
+    {
+     "name": "Garden-apartment dwelling group",
+     "cite": "§461-19; Schedule of Regulations",
+     "cov": 0.25,
+     "stories": 2,
+     "minlot": 60000,
+     "sfdu": 2904
+    }
+   ],
+   "note": "garden-apartment groups only (no general apartment building in R-B2); 15 DU/ac; 2 stories / 30 ft; buildings of 4-12 units (§461-62); townhouse groups (3,351 SF/DU) not priced; parking 2.0/DU plus 1 visitor space per 2 DU (§461-60.1A)"
+  },
+  "RA-B2": {
+   "cite": "§461-13.1Z (any R-B2 use, subject to affordable housing developer's fees)",
+   "forms": [
+    {
+     "name": "Garden-apartment dwelling group",
+     "cite": "§461-19 (R-B2 figures)",
+     "cov": 0.25,
+     "stories": 2,
+     "minlot": 60000,
+     "sfdu": 2904
+    }
+   ],
+   "note": "R-B2 figures; Ch. 201 developer's fee applies, rate unread"
+  },
+  "R-HR": {
+   "cite": "§461-13.1G (multifamily of six or more stories with elevators); §461-20; Schedule of Regulations",
+   "density_only": true,
+   "minlot": 174240,
+   "sfdu": 726,
+   "note": "726 SF of lot per unit = the §461-20 cap of 60 DU/ac; minimum lot 4 acres; principal coverage 15%; no maximum height (closure read); minimum 6 stories; parking 2.0/DU (§461-60.1A)"
+  }
+ },
+ "excluded": {
+  "R-A1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-A2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-A3": "no 6+ multifamily as-of-right (verified exclusion)",
+  "R-B1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "RA-A1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B-A": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B-B": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B-C": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B-D": "no 6+ multifamily as-of-right (verified exclusion)",
+  "M-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "M-2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "M-3": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PD-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PD-1(A)": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PCD": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PDO-1": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PDO-2": "no 6+ multifamily as-of-right (verified exclusion)",
+  "P-MU": "no 6+ multifamily as-of-right (verified exclusion)",
+  "PD-HC": "no 6+ multifamily as-of-right (verified exclusion)",
+  "B-?": "business district whose suffix letter is unreadable on the sheet: every Clifton B- district is excluded for 6+ multifamily except B-A1, which is capped and not priced either; not priced",
+  "M-?": "industrial district whose number is unreadable on the sheet: M-1, M-2 and M-3 are all excluded; not priced"
+ },
+ "held_districts": {
+  "B-A1": "CAPPED / derivative: any use of the least restrictive adjoining residence district, including density (§461-13.1I); parcel-specific; not priced",
+  "PD-2": "CAPPED: district-wide mix shares (garden apartments at most 26% of all units; §461-13.1R(1)); not priced",
+  "PD-3": "CAPPED + conflict C-2: §461-13O (townhouses / 3-story flats, 8 DU/ac) and §461-13.1S(1)(a) (6+ story elevator groups) both stand; not priced",
+  "PCRD": "CAPPED: residential only on Lot 9.02, Block 56-04 (§461-13.1U(2)(a)); not priced",
+  "PRC": "CAPPED: single planned community, 30-acre minimum (§461-13S); not priced",
+  "PSRC": "CAPPED: affordable senior / handicapped housing only (§461-13T); not priced",
+  "ASCH": "CAPPED: affordable senior / handicapped housing only (§461-13.1BB); not priced"
+ },
+ "flags_all": [
+  "District traced from the adopted map (Ord. 4502-79, May 1, 1979; sheet dated January 1, 2005; amendment table through Ord. 6377-03, 11/5/2003), labeled as traced; zoning map amendments after Ord. 6377-03 are not shown on this sheet and were not checked parcel by parcel",
+  "Ord. No. 8090-26 (adopted Apr 7, 2026; §461-24.2D.1): a development of 10+ new units created through Planning Board, Zoning Board or other municipal action carries a 20% on-site affordable set-aside (no payment in lieu, no off-site, no bonus; fractional rule D.7); site plan approval (§461-38D) makes it reach every real 10+ unit project; Prism Capital Partners' nullification suit pending, no stay (status Dec 9, 2026): contingency, not a discount",
+  "Parking per §461-60.1A: multifamily 2.0 spaces/DU; garden-apartment groups 2.0/DU plus 1 visitor space per 2 DU; no fee in lieu",
+  "Code 2026-10-20 edition; Ch. 461 amendments adopted through Ord. 8135-26 (Oct 6, 2026); Ords. 8129-26 / 8130-26 tabled, not law"
+ ],
+ "parking": "2.0 spaces per dwelling unit for multifamily; garden-apartment groups 2.0/DU plus 1 visitor space per 2 DU (§461-60.1A)",
+ "parking_source": "Clifton Ch. 461 §461-60.1A",
+ "town_lines": [],
+ "backbone": {
+  "kind": "nj_modiv",
+  "basis": "NJOGIS Parcels and MOD-IV Composite of NJ",
+  "lot_basis": "MOD-IV calculated acreage x 43,560 (the layer's own Web Mercator area is not in square feet)",
+  "existing_apartments": "^4C$",
+  "condo": "^$NEVER",
+  "condo_field": "PCLQCODE",
+  "condo_field_re": "^C",
+  "dwellings_field": "DWELL",
+  "dwellings_min": 4,
+  "public": "^(15[A-F]|5A|5B)$",
+  "lot_acres_field": "CALC_ACRE",
+  "owner_missing": "REDACTED on the NJOGIS composite (owner names are withheld statewide under Daniel's Law); route: the municipal tax assessor's record for this block and lot",
+  "land_desc_field": "LAND_DESC"
+ },
+ "sales": {
+  "kind": "nj_modiv_ref",
+  "since": "2023-01-01",
+  "basis": "MOD-IV latest deed (reference only; no arm's-length flag on the composite)"
+ },
+ "built": "Dec 17, 2026",
+ "traced_file": "traced_zoning.csv"
+}
