@@ -2,7 +2,7 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-17T02:10:07Z at code d39b2f316. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-17T02:16:24Z at code 059f52997. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 178 inputs within the rule
 
-Started 2026-12-17T02:10:39Z · finished 2026-12-17T02:12:16Z · code 059f52997
+Started 2026-12-17T02:17:38Z · finished 2026-12-17T02:18:15Z · code c77788c53
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 12,674 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 9,151 lot sets pass on the DOF proxy: 84 carry a live brief + 8,504 an off-market brief = 8,588 (563 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 109 brief files = 109 briefs.csv rows = 104 with a verdict (14 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 108 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 02:11 2026-12-17 02:12 UTC
+Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 02:18 UTC
 
 ```
 == brief_test.mjs
@@ -806,4 +806,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 726 PASS / 0 FAIL (counted from the lines above; code 059f52997, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 726 PASS / 0 FAIL (counted from the lines above; code c77788c53, clean committed tree for engine, envelope and rules at run start)
