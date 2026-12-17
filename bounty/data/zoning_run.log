@@ -1,6 +1,6 @@
 ## Input changes since last run (zoning_radar)
 
-Last run: 2026-12-16T20:01:31Z at code 561a0b69. Inputs watched: 0 files under none (network sources only).
+Last run: 2026-12-17T02:18:55Z at code c77788c5. Inputs watched: 0 files under none (network sources only).
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -15,6 +15,6 @@ PASS: 0 inputs within the rule (baseline run)
 
 $ python bounty/engine/zoning_radar.py
 ZAP: 186 map/text amendments since 730d
-  news Bedford: HTTP Error 429: Too Many Requests
+  news Norwalk: HTTP Error 429: Too Many Requests
 news radar: 42 scored items
 zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5774, 'news_items': 42}
