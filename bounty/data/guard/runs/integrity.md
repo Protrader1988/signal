@@ -1,16 +1,13 @@
-# Guarded run: integrity (2026-12-17T18:16:30Z)
+# Guarded run: integrity (2026-12-17T18:26:18Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-17T17:50:55Z at code fbfc5a2c. Inputs watched: 547 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-17T18:16:30Z at code ee57597f. Inputs watched: 550 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/clifton-zoning-map.pdf (1,057,424 bytes)
-- ADDED bounty/inbox/edgewater-zoning-map-4-sheets.pdf (4,774,814 bytes)
-- ADDED bounty/inbox/fort-lee-410-9-verbatim-ecode360.txt (8,182 bytes)
-- ADDED bounty/inbox/fort-lee-zoning-map-ecode360-attachment5.pdf (355,694 bytes)
-- ADDED bounty/inbox/weehawken-minutes-2025-01-22.pdf (407,565 bytes)
-- ADDED bounty/inbox/weehawken-ordinance-2-2025.txt (3,279 bytes)
+- ADDED bounty/inbox/weehawken-chapter23-opra-full.pdf (1,378,185 bytes)
+- ADDED bounty/inbox/weehawken-ra1-exhibit-a.pdf (287,214 bytes)
+- ADDED bounty/inbox/weehawken-zoning-maps-attachment2-with-ra1-exhibit-a.pdf (286,583 bytes)
 
 ## Input-size guard (integrity)
 
