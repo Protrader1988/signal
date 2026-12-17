@@ -1,11 +1,11 @@
-# Guarded run: full_run (2026-12-17T22:54:53Z)
+# Guarded run: full_run (2026-12-17T23:04:11Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-17T22:41:51Z at code 67fbc99c4. Inputs watched: 678 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-17T22:54:53Z at code ed5324571. Inputs watched: 678 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/rules/expansion/towns/fort-lee_rules.json (13,290 bytes, 18 keys)
+- No input file added, removed or resized.
 
 ## Input-size guard (full_run)
 
