@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-17T15:37:47Z
+# BOUNTY integrity — 2026-12-17T16:06:54Z
 
-**CONFLICTS**: 26 named conflicts
+**CONFLICTS**: 23 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -27,16 +27,13 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (9)
+## schema (6)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
 - **pipeline.csv** line 35: line 35 has 9 fields, header has 8 → quote any value containing a comma
 - **pipeline.csv** line 36: line 36 has 9 fields, header has 8 → quote any value containing a comma
 - **pipeline.csv** line 37: line 37 has 9 fields, header has 8 → quote any value containing a comma
-- **zoning.csv** line 106 · 290-298 Warburton Ave: line 106 has 25 fields, header has 30 → quote any value containing a comma
-- **zoning.csv** line 107 · 558 S Broadway: line 107 has 25 fields, header has 30 → quote any value containing a comma
-- **zoning.csv** line 108 · 775-785 Warburton Ave: line 108 has 25 fields, header has 30 → quote any value containing a comma
 
 ## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
