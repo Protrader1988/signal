@@ -164,7 +164,10 @@ export function brief(bbls) {
     const cls = (w) => w == null ? "width not in the snapshot: NARROW ASSUMED (conservative)" : `${w} ft, ${w >= 75 ? "WIDE" : "NARROW"} (wide = 75 ft or more, ZR §12-10)`;
     out.push(`${l.address}: front ${si.street || "street not named in the snapshot"}: ${cls(si.frontWidth)}`);
     if (si.crossStreet) out.push(`  cross ${si.crossStreet}: ${cls(si.crossWidth)}`);
-    const governs = si.crossStreet ? `front street governs the FAR tier${l.sideWide && !l.wide ? "; NOTE the cross street is wide: wide-street FAR within 100 ft of it is NOT applied (a corner lot's wide side street is held for Nikko's ruling, Dec 17; possible upside, not priced)" : ""}; the cross street sets the side setback` : "single frontage";
+    // Nikko's rulings (Dec 17, 2026): every verified-wide frontage (front, corner cross street, through-lot rear) gives a 100 ft
+    // wide-street strip; overlap counts once; the governing rows print per frontage.
+    const role = l.lotType === "through" ? "rear street (through lot)" : "cross street (corner)";
+    const governs = si.crossStreet ? `governing rows by frontage: front ${si.frontWidth != null && si.frontWidth >= 75 ? "wide-street strip" : "base row"}; ${role} ${si.crossWidth != null && si.crossWidth >= 75 ? "wide-street strip (ZR §23-22 fn 1)" : si.crossWidth == null ? "no strip (width not verified)" : "base row"}${l.lotType === "corner" ? "; the cross street also sets the side setback" : ""}` : "single frontage";
     out.push(`  ${governs} · tier triggered: ${std.basis.includes("wide-street") ? "wide-street row" : "narrow-street row"} (${std.basis}) · source ${dcmSrc}`);
     return out;
   }).flat();

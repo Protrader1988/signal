@@ -148,12 +148,13 @@ print(f"{'PASS' if ok else 'FAIL'}  UV9 §12-10 special density areas print 'no 
 # 100 ft, base row on the remainder, narrow-assumed where width is not verified; every envelope figure names its FAR row.
 import json as _json, subprocess as _sp
 E = _json.loads(_sp.run(["node", os.path.join(H, "far_row_check.mjs")], capture_output=True, text=True, check=True).stdout)
-eng = [E["wide"]["zfa"] == 40000 and "wide-street" in E["wide"]["row"], E["unverified"]["zfa"] == 34400 and "narrow-assumed" in E["unverified"]["row"],
-       E["narrow"]["zfa"] == 34400 and "verified narrow" in E["narrow"]["row"], E["sideOnly"]["zfa"] == 34400,
-       E["flaggedUnverified"]["zfa"] == 34400 and "narrow-assumed" in E["flaggedUnverified"]["row"], all("FAR row:" in v["basis"] for v in E.values())]
-ok = all(eng); fails += not ok
-print(f"{'PASS' if ok else 'FAIL'}  UV10a engine seeds: verified 100 ft street takes the wide row (40,000 SF on an R7-1 10,000 SF lot); unverified width, a lot flagged wide without a verified width, a verified 60 ft street and a side-street-only corner all take the base row (34,400 SF); every tier basis names its row ({sum(eng)}/6)")
-RXROW = re.compile(r"FAR row: (wide-street \(ZR §23-22 fn 1\) on \d+%|base \(street verified narrow|base, narrow-assumed|single row)")
+def uv10a(E):
+    bad = [f"{k}: {v['zfa']:,} SF, want {v['want']:,}" for k, v in E.items() if abs(v["zfa"] - v["want"]) > 1]
+    bad += [f"{k}: no FAR-row label" for k, v in E.items() if "FAR row:" not in v["basis"] or not re.search(r"\[(front|cross|rear)", v["row"])]
+    return bad, len(E)
+negE = {"seed": {"zfa": 160000, "want": 154400, "basis": "FAR row: x", "row": "FAR row: x"}}   # a corner overlap counted twice
+report("UV10a", "engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage", *uv10a(E), len(uv10a(negE)[0]) == 2)
+RXROW = re.compile(r"FAR row: (wide-street \(ZR §23-22 fn 1\) on \d+% of the lot \(union of the 100 ft strips, overlap once\)|base \(no verified-wide frontage\)|base, narrow-assumed|single row)[^\[]{0,120}\[front ")
 def uv10(items):
     bad, n = [], 0
     for name, text in items:

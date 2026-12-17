@@ -2,7 +2,7 @@
 //   node bounty/envelope/snapshot.test.mjs
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { analyze } from "../../site/envelope/engine.js";
+import { analyze, wideShareOf } from "../../site/envelope/engine.js";
 import { loadSnapshotNode } from "../../site/envelope/snapshot_nyc.js";
 
 // network off: any fetch is a test failure
@@ -43,18 +43,18 @@ for (const k of need) {
   check("2. 121 E 169th St affordable tier 36,288 (8.64, outside MIH)", s.result.tiers.uap.zfa === 36288, `${s.result.tiers.uap.zfa}`);
   check("2. 121 E 169th St: 7.20 labeled as the STANDARD tier's wide-street row (site attribute), affordable tier labeled UAP / not MIH",
         /^standard · wide-street row/.test(t.basis) && /UAP \(lot not in an MIH area\)/.test(s.result.tiers.uap.basis), `${t.basis} | ${s.result.tiers.uap.basis}`);
-  check("2. 121 E 169th St narrow-street arithmetic still 25,284", analyze([{ ...l, wide: false }]).result.tiers.std.zfa === 25284, "fixture");
+  check("2. 121 E 169th St narrow-street arithmetic still 25,284", analyze([{ ...l, wide: false, streetInfo: { ...(l.streetInfo || {}), frontWidth: 60 } }]).result.tiers.std.zfa === 25284, "fixture (front street set to a verified 60 ft)");
 }
 // 3. R6 reads 2.20 / 3.90 — every narrow-street R6 lot in the snapshot, never 2.43
 {
   let n = 0, bad = [];
   for (const p of S.pluto.values()) {
     if (p.ZoneDist1 !== "R6" || p.ZoneDist2) continue;
-    const l = S.lot(p.BBL); if (l.wide || !l.lotArea) continue;
+    const l = S.lot(p.BBL); if (!l.lotArea || wideShareOf(l, l.depth || 0) > 0) continue;   // Dec 17 rulings: no verified-wide frontage of any kind
     const f = analyze([l]).lots[0].portions[0].far; n++;
     if (f.std !== 2.2 || f.uap !== 3.9) bad.push(`${p.BBL} ${f.std}/${f.uap}`);
   }
-  check(`3. R6 2.20 / 3.90 on all ${n} narrow-street single-district R6 lots`, n > 0 && !bad.length, bad.slice(0, 5).join(", "));
+  check(`3. R6 2.20 / 3.90 on all ${n} single-district R6 lots with no verified-wide frontage (front, corner cross or through rear)`, n > 0 && !bad.length, bad.slice(0, 5).join(", "));
 }
 // 4. 458 Southern Blvd — 42,120 SF, M half zero
 {

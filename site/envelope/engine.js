@@ -51,24 +51,36 @@ export function jeromeR8A(district, lot, inMIH) {
  *  VERIFIED at 75 ft or more mapped width (Digital City Map); the remainder takes the base row; an unverified street width is
  *  narrow-assumed. Front street: share of depth within 100 ft. A corner lot's verified-wide side street: share of frontage within
  *  100 ft. Both: the union. Returns 0 when no verified-wide street touches the lot. */
-export function wideShareOf(lot, depth, opts = {}) {
-  const sw = lot.streetInfo || {};
-  const front = lot.wide && sw.frontWidth != null ? (depth > 0 ? Math.min(R.WIDE_REACH_FT, depth) / depth : 1) : 0;
-  // A corner lot's verified-wide SIDE street is held for a ruling (Dec 17): the engine figures Nikko adopted are front-street
-  // only. opts.withSide computes the side-street reading for the report; it never feeds an envelope until ruled.
-  const side = opts.withSide && lot.sideWide && sw.crossWidth != null && lot.lotType === "corner" && lot.frontage > 0 ? Math.min(R.WIDE_REACH_FT, lot.frontage) / lot.frontage : 0;
-  return 1 - (1 - front) * (1 - side);
+export function frontagesOf(lot) {
+  // every frontage the snapshot records: the front street, and the cross street (a corner lot's side street, or a through
+  // lot's opposite street). width null = not verified on the DCM snapshot.
+  const sw = lot.streetInfo || {}, out = [{ role: "front", street: sw.street || "front street", width: sw.frontWidth ?? null }];
+  if (lot.lotType === "corner" && (sw.crossStreet || sw.crossWidth != null)) out.push({ role: "cross (corner)", street: sw.crossStreet || "cross street", width: sw.crossWidth ?? null });
+  if (lot.lotType === "through" && (sw.crossStreet || sw.crossWidth != null)) out.push({ role: "rear (through lot)", street: sw.crossStreet || "rear street", width: sw.crossWidth ?? null });
+  return out.map((f) => ({ ...f, wide: f.width != null && f.width >= R.WIDE_STREET_FT }));
 }
-/** The FAR-row label every envelope figure prints (fail-closed: the validator requires one of these three forms). */
+/** Share of the lot inside the union of the 100 ft strips along every VERIFIED-wide frontage (Nikko, Dec 17, 2026: front, corner
+ *  cross street and through-lot rear street alike; overlap counted once). Rectangle model: front strip = first 100 ft of depth,
+ *  rear strip = last 100 ft of depth, corner strip = first 100 ft of frontage from the cross street. */
+export function wideShareOf(lot, depth) {
+  const D = depth > 0 ? depth : 0, W = lot.frontage > 0 ? lot.frontage : 0, F = frontagesOf(lot), reach = R.WIDE_REACH_FT;
+  const front = F.find((f) => f.role === "front")?.wide, cross = F.find((f) => f.role.startsWith("cross"))?.wide, rear = F.find((f) => f.role.startsWith("rear"))?.wide;
+  if (!D) return front || cross || rear ? 1 : 0;
+  // depth-wise coverage from the front and/or rear strips (union along the depth axis)
+  const dCov = front && rear ? Math.min(D, 2 * reach) / D : front || rear ? Math.min(D, reach) / D : 0;
+  const wCov = cross && W ? Math.min(W, reach) / W : cross ? 1 : 0;
+  return 1 - (1 - dCov) * (1 - wCov);   // union of the depth strips and the corner strip: the overlap is counted once
+}
+/** The FAR-row label every envelope figure prints: each frontage, whether it is verified wide, and the share it governs. */
 export function farRowLabel(lots, computed = []) {
   return lots.map((lot, i) => {
-    const sw = lot.streetInfo || {}, d = lot.depth || 0, ws = wideShareOf(lot, d);
-    const streets = sw.street ? `${sw.street} ${sw.frontWidth ?? "?"} ft` : "front street";
-    const hasWideRow = (computed[i]?.portions || []).some((p) => p.wideShare);   // the wide row actually moved this lot's FAR
-    if (ws > 0 && !hasWideRow) return `FAR row: single row (district has no ZR §23-22 wide-street row; ${streets} mapped, DCM)`;
-    if (ws > 0) return `FAR row: wide-street (ZR §23-22 fn 1) on ${Math.round(ws * 100)}% of the lot within 100 ft of a verified wide street (${streets} mapped, DCM), base row on the remainder`;
-    if (sw.frontWidth != null) return `FAR row: base (street verified narrow: ${streets} mapped, DCM)`;
-    return "FAR row: base, narrow-assumed (street width not verified)";
+    const ws = wideShareOf(lot, lot.depth || 0), F = frontagesOf(lot);
+    const fr = F.map((f) => `${f.role} ${f.street} ${f.width == null ? "width not verified (no strip)" : `${f.width} ft mapped, DCM, ${f.wide ? "wide: 100 ft strip" : "narrow"}`}`).join("; ");
+    const hasWideRow = (computed[i]?.portions || []).some((p) => p.wideShare);
+    if (ws > 0 && !hasWideRow) return `FAR row: single row (district has no ZR §23-22 wide-street row) [${fr}]`;
+    if (ws > 0) return `FAR row: wide-street (ZR §23-22 fn 1) on ${Math.round(ws * 100)}% of the lot (union of the 100 ft strips, overlap once), base row on the remainder [${fr}]`;
+    if (F.some((f) => f.width != null)) return `FAR row: base (no verified-wide frontage) [${fr}]`;
+    return `FAR row: base, narrow-assumed (street width not verified) [${fr}]`;
   }).filter((v, i, a) => a.indexOf(v) === i).join("; ");
 }
 

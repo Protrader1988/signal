@@ -54,10 +54,10 @@ def need(units):   # the BSF range that yields a lawful count
     return (units - 0.25) * 680, (units + 0.75) * 680
 def by(addr): return next((x for x in out if x["address"].lower().startswith(addr.lower())), None) or \
                      next((latest[k] for k in latest if k.startswith(addr.lower())), None)
-REF = [("1240 Edward L Grant Highway", "std", 566, 662), ("1058 Union Avenue", "std", 236, 276), ("1058 Union Avenue", "aff", 419, 490),
+REF = [("1240 Edward L Grant Highway", "std", 566, 662), ("1058 Union Avenue", "std", 236, 311), ("1058 Union Avenue", "aff", 419, 490),
        # Nikko's wide-street ruling (Dec 17): the engine figures on verified geometry govern for the wide-street sites
-       ("1597 Unionport Road + 1603 Unionport Road", "std", 312, 400), ("1439 Unionport Road", "std", 147, 198),
-       ("1603 Unionport Road", "std", 141, 183), ("771 East 182 Street", "std", 149, 182)]
+       ("1597 Unionport Road + 1603 Unionport Road", "std", 312, 436), ("1439 Unionport Road", "std", 147, 215),
+       ("1603 Unionport Road", "std", 141, 198), ("771 East 182 Street", "std", 149, 182)]
 lines = []
 for addr, tier, was, now in REF:
     parts = [a.strip() for a in addr.split("+")]
