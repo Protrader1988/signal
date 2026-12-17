@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-17T11:58:30Z",
+ "generated_utc": "2026-12-17T12:00:42Z",
  "verdict": "CONFLICTS",
- "count": 93,
+ "count": 100,
  "acris_good_through": "2026-11-30",
  "by_check": {
-  "schema": 74,
+  "schema": 81,
   "duplicate": 4,
   "status": 1,
   "sale-price": 8,
@@ -12,6 +12,69 @@
   "board": 3
  },
  "conflicts": [
+  {
+   "check": "schema",
+   "file": "evaluated.csv",
+   "row": 107,
+   "bbl": "",
+   "address": "36 N Water St",
+   "detail": "line 107 has 17 fields, header has 16",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "evaluated.csv",
+   "row": 108,
+   "bbl": "",
+   "address": "700 Main St",
+   "detail": "line 108 has 17 fields, header has 16",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "evaluated.csv",
+   "row": 109,
+   "bbl": "",
+   "address": "102 Mount Vernon Ave",
+   "detail": "line 109 has 17 fields, header has 16",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "evaluated.csv",
+   "row": 110,
+   "bbl": "",
+   "address": "Development Site South Yonkers - address gated",
+   "detail": "line 110 has 17 fields, header has 16",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "evaluated.csv",
+   "row": 111,
+   "bbl": "",
+   "address": "105 Pomander Dr",
+   "detail": "line 111 has 17 fields, header has 16",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "evaluated.csv",
+   "row": 112,
+   "bbl": "",
+   "address": "10 Dickinson",
+   "detail": "line 112 has 17 fields, header has 16",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "evaluated.csv",
+   "row": 113,
+   "bbl": "",
+   "address": "575 King St",
+   "detail": "line 113 has 17 fields, header has 16",
+   "fix": "quote any value containing a comma"
+  },
   {
    "check": "schema",
    "file": "listings.csv",

@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-17T11:58:30Z
+# BOUNTY integrity — 2026-12-17T12:00:42Z
 
-**CONFLICTS**: 93 named conflicts
+**CONFLICTS**: 100 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -29,7 +29,14 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (74)
+## schema (81)
+- **evaluated.csv** line 107 · 36 N Water St: line 107 has 17 fields, header has 16 → quote any value containing a comma
+- **evaluated.csv** line 108 · 700 Main St: line 108 has 17 fields, header has 16 → quote any value containing a comma
+- **evaluated.csv** line 109 · 102 Mount Vernon Ave: line 109 has 17 fields, header has 16 → quote any value containing a comma
+- **evaluated.csv** line 110 · Development Site South Yonkers - address gated: line 110 has 17 fields, header has 16 → quote any value containing a comma
+- **evaluated.csv** line 111 · 105 Pomander Dr: line 111 has 17 fields, header has 16 → quote any value containing a comma
+- **evaluated.csv** line 112 · 10 Dickinson: line 112 has 17 fields, header has 16 → quote any value containing a comma
+- **evaluated.csv** line 113 · 575 King St: line 113 has 17 fields, header has 16 → quote any value containing a comma
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **listings.csv** line 82 · 558 S Broadway: line 82 has 19 fields, header has 18 → quote any value containing a comma
