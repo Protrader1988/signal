@@ -22,6 +22,9 @@ for t in towns:
     if not os.path.exists(fp): print(f"NOT YET  XT0 {t}: rules on file, build waiting on its parcel snapshot (bounty/snapshot/{t}/parcels.csv)"); continue
     fin = list(csv.DictReader(open(fp)))
     plist = list(csv.DictReader(open(os.path.join(R0, "snapshot", t, "parcels.csv"))))
+    if R.get("traced_file"):   # district traced from the adopted map, joined by printkey exactly as the build does
+        TR = {r["printkey"]: r for r in csv.DictReader(open(os.path.join(R0, "snapshot", t, R["traced_file"])))}
+        for p in plist: p.update({k: v for k, v in TR.get(p.get("printkey"), {}).items() if k != "printkey"})
     snap = {}
     for p in sorted(plist, key=lambda p: (dist_of0(R, p) in R["districts"], lot_of(p, R["backbone"]))): snap[p["printkey"]] = p     # as in the build: the largest polygon in a 6+ district per key
     bdir = os.path.join(R0, "data", "town_briefs", t)
@@ -73,3 +76,17 @@ for t in towns:
        f"XT8 {t}: every parcel in a 6+ district is accounted for: {summ['briefs']} briefs + named set-asides {summ['set_aside']} = {accounted} of {pk_par} district parcels; {summ['parcels_without_district']} parcels without a district on the layer named")
     un = summ.get("unledgered_district_codes", {})
     ok(not un, f"XT9 {t}: every district code on the parcel join is ledgered (firm, excluded or held with a reason){'' if not un else ': unledgered ' + str(un)}; held: " + (", ".join(f"{d} {v['parcels']}" for d, v in summ.get('held_district_parcels', {}).items()) or "none"))
+
+# XT-TR (Dec 17): a district traced from the adopted map is assigned only where at least 80% of the parcel's sampled area reads it,
+# every traced code is a district the rules file classifies (priced, excluded or held), and the basis names the map and the method.
+for t in towns:
+    R = json.load(open(os.path.join(R0, "rules", "expansion", "towns", f"{t}_rules.json")))
+    if not R.get("traced_file"): continue
+    TR = list(csv.DictReader(open(os.path.join(R0, "snapshot", t, R["traced_file"]))))
+    known = set(R["districts"]) | set(R.get("excluded", {})) | set(R.get("held_districts", {}))
+    low = [r["printkey"] for r in TR if r["district_traced"] and float(r["trace_share"]) < 0.8]
+    unk = sorted({r["district_traced"] for r in TR if r["district_traced"] and r["district_traced"] not in known})
+    seeded = [{"district_traced": "R-3", "trace_share": "0.61"}]
+    neg = any(r["district_traced"] and float(r["trace_share"]) < 0.8 for r in seeded)
+    ok(not low and not unk and "TRACED FROM THE ADOPTED MAP" in R["district_basis"] and neg,
+       f"XT-TR {t}: {sum(1 for r in TR if r['district_traced'])} traced districts, none under the 80% share rule ({len(low)} found), every code classified (unknown: {unk}), basis labeled; a seeded 61% assignment is caught")
