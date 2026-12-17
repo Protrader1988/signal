@@ -5,7 +5,7 @@
 Last run: 2026-12-17T15:36:25Z at code 8a7452c86. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/zoning.csv: 525,869 bytes, 104 rows -> 540,098 bytes, 107 rows
+- RESIZED bounty/inbox/zoning.csv: 525,869 bytes, 104 rows -> 540,113 bytes, 107 rows
 - RESIZED bounty/rules/standing_corrections.json: 6,210 bytes, 2 keys -> 6,606 bytes, 2 keys
 
 ## Input-size guard (full_run)
@@ -14,7 +14,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 178 inputs within the rule
 
-Started 2026-12-17T15:37:08Z · finished 2026-12-17T15:38:20Z · code 4fbe8032b
+Started 2026-12-17T15:39:57Z · finished 2026-12-17T15:40:47Z · code 4fbe8032b
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -32,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,011 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 145 brief files = 145 briefs.csv rows = 140 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 144 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 145 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 15:37 2026-12-17 15:38 UTC
+Briefs generated in this run: 145 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 15:40 UTC
 
 ```
 == brief_test.mjs
@@ -167,8 +167,8 @@ PASS  6. 1074 UNIVERSITY AVENUE: HAF does not reach 50 units
 PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $949951 vs capacity $6237677
 PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
 PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $905772 vs capacity $5137394
-PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 127.23 vs bank 119.3
-PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $13511261 vs capacity $38497200
+PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 120.61 vs bank 112.68
+PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $14039069 vs capacity $38497200
 PASS  HDC1 Series K/L/M swap (Dec 13) moved to the final OS (Dec 9, 2026) on Dec 16: 140 of 140 briefs pricing the HDC route print the vintage change
 JOB 11 ACCEPTANCE PASS
 == job13_test.mjs
@@ -273,9 +273,9 @@ PASS  LM5 assembly 2030150017+18+19: gate NOT PASSED until every lot in it is re
 PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 5 towns counted
 == input_register.mjs (Job 16)
 big sites: 62 at >=150 lawful units (13 resurrected)
-| 1240 Edward L Grant Highway | std | 566 → 662 | 450,832 SF → **663** | 449,990-450,670 SF | DISCREPANCY: the repo BSF gives 663; 662 needs 449,990-450,670 SF |
-| 1058 Union Avenue | std | 236 → 276 | 186,025 SF → **273** | 187,510-188,190 SF | DISCREPANCY: the repo BSF gives 273; 276 needs 187,510-188,190 SF |
-| 1058 Union Avenue | aff | 419 → 490 | 329,772 SF → **485** | 333,030-333,710 SF | DISCREPANCY: the repo BSF gives 485; 490 needs 333,030-333,710 SF |
+| 1240 Edward L Grant Highway | std | 566 → 662 | 450,388 SF → **662** |  | REPRODUCES |
+| 1058 Union Avenue | std | 236 → 276 | 188,179 SF → **276** |  | REPRODUCES |
+| 1058 Union Avenue | aff | 419 → 490 | 333,590 SF → **490** |  | REPRODUCES |
 | 1597 Unionport Road + 1603 Unionport Road | std | 312 → 365 | 245,862 SF → **361** | 248,030-248,710 SF | DISCREPANCY: the repo BSF gives 361; 365 needs 248,030-248,710 SF |
 | 771 East 182 Street + 761 East 182 Street | std | 149 → 174 | not in the repo as an open filing | — | DISCREPANCY: no verified BSF on file for 761 East 182 Street |
 | 1439 Unionport Road | std | 147 → 172 | 127,575 SF → **187** | 116,790-117,470 SF | DISCREPANCY: the repo BSF gives 187; 172 needs 116,790-117,470 SF |
@@ -820,7 +820,10 @@ PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0
 PASS  UV3 Bronx briefs (145) unit-basis lines, tier lines and 795 labels: 2074 figures checked, 0 wrong
 PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 237 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 33 figures checked, 0 wrong
-FAIL  units_test.py exited 1: TypeError: expected string or bytes-like object, got 'NoneType' (no silent failures)
+PASS  UV6 zoning.csv envelope notes: 41 figures checked, 0 wrong
+PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 124 figures checked, 0 wrong
+PASS  UV8 deal_inputs.csv modeled design counts labeled: 1 figures checked, 0 wrong
+PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)
 == legit_audit.py
 PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 2857, Peekskill 12, Port Chester 1)
 PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 35 names, 295 records (DOB filing (Bronx) 187; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 20 names, 90 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 11 records (Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, Yonkers) 3; DOB filing (Bronx) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 276 records (DOB filing (Bronx) 256; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
@@ -841,4 +844,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 748 PASS / 1 FAIL (counted from the lines above; code 4fbe8032b, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 752 PASS / 0 FAIL (counted from the lines above; code 4fbe8032b, clean committed tree for engine, envelope and rules at run start)

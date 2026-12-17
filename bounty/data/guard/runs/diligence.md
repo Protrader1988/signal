@@ -1,4 +1,4 @@
-# Guarded run: diligence (2026-12-17T15:38:10Z)
+# Guarded run: diligence (2026-12-17T15:44:01Z)
 
 ## Input changes since last run (diligence)
 
@@ -102,8 +102,8 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/briefs/2030960008.md: 34,013 bytes -> 34,932 bytes
 - RESIZED bounty/data/briefs/2031110042.md: 34,695 bytes -> 35,562 bytes
 - RESIZED bounty/data/briefs/2031110042_2031110043_2031110044_2031110045_2031110046_2031110048.md: 49,609 bytes -> 50,435 bytes
-- RESIZED bounty/data/briefs/2031120018.md: 37,424 bytes -> 38,250 bytes
-- RESIZED bounty/data/briefs/2031120018_2031120021.md: 39,055 bytes -> 39,882 bytes
+- RESIZED bounty/data/briefs/2031120018.md: 37,424 bytes -> 38,262 bytes
+- RESIZED bounty/data/briefs/2031120018_2031120021.md: 39,055 bytes -> 39,879 bytes
 - RESIZED bounty/data/briefs/2031190037.md: 37,104 bytes -> 37,930 bytes
 - RESIZED bounty/data/briefs/2031580016.md: 35,483 bytes -> 36,309 bytes
 - RESIZED bounty/data/briefs/2032480046.md: 33,562 bytes -> 34,431 bytes
@@ -119,7 +119,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/briefs/2036270010.md: 36,594 bytes -> 37,418 bytes
 - RESIZED bounty/data/briefs/2036270036.md: 36,704 bytes -> 37,528 bytes
 - RESIZED bounty/data/briefs/2036610001.md: 36,181 bytes -> 37,007 bytes
-- RESIZED bounty/data/briefs/2039520017.md: 37,571 bytes -> 38,417 bytes
+- RESIZED bounty/data/briefs/2039520017.md: 37,571 bytes -> 38,398 bytes
 - RESIZED bounty/data/briefs/2040340039.md: 32,721 bytes -> 33,715 bytes
 - RESIZED bounty/data/briefs/2040440033.md: 32,589 bytes -> 33,495 bytes
 - RESIZED bounty/data/briefs/2040530043.md: 32,299 bytes -> 33,156 bytes
@@ -144,8 +144,8 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/briefs/2057080093.md: 32,675 bytes -> 33,542 bytes
 - RESIZED bounty/data/briefs/2057080093_2057080095_2057080097_2057080100.md: 41,378 bytes -> 42,204 bytes
 - RESIZED bounty/data/briefs/2057760609.md: 35,164 bytes -> 35,980 bytes
-- RESIZED bounty/data/briefs/briefs.csv: 99,103 bytes, 123 rows -> 119,355 bytes, 145 rows
-- RESIZED bounty/data/briefs/index.json: 266,795 bytes, 123 keys -> 320,399 bytes, 145 keys
+- RESIZED bounty/data/briefs/briefs.csv: 99,103 bytes, 123 rows -> 119,361 bytes, 145 rows
+- RESIZED bounty/data/briefs/index.json: 266,795 bytes, 123 keys -> 320,405 bytes, 145 keys
 
 ## Input-size guard (diligence)
 
