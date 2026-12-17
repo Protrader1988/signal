@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-17T14:34:23Z",
+ "generated_utc": "2026-12-17T14:49:47Z",
  "verdict": "CONFLICTS",
- "count": 89,
+ "count": 98,
  "acris_good_through": "2026-11-30",
  "by_check": {
-  "schema": 72,
+  "schema": 81,
   "duplicate": 2,
   "status": 1,
   "sale-price": 8,
@@ -631,6 +631,87 @@
    "bbl": "",
    "address": "1123 East 211 Street",
    "detail": "line 258 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 259,
+   "bbl": "",
+   "address": "386 East Fordham Road",
+   "detail": "line 259 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 260,
+   "bbl": "",
+   "address": "2332 Grand Concourse",
+   "detail": "line 260 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 261,
+   "bbl": "",
+   "address": "2029 Grand Concourse",
+   "detail": "line 261 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 262,
+   "bbl": "",
+   "address": "2055 Jerome Avenue",
+   "detail": "line 262 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 263,
+   "bbl": "",
+   "address": "1749 Jerome Avenue",
+   "detail": "line 263 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 264,
+   "bbl": "",
+   "address": "1946 Jerome Avenue",
+   "detail": "line 264 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 265,
+   "bbl": "",
+   "address": "3805 Barnes Avenue",
+   "detail": "line 265 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 266,
+   "bbl": "",
+   "address": "4041 Bell Avenue",
+   "detail": "line 266 has 13 fields, header has 14",
+   "fix": "quote any value containing a comma"
+  },
+  {
+   "check": "schema",
+   "file": "offmarket.csv",
+   "row": 267,
+   "bbl": "",
+   "address": "4217 Herkimer Place",
+   "detail": "line 267 has 13 fields, header has 14",
    "fix": "quote any value containing a comma"
   },
   {

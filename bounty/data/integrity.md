@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-17T14:34:23Z
+# BOUNTY integrity — 2026-12-17T14:49:47Z
 
-**CONFLICTS**: 89 named conflicts
+**CONFLICTS**: 98 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -27,7 +27,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (72)
+## schema (81)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
@@ -97,6 +97,15 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **offmarket.csv** line 256 · 868 East 219 Street: line 256 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 257 · 3232 Bruner Avenue: line 257 has 13 fields, header has 14 → quote any value containing a comma
 - **offmarket.csv** line 258 · 1123 East 211 Street: line 258 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 259 · 386 East Fordham Road: line 259 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 260 · 2332 Grand Concourse: line 260 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 261 · 2029 Grand Concourse: line 261 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 262 · 2055 Jerome Avenue: line 262 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 263 · 1749 Jerome Avenue: line 263 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 264 · 1946 Jerome Avenue: line 264 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 265 · 3805 Barnes Avenue: line 265 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 266 · 4041 Bell Avenue: line 266 has 13 fields, header has 14 → quote any value containing a comma
+- **offmarket.csv** line 267 · 4217 Herkimer Place: line 267 has 13 fields, header has 14 → quote any value containing a comma
 - **pipeline.csv** line 35: line 35 has 9 fields, header has 8 → quote any value containing a comma
 - **pipeline.csv** line 36: line 36 has 9 fields, header has 8 → quote any value containing a comma
 - **pipeline.csv** line 37: line 37 has 9 fields, header has 8 → quote any value containing a comma
