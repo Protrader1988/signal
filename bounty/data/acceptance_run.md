@@ -2,7 +2,7 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-17T20:53:44Z at code fe18018fe. Inputs watched: 677 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-17T20:58:54Z at code cd5f3c957. Inputs watched: 677 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -13,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 184 inputs within the rule
 
-Started 2026-12-17T20:55:26Z · finished 2026-12-17T20:56:20Z · code cd5f3c957
+Started 2026-12-17T20:59:08Z · finished 2026-12-17T21:00:21Z · code ce7adbe83
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 147 brief files = 147 briefs.csv rows = 142 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 146 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 20:55 2026-12-17 20:56 UTC
+Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 20:59 2026-12-17 21:00 UTC
 
 ```
 == brief_test.mjs
@@ -811,11 +811,10 @@ PASS  G5 seeded changes to shared inputs (a file resized 50 -> 60 rows, a file a
 PASS  G5b the acceptance record opens with the full run's input diff and size check (this run's section is in place)
 GUARD TESTS: PASS
 == scope_test.py
-FAIL  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): ['Edgewater: briefs 24 != repo 25']
+PASS  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): none
 PASS  SC2 every town with rules or briefs in the repo (51) has a scope entry; missing: none
 PASS  SC4 negative: a seeded stale entry (Montclair marked UNBUILT, as the Dec 15 watch found it) is caught
-SCOPE TESTS: 1 FAILED
-FAIL  scope_test.py exited 1:  (no silent failures)
+SCOPE TESTS: PASS
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = the ask alone, no deed amount and (Dec 17) no DOF proxy; town price_fields(bsf, ask, basis, approved) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
@@ -857,7 +856,7 @@ PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 142 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2607 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Edgewater, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 774 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 773 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
 PASS  LN no-blanks gate: every field of all 16195 lots is populated from its source, or is a named open item with its route (2725 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
@@ -865,4 +864,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 773 PASS / 2 FAIL (counted from the lines above; code cd5f3c957, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 774 PASS / 0 FAIL (counted from the lines above; code ce7adbe83, clean committed tree for engine, envelope and rules at run start)
