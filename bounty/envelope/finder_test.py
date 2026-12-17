@@ -29,7 +29,7 @@ for x in csv.DictReader(open(os.path.join(ROOT, "inbox", "offmarket.csv"))):
     tot += 1
     if b in found: hit += 1
     elif b in found_low: hit += 1; lowhits.append(f"{x['address']} (rank {low[b]['rank']})")
-    elif b and not b.startswith("2"): miss.append(f"{x['address']} {b} (borough {b[0]}: outside the Bronx snapshot)")
+    elif b and not b.startswith("2"): miss.append(f"{x['address']} {b} (PERMANENT MISS, Nikko Dec 17: borough {b[0]} lot (Marble Hill), outside the Bronx snapshot; stays in the denominator, no coverage extension)")
     else: miss.append(f"{x['address']} {b} {R.pluto.get(b, {}).get('ZoneDist1')} {R.pluto.get(b, {}).get('BldgClass')} ({excl.get(b, 'not in either finder file')})")
 chk(f"re-finds >= 90% of open offmarket.csv Bronx targets", tot and hit / tot >= 0.9, f"{hit}/{tot} = {hit / tot:.1%} ({len(lowhits)} in the finder's R4A/R5 screen file); not re-found: {'; '.join(miss)}; excluded as closed/church: {'; '.join(skipped)}")
 ok_low = all(re.match(r"^R(4A|4|5|5A|5B|5D)\b", low[b]["district"]) for b in low)

@@ -10,6 +10,7 @@ import { loadSnapshotNode } from "../../site/envelope/snapshot_nyc.js";
 import { testFit } from "../../site/envelope/testfit.js";
 import { churchState } from "../../site/envelope/church.js";
 import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
+import { applyLotOverrides } from "./lot_overrides.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FILE = process.env.ZONING_CSV || path.join(HERE, "..", "inbox", "zoning.csv");
@@ -51,6 +52,7 @@ function bblsOf(row) {
 
 // Job 1: run against the Bronx snapshot, never live city calls. Non-Bronx NYC rows are reported as not covered.
 const S = await loadSnapshotNode(path.join(HERE, "..", "snapshot"));
+applyLotOverrides(S);   // verified lot areas from standing_corrections.json (Dec 17)
 const snapDate = (S.manifest.datasets.pluto || {}).publisher_release + " / extracted " + String((S.manifest.datasets.context || {}).extracted_utc || "").slice(0, 10);
 
 const CLEARED = new Map((() => { try { const t = fs.readFileSync(path.join(HERE, "..", "inbox", "church_cleared.csv"), "utf8").trim().split("\n"); const h = t.shift().split(","); return t.map((l) => { const v = l.split(","); return [v[0], Object.fromEntries(h.map((k, i) => [k, v[i] || ""]))]; }); } catch { return []; } })());
@@ -58,7 +60,10 @@ const CLEARED = new Map((() => { try { const t = fs.readFileSync(path.join(HERE,
 function lotRecord(bbl) {
   const lot = S.lot(bbl);
   if (!lot) throw new Error(`BBL ${bbl} not in the Bronx snapshot (MapPLUTO ${snapDate})`);
-  lot.splitNote = lot.portionSource || ""; lot.streetNote = lot.wideSource;
+  // Dec 17 (Part B2): a split lot names its portions (district and area), not just the source of the split; a one-district lot prints no split note
+  const ps = (lot.portions || []).filter((x) => x && x.district);
+  lot.splitNote = ps.length > 1 ? `split lot: ${ps.map((x) => `${x.district} ${Math.round(+x.area).toLocaleString()} SF`).join(" + ")} (${lot.portionSource || "portion source not stated"})` : "";
+  lot.streetNote = lot.wideSource;
   return lot;
 }
 
@@ -93,7 +98,7 @@ for (const r of rows.slice(1)) {
       `governing ${s.governing} SF std (${s.governingUnitsPlanning} u @795 / ${s.governingUnitsDUF} @680)`,
       !fit2.error ? `Level 2 plate ${fit2.totalUnits} u (typical floor ${fit2.typical.units}, efficiency ${Math.round(fit2.efficiency * 100)}%${fit2.flags.length ? "; " + fit2.flags.map((x) => x.code).join(", ") : ""})` : "",
       site.result.upside.length ? "upside: " + site.result.upside.map((u) => `${u.tier} +${u.delta}`).join("; ") : "",
-      s.note || "", ...lots.map((l) => [l.splitNote, l.streetNote].filter(Boolean).join(", ")),
+      s.note || "", ...[...new Set(lots.map((l) => [l.splitNote, l.streetNote].filter(Boolean).join(", ")))],   // Dec 17 (Part B2): one line per distinct street / split note, not one per lot
       cs ? `${cs.state}: ${cs.note}` : "",
       `snapshot MapPLUTO ${snapDate}`,
     ].filter(Boolean).join(" | ");

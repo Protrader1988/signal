@@ -401,5 +401,23 @@
   "nonempty": [
    "bounty/data/portfolio.md"
   ]
+ },
+ "inbox_append": {
+  "workflow": "inbox-append.yml",
+  "inputs": [
+   "bounty/inbox/_append"
+  ],
+  "outputs": [
+   "bounty/inbox/rules.csv",
+   "bounty/inbox/zoning.csv",
+   "bounty/inbox/listings.csv",
+   "bounty/inbox/offmarket.csv",
+   "bounty/inbox/evaluated.csv",
+   "bounty/inbox/screen.csv",
+   "bounty/inbox/underwriting.csv",
+   "bounty/rules/input_reasons.json",
+   "bounty/data/inbox_append_ledger.md"
+  ],
+  "commit_blocking": true
  }
 }

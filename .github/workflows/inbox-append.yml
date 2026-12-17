@@ -1,0 +1,32 @@
+name: inbox-append
+# Dec 17 (D-8): land a chunked append (bounty/inbox/_append/<batch>/manifest.json + parts) in one commit.
+on:
+  push:
+    branches: [main]
+    paths: ["bounty/inbox/_append/**"]
+  workflow_dispatch: {}
+defaults:
+  run:
+    shell: bash   # -eo pipefail
+permissions:
+  contents: write
+concurrency:
+  group: inbox-append
+  cancel-in-progress: false
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Land complete batches
+        id: land
+        run: python3 bounty/guard/guard.py run inbox_append -- python3 bounty/engine/inbox_append.py
+      - name: Commit
+        run: |
+          git config user.name "bounty-actions"
+          git config user.email "bounty-actions@users.noreply.github.com"
+          python3 bounty/guard/guard.py commit-ok || exit 1   # Dec 15: a failed commit-blocking guarded step refuses the commit
+          git add -A bounty/inbox bounty/rules/input_reasons.json bounty/data/inbox_append_ledger.md bounty/data/guard
+          if git diff --cached --quiet; then echo "nothing to land"; exit 0; fi
+          git commit -q -m "${{ steps.land.outputs.message || 'inbox append' }}"
+          git pull -q --rebase && git push -q

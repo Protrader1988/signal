@@ -22,7 +22,7 @@ button,input{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{ou
 .ask button{height:52px;padding:0 20px;border:0;border-radius:8px;background:var(--cob);color:#fff;font-weight:600}
 .hint{font-size:14px;color:var(--mut);padding-bottom:14px}.hint button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;font-size:14px;min-height:44px}
 </style>
-<header class="strip"><div class="wrap"><h1><a href="#home">BOUNTY Finder</a></h1><span class="held">Review build: held for Muse's review</span></div></header>
+<header class="strip"><div class="wrap"><h1><a href="#home">BOUNTY Finder</a></h1></div></header>
 <section class="ask"><div class="wrap"><form id="f"><input id="q" placeholder="Find a lot, address, town, developer, or ask a question" aria-label="Search or ask" autocomplete="off"><button>Find</button></form>
 <div class="hint" id="hint">Try: <button data-q="passing sites in Mount Vernon">passing sites in Mount Vernon</button><button data-q="most units in New Rochelle DMU">most units in New Rochelle DMU</button><button data-q="Bronx not read">Bronx lots awaiting a live map read</button><button data-q="60 South Broadway">60 South Broadway</button><button data-q="Lumaj">Lumaj</button></div></div></section>
 <style>
@@ -106,7 +106,7 @@ function ask0(q){q=q.trim();if(!q)return home();const Q=q.toLowerCase(),N=norm(q
   const town=TOWNW().find(t=>Q.includes(t.toLowerCase()));
   const dists=[...new Set(D.lots.map(l=>l.dist))].filter(d=>d&&new RegExp('(^|[^a-z0-9-])'+d.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9-])').test(Q));
   const wantPass=/\bpass|passing|cheap|under \$?12[05]/.test(Q),wantHeld=/\bheld\b/.test(Q),wantGate=/not read|live map|gate/.test(Q),wantSale=/recorded|sold|sale/.test(Q),wantNone=/no price|unpriced|ceiling/.test(Q);
-  const rec=/\bpursue\b/.test(Q)?'PURSUE':/\bhold\b/.test(Q)?'HOLD':'';
+  const rec=/\bpursue\b/.test(Q)?'PURSUE':/\bover-?ask\b/.test(Q)?'OVER-ASK':/\bunverifiable\b/.test(Q)?'UNVERIFIABLE':'';
   const sort=/most units|largest|biggest/.test(Q)?'units':/cheapest|lowest/.test(Q)?'psf':'';
   const known=town||dists.length||wantPass||wantHeld||wantGate||wantSale||wantNone||rec||sort;
   const qs=stripTowns(q);

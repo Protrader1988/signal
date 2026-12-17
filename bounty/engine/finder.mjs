@@ -21,11 +21,13 @@ import { residentialDistrict } from "../../site/envelope/engine.js";
 import * as R from "../../site/envelope/rules_nyc.js";
 import { churchState } from "../../site/envelope/church.js";
 import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
+import { applyLotOverrides } from "./lot_overrides.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
 const LINE = 120;
 const S = await loadSnapshotNode(path.dirname(SNAP), path.basename(SNAP));
+applyLotOverrides(S);   // verified lot areas from standing_corrections.json (Dec 17)
 const gz = (f) => zlib.gunzipSync(fs.readFileSync(path.join(SNAP, f))).toString("utf8");
 const csvIn0 = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
 const CLEARED = new Map(csvIn0("church_cleared.csv").map((r) => [r.bbl, r]));
@@ -53,6 +55,10 @@ const acrisGood = (S.manifest.datasets.acris_master || {}).publisher_release || 
 const acrisThru = (acrisGood.match(/\d{4}-\d{2}-\d{2}/) || [""])[0];
 const closed = new Map(csvIn("status.csv").filter((r) => /SOLD|KILLED|UNDER CONTRACT/i.test(r.status) && !/NOT SOLD/i.test(r.status)).map((r) => [r.bbl, r.status]));
 for (const r of csvIn("offmarket.csv")) if (/SOLD|KILLED/i.test(r.status || "")) { const m = (r.url || "").match(/2\d{9}/); if (m) closed.set(m[0], r.status); }
+// Dec 17 (Nikko A3): a lot the platform has filed as a full-lot teardown target (an open offmarket.csv row) is not excluded for its
+// built ratio; the candidate prints the ratio so nothing is hidden
+const TEARDOWN = new Map();
+for (const r of csvIn("offmarket.csv")) { if (/SOLD|KILLED|UNDER CONTRACT/i.test(r.status || "")) continue; const m = (r.url || "").match(/(?<!\d)2\d{9}(?!\d)/) || (r.notes || "").match(/BBL (2\d{9})\b/); const b = m ? (m[1] || m[0]) : null; if (b) TEARDOWN.set(b, r.date || ""); }
 
 const STOP = new Set(["LLC", "INC", "CORP", "CO", "THE", "OF", "AND", "LP", "LTD"]);
 const toks = (s) => new Set(String(s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").split(/\s+/).filter((t) => t.length > 1 && !STOP.has(t)));
@@ -98,8 +104,8 @@ function evaluate(bbls, kind, shape, extra = {}) {
   const dofTot = bbls.reduce((s, b) => s + (dof.get(b) || 0), 0);
   const ceiling = t.governing * LINE;
   const price = extra.price || 0;
-  const priceBasis = price ? "ask" : dofTot ? "DOF market value (proxy)" : "";
-  const ref = price || dofTot;
+  const priceBasis = price ? "ask" : "";   // Dec 17 (Nikko A2): DOF assessed value is never a price input, so off-market rows carry no price
+  const ref = price;
   const deedInfo = bbls.map((b) => lastDeed.get(b));
   const acrisChecked = bbls.every((b) => acrisBBL.has(b));
   const ownerOK = acrisChecked && bbls.every((b, i) => deedInfo[i] && sameOwner(deedInfo[i].grantee, lots[i].owner));
@@ -136,10 +142,11 @@ for (const [b, p] of S.pluto) {
   stats.qualifying++;
   const ex = exclusion(p, c);
   if (ex) { stats.excluded[ex.split(" (")[0]] = (stats.excluded[ex.split(" (")[0]] || 0) + 1; exc(b, p, "F2 exclusion", ex); continue; }
-  const why = underbuilt(p, res);
+  let why = underbuilt(p, res);
   const blk = b.slice(1, 6);
   if (!byBlock.has(blk)) byBlock.set(blk, []);
   byBlock.get(blk).push({ b, p, why, oneFamily: /^A/.test(p.BldgClass || "") });
+  if (!why && TEARDOWN.has(b)) { const far = Math.max(...res.map(stdFAR)); why = `teardown target (offmarket.csv ${TEARDOWN.get(b)}): built FAR ${p.BuiltFAR} of standard ${far} = ${Math.round(num(p.BuiltFAR) / far * 100)}% built; counted full-lot`; byBlock.get(blk).at(-1).why = why; }
   if (!why) { const far = Math.max(...res.map(stdFAR)); exc(b, p, "F3 not underbuilt", num(p.BuiltFAR) > 0.5 * far ? `built FAR ${p.BuiltFAR} > half of standard ${far}` : `built FAR ${p.BuiltFAR} <= half of ${far} but no trigger: not vacant, coverage ${num(p.LotArea) ? Math.round(num(p.BldgFront) * num(p.BldgDepth) / num(p.LotArea) * 100) : "?"}% > 30%, built ${p.YearBuilt || "?"}, ${p.NumFloors || "?"} floors`); continue; }
   stats.underbuilt++;
   if (closed.has(b)) { exc(b, p, "F4 closed", closed.get(b)); continue; }
@@ -251,8 +258,7 @@ const ldRows = [];
     return { kind: "off-market (R4A/R5 screen)", shape, bbls: lots.map((x) => x.b).join("+"), address: lots.map((x) => x.p.Address).join(" + "), district: d, lot_sf: la,
       far_std: fs, far_qrs: d === "R5D" ? "" : fq, units_std_795: u(fs, 795), units_std_680: u(fs, 680), units_qrs_795: qOK ? u(fq, 795) : "", units_qrs_680: qOK ? u(fq, 680) : "",
       qrs_status: d === "R5D" ? "n/a (R5D)" : la < 5000 ? "unavailable (under 5,000 SF)" : gz === "N" ? "unavailable (outside GTZ)" : gz === "Y" ? "conditional (GTZ met; frontage unverified)" : "conditional (GTZ and frontage unverified)",
-      dof_value: dofTot || "", land_per_unit_std: dofTot ? Math.round(dofTot / Math.max(1, u(fs, 795))) : "", land_per_unit_qrs: dofTot && qOK ? Math.round(dofTot / Math.max(1, u(fq, 795))) : "",
-      under_1m: dofTot && dofTot < 1e6 ? "Y" : "N", owner: owners.join("; "),
+      dof_value: dofTot || "", owner: owners.join("; "),   // DOF assessed value: a tax anchor shown for reference, never a price, a rank or a filter (Dec 17)
       letter_ready: "N", flags: [note, qrsNote(d, la, gz), owners.length > 1 ? "assembly-flagged — zoning lot not assembled" : ""].filter(Boolean).join("; ") };
   };
   const byBlk = new Map();
@@ -292,13 +298,15 @@ const ldRows = [];
       ldRows.push({ kind: "filed (DOB NOW, claimed)", shape: `filed zoning lot ${z.job}`, bbls: z.lots.map((l) => `2${z.block}${l}`).join("+"), address: z.address, district: z.district, lot_sf: z.lot_area_sf,
         far_std: fs0, far_qrs: z.district === "R5D" ? "" : fq, units_std_795: Math.floor(z.lot_area_sf * fs0 / 795), units_std_680: Math.floor(z.lot_area_sf * fs0 / 680),
         units_qrs_795: z.district === "R5D" ? "" : Math.floor(z.lot_area_sf * fq / 795), units_qrs_680: z.district === "R5D" ? "" : Math.floor(z.lot_area_sf * fq / 680),
-        qrs_status: `filed FAR ${z.filed_far} vs cap ${z.district === "R5D" ? fs0 : fq}: ${z.filed_far <= (z.district === "R5D" ? fs0 : fq) ? "within cap" : "ABOVE cap"}`, dof_value: "", land_per_unit_std: "", land_per_unit_qrs: "", under_1m: "", owner: "",
+        qrs_status: `filed FAR ${z.filed_far} vs cap ${z.district === "R5D" ? fs0 : fq}: ${z.filed_far <= (z.district === "R5D" ? fs0 : fq) ? "within cap" : "ABOVE cap"}`, dof_value: "", owner: "",
         letter_ready: "N", flags: `CLAIMED, not verified: ${z.posture}; certification ${z.certification}; ${z.filed_units} units filed` });
     }
   } catch {}
-  ldRows.sort((a, b) => (a.land_per_unit_std === "" ? 1e12 : a.land_per_unit_std) - (b.land_per_unit_std === "" ? 1e12 : b.land_per_unit_std));
+  // Dec 17 (Nikko A2): ranked by what the zoning allows (QRS units where available, else standard units, then lot area), not by assessed value
+  const uu = (r) => +(r.units_qrs_795 || r.units_std_795 || 0);
+  ldRows.sort((a, b) => uu(b) - uu(a) || +b.lot_sf - +a.lot_sf || String(a.bbls).localeCompare(String(b.bbls)));
   ldRows.forEach((r, i) => (r.rank = i + 1));
-  const cols = ["rank", "kind", "shape", "bbls", "address", "district", "lot_sf", "far_std", "far_qrs", "units_std_795", "units_std_680", "units_qrs_795", "units_qrs_680", "qrs_status", "dof_value", "land_per_unit_std", "land_per_unit_qrs", "under_1m", "owner", "letter_ready", "flags"];
+  const cols = ["rank", "kind", "shape", "bbls", "address", "district", "lot_sf", "far_std", "far_qrs", "units_std_795", "units_std_680", "units_qrs_795", "units_qrs_680", "qrs_status", "dof_value", "owner", "letter_ready", "flags"];
   const e = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
   writeAtomic(path.join(ROOT, "data", "finder_lowdensity.csv"), [cols.join(","), ...ldRows.map((r) => cols.map((k) => e(r[k] ?? "")).join(","))].join("\n") + "\n");
 }

@@ -39,7 +39,7 @@ LIVE_READS = json.load(open(os.path.join(R, "rules", "live_map_reads.json")))["r
 def GATE_NA(b):
     keys = b["key"].split("+")
     if all(k in LIVE_READS for k in keys): return "READ (logged session; not decision-stage)"
-    return f"NOT REQUIRED YET: {b['recommendation']} is not a decision-stage verdict (the gate applies to PURSUE and HOLD); not read"
+    return f"NOT REQUIRED YET: {b['recommendation']} is not a decision-stage verdict (the gate applies to PURSUE, OVER-ASK, PASS and UNVERIFIABLE); not read"
 for b in idx.values():
     if not b.get("recommendation"): continue
     pl = [PL.get(x) for x in b["key"].split("+")]
@@ -48,7 +48,7 @@ for b in idx.values():
     cls = "; ".join(sorted({x.get("BldgClass") for x in pl if x and x.get("BldgClass")}))
     lots.append({"id": f"bronx:{b['key']}", "town": "Bronx", "tk": "bronx", "key": b["key"], "addr": (b.get("address") or "").strip(), "dist": dist, "basis": f"MapPLUTO ({b.get('snapshot', '')}); envelope tier {b.get('tier_basis', '')}",
                  "units": int(num(b.get("units_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
-                 "ceil": num(b.get("max_land_125")) or (num(b.get("ceiling_120")) or 0) * 125 / 120, "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": cls or "MISSING: no building class in MapPLUTO for this BBL (route: DOF property record)", "offer": b.get("offer_reference", ""),
+                 "ceil": num(b.get("max_land_125")) or num(b.get("ceiling_120")) or 0,   # Dec 17: $125 only with approvals in hand; otherwise the $120 works-at figure "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": cls or "MISSING: no building class in MapPLUTO for this BBL (route: DOF property record)", "offer": b.get("offer_reference", ""),
                  "rec": b["recommendation"], "gate": b.get("live_map_read") or GATE_NA(b), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
                  "brief": GH + f"data/briefs/{b['key'].replace('+', '_')}.md"})
 for l in lots:
@@ -68,7 +68,7 @@ for l in leads:
                                              "state": l["verification"], "link": l["link"]})
 rel = json.load(open(os.path.join(R, "rules/expansion/towns/town_release.json")))
 held = [x for x in lots if x["status"].startswith("HELD")]
-gate = [x for x in lots if x["tk"] == "bronx" and x.get("rec") in ("PURSUE", "HOLD") and x.get("gate") == "NOT READ"]
+gate = [x for x in lots if x["tk"] == "bronx" and x.get("rec") in ("PURSUE", "OVER-ASK", "PASS", "UNVERIFIABLE") and x.get("gate") == "NOT READ"]
 scope = json.load(open(os.path.join(R, "rules/expansion/town_scope_draft.json")))
 layerless = [t["town"] for g in scope["sequence"] for t in g["towns"] if "VERIFIED by Muse against own live code" in str(t.get("zoning")) and not t.get("pack")]
 # build stamp: the aggregate line of the last COMMITTED acceptance run (the working file may be mid-run)

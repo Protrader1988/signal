@@ -14,13 +14,13 @@ const check = (id, name, bad) => { if (bad.length) { fail++; console.log(`FAIL  
 const sec = (md, n) => { const m = md.split(/\n## /).find((s) => s.startsWith(`${n}.`)); return m || ""; };
 
 const B = files.map((f) => ({ f, key: f.replace(/\.md$/, ""), md: fs.readFileSync(new URL(f, dir), "utf8") })).map((b) => ({ ...b, row: rows[b.key] || {} }));
-const decided = B.filter((b) => /^- (PURSUE|HOLD|PASS):/m.test(sec(b.md, 10)) && !/KILLED \(status\.csv\)/.test(b.md));
+const decided = B.filter((b) => /^- (PURSUE|OVER-ASK|PASS|UNVERIFIABLE):/m.test(sec(b.md, 10)) && !/KILLED \(status\.csv\)/.test(b.md));
 
 // C1 verdict vs break-even vs the $200 floor
-check("C1", "verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and screen PASS; HOLD below floor: break-even < $200)", decided.flatMap((b) => {
-  const v = /^- (PURSUE|HOLD|PASS):([^\n]*)/m.exec(sec(b.md, 10)), rbe = b.row.recycle_breakeven_psf === "" ? null : num(b.row.recycle_breakeven_psf);
+check("C1", "verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and screen PASS; PASS below floor: break-even < $200; Dec 17 doctrine labels)", decided.flatMap((b) => {
+  const v = /^- (PURSUE|OVER-ASK|PASS|UNVERIFIABLE):([^\n]*)/m.exec(sec(b.md, 10)), rbe = b.row.recycle_breakeven_psf === "" ? null : num(b.row.recycle_breakeven_psf);
   if (v[1] === "PURSUE" && (rbe == null || rbe < 200 || !/Screens PASS/.test(v[2]))) return [`${b.key} PURSUE at ${rbe}`];
-  if (/below the \$200 floor/.test(v[2]) && (rbe == null ? false : rbe >= 200)) return [`${b.key} HOLD-below-floor at ${rbe}`];
+  if (/below the \$200 floor/.test(v[2]) && (rbe == null ? false : rbe >= 200)) return [`${b.key} PASS-below-floor at ${rbe}`];
   const said = /recycles up to \$([\d,.]+)\/SF/.exec(v[2]) || /break-even \$([\d,.]+)\/SF/.exec(v[2]);
   if (said && rbe != null && Math.abs(num(said[1]) - rbe) > 0.01) return [`${b.key} says ${said[1]} vs row ${rbe}`];
   return []; }));

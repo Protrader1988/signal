@@ -11,6 +11,13 @@ import { analyze } from "../../site/envelope/engine.js";
 import { loadSnapshotNode, parseCSV as parsePlain } from "../../site/envelope/snapshot_nyc.js";
 import { churchState } from "../../site/envelope/church.js";
 import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
+import { applyLotOverrides } from "./lot_overrides.mjs";
+// Dec 17 (Nikko A1): the $125 tier and "PASS WITH APPROVALS" exist only where approvals_in_hand.csv holds a sourced row for
+// every lot of the site (town Bronx, printkey = BBL); with none, a site over $120/BSF is OVER-ASK at its $120 works-at figure.
+const APPROVED = (() => { const f = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "inbox", "approvals_in_hand.csv");
+  try { return new Map(parsePlain(fs.readFileSync(f, "utf8")).filter((r) => /bronx/i.test(r.town || "") && (r.source || "").trim()).map((r) => [String(r.printkey).trim(), r])); } catch { return new Map(); } })();
+const approvedFor = (bbls) => bbls.length > 0 && bbls.every((b) => APPROVED.has(String(b)));
+
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
@@ -18,6 +25,7 @@ const FILE = process.env.LISTINGS_CSV || path.join(ROOT, "inbox", "listings.csv"
 const NEW = ["bbl_resolved", "fittable_sf", "bsf_governing", "price_per_bsf", "screen", "fit_verdict", "intake_note"];
 const LINE = 120, LINE_APPROVALS = 125;
 const S = await loadSnapshotNode(path.dirname(SNAP), path.basename(SNAP));
+applyLotOverrides(S);   // verified lot areas from standing_corrections.json (Dec 17)
 const ADDR = JSON.parse(fs.readFileSync(ADDR_INDEX, "utf8"));
 const CLEARED = new Map((() => { try { return parsePlain(fs.readFileSync(path.join(ROOT, "inbox", "church_cleared.csv"), "utf8")).map((r) => [r.bbl, r]); } catch { return []; } })());
 const CORR = JSON.parse(fs.readFileSync(path.join(ROOT, "rules", "standing_corrections.json"), "utf8")).corrections;
@@ -83,7 +91,7 @@ for (const r of rows.slice(1)) {
   const site = analyze(lots, { inMIH: lots.some((l) => l.mih.inMIH) });
   const t = site.result.tiers.std, price = +String(rec.price).replace(/[^\d.]/g, "") || 0;
   const psf = price && t.governing ? price / t.governing : 0;
-  const screen = !price ? "NO PRICE" : !t.governing ? "NO RESIDENTIAL" : psf <= LINE ? "PASS" : psf <= LINE_APPROVALS ? "PASS WITH APPROVALS" : "FAIL";
+  const screen = !price ? "NO PRICE" : !t.governing ? "NO RESIDENTIAL" : psf <= LINE ? "PASS" : approvedFor(res.bbls) && psf <= LINE_APPROVALS ? "PASS WITH APPROVALS" : "OVER-ASK";   // Dec 17: OVER-ASK is tracked with its works-at figure, never dropped
   const cs = lots.map((l) => churchState(l.bbl, l.church, CLEARED)).find((c) => c.state !== "none");
   set({ bbl_resolved: res.bbls.join("+"), fittable_sf: t.fittable ?? "", bsf_governing: t.governing, price_per_bsf: psf ? psf.toFixed(2) : "",
         screen: cs && !cs.target ? "CHURCH-HELD" : cs ? `${screen} (CHURCH-CLEARED)` : screen, fit_verdict: site.result.verdict,

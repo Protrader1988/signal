@@ -1,6 +1,6 @@
 // Off-market decision briefs at finder scale (Muse Job 13, item 7). Off-market is the core play: no seller price exists, so the
 // platform computes OUR offer. The $120/BSF ceiling and the open / settle / walk ladder come from the break-evens. The DOF
-// market-value proxy is the finder filter that selects these rows; it never prints as a price basis.
+// assessed value is not an input (Nikko, Dec 17): it neither selects, ranks nor prices these rows.
 //
 // Selection: finder candidates whose only price is the DOF proxy and that pass the $120/BSF screen on it, ranked by screen
 // margin (best first). Lots already carrying a live brief in bounty/data/briefs are skipped (that brief governs).
@@ -27,7 +27,7 @@ const live = new Set(fs.readdirSync(path.join(ROOT, "data", "briefs")).filter((f
 const seen = new Set();
 // E3: name the filter that keeps each finder candidate out of the off-market index (appended to the finder's universe_exceptions.csv).
 {
-  const why = (r) => r.price_basis !== "DOF market value (proxy)" ? `OM1 price basis is ${r.price_basis || "none"} (not the DOF proxy)` : r.price_per_bsf === "" ? "OM2 no price per BSF" : +r.price_per_bsf > 120 ? `OM3 price screen: DOF proxy $${(+r.price_per_bsf).toFixed(2)}/BSF > $120 at ${r.units_680} units (standard tier, single-lot or finder cluster as built)` : live.has(r.bbls) ? "OM4 live brief governs" : null;
+  const why = (r) => r.price_basis ? `OM1 price basis is ${r.price_basis} (a listed site: priced on its ask, not off-market)` : "";   // Dec 17 (Nikko A2): no DOF filter
   const ef = path.join(ROOT, "data", "universe_exceptions.csv");
   try {
     const keep = fs.readFileSync(ef, "utf8").split("\n").filter((l) => l && !/,OM\d /.test(l));
@@ -36,7 +36,7 @@ const seen = new Set();
     writeAtomic(ef, [...keep, ...add.map((x) => x.map(e).join(","))].join("\n") + "\n");
   } catch {}
 }
-const pick = cand.filter((r) => !seen.has(r.bbls) && seen.add(r.bbls)).filter((r) => r.price_basis === "DOF market value (proxy)" && r.price_per_bsf !== "" && +r.price_per_bsf <= 120 && !live.has(r.bbls))
+const pick = cand.filter((r) => !seen.has(r.bbls) && seen.add(r.bbls)).filter((r) => r.kind === "off-market" && !r.price_basis && !live.has(r.bbls))   // Dec 17 (Nikko A2): every off-market candidate, in finder rank order; DOF assessed value neither ranks nor filters
   .sort((a, b) => +a.rank - +b.rank)
   .slice(0, LIMIT);
 
@@ -55,7 +55,7 @@ for (const r of pick) {
   // brief set (full_run reads promote.txt), so it carries one brief, priced on the real figure
   if (!/Basis used for the economics: off-market ceiling/.test(b.md)) { promote.push(b.key); continue; }
   const fname = `${b.key.replace(/\+/g, "_")}.md`; writeAtomic(path.join(tmp, fname), b.md);
-  const v = /^- (PURSUE|HOLD|PASS|NO RECOMMENDATION):/m.exec(sec(b.md, 10))?.[1] || b.row.recommendation || b.row.state || "";
+  const v = /^- (PURSUE|OVER-ASK|PASS|UNVERIFIABLE|CLOSED-OR-STALE|NO RECOMMENDATION):/m.exec(sec(b.md, 10))?.[1] || b.row.recommendation || b.row.state || "";
   const best = Math.max(+(b.row.recycle_breakeven_psf || -1e9), +(b.row.subsidy_best_be || -1e9));
   done.push({ r, b: { key: b.key, row: b.row, md: null }, fname, v, best, ceil: /Off-market ceiling at \$120\/BSF: \$([\d,]+)/.exec(b.md)?.[1]?.replace(/,/g, "") || "",
     basis: /Basis used for the economics: ([^\n$]*?) \$/.exec(b.md)?.[1] || "", blk: sec(b.md, 9).split("\n").slice(1).filter((l) => /^- /.test(l)).map((l) => l.slice(2, 90)).slice(0, 3).join(" | ") });
@@ -81,8 +81,8 @@ writeAtomic(path.join(ROOT, "data", "offmarket", "promote.txt"), promote.join("\
 writeAtomic(path.join(ROOT, "data", "offmarket", "index.csv"), lines.join("\n") + "\n");
 writeAtomic(path.join(ROOT, "data", "offmarket", "README.md"), [
   "# Off-market decision briefs", "", DATA_AS_OF, "",
-  `Generated ${new Date().toISOString().slice(0, 10)}. ${n} briefs for finder candidates whose only price is the DOF market-value proxy and that pass the $120/BSF screen on it, ranked by the economics: PURSUE first, then by break-even room over the $200 floor (best of the bank-route recycle and the best market stack), then finder rank. The DOF proxy only selected the rows; it never prices or ranks. ${errs} errors. Lots already carrying a live brief are skipped; ${promote.length} lots whose brief found a real price (our letter, a listing ask, a broker figure) were promoted to the live brief set (promote.txt); duplicate finder rows were briefed once.`, "",
-  "Each brief computes our offer. The ceiling is $120/BSF of governing floor area, and the open / settle / walk ladder comes from the break-evens. The DOF proxy is the filter that selected the row, never a price basis.", "",
+  `Generated ${new Date().toISOString().slice(0, 10)}. ${n} briefs for off-market finder candidates (no ask on file), taken in finder rank order and ranked here by the economics: PURSUE first, then by break-even room over the $200 floor (best of the bank-route recycle and the best market stack), then finder rank. The DOF proxy only selected the rows; it never prices or ranks. ${errs} errors. Lots already carrying a live brief are skipped; ${promote.length} lots whose brief found a real price (our letter, a listing ask, a broker figure) were promoted to the live brief set (promote.txt); duplicate finder rows were briefed once.`, "",
+  "Each brief computes our offer. The ceiling is $120/BSF of governing floor area, and the open / settle / walk ladder comes from the break-evens. DOF assessed value does not select, rank or price any row.", "",
   `- index.csv: every row with verdict, ceiling, ladder, break-evens, route, lane and blockers`,
   `- top/: full briefs for ranks 1-${Math.min(TOP, n)}`,
   `- all ranks: GitHub release "offmarket-briefs" (asset offmarket-briefs.tar.gz, batches of ${BATCH})`, "",

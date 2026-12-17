@@ -62,6 +62,7 @@ REVIEWED = [
     ("bounty/snapshot/tiles.py", "shutil.rmtree(SITE, ignore_errors=True)", "drops a failed staging build (SITE is bx.staging there)"),
     ("bounty/engine/offmarket_batch.mjs", "fs.rmSync(tmp, { recursive: true, force: true })", "the run's own scratch folder"),
     ("bounty/engine/regen_briefs.sh", "rm -rf \"$STG\"", "the staging folder only"),
+    ("bounty/engine/inbox_append.py", "shutil.rmtree(d)", "a chunked-append batch folder, removed only after its rows are written (D-8)"),
 ]
 dels = []
 for p in PLAT + JS + glob.glob(os.path.join(R, "engine", "*.sh")):
@@ -77,7 +78,7 @@ ok("rm -f bounty/data/briefs" not in fr and "regen_briefs.sh bounty/data/briefs"
 # ---------------------------------------------------------------------------------------------------------------- G2
 J = G.jobs()
 WF = ["bounty.yml", "bounty-memos.yml", "envelope.yml", "integrity.yml", "letter-gate.yml", "listings.yml", "offmarket.yml", "snapshot.yml",
-      "town-parcels.yml", "yonkers-zoning.yml", "geo-probe.yml", "snapshot-probe.yml"]
+      "town-parcels.yml", "yonkers-zoning.yml", "geo-probe.yml", "snapshot-probe.yml", "inbox-append.yml"]
 bare, unknown, commits = [], [], []
 for w in WF:
     t = open(os.path.join(ROOT, ".github", "workflows", w)).read()

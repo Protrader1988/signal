@@ -27,7 +27,7 @@ const n = (v) => (v === "" || v == null || isNaN(+v) ? null : +v);
 const SPE = JSON.parse(fs.readFileSync(path.join(ROOT, "engine", "subsidy_params.json"), "utf8")).lihtc_equity;
 const $ = (v) => (n(v) == null ? "n/a" : (n(v) < 0 ? "-$" : "$") + Math.round(Math.abs(n(v))).toLocaleString());
 const psf = (v) => (n(v) == null ? "n/a" : "$" + n(v).toFixed(2));
-const order = { PURSUE: 0, HOLD: 1, PASS: 2 };
+const order = { PURSUE: 0, "OVER-ASK": 1, PASS: 2, UNVERIFIABLE: 3 };   // Dec 17: doctrine labels (HOLD retired)
 live.sort((a, b) => (order[a.recommendation] ?? 3) - (order[b.recommendation] ?? 3) || (n(b.subsidy_best_be) ?? n(b.recycle_breakeven_psf) ?? 0) - (n(a.subsidy_best_be) ?? n(a.recycle_breakeven_psf) ?? 0));
 
 // funding-calendar gates each deal depends on, from the params and the brief's own route fields
@@ -87,7 +87,7 @@ console.log(`portfolio: ${live.length} live briefs written to bounty/data/portfo
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOUNTY portfolio</title>
 <style>body{font:14px/1.4 system-ui,sans-serif;margin:16px;color:#1b1f24}h1{font-size:20px;margin:0 0 4px}p{margin:4px 0 10px;color:#555}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{position:sticky;top:0;background:#f4f5f7;cursor:pointer;white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.PURSUE{color:#0a6b2e;font-weight:600}.HOLD{color:#8a5a00;font-weight:600}.PASS{color:#8a1c1c;font-weight:600}select{margin-right:8px}.wrap{overflow-x:auto}</style></head><body>
 <h1>BOUNTY portfolio</h1><p><b>Data as of:</b> briefs regenerated ${asOf}; ACRIS recordings through ${ACRIS_THRU}. Generated ${new Date().toISOString().slice(0, 10)} from the same regeneration as the briefs. ${live.length} live briefs (KILLED excluded). Cash figures: base case at the $200/SF build floor, bank rule. Affordable routes are scenarios outside the verdict. Nothing here feeds a letter.</p>
-<p>Verdict <select id="fv"><option value="">all</option><option>PURSUE</option><option>HOLD</option><option>PASS</option></select> Lane <select id="fl"><option value="">all</option><option>SOLO</option><option>MICHAEL</option><option>JOHN</option></select></p>
+<p>Verdict <select id="fv"><option value="">all</option><option>PURSUE</option><option>OVER-ASK</option><option>PASS</option><option>UNVERIFIABLE</option></select> Lane <select id="fl"><option value="">all</option><option>SOLO</option><option>MICHAEL</option><option>JOHN</option></select></p>
 <div class="wrap"><table id="t"><thead><tr>${cols.map((c, i) => `<th data-i="${i}">${esc(c)}</th>`).join("")}</tr></thead><tbody>
 ${rowsH.map((r) => `<tr data-v="${esc(r[2])}" data-l="${esc(r[3])}">${r.map((c, i) => `<td class="${i === 2 ? esc(c) : /^[-$\d]/.test(String(c)) ? "n" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("\n")}
 </tbody></table></div>

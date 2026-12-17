@@ -18,7 +18,12 @@ for r in csv.DictReader(open('bounty/data/finder_candidates.csv')):
     if r['price_basis'] not in ('', 'DOF market value (proxy)') and p <= 120: print(r['bbls'])
 " 2>/dev/null | tr '\n' ' ')
 # brief keys on record = files on disk + files in the last commit (a crashed run that deleted the folder cannot shrink the set)
-keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD bounty/data/briefs/ 2>/dev/null | grep '\.md$') | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC $FINDER $(cat bounty/data/offmarket/promote.txt 2>/dev/null); do echo $k; done) | sort -u | tr '\n' ' ')
+# Dec 17 (Part B4): every resolved, priceable Bronx listing carries a brief (365 E 197th St had none: listings were not a key source)
+LISTED=$(python3 -c "
+import csv
+for r in csv.DictReader(open('bounty/inbox/listings.csv')):
+    if (r.get('town') or '').strip().lower() in ('bronx', 'the bronx') and r.get('bbl_resolved') and not (r.get('screen') or '').startswith(('NO RESIDENTIAL', 'UNRESOLVED')): print(r['bbl_resolved'])")
+keys=$( ( (ls bounty/data/briefs/*.md 2>/dev/null; git ls-tree --name-only HEAD bounty/data/briefs/ 2>/dev/null | grep '\.md$') | xargs -n1 basename | sed 's/\.md$//; s/_/+/g'; for k in $ACC $FINDER $LISTED $(cat bounty/data/offmarket/promote.txt 2>/dev/null); do echo $k; done) | sort -u | tr '\n' ' ')
 started=$(date -u +%FT%TZ)
 CODE=$(git rev-parse --short HEAD); TREE=$(git diff --quiet HEAD -- bounty/engine bounty/envelope bounty/rules bounty/guard site/envelope && echo "clean committed tree for engine, envelope and rules" || echo "UNCOMMITTED engine/rules changes present")
 node bounty/envelope/brief_test.mjs > bounty/data/briefs_test.log 2>&1   # the Job 8 gate first: it writes acceptance.json, which sets the banner
@@ -70,7 +75,7 @@ print(f'Brief count reconciliation: {len(have)} brief files = {len(B)} briefs.cs
   for t in brief_test.mjs job9_test.mjs job10_test.mjs job11_test.mjs job13_test.mjs job14_test.mjs acceptance.test.mjs snapshot.test.mjs zola_test.mjs livemap_test.mjs; do echo "== $t"; out=$(node bounty/envelope/$t 2>&1); rc=$?; echo "$out" | grep -E "^(PASS|FAIL|NOT YET)|ACCEPTANCE|PASS$|FAILED"; [ $rc -ne 0 ] && echo "FAIL  $t exited $rc: $(echo "$out" | grep -m1 -E "Error|error" | cut -c1-160) (no silent failures)"; done
   echo "== expansion zoning rule"; node bounty/engine/expansion_coverage.mjs 2>&1 | grep -E "^(PASS|FAIL)"
   echo "== input_register.mjs (Job 16)"; node bounty/engine/input_register.mjs 2>&1 | grep -E "^(PASS|FAIL)|^REGISTER"
-  for t in letter_gate_test ledger_test finder_test watcher_test corrections_test lowdensity_test town_price_test town_build_test yimby_test expansion_town_test ui_test finder_helper_test schema_test guard_test scope_test doctrine_test legit_audit; do echo "== $t.py"; out=$(python3 bounty/envelope/$t.py 2>&1); rc=$?; echo "$out" | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED"; [ $rc -ne 0 ] && echo "FAIL  $t.py exited $rc: $(echo "$out" | grep -m1 -E "Error|error" | cut -c1-160) (no silent failures)"; done
+  for t in letter_gate_test ledger_test finder_test watcher_test corrections_test lowdensity_test town_price_test town_build_test yimby_test expansion_town_test ui_test finder_helper_test schema_test guard_test scope_test doctrine_test append_test legit_audit; do echo "== $t.py"; out=$(python3 bounty/envelope/$t.py 2>&1); rc=$?; echo "$out" | grep -E "^(PASS|FAIL|NOT YET)|PASS|FAILED"; [ $rc -ne 0 ] && echo "FAIL  $t.py exited $rc: $(echo "$out" | grep -m1 -E "Error|error" | cut -c1-160) (no silent failures)"; done
   echo '```'
 } > $OUT
 np=$(grep -c "^PASS" $OUT); nf=$(grep -c "^FAIL" $OUT)

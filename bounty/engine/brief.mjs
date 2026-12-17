@@ -23,16 +23,24 @@ const OUT = process.env.BRIEFS_OUT || path.join(ROOT, "data", "briefs");   // fu
 import { CFG, proforma, recycleBreakeven, valueBreakeven, priceAtRecycle, route2Max } from "./proforma.mjs";
 import { voucher, amiRent, parseMix, ADMINS } from "./rents.mjs";
 import { subsidyRoute, subsidyLines, inventoryLines, updateLines, scaleMix, datedSheetLines } from "./subsidy.mjs";
+// Dec 17 (Nikko A1): the $125 tier and "PASS WITH APPROVALS" exist only where approvals_in_hand.csv holds a sourced row for
+// every lot of the site (town Bronx, printkey = BBL); with none, a site over $120/BSF is OVER-ASK at its $120 works-at figure.
+const APPROVED = (() => { const f = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "inbox", "approvals_in_hand.csv");
+  try { return new Map(parseCSV(fs.readFileSync(f, "utf8")).filter((r) => /bronx/i.test(r.town || "") && (r.source || "").trim()).map((r) => [String(r.printkey).trim(), r])); } catch { return new Map(); } })();
+const approvedFor = (bbls) => bbls.length > 0 && bbls.every((b) => APPROVED.has(String(b)));
+
 const COST = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "cost_params.json"), "utf8"));
 export { CFG, proforma, recycleBreakeven, route2Max };
 export const _data = () => ({ S, M, parties, docsByBBL, status, EDES, inbox });
 const S = await loadSnapshotNode(path.dirname(SNAP), path.basename(SNAP));
+applyLotOverrides(S);   // verified lot areas from standing_corrections.json (Dec 17)
 const QD = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "hud_qct_dda.csv.gz"))).toString("utf8"))) m.set(r.bbl, r); return m; } catch { return null; } })();
 const DECS = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "dec_spills.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const DECR = (() => { try { const m = new Map(); for (const r of parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "dec_remediation.csv.gz"))).toString("utf8"))) if (r.bbl) { if (!m.has(r.bbl)) m.set(r.bbl, []); m.get(r.bbl).push(r); } return m; } catch { return null; } })();
 const EDES = (() => { try { return new Map(parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, "e_designations.csv.gz"))).toString("utf8")).map((r) => [String(r.BBL), r.DESCRIPTION])); } catch { return new Map(); } })();
 import { makeZola } from "./zola.mjs";
 import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
+import { applyLotOverrides } from "./lot_overrides.mjs";
 const gz = (f) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(SNAP, f))).toString("utf8"));
 const inbox = (f) => { try { return parseCSV(fs.readFileSync(path.join(ROOT, "inbox", f), "utf8")); } catch { return []; } };
 const num = (x) => { const v = +String(x ?? "").replace(/[^\d.-]/g, ""); return isFinite(v) ? v : 0; };
@@ -252,19 +260,22 @@ export function brief(bbls) {
   const live = prices.filter((p) => !superseded.includes(p));
   const distinct = [...new Set(live.map((p) => p.v))];
   const psf = (v) => std.governing ? v / std.governing : null;
-  const screen = (v) => { const x = psf(v); return x == null ? "n/a" : x <= CFG.screen_line_psf ? "PASS" : x <= CFG.screen_line_with_approvals_psf ? "PASS WITH APPROVALS IN HAND" : "FAIL"; };
+  const appr = approvedFor(bbls);
+  const screen = (v) => { const x = psf(v); return x == null ? "n/a" : x <= CFG.screen_line_psf ? "PASS" : appr && x <= CFG.screen_line_with_approvals_psf ? "PASS WITH APPROVALS IN HAND" : "OVER-ASK"; };
+  const tierLine = appr ? `Ceiling the site can pay: ${Math.round(std.governing).toLocaleString()} lawful BSF x $125 = ${$(std.governing * 125)} maximum land, approvals in hand (${bbls.map((b) => APPROVED.get(String(b)).source).join("; ")}); ${$(ceiling)} at the $${CFG.screen_line_psf} screen`
+    : `Works at $${CFG.screen_line_psf}: ${Math.round(std.governing).toLocaleString()} lawful BSF x $${CFG.screen_line_psf} = ${$(ceiling)}. The $125 tier applies only with documented approvals (approvals_in_hand.csv); none on file for this site`;
   blocks.push(["4. Price basis", [
     ...live.map((p) => `${p.kind}: ${$(p.v)} = ${$(psf(p.v), 2)}/BSF → ${screen(p.v)} (${p.src})`),
     ...superseded.map((p) => `Superseded: ${p.kind} ${$(p.v)} (${p.src}), retired by the broker-confirmed figure; not a live price and not in the economics`),
     ...(market ? [] : [`NO ACTUAL PRICE: no ask, broker-confirmed figure or recorded sale in hand; no screen and no verdict until one exists`]),
-    `Ceiling the site can pay: ${Math.round(std.governing).toLocaleString()} lawful BSF x $125 = ${$(std.governing * 125)} maximum land (${$(ceiling)} at the $${CFG.screen_line_psf} screen)`,
+    tierLine,
     ...offers,
     ...(distinct.length > 1 ? [`CONFLICT: the record carries ${distinct.length} prices (${distinct.map((v) => $(v)).join(" vs ")}); no pick made`] : []),
     ...(claims.length ? claims.map((c) => `Broker claim (not an input): ${c}`) : []),
     market ? `Basis used for the economics: ${basis.kind} ${$(basis.v)}` : `Economics below are run at the $${CFG.screen_line_psf} ceiling (${$(ceiling)}) to show what the site can carry; the ceiling is a cap, not a price`,
   ]]);
   Object.assign(row, market ? { price_basis: basis.kind, price: basis.v, price_per_bsf: psf(basis.v) == null ? "" : +psf(basis.v).toFixed(2), screen: screen(basis.v), ceiling_120: Math.round(ceiling), price_conflict: distinct.length > 1 ? "Y" : "" }
-    : { price_basis: "NO ACTUAL PRICE", price: "", price_per_bsf: "", screen: "NO ACTUAL PRICE (ceiling math)", ceiling_120: Math.round(ceiling), max_land_125: Math.round(std.governing * 125), offer_reference: offers.join("; "), price_conflict: distinct.length > 1 ? "Y" : "" });
+    : { price_basis: "NO ACTUAL PRICE", price: "", price_per_bsf: "", screen: "NO ACTUAL PRICE (ceiling math)", ceiling_120: Math.round(ceiling), max_land_125: appr ? Math.round(std.governing * 125) : "", offer_reference: offers.join("; "), price_conflict: distinct.length > 1 ? "Y" : "" });
 
   // 5-6. Economics + ladder (Dec 4 planning-band conventions, per unit, deal-specific) ------------------
   const bsf = std.governing, land = basis.v;
@@ -443,12 +454,12 @@ export function brief(bbls) {
   const open = settle == null ? null : 0.85 * settle;
   const terms = (v) => v <= CFG.cash_terms_max_price ? "cash" : "financed";
   let rec, recWord;
-  if (sold) { recWord = "PASS"; rec = `Under contract per the ledger: not available.`; }
-  else if (!market) { recWord = "NO ACTUAL PRICE"; rec = `No ask, broker-confirmed figure or recorded sale is in hand, so there is no verdict (Nikko, Dec 13). The site can pay up to ${$(std.governing * 125)} for land at $125/BSF (${$(ceiling)} at the $${CFG.screen_line_psf} screen).${offers.length ? ` Reference only: ${offers.join("; ")}.` : ""}`; }
-  else if (conflicted) { recWord = "HOLD"; rec = `The record conflicts (${st.some((s) => s.status === "CONFLICTED") ? "status" : "price"}); settle it at deed / broker level before deciding.${qual && rent != null && qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
+  if (sold) { recWord = "CLOSED-OR-STALE"; rec = `Under contract per the ledger: not available.`; }
+  else if (!market) { recWord = "NO ACTUAL PRICE"; rec = `No ask, broker-confirmed figure or recorded sale is in hand, so there is no verdict (Nikko, Dec 13). The site works at ${$(ceiling)} at $${CFG.screen_line_psf}/BSF${appr ? ` and up to ${$(std.governing * 125)} at $125/BSF with the approvals in hand` : ""}.${offers.length ? ` Reference only: ${offers.join("; ")}.` : ""}`; }
+  else if (conflicted) { recWord = "UNVERIFIABLE"; rec = `The record conflicts (${st.some((s) => s.status === "CONFLICTED") ? "status" : "price"}); settle it at deed / broker level before deciding.${qual && rent != null && qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
   else if (rent == null) { recWord = "NO RECOMMENDATION"; rec = `The economics need this site's sourced rent inputs (block 5). Screen alone: ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF.`; }
-  else if (screen(basis.v) === "FAIL") { recWord = headline === "BELOW BUILD FLOOR" ? "PASS" : "HOLD"; rec = `${basis.kind} ${$(basis.v)} is ${$(psf(basis.v), 2)}/BSF, over the $${CFG.screen_line_psf} line; it recycles up to ${rbe == null ? "no" : $(rbe, 2) + "/SF"} hard cost.${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
-  else if (headline === "BELOW BUILD FLOOR") { recWord = "HOLD"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF but recycle does not clear at any buildable cost (break-even ${rbe == null ? "none" : $(rbe, 2) + "/SF"}, below the $${CFG.build_floor_psf} floor). Pursue only at or under the walk price.${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
+  else if (screen(basis.v) === "OVER-ASK") { recWord = "OVER-ASK"; rec = `${basis.kind} ${$(basis.v)} is ${$(psf(basis.v), 2)}/BSF, over the $${CFG.screen_line_psf} line: tracked, not dropped. Works at ${$(ceiling)} at $${CFG.screen_line_psf}/BSF${appr ? `, ${$(std.governing * 125)} at $125 with approvals in hand` : ""}; an ask is a starting point, not a sale price.${headline === "BELOW BUILD FLOOR" ? " Below the build floor at any price." : ""} It recycles up to ${rbe == null ? "no" : $(rbe, 2) + "/SF"} hard cost.${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
+  else if (headline === "BELOW BUILD FLOOR") { recWord = "PASS"; rec = `Passes the screen but is below the build floor. Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF but recycle does not clear at any buildable cost (break-even ${rbe == null ? "none" : $(rbe, 2) + "/SF"}, below the $${CFG.build_floor_psf} floor). Pursue only at or under the walk price.${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
   else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.${row.units_econ >= 100 ? ` 100+ units: the 485-x wage requirement is unpriced.` : ""}${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}${stressFragile ? " STRESS-FRAGILE." : ""}`; }
   const ladderLine = walk == null ? `Offer ladder: ${MISSING("open / settle / walk", "rent inputs missing")}` : walk > 0
     ? `Offer ladder (capped at the $${CFG.screen_line_psf}/BSF ceiling ${$(ceiling)}; cash terms at or under ${$(CFG.cash_terms_max_price)}, financed above): open ${$(open)} · settle ${$(settle)} (break-even $${CFG.strong_recycle_breakeven_psf}) · walk ${$(walk)} (break-even $${CFG.working_recycle_breakeven_psf})`
@@ -466,8 +477,9 @@ function acceptanceBanner() {
 }
 
 let LIVE = null;
+export const DECISION = ["PURSUE", "OVER-ASK", "PASS", "UNVERIFIABLE"];   // decision-stage verdicts (Dec 17: HOLD retired for the doctrine labels)
 function liveGate(b) {
-  if (!["PURSUE", "HOLD"].includes(b.row.recommendation)) return null;
+  if (!DECISION.includes(b.row.recommendation)) return null;
   if (!LIVE) LIVE = makeLiveMap((x) => { try { const l = ZOLA.layers([x])[0] || ""; return l.split(": ").slice(1).join(": ").split("; ").filter((y) => y && y !== "none"); } catch { return null; } });
   const zd = {}, ow = {};
   const owners = String(b.row.deed_owner || "").split(/;\s*/);

@@ -1,11 +1,35 @@
 {
  "_rule": "User-confirmed price bases and verdicts. Every writer of listing data applies these after it regenerates (listing_intake.mjs before evaluation, listing_hunter.py on every run), and acceptance test SC1 fails if any copy disagrees. Add a row for every correction Nikko confirms; never delete one without his say.",
  "corrections": [
-  {"id": "SC-2026-11-23-intervale-1331",
-   "match": {"address": "1331-1343 Intervale Ave", "town": "Bronx"},
-   "set": {"price": "7945000"},
-   "verdict": "FAIL",
+  {
+   "id": "SC-2026-11-23-intervale-1331",
+   "match": {
+    "address": "1331-1343 Intervale Ave",
+    "town": "Bronx"
+   },
+   "set": {
+    "price": "7945000"
+   },
+   "verdict": "OVER-ASK",
    "basis": "Seller prices per house; package total about $7,945,000 (seven houses), about $151 per BSF: FAIL at the $120 screen. The $1,135,000 figure is one house, not the package.",
-   "confirmed_by": "Nikko, 2026-11-23 (re-stated Nov 27; re-corrected in 790023d on 2026-12-10)"}
+   "confirmed_by": "Nikko, 2026-11-23 (re-stated Nov 27; re-corrected in 790023d on 2026-12-10)",
+   "relabel": "Verdict label FAIL -> OVER-ASK per Nikko's Dec 17 ruling A1 (doctrine labels); price basis and figures unchanged"
+  },
+  {
+   "id": "SC-2026-12-16-1074-university-lot",
+   "match": {
+    "address": "1074 University Ave",
+    "town": "Bronx"
+   },
+   "lot": {
+    "bbl": "2025260048",
+    "lot_sf": 2361,
+    "basis": "Muse's verification (supervisor defect D-2, Dec 16, 2026; listings.csv commit c7dfdf5): lot 2,361 SF, not MapPLUTO's 5,000 SF for BBL 2025260048 (the listing describes the house lot as 25 x 100)"
+   },
+   "set": {},
+   "verdict": "OVER-ASK",
+   "basis": "Verified lot 2,361 SF x R7-1 standard FAR 3.44 = 8,122 BSF; $999,000 ask = about $123/BSF: over the $120 screen (OVER-ASK, tracked with its works-at figure).",
+   "confirmed_by": "Nikko via Muse, 2026-12-17 (Part B5)"
+  }
  ]
 }
