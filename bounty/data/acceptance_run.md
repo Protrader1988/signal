@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 178 inputs within the rule
 
-Started 2026-12-17T02:00:01Z · finished 2026-12-17T02:00:50Z · code c7dfdf52d
+Started 2026-12-17T02:03:55Z · finished 2026-12-17T02:05:34Z · code d39b2f316
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -28,10 +28,10 @@ Inputs (sha256, first 12):
 - bounty/engine/subsidy_params.json 7aacd4fde004
 - bounty/snapshot/manifest.json 6111f36aa21d
 
-Briefs coverage (finder, 12,666 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 9,146 lot sets pass on the DOF proxy: 84 carry a live brief + 8,504 an off-market brief = 8,588 (558 without). The off-market index holds 8,507 rows (3 not in the current finder).
+Briefs coverage (finder, 12,674 candidate lot sets): 18 of 18 screen-passing lot sets with a real price carry a live brief. 9,151 lot sets pass on the DOF proxy: 84 carry a live brief + 8,504 an off-market brief = 8,588 (563 without). The off-market index holds 8,507 rows (3 not in the current finder).
 Brief count reconciliation: 109 brief files = 109 briefs.csv rows = 104 with a verdict (14 PURSUE, 12 HOLD, 8 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 108 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 02:00 UTC
+Briefs generated in this run: 109 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 02:05 UTC
 
 ```
 == brief_test.mjs
@@ -190,7 +190,7 @@ PASS  K5. NCF paid fee schedule tiered ($50K to 100 units, $20K to 250, $10K bey
 PASS  K6. BCP treatment note carried (capitalized remediation; credits syndicated or bought at conversion; excess 50/50); flag only, no cost
 PASS  K7. SHLP $100K / $210K and SARA $75K / $235K confirmed at July 2025 vintage
 PASS  K8. every subsidy brief prints its IH studio-rent basis (2025 AMI at 0.7 HHF election, or 2026 at 0.6) — 104 briefs
-PASS  K9. finder emits one row per lot set (no duplicate assemblage rows) — 12666 rows, 0 duplicates
+PASS  K9. finder emits one row per lot set (no duplicate assemblage rows) — 12674 rows, 0 duplicates
 PASS  K10. acceptance run prints the brief-count and off-market reconciliations
 PASS  K11. every 4% route under 120 units names NCF subsidy as an unpriced case-by-case option (standing rule, Muse 2026-12-08); no brief says the NCF columns are unverified or the subsidy is excluded — 61 sub-120 4% lines
 == acceptance.test.mjs
@@ -293,12 +293,14 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-FAIL  re-finds >= 90% of open offmarket.csv Bronx targets  — 159/177 = 89.8%; not re-found: 233 East 204 Street 2033110152 R8 K1; 5235 Broadway None None None; 26 Bruckner Boulevard 2023080015 M1-5/R8A O5; 3914 Laconia Avenue 2049000024 R5D B1; 4231 Byron Avenue 2049980089 R5 A1; 845 East 219 Street 2046780016 R5 B3; 4315 Martha Avenue 2033860037 R4A A1; 4306 Vireo Avenue 2033980011 R4A B1; 1454 Needham Avenue 2047250055 R5 B3; 2262 Sedgwick Avenue 2032250062 R5 B2; 3860 Cannon Place 2032630247 R4A A1; 2929 Colden Avenue 2045530039 R5 B1; 2542 Radcliff Avenue 2044460024 R5 B2; 2064 Hering Avenue 2043120029 R4A A1; 250 Willis Avenue 2022830001 R6 K4; 868 East 219 Street 2046770081 R5D A1; 3232 Bruner Avenue 2047560057 R5 A2; 1123 East 211 Street 2047060019 R5 B2; excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 174/177 = 98.3% (14 in the finder's R4A/R5 screen file); not re-found: 5235 Broadway 1022150593 (borough 1: outside the Bronx snapshot); 26 Bruckner Boulevard 2023080015 M1-5/R8A O5 (F3 not underbuilt: built FAR 3.02 > half of standard 6.02); 250 Willis Avenue 2022830001 R6 K4 (F3 not underbuilt: built FAR 1.58 > half of standard 2.2); excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  the R4A/R5 screen file holds only R4A-R5D lots (so a re-find there is a low-density re-find, not a stray)
+PASS  no private lot is excluded as public: MapPLUTO OwnerType P is private (DCP data dictionary); F2 excludes C, M, O only (D-6)  — 0 type-P lots excluded as public
 PASS  every Bronx listing carries an envelope at intake  — 34 of 34 listings evaluated (19 in qualifying districts); unresolvable rows are named in finder.md
 PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
 PASS  top-20: no pure-manufacturing parcel
 PASS  top-20: no already-sold parcel (ledger + ACRIS deeds since 2025-12)
-FAIL  finder_test.py exited 1:  (no silent failures)
+JOB 6 PASS
 == watcher_test.py
 PASS  2301 Grand Concourse June 2026 deed flagged  — 2026-06-10 DEED GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC (doc 2026060800646001)
 PASS  288 Walton deed to WALTON STREET GC DEVELOPMENTS LLC flagged  — 2025-01-06 $1,030,250 → WALTON STREET GC DEVELOPMENTS LLC
@@ -314,7 +316,7 @@ PASS  LD4 X01497503 (R4A): filed FAR 1.48 vs cap 1.5: within cap; printed as cla
 PASS  LD4 X01446133 (R5): filed FAR 1.92 vs cap 2: within cap; printed as claimed, not verified
 PASS  LD4 X01493821 (R5): filed FAR 1.86 vs cap 2: within cap; printed as claimed, not verified
 PASS  LD5 no R5D row carries a QRS uplift (0 found)
-PASS  LD6 no assembly-flagged row is letter-ready; 13726 rows print 'assembly-flagged — zoning lot not assembled'
+PASS  LD6 no assembly-flagged row is letter-ready; 13730 rows print 'assembly-flagged — zoning lot not assembled'
 == town_price_test.py
 PASS  TP1 Mount Vernon: 121 briefs, all in the firm set, each printing its district basis
 PASS  TP2 basis labels as delivered (COUNTY DEPICTION flagged on base districts; ADOPTED LAW on TOD-1/DTOAD/MX-1), none upgraded
@@ -781,7 +783,7 @@ SCOPE TESTS: PASS
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = ask or DOF proxy, no deed amount; town price_fields(bsf, ask, basis, approved) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
-PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (37 resolved, 15 screening over $125) is in the finder with its $120 works-at figure; all 1 town rows with an ask carry ceiling and offer (gaps: none)
+PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (37 resolved, 16 screening over $125) is in the finder with its $120 works-at figure; all 1 town rows with an ask carry ceiling and offer (gaps: none)
 PASS  DR2 negative: a seeded finder that drops one over-screen listing (2049020075) is caught
 DOCTRINE TESTS: PASS
 == legit_audit.py
@@ -804,4 +806,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 723 PASS / 2 FAIL (counted from the lines above; code c7dfdf52d, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 726 PASS / 0 FAIL (counted from the lines above; code d39b2f316, clean committed tree for engine, envelope and rules at run start)
