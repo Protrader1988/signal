@@ -72,7 +72,7 @@ def uv4(R, notecol, fname):
     bad, n = [], 0
     for r in R:
         if (r.get("town") or "").strip().lower() not in NYC: continue
-        b, u, note = num(r.get("computed_bsf")), (r.get("computed_units") or "").strip(), r.get(notecol, "")
+        b, u, note = num(r.get("computed_bsf") or ""), (r.get("computed_units") or "").strip(), r.get(notecol) or ""
         if not b or not u.isdigit() or int(u) == 0: continue
         n += 1
         if "no §23-52 cap" in note: continue   # §12-10 special density area: no divisor count applies
@@ -90,7 +90,7 @@ RX5 = re.compile(r"standard tier (\d+) u lawful max \(ZR §23-52\) / (\d+) desig
 def uv5(R):
     bad, n = [], 0
     for r in R:
-        m = RX5.search(r.get("intake_note", "")); b = num(r.get("bsf_governing"))
+        m = RX5.search(r.get("intake_note") or ""); b = num(r.get("bsf_governing"))
         if not b: continue
         n += 1
         if not m: bad.append(f"{r['address']}: no labeled lawful max in intake_note"); continue
@@ -104,7 +104,7 @@ RX6 = re.compile(r"governing (\d+) SF std \((\d+) u lawful max, ZR §23-52 / (\d
 def uv6(R):
     bad, n = [], 0
     for r in R:
-        note = r.get("envelope_note", "")
+        note = r.get("envelope_note") or ""   # a newly supplied row may stop short of the envelope columns
         for m in RX6.finditer(note):
             n += 1; b = float(m.group(1))
             if int(m.group(2)) != U.lawful_units(b) or int(m.group(3)) != U.design_units(b): bad.append(f"{r['id']}: {m.group(0)}")
