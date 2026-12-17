@@ -1,9 +1,9 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2026-12-17T16:39:12Z at code d1415a442. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2026-12-17T17:00:57Z at code 4ae7c7319. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/listings.csv: 46,434 bytes, 82 rows -> 47,670 bytes, 82 rows
 
 ## Input-size guard (listing_intake)
 
@@ -47,5 +47,5 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 365 E 197th Street 2032830097 OVER-ASK $130.04
 ✓ 1328 University Ave 2025320011 PASS $104.65
 ✓ 215 E 179th St 2028120006 PASS $78.09
-✓ 690 & 698 E 166th St 2026400024+2026400027 PASS $82.53
+✓ 690 & 698 E 166th St 2026400024+2026400027 PASS $76.45
 intake: 34 Bronx listings evaluated, 0 unresolved (named above)
