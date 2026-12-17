@@ -1,8 +1,8 @@
-# Guarded run: region_scan (2026-12-17T15:39:46Z)
+# Guarded run: region_scan (2026-12-17T16:48:25Z)
 
 ## Input changes since last run (region_scan)
 
-Last run: 2026-12-17T14:36:17Z at code dd30e3f3. Inputs watched: 108 files under bounty/rules/expansion.
+Last run: 2026-12-17T15:39:46Z at code 4fbe8032. Inputs watched: 108 files under bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
