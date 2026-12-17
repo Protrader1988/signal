@@ -5,7 +5,7 @@
 Last run: 2026-12-17T15:05:58Z at code 158ee9209. Inputs watched: 661 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/standing_corrections.json: 1,635 bytes, 2 keys -> 6,210 bytes, 2 keys
+- RESIZED bounty/inbox/zoning.csv: 525,869 bytes, 104 rows -> 540,113 bytes, 107 rows
 
 ## Input-size guard (full_run)
 
@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 178 inputs within the rule
 
-Started 2026-12-17T15:31:32Z · finished 2026-12-17T15:32:43Z · code 8a7452c86 + uncommitted engine changes
+Started 2026-12-17T15:32:43Z · finished 2026-12-17T15:33:51Z · code 65c64202d
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,011 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 145 brief files = 145 briefs.csv rows = 140 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 144 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 145 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 15:32 UTC
+Briefs generated in this run: 145 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-17 15:33 UTC
 
 ```
 == brief_test.mjs
@@ -97,9 +97,9 @@ PASS  3. 1074 University (B1 485-x case): 485-x Option B prices at 20% / avg 80%
 PASS  3. 1074 University: the verdict names the best priced stack (verified lot: UAP + 485-x on the affordable tier; none clears the $200 floor at 17 units)
 JOB 9 PART B ACCEPTANCE PASS
 == job10_test.mjs
-PASS  1. 771 E 182: offer-letter basis retired (Nikko LA4, Dec 13); economics run at the $120 ceiling as a cap test: recycle break-even 186.16/SF (was $255.69 on the letter price); no verdict  — $186.16
-FAIL  1. 771 E 182 requirement block: 44 required, fit at grade and shortfall stated  — BINDS: 46 spaces required on the standard tier (+0 on affordable-tier units at 0%) · 20 fit at grade (open lot 6,232 SF 
-FAIL  1. 771 E 182 verdict line carries the parking qualifier in-line
+PASS  1. 771 E 182: offer-letter basis retired (Nikko LA4, Dec 13); economics run at the $120 ceiling as a cap test: recycle break-even 185.86/SF (was $255.69 on the letter price); no verdict  — $185.86
+PASS  1. 771 E 182 requirement block: 44 required, fit at grade and shortfall stated  — BINDS: 44 spaces required on the standard tier (+0 on affordable-tier units at 0%) · 20 fit at grade (open lot 6,000 SF 
+PASS  1. 771 E 182 verdict line carries the parking qualifier in-line
 PASS  1. 771 E 182 no parking cost in uses (no Nikko figure)
 PASS  2. 1337 Inwood: offer-letter basis retired (Nikko LA4, Dec 13); economics at the $120 ceiling: recycle break-even 153.39/SF (was $216.04 on the letter price); no verdict  — $153.39
 PASS  2. 1337 Inwood E-442 flagged with its requirements and OER fees
@@ -111,8 +111,7 @@ PASS  4. terms template reads 'cash terms at or under $2,000,000, financed above
 PASS  6. 10460 1BR cell flagged MISSING: 771 E 182 1BR rests on the payment standard
 PASS  6. 10460 studio market-capped at $2,525
 PASS  6. 10457 corrected medians used (studio $2,497 INVERTED-FLAGGED, 1BR $2,175, 2BR $2,808)
-JOB 10: 2 FAILED
-FAIL  job10_test.mjs exited 1:  (no silent failures)
+JOB 10 ACCEPTANCE PASS (parts 1-3 and the template fix; part 4 pack template, part 6 market check live on market_rents.csv)
 == job11_test.mjs
 PASS  0. family A: every program on Muse's list is on the coverage table
 PASS  0. family B: every program on Muse's list is on the coverage table
@@ -167,8 +166,8 @@ PASS  6. 1074 UNIVERSITY AVENUE: HAF does not reach 50 units
 PASS  6. 1074 UNIVERSITY AVENUE: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $949951 vs capacity $6237677
 PASS  6. 2411 POPLAR STREET: HAF does not reach 50 units
 PASS  6. 2411 POPLAR STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $905772 vs capacity $5137394
-PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 120.61 vs bank 112.68
-PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $14039069 vs capacity $38497200
+PASS  6. 771 EAST 182 STREET: HAF prices on 50+ unit stacks  — HAF best 127.23 vs bank 119.3
+PASS  6. 771 EAST 182 STREET: 9% scenario prints IF AWARDED with the NYC OBSERVED equity label (Job 16) and need vs capacity  — need $13511261 vs capacity $38497200
 PASS  HDC1 Series K/L/M swap (Dec 13) moved to the final OS (Dec 9, 2026) on Dec 16: 140 of 140 briefs pricing the HDC route print the vintage change
 JOB 11 ACCEPTANCE PASS
 == job13_test.mjs
@@ -273,9 +272,9 @@ PASS  LM5 assembly 2030150017+18+19: gate NOT PASSED until every lot in it is re
 PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites its own code's district, section and official source — 5 towns counted
 == input_register.mjs (Job 16)
 big sites: 62 at >=150 lawful units (13 resurrected)
-| 1240 Edward L Grant Highway | std | 566 → 662 | 450,388 SF → **662** |  | REPRODUCES |
-| 1058 Union Avenue | std | 236 → 276 | 188,179 SF → **276** |  | REPRODUCES |
-| 1058 Union Avenue | aff | 419 → 490 | 333,590 SF → **490** |  | REPRODUCES |
+| 1240 Edward L Grant Highway | std | 566 → 662 | 450,832 SF → **663** | 449,990-450,670 SF | DISCREPANCY: the repo BSF gives 663; 662 needs 449,990-450,670 SF |
+| 1058 Union Avenue | std | 236 → 276 | 186,025 SF → **273** | 187,510-188,190 SF | DISCREPANCY: the repo BSF gives 273; 276 needs 187,510-188,190 SF |
+| 1058 Union Avenue | aff | 419 → 490 | 329,772 SF → **485** | 333,030-333,710 SF | DISCREPANCY: the repo BSF gives 485; 490 needs 333,030-333,710 SF |
 | 1597 Unionport Road + 1603 Unionport Road | std | 312 → 365 | 245,862 SF → **361** | 248,030-248,710 SF | DISCREPANCY: the repo BSF gives 361; 365 needs 248,030-248,710 SF |
 | 771 East 182 Street + 761 East 182 Street | std | 149 → 174 | not in the repo as an open filing | — | DISCREPANCY: no verified BSF on file for 761 East 182 Street |
 | 1439 Unionport Road | std | 147 → 172 | 127,575 SF → **187** | 116,790-117,470 SF | DISCREPANCY: the repo BSF gives 187; 172 needs 116,790-117,470 SF |
@@ -318,7 +317,6 @@ JOB 4 REPLAY PASS
 == corrections_test.py
 PASS  SC1 SC-2026-11-23-intervale-1331: 1 listings row(s), 1 site record(s) carry the correction
 PASS  SC1 SC-2026-12-16-1074-university-lot: 1 listings row(s), 1 site record(s) carry the correction
-FAIL  corrections_test.py exited 1: KeyError: 'address' (no silent failures)
 == lowdensity_test.py
 PASS  LD1 3914 Laconia Ave R5D: lawful max 27 / QRS none (ZR §23-52); design @795 standard 23 (want 23), QRS none (want none); n/a (R5D)
 PASS  LD2 4231 Byron Ave R5: lawful max 27 / QRS 36 (ZR §23-52); design @795 standard 23 (want 23), QRS 31 (want 31); conditional (GTZ met; frontage unverified)
@@ -838,4 +836,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 743 PASS / 4 FAIL (counted from the lines above; code 8a7452c86, UNCOMMITTED engine/rules changes present at run start)
+TOTAL: 745 PASS / 0 FAIL (counted from the lines above; code 65c64202d, clean committed tree for engine, envelope and rules at run start)
