@@ -45,6 +45,62 @@ PC = {  # form-based CD districts: no FAR, no density, no building coverage stat
  "CD-5T": "Table 345.405.A-15: 3-9 stories; impervious 100%; no FAR", "CD-6": "Table 345.405.A-8: 6-12 stories; impervious 100%; no FAR",
  "CD-6T": "Table 345.405.A-9: 6-15 stories; impervious 100%; no FAR", "CD-4MU/ CD-5T": "split label CD-4MU / CD-5T on the village layer; Tables A-13 / A-15",
 }
+
+# ---- Form-based massing convention, Dec 17, 2026 (Nikko's direction "envelopes from the form-based rules as adopted"); HELD for Muse's verification ----
+# stories from a height in feet: 12 ft ground floor (the D-MX / UR / L-MX code minimum) + 10 ft floors (65 or 66 ft = 6 stories, the reading the M row already uses)
+def stories_from_ft(h): return 1 + int((h - 12) // 10)
+FB_YK = {  # footprint: lot less the required yard, taken inward on every side because the parcel record does not say which line is the rear (conservative)
+ "D-MX": dict(cite="Table 43-8 (base height 66 ft unless Map B; front, side and side-front build-to 0; rear 10 ft residential; §43-221A); Map B tower heights not priced", h=66, yard=10, cov=None),
+ "UR-HD": dict(cite="Table 43-9, UR-HD apartment house (66 ft unless Map B; build-to 0 per Map C; interior side 0; rear 20 ft; no lot area, width or coverage limit)", h=66, yard=20, cov=None),
+ "L-MX": dict(cite="Art. XX §43-238 (base height 65 ft unless Map G; 12,000 SF residential tower footprint above 65 ft) and Table 43-3 (coverage 70%)", h=65, yard=0, cov=0.70),
+}
+FB_PC = {  # Port Chester character districts: Tables 345.405.A-x as read in the pack (bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md)
+ "CD-4": dict(cite="Table 345.405.A-5 (3 stories max; front 3 ft min, side 7 ft one / 10 ft total, rear 3 ft, 15 ft if lot depth > 120 ft)", st=3, yard=7, deep_rear=15, cov=None),
+ "CD-4MU": dict(cite="Table 345.405.A-13 (3 stories max; impervious 80%; side 0; rear 3 ft, 15 ft if lot depth > 120 ft)", st=3, yard=3, deep_rear=15, cov=0.80),
+ "CD-5": dict(cite="Table 345.405.A-6 (6 stories max; impervious 100%; front, side 0 min; rear not regulated); §345-405X +2 stories not priced", st=6, yard=0, cov=1.0),
+ "CD-5W": dict(cite="Table 345.405.A-7 (impervious 80%; side 12 ft min; 6 stories, 4 along the Byram River waterfront: priced at 4 because the waterfront lots are not identified on the parcel record)", st=4, yard=12, cov=0.80),
+ "CD-5T": dict(cite="Table 345.405.A-15 (9 stories max; impervious 100%; front, side 0 min; rear not regulated)", st=9, yard=0, cov=1.0),
+ "CD-6": dict(cite="Table 345.405.A-8 (12 stories max; impervious 100%; front, side 0 min; rear not regulated)", st=12, yard=0, cov=1.0),
+ "CD-6T": dict(cite="Table 345.405.A-9 (15 stories max; impervious 100%; front, side 0 min; rear not regulated)", st=15, yard=0, cov=1.0),
+}
+def _geom(slug):
+    import json as _j
+    f = P(f"snapshot/{slug}-geom/layers/parcels_geometry.geojson")
+    if not os.path.exists(f): return {}
+    from shapely.geometry import shape
+    from pyproj import Transformer
+    from shapely.ops import transform
+    tr = Transformer.from_crs(4326, 2263, always_xy=True).transform   # NY State Plane Long Island, US ft
+    out = {}
+    for ft in _j.load(open(f))["features"]:
+        k = (ft["properties"] or {}).get("printkey")
+        try: out[k] = transform(tr, shape(ft["geometry"]))
+        except Exception: pass
+    from collections import Counter as _C
+    sig = {k: (round(g.area), round(g.centroid.x), round(g.centroid.y)) for k, g in out.items()}
+    n = _C(sig.values())
+    for k in list(out):
+        if n[sig[k]] > 1: out[k] = "STACKED"
+    return out
+def env_fb(r, g, lot, stories):
+    """footprint x stories; footprint = coverage cap and/or lot less the required yard inward; BSF / 795."""
+    if g is None: return None, None, f"{r['cite']}: parcel shape not in the geometry pull, so the footprint cannot be measured: units MISSING"
+    if g == "STACKED": return None, None, f"{r['cite']}: the parcel shares one footprint with other tax lots (condominium units or stacked lots): an existing building, not a site; units MISSING by rule"
+    parts = []
+    fp = g.area
+    if r.get("yard"):
+        fp = max(0.0, g.buffer(-r["yard"]).area); parts.append(f"lot less a {r['yard']} ft yard taken on every side (the rear line is not identified on the parcel record: conservative)")
+    if r.get("deep_rear"):
+        mrr = g.minimum_rotated_rectangle; xs = list(mrr.exterior.coords)
+        import math as _m
+        a = _m.dist(xs[0], xs[1]); b = _m.dist(xs[1], xs[2]); depth, width = max(a, b), min(a, b)
+        if depth > 120:
+            fp = max(0.0, fp - (r["deep_rear"] - r["yard"]) * width); parts.append(f"lot depth {depth:.0f} ft > 120 ft: rear yard {r['deep_rear']} ft")
+    if r.get("cov") is not None and r["cov"] < 1.0:
+        if r["cov"] * lot < fp: fp = r["cov"] * lot
+        parts.append(f"coverage cap {r['cov']:.0%}")
+    bsf = fp * stories; u = math.floor(bsf / DIV)
+    return u, bsf, (f"{r['cite']}: FORM-BASED MASSING CONVENTION (Dec 17, 2026; HELD for Muse's verification): footprint {fp:,.0f} SF ({'; '.join(parts) or 'full lot'}) x {stories} stories = {bsf:,.0f} SF; units at the 795 SF/unit divisor")
 def env_far(r, lot):
     if lot < r.get("minlot", 0): return None, None, f"below the {r['minlot']:,} SF minimum lot ({r['cite']})"
     if r.get("upper_only"):
@@ -73,6 +129,7 @@ def build(town):
             rows.append(dict(printkey=d["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis=basis, county_overlay="", lot_sf=int(lot),
                              units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(flags), owner=p.get("owner"), **{"class": p.get("class")}))
     elif town == "yonkers":
+        GEOM = _geom("yonkers")
         for p in par.values():
             dist = (p.get("district") or "").strip(); lot = float(p.get("lot_sf") or 0)
             fl = [f"district source: {p.get('district_source')} (City zoning layer, Muse-verified 2026-12-09)"]
@@ -80,14 +137,29 @@ def build(town):
                 u, bsf, how = env_far(YK[dist], lot)
                 rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis=p.get("district_source"), county_overlay="", lot_sf=int(lot),
                                  units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl + ["min apartment 350 SF (Table 43-3)"]), owner=p.get("owner"), **{"class": p.get("class")}))
+            elif dist in FB_YK:
+                r_ = FB_YK[dist]; st = stories_from_ft(r_["h"]); u, bsf, how = env_fb(r_, GEOM.get(p["printkey"]), lot, st)
+                if dist == "L-MX" and r_.get("cov"): how = how  # coverage applied in env_fb
+                fl2 = fl + ["min apartment 350 SF (Table 43-3)", f"stories read from the {r_['h']} ft base height at a 12 ft ground floor + 10 ft floors (convention)",
+                            ("Map B height districts (100 to 325 ft) and tower footprints not priced: the adopted Map B is a low-resolution scan whose pale height classes cannot be told apart" if dist != "L-MX" else "Map G height districts and the Ludlow/Bridge 100 ft commuter-parking bonus not priced"),
+                            "district from the City layer (last edited 2025-07-18); the D-MX / UR-HD expansion ordinance adopted Dec 8, 2026 is not on the layer (file needed: the adopted ordinance with its lot list or amended Maps A-D)"]
+                rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis=p.get("district_source"), county_overlay="", lot_sf=int(lot),
+                                 units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl2), owner=p.get("owner"), **{"class": p.get("class")}))
             elif dist in YK_MISSING:
                 rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis=p.get("district_source"), county_overlay="", lot_sf=int(lot), units="", bsf="",
                                  envelope_basis=YK_MISSING[dist] + ": units MISSING until a massing convention or the per-parcel read is set", flags="; ".join(fl), owner=p.get("owner"), **{"class": p.get("class")}))
     elif town == "port-chester":
+        GEOM = _geom("port-chester")
         for p in par.values():
             dist = (p.get("village_zoning_2025_03") or "").strip(); lot = float(p.get("lot_sf") or 0)
             fl = ["district layer basis: Village zoning layer (Mar 2025)" + ("" if p.get("layers_agree") == "Y" else "; the Mar 2025 and May 2024 village layers DISAGREE on this parcel")]
-            if dist in PC:
+            if dist in FB_PC:
+                r_ = FB_PC[dist]; u, bsf, how = env_fb(r_, GEOM.get(p["printkey"]), lot, r_["st"])
+                fl2 = fl + ["Article 5 building-type standards (the Multifamily / Mid-Rise / High-Rise building types) not read: if a type caps below the district table, the type governs",
+                            "district minimum stories and build-to ranges are design constraints, not deducted"]
+                rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis="Village zoning layer 2025-03", county_overlay="", lot_sf=int(lot),
+                                 units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl2), owner=p.get("owner"), **{"class": p.get("class")}))
+            elif dist in PC:
                 rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis="Village zoning layer 2025-03", county_overlay="", lot_sf=int(lot), units="", bsf="",
                                  envelope_basis=f"{PC[dist]}: form-based, no FAR, density or building coverage: units MISSING until a massing convention is set (same class as MVW)", flags="; ".join(fl), owner=p.get("owner"), **{"class": p.get("class")}))
             elif dist == "SD-PMU":

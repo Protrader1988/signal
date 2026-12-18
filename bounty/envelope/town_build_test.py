@@ -24,7 +24,12 @@ ok(all(_acc(x) for t, x in allb) and not any(re.search("equaliz", x, re.I) for t
 X = json.load(open(os.path.join(R, "data", "town_exclusions.json")))
 ok(all(not re.search(r"property class 411;", x) for t, x in allb) and all(t in X and "existing_apartment_buildings_411" in X[t] for t in T + ("white-plains", "mount-vernon")), "TB7 existing apartment buildings (class 411) excluded from every town universe (Nikko, Dec 13); excluded count per town: " + ", ".join(f"{t} {X[t]['existing_apartment_buildings_411']}" for t in ("white-plains", "mount-vernon") + T if t in X))
 REL = json.load(open(os.path.join(R, "rules", "expansion", "towns", "town_release.json")))
-ok(all(REL[t]["schema_conversion"].get("released") and not REL[t]["schema_conversion"].get("held") and REL[t]["schema_conversion"].get("released_by") == "Nikko" for t in T) and all("**LIVE: released by Nikko on 2026-12-15" in x and "**HELD" not in x for t, x in allb) and all(r["status"] == "LIVE (released 2026-12-15)" for t in T for r in F[t]), "TB4 schema conversion released (Nikko, Dec 15): every New Rochelle, Yonkers, Peekskill and Port Chester brief and finder row LIVE; the release basis is recorded in town_release.json")
+FBH = {t: set(REL[t].get("form_based", {}).get("districts", [])) if REL[t].get("form_based", {}).get("held") else set() for t in T}
+def _fb(t, r): return r["district"] in FBH[t]
+ok(all(REL[t]["schema_conversion"].get("released") and not REL[t]["schema_conversion"].get("held") and REL[t]["schema_conversion"].get("released_by") == "Nikko" for t in T)
+   and all(r["status"] == ("HELD for Muse verification (form-based massing)" if _fb(t, r) else "LIVE (released 2026-12-15)") for t in T for r in F[t])
+   and all(("**HELD: not live until Muse verifies" in x and "form-based massing convention" in x) if "HELD" in x else ("**LIVE: released by Nikko on 2026-12-15" in x) for t, x in allb),
+   "TB4 schema conversion released (Nikko, Dec 15): every New Rochelle, Yonkers, Peekskill and Port Chester brief and finder row LIVE, except the form-based rows of Dec 17 (Yonkers D-MX / UR-HD / L-MX, Port Chester CD), which are HELD for Muse's verification of the massing convention: " + ", ".join(f"{t} {sum(_fb(t, r) for r in F[t])} held" for t in T))
 ok(all(re.search(r"- Parking: .*in spaces", x) and "$" not in [l for l in x.splitlines() if l.startswith("- Parking:")][0] for t, x in allb) and all("Inclusionary:" in x for t, x in allb), "TB5 parking in spaces only (no dollars); inclusionary rule (or its MISSING) printed")
 env = {t: list(csv.DictReader(open(os.path.join(R, "data", f"{t}_envelope.csv")))) for t in T}
 miss = {t: sum(1 for e in env[t] if e["units"] == "") for t in T}
