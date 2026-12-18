@@ -1,16 +1,18 @@
-# Guarded run: integrity (2026-12-18T14:17:18Z)
+# Guarded run: integrity (2026-12-18T14:26:17Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-18T13:13:26Z at code 9b379b8a. Inputs watched: 557 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-18T14:17:18Z at code 8dea7efd. Inputs watched: 565 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/fort-lee-d3-redevelopment-area-3-adopting-article-ecode360.txt (3,505 bytes)
-- ADDED bounty/inbox/fort-lee-d5-section-410-82-ecode360.txt (1,002 bytes)
-- ADDED bounty/inbox/fort-lee-d6-redevelopment-area-6-adopting-article-ecode360.txt (1,199 bytes)
-- ADDED bounty/inbox/fort-lee-old-to-new-block-lot-distinct.csv (240,424 bytes, 8,008 rows)
-- ADDED bounty/inbox/fort-lee-old-to-new-block-lot-parcel-level.csv (391,558 bytes, 8,008 rows)
-- ADDED bounty/inbox/fort-lee-old-to-new-block-summary.csv (5,072 bytes, 348 rows)
+- ADDED bounty/inbox/danbury-list-of-properties-rezoned-mu-tod-7066.pdf (663,333 bytes)
+- ADDED bounty/inbox/danbury-map-change-petition-attachments-2026.pdf (1,209,549 bytes)
+- ADDED bounty/inbox/danbury-mu-tod-map-exhibit-petition-p20.pdf (394,874 bytes)
+- ADDED bounty/inbox/danbury-phd-oz-map-section5-p43.pdf (511,446 bytes)
+- ADDED bounty/inbox/danbury-section5-commercial-districts-current.pdf (1,614,226 bytes)
+- ADDED bounty/inbox/port-chester-article5-development-parcel-plans-standards.pdf (1,068,341 bytes)
+- ADDED bounty/inbox/yonkers-map-b-height-district-map-43-att14.pdf (214,790 bytes)
+- ADDED bounty/inbox/yonkers-map-g-lmx-heights-district-map-43-att19.pdf (491,916 bytes)
 
 ## Input-size guard (integrity)
 
