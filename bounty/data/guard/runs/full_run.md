@@ -1,11 +1,13 @@
-# Guarded run: full_run (2026-12-18T18:32:28Z)
+# Guarded run: full_run (2026-12-18T18:36:48Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-18T18:31:53Z at code 3a1737c66. Inputs watched: 707 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-18T18:32:28Z at code 3a1737c66. Inputs watched: 709 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/danbury_rules.json: 160,773 bytes, 19 keys -> 180,859 bytes, 19 keys
+- ADDED bounty/inbox/danbury-section2-definitions-current.pdf (325,465 bytes)
+- ADDED bounty/inbox/danbury-transit-community-middle-housing-definition.txt (985 bytes)
+- RESIZED bounty/rules/expansion/towns/town_release.json: 12,852 bytes, 11 keys -> 13,076 bytes, 11 keys
 
 ## Input-size guard (full_run)
 
