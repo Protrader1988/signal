@@ -147,6 +147,22 @@ if os.path.isdir(EXT):
         if nm and nm.upper() not in PLACEHOLDER:
             add(nm, f"Sub / team extraction (Muse, DOB records, Dec 12): {r.get('role')}", r.get("job_number", ""), r.get("address", ""), "",
                 f"{r.get('role')} on job {r.get('job_number')}" + (f" · license {r.get('license_type')} {r.get('license_number')}" if r.get("license_number") else "") + (f" · filed cost ${float(r['estimated_job_cost']):,.0f}" if (r.get("estimated_job_cost") or "").replace(".", "").isdigit() else "") + f" · {r.get('source_dataset')}")
+W2 = os.path.join(R, "data", "sub_extraction_wave2")   # second wave (Dec 18): legacy Permit Issuance for BIS-era jobs, RROKU trade footprint
+if os.path.isdir(W2):
+    for r in csv.DictReader(open(os.path.join(W2, "permit_issuance_team.csv"))):
+        det = (f"permittee on BIS job {r['job_number']} · permit {r['permit_type']}{('/' + r['permit_subtype']) if r['permit_subtype'] else ''} work {r['work_type']}"
+               + (f" · license {r['license_type']} {r['license_number']}" if r["license_number"] else "") + (f" · phone {r['phone_as_recorded']} (as recorded)" if r["phone_as_recorded"] else "")
+               + f" · issued {r['issuance_date']}" + (f" · {r['first_pass_tag']}" if r["first_pass_tag"] else ""))
+        for nm in {r["permittee"], r["permittee_business"]}:
+            if nm.strip() and nm.strip().upper() not in PLACEHOLDER: add(nm, "Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee", r["job_number"], r["address"], r["issuance_date"], det)
+    for r in csv.DictReader(open(os.path.join(W2, "rroku_trade_footprint.csv"))):
+        det = (f"{r['permittee_business'] or r['permittee']} ({r['permittee']}) permittee on job {r['job_number']}, {r['borough']} · work {r['work_type']}"
+               + (f" · license {r['license_type']} {r['license_number']}" if r["license_number"] else "") + (f" · filed cost ${float(r['estimated_job_cost']):,.0f}" if (r["estimated_job_cost"] or "").replace('.', '', 1).isdigit() else "")
+               + f" · owner as recorded: {r['owner_as_recorded'] or 'blank'} · {'own project' if r['owner_carries_rroku'] == 'Y' else 'works for another owner'}")
+        for nm in {r["permittee"], r["permittee_business"]}:
+            if nm.strip(): add(nm, f"RROKU trade footprint (wave 2, {r['source_dataset']})", r["job_number"], r["address"], r["issued_date"], det)
+        if r["owner_carries_rroku"] == "N" and r["owner_as_recorded"].strip() and r["owner_as_recorded"].strip().upper() not in PLACEHOLDER:
+            add(r["owner_as_recorded"], f"RROKU trade footprint (wave 2, {r['source_dataset']}): owner who used Gjovan Rroku's firm", r["job_number"], r["address"], r["issued_date"], det)
 for l in leads:
     for role, k in (("developer", "developer_reported"), ("architect", "architect_reported")):
         if (l.get(k) or "").strip(): add(l[k], f"New York YIMBY lead ({role}, as reported)", l.get("bbl") or "", l["address"] or l["title"][:70], l["date"], f"{l['verification']} · units {l['units_reported'] or l['units_dob'] or 'n/a'}", l["link"])

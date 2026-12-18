@@ -63,6 +63,10 @@ def src_has(r):
     if s.startswith("Sub / team extraction"):
         ex = P("inbox", "sub-extraction-2026-12-12")
         return any(norm_name(x.get("owner_entity")) == nm and x.get("job_number") == r[2] for x in rd(os.path.join(ex, "projects.csv"))) or any(norm_name(x.get("firm_or_person_name")) == nm and x.get("job_number") == r[2] for x in rd(os.path.join(ex, "team.csv")))
+    if s.startswith("Sub / team extraction wave 2"):   # Dec 18 second wave: re-found in the committed CI pull by name and job
+        return any(nm in (norm_name(x.get("permittee")), norm_name(x.get("permittee_business"))) and x.get("job_number") == r[2] for x in rd(P("data", "sub_extraction_wave2", "permit_issuance_team.csv")))
+    if s.startswith("RROKU trade footprint"):
+        return any(nm in (norm_name(x.get("permittee")), norm_name(x.get("permittee_business")), norm_name(x.get("owner_as_recorded"))) and x.get("job_number") == r[2] for x in rd(P("data", "sub_extraction_wave2", "rroku_trade_footprint.csv")))
     if s.startswith("New York YIMBY"):
         return any(norm_name(x.get("developer_reported")) == nm or norm_name(x.get("architect_reported")) == nm for x in rd(P("snapshot", "yimby_leads.csv")))
     return False
