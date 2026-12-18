@@ -1,12 +1,11 @@
-# Guarded run: ct_scan (2026-12-18T14:28:30Z)
+# Guarded run: ct_scan (2026-12-18T16:27:39Z)
 
 ## Input changes since last run (ct_scan)
 
-Last run: 2026-12-18T02:44:26Z at code 716367c2. Inputs watched: 116 files under bounty/data/history.json, bounty/rules/expansion.
+Last run: 2026-12-18T14:28:30Z at code 0309eb47. Inputs watched: 116 files under bounty/data/history.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/edgewater_rules.json: 9,357 bytes, 23 keys -> 9,019 bytes, 23 keys
-- RESIZED bounty/rules/expansion/towns/fort-lee_rules.json: 13,290 bytes, 18 keys -> 56,923 bytes, 20 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (ct_scan)
 
