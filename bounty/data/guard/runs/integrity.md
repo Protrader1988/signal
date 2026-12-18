@@ -1,11 +1,14 @@
-# Guarded run: integrity (2026-12-18T16:56:57Z)
+# Guarded run: integrity (2026-12-18T18:04:49Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-18T16:42:38Z at code 8f9345b4. Inputs watched: 573 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-18T16:56:57Z at code 00db30cc. Inputs watched: 577 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- ADDED bounty/inbox/item-a-yonkers-map-g-lmx-heights.md (5,242 bytes)
+- ADDED bounty/inbox/item-b-yonkers-dmx-walking-distance-tiers.md (5,200 bytes)
+- ADDED bounty/inbox/item-c-danbury-mu-tod-80ft-height.md (4,367 bytes)
+- ADDED bounty/inbox/item-d-danbury-mu-tod-map-exhibit.md (2,927 bytes)
 
 ## Input-size guard (integrity)
 
