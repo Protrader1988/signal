@@ -15,9 +15,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-18T18:32:41Z · finished 2026-12-18T18:33:40Z · code 7795b0006
+Started 2026-12-18T18:34:21Z · finished 2026-12-18T18:35:36Z · code 7795b0006
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -33,7 +33,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 147 brief files = 147 briefs.csv rows = 142 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 146 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-18 18:33 UTC
+Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-18 18:35 UTC
 
 ```
 == brief_test.mjs
