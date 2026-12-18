@@ -3,7 +3,7 @@
  "built": "2026-12-14",
  "status": "LIVE (released 2026-12-17)",
  "parcels": 9694,
- "parcels_without_district": 1589,
+ "parcels_without_district": 1581,
  "parcels_by_district": {
   "R-8A": 478,
   "R-2": 1749,
@@ -11,21 +11,23 @@
   "C-5": 180,
   "R-11": 566,
   "PCR-1": 163,
-  "PARK": 77,
+  "PARK": 74,
   "R-1A": 58,
   "R-5": 521,
-  "R-5A": 58,
+  "CHAIN-AREA HOLD": 51,
   "R-10": 704,
-  "C-2": 154,
+  "C-2": 162,
   "R-3A": 884,
   "R-7": 157,
+  "R-7A": 24,
   "R-6": 283,
-  "C-1": 97,
+  "C-1": 89,
   "R-1": 346,
   "R-4": 135,
   "R-9": 33,
+  "R-5A": 36,
   "D-5": 10,
-  "D-3": 4,
+  "D-3": 7,
   "I-1": 23,
   "C-3": 65,
   "C-7": 24,
@@ -33,29 +35,31 @@
   "C-4": 6,
   "R-12": 439,
   "C-3/D-1": 157,
+  "R-7B": 7,
+  "C-1B": 5,
   "R-6A": 8,
-  "R-7A": 27,
-  "R-10A": 10,
-  "R-7B": 11,
-  "C-1B": 9,
   "R-8": 3,
   "C-1A": 12,
   "C-6": 2
  },
- "excluded_district_parcels": 4387,
- "multifamily_district_parcels": 2905,
+ "excluded_district_parcels": 4384,
+ "multifamily_district_parcels": 2954,
  "held_district_parcels": {
-  "R-5A": {
-   "parcels": 58,
-   "why": "NAMED HOLD, \u00a7410-9 chain area: R-5A was created by the \u00a7410-9 chain in the Main Street / Kaufer Lane / Bridge Plaza blocks (\u00a7410-9E, I, K, L, N), whose block and lot lists use the pre-renumbering tax map (Blocks 4302-4305, 4804-4806; no current NJOGIS parcel carries those block numbers). The traced sheet conflicts with the documented current lots there: Block 4355 Lot 2 (1639 Kaufer Lane) traces R-7A but the Borough planner's PB 1-25 letter places it in R-5A, and Block 4856 traces R-7B though R-7B is the single 69 Main Street site (Block 4355 Lot 17). District text is verified (firm); geography is not, so not priced. Route: the Borough tax assessor's old-to-new block/lot concordance for Blocks 4302-4305 and 4801-4806, or the zoning officer's district letter per lot."
+  "CHAIN-AREA HOLD": {
+   "parcels": 51,
+   "why": "NAMED HOLD: the parcel reads R-5A, R-6A, R-10A or C-1B on the traced map, but it carries no old block and lot number on the county parcel layer (the conversion list in bounty/inbox/fort-lee-old-to-new-block-lot-parcel-level.csv has no row for it, mostly condominium units), so \u00a7410-9's lot lists cannot be applied to it; the trace alone does not price in this area"
+  },
+  "R-7A": {
+   "parcels": 24,
+   "why": "AFFORDABLE-RESTRICTED: \u00a7410-84A(5) restricts the district's multifamily to low- and moderate-income units (verification 2026-12-12 \u00a72.5); not a general-market district; not priced"
   },
   "D-5": {
    "parcels": 10,
-   "why": "LEDGERED SEPARATELY, plan-governed: \u00a7410-82 incorporates the Redevelopment Plan for Area 5 (July 2004, as amended through February 2005); plan not read; not priced"
+   "why": "NAMED HOLD, plan on file, not public: \u00a7410-82 (Art. XVII, added 7-21-2005 by Ord. No. 2005-24): 'The regulations for development in this district shall be in accordance with \"Redevelopment Plan for Redevelopment Area 5 in the Borough of Fort Lee, New Jersey,\" dated July 2004, as amended through February 2005' (plan adopted by Ord. No. 2004-29, Aug 4, 2004; last amended Feb 2, 2012 per the Borough's Nov 6, 2025 resolution); the plan is not reproduced in the code and is not posted (Muse's exhaustion log); not priced"
   },
   "D-3": {
-   "parcels": 4,
-   "why": "NAMED HOLD: D-3 Redevelopment District appears on the adopted map (revision 12-20-05 'ADD D-3') but in no section of the verified pack; regulating plan UNREAD; not priced"
+   "parcels": 7,
+   "why": "NAMED HOLD, plan on file, not public: Redevelopment Area 3 (Tax Block 4006 Lots 1, 2, 3, 21, 22 and Block 3606 Lots 8-17, old numbers) is subject to the Redevelopment Plan for Area 3 adopted as Exhibit B by Ord. No. 2005-43 (12-15-2005), as amended by the Phillips Preiss Grygiel LLC plan adopted by Ord. No. 2015-21 (11-12-2015); the adopting article is codified (eCode360 10069119, in the inbox), the plan is not: per the Editor's Notes it is on file in the Borough offices, and every public route was tried (Muse's exhaustion log). The plan sets the rules; not priced"
   },
   "C-3": {
    "parcels": 65,
@@ -69,25 +73,9 @@
    "parcels": 157,
    "why": "C-3 (multifamily conditional only, \u00a7410-35E) under the D-1 Redevelopment Overlay (\u00a7410-81: offices, retail, restaurants, day care; no residential use); not priced"
   },
-  "R-6A": {
-   "parcels": 8,
-   "why": "NAMED HOLD, \u00a7410-9 chain area: R-6A was created by the \u00a7410-9 chain in the Main Street / Kaufer Lane / Bridge Plaza blocks (\u00a7410-9E, I, K, L, N), whose block and lot lists use the pre-renumbering tax map (Blocks 4302-4305, 4804-4806; no current NJOGIS parcel carries those block numbers). The traced sheet conflicts with the documented current lots there: Block 4355 Lot 2 (1639 Kaufer Lane) traces R-7A but the Borough planner's PB 1-25 letter places it in R-5A, and Block 4856 traces R-7B though R-7B is the single 69 Main Street site (Block 4355 Lot 17). District text is verified (firm); geography is not, so not priced. Route: the Borough tax assessor's old-to-new block/lot concordance for Blocks 4302-4305 and 4801-4806, or the zoning officer's district letter per lot."
-  },
-  "R-7A": {
-   "parcels": 27,
-   "why": "AFFORDABLE-RESTRICTED: \u00a7410-84A(5) restricts the district's multifamily to low- and moderate-income units (verification 2026-12-12 \u00a72.5); not a general-market district; not priced"
-  },
-  "R-10A": {
-   "parcels": 10,
-   "why": "NAMED HOLD, \u00a7410-9 chain area: R-10A was created by the \u00a7410-9 chain in the Main Street / Kaufer Lane / Bridge Plaza blocks (\u00a7410-9E, I, K, L, N), whose block and lot lists use the pre-renumbering tax map (Blocks 4302-4305, 4804-4806; no current NJOGIS parcel carries those block numbers). The traced sheet conflicts with the documented current lots there: Block 4355 Lot 2 (1639 Kaufer Lane) traces R-7A but the Borough planner's PB 1-25 letter places it in R-5A, and Block 4856 traces R-7B though R-7B is the single 69 Main Street site (Block 4355 Lot 17). District text is verified (firm); geography is not, so not priced. Route: the Borough tax assessor's old-to-new block/lot concordance for Blocks 4302-4305 and 4801-4806, or the zoning officer's district letter per lot."
-  },
   "R-7B": {
-   "parcels": 11,
+   "parcels": 7,
    "why": "CAPPED / single site: 69 Main Street (Block 4355 Lot 17), exactly 140 units of which 90 affordable (\u00a7410-84.1A); not priced"
-  },
-  "C-1B": {
-   "parcels": 9,
-   "why": "NAMED HOLD, \u00a7410-9 chain area: C-1B was created by the \u00a7410-9 chain in the Main Street / Kaufer Lane / Bridge Plaza blocks (\u00a7410-9E, I, K, L, N), whose block and lot lists use the pre-renumbering tax map (Blocks 4302-4305, 4804-4806; no current NJOGIS parcel carries those block numbers). The traced sheet conflicts with the documented current lots there: Block 4355 Lot 2 (1639 Kaufer Lane) traces R-7A but the Borough planner's PB 1-25 letter places it in R-5A, and Block 4856 traces R-7B though R-7B is the single 69 Main Street site (Block 4355 Lot 17). District text is verified (firm); geography is not, so not priced. Route: the Borough tax assessor's old-to-new block/lot concordance for Blocks 4302-4305 and 4801-4806, or the zoning officer's district letter per lot."
   },
   "R-8": {
    "parcels": 3,
@@ -99,20 +87,20 @@
   }
  },
  "unledgered_district_codes": {},
- "briefs": 1,
+ "briefs": 9,
  "set_aside": {
-  "condominium units / common elements": 2438,
-  "existing apartment buildings (class-411 equivalent)": 16,
+  "condominium units / common elements": 2453,
+  "existing apartment buildings (class-411 equivalent)": 18,
   "public / institutional / exempt": 2,
-  "below the minimum lot area for every 6+ form": 448
+  "below the minimum lot area for every 6+ form": 472
  },
  "screen": {
-  "CEILING-ONLY": 1
+  "CEILING-ONLY": 9
  },
  "recorded_sales_in_hand": 0,
  "sales_gap": "",
  "asks_matched": 0,
- "units_6plus": 21,
+ "units_6plus": 113,
  "sources": {
   "parcels": {
    "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
