@@ -1,11 +1,11 @@
-# Guarded run: integrity (2026-12-18T15:06:28Z)
+# Guarded run: integrity (2026-12-18T15:48:08Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-18T14:43:27Z at code 2a69ef8e. Inputs watched: 573 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-18T15:06:28Z at code 206c1e5b. Inputs watched: 573 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/port-chester-345-405-current-ecode360.txt (441,003 bytes)
+- RESIZED bounty/inbox/screen.csv: 83,614 bytes, 69 rows -> 91,355 bytes, 75 rows
 
 ## Input-size guard (integrity)
 
