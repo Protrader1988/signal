@@ -1,4 +1,4 @@
-# Guarded run: offmarket (2026-12-18T22:41:06Z)
+# Guarded run: offmarket (2026-12-18T23:48:58Z)
 
 ## Input changes since last run (offmarket)
 
@@ -15,4 +15,4 @@ PASS: 24 inputs within the rule
 
 ## Result (offmarket)
 
-FAILED (exit -9): every declared output restored byte-identical to its state before the run
+OK: exit 0; outputs verified (1 declared)

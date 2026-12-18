@@ -1,519 +1,334 @@
-# Guarded run: portfolio (2026-12-18T22:02:40Z)
+# Guarded run: portfolio (2026-12-18T23:48:59Z)
 
 ## Input changes since last run (portfolio)
 
-Last run: no previous run at code n/a. Inputs watched: 502 files under bounty/data/briefs/briefs.csv, bounty/data/offmarket/index.csv, bounty/data/offmarket/top.
+Last run: 2026-12-18T22:02:40Z at code 9694299e. Inputs watched: 502 files under bounty/data/briefs/briefs.csv, bounty/data/offmarket/index.csv, bounty/data/offmarket/top.
 Threshold for a resize line: more than 1% in bytes.
 
-- Baseline: first guarded run; 502 input files recorded.
-- ADDED bounty/data/briefs/briefs.csv (156,347 bytes, 149 rows)
-- ADDED bounty/data/offmarket/index.csv (6,151,096 bytes, 12,862 rows)
-- ADDED bounty/data/offmarket/top/2022610049_2022610050.md (38,426 bytes)
-- ADDED bounty/data/offmarket/top/2022780022.md (34,011 bytes)
-- ADDED bounty/data/offmarket/top/2022780036.md (34,317 bytes)
-- ADDED bounty/data/offmarket/top/2022780037.md (34,313 bytes)
-- ADDED bounty/data/offmarket/top/2022780038.md (34,318 bytes)
-- ADDED bounty/data/offmarket/top/2022780040.md (34,341 bytes)
-- ADDED bounty/data/offmarket/top/2022780041.md (34,344 bytes)
-- ADDED bounty/data/offmarket/top/2022780042.md (34,339 bytes)
-- ADDED bounty/data/offmarket/top/2022780043.md (34,361 bytes)
-- ADDED bounty/data/offmarket/top/2022780044.md (34,344 bytes)
-- ADDED bounty/data/offmarket/top/2022780045.md (34,349 bytes)
-- ADDED bounty/data/offmarket/top/2022800075.md (33,564 bytes)
-- ADDED bounty/data/offmarket/top/2022810006.md (34,171 bytes)
-- ADDED bounty/data/offmarket/top/2022860011.md (34,548 bytes)
-- ADDED bounty/data/offmarket/top/2022860105.md (33,333 bytes)
-- ADDED bounty/data/offmarket/top/2022870014.md (34,371 bytes)
-- ADDED bounty/data/offmarket/top/2022870015.md (34,515 bytes)
-- ADDED bounty/data/offmarket/top/2022870016.md (34,364 bytes)
-- ADDED bounty/data/offmarket/top/2022870017.md (34,369 bytes)
-- ADDED bounty/data/offmarket/top/2022870021.md (34,534 bytes)
-- ADDED bounty/data/offmarket/top/2022870022.md (34,491 bytes)
-- ADDED bounty/data/offmarket/top/2022890170.md (34,369 bytes)
-- ADDED bounty/data/offmarket/top/2022940030.md (34,904 bytes)
-- ADDED bounty/data/offmarket/top/2023140066.md (34,485 bytes)
-- ADDED bounty/data/offmarket/top/2023280032.md (34,683 bytes)
-- ADDED bounty/data/offmarket/top/2023300037.md (35,145 bytes)
-- ADDED bounty/data/offmarket/top/2023310068.md (35,276 bytes)
-- ADDED bounty/data/offmarket/top/2023470035.md (34,963 bytes)
-- ADDED bounty/data/offmarket/top/2023480032.md (34,157 bytes)
-- ADDED bounty/data/offmarket/top/2023480034.md (34,094 bytes)
-- ADDED bounty/data/offmarket/top/2023730049.md (35,649 bytes)
-- ADDED bounty/data/offmarket/top/2024000005_2024000007.md (35,929 bytes)
-- ADDED bounty/data/offmarket/top/2024100003.md (35,053 bytes)
-- ADDED bounty/data/offmarket/top/2024100005.md (36,516 bytes)
-- ADDED bounty/data/offmarket/top/2024100005_2024100006_2024100007.md (41,857 bytes)
-- ADDED bounty/data/offmarket/top/2024100019.md (34,605 bytes)
-- ADDED bounty/data/offmarket/top/2024100022.md (34,593 bytes)
-- ADDED bounty/data/offmarket/top/2024110009.md (34,596 bytes)
-- ADDED bounty/data/offmarket/top/2024230010.md (34,431 bytes)
-- ADDED bounty/data/offmarket/top/2024230026.md (34,895 bytes)
-- ADDED bounty/data/offmarket/top/2024230034.md (34,595 bytes)
-- ADDED bounty/data/offmarket/top/2024230061.md (34,652 bytes)
-- ADDED bounty/data/offmarket/top/2024230062.md (34,651 bytes)
-- ADDED bounty/data/offmarket/top/2024230069.md (34,957 bytes)
-- ADDED bounty/data/offmarket/top/2024360024.md (35,163 bytes)
-- ADDED bounty/data/offmarket/top/2024360025.md (35,134 bytes)
-- ADDED bounty/data/offmarket/top/2024360114.md (35,126 bytes)
-- ADDED bounty/data/offmarket/top/2024360116.md (35,129 bytes)
-- ADDED bounty/data/offmarket/top/2024420065.md (34,749 bytes)
-- ADDED bounty/data/offmarket/top/2024470042.md (33,936 bytes)
-- ADDED bounty/data/offmarket/top/2024490031.md (34,337 bytes)
-- ADDED bounty/data/offmarket/top/2025460098.md (35,356 bytes)
-- ADDED bounty/data/offmarket/top/2025460135.md (35,958 bytes)
-- ADDED bounty/data/offmarket/top/2025550025.md (34,108 bytes)
-- ADDED bounty/data/offmarket/top/2025550116.md (34,174 bytes)
-- ADDED bounty/data/offmarket/top/2025620018.md (34,043 bytes)
-- ADDED bounty/data/offmarket/top/2025620019.md (34,008 bytes)
-- ADDED bounty/data/offmarket/top/2025620020.md (34,020 bytes)
-- ADDED bounty/data/offmarket/top/2025620081.md (33,814 bytes)
-- ADDED bounty/data/offmarket/top/2025620082.md (33,828 bytes)
-- ADDED bounty/data/offmarket/top/2025620083.md (33,649 bytes)
-- ADDED bounty/data/offmarket/top/2025620085.md (33,817 bytes)
-- ADDED bounty/data/offmarket/top/2025620094.md (33,876 bytes)
-- ADDED bounty/data/offmarket/top/2025790016.md (34,272 bytes)
-- ADDED bounty/data/offmarket/top/2026070044.md (34,565 bytes)
-- ADDED bounty/data/offmarket/top/2026080011.md (34,969 bytes)
-- ADDED bounty/data/offmarket/top/2026110035.md (35,841 bytes)
-- ADDED bounty/data/offmarket/top/2026110038.md (34,044 bytes)
-- ADDED bounty/data/offmarket/top/2026120028.md (34,050 bytes)
-- ADDED bounty/data/offmarket/top/2026170032.md (34,918 bytes)
-- ADDED bounty/data/offmarket/top/2026170049.md (34,275 bytes)
-- ADDED bounty/data/offmarket/top/2026170091.md (35,423 bytes)
-- ADDED bounty/data/offmarket/top/2026170176.md (34,843 bytes)
-- ADDED bounty/data/offmarket/top/2026240114.md (33,985 bytes)
-- ADDED bounty/data/offmarket/top/2026270002.md (33,703 bytes)
-- ADDED bounty/data/offmarket/top/2026270003.md (33,693 bytes)
-- ADDED bounty/data/offmarket/top/2026370146.md (34,493 bytes)
-- ADDED bounty/data/offmarket/top/2026520016.md (34,107 bytes)
-- ADDED bounty/data/offmarket/top/2026520017.md (34,104 bytes)
-- ADDED bounty/data/offmarket/top/2026520020.md (34,148 bytes)
-- ADDED bounty/data/offmarket/top/2026610022.md (33,899 bytes)
-- ADDED bounty/data/offmarket/top/2026620001.md (33,483 bytes)
-- ADDED bounty/data/offmarket/top/2026620102.md (33,795 bytes)
-- ADDED bounty/data/offmarket/top/2026630038.md (34,221 bytes)
-- ADDED bounty/data/offmarket/top/2026660021.md (34,118 bytes)
-- ADDED bounty/data/offmarket/top/2026680026.md (34,419 bytes)
-- ADDED bounty/data/offmarket/top/2026680027.md (34,419 bytes)
-- ADDED bounty/data/offmarket/top/2026690015.md (34,640 bytes)
-- ADDED bounty/data/offmarket/top/2026690016.md (34,547 bytes)
-- ADDED bounty/data/offmarket/top/2026690017.md (34,546 bytes)
-- ADDED bounty/data/offmarket/top/2026690018.md (34,553 bytes)
-- ADDED bounty/data/offmarket/top/2026690019.md (34,382 bytes)
-- ADDED bounty/data/offmarket/top/2026690021.md (34,321 bytes)
-- ADDED bounty/data/offmarket/top/2026690023.md (34,323 bytes)
-- ADDED bounty/data/offmarket/top/2026730125.md (35,099 bytes)
-- ADDED bounty/data/offmarket/top/2026740045.md (34,662 bytes)
-- ADDED bounty/data/offmarket/top/2026750054.md (34,889 bytes)
-- ADDED bounty/data/offmarket/top/2026750062.md (34,591 bytes)
-- ADDED bounty/data/offmarket/top/2026780035.md (34,011 bytes)
-- ADDED bounty/data/offmarket/top/2026790045.md (34,721 bytes)
-- ADDED bounty/data/offmarket/top/2026790046.md (35,356 bytes)
-- ADDED bounty/data/offmarket/top/2026790051.md (33,916 bytes)
-- ADDED bounty/data/offmarket/top/2026810013.md (33,792 bytes)
-- ADDED bounty/data/offmarket/top/2026870014.md (34,960 bytes)
-- ADDED bounty/data/offmarket/top/2026870020.md (34,660 bytes)
-- ADDED bounty/data/offmarket/top/2026870022.md (34,588 bytes)
-- ADDED bounty/data/offmarket/top/2026870027.md (33,737 bytes)
-- ADDED bounty/data/offmarket/top/2026870028.md (33,765 bytes)
-- ADDED bounty/data/offmarket/top/2026870040.md (34,962 bytes)
-- ADDED bounty/data/offmarket/top/2026870044.md (33,730 bytes)
-- ADDED bounty/data/offmarket/top/2026870045.md (33,765 bytes)
-- ADDED bounty/data/offmarket/top/2026900137.md (35,281 bytes)
-- ADDED bounty/data/offmarket/top/2026910002.md (35,313 bytes)
-- ADDED bounty/data/offmarket/top/2026910003.md (35,315 bytes)
-- ADDED bounty/data/offmarket/top/2026910015.md (35,194 bytes)
-- ADDED bounty/data/offmarket/top/2026980066.md (35,543 bytes)
-- ADDED bounty/data/offmarket/top/2026980067.md (34,852 bytes)
-- ADDED bounty/data/offmarket/top/2027000019.md (34,422 bytes)
-- ADDED bounty/data/offmarket/top/2027000032.md (34,296 bytes)
-- ADDED bounty/data/offmarket/top/2027000039.md (35,442 bytes)
-- ADDED bounty/data/offmarket/top/2027010031.md (34,583 bytes)
-- ADDED bounty/data/offmarket/top/2027050021.md (35,133 bytes)
-- ADDED bounty/data/offmarket/top/2027050023.md (35,010 bytes)
-- ADDED bounty/data/offmarket/top/2027050024.md (35,401 bytes)
-- ADDED bounty/data/offmarket/top/2027050025.md (35,404 bytes)
-- ADDED bounty/data/offmarket/top/2027060062.md (35,712 bytes)
-- ADDED bounty/data/offmarket/top/2027110077.md (35,187 bytes)
-- ADDED bounty/data/offmarket/top/2027120139.md (34,714 bytes)
-- ADDED bounty/data/offmarket/top/2027190019_2027190020.md (36,444 bytes)
-- ADDED bounty/data/offmarket/top/2027190022.md (35,025 bytes)
-- ADDED bounty/data/offmarket/top/2027260020.md (34,177 bytes)
-- ADDED bounty/data/offmarket/top/2027260035.md (35,135 bytes)
-- ADDED bounty/data/offmarket/top/2027440023.md (34,934 bytes)
-- ADDED bounty/data/offmarket/top/2027440035.md (34,131 bytes)
-- ADDED bounty/data/offmarket/top/2027440036.md (34,143 bytes)
-- ADDED bounty/data/offmarket/top/2027440038.md (34,140 bytes)
-- ADDED bounty/data/offmarket/top/2027500001.md (35,271 bytes)
-- ADDED bounty/data/offmarket/top/2027540022.md (34,441 bytes)
-- ADDED bounty/data/offmarket/top/2027630124.md (34,168 bytes)
-- ADDED bounty/data/offmarket/top/2027630125.md (34,173 bytes)
-- ADDED bounty/data/offmarket/top/2027630126.md (34,160 bytes)
-- ADDED bounty/data/offmarket/top/2027630127.md (34,162 bytes)
-- ADDED bounty/data/offmarket/top/2027630178.md (34,140 bytes)
-- ADDED bounty/data/offmarket/top/2027630180.md (33,841 bytes)
-- ADDED bounty/data/offmarket/top/2027630240.md (34,186 bytes)
-- ADDED bounty/data/offmarket/top/2027650132.md (34,982 bytes)
-- ADDED bounty/data/offmarket/top/2027820035.md (33,702 bytes)
-- ADDED bounty/data/offmarket/top/2027820074.md (34,103 bytes)
-- ADDED bounty/data/offmarket/top/2027820080.md (34,363 bytes)
-- ADDED bounty/data/offmarket/top/2027820081.md (34,360 bytes)
-- ADDED bounty/data/offmarket/top/2027820092.md (33,840 bytes)
-- ADDED bounty/data/offmarket/top/2027820094.md (33,839 bytes)
-- ADDED bounty/data/offmarket/top/2027820126.md (33,821 bytes)
-- ADDED bounty/data/offmarket/top/2027820131.md (34,125 bytes)
-- ADDED bounty/data/offmarket/top/2027820132.md (34,131 bytes)
-- ADDED bounty/data/offmarket/top/2027820177.md (34,353 bytes)
-- ADDED bounty/data/offmarket/top/2027820198.md (34,137 bytes)
-- ADDED bounty/data/offmarket/top/2027830001.md (35,671 bytes)
-- ADDED bounty/data/offmarket/top/2027830081.md (34,869 bytes)
-- ADDED bounty/data/offmarket/top/2027830084.md (34,970 bytes)
-- ADDED bounty/data/offmarket/top/2027830085.md (34,971 bytes)
-- ADDED bounty/data/offmarket/top/2027830086.md (34,969 bytes)
-- ADDED bounty/data/offmarket/top/2027830087.md (34,972 bytes)
-- ADDED bounty/data/offmarket/top/2027830088.md (34,952 bytes)
-- ADDED bounty/data/offmarket/top/2027830089.md (34,949 bytes)
-- ADDED bounty/data/offmarket/top/2027850071.md (34,647 bytes)
-- ADDED bounty/data/offmarket/top/2028670083.md (35,130 bytes)
-- ADDED bounty/data/offmarket/top/2028680028.md (36,211 bytes)
-- ADDED bounty/data/offmarket/top/2028680056.md (35,567 bytes)
-- ADDED bounty/data/offmarket/top/2028690030.md (35,881 bytes)
-- ADDED bounty/data/offmarket/top/2028780216.md (34,178 bytes)
-- ADDED bounty/data/offmarket/top/2028800060.md (34,059 bytes)
-- ADDED bounty/data/offmarket/top/2028870001.md (35,164 bytes)
-- ADDED bounty/data/offmarket/top/2029310059.md (33,829 bytes)
-- ADDED bounty/data/offmarket/top/2029310060.md (33,896 bytes)
-- ADDED bounty/data/offmarket/top/2029310061.md (33,841 bytes)
-- ADDED bounty/data/offmarket/top/2029350034.md (34,423 bytes)
-- ADDED bounty/data/offmarket/top/2029350052.md (35,556 bytes)
-- ADDED bounty/data/offmarket/top/2029360041.md (35,336 bytes)
-- ADDED bounty/data/offmarket/top/2029620023.md (35,107 bytes)
-- ADDED bounty/data/offmarket/top/2029630040.md (34,848 bytes)
-- ADDED bounty/data/offmarket/top/2029630048.md (35,472 bytes)
-- ADDED bounty/data/offmarket/top/2029630071.md (35,111 bytes)
-- ADDED bounty/data/offmarket/top/2029650253.md (34,947 bytes)
-- ADDED bounty/data/offmarket/top/2029650257.md (35,098 bytes)
-- ADDED bounty/data/offmarket/top/2029650258.md (35,056 bytes)
-- ADDED bounty/data/offmarket/top/2029680038.md (34,432 bytes)
-- ADDED bounty/data/offmarket/top/2029700007.md (34,974 bytes)
-- ADDED bounty/data/offmarket/top/2029710028.md (34,312 bytes)
-- ADDED bounty/data/offmarket/top/2029710055.md (34,849 bytes)
-- ADDED bounty/data/offmarket/top/2029790029.md (34,484 bytes)
-- ADDED bounty/data/offmarket/top/2029930027.md (34,367 bytes)
-- ADDED bounty/data/offmarket/top/2030230057.md (34,205 bytes)
-- ADDED bounty/data/offmarket/top/2030230069.md (34,505 bytes)
-- ADDED bounty/data/offmarket/top/2030500063.md (34,806 bytes)
-- ADDED bounty/data/offmarket/top/2030530001.md (34,905 bytes)
-- ADDED bounty/data/offmarket/top/2030550063.md (35,298 bytes)
-- ADDED bounty/data/offmarket/top/2030670059.md (34,140 bytes)
-- ADDED bounty/data/offmarket/top/2030670060.md (34,208 bytes)
-- ADDED bounty/data/offmarket/top/2030710051.md (34,903 bytes)
-- ADDED bounty/data/offmarket/top/2030710052.md (34,907 bytes)
-- ADDED bounty/data/offmarket/top/2030760003.md (34,045 bytes)
-- ADDED bounty/data/offmarket/top/2030770031.md (35,220 bytes)
-- ADDED bounty/data/offmarket/top/2030770031_2030770034_2030770037.md (39,103 bytes)
-- ADDED bounty/data/offmarket/top/2030770031_2030770056.md (39,234 bytes)
-- ADDED bounty/data/offmarket/top/2030770034.md (34,082 bytes)
-- ADDED bounty/data/offmarket/top/2030770039_2030770040.md (35,493 bytes)
-- ADDED bounty/data/offmarket/top/2030770053.md (35,087 bytes)
-- ADDED bounty/data/offmarket/top/2030770054.md (35,172 bytes)
-- ADDED bounty/data/offmarket/top/2030770054_2030770055.md (37,959 bytes)
-- ADDED bounty/data/offmarket/top/2030770055.md (35,171 bytes)
-- ADDED bounty/data/offmarket/top/2030770058.md (35,240 bytes)
-- ADDED bounty/data/offmarket/top/2030860025.md (35,517 bytes)
-- ADDED bounty/data/offmarket/top/2030860026.md (35,651 bytes)
-- ADDED bounty/data/offmarket/top/2030870036.md (35,334 bytes)
-- ADDED bounty/data/offmarket/top/2030880002.md (34,942 bytes)
-- ADDED bounty/data/offmarket/top/2030880046.md (35,244 bytes)
-- ADDED bounty/data/offmarket/top/2030890046.md (35,179 bytes)
-- ADDED bounty/data/offmarket/top/2030900014.md (35,106 bytes)
-- ADDED bounty/data/offmarket/top/2030900047.md (34,153 bytes)
-- ADDED bounty/data/offmarket/top/2031020020.md (36,166 bytes)
-- ADDED bounty/data/offmarket/top/2031020074.md (35,908 bytes)
-- ADDED bounty/data/offmarket/top/2031030058.md (35,923 bytes)
-- ADDED bounty/data/offmarket/top/2031030070.md (35,250 bytes)
-- ADDED bounty/data/offmarket/top/2031040057.md (36,134 bytes)
-- ADDED bounty/data/offmarket/top/2031050042.md (35,347 bytes)
-- ADDED bounty/data/offmarket/top/2031140049.md (34,782 bytes)
-- ADDED bounty/data/offmarket/top/2031140051.md (34,806 bytes)
-- ADDED bounty/data/offmarket/top/2031140097.md (34,807 bytes)
-- ADDED bounty/data/offmarket/top/2031150052.md (33,992 bytes)
-- ADDED bounty/data/offmarket/top/2031520046.md (35,085 bytes)
-- ADDED bounty/data/offmarket/top/2031880002.md (34,877 bytes)
-- ADDED bounty/data/offmarket/top/2031880003.md (34,862 bytes)
-- ADDED bounty/data/offmarket/top/2031980073.md (35,105 bytes)
-- ADDED bounty/data/offmarket/top/2031990014.md (34,410 bytes)
-- ADDED bounty/data/offmarket/top/2031990147.md (34,161 bytes)
-- ADDED bounty/data/offmarket/top/2032010007.md (34,406 bytes)
-- ADDED bounty/data/offmarket/top/2032010009.md (34,583 bytes)
-- ADDED bounty/data/offmarket/top/2032010011.md (34,638 bytes)
-- ADDED bounty/data/offmarket/top/2032080020.md (34,644 bytes)
-- ADDED bounty/data/offmarket/top/2032090031.md (35,302 bytes)
-- ADDED bounty/data/offmarket/top/2032090041.md (35,195 bytes)
-- ADDED bounty/data/offmarket/top/2032090044.md (34,796 bytes)
-- ADDED bounty/data/offmarket/top/2032120062.md (34,387 bytes)
-- ADDED bounty/data/offmarket/top/2032160020_2032160023.md (35,716 bytes)
-- ADDED bounty/data/offmarket/top/2032190103.md (33,394 bytes)
-- ADDED bounty/data/offmarket/top/2032190136.md (33,746 bytes)
-- ADDED bounty/data/offmarket/top/2032190137.md (33,742 bytes)
-- ADDED bounty/data/offmarket/top/2032190226.md (34,018 bytes)
-- ADDED bounty/data/offmarket/top/2032400024.md (34,450 bytes)
-- ADDED bounty/data/offmarket/top/2032460053.md (35,162 bytes)
-- ADDED bounty/data/offmarket/top/2032500157.md (34,951 bytes)
-- ADDED bounty/data/offmarket/top/2032530115.md (34,826 bytes)
-- ADDED bounty/data/offmarket/top/2032530123.md (35,293 bytes)
-- ADDED bounty/data/offmarket/top/2032530127.md (35,544 bytes)
-- ADDED bounty/data/offmarket/top/2032530140.md (34,029 bytes)
-- ADDED bounty/data/offmarket/top/2032530328.md (34,027 bytes)
-- ADDED bounty/data/offmarket/top/2032540043.md (33,938 bytes)
-- ADDED bounty/data/offmarket/top/2032540078.md (33,984 bytes)
-- ADDED bounty/data/offmarket/top/2032550041.md (34,042 bytes)
-- ADDED bounty/data/offmarket/top/2032550043.md (34,300 bytes)
-- ADDED bounty/data/offmarket/top/2032550045_2032550046.md (36,813 bytes)
-- ADDED bounty/data/offmarket/top/2032580171.md (34,333 bytes)
-- ADDED bounty/data/offmarket/top/2032580172.md (34,403 bytes)
-- ADDED bounty/data/offmarket/top/2032580173.md (34,403 bytes)
-- ADDED bounty/data/offmarket/top/2032580174.md (34,337 bytes)
-- ADDED bounty/data/offmarket/top/2032580187.md (34,057 bytes)
-- ADDED bounty/data/offmarket/top/2032610114_2032610115.md (35,449 bytes)
-- ADDED bounty/data/offmarket/top/2032610115.md (34,042 bytes)
-- ADDED bounty/data/offmarket/top/2032610141.md (34,359 bytes)
-- ADDED bounty/data/offmarket/top/2032630064.md (35,202 bytes)
-- ADDED bounty/data/offmarket/top/2032630097.md (34,212 bytes)
-- ADDED bounty/data/offmarket/top/2032630110.md (34,205 bytes)
-- ADDED bounty/data/offmarket/top/2032630156.md (34,891 bytes)
-- ADDED bounty/data/offmarket/top/2032630164.md (35,147 bytes)
-- ADDED bounty/data/offmarket/top/2032630166.md (35,472 bytes)
-- ADDED bounty/data/offmarket/top/2032630324.md (35,023 bytes)
-- ADDED bounty/data/offmarket/top/2032630325.md (35,162 bytes)
-- ADDED bounty/data/offmarket/top/2032670075.md (36,142 bytes)
-- ADDED bounty/data/offmarket/top/2032670075_2032670076_2032670088.md (45,801 bytes)
-- ADDED bounty/data/offmarket/top/2032670087.md (35,844 bytes)
-- ADDED bounty/data/offmarket/top/2032670088.md (36,799 bytes)
-- ADDED bounty/data/offmarket/top/2032670090.md (36,913 bytes)
-- ADDED bounty/data/offmarket/top/2032670093.md (36,792 bytes)
-- ADDED bounty/data/offmarket/top/2032670095.md (36,875 bytes)
-- ADDED bounty/data/offmarket/top/2032670095_2032670097.md (40,578 bytes)
-- ADDED bounty/data/offmarket/top/2032670097.md (36,873 bytes)
-- ADDED bounty/data/offmarket/top/2032670098.md (36,785 bytes)
-- ADDED bounty/data/offmarket/top/2032670099.md (37,003 bytes)
-- ADDED bounty/data/offmarket/top/2032710040.md (35,016 bytes)
-- ADDED bounty/data/offmarket/top/2032710060.md (35,145 bytes)
-- ADDED bounty/data/offmarket/top/2032710069.md (35,244 bytes)
-- ADDED bounty/data/offmarket/top/2032730272.md (35,444 bytes)
-- ADDED bounty/data/offmarket/top/2032730274.md (35,115 bytes)
-- ADDED bounty/data/offmarket/top/2032730278.md (35,891 bytes)
-- ADDED bounty/data/offmarket/top/2032730323.md (35,115 bytes)
-- ADDED bounty/data/offmarket/top/2032730324.md (35,118 bytes)
-- ADDED bounty/data/offmarket/top/2032770018.md (35,289 bytes)
-- ADDED bounty/data/offmarket/top/2032800006.md (33,666 bytes)
-- ADDED bounty/data/offmarket/top/2032820059.md (35,374 bytes)
-- ADDED bounty/data/offmarket/top/2032830072.md (33,892 bytes)
-- ADDED bounty/data/offmarket/top/2032830073.md (33,920 bytes)
-- ADDED bounty/data/offmarket/top/2032830095.md (34,087 bytes)
-- ADDED bounty/data/offmarket/top/2032840045.md (34,301 bytes)
-- ADDED bounty/data/offmarket/top/2032850036.md (33,662 bytes)
-- ADDED bounty/data/offmarket/top/2032960005.md (33,740 bytes)
-- ADDED bounty/data/offmarket/top/2032960064.md (33,791 bytes)
-- ADDED bounty/data/offmarket/top/2032970006.md (34,297 bytes)
-- ADDED bounty/data/offmarket/top/2032970038.md (34,990 bytes)
-- ADDED bounty/data/offmarket/top/2032980020.md (34,983 bytes)
-- ADDED bounty/data/offmarket/top/2033000064.md (33,749 bytes)
-- ADDED bounty/data/offmarket/top/2033030025.md (35,065 bytes)
-- ADDED bounty/data/offmarket/top/2033030026.md (34,981 bytes)
-- ADDED bounty/data/offmarket/top/2033030027.md (34,926 bytes)
-- ADDED bounty/data/offmarket/top/2033030028.md (34,927 bytes)
-- ADDED bounty/data/offmarket/top/2033030029.md (34,921 bytes)
-- ADDED bounty/data/offmarket/top/2033030041.md (35,729 bytes)
-- ADDED bounty/data/offmarket/top/2033090056.md (35,666 bytes)
-- ADDED bounty/data/offmarket/top/2037110062.md (33,655 bytes)
-- ADDED bounty/data/offmarket/top/2037110063.md (33,656 bytes)
-- ADDED bounty/data/offmarket/top/2037110064.md (33,662 bytes)
-- ADDED bounty/data/offmarket/top/2037120014.md (33,666 bytes)
-- ADDED bounty/data/offmarket/top/2037120015.md (33,734 bytes)
-- ADDED bounty/data/offmarket/top/2037120016.md (33,652 bytes)
-- ADDED bounty/data/offmarket/top/2037120017.md (33,656 bytes)
-- ADDED bounty/data/offmarket/top/2037120023.md (33,661 bytes)
-- ADDED bounty/data/offmarket/top/2037120024.md (33,653 bytes)
-- ADDED bounty/data/offmarket/top/2037170036.md (34,632 bytes)
-- ADDED bounty/data/offmarket/top/2037370048.md (33,456 bytes)
-- ADDED bounty/data/offmarket/top/2037420038.md (33,614 bytes)
-- ADDED bounty/data/offmarket/top/2037470038.md (34,473 bytes)
-- ADDED bounty/data/offmarket/top/2037470039.md (34,473 bytes)
-- ADDED bounty/data/offmarket/top/2037470040.md (34,931 bytes)
-- ADDED bounty/data/offmarket/top/2037690027.md (34,580 bytes)
-- ADDED bounty/data/offmarket/top/2037690045.md (34,240 bytes)
-- ADDED bounty/data/offmarket/top/2037700001.md (34,378 bytes)
-- ADDED bounty/data/offmarket/top/2037700061.md (34,611 bytes)
-- ADDED bounty/data/offmarket/top/2037700062.md (34,346 bytes)
-- ADDED bounty/data/offmarket/top/2037710007.md (34,544 bytes)
-- ADDED bounty/data/offmarket/top/2037780035.md (34,157 bytes)
-- ADDED bounty/data/offmarket/top/2037780036.md (34,161 bytes)
-- ADDED bounty/data/offmarket/top/2037780039.md (33,679 bytes)
-- ADDED bounty/data/offmarket/top/2037810035.md (33,921 bytes)
-- ADDED bounty/data/offmarket/top/2037940063.md (33,665 bytes)
-- ADDED bounty/data/offmarket/top/2038010081.md (33,924 bytes)
-- ADDED bounty/data/offmarket/top/2038010082.md (33,588 bytes)
-- ADDED bounty/data/offmarket/top/2038050071.md (35,079 bytes)
-- ADDED bounty/data/offmarket/top/2038050072.md (35,080 bytes)
-- ADDED bounty/data/offmarket/top/2038050073.md (35,075 bytes)
-- ADDED bounty/data/offmarket/top/2038050075.md (35,076 bytes)
-- ADDED bounty/data/offmarket/top/2038620065.md (34,832 bytes)
-- ADDED bounty/data/offmarket/top/2038660072.md (33,692 bytes)
-- ADDED bounty/data/offmarket/top/2038680004.md (34,325 bytes)
-- ADDED bounty/data/offmarket/top/2038680005.md (34,328 bytes)
-- ADDED bounty/data/offmarket/top/2038720034.md (34,344 bytes)
-- ADDED bounty/data/offmarket/top/2038720037.md (34,780 bytes)
-- ADDED bounty/data/offmarket/top/2038900005.md (34,957 bytes)
-- ADDED bounty/data/offmarket/top/2038900007.md (34,095 bytes)
-- ADDED bounty/data/offmarket/top/2040250005_2040250006_2040250007_2040250008_2040250009_2040250010.md (48,422 bytes)
-- ADDED bounty/data/offmarket/top/2040250007_2040250008.md (37,772 bytes)
-- ADDED bounty/data/offmarket/top/2040250014_2040250015_2040250017_2040250018_2040250019.md (48,602 bytes)
-- ADDED bounty/data/offmarket/top/2040250017_2040250018_2040250019_2040250021_2040250022_2040250023_2040250024_2040250025.md (56,943 bytes)
-- ADDED bounty/data/offmarket/top/2040250018.md (35,113 bytes)
-- ADDED bounty/data/offmarket/top/2040580025.md (34,991 bytes)
-- ADDED bounty/data/offmarket/top/2040580027.md (34,927 bytes)
-- ADDED bounty/data/offmarket/top/2040620038.md (34,228 bytes)
-- ADDED bounty/data/offmarket/top/2044410057.md (34,510 bytes)
-- ADDED bounty/data/offmarket/top/2045140035.md (34,704 bytes)
-- ADDED bounty/data/offmarket/top/2045140036.md (34,702 bytes)
-- ADDED bounty/data/offmarket/top/2045140037.md (34,707 bytes)
-- ADDED bounty/data/offmarket/top/2045140038.md (34,719 bytes)
-- ADDED bounty/data/offmarket/top/2045140042.md (34,517 bytes)
-- ADDED bounty/data/offmarket/top/2045660038.md (33,536 bytes)
-- ADDED bounty/data/offmarket/top/2045660039.md (33,471 bytes)
-- ADDED bounty/data/offmarket/top/2045660051.md (33,730 bytes)
-- ADDED bounty/data/offmarket/top/2045660053.md (33,741 bytes)
-- ADDED bounty/data/offmarket/top/2045900033.md (33,907 bytes)
-- ADDED bounty/data/offmarket/top/2045900049.md (34,032 bytes)
-- ADDED bounty/data/offmarket/top/2045900051.md (33,892 bytes)
-- ADDED bounty/data/offmarket/top/2047330008.md (34,824 bytes)
-- ADDED bounty/data/offmarket/top/2047330010.md (33,588 bytes)
-- ADDED bounty/data/offmarket/top/2047330011.md (33,588 bytes)
-- ADDED bounty/data/offmarket/top/2047340068.md (33,858 bytes)
-- ADDED bounty/data/offmarket/top/2047360065.md (33,731 bytes)
-- ADDED bounty/data/offmarket/top/2047620015.md (33,798 bytes)
-- ADDED bounty/data/offmarket/top/2047620077.md (33,459 bytes)
-- ADDED bounty/data/offmarket/top/2048240068.md (34,916 bytes)
-- ADDED bounty/data/offmarket/top/2048240070.md (34,913 bytes)
-- ADDED bounty/data/offmarket/top/2048240071.md (34,915 bytes)
-- ADDED bounty/data/offmarket/top/2048250045.md (35,542 bytes)
-- ADDED bounty/data/offmarket/top/2048310073.md (34,644 bytes)
-- ADDED bounty/data/offmarket/top/2048350013.md (34,076 bytes)
-- ADDED bounty/data/offmarket/top/2048350014.md (33,846 bytes)
-- ADDED bounty/data/offmarket/top/2048350015.md (33,796 bytes)
-- ADDED bounty/data/offmarket/top/2048350016.md (33,809 bytes)
-- ADDED bounty/data/offmarket/top/2048350017.md (33,807 bytes)
-- ADDED bounty/data/offmarket/top/2048400048.md (36,978 bytes)
-- ADDED bounty/data/offmarket/top/2048400050.md (35,761 bytes)
-- ADDED bounty/data/offmarket/top/2048460013.md (34,270 bytes)
-- ADDED bounty/data/offmarket/top/2048460075_2048460076.md (36,105 bytes)
-- ADDED bounty/data/offmarket/top/2049960075.md (33,692 bytes)
-- ADDED bounty/data/offmarket/top/2049960076.md (33,698 bytes)
-- ADDED bounty/data/offmarket/top/2049960077.md (33,567 bytes)
-- ADDED bounty/data/offmarket/top/2049960078.md (33,560 bytes)
-- ADDED bounty/data/offmarket/top/2049960079.md (33,569 bytes)
-- ADDED bounty/data/offmarket/top/2049960080.md (33,552 bytes)
-- ADDED bounty/data/offmarket/top/2049970028.md (34,348 bytes)
-- ADDED bounty/data/offmarket/top/2049990064.md (34,695 bytes)
-- ADDED bounty/data/offmarket/top/2050390072.md (36,143 bytes)
-- ADDED bounty/data/offmarket/top/2050420055.md (34,912 bytes)
-- ADDED bounty/data/offmarket/top/2050430039.md (34,283 bytes)
-- ADDED bounty/data/offmarket/top/2050690061.md (35,768 bytes)
-- ADDED bounty/data/offmarket/top/2050840035.md (36,897 bytes)
-- ADDED bounty/data/offmarket/top/2050840035_2050840039.md (40,129 bytes)
-- ADDED bounty/data/offmarket/top/2050840039.md (36,356 bytes)
-- ADDED bounty/data/offmarket/top/2050840039_2050840040_2050840041.md (43,239 bytes)
-- ADDED bounty/data/offmarket/top/2050840040.md (35,079 bytes)
-- ADDED bounty/data/offmarket/top/2050840041.md (37,967 bytes)
-- ADDED bounty/data/offmarket/top/2050840053.md (34,981 bytes)
-- ADDED bounty/data/offmarket/top/2050840053_2050840054_2050840055_2050840056_2050840057.md (45,306 bytes)
-- ADDED bounty/data/offmarket/top/2050840054.md (34,765 bytes)
-- ADDED bounty/data/offmarket/top/2050840055.md (34,763 bytes)
-- ADDED bounty/data/offmarket/top/2050840056.md (34,674 bytes)
-- ADDED bounty/data/offmarket/top/2050840057.md (34,672 bytes)
-- ADDED bounty/data/offmarket/top/2050870013.md (35,945 bytes)
-- ADDED bounty/data/offmarket/top/2050870016.md (36,562 bytes)
-- ADDED bounty/data/offmarket/top/2050870018.md (36,774 bytes)
-- ADDED bounty/data/offmarket/top/2050870018_2050870065.md (40,758 bytes)
-- ADDED bounty/data/offmarket/top/2050870020.md (37,121 bytes)
-- ADDED bounty/data/offmarket/top/2050870022.md (36,368 bytes)
-- ADDED bounty/data/offmarket/top/2050870028.md (36,563 bytes)
-- ADDED bounty/data/offmarket/top/2050870033.md (36,169 bytes)
-- ADDED bounty/data/offmarket/top/2050870048.md (36,882 bytes)
-- ADDED bounty/data/offmarket/top/2050870065.md (36,102 bytes)
-- ADDED bounty/data/offmarket/top/2051090027.md (33,595 bytes)
-- ADDED bounty/data/offmarket/top/2051090029_2051090031.md (35,053 bytes)
-- ADDED bounty/data/offmarket/top/2051100004.md (34,201 bytes)
-- ADDED bounty/data/offmarket/top/2051120032.md (33,967 bytes)
-- ADDED bounty/data/offmarket/top/2051130025.md (34,453 bytes)
-- ADDED bounty/data/offmarket/top/2051130027.md (34,120 bytes)
-- ADDED bounty/data/offmarket/top/2053060008.md (36,990 bytes)
-- ADDED bounty/data/offmarket/top/2053060008_2053060019.md (41,642 bytes)
-- ADDED bounty/data/offmarket/top/2053060018.md (36,372 bytes)
-- ADDED bounty/data/offmarket/top/2053060018_2053060019_2053060022_2053060023.md (46,592 bytes)
-- ADDED bounty/data/offmarket/top/2053060019.md (37,116 bytes)
-- ADDED bounty/data/offmarket/top/2053060022.md (36,548 bytes)
-- ADDED bounty/data/offmarket/top/2053060023.md (36,302 bytes)
-- ADDED bounty/data/offmarket/top/2057160363.md (33,884 bytes)
-- ADDED bounty/data/offmarket/top/2057250906.md (33,642 bytes)
-- ADDED bounty/data/offmarket/top/2057310860_2057310862.md (34,766 bytes)
-- ADDED bounty/data/offmarket/top/2057490688.md (36,623 bytes)
-- ADDED bounty/data/offmarket/top/2057700092.md (33,863 bytes)
-- ADDED bounty/data/offmarket/top/2058011035_2058011036.md (36,445 bytes)
-- ADDED bounty/data/offmarket/top/2058011036.md (33,956 bytes)
-- ADDED bounty/data/offmarket/top/2058011050.md (34,305 bytes)
-- ADDED bounty/data/offmarket/top/2058021301.md (34,001 bytes)
-- ADDED bounty/data/offmarket/top/2058021301_2058021302.md (37,614 bytes)
-- ADDED bounty/data/offmarket/top/2058021302.md (34,729 bytes)
-- ADDED bounty/data/offmarket/top/2058021302_2058021321.md (36,875 bytes)
-- ADDED bounty/data/offmarket/top/2058031004.md (33,570 bytes)
-- ADDED bounty/data/offmarket/top/2058141101.md (35,365 bytes)
-- ADDED bounty/data/offmarket/top/2058141101_2058141102.md (38,678 bytes)
-- ADDED bounty/data/offmarket/top/2058141102.md (33,728 bytes)
-- ADDED bounty/data/offmarket/top/2058141182.md (36,786 bytes)
-- ADDED bounty/data/offmarket/top/2058141189.md (34,247 bytes)
-- ADDED bounty/data/offmarket/top/2058141204.md (34,104 bytes)
-- ADDED bounty/data/offmarket/top/2058141204_2058141206_2058141207_2058141208.md (40,054 bytes)
-- ADDED bounty/data/offmarket/top/2058141206.md (34,283 bytes)
-- ADDED bounty/data/offmarket/top/2058141207_2058141208.md (35,785 bytes)
-- ADDED bounty/data/offmarket/top/2058141208.md (33,801 bytes)
-- ADDED bounty/data/offmarket/top/2058141220_2058141222_2058141224.md (35,753 bytes)
-- ADDED bounty/data/offmarket/top/2058141221.md (33,811 bytes)
-- ADDED bounty/data/offmarket/top/2058141221_2058141222_2058141223_2058141224.md (39,664 bytes)
-- ADDED bounty/data/offmarket/top/2058141221_2058141222_2058141224.md (37,653 bytes)
-- ADDED bounty/data/offmarket/top/2058141222.md (33,300 bytes)
-- ADDED bounty/data/offmarket/top/2058141223.md (33,871 bytes)
-- ADDED bounty/data/offmarket/top/2058251541.md (33,475 bytes)
-- ADDED bounty/data/offmarket/top/2058251541_2058251542_2058251544_2058251545_2058251547_2058251548.md (41,813 bytes)
-- ADDED bounty/data/offmarket/top/2058251542.md (33,473 bytes)
-- ADDED bounty/data/offmarket/top/2058251544.md (33,763 bytes)
-- ADDED bounty/data/offmarket/top/2058251545.md (33,759 bytes)
-- ADDED bounty/data/offmarket/top/2058251580.md (35,035 bytes)
-- ADDED bounty/data/offmarket/top/2058343008.md (33,676 bytes)
-- ADDED bounty/data/offmarket/top/2058343008_2058343009_2058343010_2058343012_2058343015.md (42,477 bytes)
-- ADDED bounty/data/offmarket/top/2058343010.md (33,761 bytes)
-- ADDED bounty/data/offmarket/top/2058343025.md (34,153 bytes)
-- ADDED bounty/data/offmarket/top/2058343025_2058343027_2058343028_2058343030.md (40,492 bytes)
-- ADDED bounty/data/offmarket/top/2058343027.md (33,709 bytes)
-- ADDED bounty/data/offmarket/top/2058343028.md (33,699 bytes)
-- ADDED bounty/data/offmarket/top/2058343030.md (33,699 bytes)
-- ADDED bounty/data/offmarket/top/2058353043.md (33,708 bytes)
-- ADDED bounty/data/offmarket/top/2058353043_2058353045.md (36,699 bytes)
-- ADDED bounty/data/offmarket/top/2058353048.md (33,617 bytes)
-- ADDED bounty/data/offmarket/top/2058353048_2058353049_2058353050_2058353051.md (39,636 bytes)
-- ADDED bounty/data/offmarket/top/2058353049_2058353050_2058353051.md (38,005 bytes)
-- ADDED bounty/data/offmarket/top/2058353051.md (33,755 bytes)
-- ADDED bounty/data/offmarket/top/2058640525.md (34,031 bytes)
-- ADDED bounty/data/offmarket/top/2058721059.md (35,735 bytes)
-- ADDED bounty/data/offmarket/top/2058881542.md (35,056 bytes)
-- ADDED bounty/data/offmarket/top/2058881554.md (35,067 bytes)
+- RESIZED bounty/data/offmarket/index.csv: 6,151,096 bytes, 12,862 rows -> 6,342,341 bytes, 12,862 rows
+- RESIZED bounty/data/offmarket/top/2022780022.md: 34,011 bytes -> 34,360 bytes
+- RESIZED bounty/data/offmarket/top/2022780036.md: 34,317 bytes -> 34,666 bytes
+- RESIZED bounty/data/offmarket/top/2022780037.md: 34,313 bytes -> 34,662 bytes
+- RESIZED bounty/data/offmarket/top/2022780038.md: 34,318 bytes -> 34,667 bytes
+- RESIZED bounty/data/offmarket/top/2022780040.md: 34,341 bytes -> 34,690 bytes
+- RESIZED bounty/data/offmarket/top/2022780041.md: 34,344 bytes -> 34,693 bytes
+- RESIZED bounty/data/offmarket/top/2022780042.md: 34,339 bytes -> 34,688 bytes
+- RESIZED bounty/data/offmarket/top/2022780043.md: 34,361 bytes -> 34,710 bytes
+- RESIZED bounty/data/offmarket/top/2022780044.md: 34,344 bytes -> 34,693 bytes
+- RESIZED bounty/data/offmarket/top/2022780045.md: 34,349 bytes -> 34,698 bytes
+- RESIZED bounty/data/offmarket/top/2022800075.md: 33,564 bytes -> 33,913 bytes
+- RESIZED bounty/data/offmarket/top/2022810006.md: 34,171 bytes -> 34,536 bytes
+- RESIZED bounty/data/offmarket/top/2022860011.md: 34,548 bytes -> 34,897 bytes
+- RESIZED bounty/data/offmarket/top/2022860105.md: 33,333 bytes -> 33,682 bytes
+- RESIZED bounty/data/offmarket/top/2022870014.md: 34,371 bytes -> 34,720 bytes
+- RESIZED bounty/data/offmarket/top/2022870015.md: 34,515 bytes -> 34,864 bytes
+- RESIZED bounty/data/offmarket/top/2022870016.md: 34,364 bytes -> 34,713 bytes
+- RESIZED bounty/data/offmarket/top/2022870017.md: 34,369 bytes -> 34,718 bytes
+- RESIZED bounty/data/offmarket/top/2022870021.md: 34,534 bytes -> 34,883 bytes
+- RESIZED bounty/data/offmarket/top/2022870022.md: 34,491 bytes -> 34,840 bytes
+- RESIZED bounty/data/offmarket/top/2022890170.md: 34,369 bytes -> 34,718 bytes
+- RESIZED bounty/data/offmarket/top/2022940030.md: 34,904 bytes -> 35,269 bytes
+- RESIZED bounty/data/offmarket/top/2023140066.md: 34,485 bytes -> 34,834 bytes
+- RESIZED bounty/data/offmarket/top/2023280032.md: 34,683 bytes -> 35,032 bytes
+- RESIZED bounty/data/offmarket/top/2023470035.md: 34,963 bytes -> 35,328 bytes
+- RESIZED bounty/data/offmarket/top/2023480032.md: 34,157 bytes -> 34,506 bytes
+- RESIZED bounty/data/offmarket/top/2023480034.md: 34,094 bytes -> 34,443 bytes
+- RESIZED bounty/data/offmarket/top/2024000005_2024000007.md: 35,929 bytes -> 36,294 bytes
+- RESIZED bounty/data/offmarket/top/2024100019.md: 34,605 bytes -> 34,954 bytes
+- RESIZED bounty/data/offmarket/top/2024100022.md: 34,593 bytes -> 34,942 bytes
+- RESIZED bounty/data/offmarket/top/2024110009.md: 34,596 bytes -> 34,945 bytes
+- RESIZED bounty/data/offmarket/top/2024230010.md: 34,431 bytes -> 34,780 bytes
+- RESIZED bounty/data/offmarket/top/2024230026.md: 34,895 bytes -> 35,244 bytes
+- RESIZED bounty/data/offmarket/top/2024230034.md: 34,595 bytes -> 34,944 bytes
+- RESIZED bounty/data/offmarket/top/2024230061.md: 34,652 bytes -> 35,001 bytes
+- RESIZED bounty/data/offmarket/top/2024230062.md: 34,651 bytes -> 35,000 bytes
+- RESIZED bounty/data/offmarket/top/2024420065.md: 34,749 bytes -> 35,114 bytes
+- RESIZED bounty/data/offmarket/top/2024470042.md: 33,936 bytes -> 34,285 bytes
+- RESIZED bounty/data/offmarket/top/2024490031.md: 34,337 bytes -> 34,702 bytes
+- RESIZED bounty/data/offmarket/top/2025550025.md: 34,108 bytes -> 34,457 bytes
+- RESIZED bounty/data/offmarket/top/2025550116.md: 34,174 bytes -> 34,523 bytes
+- RESIZED bounty/data/offmarket/top/2025620018.md: 34,043 bytes -> 34,392 bytes
+- RESIZED bounty/data/offmarket/top/2025620019.md: 34,008 bytes -> 34,357 bytes
+- RESIZED bounty/data/offmarket/top/2025620020.md: 34,020 bytes -> 34,369 bytes
+- RESIZED bounty/data/offmarket/top/2025620081.md: 33,814 bytes -> 34,163 bytes
+- RESIZED bounty/data/offmarket/top/2025620082.md: 33,828 bytes -> 34,177 bytes
+- RESIZED bounty/data/offmarket/top/2025620083.md: 33,649 bytes -> 33,998 bytes
+- RESIZED bounty/data/offmarket/top/2025620085.md: 33,817 bytes -> 34,166 bytes
+- RESIZED bounty/data/offmarket/top/2025620094.md: 33,876 bytes -> 34,225 bytes
+- RESIZED bounty/data/offmarket/top/2025790016.md: 34,272 bytes -> 34,621 bytes
+- RESIZED bounty/data/offmarket/top/2026070044.md: 34,565 bytes -> 34,914 bytes
+- RESIZED bounty/data/offmarket/top/2026110035.md: 35,841 bytes -> 36,206 bytes
+- RESIZED bounty/data/offmarket/top/2026110038.md: 34,044 bytes -> 34,393 bytes
+- RESIZED bounty/data/offmarket/top/2026120028.md: 34,050 bytes -> 34,399 bytes
+- RESIZED bounty/data/offmarket/top/2026170049.md: 34,275 bytes -> 34,624 bytes
+- RESIZED bounty/data/offmarket/top/2026170176.md: 34,843 bytes -> 35,192 bytes
+- RESIZED bounty/data/offmarket/top/2026240114.md: 33,985 bytes -> 34,334 bytes
+- RESIZED bounty/data/offmarket/top/2026270002.md: 33,703 bytes -> 34,052 bytes
+- RESIZED bounty/data/offmarket/top/2026270003.md: 33,693 bytes -> 34,042 bytes
+- RESIZED bounty/data/offmarket/top/2026370146.md: 34,493 bytes -> 34,842 bytes
+- RESIZED bounty/data/offmarket/top/2026520016.md: 34,107 bytes -> 34,456 bytes
+- RESIZED bounty/data/offmarket/top/2026520017.md: 34,104 bytes -> 34,453 bytes
+- RESIZED bounty/data/offmarket/top/2026520020.md: 34,148 bytes -> 34,497 bytes
+- RESIZED bounty/data/offmarket/top/2026610022.md: 33,899 bytes -> 34,248 bytes
+- RESIZED bounty/data/offmarket/top/2026620001.md: 33,483 bytes -> 33,832 bytes
+- RESIZED bounty/data/offmarket/top/2026620102.md: 33,795 bytes -> 34,144 bytes
+- RESIZED bounty/data/offmarket/top/2026630038.md: 34,221 bytes -> 34,570 bytes
+- RESIZED bounty/data/offmarket/top/2026660021.md: 34,118 bytes -> 34,467 bytes
+- RESIZED bounty/data/offmarket/top/2026680026.md: 34,419 bytes -> 34,768 bytes
+- RESIZED bounty/data/offmarket/top/2026680027.md: 34,419 bytes -> 34,768 bytes
+- RESIZED bounty/data/offmarket/top/2026690015.md: 34,640 bytes -> 34,989 bytes
+- RESIZED bounty/data/offmarket/top/2026690016.md: 34,547 bytes -> 34,896 bytes
+- RESIZED bounty/data/offmarket/top/2026690017.md: 34,546 bytes -> 34,895 bytes
+- RESIZED bounty/data/offmarket/top/2026690018.md: 34,553 bytes -> 34,902 bytes
+- RESIZED bounty/data/offmarket/top/2026690019.md: 34,382 bytes -> 34,731 bytes
+- RESIZED bounty/data/offmarket/top/2026690021.md: 34,321 bytes -> 34,670 bytes
+- RESIZED bounty/data/offmarket/top/2026690023.md: 34,323 bytes -> 34,672 bytes
+- RESIZED bounty/data/offmarket/top/2026740045.md: 34,662 bytes -> 35,011 bytes
+- RESIZED bounty/data/offmarket/top/2026750054.md: 34,889 bytes -> 35,238 bytes
+- RESIZED bounty/data/offmarket/top/2026750062.md: 34,591 bytes -> 34,940 bytes
+- RESIZED bounty/data/offmarket/top/2026780035.md: 34,011 bytes -> 34,360 bytes
+- RESIZED bounty/data/offmarket/top/2026790045.md: 34,721 bytes -> 35,070 bytes
+- RESIZED bounty/data/offmarket/top/2026790051.md: 33,916 bytes -> 34,265 bytes
+- RESIZED bounty/data/offmarket/top/2026810013.md: 33,792 bytes -> 34,141 bytes
+- RESIZED bounty/data/offmarket/top/2026870020.md: 34,660 bytes -> 35,009 bytes
+- RESIZED bounty/data/offmarket/top/2026870022.md: 34,588 bytes -> 34,937 bytes
+- RESIZED bounty/data/offmarket/top/2026870027.md: 33,737 bytes -> 34,086 bytes
+- RESIZED bounty/data/offmarket/top/2026870028.md: 33,765 bytes -> 34,114 bytes
+- RESIZED bounty/data/offmarket/top/2026870044.md: 33,730 bytes -> 34,079 bytes
+- RESIZED bounty/data/offmarket/top/2026870045.md: 33,765 bytes -> 34,114 bytes
+- RESIZED bounty/data/offmarket/top/2026980067.md: 34,852 bytes -> 35,201 bytes
+- RESIZED bounty/data/offmarket/top/2027000019.md: 34,422 bytes -> 34,771 bytes
+- RESIZED bounty/data/offmarket/top/2027000032.md: 34,296 bytes -> 34,645 bytes
+- RESIZED bounty/data/offmarket/top/2027010031.md: 34,583 bytes -> 34,948 bytes
+- RESIZED bounty/data/offmarket/top/2027060062.md: 35,712 bytes -> 36,077 bytes
+- RESIZED bounty/data/offmarket/top/2027110077.md: 35,187 bytes -> 35,544 bytes
+- RESIZED bounty/data/offmarket/top/2027120139.md: 34,714 bytes -> 35,063 bytes
+- RESIZED bounty/data/offmarket/top/2027260020.md: 34,177 bytes -> 34,526 bytes
+- RESIZED bounty/data/offmarket/top/2027260035.md: 35,135 bytes -> 35,500 bytes
+- RESIZED bounty/data/offmarket/top/2027440035.md: 34,131 bytes -> 34,480 bytes
+- RESIZED bounty/data/offmarket/top/2027440036.md: 34,143 bytes -> 34,492 bytes
+- RESIZED bounty/data/offmarket/top/2027440038.md: 34,140 bytes -> 34,489 bytes
+- RESIZED bounty/data/offmarket/top/2027540022.md: 34,441 bytes -> 34,790 bytes
+- RESIZED bounty/data/offmarket/top/2027630124.md: 34,168 bytes -> 34,517 bytes
+- RESIZED bounty/data/offmarket/top/2027630125.md: 34,173 bytes -> 34,522 bytes
+- RESIZED bounty/data/offmarket/top/2027630126.md: 34,160 bytes -> 34,509 bytes
+- RESIZED bounty/data/offmarket/top/2027630127.md: 34,162 bytes -> 34,511 bytes
+- RESIZED bounty/data/offmarket/top/2027630178.md: 34,140 bytes -> 34,489 bytes
+- RESIZED bounty/data/offmarket/top/2027630180.md: 33,841 bytes -> 34,190 bytes
+- RESIZED bounty/data/offmarket/top/2027630240.md: 34,186 bytes -> 34,535 bytes
+- RESIZED bounty/data/offmarket/top/2027820035.md: 33,702 bytes -> 34,051 bytes
+- RESIZED bounty/data/offmarket/top/2027820074.md: 34,103 bytes -> 34,452 bytes
+- RESIZED bounty/data/offmarket/top/2027820080.md: 34,363 bytes -> 34,712 bytes
+- RESIZED bounty/data/offmarket/top/2027820081.md: 34,360 bytes -> 34,709 bytes
+- RESIZED bounty/data/offmarket/top/2027820092.md: 33,840 bytes -> 34,189 bytes
+- RESIZED bounty/data/offmarket/top/2027820094.md: 33,839 bytes -> 34,188 bytes
+- RESIZED bounty/data/offmarket/top/2027820126.md: 33,821 bytes -> 34,170 bytes
+- RESIZED bounty/data/offmarket/top/2027820131.md: 34,125 bytes -> 34,474 bytes
+- RESIZED bounty/data/offmarket/top/2027820132.md: 34,131 bytes -> 34,480 bytes
+- RESIZED bounty/data/offmarket/top/2027820177.md: 34,353 bytes -> 34,702 bytes
+- RESIZED bounty/data/offmarket/top/2027820198.md: 34,137 bytes -> 34,486 bytes
+- RESIZED bounty/data/offmarket/top/2027830081.md: 34,869 bytes -> 35,218 bytes
+- RESIZED bounty/data/offmarket/top/2027850071.md: 34,647 bytes -> 34,996 bytes
+- RESIZED bounty/data/offmarket/top/2028780216.md: 34,178 bytes -> 34,527 bytes
+- RESIZED bounty/data/offmarket/top/2028800060.md: 34,059 bytes -> 34,408 bytes
+- RESIZED bounty/data/offmarket/top/2029310059.md: 33,829 bytes -> 34,178 bytes
+- RESIZED bounty/data/offmarket/top/2029310060.md: 33,896 bytes -> 34,245 bytes
+- RESIZED bounty/data/offmarket/top/2029310061.md: 33,841 bytes -> 34,190 bytes
+- RESIZED bounty/data/offmarket/top/2029350034.md: 34,423 bytes -> 34,772 bytes
+- RESIZED bounty/data/offmarket/top/2029630040.md: 34,848 bytes -> 35,197 bytes
+- RESIZED bounty/data/offmarket/top/2029680038.md: 34,432 bytes -> 34,781 bytes
+- RESIZED bounty/data/offmarket/top/2029710028.md: 34,312 bytes -> 34,661 bytes
+- RESIZED bounty/data/offmarket/top/2029710055.md: 34,849 bytes -> 35,198 bytes
+- RESIZED bounty/data/offmarket/top/2029790029.md: 34,484 bytes -> 34,833 bytes
+- RESIZED bounty/data/offmarket/top/2029930027.md: 34,367 bytes -> 34,716 bytes
+- RESIZED bounty/data/offmarket/top/2030230057.md: 34,205 bytes -> 34,554 bytes
+- RESIZED bounty/data/offmarket/top/2030230069.md: 34,505 bytes -> 34,854 bytes
+- RESIZED bounty/data/offmarket/top/2030500063.md: 34,806 bytes -> 35,155 bytes
+- RESIZED bounty/data/offmarket/top/2030550063.md: 35,298 bytes -> 35,655 bytes
+- RESIZED bounty/data/offmarket/top/2030670059.md: 34,140 bytes -> 34,489 bytes
+- RESIZED bounty/data/offmarket/top/2030670060.md: 34,208 bytes -> 34,557 bytes
+- RESIZED bounty/data/offmarket/top/2030760003.md: 34,045 bytes -> 34,394 bytes
+- RESIZED bounty/data/offmarket/top/2030770031.md: 35,220 bytes -> 35,585 bytes
+- RESIZED bounty/data/offmarket/top/2030770034.md: 34,082 bytes -> 34,447 bytes
+- RESIZED bounty/data/offmarket/top/2030770058.md: 35,240 bytes -> 35,597 bytes
+- RESIZED bounty/data/offmarket/top/2030900047.md: 34,153 bytes -> 34,502 bytes
+- RESIZED bounty/data/offmarket/top/2031140049.md: 34,782 bytes -> 35,131 bytes
+- RESIZED bounty/data/offmarket/top/2031140051.md: 34,806 bytes -> 35,155 bytes
+- RESIZED bounty/data/offmarket/top/2031140097.md: 34,807 bytes -> 35,156 bytes
+- RESIZED bounty/data/offmarket/top/2031150052.md: 33,992 bytes -> 34,341 bytes
+- RESIZED bounty/data/offmarket/top/2031880002.md: 34,877 bytes -> 35,226 bytes
+- RESIZED bounty/data/offmarket/top/2031880003.md: 34,862 bytes -> 35,211 bytes
+- RESIZED bounty/data/offmarket/top/2031990014.md: 34,410 bytes -> 34,759 bytes
+- RESIZED bounty/data/offmarket/top/2031990147.md: 34,161 bytes -> 34,510 bytes
+- RESIZED bounty/data/offmarket/top/2032010007.md: 34,406 bytes -> 34,755 bytes
+- RESIZED bounty/data/offmarket/top/2032010009.md: 34,583 bytes -> 34,932 bytes
+- RESIZED bounty/data/offmarket/top/2032010011.md: 34,638 bytes -> 34,987 bytes
+- RESIZED bounty/data/offmarket/top/2032080020.md: 34,644 bytes -> 34,993 bytes
+- RESIZED bounty/data/offmarket/top/2032090044.md: 34,796 bytes -> 35,145 bytes
+- RESIZED bounty/data/offmarket/top/2032120062.md: 34,387 bytes -> 34,736 bytes
+- RESIZED bounty/data/offmarket/top/2032190103.md: 33,394 bytes -> 33,743 bytes
+- RESIZED bounty/data/offmarket/top/2032190136.md: 33,746 bytes -> 34,095 bytes
+- RESIZED bounty/data/offmarket/top/2032190137.md: 33,742 bytes -> 34,091 bytes
+- RESIZED bounty/data/offmarket/top/2032190226.md: 34,018 bytes -> 34,367 bytes
+- RESIZED bounty/data/offmarket/top/2032400024.md: 34,450 bytes -> 34,799 bytes
+- RESIZED bounty/data/offmarket/top/2032530115.md: 34,826 bytes -> 35,175 bytes
+- RESIZED bounty/data/offmarket/top/2032530140.md: 34,029 bytes -> 34,378 bytes
+- RESIZED bounty/data/offmarket/top/2032530328.md: 34,027 bytes -> 34,376 bytes
+- RESIZED bounty/data/offmarket/top/2032540043.md: 33,938 bytes -> 34,295 bytes
+- RESIZED bounty/data/offmarket/top/2032540078.md: 33,984 bytes -> 34,333 bytes
+- RESIZED bounty/data/offmarket/top/2032550041.md: 34,042 bytes -> 34,391 bytes
+- RESIZED bounty/data/offmarket/top/2032550043.md: 34,300 bytes -> 34,649 bytes
+- RESIZED bounty/data/offmarket/top/2032580171.md: 34,333 bytes -> 34,682 bytes
+- RESIZED bounty/data/offmarket/top/2032580172.md: 34,403 bytes -> 34,752 bytes
+- RESIZED bounty/data/offmarket/top/2032580173.md: 34,403 bytes -> 34,752 bytes
+- RESIZED bounty/data/offmarket/top/2032580174.md: 34,337 bytes -> 34,686 bytes
+- RESIZED bounty/data/offmarket/top/2032580187.md: 34,057 bytes -> 34,406 bytes
+- RESIZED bounty/data/offmarket/top/2032610115.md: 34,042 bytes -> 34,391 bytes
+- RESIZED bounty/data/offmarket/top/2032610141.md: 34,359 bytes -> 34,708 bytes
+- RESIZED bounty/data/offmarket/top/2032630097.md: 34,212 bytes -> 34,561 bytes
+- RESIZED bounty/data/offmarket/top/2032630110.md: 34,205 bytes -> 34,554 bytes
+- RESIZED bounty/data/offmarket/top/2032630156.md: 34,891 bytes -> 35,240 bytes
+- RESIZED bounty/data/offmarket/top/2032800006.md: 33,666 bytes -> 34,015 bytes
+- RESIZED bounty/data/offmarket/top/2032830072.md: 33,892 bytes -> 34,241 bytes
+- RESIZED bounty/data/offmarket/top/2032830073.md: 33,920 bytes -> 34,269 bytes
+- RESIZED bounty/data/offmarket/top/2032830095.md: 34,087 bytes -> 34,436 bytes
+- RESIZED bounty/data/offmarket/top/2032840045.md: 34,301 bytes -> 34,650 bytes
+- RESIZED bounty/data/offmarket/top/2032850036.md: 33,662 bytes -> 34,027 bytes
+- RESIZED bounty/data/offmarket/top/2032960005.md: 33,740 bytes -> 34,089 bytes
+- RESIZED bounty/data/offmarket/top/2032960064.md: 33,791 bytes -> 34,140 bytes
+- RESIZED bounty/data/offmarket/top/2032970006.md: 34,297 bytes -> 34,646 bytes
+- RESIZED bounty/data/offmarket/top/2033000064.md: 33,749 bytes -> 34,098 bytes
+- RESIZED bounty/data/offmarket/top/2033030041.md: 35,729 bytes -> 36,094 bytes
+- RESIZED bounty/data/offmarket/top/2037110062.md: 33,655 bytes -> 34,004 bytes
+- RESIZED bounty/data/offmarket/top/2037110063.md: 33,656 bytes -> 34,005 bytes
+- RESIZED bounty/data/offmarket/top/2037110064.md: 33,662 bytes -> 34,011 bytes
+- RESIZED bounty/data/offmarket/top/2037120014.md: 33,666 bytes -> 34,015 bytes
+- RESIZED bounty/data/offmarket/top/2037120015.md: 33,734 bytes -> 34,083 bytes
+- RESIZED bounty/data/offmarket/top/2037120016.md: 33,652 bytes -> 34,001 bytes
+- RESIZED bounty/data/offmarket/top/2037120017.md: 33,656 bytes -> 34,005 bytes
+- RESIZED bounty/data/offmarket/top/2037120023.md: 33,661 bytes -> 34,010 bytes
+- RESIZED bounty/data/offmarket/top/2037120024.md: 33,653 bytes -> 34,002 bytes
+- RESIZED bounty/data/offmarket/top/2037170036.md: 34,632 bytes -> 34,981 bytes
+- RESIZED bounty/data/offmarket/top/2037370048.md: 33,456 bytes -> 33,805 bytes
+- RESIZED bounty/data/offmarket/top/2037420038.md: 33,614 bytes -> 33,963 bytes
+- RESIZED bounty/data/offmarket/top/2037470038.md: 34,473 bytes -> 34,822 bytes
+- RESIZED bounty/data/offmarket/top/2037470039.md: 34,473 bytes -> 34,822 bytes
+- RESIZED bounty/data/offmarket/top/2037690027.md: 34,580 bytes -> 34,929 bytes
+- RESIZED bounty/data/offmarket/top/2037690045.md: 34,240 bytes -> 34,589 bytes
+- RESIZED bounty/data/offmarket/top/2037700001.md: 34,378 bytes -> 34,727 bytes
+- RESIZED bounty/data/offmarket/top/2037700061.md: 34,611 bytes -> 34,960 bytes
+- RESIZED bounty/data/offmarket/top/2037700062.md: 34,346 bytes -> 34,695 bytes
+- RESIZED bounty/data/offmarket/top/2037710007.md: 34,544 bytes -> 34,909 bytes
+- RESIZED bounty/data/offmarket/top/2037780035.md: 34,157 bytes -> 34,506 bytes
+- RESIZED bounty/data/offmarket/top/2037780036.md: 34,161 bytes -> 34,510 bytes
+- RESIZED bounty/data/offmarket/top/2037780039.md: 33,679 bytes -> 34,028 bytes
+- RESIZED bounty/data/offmarket/top/2037810035.md: 33,921 bytes -> 34,270 bytes
+- RESIZED bounty/data/offmarket/top/2037940063.md: 33,665 bytes -> 34,014 bytes
+- RESIZED bounty/data/offmarket/top/2038010081.md: 33,924 bytes -> 34,273 bytes
+- RESIZED bounty/data/offmarket/top/2038010082.md: 33,588 bytes -> 33,945 bytes
+- RESIZED bounty/data/offmarket/top/2038620065.md: 34,832 bytes -> 35,189 bytes
+- RESIZED bounty/data/offmarket/top/2038660072.md: 33,692 bytes -> 34,041 bytes
+- RESIZED bounty/data/offmarket/top/2038680004.md: 34,325 bytes -> 34,674 bytes
+- RESIZED bounty/data/offmarket/top/2038680005.md: 34,328 bytes -> 34,677 bytes
+- RESIZED bounty/data/offmarket/top/2038720034.md: 34,344 bytes -> 34,693 bytes
+- RESIZED bounty/data/offmarket/top/2038720037.md: 34,780 bytes -> 35,129 bytes
+- RESIZED bounty/data/offmarket/top/2038900007.md: 34,095 bytes -> 34,444 bytes
+- RESIZED bounty/data/offmarket/top/2040580025.md: 34,991 bytes -> 35,356 bytes
+- RESIZED bounty/data/offmarket/top/2040580027.md: 34,927 bytes -> 35,292 bytes
+- RESIZED bounty/data/offmarket/top/2040620038.md: 34,228 bytes -> 34,577 bytes
+- RESIZED bounty/data/offmarket/top/2044410057.md: 34,510 bytes -> 34,859 bytes
+- RESIZED bounty/data/offmarket/top/2045140035.md: 34,704 bytes -> 35,053 bytes
+- RESIZED bounty/data/offmarket/top/2045140036.md: 34,702 bytes -> 35,051 bytes
+- RESIZED bounty/data/offmarket/top/2045140037.md: 34,707 bytes -> 35,056 bytes
+- RESIZED bounty/data/offmarket/top/2045140038.md: 34,719 bytes -> 35,068 bytes
+- RESIZED bounty/data/offmarket/top/2045140042.md: 34,517 bytes -> 34,866 bytes
+- RESIZED bounty/data/offmarket/top/2045660038.md: 33,536 bytes -> 33,885 bytes
+- RESIZED bounty/data/offmarket/top/2045660039.md: 33,471 bytes -> 33,820 bytes
+- RESIZED bounty/data/offmarket/top/2045660051.md: 33,730 bytes -> 34,079 bytes
+- RESIZED bounty/data/offmarket/top/2045660053.md: 33,741 bytes -> 34,090 bytes
+- RESIZED bounty/data/offmarket/top/2045900033.md: 33,907 bytes -> 34,256 bytes
+- RESIZED bounty/data/offmarket/top/2045900049.md: 34,032 bytes -> 34,381 bytes
+- RESIZED bounty/data/offmarket/top/2045900051.md: 33,892 bytes -> 34,241 bytes
+- RESIZED bounty/data/offmarket/top/2047330008.md: 34,824 bytes -> 35,173 bytes
+- RESIZED bounty/data/offmarket/top/2047330010.md: 33,588 bytes -> 33,937 bytes
+- RESIZED bounty/data/offmarket/top/2047330011.md: 33,588 bytes -> 33,937 bytes
+- RESIZED bounty/data/offmarket/top/2047340068.md: 33,858 bytes -> 34,207 bytes
+- RESIZED bounty/data/offmarket/top/2047360065.md: 33,731 bytes -> 34,080 bytes
+- RESIZED bounty/data/offmarket/top/2047620015.md: 33,798 bytes -> 34,147 bytes
+- RESIZED bounty/data/offmarket/top/2047620077.md: 33,459 bytes -> 33,808 bytes
+- RESIZED bounty/data/offmarket/top/2048310073.md: 34,644 bytes -> 34,993 bytes
+- RESIZED bounty/data/offmarket/top/2048350013.md: 34,076 bytes -> 34,425 bytes
+- RESIZED bounty/data/offmarket/top/2048350014.md: 33,846 bytes -> 34,195 bytes
+- RESIZED bounty/data/offmarket/top/2048350015.md: 33,796 bytes -> 34,145 bytes
+- RESIZED bounty/data/offmarket/top/2048350016.md: 33,809 bytes -> 34,158 bytes
+- RESIZED bounty/data/offmarket/top/2048350017.md: 33,807 bytes -> 34,156 bytes
+- RESIZED bounty/data/offmarket/top/2048460013.md: 34,270 bytes -> 34,627 bytes
+- RESIZED bounty/data/offmarket/top/2049960075.md: 33,692 bytes -> 34,041 bytes
+- RESIZED bounty/data/offmarket/top/2049960076.md: 33,698 bytes -> 34,047 bytes
+- RESIZED bounty/data/offmarket/top/2049960077.md: 33,567 bytes -> 33,916 bytes
+- RESIZED bounty/data/offmarket/top/2049960078.md: 33,560 bytes -> 33,909 bytes
+- RESIZED bounty/data/offmarket/top/2049960079.md: 33,569 bytes -> 33,918 bytes
+- RESIZED bounty/data/offmarket/top/2049960080.md: 33,552 bytes -> 33,901 bytes
+- RESIZED bounty/data/offmarket/top/2049970028.md: 34,348 bytes -> 34,697 bytes
+- RESIZED bounty/data/offmarket/top/2049990064.md: 34,695 bytes -> 35,044 bytes
+- RESIZED bounty/data/offmarket/top/2050430039.md: 34,283 bytes -> 34,632 bytes
+- RESIZED bounty/data/offmarket/top/2050840053.md: 34,981 bytes -> 35,346 bytes
+- RESIZED bounty/data/offmarket/top/2050840054.md: 34,765 bytes -> 35,122 bytes
+- RESIZED bounty/data/offmarket/top/2050840055.md: 34,763 bytes -> 35,120 bytes
+- RESIZED bounty/data/offmarket/top/2050840056.md: 34,674 bytes -> 35,031 bytes
+- RESIZED bounty/data/offmarket/top/2050840057.md: 34,672 bytes -> 35,029 bytes
+- RESIZED bounty/data/offmarket/top/2050870022.md: 36,368 bytes -> 36,733 bytes
+- RESIZED bounty/data/offmarket/top/2050870033.md: 36,169 bytes -> 36,534 bytes
+- RESIZED bounty/data/offmarket/top/2050870065.md: 36,102 bytes -> 36,467 bytes
+- RESIZED bounty/data/offmarket/top/2051090027.md: 33,595 bytes -> 33,944 bytes
+- RESIZED bounty/data/offmarket/top/2051100004.md: 34,201 bytes -> 34,550 bytes
+- RESIZED bounty/data/offmarket/top/2051120032.md: 33,967 bytes -> 34,316 bytes
+- RESIZED bounty/data/offmarket/top/2051130025.md: 34,453 bytes -> 34,802 bytes
+- RESIZED bounty/data/offmarket/top/2051130027.md: 34,120 bytes -> 34,469 bytes
+- RESIZED bounty/data/offmarket/top/2053060023.md: 36,302 bytes -> 36,667 bytes
+- RESIZED bounty/data/offmarket/top/2057160363.md: 33,884 bytes -> 34,233 bytes
+- RESIZED bounty/data/offmarket/top/2057250906.md: 33,642 bytes -> 33,991 bytes
+- RESIZED bounty/data/offmarket/top/2057310860_2057310862.md: 34,766 bytes -> 35,115 bytes
+- RESIZED bounty/data/offmarket/top/2057700092.md: 33,863 bytes -> 34,212 bytes
+- RESIZED bounty/data/offmarket/top/2058011035_2058011036.md: 36,445 bytes -> 36,810 bytes
+- RESIZED bounty/data/offmarket/top/2058011036.md: 33,956 bytes -> 34,321 bytes
+- RESIZED bounty/data/offmarket/top/2058011050.md: 34,305 bytes -> 34,670 bytes
+- RESIZED bounty/data/offmarket/top/2058021301.md: 34,001 bytes -> 34,350 bytes
+- RESIZED bounty/data/offmarket/top/2058021302.md: 34,729 bytes -> 35,094 bytes
+- RESIZED bounty/data/offmarket/top/2058031004.md: 33,570 bytes -> 33,919 bytes
+- RESIZED bounty/data/offmarket/top/2058141101.md: 35,365 bytes -> 35,730 bytes
+- RESIZED bounty/data/offmarket/top/2058141102.md: 33,728 bytes -> 34,085 bytes
+- RESIZED bounty/data/offmarket/top/2058141189.md: 34,247 bytes -> 34,612 bytes
+- RESIZED bounty/data/offmarket/top/2058141204.md: 34,104 bytes -> 34,469 bytes
+- RESIZED bounty/data/offmarket/top/2058141206.md: 34,283 bytes -> 34,648 bytes
+- RESIZED bounty/data/offmarket/top/2058141208.md: 33,801 bytes -> 34,150 bytes
+- RESIZED bounty/data/offmarket/top/2058141221.md: 33,811 bytes -> 34,160 bytes
+- RESIZED bounty/data/offmarket/top/2058141222.md: 33,300 bytes -> 33,649 bytes
+- RESIZED bounty/data/offmarket/top/2058141223.md: 33,871 bytes -> 34,236 bytes
+- RESIZED bounty/data/offmarket/top/2058251541.md: 33,475 bytes -> 33,824 bytes
+- RESIZED bounty/data/offmarket/top/2058251542.md: 33,473 bytes -> 33,822 bytes
+- RESIZED bounty/data/offmarket/top/2058251544.md: 33,763 bytes -> 34,112 bytes
+- RESIZED bounty/data/offmarket/top/2058251545.md: 33,759 bytes -> 34,108 bytes
+- RESIZED bounty/data/offmarket/top/2058251580.md: 35,035 bytes -> 35,400 bytes
+- RESIZED bounty/data/offmarket/top/2058343008.md: 33,676 bytes -> 34,025 bytes
+- RESIZED bounty/data/offmarket/top/2058343010.md: 33,761 bytes -> 34,110 bytes
+- RESIZED bounty/data/offmarket/top/2058343025.md: 34,153 bytes -> 34,502 bytes
+- RESIZED bounty/data/offmarket/top/2058343027.md: 33,709 bytes -> 34,058 bytes
+- RESIZED bounty/data/offmarket/top/2058343028.md: 33,699 bytes -> 34,048 bytes
+- RESIZED bounty/data/offmarket/top/2058343030.md: 33,699 bytes -> 34,048 bytes
+- RESIZED bounty/data/offmarket/top/2058353043.md: 33,708 bytes -> 34,057 bytes
+- RESIZED bounty/data/offmarket/top/2058353048.md: 33,617 bytes -> 33,966 bytes
+- RESIZED bounty/data/offmarket/top/2058353051.md: 33,755 bytes -> 34,104 bytes
+- RESIZED bounty/data/offmarket/top/2058640525.md: 34,031 bytes -> 34,380 bytes
+- RESIZED bounty/data/offmarket/top/2058721059.md: 35,735 bytes -> 36,100 bytes
+- RESIZED bounty/data/offmarket/top/2058881542.md: 35,056 bytes -> 35,421 bytes
+- RESIZED bounty/data/offmarket/top/2058881554.md: 35,067 bytes -> 35,432 bytes
 
 ## Input-size guard (portfolio)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-PASS: 3 inputs within the rule (baseline run)
+PASS: 3 inputs within the rule
 
 ## Result (portfolio)
 
