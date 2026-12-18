@@ -1,14 +1,11 @@
-# Guarded run: full_run (2026-12-18T18:20:06Z)
+# Guarded run: full_run (2026-12-18T18:32:28Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-18T18:05:27Z at code 1c1c85109. Inputs watched: 707 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-18T18:31:53Z at code 3a1737c66. Inputs watched: 707 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/item-a-yonkers-map-g-lmx-heights.md (5,242 bytes)
-- ADDED bounty/inbox/item-b-yonkers-dmx-walking-distance-tiers.md (5,200 bytes)
-- ADDED bounty/inbox/item-c-danbury-mu-tod-80ft-height.md (4,367 bytes)
-- ADDED bounty/inbox/item-d-danbury-mu-tod-map-exhibit.md (2,927 bytes)
+- RESIZED bounty/rules/expansion/towns/danbury_rules.json: 160,773 bytes, 19 keys -> 180,859 bytes, 19 keys
 
 ## Input-size guard (full_run)
 

@@ -175,6 +175,12 @@ def fb_recompute(t, k, d, lot):
         if "_MB" not in globals(): _MB = {r["printkey"]: int(r["mapb_ft"]) for r in csv.DictReader(open(P("snapshot", "yonkers", "mapb_heights_tmp0811.csv")))}
         h = _MB.get(k, 66)
         if h in (100, 120, 150, 200): bsf += min(12000.0, fp) * ((1 + (h - 12) // 10) - st)
+    if t == "yonkers" and d == "L-MX":   # Map G total heights (§43-238B): 35 ft = 3 stories, 55 ft = 5, 90 ft = the 6-story base plus one tower to 8 stories
+        global _MG
+        if "_MG" not in globals(): _MG = {r["printkey"]: r["mapg_ft"] for r in csv.DictReader(open(P("snapshot", "yonkers", "mapg_heights.csv")))}
+        h = int(_MG.get(k) or 65); s2 = {35: 3, 55: 5}.get(h, st)
+        bsf = fp * s2
+        if h == 90: bsf += min(12000.0, fp) * 2
     return math.floor(bsf / DIV), bsf
 def recompute(l):
     t, k = l["tk"], l["key"]

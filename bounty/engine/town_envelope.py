@@ -117,6 +117,12 @@ def env_far(r, lot):
         if bind: return u, bsf, f"{r['cite']}: {how}" + (f"; {r['note']}" if r.get("note") else "") + f"; LAWFUL COUNT: units = {'net ' if r.get('net') else ''}lot / {per:,} SF of land per unit ({r['cite']})"
         return u, bsf, f"{r['cite']}: {how}; BSF / 795 SF avg gross where no town rule sets the count" + (f"; {r['note']}" if r.get("note") else "") + f"; DENSITY ALLOWS: {u2} units at {per:,} SF of {'net ' if r.get('net') else ''}land per unit ({r['cite']})"
     return u, bsf, f"{r['cite']}: {how}; BSF / 795 SF avg gross where no town rule sets the count" + (f"; {r['note']}" if r.get("note") else "")
+# Table 43-8 Note 4 tiers for lots of 1 acre or more in the Map B maximum height district (Muse item B, Dec 18). Walking distance is over public street sidewalks;
+# straight-line distance (station point: MTA Rail Stations, data.ny.gov wxmd-5cpm, Yonkers 0YK, 40.936833 / -73.901741) is a lower bound on it, so it can rule a tier out, never in.
+NOTE4 = {
+ "1.-495-125": "1.45 acres; nearest lot line 2,040 ft straight-line from the station, so the walk exceeds 1/8 mile (660 ft) and tier a (435 ft, 1 acre) is out; tiers b (1.5 acres) and c (4 acres) need more lot area; Note 4 gives no height",
+ "1.-485-1": "4.82 acres; nearest lot line 1,681 ft straight-line from the station, so the walk exceeds 1/8 mile and tier a is out; tier b (300 ft, walk 1/8 to 1/3 mile) or tier c (400 ft, walk 1/3 to 1/2 mile) or neither turns on the walking distance over public street sidewalks, NOT MEASURED (HELD as a named open item: no sidewalk network in hand); tower footprints would follow §43-221B(3)(a) for the same band",
+}
 def build(town):
     rows = []
     par = {p["printkey"]: p for p in csv.DictReader(open(P(f"snapshot/{town}/parcels.csv")))}
@@ -135,6 +141,7 @@ def build(town):
         GEOM = _geom("yonkers")
         RZ = {r["printkey"]: r for r in csv.DictReader(open(P("snapshot/yonkers/tmp0811_rezoned.csv")))}
         MB = {r["printkey"]: r for r in csv.DictReader(open(P("snapshot/yonkers/mapb_heights_tmp0811.csv")))}
+        MG = {r["printkey"]: r for r in csv.DictReader(open(P("snapshot/yonkers/mapg_heights.csv")))}   # Map G traced onto the L-MX parcels (bounty/geo/trace/yonkers/yk_mapg.py)
         for p in par.values():
             dist = (p.get("district") or "").strip(); lot = float(p.get("lot_sf") or 0)
             fl = [f"district source: {p.get('district_source')} (City zoning layer, Muse-verified 2026-12-09)"]
@@ -147,7 +154,21 @@ def build(town):
                 rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis=p.get("district_source"), county_overlay="", lot_sf=int(lot),
                                  units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl + ["min apartment 350 SF (Table 43-3)"]), owner=p.get("owner"), **{"class": p.get("class")}))
             elif dist in FB_YK:
-                r_ = FB_YK[dist]; st = stories_from_ft(r_["h"]); u, bsf, how = env_fb(r_, GEOM.get(p["printkey"]), lot, st)
+                r_ = FB_YK[dist]; st = stories_from_ft(r_["h"])
+                mg = MG.get(p["printkey"]) if dist == "L-MX" else None
+                if mg and mg["mapg_ft"] in ("35", "55"):   # Map G heights are TOTAL permitted heights (§43-238B; Muse item A, Dec 18): 35 / 55 ft areas sit below the 65 ft base
+                    st = stories_from_ft(int(mg["mapg_ft"]))
+                u, bsf, how = env_fb(r_, GEOM.get(p["printkey"]), lot, st)
+                if mg and bsf is not None:
+                    gft = int(mg["mapg_ft"] or mg["lowest_ft"])
+                    if gft == 90 and mg["mapg_ft"]:
+                        podium = bsf / st; tw = min(12000.0, podium); extra = stories_from_ft(90) - st
+                        bsf = bsf + tw * extra; u = math.floor(bsf / DIV)
+                        how += (f"; Map G (43 Attachment 19) reads 90 ft (a total permitted height, §43-238B) on {float(mg['share']):.0%} of the lot: first 65 ft at the base, one tower above it, footprint {tw:,.0f} SF "
+                                f"(the lesser of the 12,000 SF residential tower cap, §43-238B(2)(a), and the podium) x {extra} more stories ({stories_from_ft(90)} stories at 90 ft by the same convention) = {bsf:,.0f} SF total; units at 795 SF/unit")
+                    elif mg["mapg_ft"] in ("35", "55"):
+                        how += f"; Map G (43 Attachment 19) reads {mg['mapg_ft']} ft on {float(mg['share']):.0%} of the lot: a TOTAL permitted height below the 65 ft base (§43-238B; Table 43-3 note 6), so {st} stories"
+                    if mg["mix"].count(":") > 1: how += f"; Map G colours on this lot: {mg['mix']} (the area holding 80% or more governs, as for Map B)"
                 mb = MB.get(p["printkey"]) if dist in ("D-MX", "UR-HD") else None
                 if mb and bsf is not None:
                     hft = int(mb["mapb_ft"])
@@ -157,12 +178,17 @@ def build(town):
                         how += (f"; Map B (as amended by TMP-0811, Exhibit B) reads {hft} ft on {float(mb['share']):.0%} of the lot: one tower above 66 ft, footprint {tw:,.0f} SF (the lesser of the 12,000 SF residential tower cap, §43-221B, and the podium) x {extra} more stories "
                                 f"({stories_from_ft(hft)} stories at {hft} ft by the same convention) = {bsf:,.0f} SF total; units at 795 SF/unit; second and further towers (60 ft apart) and the 5 ft upper-floor setback not priced")
                     elif hft in (250, 300):
-                        how += f"; Map B reads {hft} ft* (maximum height district) on {float(mb['share']):.0%} of the lot: tower footprints there turn on lot size and walking distance to the Yonkers Metro-North station (§43-221B), not measured here, so only the 66 ft base is priced"
+                        ac = lot / 43560; nt = NOTE4.get(p["printkey"])
+                        if ac < 1.0:
+                            how += (f"; Map B reads {hft} ft* (maximum height district) on {float(mb['share']):.0%} of the lot: height there is set by Table 43-8 Note 4 (Ord. No. 4-2023), whose tiers need a lot of 1 acre or more "
+                                    f"(435 ft within 1/8 mile walk of the Yonkers Metro-North station, 1 acre; 300 ft at 1/8 to 1/3 mile, 1.5 acres; 400 ft at 1/3 to 1/2 mile, 4 acres); this lot is {ac:.2f} acres, so Note 4 gives no height and the 66 ft base governs")
+                        else:
+                            how += f"; Map B reads {hft} ft* (maximum height district) on {float(mb['share']):.0%} of the lot ({ac:.2f} acres): Table 43-8 Note 4 (Ord. No. 4-2023) tiers apply; {nt}; the 66 ft base is priced (the floor in every case)"
                     else:
                         how += ("; Map B (as amended by TMP-0811) reads the 66 ft base here" if float(mb["share"]) >= 0.8 else f"; Map B colours on this lot are mixed ({mb['mix']}), under the 80% rule, so only the 66 ft base is priced")
                 if dist == "L-MX" and r_.get("cov"): how = how  # coverage applied in env_fb
                 fl2 = fl + ["min apartment 350 SF (Table 43-3)", f"stories read from the {r_['h']} ft base height at a 12 ft ground floor + 10 ft floors (convention)",
-                            ("heights read from Map B as amended by TMP-0811 (Exhibit B, City Planning Bureau), traced onto the parcels" if dist != "L-MX" else "Map G height districts and the Ludlow/Bridge 100 ft commuter-parking bonus not priced"),
+                            ("heights read from Map B as amended by TMP-0811 (Exhibit B, City Planning Bureau), traced onto the parcels" if dist != "L-MX" else "heights from Map G (43 Attachment 19; totals, §43-238B), traced onto the parcels; the Ludlow / Bridge Street 100 ft commuter-parking bonus (§43-238C) not priced"),
                             "Map C added sidewalk width and Map A key-street frontage rules are design constraints, not deducted"]
                 rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis=p.get("district_source"), county_overlay="", lot_sf=int(lot),
                                  units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl2), owner=p.get("owner"), **{"class": p.get("class")}))
