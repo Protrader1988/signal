@@ -1,4 +1,4 @@
-# Guarded run: town_parcels@yonkers-geom (2026-12-18T02:18:24Z)
+# Guarded run: town_parcels@yonkers-geom (2026-12-18T02:32:13Z)
 
 ## Input changes since last run (town_parcels@yonkers-geom)
 
@@ -6,7 +6,7 @@ Last run: no previous run at code n/a. Inputs watched: 1 files under bounty/rule
 Threshold for a resize line: more than 1% in bytes.
 
 - Baseline: first guarded run; 1 input files recorded.
-- ADDED bounty/rules/expansion/towns/yonkers-geom_snapshot.json (328 bytes, 5 keys)
+- ADDED bounty/rules/expansion/towns/yonkers-geom_snapshot.json (743 bytes, 5 keys)
 
 ## Input-size guard (town_parcels@yonkers-geom)
 
@@ -16,4 +16,4 @@ PASS: 1 inputs within the rule (baseline run)
 
 ## Result (town_parcels@yonkers-geom)
 
-FAILED (exit 124; bounty/snapshot/yonkers-geom/parcels.csv was not produced): every declared output restored byte-identical to its state before the run
+OK: exit 0; outputs verified (1 declared)

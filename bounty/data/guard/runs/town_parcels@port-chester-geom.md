@@ -1,4 +1,4 @@
-# Guarded run: town_parcels@port-chester-geom (2026-12-18T02:27:31Z)
+# Guarded run: town_parcels@port-chester-geom (2026-12-18T02:30:28Z)
 
 ## Input changes since last run (town_parcels@port-chester-geom)
 
@@ -6,7 +6,7 @@ Last run: no previous run at code n/a. Inputs watched: 1 files under bounty/rule
 Threshold for a resize line: more than 1% in bytes.
 
 - Baseline: first guarded run; 1 input files recorded.
-- ADDED bounty/rules/expansion/towns/port-chester-geom_snapshot.json (352 bytes, 5 keys)
+- ADDED bounty/rules/expansion/towns/port-chester-geom_snapshot.json (745 bytes, 5 keys)
 
 ## Input-size guard (town_parcels@port-chester-geom)
 
