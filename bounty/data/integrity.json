@@ -1,14 +1,14 @@
 {
- "generated_utc": "2026-12-18T16:24:36Z",
+ "generated_utc": "2026-12-18T16:28:18Z",
  "verdict": "CONFLICTS",
- "count": 23,
+ "count": 26,
  "acris_good_through": "2026-11-30",
  "by_check": {
-  "schema": 6,
+  "schema": 7,
   "duplicate": 2,
-  "status": 1,
+  "status": 2,
   "sale-price": 8,
-  "church": 3,
+  "church": 4,
   "board": 3
  },
  "conflicts": [
@@ -67,6 +67,15 @@
    "fix": "quote any value containing a comma"
   },
   {
+   "check": "schema",
+   "file": "screen.csv",
+   "row": null,
+   "bbl": "",
+   "address": "",
+   "detail": "expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score",
+   "fix": "restore the columns (downstream readers use them)"
+  },
+  {
    "check": "duplicate",
    "file": "offmarket.csv",
    "row": 235,
@@ -83,6 +92,15 @@
    "address": "2968 3 Avenue",
    "detail": "BBL 2023620150 appears on lines 25 and 254",
    "fix": "merge the rows or mark one superseded"
+  },
+  {
+   "check": "status",
+   "file": "evaluated.csv",
+   "row": 157,
+   "bbl": "2032730109",
+   "address": "2800 Webster Avenue",
+   "detail": "ledger says SOLD (2026-06-11) but evaluated.csv line 157 still carries it",
+   "fix": "mark SOLD in evaluated.csv (or remove from targets)"
   },
   {
    "check": "status",
@@ -169,6 +187,15 @@
    "check": "church",
    "file": "listings.csv",
    "row": 77,
+   "bbl": "2026400024",
+   "address": "690 & 698 E 166th St",
+   "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD",
+   "fix": "hold out of targets unless buildability AND availability are verified in church_cleared.csv"
+  },
+  {
+   "check": "church",
+   "file": "screen.csv",
+   "row": 34,
    "bbl": "2026400024",
    "address": "690 & 698 E 166th St",
    "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD",
