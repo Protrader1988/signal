@@ -14,20 +14,20 @@ const check = (id, name, bad) => { if (bad.length) { fail++; console.log(`FAIL  
 const sec = (md, n) => { const m = md.split(/\n## /).find((s) => s.startsWith(`${n}.`)); return m || ""; };
 
 const B = files.map((f) => ({ f, key: f.replace(/\.md$/, ""), md: fs.readFileSync(new URL(f, dir), "utf8") })).map((b) => ({ ...b, row: rows[b.key] || {} }));
-const decided = B.filter((b) => /^- (PURSUE|OVER-ASK|PASS|UNVERIFIABLE):/m.test(sec(b.md, 10)) && !/KILLED \(status\.csv\)/.test(b.md));
+const decided = B.filter((b) => /^- (PURSUE|IN-SCREEN|OVER-SCREEN|PASS|UNVERIFIABLE):/m.test(sec(b.md, 10)) && !/KILLED \(status\.csv\)/.test(b.md));
 
 // C1 verdict vs break-even vs the $200 floor
-check("C1", "verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and screen PASS; PASS below floor: break-even < $200; Dec 17 doctrine labels)", decided.flatMap((b) => {
-  const v = /^- (PURSUE|OVER-ASK|PASS|UNVERIFIABLE):([^\n]*)/m.exec(sec(b.md, 10)), rbe = b.row.recycle_breakeven_psf === "" ? null : num(b.row.recycle_breakeven_psf);
-  if (v[1] === "PURSUE" && (rbe == null || rbe < 200 || !/Screens PASS/.test(v[2]))) return [`${b.key} PURSUE at ${rbe}`];
+check("C1", "verdict agrees with the recycle break-even and the $200 floor (PURSUE: break-even >= $200 and band OFFERABLE; PASS below floor: break-even < $200; Dec 18 two-lines bands)", decided.flatMap((b) => {
+  const v = /^- (PURSUE|IN-SCREEN|OVER-SCREEN|PASS|UNVERIFIABLE):([^\n]*)/m.exec(sec(b.md, 10)), rbe = b.row.recycle_breakeven_psf === "" ? null : num(b.row.recycle_breakeven_psf);
+  if (v[1] === "PURSUE" && (rbe == null || rbe < 200 || !/Screens OFFERABLE/.test(v[2]))) return [`${b.key} PURSUE at ${rbe}`];
   if (/below the \$200 floor/.test(v[2]) && (rbe == null ? false : rbe >= 200)) return [`${b.key} PASS-below-floor at ${rbe}`];
   const said = /recycles up to \$([\d,.]+)\/SF/.exec(v[2]) || /break-even \$([\d,.]+)\/SF/.exec(v[2]);
   if (said && rbe != null && Math.abs(num(said[1]) - rbe) > 0.01) return [`${b.key} says ${said[1]} vs row ${rbe}`];
   return []; }));
 
-// C2 ladder ordering: open <= settle <= walk <= $120/BSF ceiling
-check("C2", "offer ladder ordered open <= settle <= walk <= the $120/BSF ceiling (lower governs)", decided.flatMap((b) => {
-  const l = /Offer ladder \(capped at the \$120\/BSF ceiling \$([\d,]+)[^)]*\): open \$([\d,]+) · settle \$([\d,]+)[^·]*· walk \$([\d,]+)/.exec(sec(b.md, 10));
+// C2 ladder ordering: open <= settle <= walk <= the $125/BSF offer maximum (two lines, Dec 18)
+check("C2", "offer ladder ordered open <= settle <= walk <= the $125/BSF offer maximum (lower governs)", decided.flatMap((b) => {
+  const l = /Offer ladder \(never above the \$125\/BSF offer maximum \$([\d,]+)[^)]*\): open \$([\d,]+) · settle \$([\d,]+)[^·]*· walk \$([\d,]+)/.exec(sec(b.md, 10));
   if (!l) return /Offer ladder: (no price recycles|MISSING)/.test(sec(b.md, 10)) ? [] : [`${b.key} no ladder line`];
   const [c, o, s, w] = [l[1], l[2], l[3], l[4]].map(num);
   return o <= s && s <= w && w <= c ? [] : [`${b.key} ${o}/${s}/${w}/${c}`]; }));
@@ -38,7 +38,7 @@ check("C3", "every subsidy-route line that prints the standard- or affordable-ti
   return sec(b.md, 7).split("\n").filter((l) => [u, ua].filter(Boolean).some((n) => new RegExp(`(^|[^\\d,])${n} units`).test(l)) && !/\[unit basis:/.test(l) && !/(under|over|at|minimum|of|(?<!built )to|than|first) \d+ units/.test(l)).map((l) => `${b.key}: ${l.slice(4, 70)}`); }));
 
 // C4 provenance: price basis and status provenance on every brief
-check("C4", "every brief prints its price basis and its status provenance (a SOLD lot prints its deed evidence; a held lot its owner of record and class)", B.flatMap((b) => (/Basis used for the economics:/.test(b.md) || /Economics below are run at the \$120 ceiling/.test(b.md) || /KILLED \(status\.csv\)/.test(b.md)) && /Status provenance:|KILLED \(status\.csv\)/.test(b.md) ? [] : (/Dead lot: no recommendation\./.test(b.md) && /^- Evidence: /m.test(b.md)) || (/No recommendation and no price ladder for a held lot\./.test(b.md) && /^- Owner of record: /m.test(b.md)) ? [] : [b.key]));
+check("C4", "every brief prints its price basis and its status provenance (a SOLD lot prints its deed evidence; a held lot its owner of record and class)", B.flatMap((b) => (/Basis used for the economics:/.test(b.md) || /Economics below are run at the \$125\/BSF offer maximum/.test(b.md) || /KILLED \(status\.csv\)/.test(b.md)) && /Status provenance:|KILLED \(status\.csv\)/.test(b.md) ? [] : (/Dead lot: no recommendation\./.test(b.md) && /^- Evidence: /m.test(b.md)) || (/No recommendation and no price ladder for a held lot\./.test(b.md) && /^- Owner of record: /m.test(b.md)) ? [] : [b.key]));
 
 // C5 qualifiers where they bind: a parking shortfall or an (E) designation must qualify the verdict
 check("C5", "parking shortfall and (E)-designation qualifiers appear in the verdict wherever they bind", decided.flatMap((b) => {
@@ -63,18 +63,18 @@ check("C7", "every brief prints a data-as-of line", B.flatMap((b) => (/\*\*Data 
 // C8 the DOF market-value proxy never prints as a price basis
 check("C8", "the DOF market-value proxy never prints as a price basis (finder filter only)", B.flatMap((b) => (/Basis used for the economics:[^\n]*DOF/i.test(b.md) ? [b.key] : [])));
 
-// C9 off-market briefs (Job 13 item 7): every indexed row carries a verdict and an ordered ladder under our $120/BSF ceiling; committed
-// top briefs price on the off-market ceiling (our offer), print data-as-of, and never use the DOF proxy as a basis
+// C9 off-market briefs (Job 13 item 7): every indexed row carries a verdict and an ordered ladder never above the $125/BSF offer; committed
+// top briefs run their economics at the $125 offer maximum (no seller price), print data-as-of, and never use the DOF proxy as a basis
 { const idxF = new URL("../data/offmarket/index.csv", import.meta.url);
   if (fs.existsSync(idxF)) {
     const idx = csv(fs.readFileSync(idxF, "utf8"));
-    check("C9", "off-market index: every row has a verdict, and open <= settle <= walk <= our $120/BSF ceiling where a ladder exists", idx.flatMap((r) => {
+    check("C9", "off-market index: every row has a verdict, and open <= settle <= walk <= the $125/BSF offer where a ladder exists", idx.flatMap((r) => {
       if (!r.verdict) return [`${r.key} no verdict`];
       if (r.walk === "") return [];
-      const [o, s, w, c] = [r.open, r.settle, r.walk, r.our_ceiling].map(num);
+      const [o, s, w, c] = [r.open, r.settle, r.walk, r.offer_125 ?? r.our_ceiling].map(num);
       return o <= s && s <= w && w <= c ? [] : [`${r.key} ${o}/${s}/${w}/${c}`]; }));
     const topDir = new URL("../data/offmarket/top/", import.meta.url), T = fs.readdirSync(topDir).filter((f) => f.endsWith(".md")).map((f) => [f, fs.readFileSync(new URL(f, topDir), "utf8")]);
-    check("C10", "committed off-market briefs price on our off-market ceiling (or a letter / ask on record), print data-as-of, never the DOF proxy", T.flatMap(([f, md]) => /Basis used for the economics: (off-market ceiling|letter |ask |broker-confirmed)/.test(md) && /\*\*Data as of:\*\*/.test(md) && !/Basis used for the economics:[^\n]*DOF/i.test(md) ? [] : [f]));
+    check("C10", "committed off-market briefs run on our offer (the $125/BSF offer maximum with no seller price, or an ask on record), print data-as-of, never the DOF proxy", T.flatMap(([f, md]) => (/Economics below are run at the \$125\/BSF offer maximum|Basis used for the economics: (ask |broker-confirmed)/.test(md)) && /\*\*Data as of:\*\*/.test(md) && !/Basis used for the economics:[^\n]*DOF/i.test(md) ? [] : [f]));
   } }
 
 console.log(`\nJOB 13: ${fail ? fail + " FAILED" : "ALL PASSED"} (${pass} passed, ${B.length} briefs)`);

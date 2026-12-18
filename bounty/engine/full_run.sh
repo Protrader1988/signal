@@ -9,13 +9,13 @@ python3 bounty/guard/guard.py preflight full_run --quiet > /tmp/full_guard_pre.m
 OUT=bounty/data/acceptance_run.md
 ACC="2030150019 2026000096+2026000099+2026000100 2025260048"        # Job 9 acceptance cases
 # Briefs at finder scale (Muse Job 12, item 3): every finder candidate with a real price (listing ask, letter or off-market figure, not the
-# DOF market-value proxy) that clears the $120/BSF screen is briefed in the same run.
+# DOF market-value proxy) inside the $150/BSF screen / track line (two lines, Dec 18) is briefed in the same run.
 FINDER=$(python3 -c "
 import csv
 for r in csv.DictReader(open('bounty/data/finder_candidates.csv')):
     try: p = float(r['price_per_bsf'])
     except: continue
-    if r['price_basis'] not in ('', 'DOF market value (proxy)') and p <= 120: print(r['bbls'])
+    if r['price_basis'] not in ('', 'DOF market value (proxy)') and p <= 150: print(r['bbls'])
 " 2>/dev/null | tr '\n' ' ')
 # brief keys on record = files on disk + files in the last commit (a crashed run that deleted the folder cannot shrink the set)
 # Dec 17 (Part B4): every resolved, priceable Bronx listing carries a brief (365 E 197th St had none: listings were not a key source)
@@ -53,19 +53,19 @@ have = {f[:-3].replace('_', '+') for f in os.listdir('bounty/data/briefs') if f.
 def p(r):
     try: return float(r['price_per_bsf'])
     except: return None
-real = [r for r in R if r['price_basis'] not in ('', 'DOF market value (proxy)') and p(r) is not None and p(r) <= 120]
-proxy = [r for r in R if r['price_basis'] == 'DOF market value (proxy)' and p(r) is not None and p(r) <= 120]
+real = [r for r in R if r['price_basis'] not in ('', 'DOF market value (proxy)') and p(r) is not None and p(r) <= 150]
+proxy = [r for r in R if r['price_basis'] == 'DOF market value (proxy)' and p(r) is not None and p(r) <= 150]
 om = set()
 try:
     om = {r['key'] for r in csv.DictReader(open('bounty/data/offmarket/index.csv'))}
 except Exception: pass
 ps = {r[\"bbls\"] for r in proxy}
-print(f'Briefs coverage (finder, {len(R):,} candidate lot sets): {sum(1 for r in real if r[\"bbls\"] in have)} of {len(real)} screen-passing lot sets with a real price carry a live brief. {len(ps):,} lot sets pass on the DOF proxy: {len(ps & have):,} carry a live brief + {len(ps & om):,} an off-market brief = {len(ps & (have | om)):,} ({len(ps - have - om)} without). The off-market index holds {len(om):,} rows ({len(om - ps)} not in the current finder).')
+print(f'Briefs coverage (finder, {len(R):,} candidate lot sets): {sum(1 for r in real if r[\"bbls\"] in have)} of {len(real)} lot sets with a real price inside the \$150 screen / track line carry a live brief. {len(ps):,} lot sets pass on the DOF proxy: {len(ps & have):,} carry a live brief + {len(ps & om):,} an off-market brief = {len(ps & (have | om)):,} ({len(ps - have - om)} without). The off-market index holds {len(om):,} rows ({len(om - ps)} not in the current finder).')
 B = list(csv.DictReader(open('bounty/data/briefs/briefs.csv')))
 import collections as C
 v = C.Counter(b['recommendation'] for b in B if b['recommendation']); nr = [b for b in B if not b['recommendation']]
 k = [b for b in nr if 'KILLED' in (b.get('state', '') + b.get('status', ''))]
-print(f'Brief count reconciliation: {len(have)} brief files = {len(B)} briefs.csv rows = {sum(v.values())} with a verdict ({v[\"PURSUE\"]} PURSUE, {v[\"HOLD\"]} HOLD, {v[\"PASS\"]} PASS) + {len(nr)} without ({\", \".join(b[\"state\"] or b[\"status\"] for b in nr)}). The portfolio lists {len(B) - len(k)} live briefs: all but the {len(k)} KILLED.')
+print(f'Brief count reconciliation: {len(have)} brief files = {len(B)} briefs.csv rows = {sum(v.values())} with a verdict ({v[\"PURSUE\"]} PURSUE, {v[\"IN-SCREEN\"]} IN-SCREEN, {v[\"OVER-SCREEN\"]} OVER-SCREEN, {v[\"PASS\"]} PASS) + {len(nr)} without ({\", \".join(b[\"state\"] or b[\"status\"] for b in nr)}). The portfolio lists {len(B) - len(k)} live briefs: all but the {len(k)} KILLED.')
 ")"
   echo
   echo "Briefs generated in this run: $(ls bounty/data/briefs/*.md | wc -l) (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at $(head -c 0 /dev/null)$(grep -h -m1 '^Generated' bounty/data/briefs/*.md | cut -c11-26 | sort -u | tr '\n' ' ')UTC"

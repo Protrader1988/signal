@@ -1,7 +1,8 @@
 {
   "_about": "BOUNTY decision brief (Job 8, completed 2026-12-06 per Muse's completion package). Per-unit, deal-specific underwriting. Brief rents come only from bounty/inbox/rent_schedule.csv; units, bedroom mix and the rent case come from bounty/inbox/deal_inputs.csv. Calibration rows in deal_inputs.csv carry CD market rents and never feed a brief.",
-  "screen_line_psf": 120,
-  "screen_line_with_approvals_psf": 125,
+  "offer_standard_psf": 120,
+  "offer_max_psf": 125,
+  "screen_track_psf": 150,
   "vacancy": 0.05,
   "opex_per_unit": 6500,
   "taxes_per_unit_base": 2400,
@@ -32,7 +33,7 @@
     "max_equity_pct_of_uses": 0.3,
     "min_cash_on_cash": 0.03,
     "price_step": 5000,
-    "scan": "highest price in $5,000 steps from $0 to the $120/BSF ceiling; (a) perm = lesser of 70% of stacked value and the 1.20x DSCR size retires the construction loan, (b) equity in <= 30% of total uses, (c) cash-on-cash on trapped cash (total uses - refi) >= 3%"
+    "scan": "highest price in $5,000 steps from $0 to the $125/BSF offer maximum (two lines, Dec 18: offers never above $125); (a) perm = lesser of 70% of stacked value and the 1.20x DSCR size retires the construction loan, (b) equity in <= 30% of total uses, (c) cash-on-cash on trapped cash (total uses - refi) >= 3%"
   },
   "hard_cost_run_psf": [
     200,
@@ -54,7 +55,7 @@
     "SOLO": "everything else (including Bronx light-affordable B1 holds above 40 units)",
     "oversized_loan_flag": 20000000
   },
-  "offer_ladder": "settle = price at which the recycle break-even is $225/SF; walk = price at which it is $200/SF (never above it); open = 85% of settle; the whole ladder is capped at the $120/BSF screen ceiling, the lower figure governing (signed off by Nikko 2026-12-06)",
+  "offer_ladder": "settle = price at which the recycle break-even is $225/SF; walk = price at which it is $200/SF (never above it); open = 85% of settle; the whole ladder is capped at the $125/BSF offer maximum, the lower figure governing (ladder signed off by Nikko 2026-12-06; cap per the two lines, Dec 18)",
   "gsf_basis": "hard, soft and carry are on the standard governing buildable SF",
   "vacancy_note": "5% vacancy applies to all income (rent, RUBS, CityFHEPS bump); this reproduces the Dec 4 Route 2 and $200/$225 benchmarks to the dollar",
   "stacked": {

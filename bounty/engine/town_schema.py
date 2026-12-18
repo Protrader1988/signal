@@ -2,11 +2,12 @@
 every check raises; nothing is coerced, filled or defaulted.
 
  1. Price basis is an enumerated field: LIVE ASK / BROKER-CONFIRMED / NO ACTUAL PRICE. No other value is writable.
- 2. The offer is the ceiling math alone: lawful BSF x $120, or x $125 only where approvals are in hand (a sourced approvals_in_hand row).
-    An active ask (or broker-confirmed figure) prints with its $/BSF against the ceiling as the live number the offer negotiates against;
-    it never values the site. An ask that is no longer active comes off. Off-market sites carry no price input of any kind.
+ 2. Two lines (Nikko, Dec 18, 2026): screen / track at $150 per lawful BSF; offers at $120 standard, never above $125. Every brief prints the
+    offer at $125/BSF with the $120/BSF standard offer alongside. An active ask (or broker-confirmed figure) prints with its $/BSF at ask and
+    its band: OFFERABLE (at or under $125), IN-SCREEN ($125 to $150), OVER-SCREEN (above $150); it never values the site. An ask that is no
+    longer active comes off. Off-market sites carry no price input of any kind.
     A recorded sale may print as background context only (recorded_sale_context: price and date, display-only): price_fields() takes no
-    recorded-sale argument, so no calculation can read it; no $/BSF is derived from it and no comparison against the ceiling is drawn.
+    recorded-sale argument, so no calculation can read it; no $/BSF is derived from it and no band is drawn from it.
  3. Hard cost is a band of $200-250/SF; any value outside 200-250 is rejected, so a brief below the $200 floor cannot be generated.
  4. Town-stage briefs have no rent, tax, NOI or debt fields: the schema below is closed, and the brief text is checked for those inputs.
  5. Missing inputs render only as named open items ("UNREAD or MISSING: ..."); a blank, None, nan or placeholder value is rejected.
@@ -17,11 +18,14 @@ class SchemaError(ValueError):
     pass
 
 PRICE_BASIS = ("LIVE ASK", "BROKER-CONFIRMED", "NO ACTUAL PRICE")
-RATE_AS_OF_RIGHT, RATE_APPROVED = 120, 125
+OFFER_STANDARD, OFFER_MAX, SCREEN_LINE = 120, 125, 150   # two lines (Dec 18): offers at $120 standard, never above $125; screen / track at $150
+PRICE_LINES = "offer $125/BSF with the $120/BSF standard offer alongside; screen / track at $150/BSF"
+BANDS = ("OFFERABLE", "IN-SCREEN", "OVER-SCREEN")
+RETIRED = re.compile(r"approvals (not )?in hand|\$120 ceiling|ceiling[^.;\n]{0,40}\$120|\$120/BSF[^.;\n]{0,30}ceiling|\$125 only|CEILING-ONLY|(at|under|over) the ceiling", re.I)
 HARD_LOW, HARD_HIGH = 200, 250
-FIELDS = ("town", "printkey", "address", "district", "units", "bsf", "lot_sf", "price_basis", "ask", "ask_basis", "ask_per_bsf", "ask_position",
-          "ceiling", "ceiling_rate", "offer", "hard_low_psf", "hard_high_psf", "recorded_sale_context", "screen", "owner", "class", "status")
-CONTEXT_FORBIDDEN = re.compile(r"/BSF|ceiling|under|over|PASS|FAIL|verdict|screen|per buildable", re.I)
+FIELDS = ("town", "printkey", "address", "district", "units", "bsf", "lot_sf", "price_basis", "market", "ask", "ask_basis", "ask_per_bsf", "ask_band",
+          "offer_125", "offer_120", "price_lines", "hard_low_psf", "hard_high_psf", "recorded_sale_context", "screen", "owner", "class", "status")
+CONTEXT_FORBIDDEN = re.compile(r"/BSF|ceiling|offer|under|over|PASS|FAIL|verdict|screen|band|per buildable", re.I)
 FORBIDDEN_FIELD = re.compile(r"rent|tax|noi|debt|loan|dscr|stack|cap_?rate|yield|recycle|tdc", re.I)
 FORBIDDEN_TEXT = re.compile(r"\b(rents?|rental income|NOI|net operating income|DSCR|debt|loan|stacked|tax rate|property tax(es)?|cap rate|yield on cost|recycle|TDC)\b", re.I)
 PLACEHOLDER = re.compile(r"\bNone\b|\bnan\b|\bNaN\b|(?i:\bTBD\b|\bn/a\b|\bplaceholder\b|\btemplate (rent|price|value)s?\b|\btown average\b|\bproxy (price|value|rent|figure|acquisition)s?\b)")
@@ -33,27 +37,34 @@ def hard_band(low=HARD_LOW, high=HARD_HIGH):
     if low > high: raise SchemaError("hard-cost band reversed")
     return low, high
 
-def ceiling_rate(approved):
-    return RATE_APPROVED if approved else RATE_AS_OF_RIGHT
+def band(psf):
+    """$/BSF at ask against the two lines."""
+    return "OFFERABLE" if psf <= OFFER_MAX + 1e-9 else "IN-SCREEN" if psf <= SCREEN_LINE + 1e-9 else "OVER-SCREEN"
 
-def position(psf, rate):
-    return "at the ceiling" if abs(psf - rate) < 0.5 else "under the ceiling" if psf < rate else "over the ceiling"
-
-def price_fields(bsf, ask, basis, approved):
+def price_fields(bsf, ask, basis):
     """The only constructor of a brief's price fields. There is no recorded-sale parameter: a recorded sale cannot enter any calculation."""
     if basis not in PRICE_BASIS: raise SchemaError(f"price basis {basis!r} is not one of {PRICE_BASIS}")
     if not bsf or bsf <= 0: raise SchemaError("no lawful buildable SF: no brief")
-    rate = ceiling_rate(approved)
-    ceil = round(bsf * rate)
-    out = {"price_basis": basis, "ceiling": ceil, "offer": ceil, "rate": rate}
+    out = {"price_basis": basis, "offer_125": round(bsf * OFFER_MAX), "offer_120": round(bsf * OFFER_STANDARD), "market": "OFF-MARKET" if basis == "NO ACTUAL PRICE" else "ACTIVE"}
     if basis == "NO ACTUAL PRICE":
         if ask is not None: raise SchemaError("a price was supplied with basis NO ACTUAL PRICE (off-market sites carry no price input)")
-        out.update({"ask": None, "psf": None, "position": None, "screen": "CEILING-ONLY"})
+        out.update({"ask": None, "psf": None, "band": None, "screen": "OFF-MARKET: no ask; offer math only"})
         return out
     if ask is None or not isinstance(ask, (int, float)) or ask <= 0: raise SchemaError(f"basis {basis} needs an active ask or broker figure; got {ask!r}")
-    psf = ask / bsf; pos = position(psf, rate)
-    out.update({"ask": ask, "psf": psf, "position": pos, "screen": f"{basis} {pos}; offer at the ceiling"})
+    psf = ask / bsf; b = band(psf)
+    out.update({"ask": ask, "psf": psf, "band": b, "screen": f"{basis} {b}; offer at $125 with $120 alongside"})
     return out
+
+def price_section(bsf, PF, ask_desc=None):
+    """Section 3 head lines, the same in every town brief: the two lines, the offer at $125 with the $120 standard offer alongside, and the ask
+    (active, with $/BSF at ask and its band) or the off-market statement."""
+    L = [f"- Two lines: screen / track at ${SCREEN_LINE}/BSF; offers at ${OFFER_STANDARD}/BSF standard, never above ${OFFER_MAX}/BSF",
+         f"- Offer: ${PF['offer_125']:,.0f} at ${OFFER_MAX}/BSF ({int(bsf):,} lawful BSF x ${OFFER_MAX}), with the ${OFFER_STANDARD}/BSF standard offer ${PF['offer_120']:,.0f} alongside; no price input values the site"]
+    if PF["ask"] is not None:
+        L.append(f"- Active ask: ${PF['ask']:,.0f} ({ask_desc}); ${PF['psf']:,.2f}/BSF at ask: {PF['band']} (OFFERABLE at or under ${OFFER_MAX}, IN-SCREEN ${OFFER_MAX} to ${SCREEN_LINE}, OVER-SCREEN above ${SCREEN_LINE}); the live number the offer negotiates against")
+    else:
+        L.append("- No active ask: off-market, no price input")
+    return L
 
 def recorded_context(price, date, source):
     """Display-only background line for a recorded sale: price and date, nothing derived."""
@@ -81,6 +92,8 @@ def check_row(r):
     pk = r.get("printkey", "?")
     def bad(m): raise SchemaError(f"{r.get('town', '?')} {pk}: {m}")
     if tuple(r.keys()) != FIELDS: bad(f"schema is closed: fields {sorted(set(r) ^ set(FIELDS))} differ from the town-stage schema")
+    for k, v in r.items():
+        if RETIRED.search(str(v)): bad(f"field {k} states the retired $120-ceiling / $125-approvals wording: {RETIRED.search(str(v)).group(0)!r}")
     for k in r:
         if FORBIDDEN_FIELD.search(k) and k not in ("price_reference",): bad(f"forbidden town-stage field {k}")
     if r["price_basis"] not in PRICE_BASIS: bad(f"price basis {r['price_basis']!r} not enumerated")
@@ -88,25 +101,24 @@ def check_row(r):
     except (TypeError, ValueError): bad("bsf or hard-cost field not numeric")
     try: hard_band(lo, hi)
     except SchemaError as e: bad(str(e))
-    approved = "approvals in hand:" in str(r["ceiling_rate"])
-    rate = ceiling_rate(approved)
-    if not str(r["ceiling_rate"]).startswith(f"${rate}/BSF"): bad("ceiling rate text does not match the approvals state")
-    if abs(float(r["ceiling"]) - bsf * rate) > 1: bad(f"ceiling {r['ceiling']} is not BSF x ${rate}")
-    if str(r["offer"]) != str(r["ceiling"]): bad("the offer is not the ceiling math")
+    if str(r["price_lines"]) != PRICE_LINES: bad("price lines text is not the two-lines doctrine")
+    if abs(float(r["offer_125"]) - bsf * OFFER_MAX) > 1: bad(f"offer_125 {r['offer_125']} is not BSF x ${OFFER_MAX}")
+    if abs(float(r["offer_120"]) - bsf * OFFER_STANDARD) > 1: bad(f"offer_120 {r['offer_120']} is not BSF x ${OFFER_STANDARD}")
+    if r["market"] != ("OFF-MARKET" if r["price_basis"] == "NO ACTUAL PRICE" else "ACTIVE"): bad("market field does not match the price basis")
     ctx = str(r["recorded_sale_context"] or "")
     if ctx and (CONTEXT_FORBIDDEN.search(ctx.split("(")[0] + ctx.split(")")[-1]) or not re.fullmatch(r"Recorded sale \d{4}-\d{2}-\d{2}: \$[\d,]+ \(.+\); background context only", ctx)):
         bad("recorded-sale context is not display-only (it carries a derived figure, comparison or verdict)")
     if r["price_basis"] == "NO ACTUAL PRICE":
-        if any(str(r[k]).strip() for k in ("ask", "ask_basis", "ask_per_bsf", "ask_position")): bad("NO ACTUAL PRICE row carries an ask, $/BSF or position")
-        if r["screen"] != "CEILING-ONLY": bad("NO ACTUAL PRICE row must print ceiling math only")
+        if any(str(r[k]).strip() for k in ("ask", "ask_basis", "ask_per_bsf", "ask_band")): bad("NO ACTUAL PRICE row carries an ask, $/BSF or band")
+        if r["screen"] != "OFF-MARKET: no ask; offer math only": bad("NO ACTUAL PRICE row must print offer math only")
     else:
         try: ask = float(r["ask"]); psf = float(r["ask_per_bsf"])
         except (TypeError, ValueError): bad("live row without a numeric ask and $/BSF")
         if ask <= 0 or abs(ask / bsf - psf) > 0.01: bad("$/BSF does not compute from the active ask")
-        if r["ask_position"] != position(ask / bsf, rate): bad("position does not match $/BSF against the ceiling")
-        if r["screen"] != f"{r['price_basis']} {r['ask_position']}; offer at the ceiling": bad("live screen malformed")
+        if r["ask_band"] != band(ask / bsf): bad("band does not match $/BSF at ask against the two lines")
+        if r["screen"] != f"{r['price_basis']} {r['ask_band']}; offer at $125 with $120 alongside": bad("live screen malformed")
         if not re.match(r"(active ask|broker-confirmed) \d{4}-\d{2}-\d{2}", str(r["ask_basis"])): bad("ask basis must name an active listing or broker figure with its date")
-    for k in ("town", "printkey", "district", "units", "bsf", "lot_sf", "ceiling", "ceiling_rate", "offer", "screen", "status", "price_basis"):
+    for k in ("town", "printkey", "district", "units", "bsf", "lot_sf", "offer_125", "offer_120", "price_lines", "market", "screen", "status", "price_basis"):
         v = str(r[k]).strip()
         if not v or PLACEHOLDER.search(v): bad(f"field {k} is blank or a placeholder ({v!r}); a missing input must be a named open item")
     return True
@@ -116,7 +128,9 @@ def check_brief(town, pk, text):
     body = text[text.find("## 2."):] if "## 2." in text else text   # section 1 carries the owner of record verbatim (an owner name may contain "LOAN"); inputs live in 2 onward
     m = FORBIDDEN_TEXT.search(body)
     if m: bad(f"town-stage brief carries a decision-stage input ({m.group(0)!r})")
-    if "\n- Ceiling: " not in text or "\n- Offer: " not in text: bad("no ceiling or offer line")
+    if "\n- Offer: " not in text or "\n- Two lines: " not in text: bad("no offer or two-lines line")
+    m = RETIRED.search(text)
+    if m: bad(f"brief states the retired $120-ceiling / $125-approvals wording: {m.group(0)!r}")
     for l in text.splitlines():
         if re.match(r"- Recorded sale \d", l) and (not l.rstrip().endswith("background context only") or CONTEXT_FORBIDDEN.search(re.sub(r"\(.*\)", "", l))): bad(f"recorded-sale line is not display-only: {l!r}")
         if re.search(r"screen: (PASS|FAIL)|^- All-in|^- TDC", l): bad(f"retired verdict or cost line: {l!r}")

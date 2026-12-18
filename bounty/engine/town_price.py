@@ -1,8 +1,8 @@
 """Priced briefs for the Westchester expansion towns (White Plains, Mount Vernon).
 Envelope rows: bounty/data/wp_envelope.csv, bounty/data/mv_envelope.csv (6+ units as-of-right only).
 Pricing (Nikko, Dec 13 correction): Nikko's numbers only. Acquisition = an ACTUAL price for the parcel (a recorded arm's-length sale from
-NYS ORPTS Sales Web, as pulled into Muse's inputs). Where a parcel has no actual price, the brief prints the ceiling math (lawful BSF x $125 =
-maximum land) and no verdict. The assessed value prints as a labeled reference line only; no equalization-derived price, no proxy verdict.
+NYS ORPTS Sales Web, as pulled into Muse's inputs). Two lines (Dec 18, 2026): screen / track at $150/BSF; offers at $120 standard, never above
+$125; every brief prints the offer at $125 with the $120 standard offer alongside, and an ask's $/BSF with its band; no verdict. The assessed value prints as a labeled reference line only; no equalization-derived price, no proxy verdict.
 Costs: hard $200-250/SF, TDC $350-400/SF on BSF (Nikko convention; $200/SF is a floor). Parking prints as code spaces only; no parking dollars.
 Owner filter at pricing: public / institutional owners and 6xx-9xx property classes are set aside, counted, never priced.
 Output: bounty/data/town_briefs/<town>/<printkey>.md and bounty/data/town_finder_<town>.csv, all HELD for Muse's verification."""
@@ -149,11 +149,11 @@ def run(town):
         rec = SALES.get(pk)       # recorded sale: display-only background context
         ap = APPROVED.get((town, pk))
         basis_p = "NO ACTUAL PRICE" if ask is None else "BROKER-CONFIRMED" if "broker" in ask[2] else "LIVE ASK"
-        PF = TS.price_fields(bsf, None if ask is None else float(ask[0]), basis_p, bool(ap))   # cannot see `rec`
-        askv, psf, rate, ceil, pos, screen = PF["ask"], PF["psf"], PF["rate"], PF["ceiling"], PF["position"], PF["screen"]
+        PF = TS.price_fields(bsf, None if ask is None else float(ask[0]), basis_p)   # cannot see `rec`
+        askv, psf, band, screen = PF["ask"], PF["psf"], PF["band"], PF["screen"]
         ctx = TS.recorded_context(float(rec[0]), rec[1], rec[2]) if rec else ""
         HL, HH = TS.hard_band()
-        rate_txt = f"${rate}/BSF, " + ("approvals in hand: " + ap["source"] if ap else "approvals not in hand")
+        ap_txt = f"approvals on record (not a price tier; the two lines govern): {ap['source']}" if ap else ""
         if askv is None: missing += 1
         av_ref = (f"assessed total ${float(r['assessment_total']):,.0f} on the NYS {rel} (reference only; not a price; no verdict rests on it)" if r and (r.get("assessment_total") or "").strip() else "assessed value not on the roll")
         pk_txt, pk_src = PARK[town](d)
@@ -184,19 +184,18 @@ def run(town):
             lines.append("- Parking fee-in-lieu: 50% reduction applies to approvals Nov 1, 2025 to Jan 31, 2027 (Zoning Amendment 2026-05-27); stated as a fact, not priced")
         lines += [f"- Parking: {pk_txt}, in spaces ({pk_src}); bedroom mix not set, so the per-bedroom term prints as a rule; no parking cost",
                   "## 3. Price",
-                  f"- Ceiling: {int(bsf):,} lawful BSF x ${rate} = ${ceil:,.0f} maximum land ({rate_txt})",
-                  f"- Offer: ${PF['offer']:,.0f} (the ceiling math; no price input values the site)",
-                  (f"- Active ask: ${askv:,.0f} (listing {ask[1]}; {ask[2]}); ${psf:,.2f}/BSF, {pos} (${rate}/BSF); the live number the offer negotiates against" if askv is not None else "- No active ask: off-market, no price input"),
+                  *TS.price_section(bsf, PF, None if askv is None else f"listing {ask[1]}; {ask[2]}"),
+                  *([f"- {ap_txt}"] if ap_txt else []),
                   *([f"- {ctx}"] if ctx else []),
                   f"- Assessed value: {av_ref}",
                   f"- Hard cost: ${bsf * HL:,.0f} to ${bsf * HH:,.0f} (${HL} to ${HH}/SF; $200 is a floor)"]
-        lines += ["", "---", f"- Complete and cited: site, district, envelope, parking rule, ceiling and offer ({rate_txt}), hard-cost band" + (", active ask position" if askv is not None else ""),
+        lines += ["", "---", f"- Complete and cited: site, district, envelope, parking rule, offer at $125 with $120 alongside, hard-cost band" + (", active ask $/BSF and band" if askv is not None else ""),
                   f"- UNREAD or MISSING: {'' if TS.LAWFUL_MARK in (e.get('envelope_basis') or e.get('basis') or '') else 'lawful unit count (the units shown are a design scenario @795, named open in section 2); '}bedroom mix (parking count){'' if askv is not None else '; active ask (none on an active listing)'}",
                   "- Acceptance: see bounty/data/acceptance_run.md"]
         text = "\n".join(lines) + "\n"
         row = {"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis_p,
                "ask": "" if askv is None else round(askv), "ask_basis": "" if ask is None else f"active ask {ask[1]}", "ask_per_bsf": "" if psf is None else round(psf, 2),
-               "ask_position": pos or "", "ceiling": ceil, "ceiling_rate": rate_txt, "offer": PF["offer"], "hard_low_psf": HL, "hard_high_psf": HH,
+               "ask_band": band or "", "offer_125": PF["offer_125"], "offer_120": PF["offer_120"], "price_lines": TS.PRICE_LINES, "market": PF["market"], "hard_low_psf": HL, "hard_high_psf": HH,
                "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": row_status}
         TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(town, pk, text)   # fail closed
         atomic_write(os.path.join(out_dir, pk.replace("/", "_") + ".md"), text)

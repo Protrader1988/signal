@@ -31,7 +31,7 @@ for t, name in TOWNS.items():
         lots.append({"id": f"{t}:{r['printkey']}", "town": name, "tk": t, "key": r["printkey"], "addr": addr or f"Print key {r['printkey']} (no street address on record)", "dist": r["district"], "basis": basis,
                      "nosearch": "" if (addr and owner) else "Searchable by print key only: " + ("no street address" if not addr else "") + (" and " if not addr and not owner else "") + ("no owner" if not owner else "") + " on the county parcel layer or the NYS 2025 roll for this print key",
                      "units": int(r["units"]), "bsf": int(r["bsf"]), "lot": int(float(r["lot_sf"] or 0)), "acq": num(r["ask"]), "acqb": r.get("ask_basis", ""), "psf": num(r["ask_per_bsf"]),
-                     "ceil": num(r["ceiling"]), "offer_px": num(r["offer"]), "crate": r["ceiling_rate"], "pos": r["ask_position"], "pkind": "live" if r["ask"] else "off-market", "rctx": r["recorded_sale_context"], "pref": "", "screen": r["screen"], "status": r["status"], "owner": r["owner"], "cls": r["class"],
+                     "o125": num(r["offer_125"]), "o120": num(r["offer_120"]), "band": r["ask_band"], "mkt": r["market"], "pkind": "live" if r["ask"] else "off-market", "rctx": r["recorded_sale_context"], "pref": "", "screen": r["screen"], "status": r["status"], "owner": r["owner"], "cls": r["class"],
                      "env": e.get("envelope_basis") or e.get("basis") or "", "flags": e.get("flags", ""), "brief": GH + f"data/town_briefs/{t}/{r['printkey'].replace('/', '_')}.md",
                      "ub": "lawful" if "; LAWFUL COUNT: " in (e.get("envelope_basis") or e.get("basis") or "") else "design"})   # Dec 18: a count no town rule sets shows as a design scenario @795, never as the count
 idx = json.load(open(os.path.join(R, "data/briefs/index.json")))
@@ -41,18 +41,18 @@ LIVE_READS = json.load(open(os.path.join(R, "rules", "live_map_reads.json")))["r
 def GATE_NA(b):
     keys = b["key"].split("+")
     if all(k in LIVE_READS for k in keys): return "READ (logged session; not decision-stage)"
-    return f"NOT REQUIRED YET: {b['recommendation']} is not a decision-stage verdict (the gate applies to PURSUE, OVER-ASK, PASS and UNVERIFIABLE); not read"
+    return f"NOT REQUIRED YET: {b['recommendation']} is not a decision-stage verdict (the gate applies to PURSUE, IN-SCREEN, OVER-SCREEN, PASS and UNVERIFIABLE); not read"
 for b in idx.values():
     if not b.get("recommendation"): continue
     pl = [PL.get(x) for x in b["key"].split("+")]
     dist = "; ".join(sorted({"/".join(z for z in (x.get("ZoneDist1"), x.get("ZoneDist2")) if z) for x in pl if x})) or "MISSING (BBL not in MapPLUTO)"
-    # Dec 17: "ceil" is the $125 figure only with approvals in hand (max_land_125 is blank otherwise), else the $120 works-at figure;
+    # Dec 18 two lines: "o125" is the offer at $125/BSF, "o120" the $120/BSF standard offer alongside; "band" the ask's band;
     # a lot with a verified area in standing_corrections.json shows that area, not MapPLUTO's
     lot = sum(int(LOTFIX.get(k, float(x.get("LotArea") or 0))) for k, x in zip(b["key"].split("+"), pl) if x) or None
     cls = "; ".join(sorted({x.get("BldgClass") for x in pl if x and x.get("BldgClass")}))
     lots.append({"id": f"bronx:{b['key']}", "town": "Bronx", "tk": "bronx", "key": b["key"], "addr": (b.get("address") or "").strip(), "dist": dist, "basis": f"MapPLUTO ({b.get('snapshot', '')}); envelope tier {b.get('tier_basis', '')}",
-                 "units": int(num(b.get("units_design_795")) or 0), "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
-                 "ceil": num(b.get("max_land_125")) or num(b.get("ceiling_120")) or 0, "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": cls or "MISSING: no building class in MapPLUTO for this BBL (route: DOF property record)", "offer": b.get("offer_reference", ""),
+                 "units": int(num(b.get("units_lawful")) or 0), "ub": "lawful", "bsf": int(num(b.get("bsf_std")) or 0), "lot": lot, "acq": num(b.get("price")), "acqb": b.get("price_basis", ""), "psf": num(b.get("price_per_bsf")),
+                 "o125": num(b.get("offer_125")) or 0, "o120": num(b.get("offer_120")) or 0, "band": b.get("screen", "") if b.get("screen", "") in ("OFFERABLE", "IN-SCREEN", "OVER-SCREEN") else "", "mkt": b.get("market", ""), "screen": b.get("screen", ""), "status": b.get("state") or "candidate", "owner": b.get("deed_owner", ""), "cls": cls or "MISSING: no building class in MapPLUTO for this BBL (route: DOF property record)", "offer": b.get("offer_reference", ""),
                  "rec": b["recommendation"], "gate": b.get("live_map_read") or GATE_NA(b), "env": b.get("fit_verdict", ""), "flags": b.get("status_provenance", ""),
                  "brief": GH + f"data/briefs/{b['key'].replace('+', '_')}.md"})
 for l in lots:
@@ -72,7 +72,7 @@ for l in leads:
                                              "state": l["verification"], "link": l["link"]})
 rel = json.load(open(os.path.join(R, "rules/expansion/towns/town_release.json")))
 held = [x for x in lots if x["status"].startswith("HELD")]
-gate = [x for x in lots if x["tk"] == "bronx" and x.get("rec") in ("PURSUE", "OVER-ASK", "PASS", "UNVERIFIABLE") and x.get("gate") == "NOT READ"]
+gate = [x for x in lots if x["tk"] == "bronx" and x.get("rec") in ("PURSUE", "IN-SCREEN", "OVER-SCREEN", "PASS", "UNVERIFIABLE") and x.get("gate") == "NOT READ"]
 scope = json.load(open(os.path.join(R, "rules/expansion/town_scope_draft.json")))
 layerless = [t["town"] for g in scope["sequence"] for t in g["towns"] if "VERIFIED by Muse against own live code" in str(t.get("zoning")) and not t.get("pack")]
 # build stamp: the aggregate line of the last COMMITTED acceptance run (the working file may be mid-run)

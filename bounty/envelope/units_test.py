@@ -118,7 +118,7 @@ def uv7(R):
     bad, n = [], 0
     for r in R:
         n += 1; b = float(r["bsf_std"])
-        if int(r["lawful_units_std"]) != U.lawful_units(b) or int(r["land_per_unit"]) != round(int(r["ceiling_120"]) / U.lawful_units(b)) or int(r["ceiling_120"]) != round(b * 120): bad.append(r["address"])
+        if int(r["lawful_units_std"]) != U.lawful_units(b) or int(r["land_per_unit_125"]) != round(int(r["offer_125"]) / U.lawful_units(b)) or int(r["offer_125"]) != round(b * 125) or int(r["offer_120"]) != round(b * 120): bad.append(r["address"])
         if r["bsf_aff"]:
             n += 1
             if int(r["lawful_units_aff"]) != U.lawful_units(float(r["bsf_aff"])): bad.append(r["address"] + " (aff)")

@@ -21,14 +21,20 @@ ok(len(un) == 6 and len(dt) == 40 and not any(p["PRINTKEY"] in ("165.70-3123-11"
 rmfsc = [t for t in mv.values() if "RMF-SC overlay" in t]
 ok(all("not parcel-accurate" in t for t in rmfsc), f"TP6 RMF-SC overlay prints flagged wherever carried ({len(rmfsc)} briefs)")
 def acc(t):
+    """Two lines (Dec 18): the offer at $125 recomputed from the printed BSF, the $120 standard offer alongside, the ask's $/BSF and band."""
     bsf = float(re.search(r"([\d,]+) SF buildable", t).group(1).replace(",", ""))
-    c = re.search(r"- Ceiling: ([\d,]+) lawful BSF x \$(12[05]) = \$([\d,]+) maximum land", t); o = re.search(r"- Offer: \$([\d,]+) \(the ceiling math", t)
-    if not (c and o and c.group(3) == o.group(1) and abs(float(c.group(3).replace(",", "")) - int(c.group(2)) * float(c.group(1).replace(",", ""))) <= 1): return False
-    if re.search(r"screen: (PASS|FAIL)|^- TDC|^- All-in|Acquisition", t, re.M): return False
-    a = re.search(r"- Active ask: \$([\d,]+) \(listing \d{4}-\d{2}-\d{2}; .*\); \$([\d,.]+)/BSF, (at|under|over) the ceiling", t)
-    return bool(a) or "- No active ask: off-market, no price input" in t
+    o = re.search(r"- Offer: \$([\d,]+) at \$125/BSF \(([\d,]+) lawful BSF x \$125\), with the \$120/BSF standard offer \$([\d,]+) alongside", t)
+    if not o or "- Two lines: screen / track at $150/BSF; offers at $120/BSF standard, never above $125/BSF" not in t: return False
+    b = float(o.group(2).replace(",", ""))
+    if abs(float(o.group(1).replace(",", "")) - 125 * b) > 1 or abs(float(o.group(3).replace(",", "")) - 120 * b) > 1: return False
+    if re.search(r"screen: (PASS|FAIL)|^- TDC|^- All-in|Acquisition|approvals (not )?in hand|- Ceiling:|the ceiling", t, re.M): return False
+    a = re.search(r"- Active ask: \$([\d,]+) \(listing \d{4}-\d{2}-\d{2}; .*\); \$([\d,.]+)/BSF at ask: (OFFERABLE|IN-SCREEN|OVER-SCREEN) ", t)
+    if a:
+        q = float(a.group(2).replace(",", ""))
+        return a.group(3) == ("OFFERABLE" if q <= 125 else "IN-SCREEN" if q <= 150 else "OVER-SCREEN")
+    return "- No active ask: off-market, no price input" in t
 allb = [t for b in B.values() for t in b.values()]
-ok(all(acc(t) for t in allb) and not any(re.search(r"equaliz", t, re.I) for t in allb) and not any("Property class 411" in t or "property class 411;" in t for t in allb) and all(re.search(r"- Assessed value: (assessed total \$[\d,]+ on the NYS .* \(reference only; not a price; no verdict rests on it\)|assessed value not on the roll)", t) for t in allb), f"TP7 pricing on Nikko's doctrine (Dec 14): offer = ceiling math on every brief (lawful BSF x $120; $125 only with approvals in hand); active asks print their $/BSF against the ceiling ({sum('- Active ask:' in t for t in allb)}); recorded sales display-only ({sum('- Recorded sale ' in t for t in allb)}); no PASS/FAIL, TDC or all-in lines; no equalization proxy")
+ok(all(acc(t) for t in allb) and not any(re.search(r"equaliz", t, re.I) for t in allb) and not any("Property class 411" in t or "property class 411;" in t for t in allb) and all(re.search(r"- Assessed value: (assessed total \$[\d,]+ on the NYS .* \(reference only; not a price; no verdict rests on it\)|assessed value not on the roll)", t) for t in allb), f"TP7 pricing on Nikko's doctrine (Dec 14): two lines on every brief (offer at $125 with the $120 standard offer alongside, recomputed; screen / track $150); active asks print their $/BSF at ask and band ({sum('- Active ask:' in t for t in allb)}); recorded sales display-only ({sum('- Recorded sale ' in t for t in allb)}); no PASS/FAIL, TDC or all-in lines; no equalization proxy")
 ok(all("$200 is a floor" in t and "TDC" not in t for t in allb), "TP7b hard cost $200-250/SF with the $200 floor on every brief; no TDC at the town stage")
 pub = re.compile(r"owner of record (CITY OF|COUNTY OF|STATE OF|DORMITORY|HOUSING AUTH|(THE )?(CITY|WHITE PLAINS|MOUNT VERNON|MT VERNON)( CITY)? \()", re.I)
 ok(not any(pub.search(t) for b in B.values() for t in b.values()) and not any(".." in f for f in wp) , f"TP8 owner filter and condominium set-aside applied (WP {len(wp)} briefs)")

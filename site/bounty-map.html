@@ -82,7 +82,7 @@ import { churchState } from "./envelope/church.js";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (n, d = 0) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
-const LINE = 120, LINE_APPROVALS = 125;
+const OFFER_STD = 120, OFFER_MAX = 125, SCREEN_TRACK = 150;   // two lines (Nikko, Dec 18): screen / track at $150/BSF; offers at $120 standard, never above $125
 const COL = { listing: "#e6c976", target: "#2fd39a", letter: "#5aa2ff", reviewed: "#9bb0aa", watched: "#9bb0aa", closed: "#ff5d5d", church: "#b39bff" };
 
 const map = L.map("map", { preferCanvas: true, zoomControl: true }).setView([40.845, -73.88], 13);
@@ -150,9 +150,8 @@ const priceOf = (e) => +String(e?.listing?.price || "").replace(/[^\d.]/g, "") |
 function screenLine(site, price) {
   const t = site.result.tiers.std, gov = t.governing;
   if (!price || !gov) return "";
-  const psf = price / gov, ok = psf <= LINE ? "PASS" : psf <= LINE_APPROVALS ? "PASS WITH APPROVALS IN HAND" : "FAIL";
-  return `<div style="margin-top:6px"><b class="${ok === "FAIL" ? "down" : "em"}">${ok}</b> · $${fmt(psf, 2)} per ${t.fitRatio != null && t.fitRatio < 1 ? "fittable" : "lawful"} BSF (standard tier) vs the $${LINE} line` +
-    (ok === "FAIL" ? ` · passes at ≤ $${fmt(LINE * gov)}` : "") + `</div>`;
+  const psf = price / gov, ok = psf <= OFFER_MAX ? "OFFERABLE" : psf <= SCREEN_TRACK ? "IN-SCREEN" : "OVER-SCREEN";
+  return `<div style="margin-top:6px"><b class="${ok === "OVER-SCREEN" ? "down" : "em"}">${ok}</b> · $${fmt(psf, 2)} per ${t.fitRatio != null && t.fitRatio < 1 ? "fittable" : "lawful"} BSF at ask (standard tier); offer $${fmt(OFFER_MAX * gov)} at $${OFFER_MAX}, with the $${OFFER_STD} standard $${fmt(OFFER_STD * gov)} alongside</div>`;
 }
 
 async function openLot(bbl, shift) {
@@ -194,7 +193,7 @@ async function openLot(bbl, shift) {
       <tr><td>Base / max height</td><td class="n">${t.heights ? `${t.heights.base}' / ${t.heights.height}'` : "—"}</td><td class="n">${u.heights ? `${u.heights.base}' / ${u.heights.height}'` : "—"}</td></tr>
       <tr><td>Lawful max units (ZR §23-52: BSF ÷ 680, ≥0.75 rounds up)</td><td class="n">${fmt(t.governingUnitsLawful)}</td><td class="n">${fmt(u.governingUnitsLawful)}</td></tr>
       <tr><td>Design scenario units (795 SF avg gross; not an as-of-right count)</td><td class="n">${fmt(t.governingUnitsDesign795)}</td><td class="n">${fmt(u.governingUnitsDesign795)}</td></tr>
-      <tr><td><b>Ceiling @ $${LINE}/BSF</b></td><td class="n"><b>$${fmt(t.governing * LINE)}</b></td><td class="n">$${fmt(u.governing * LINE)}</td></tr></table>
+      <tr><td><b>Offer @ $${OFFER_MAX}/BSF</b></td><td class="n"><b>$${fmt(t.governing * OFFER_MAX)}</b></td><td class="n">$${fmt(u.governing * OFFER_MAX)}</td></tr><tr><td>Standard offer @ $${OFFER_STD}/BSF</td><td class="n">$${fmt(t.governing * OFFER_STD)}</td><td class="n">$${fmt(u.governing * OFFER_STD)}</td></tr></table>
     ${r.upside.length ? `<div class="hint" style="margin-top:6px">${r.upside.map((x) => `${x.site ? "UPSIDE" : "tier"}: ${esc(x.tier)} +${fmt(x.delta)} SF`).join(" · ")}</div>` : ""}
     <div class="hint">${esc(t.basis)} · ${esc(u.basis)}</div>
     ${t.note ? `<div class="warn hint">${esc(t.note)}</div>` : ""}
@@ -253,7 +252,7 @@ function renderAsm() {
     <div class="kv" style="margin-top:8px"><div>Fittable / ratio</div><div>${t.fittable == null ? "n/a" : fmt(t.fittable)} / ${t.fitRatio?.toFixed(2) ?? "—"}</div>
       <div>Governing BSF</div><div>${fmt(t.governing)} std · ${fmt(u.governing)} aff</div>
       <div>Lawful max units (§23-52) · design @795</div><div>${fmt(t.governingUnitsLawful)} · ${fmt(t.governingUnitsDesign795)}</div>
-      <div><b>Combined ceiling</b></div><div><b>$${fmt(t.governing * LINE)}</b> at $${LINE}/BSF</div></div>
+      <div><b>Combined offer</b></div><div><b>$${fmt(t.governing * OFFER_MAX)}</b> at $${OFFER_MAX}/BSF, with the $${OFFER_STD} standard $${fmt(t.governing * OFFER_STD)} alongside</div></div>
     <div style="display:flex;gap:6px;margin-top:8px"><input id="aprice" placeholder="combined price"><button id="ago">Screen</button></div><div id="ares"></div>
     <div class="hint" style="margin-top:6px"><a href="envelope.html?bbl=${ASM.map((a) => a.bbl).join(",")}" target="_blank">3D massing of the merged envelope ↗</a></div></div>`;
   $("asmClear").onclick = () => { ASM = []; renderAsm(); };

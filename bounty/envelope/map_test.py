@@ -69,7 +69,7 @@ def main():
         merged_zfa = int(re.findall(r"[\d,]{5,}", asm.split("Fittable")[0])[-1].replace(",", ""))
         chk("E 180th assemblage renders one merged envelope", "Merged" in asm and "Not contiguous" not in asm, f"lots {bbls}")
         chk("E 180th assemblage combined ZFA 31,358", merged_zfa == 31358, f"{merged_zfa:,}")
-        chk("combined ceiling shown", "Combined ceiling" in asm)
+        chk("combined two-lines offer shown", "Combined offer" in asm and "$120 standard" in asm)
         pg.screenshot(path=os.environ.get("MAP_SHOT", "/tmp/map_e180.png"))
         chk("no city-server calls (snapshot only)", not city, "; ".join(city[:3]))
         chk("no page errors", not errs, "; ".join(errs[:3]))

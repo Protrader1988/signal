@@ -251,7 +251,7 @@ function render(site) {
     ["Governing BSF", fmt(s.governing) + " SF", gov ? "envelope governs" : "FAR governs"],
     ["Units (std)", `${fmt(s.governingUnitsLawful)} <span class="muted" style="font-size:12px">lawful max, ZR §23-52</span>`, `${fmt(s.governingUnitsDesign795)} design scenario @795 SF avg gross (not as-of-right)`],
     [`${affLabel} BSF`, fmt(u.governing) + " SF", `${fmt(u.governingUnitsLawful)} lawful max (§23-52) · ${fmt(u.governingUnitsDesign795)} design @795`],
-    ...(r.price ? [["Price / BSF", "$" + fmt(r.price.perFittable), `${r.price.pass} · $${fmt(r.price.perBSF)} per ZFA SF · line $120 ($125 w/ approvals)`]] : []),
+    ...(r.price ? [["Price / BSF", "$" + fmt(r.price.perFittable), `${r.price.pass} · $${fmt(r.price.perBSF)} per ZFA SF · offer $${fmt(r.price.offer125)} at $125, $120 standard $${fmt(r.price.offer120)} · screen / track $150`]] : []),
   ].map(([k, v, sub]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(sub)}</div></div>`).join("");
 
   // tiers

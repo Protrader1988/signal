@@ -70,16 +70,21 @@ for t in towns:
     bad4 = []
     for x in fin:
         try: TS.check_row({k: x[k] for k in TS.FIELDS})
-        except (TS.SchemaError, KeyError): bad4.append(x["printkey"])
-    ok(not bad4, f"XT4 {t}: offer = ceiling math (BSF x $120; $125 only with approvals in hand) on every row; active asks only, with $/BSF against the ceiling; recorded sales display-only ({sum(1 for x in fin if x['ask'])} active asks, {sum(1 for x in fin if x['recorded_sale_context'])} recorded-sale context lines)")
+        except (TS.SchemaError, KeyError): bad4.append(x["printkey"]); continue
+        b_ = float(x["bsf"])   # independent recompute of the two lines (Dec 18): $125 offer, $120 standard alongside, band of the ask at $125 / $150
+        if abs(float(x["offer_125"]) - b_ * 125) > 1 or abs(float(x["offer_120"]) - b_ * 120) > 1: bad4.append(x["printkey"])
+        if x["ask"]:
+            q = float(x["ask"]) / b_
+            if x["ask_band"] != ("OFFERABLE" if q <= 125 else "IN-SCREEN" if q <= 150 else "OVER-SCREEN"): bad4.append(x["printkey"])
+    ok(not bad4, f"XT4 {t}: two lines on every row (offer = lawful BSF x $125 with BSF x $120 alongside, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only ({sum(1 for x in fin if x['ask'])} active asks, {sum(1 for x in fin if x['recorded_sale_context'])} recorded-sale context lines)")
     files = {os.path.basename(f)[:-3] for f in glob.glob(os.path.join(bdir, "*.md"))}
     want = {re.sub(r"[^A-Za-z0-9._-]+", "_", x["printkey"]) for x in fin}
     ok(files == want, f"XT5 {t}: one brief file per finder row and no orphan briefs ({len(files)} files, {len(want)} rows)")
     blanks = []
     for f in glob.glob(os.path.join(bdir, "*.md")):
         s = open(f).read()
-        if re.search(r"owner of record ,|district ;|\bNone\b|\bnan\b|: \n|\(\)\s*,", s) or "Hard cost: $" not in s or "- Ceiling: " not in s or "- Offer: " not in s or re.search(r"\bTDC\b|\bNOI\b|tax rate", s): blanks.append(os.path.basename(f))
-    ok(not blanks, f"XT6 {t}: no blank, None or placeholder field in any brief; every brief carries the ceiling and the hard-cost band and no rent, tax or NOI input ({len(blanks)} defective)")
+        if re.search(r"owner of record ,|district ;|\bNone\b|\bnan\b|: \n|\(\)\s*,", s) or "Hard cost: $" not in s or "- Two lines: " not in s or "- Offer: " not in s or TS.RETIRED.search(s) or re.search(r"\bTDC\b|\bNOI\b|tax rate", s): blanks.append(os.path.basename(f))
+    ok(not blanks, f"XT6 {t}: no blank, None or placeholder field in any brief; every brief carries the two lines, the offer and the hard-cost band, none of the retired $120-ceiling / $125-approvals wording, and no rent, tax or NOI input ({len(blanks)} defective)")
     rel = REL.get(t, {})
     held = all(("HELD" in x["status"]) != bool(rel.get("released")) for x in fin)
     ok(held, f"XT7 {t}: release state matches town_release.json ({'released' if rel.get('released') else 'HELD: not live until Muse verifies and Nikko releases'})")

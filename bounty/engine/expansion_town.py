@@ -3,10 +3,11 @@ Usage: python expansion_town.py <slug> [<slug> ...]
 Reads the town's verified rules (bounty/rules/expansion/towns/<slug>_rules.json, built only from Muse's verified pack) and its parcel
 snapshot (bounty/snapshot/<slug>/parcels.csv), then writes, in the same formats as the six live towns:
   bounty/data/<slug>_envelope.csv, bounty/data/town_briefs/<slug>/*.md, bounty/data/town_finder_<slug>.csv, bounty/data/town_build_<slug>.json
-Pricing is Nikko's only (correction, Dec 14, 2026): ceiling = lawful BSF x $120, or x $125 where approvals are in hand; hard costs $200-250/SF ($200 floor);
-a live ask or broker-confirmed figure prints its $/BSF beside the ceiling (at / under / over); a recorded sale is a dated reference line, never a verdict;
+Pricing is Nikko's two lines (Dec 18, 2026): screen / track at $150 per lawful BSF; offers at $120/BSF standard, never above $125/BSF; every brief
+prints the offer at $125 with the $120 standard offer alongside; a live ask or broker-confirmed figure prints its $/BSF at ask and its band (OFFERABLE
+at or under $125, IN-SCREEN $125-150, OVER-SCREEN above $150); a recorded sale is a dated reference line, never a verdict;
 no rents, taxes or NOI at the town stage (full underwriting is per property at decision stage only);
-ceiling math where there is no actual price; assessed value a reference line; hard $200-250/SF ($200 floor), TDC $350-400/SF.
+offer math only where there is no ask; assessed value a reference line; hard $200-250/SF ($200 floor), TDC $350-400/SF.
 Existing apartment buildings (the class-411 equivalent), condominium units and public / institutional parcels are set aside and counted.
 Nothing here releases a town: status comes from town_release.json (HELD unless released by Nikko after Muse's verification)."""
 import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write; import guard  # Dec 15: outputs are replaced atomically, never truncated before their replacement exists
@@ -351,11 +352,11 @@ def run(slug):
         rec = SALES.get(("pid", pk)) or SALES.get(("addr", k))               # recorded sale: display-only background context
         ap = APPROVED.get((slug, pk))
         basis = "NO ACTUAL PRICE" if ask is None else "BROKER-CONFIRMED" if "broker" in ask[2] else "LIVE ASK"
-        PF = TS.price_fields(bsf, None if ask is None else float(ask[0]), basis, bool(ap))   # the only constructor of price fields; it cannot see `rec`
-        askv, psf, rate, ceil, pos, screen = PF["ask"], PF["psf"], PF["rate"], PF["ceiling"], PF["position"], PF["screen"]
+        PF = TS.price_fields(bsf, None if ask is None else float(ask[0]), basis)   # the only constructor of price fields; it cannot see `rec`
+        askv, psf, band, screen = PF["ask"], PF["psf"], PF["band"], PF["screen"]
         ctx = TS.recorded_context(float(rec[0]), rec[1], rec[2]) if rec else ""
         HL, HH = TS.hard_band()
-        rate_txt = f"${rate}/BSF, " + ("approvals in hand: " + ap["source"] if ap else "approvals not in hand")
+        ap_txt = f"approvals on record (not a price tier; the two lines govern): {ap['source']}" if ap else ""
         av = p.get("Assessed_Total") or p.get("assessed_total") or ""
         av_ref = f"assessed total ${float(av):,.0f} on the {B['basis'].split(' (')[0]} (reference only; not a price; no verdict rests on it)" if str(av).strip() not in ("", "None", "0", "0.0") else "assessed value not on the parcel layer"
         cama_sale = ""
@@ -376,22 +377,20 @@ def run(slug):
         lines += [f"- {x}" for x in R.get("town_lines", [])]
         lines += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",
                   "## 3. Price",
-                  f"- Ceiling: {int(bsf):,} lawful BSF x ${rate} = ${ceil:,.0f} maximum land ({rate_txt})",
-                  f"- Offer: ${PF['offer']:,.0f} (the ceiling math; no price input values the site)",
-                  (f"- Active ask: ${askv:,.0f} ({'broker-confirmed ' if basis == 'BROKER-CONFIRMED' else 'listing '}{ask[1]}; {ask[2]}); ${psf:,.2f}/BSF, {pos} (${rate}/BSF); the live number the offer negotiates against"
-                   if askv is not None else "- No active ask: off-market, no price input"),
+                  *TS.price_section(bsf, PF, None if askv is None else f"{'broker-confirmed ' if basis == 'BROKER-CONFIRMED' else 'listing '}{ask[1]}; {ask[2]}"),
+                  *([f"- {ap_txt}"] if ap_txt else []),
                   *([f"- {ctx}"] if ctx else []),
                   f"- Assessed value: {av_ref}",
                   *([f"- {cama_sale}"] if cama_sale and not ctx else []),
                   f"- Hard cost: ${bsf * HL:,.0f} to ${bsf * HH:,.0f} (${HL} to ${HH}/SF; $200 is a floor)",
                   "", "---",
-                  f"- Complete and cited: site, district, envelope, parking rule, ceiling and offer ({rate_txt}), hard-cost band" + (", active ask position" if askv is not None else ""),
+                  f"- Complete and cited: site, district, envelope, parking rule, offer at $125 with $120 alongside, hard-cost band" + (", active ask $/BSF and band" if askv is not None else ""),
                   f"- UNREAD or MISSING: {'' if TS.LAWFUL_MARK in e['envelope_basis'] else 'lawful unit count (the units shown are a design scenario @795, named open in section 2); '}bedroom mix (parking count){'' if askv is not None else '; active ask (none on an active listing or broker figure)'}" + ("; " + "; ".join(x for x in [e['flags']] if 'UNREAD' in x) if 'UNREAD' in e['flags'] else ""),
                   "- Acceptance: see bounty/data/acceptance_run.md"]
         text = "\n".join(lines) + "\n"
         row = {"town": slug, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis,
                "ask": "" if askv is None else round(askv), "ask_basis": "" if ask is None else (f"broker-confirmed {ask[1]}" if basis == "BROKER-CONFIRMED" else f"active ask {ask[1]}"),
-               "ask_per_bsf": "" if psf is None else round(psf, 2), "ask_position": pos or "", "ceiling": ceil, "ceiling_rate": rate_txt, "offer": PF["offer"],
+               "ask_per_bsf": "" if psf is None else round(psf, 2), "ask_band": band or "", "offer_125": PF["offer_125"], "offer_120": PF["offer_120"], "price_lines": TS.PRICE_LINES, "market": PF["market"],
                "hard_low_psf": HL, "hard_high_psf": HH, "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": status}
         TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(slug, pk, text)   # fail closed: one violation stops the town build
         atomic_write(os.path.join(out_dir, re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"), text)

@@ -108,14 +108,14 @@ for l in priced:
 ok(priced and not DEF["A3 town price not traceable to a recorded sale row"] and not DEF["A3 $/BSF does not recompute"], f"LA3 prices: all {len(priced)} town acquisitions trace to their market source, a recorded arm's-length whole-parcel sale row or a listing ask (same price and date: {sum(1 for l in priced if l['acqb'].startswith('ask '))} asks), and their $/BSF recomputes")
 bx = [l for l in L if l["tk"] == "bronx"]
 pb = Counter(re.sub(r"\s.*", "", (l["acqb"] or "none")) for l in bx)
-circ = [l for l in bx if (l["acqb"] or "").startswith("off-market ceiling")]
-for l in circ: defect("A4 Bronx verdict priced at its own ceiling (off-market ceiling: no actual price, so the screen passes by construction)", f"{l['key']} {l['addr']} {l['rec']}")
+circ = [l for l in bx if (l["acqb"] or "").startswith(("off-market ceiling", "NO ACTUAL PRICE (economics"))]
+for l in circ: defect("A4 Bronx verdict priced at its own offer figure (no actual price, so the band passes by construction)", f"{l['key']} {l['addr']} {l['rec']}")
 for l in bx:
     if (l["acqb"] or "").startswith("letter"): defect("A4 Bronx verdict priced at Nikko's own offer-letter figure (an offer, not a recorded sale or an ask)", f"{l['key']} {l['addr']} {l['rec']}")
 nap = [l for l in bx if l.get("rec") == "NO ACTUAL PRICE"]
-bad_nap = [l for l in nap if l["acq"] is not None or l["psf"] is not None or l["screen"] != "NO ACTUAL PRICE (ceiling math)"]
+bad_nap = [l for l in nap if l["acq"] is not None or l["psf"] is not None or l["screen"] != "NO ACTUAL PRICE (offer math only)"]
 letter_basis = [l for l in bx if (l["acqb"] or "").startswith("letter")]
-ok(not circ and not letter_basis and not bad_nap, f"LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {dict(pb)}; verdicts on the lot's own ceiling {len(circ)}, on an offer letter {len(letter_basis)}; {len(nap)} lots NO ACTUAL PRICE with ceiling math only, no screen, no price")
+ok(not circ and not letter_basis and not bad_nap, f"LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {dict(pb)}; verdicts on the lot's own offer figure {len(circ)}, on an offer letter {len(letter_basis)}; {len(nap)} lots NO ACTUAL PRICE with offer math only, no band, no price")
 # gates: every READ points at a logged session; every NOT READ has none
 LOG = json.load(open(P("rules", "live_map_reads.json")))["reads"]
 for l in bx:
@@ -238,9 +238,9 @@ def recompute(l):
     return lot, dist, None, None
 def brief_vals(path):
     tx = open(path).read()   # Dec 18 units line: lawful-rule or design-scenario form
-    u = re.search(r"- (\d+) units[;:,][^\n]*?; ([\d,]+) SF buildable", tx); c = re.search(r"= \$([\d,]+) maximum land", tx)
+    u = re.search(r"- (\d+) units[;:,][^\n]*?; ([\d,]+) SF buildable", tx); c = re.search(r"- Offer: \$([\d,]+) at \$125/BSF \([\d,]+ lawful BSF x \$125\), with the \$120/BSF standard offer \$([\d,]+) alongside", tx)
     a = re.search(r"(?:Acquisition \(actual\)|- Active ask): \$([\d,]+)", tx); st = "LIVE" if "**LIVE:" in tx else "HELD" if "**HELD" in tx else "?"
-    return (int(u.group(1)) if u else None, int(u.group(2).replace(",", "")) if u else None, int(c.group(1).replace(",", "")) if c else None, float(a.group(1).replace(",", "")) if a else None, st)
+    return (int(u.group(1)) if u else None, int(u.group(2).replace(",", "")) if u else None, (int(c.group(1).replace(",", "")), int(c.group(2).replace(",", ""))) if c else None, float(a.group(1).replace(",", "")) if a else None, st)
 rnd = random.Random(20261213); traced = 0; recomputed = 0
 SAMPLE = []
 for t in TOWNS:
@@ -250,7 +250,8 @@ for l in SAMPLE:
     fr = next(r for r in FR[t] if r["printkey"] == k)
     bu, bb, bc, ba, bst = brief_vals(P("data", "town_briefs", t, k.replace("/", "_") + ".md"))
     if (l["units"], l["bsf"]) != (int(fr["units"]), int(fr["bsf"])) or (bu, bb) != (l["units"], l["bsf"]): defect("B1 UI / brief / finder figures disagree", f"{l['town']} {k}: UI {l['units']}/{l['bsf']} brief {bu}/{bb} finder {fr['units']}/{fr['bsf']}")
-    if bc is not None and abs(bc - l["bsf"] * (125 if "approvals in hand:" in (l.get("crate") or "") else 120)) > 1: defect("B1 ceiling does not recompute (BSF x $120; $125 only with approvals in hand)", f"{l['town']} {k}")
+    if bc is None or abs(bc[0] - l["bsf"] * 125) > 1 or abs(bc[1] - l["bsf"] * 120) > 1 or l.get("o125") != bc[0] or l.get("o120") != bc[1]: defect("B1 two-lines offers do not recompute (BSF x $125 with BSF x $120 alongside) or differ between brief and Finder", f"{l['town']} {k}")
+    if l["acq"] is not None and l.get("band") != ("OFFERABLE" if l["acq"] / l["bsf"] <= 125 else "IN-SCREEN" if l["acq"] / l["bsf"] <= 150 else "OVER-SCREEN"): defect("B1 band does not recompute from the ask ($125 / $150 lines)", f"{l['town']} {k}")
     if (ba or None) != (l["acq"] or None): defect("B1 brief acquisition differs from the Finder", f"{l['town']} {k}")
     if not l["status"].startswith(bst): defect("B1 brief release banner differs from the finder status", f"{l['town']} {k}")
     lot, dist, u, bsf = recompute(l)
@@ -306,7 +307,7 @@ for l in L:
         if v in (None, "", []) or (isinstance(v, str) and v.strip().lower() in ("standard", "n/a", "tbd", "none", "-", "—")): blank[(l["town"], k)] += 1; defect("N1 blank or placeholder field", f"{l['town']} {l['key']} {k}")
         if isinstance(v, str) and v.startswith("MISSING") and "route:" not in v: blank[(l["town"], k + " (MISSING without route)")] += 1; defect("N1 MISSING without its route", f"{l['town']} {l['key']} {k}")
     if not l.get("cls"): blank[(l["town"], "class")] += 1; defect("N1 blank or placeholder field", f"{l['town']} {l['key']} class")
-    if l["acq"] is None and not (l["screen"].startswith("NO ACTUAL PRICE") or l["screen"] == "CEILING-ONLY" or l["tk"] == "bronx"): defect("N1 no price and no ceiling statement", f"{l['town']} {l['key']}")
+    if l["acq"] is None and not (l["screen"].startswith(("NO ACTUAL PRICE", "OFF-MARKET")) or l["tk"] == "bronx"): defect("N1 no price and no offer statement", f"{l['town']} {l['key']}")
 miss = sum(1 for l in L for k in ("owner", "cls") if str(l.get(k) or "").startswith("MISSING"))
 ok(not blank, f"LN no-blanks gate: every field of all {len(L)} lots is populated from its source, or is a named open item with its route ({miss} MISSING items, each with a route); blanks or placeholders: {sum(blank.values())}")
 # ---------------- D. claims with nothing behind them ----------------

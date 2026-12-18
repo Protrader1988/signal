@@ -276,8 +276,9 @@ export function analyze(lots, opts = {}) {
   // --- price ---
   if (opts.price > 0) {
     result.price = { ask: opts.price, perBSF: round(opts.price / Math.max(1, s.zfa), 2),
-                     perFittable: round(opts.price / Math.max(1, s.governing), 2), passLine: 120, passLineApprovals: 125 };
-    result.price.pass = result.price.perFittable <= 120 ? "PASS" : result.price.perFittable <= 125 ? "PASS WITH APPROVALS" : "FAIL";
+                     perFittable: round(opts.price / Math.max(1, s.governing), 2), offerStandard: 120, offerMax: 125, screenTrack: 150 };   // two lines (Nikko, Dec 18)
+    result.price.pass = result.price.perFittable <= 125 ? "OFFERABLE" : result.price.perFittable <= 150 ? "IN-SCREEN" : "OVER-SCREEN";
+    result.price.offer125 = Math.round(125 * s.governing); result.price.offer120 = Math.round(120 * s.governing);
   }
 
   // --- parking (constraint line) ---

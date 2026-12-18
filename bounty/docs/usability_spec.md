@@ -36,14 +36,14 @@ Standard: the Apple bar.
 - Five tabs, in brief order:
   - **Site:** map with the lot outline and its neighbors; zoning, overlays and the basis label (COUNTY DEPICTION, ADOPTED LAW, DERIVED).
   - **Envelope:** units and BSF, with the cited section and the governing cap.
-  - **Price:** actual price or ceiling math, cost conventions, assessed value as a reference.
+  - **Price:** actual price or the two-lines offer math ($125 with $120 alongside), cost conventions, assessed value as a reference.
   - **Gate:** NYC lots only. Live map read status, and any disagreement with the dataset.
   - **Sources:** every source line in the brief as a tappable list.
 - One "Open full brief" link for the complete text.
 
 **Town**
 - Summary: districts built, priced, unpriced (with the reason) and held, plus the release state.
-- A sortable list of finder rows, defaulting to the most units within the ceiling.
+- A sortable list of finder rows, defaulting to the most units.
 - A filter for district, status and price basis.
 
 **Developer**
@@ -59,7 +59,7 @@ One input does both jobs:
 
 ## 5. Rules carried in from the platform (the UI cannot break them)
 
-- A verdict shows only where an actual recorded price exists; otherwise the ceiling math shows.
+- A verdict shows only where an actual recorded price exists; otherwise the two-lines offer math shows.
 - HELD items are visibly marked and never appear in "Decide".
 - Parking shows as spaces only.
 - Leads stay in Watch and Developer, never on a lot as fact.

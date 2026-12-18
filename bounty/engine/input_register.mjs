@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 // Job 16: input provenance register. Walks every numeric leaf of the param files, classes it from input_classes.json (overrides)
 // or from the nearest source / date on its own record, adds the code literals and the input tables, writes
 // bounty/data/input_register.md + input_register.json, and prints PASS / FAIL lines for the acceptance run.
@@ -67,8 +68,8 @@ const md = [`# BOUNTY input register (Job 16)`, ``,
   `## Legacy screens (not briefs)`, ``, ...C.legacy_screens.files.map((f) => `- ${f}`), ``, C.legacy_screens.status, ``,
   `## Param values`, ``, `| Input | Value | Class | Source | Source date |`, `|---|---|---|---|---|`,
   ...rows.map((r) => `| ${r.path} | ${r.value} | ${r.class ?? "**NONE**"} | ${esc((r.source || "").slice(0, 220))} | ${r.date ?? "**NONE**"} |`), ``];
-writeAtomic(new URL("../data/input_register.md", import.meta.url), md.join("\n"));
-writeAtomic(new URL("../data/input_register.json", import.meta.url), JSON.stringify({ generated_utc: new Date().toISOString(), rows, literals: C.literals, tables, fails }, null, 1));
+writeAtomic(fileURLToPath(new URL("../data/input_register.md", import.meta.url)), md.join("\n"));   // Dec 18: writeAtomic takes a path, not a URL
+writeAtomic(fileURLToPath(new URL("../data/input_register.json", import.meta.url)), JSON.stringify({ generated_utc: new Date().toISOString(), rows, literals: C.literals, tables, fails }, null, 1));
 console.log(`${fails.length ? "FAIL" : "PASS"}  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — ${rows.length + C.literals.length} inputs, ${fails.length} violations`);
 for (const f of fails.slice(0, 25)) console.log(`FAIL  R16. ${f}`);
 console.log(`REGISTER: ${C.classes.map((c) => `${by(c)} ${c}`).join(" · ")}`);
