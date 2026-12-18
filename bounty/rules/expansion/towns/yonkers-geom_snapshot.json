@@ -1,13 +1,29 @@
 {
  "town": "City of Yonkers, NY (parcel geometry only)",
- "county_layer": 483,
+ "zoning_layers": [],
+ "compare": [],
  "save_parcel_geometry": true,
- "zoning_layers": [
-  {
-   "name": "city_zoning",
-   "url": "https://services1.arcgis.com/gBhxGcfCoIWU5257/arcgis/rest/services/Yonkers_Zoning_Map/FeatureServer/0",
-   "code_field": "Zone_Type"
-  }
- ],
- "compare": []
+ "parcels": {
+  "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0",
+  "where": "MUNI_NAME='Yonkers'",
+  "basis": "NYS GIS Program Office Westchester County Parcels (geometry pull for form-based massing; the county MunicipalTaxParcels server timed out)",
+  "fields": {
+   "printkey": "PRINT_KEY",
+   "sbl": "SBL",
+   "address": [
+    "PARCEL_ADDR"
+   ],
+   "owner": "PRIMARY_OWNER",
+   "class": "PROP_CLASS",
+   "acres": "CALC_ACRES",
+   "lot_sf": "Shape__Area"
+  },
+  "extra": [
+   "SWIS",
+   "MUNI_NAME",
+   "ROLL_YR",
+   "GFA",
+   "SQ_FT"
+  ]
+ }
 }
