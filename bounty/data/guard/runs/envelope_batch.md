@@ -1,8 +1,8 @@
-# Guarded run: envelope_batch (2026-12-18T02:45:45Z)
+# Guarded run: envelope_batch (2026-12-18T02:52:42Z)
 
 ## Input changes since last run (envelope_batch)
 
-Last run: 2026-12-18T02:30:29Z at code ef7f497d2. Inputs watched: 28 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-18T02:45:45Z at code 716367c22. Inputs watched: 28 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
