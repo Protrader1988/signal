@@ -5,7 +5,7 @@
  "save_parcel_geometry": true,
  "parcels": {
   "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0",
-  "where": "SWIS='555401'",
+  "where": "MUNI_NAME IN ('Rye','Port Chester','Port Chester Village')",
   "basis": "NYS GIS Program Office Westchester County Parcels (geometry pull for form-based massing; the county MunicipalTaxParcels server timed out)",
   "fields": {
    "printkey": "PRINT_KEY",
