@@ -8,100 +8,102 @@
  "unit_divisor": 795,
  "districts": {
   "RMF10": {
-   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "cite": "§4.B.2.a; §4.B.3.a",
    "sfdu": 10000,
    "cov": 0.3,
    "stories": 4,
    "note": "10,000 SF per unit; 45 ft / 4 stories; coverage 30%; 500 SF open space per unit; municipal sewer and water required"
   },
   "RMF-10": {
-   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "cite": "§4.B.2.a; §4.B.3.a",
    "sfdu": 10000,
    "cov": 0.3,
    "stories": 4,
    "note": "10,000 SF per unit; 45 ft / 4 stories; coverage 30%; 500 SF open space per unit; municipal sewer and water required"
   },
   "RMF6": {
-   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "cite": "§4.B.2.a; §4.B.3.a",
    "sfdu": 6000,
    "cov": 0.3,
    "stories": 4,
    "note": "6,000 SF per unit; 45 ft / 4 stories; coverage 30%; Housing Incentive Option bonus (special exception) not priced"
   },
   "RMF-6": {
-   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "cite": "§4.B.2.a; §4.B.3.a",
    "sfdu": 6000,
    "cov": 0.3,
    "stories": 4,
    "note": "6,000 SF per unit; 45 ft / 4 stories; coverage 30%; Housing Incentive Option bonus (special exception) not priced"
   },
   "RMF4": {
-   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "cite": "§4.B.2.a; §4.B.3.a",
    "sfdu": 4000,
    "cov": 0.3,
    "stories": 4,
    "note": "4,000 SF per unit; 45 ft / 4 stories; coverage 30%; Housing Incentive Option bonus (special exception) not priced"
   },
   "RMF-4": {
-   "cite": "\u00a74.B.2.a; \u00a74.B.3.a",
+   "cite": "§4.B.2.a; §4.B.3.a",
    "sfdu": 4000,
    "cov": 0.3,
    "stories": 4,
    "note": "4,000 SF per unit; 45 ft / 4 stories; coverage 30%; Housing Incentive Option bonus (special exception) not priced"
   },
   "RH3": {
-   "cite": "\u00a74.D.2.a; \u00a74.D.3.a",
+   "cite": "§4.D.2.a; §4.D.3.a",
    "sfdu": 2000,
    "cov": 0.3,
    "stories": 7,
    "note": "apartment house 2,000 SF per unit (garden apartment / row house 3,000); 75 ft / 7 stories; coverage 30%; efficiencies at most 25% of units"
   },
   "RH-3": {
-   "cite": "\u00a74.D.2.a; \u00a74.D.3.a",
+   "cite": "§4.D.2.a; §4.D.3.a",
    "sfdu": 2000,
    "cov": 0.3,
    "stories": 7,
    "note": "apartment house 2,000 SF per unit (garden apartment / row house 3,000); 75 ft / 7 stories; coverage 30%; efficiencies at most 25% of units"
   },
   "RR10": {
-   "cite": "\u00a74.E.2.a(2); \u00a74.E.3",
+   "cite": "§4.E.2.a(2); §4.E.3",
    "sfdu": 4000,
    "cov": 0.3,
    "stories": 3,
    "note": "garden apartment / row house; 4,000 SF per unit; 35 ft / 3 stories; coverage 30%"
   },
   "RR-10": {
-   "cite": "\u00a74.E.2.a(2); \u00a74.E.3",
+   "cite": "§4.E.2.a(2); §4.E.3",
    "sfdu": 4000,
    "cov": 0.3,
    "stories": 3,
    "note": "garden apartment / row house; 4,000 SF per unit; 35 ft / 3 stories; coverage 30%"
   },
   "D-TOD": {
-   "cite": "\u00a75.F.2, \u00a75.F.3",
-   "missing": true,
-   "missing_label": "D-TOD permits apartments with no SF/DU density, 100% coverage and a 65 ft height with no story count (PHD-OZ to 85 ft): yield turns on design, not printable from the code"
+   "cite": "§5.F.2 (bulk: min lot area 0 SF, setbacks 0 ft, max height 65 ft, max coverage 100%); §5.F.3.a (apartment house, garden apartment = P)",
+   "cov": 1.0,
+   "stories": 6,
+   "minlot": 0,
+   "note": "FORM-BASED MASSING CONVENTION (Dec 17, 2026; held for Muse's verification): the code sets no SF/DU density and no story count, so units come from 100% coverage x stories read from the 65 ft height at a 12 ft ground floor plus 10 ft floors (65 ft = 6 stories, the same reading the Yonkers M row uses), at the 795 SF/unit divisor. Not deducted: the 10 ft setback where a lot abuts a residential district developed exclusively with residential uses (§5.F.2), and the street-facing first floor on Main Street (no residential there, §5.F.4.a). PHD-OZ heights (85 ft, to 125 ft) not priced: the adopted PHD-OZ map is not in hand."
   }
  },
  "excluded": {
-  "RA8": "one-family only (\u00a74.A.2; verified exclusion)",
-  "RA-8": "one-family only (\u00a74.A.2; verified exclusion)",
-  "RA20": "one-family only (\u00a74.A.2; verified exclusion)",
-  "RA-20": "one-family only (\u00a74.A.2; verified exclusion)",
-  "RA40": "one-family only (\u00a74.A.2; verified exclusion)",
-  "RA-40": "one-family only (\u00a74.A.2; verified exclusion)",
-  "RA80": "one-family only (\u00a74.A.2; verified exclusion)",
-  "RA-80": "one-family only (\u00a74.A.2; verified exclusion)",
-  "R3": "three-family cap, one per lot (\u00a74.C; verified exclusion)",
-  "R-3": "three-family cap, one per lot (\u00a74.C; verified exclusion)",
-  "R-O": "two-family cap (\u00a74.F; verified exclusion)",
-  "RO": "two-family cap (\u00a74.F; verified exclusion)",
-  "PND": "floating zone by zone change (\u00a74.H.1; verified exclusion)",
-  "IL40": "no dwelling use (\u00a76; verified exclusion)",
-  "IL-40": "no dwelling use (\u00a76; verified exclusion)",
-  "IL80": "no dwelling use (\u00a76; verified exclusion)",
-  "IG80": "no dwelling use (\u00a76; verified exclusion)",
-  "IG-80": "no dwelling use (\u00a76; verified exclusion)"
+  "RA8": "one-family only (§4.A.2; verified exclusion)",
+  "RA-8": "one-family only (§4.A.2; verified exclusion)",
+  "RA20": "one-family only (§4.A.2; verified exclusion)",
+  "RA-20": "one-family only (§4.A.2; verified exclusion)",
+  "RA40": "one-family only (§4.A.2; verified exclusion)",
+  "RA-40": "one-family only (§4.A.2; verified exclusion)",
+  "RA80": "one-family only (§4.A.2; verified exclusion)",
+  "RA-80": "one-family only (§4.A.2; verified exclusion)",
+  "R3": "three-family cap, one per lot (§4.C; verified exclusion)",
+  "R-3": "three-family cap, one per lot (§4.C; verified exclusion)",
+  "R-O": "two-family cap (§4.F; verified exclusion)",
+  "RO": "two-family cap (§4.F; verified exclusion)",
+  "PND": "floating zone by zone change (§4.H.1; verified exclusion)",
+  "IL40": "no dwelling use (§6; verified exclusion)",
+  "IL-40": "no dwelling use (§6; verified exclusion)",
+  "IL80": "no dwelling use (§6; verified exclusion)",
+  "IG80": "no dwelling use (§6; verified exclusion)",
+  "IG-80": "no dwelling use (§6; verified exclusion)"
  },
  "held_districts": {
   "CG20": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced",
@@ -149,24 +151,29 @@
  "flags_all": [
   "District from the assessor Zone field of the CT CAMA and Parcel Layer (municipal assessor record; not the adopted zoning map): verify against the Official Zoning Map before any decision"
  ],
- "parking": "per the verified Danbury parking sections (spaces only); PA 21-29 parking caps opted out (\u00a73.C.6)",
- "parking_source": "Danbury Zoning Regulations \u00a73.C.6",
+ "parking": "per the verified Danbury parking sections (spaces only); PA 21-29 parking caps opted out (§3.C.6)",
+ "parking_source": "Danbury Zoning Regulations §3.C.6",
  "town_lines": [
   "MU-TOD (eff. 07/01/2026) is firm but has no assessor-zone geography yet: MISSING (route: Official Zoning Map, North Street / Padanaram Road corridor)",
-  "No moratorium in effect (\u00a710.J)"
+  "No moratorium in effect (§10.J)"
  ],
  "backbone": {
   "kind": "ct_cama",
   "basis": "CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs)",
   "lot_basis": "GIS polygon area of the CAMA parcel layer",
-  "existing_apartments": "^(Apartments|Apartments - Com|4 Family)$",
+  "existing_apartments": "^(Apartments?|Apartments - Com|4 Family)$",
   "condo": "Condo|Condominium|Planned Community",
-  "public": "^(Mun |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Wtr Treatmnt|CM Sewer|Exempt)"
+  "public": "^(Mun |State |US Gov|Pub School|Church|Charitable|Non-Profit|Cemetery|Hospital|Utility|Wtr Treatmnt|CM Sewer|Exempt)",
+  "condo_field": "Parcel_Type",
+  "condo_field_re": "^(3|Condo Main)$"
  },
  "sales": {
   "kind": "ct_opm",
   "since": "2023-01-01",
   "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
   "remarks_is_parcel_id": true
+ },
+ "district_flags": {
+  "D-TOD": "Form-based massing convention (Dec 17, 2026), HELD for Muse's verification; district from the CT state CAMA layer's Zone attribute (2023 vintage), which predates the July 1, 2026 PHD-OZ; §5.F.5 affordable requirement and §5.F.6 parking (MSHOZ 0; elsewhere 50% of §8.C.4) apply; Main Street: no residential on the street-facing first floor (§5.F.4.a)"
  }
 }
