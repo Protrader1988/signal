@@ -1,8 +1,8 @@
-# Guarded run: full_run (2026-12-18T19:53:33Z)
+# Guarded run: full_run (2026-12-18T19:56:17Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-18T19:46:14Z at code cd914cd9d. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-18T19:51:05Z at code 41b4ac63b. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
