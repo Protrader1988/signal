@@ -1,8 +1,8 @@
-# Guarded run: nyc_scan (2026-12-17T20:56:52Z)
+# Guarded run: nyc_scan (2026-12-18T01:57:47Z)
 
 ## Input changes since last run (nyc_scan)
 
-Last run: 2026-12-17T18:51:38Z at code 1f41d405. Inputs watched: 2 files under bounty/data/history.json, bounty/data/zoning_radar.json.
+Last run: 2026-12-17T20:56:52Z at code cd5f3c95. Inputs watched: 2 files under bounty/data/history.json, bounty/data/zoning_radar.json.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
