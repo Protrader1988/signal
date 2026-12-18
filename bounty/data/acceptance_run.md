@@ -2,10 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-18T14:36:29Z at code 4f691e55d. Inputs watched: 702 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-18T16:31:43Z at code 830b4c3e3. Inputs watched: 703 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/offmarket.csv: 302,736 bytes, 257 rows -> 317,831 bytes, 267 rows
+- RESIZED bounty/rules/expansion/towns/town_release.json: 12,308 bytes, 11 keys -> 12,852 bytes, 11 keys
 
 ## Input-size guard (full_run)
 
@@ -13,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-18T14:42:38Z · finished 2026-12-18T14:44:03Z · code 2a69ef8e0
+Started 2026-12-18T16:31:57Z · finished 2026-12-18T16:33:18Z · code 830b4c3e3 + uncommitted engine changes
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 147 brief files = 147 briefs.csv rows = 142 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 146 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-18 14:43 2026-12-18 14:44 UTC
+Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-18 16:32 2026-12-18 16:33 UTC
 
 ```
 == brief_test.mjs
@@ -348,13 +348,13 @@ PASS  TP9 schema conversion released (Nikko, Dec 15; basis 702/0 at 2130cbc22 an
 PASS  TP10 MX-1 release recorded (32 briefs, 32 rows; released with the schema conversion)
 PASS  TP11 MVW on the §267-19B code text: only permitted forms per district, both caps printed, tower 15 st / 85% / 130 SF open space (11 tower-governed), MFA 6 st, mixed-use 5 st; 42 briefs
 == town_build_test.py
-PASS  TB1 every brief sits in a district the town's verified ledger reads and cites (new-rochelle 576, peekskill 12, port-chester 568, yonkers 3040)
+PASS  TB1 every brief sits in a district the town's verified ledger reads and cites (new-rochelle 576, peekskill 12, port-chester 568, yonkers 3105)
 PASS  TB2 every envelope line is section-cited to the town's own code
-PASS  TB3 Nikko's doctrine (Dec 14): offer = ceiling math on every brief; active asks only (1), recorded sales display-only (280); no PASS/FAIL, TDC or all-in; no equalization
-PASS  TB7 existing apartment buildings (class 411) excluded from every town universe (Nikko, Dec 13); excluded count per town: white-plains 169, mount-vernon 79, new-rochelle 915, peekskill 18, port-chester 73, yonkers 2008
-PASS  TB4 schema conversion released (Nikko, Dec 15): every New Rochelle, Yonkers, Peekskill and Port Chester brief and finder row LIVE, except the form-based rows of Dec 17 (Yonkers D-MX / UR-HD / L-MX, Port Chester CD), which are HELD for Muse's verification of the massing convention: new-rochelle 0 held, peekskill 0 held, port-chester 567 held, yonkers 183 held
+PASS  TB3 Nikko's doctrine (Dec 14): offer = ceiling math on every brief; active asks only (1), recorded sales display-only (283); no PASS/FAIL, TDC or all-in; no equalization
+PASS  TB7 existing apartment buildings (class 411) excluded from every town universe (Nikko, Dec 13); excluded count per town: white-plains 169, mount-vernon 79, new-rochelle 915, peekskill 18, port-chester 73, yonkers 2036
+PASS  TB4 schema conversion released (Nikko, Dec 15): every New Rochelle, Yonkers, Peekskill and Port Chester brief and finder row LIVE, except the form-based rows of Dec 17 (Yonkers D-MX / UR-HD / L-MX, Port Chester CD), which are HELD for Muse's verification of the massing convention: new-rochelle 0 held, peekskill 0 held, port-chester 567 held, yonkers 300 held
 PASS  TB5 parking in spaces only (no dollars); inclusionary rule (or its MISSING) printed
-PASS  TB6 parcels with no computable envelope are named, not priced: new-rochelle 204, peekskill 137, port-chester 57, yonkers 1936 (form-based districts await a massing convention)
+PASS  TB6 parcels with no computable envelope are named, not priced: new-rochelle 204, peekskill 137, port-chester 57, yonkers 1896 (form-based districts await a massing convention)
 == yimby_test.py
 PASS  YB1 every YIMBY item carries a verification state (32 items)
 PASS  YB2 every VERIFIED item shows its DOB NOW / ZAP evidence (11 verified)
@@ -432,15 +432,15 @@ PASS  XT6 croton-on-hudson: no blank, None or placeholder field in any brief; ev
 PASS  XT7 croton-on-hudson: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 croton-on-hudson: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {'public / institutional / exempt': 1, 'existing apartment buildings (class-411 equivalent)': 1, 'below the minimum lot area for every 6+ form': 101, 'no parcel key on the parcel layer': 2} = 103 of 103 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 croton-on-hudson: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: WDD 455
-PASS  XT1 danbury: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (936 briefs; districts ['D-TOD', 'RH-3', 'RH3', 'RMF-4', 'RMF-6', 'RMF4', 'RR10'])
-PASS  XT2 danbury: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (936/936)
+PASS  XT1 danbury: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (1060 briefs; districts ['D-TOD', 'MU-TOD', 'RH-3', 'RH3', 'RMF-4', 'RMF-6', 'RMF4', 'RR10'])
+PASS  XT2 danbury: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (1060/1060)
 PASS  XT3 danbury: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 danbury: offer = ceiling math (BSF x $120; $125 only with approvals in hand) on every row; active asks only, with $/BSF against the ceiling; recorded sales display-only (0 active asks, 28 recorded-sale context lines)
-PASS  XT5 danbury: one brief file per finder row and no orphan briefs (936 files, 936 rows)
+PASS  XT4 danbury: offer = ceiling math (BSF x $120; $125 only with approvals in hand) on every row; active asks only, with $/BSF against the ceiling; recorded sales display-only (1 active asks, 40 recorded-sale context lines)
+PASS  XT5 danbury: one brief file per finder row and no orphan briefs (1060 files, 1060 rows)
 PASS  XT6 danbury: no blank, None or placeholder field in any brief; every brief carries the ceiling and the hard-cost band and no rent, tax or NOI input (0 defective)
 PASS  XT7 danbury: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 danbury: every parcel in a 6+ district is accounted for: 936 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 54, 'public / institutional / exempt': 101, 'under 6 units as-of-right': 1759, 'condominium units / common elements': 14} = 2864 of 2864 district parcels; 429 parcels without a district on the layer named
-PASS  XT9 danbury: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: LCI4 34, RA00 2, RA 1, R-0 3, RA-4 2, CG20 673, RA74 1, MURM 5, RA2 1, RMF46 277, RA-2 1, CG-20 16, RM12 1263, R8 1, CN5 46, CL10 91, RA12 2, CA80 91, RM20 1, CA8 26, CA-80 8, RMF1 441, RMF-1 30, RA4 1, RA3 2, CRP 2, RM15 1, CCBD 1, RM8 439, 1L40 1, CLCB 1, RM-8 1, RM16 34, RM4 88, RD 1, RM-1 1, IG 1, CL-20 1, RS 1, CN20 327, RAUO 1
+PASS  XT8 danbury: every parcel in a 6+ district is accounted for: 1060 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 55, 'public / institutional / exempt': 104, 'under 6 units as-of-right': 2248, 'condominium units / common elements': 14} = 3481 of 3481 district parcels; 429 parcels without a district on the layer named
+PASS  XT9 danbury: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: LCI4 34, RA00 2, RA 1, R-0 3, RA-4 2, CG20 361, RA74 1, MURM 5, RA2 1, RMF46 277, RA-2 1, CG-20 15, RM12 1263, R8 1, CN5 46, CL10 84, RA12 2, CA80 91, RM20 1, CA8 26, CA-80 8, RMF1 441, RMF-1 30, RA4 1, RA3 2, CRP 2, RM15 1, CCBD 1, RM8 367, 1L40 1, CLCB 1, RM-8 1, RM16 34, RM4 88, RD 1, RM-1 1, IG 1, CL-20 1, RS 1, CN20 126, RAUO 1
 PASS  XT1 darien: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 darien: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
 PASS  XT3 darien: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -787,12 +787,12 @@ PASS  XT-TR clifton: 21307 traced districts, none under the 80% share rule (0 fo
 PASS  XT-TR edgewater: 4291 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 PASS  XT-TR fort-lee: 8105 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 == ui_test.py
-PASS  UI1 every finder row is reachable from search by its print key (17658 town rows + 142 Bronx briefs; print keys unique across towns)
+PASS  UI1 every finder row is reachable from search by its print key (17847 town rows + 142 Bronx briefs; print keys unique across towns)
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
 PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
 PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
 PASS  UI5 owner / developer index: 188,319 names, 316,999 records from 32 sources; the best-known names return records: LUMAJ 295, TINAJ 90, RROKU 11, WESTORCHARD 276
-PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 720 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
+PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 728 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 PASS  UI7 address and name matching: 7 address cases ('8 First Ave' finds the roll's '8 FIRST AV ,S'; a wrong house number does not) and 4 name cases ('Marsha Jackson' finds 'JACKSON, MARSHA') give the expected result in the builder and identically in the page's JS
 == finder_helper_test.py
 PASS  FH1 address search: '8 First Ave', the roll form '8 FIRST AV ,S' and '8 First Ave Mount Vernon' each open the 8 First Ave lot page (3/3); '1720 boone avenue bronx' opens the Boone lot
@@ -802,8 +802,8 @@ PASS  FH4 the not-found answer names exactly what was searched; town cards read 
 PASS  FH5 an expansion-town address (15 Olean St, Norwalk) loads the town shards on demand and opens its HELD lot page
 PASS  FH6 a town carried as a verified negative answers for every parcel: '92 Half Mile Road Darien' opens its parcel page with the town-wide answer, basis and verification (got #ans-1: '92 HALF MILE ROAD\n\nDarien · parcel 02-024-00\n\nAnswer\nTOWN-WIDE: zero as-of-right 6+ routes (verified negative)\nWhy\nevery')
 == schema_test.py
-PASS  TS1 every built finder row passes the closed town-stage schema (17658 rows, 53 towns; failing: [])
-PASS  TS2 every built brief passes the text rules: ceiling line, $200-250 band, named open items, no rent / tax / NOI / debt input (17658 briefs; failing: [])
+PASS  TS1 every built finder row passes the closed town-stage schema (17847 rows, 53 towns; failing: [])
+PASS  TS2 every built brief passes the text rules: ceiling line, $200-250 band, named open items, no rent / tax / NOI / debt input (17847 briefs; failing: [])
 PASS  TS3 rule 1: a price basis outside LIVE ASK / BROKER-CONFIRMED / NO ACTUAL PRICE is rejected (a recorded sale is not a basis) (negative test: 4/4 seeded violations rejected)
 PASS  TS4 rule 2: off-market carries no price input; a recorded sale is display-only, with no $/BSF, comparison or verdict; the offer is the ceiling (negative test: 8/8 seeded violations rejected)
 PASS  TS5 rule 2: the ceiling is BSF x $120, and $125 only with approvals in hand (negative test: 3/3 seeded violations rejected)
@@ -811,7 +811,7 @@ PASS  TS6 rule 3: hard cost outside $200-250/SF cannot be emitted (negative test
 PASS  TS7 rule 4: no rent, tax, NOI or debt field or input at the town stage (negative test: 5/5 seeded violations rejected)
 PASS  TS8 rule 5: a missing input is a named open item, never a blank, template, average or proxy (negative test: 5/5 seeded violations rejected)
 PASS  TS9 rule 6: both town builds (expansion_town.py and the six towns' town_price.py) construct every price through town_schema.price_fields and validates every row and brief before writing it (one violation stops the build); the Finder build refuses to publish over any acceptance FAIL
-PASS  TS10 a brief's ceiling and offer are identical with and without its recorded sale: price_fields takes no recorded-sale input (['bsf', 'ask', 'basis', 'approved']); recomputed without the sale on all 968 briefs that carry one, 0 differ []
+PASS  TS10 a brief's ceiling and offer are identical with and without its recorded sale: price_fields takes no recorded-sale input (['bsf', 'ask', 'basis', 'approved']); recomputed without the sale on all 983 briefs that carry one, 0 differ []
 PASS  TS11 fail-closed publishing: ui/publish_gate.py passes only a committed acceptance run with 0 FAIL and no uncommitted rule or engine change; seeded with one FAIL it blocks and names the failing check
 == guard_test.py
 PASS  G1a no platform script truncates an output before its replacement exists: 47 Python and 16 JavaScript files scanned; every write goes through guard.atomic_open / atomic_write / writeAtomic (none found)
@@ -838,7 +838,7 @@ SCOPE TESTS: PASS
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = the ask alone, no deed amount and (Dec 17) no DOF proxy; town price_fields(bsf, ask, basis, approved) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
-PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (37 resolved, 16 screening over $125) is in the finder with its $120 works-at figure; all 1 town rows with an ask carry ceiling and offer (gaps: none)
+PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (37 resolved, 16 screening over $125) is in the finder with its $120 works-at figure; all 2 town rows with an ask carry ceiling and offer (gaps: none)
 PASS  DR2 negative: a seeded finder that drops one over-screen listing (2049020075) is caught
 PASS  DR3 doctrine labels: no Bronx brief verdict HOLD and no FAIL screen in 147 briefs or 80 listings; an over-ceiling site is OVER-ASK (21 briefs) (bad: none)
 PASS  DR3 negative: a seeded HOLD verdict / FAIL screen is caught
@@ -865,7 +865,7 @@ PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8
 PASS  UV10a engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage: 12 figures checked, 0 wrong
 PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 216 figures checked, 0 wrong
 == legit_audit.py
-PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 3040, Peekskill 12, Port Chester 568)
+PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 3105, Peekskill 12, Port Chester 568)
 PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 35 names, 295 records (DOB filing (Bronx) 187; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 20 names, 90 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 11 records (Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, Yonkers) 3; DOB filing (Bronx) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 276 records (DOB filing (Bronx) 256; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
 PASS  LA3 prices: all 1 town acquisitions trace to their market source, a recorded arm's-length whole-parcel sale row or a listing ask (same price and date: 0 asks), and their $/BSF recomputes
 PASS  LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {'NO': 96, 'ask': 44, 'broker-confirmed': 2}; verdicts on the lot's own ceiling 0, on an offer letter 0; 96 lots NO ACTUAL PRICE with ceiling math only, no screen, no price
@@ -878,10 +878,10 @@ PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a re
 PASS  LM-3 lots with no address or owner: 2619 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
 PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 794 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 13 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
-PASS  LN no-blanks gate: every field of all 17800 lots is populated from its source, or is a named open item with its route (2737 MISSING items, each with a route); blanks or placeholders: 0
+PASS  LN no-blanks gate: every field of all 17989 lots is populated from its source, or is a named open item with its route (2737 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 1,894 index records from it; 313 of 313 named firms / persons in the team file searchable
 ```
 
 ## Aggregate
 
-TOTAL: 794 PASS / 0 FAIL (counted from the lines above; code 2a69ef8e0, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 794 PASS / 0 FAIL (counted from the lines above; code 830b4c3e3, UNCOMMITTED engine/rules changes present at run start)

@@ -8,6 +8,14 @@
    "by": "inbox_append (manifest)",
    "date": "2026-12-17",
    "reason": "rules 2026-12-16: 46 rows appended through the chunked route (2 parts)"
+  },
+  {
+   "job": "*",
+   "input": "bounty/inbox/screen.csv",
+   "to": 39,
+   "by": "Claude, recording Nikko's commits a4a80f4b1 / 1fb15f94c / ef544f9c2",
+   "date": "2026-12-18",
+   "reason": "screen 2026-12-18: the day's screen file replaced the prior screen (screen_new.csv renamed to screen.csv); a fresh daily screen, not a truncation"
   }
  ]
 }

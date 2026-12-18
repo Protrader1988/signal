@@ -6,14 +6,14 @@
  "parcels_without_district": 429,
  "parcels_by_district": {
   "RA80": 1249,
-  "RA40": 5948,
+  "RA40": 5930,
   "LCI4": 34,
   "RA-80": 47,
   "RA00": 2,
   "IL-40": 20,
   "RA8": 2102,
   "IL40": 526,
-  "RA20": 4459,
+  "RA20": 4453,
   "RA": 1,
   "RA-20": 70,
   "R-0": 3,
@@ -21,25 +21,25 @@
   "RA-40": 58,
   "IL80": 1,
   "RA-4": 2,
-  "CG20": 673,
+  "CG20": 361,
   "RA74": 1,
   "RA-8": 286,
   "MURM": 5,
-  "RMF-6": 29,
+  "RMF-6": 18,
   "RA2": 1,
   "PND": 771,
   "RMF46": 277,
   "RMF10": 65,
   "RA-2": 1,
   "RMF-4": 67,
-  "CG-20": 16,
+  "CG-20": 15,
   "RMF4": 748,
   "RM12": 1263,
   "R8": 1,
-  "D-TOD": 1289,
+  "D-TOD": 1288,
   "R3": 1716,
   "CN5": 46,
-  "CL10": 91,
+  "CL10": 84,
   "R-3": 97,
   "RA12": 2,
   "IG80": 98,
@@ -56,7 +56,7 @@
   "CRP": 2,
   "RM15": 1,
   "CCBD": 1,
-  "RM8": 439,
+  "RM8": 367,
   "RH-3": 37,
   "1L40": 1,
   "CLCB": 1,
@@ -67,15 +67,16 @@
   "RM4": 88,
   "RD": 1,
   "RM-1": 1,
+  "MU-TOD": 629,
   "IG": 1,
   "CL-20": 1,
   "RS": 1,
-  "CN20": 327,
+  "CN20": 126,
   "RR10": 161,
   "RAUO": 1
  },
- "excluded_district_parcels": 17455,
- "multifamily_district_parcels": 2871,
+ "excluded_district_parcels": 17431,
+ "multifamily_district_parcels": 3488,
  "held_district_parcels": {
   "LCI4": {
    "parcels": 34,
@@ -98,7 +99,7 @@
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "CG20": {
-   "parcels": 673,
+   "parcels": 361,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "RA74": {
@@ -122,7 +123,7 @@
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "CG-20": {
-   "parcels": 16,
+   "parcels": 15,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "RM12": {
@@ -138,7 +139,7 @@
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "CL10": {
-   "parcels": 91,
+   "parcels": 84,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "RA12": {
@@ -190,7 +191,7 @@
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "RM8": {
-   "parcels": 439,
+   "parcels": 367,
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "1L40": {
@@ -234,7 +235,7 @@
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "CN20": {
-   "parcels": 327,
+   "parcels": 126,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "RAUO": {
@@ -243,20 +244,21 @@
   }
  },
  "unledgered_district_codes": {},
- "briefs": 936,
+ "briefs": 1060,
  "set_aside": {
-  "existing apartment buildings (class-411 equivalent)": 54,
-  "public / institutional / exempt": 101,
-  "under 6 units as-of-right": 1759,
+  "existing apartment buildings (class-411 equivalent)": 55,
+  "public / institutional / exempt": 104,
+  "under 6 units as-of-right": 2248,
   "condominium units / common elements": 14
  },
  "screen": {
-  "CEILING-ONLY": 936
+  "LIVE ASK under the ceiling; offer at the ceiling": 1,
+  "CEILING-ONLY": 1059
  },
  "recorded_sales_in_hand": 1625,
  "sales_gap": "",
- "asks_matched": 0,
- "units_6plus": 82877,
+ "asks_matched": 1,
+ "units_6plus": 100546,
  "sources": {
   "parcels": {
    "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",

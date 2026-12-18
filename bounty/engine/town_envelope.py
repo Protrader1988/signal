@@ -54,8 +54,8 @@ FB_YK = {  # footprint: lot less the required yard, taken inward on every side b
  "UR-HD": dict(cite="Table 43-9, UR-HD apartment house (66 ft unless Map B; build-to 0 per Map C; interior side 0; rear 20 ft; no lot area, width or coverage limit)", h=66, yard=20, cov=None),
  "L-MX": dict(cite="Art. XX §43-238 (base height 65 ft unless Map G; 12,000 SF residential tower footprint above 65 ft) and Table 43-3 (coverage 70%)", h=65, yard=0, cov=0.70),
 }
-FB_PC = {  # Port Chester character districts: Tables 345.405.A-x as read in the pack (bounty/inbox/port-chester-fetch-pack-2026-12-09/verbatim-extracts-part1.md)
- "CD-4": dict(cite="Table 345.405.A-5 (3 stories max; front 3 ft min, side 7 ft one / 10 ft total, rear 3 ft, 15 ft if lot depth > 120 ft)", st=3, yard=7, deep_rear=15, cov=None),
+FB_PC = {  # Port Chester character districts: Tables 345.405.A-x as now codified (bounty/inbox/port-chester-345-405-current-ecode360.txt), checked Dec 18 against Article 4 (Tables J-1 / J-2)
+ "CD-4": dict(cite="Table 345.405.A-5 as now codified (3 stories max; impervious surface 70% max; side 7 ft one / 10 ft total; rear 3 ft, 15 ft if lot depth > 120 ft)", st=3, yard=7, deep_rear=15, cov=0.70),
  "CD-4MU": dict(cite="Table 345.405.A-13 (3 stories max; impervious 80%; side 0; rear 3 ft, 15 ft if lot depth > 120 ft)", st=3, yard=3, deep_rear=15, cov=0.80),
  "CD-5": dict(cite="Table 345.405.A-6 (6 stories max; impervious 100%; front, side 0 min; rear not regulated); §345-405X +2 stories not priced", st=6, yard=0, cov=1.0),
  "CD-5W": dict(cite="Table 345.405.A-7 (impervious 80%; side 12 ft min; 6 stories, 4 along the Byram River waterfront: priced at 4 because the waterfront lots are not identified on the parcel record)", st=4, yard=12, cov=0.80),
@@ -130,19 +130,37 @@ def build(town):
                              units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(flags), owner=p.get("owner"), **{"class": p.get("class")}))
     elif town == "yonkers":
         GEOM = _geom("yonkers")
+        RZ = {r["printkey"]: r for r in csv.DictReader(open(P("snapshot/yonkers/tmp0811_rezoned.csv")))}
+        MB = {r["printkey"]: r for r in csv.DictReader(open(P("snapshot/yonkers/mapb_heights_tmp0811.csv")))}
         for p in par.values():
             dist = (p.get("district") or "").strip(); lot = float(p.get("lot_sf") or 0)
             fl = [f"district source: {p.get('district_source')} (City zoning layer, Muse-verified 2026-12-09)"]
+            if p["printkey"] in RZ:
+                z = RZ[p["printkey"]]
+                fl = [f"district: {z['rezoned_to']} by General Ordinance TMP-0811 (adopted Dec 8, 2026, effective immediately), {z['schedule']} (listed current zoning {z['current_zoning_listed']}; City layer still shows {dist})"]
+                dist = z["rezoned_to"]
             if dist in YK:
                 u, bsf, how = env_far(YK[dist], lot)
                 rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis=p.get("district_source"), county_overlay="", lot_sf=int(lot),
                                  units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl + ["min apartment 350 SF (Table 43-3)"]), owner=p.get("owner"), **{"class": p.get("class")}))
             elif dist in FB_YK:
                 r_ = FB_YK[dist]; st = stories_from_ft(r_["h"]); u, bsf, how = env_fb(r_, GEOM.get(p["printkey"]), lot, st)
+                mb = MB.get(p["printkey"]) if dist in ("D-MX", "UR-HD") else None
+                if mb and bsf is not None:
+                    hft = int(mb["mapb_ft"])
+                    if hft in (100, 120, 150, 200):
+                        podium = bsf / st; tw = min(12000.0, podium); extra = stories_from_ft(hft) - st
+                        bsf = bsf + tw * extra; u = math.floor(bsf / DIV)
+                        how += (f"; Map B (as amended by TMP-0811, Exhibit B) reads {hft} ft on {float(mb['share']):.0%} of the lot: one tower above 66 ft, footprint {tw:,.0f} SF (the lesser of the 12,000 SF residential tower cap, §43-221B, and the podium) x {extra} more stories "
+                                f"({stories_from_ft(hft)} stories at {hft} ft by the same convention) = {bsf:,.0f} SF total; units at 795 SF/unit; second and further towers (60 ft apart) and the 5 ft upper-floor setback not priced")
+                    elif hft in (250, 300):
+                        how += f"; Map B reads {hft} ft* (maximum height district) on {float(mb['share']):.0%} of the lot: tower footprints there turn on lot size and walking distance to the Yonkers Metro-North station (§43-221B), not measured here, so only the 66 ft base is priced"
+                    else:
+                        how += ("; Map B (as amended by TMP-0811) reads the 66 ft base here" if float(mb["share"]) >= 0.8 else f"; Map B colours on this lot are mixed ({mb['mix']}), under the 80% rule, so only the 66 ft base is priced")
                 if dist == "L-MX" and r_.get("cov"): how = how  # coverage applied in env_fb
                 fl2 = fl + ["min apartment 350 SF (Table 43-3)", f"stories read from the {r_['h']} ft base height at a 12 ft ground floor + 10 ft floors (convention)",
-                            ("Map B height districts (100 to 325 ft) and tower footprints not priced: the adopted Map B is a low-resolution scan whose pale height classes cannot be told apart" if dist != "L-MX" else "Map G height districts and the Ludlow/Bridge 100 ft commuter-parking bonus not priced"),
-                            "district from the City layer (last edited 2025-07-18); the D-MX / UR-HD expansion ordinance adopted Dec 8, 2026 is not on the layer (file needed: the adopted ordinance with its lot list or amended Maps A-D)"]
+                            ("heights read from Map B as amended by TMP-0811 (Exhibit B, City Planning Bureau), traced onto the parcels" if dist != "L-MX" else "Map G height districts and the Ludlow/Bridge 100 ft commuter-parking bonus not priced"),
+                            "Map C added sidewalk width and Map A key-street frontage rules are design constraints, not deducted"]
                 rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis=p.get("district_source"), county_overlay="", lot_sf=int(lot),
                                  units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl2), owner=p.get("owner"), **{"class": p.get("class")}))
             elif dist in YK_MISSING:
@@ -155,7 +173,7 @@ def build(town):
             fl = ["district layer basis: Village zoning layer (Mar 2025)" + ("" if p.get("layers_agree") == "Y" else "; the Mar 2025 and May 2024 village layers DISAGREE on this parcel")]
             if dist in FB_PC:
                 r_ = FB_PC[dist]; u, bsf, how = env_fb(r_, GEOM.get(p["printkey"]), lot, r_["st"])
-                fl2 = fl + ["Article 5 building-type standards (the Multifamily / Mid-Rise / High-Rise building types) not read: if a type caps below the district table, the type governs",
+                fl2 = fl + ["building type: the Multi-Family Building type is permitted in this district and takes its height from the district standard (Tables 345.405.J-1 / J-2, Article 4); Mid-Rise (8 stories) and High-Rise (12 stories) caps do not bind it",
                             "district minimum stories and build-to ranges are design constraints, not deducted"]
                 rows.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=dist, district_basis="Village zoning layer 2025-03", county_overlay="", lot_sf=int(lot),
                                  units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl2), owner=p.get("owner"), **{"class": p.get("class")}))

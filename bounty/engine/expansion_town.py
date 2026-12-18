@@ -28,6 +28,23 @@ def lot_of(p, B):
         except ValueError: return 0.0
     return float(p.get("lot_sf") or 0)
 
+_YG = {}
+def _yard_geom(town):
+    if town not in _YG:
+        import json as _j
+        from shapely.geometry import shape
+        import shapely, numpy as _np
+        from pyproj import Transformer
+        f = os.path.join(ROOT, "snapshot", town, "layers", "parcels_geometry.geojson")
+        tr = Transformer.from_crs(4326, 2234, always_xy=True).transform   # Connecticut State Plane, US ft
+        out = {}
+        if os.path.exists(f):
+            for ft in _j.load(open(f))["features"]:
+                try: out[ft["properties"]["printkey"]] = shapely.transform(shape(ft["geometry"]), lambda c: _np.column_stack(tr(c[:, 0], c[:, 1])))
+                except Exception: pass
+        _YG[town] = out
+    return _YG[town]
+
 def envelope(R, lot):
     """Form-based districts (no FAR, no density): the platform's massing convention (as for Mount Vernon MVW) per permitted as-of-right
     building form: BSF = coverage x lot x residential floors; units = BSF / divisor, capped by the form's unit cap; the best form prints."""
@@ -231,7 +248,18 @@ def run(slug):
             else: other_count[d] += 1
             continue
         lot = lot_of(p, R["backbone"])
-        u, bsf, how = envelope(dict(rule, unit_divisor_override=R.get("unit_divisor")), lot)
+        rule_p = dict(rule, unit_divisor_override=R.get("unit_divisor"))
+        yard_note = ""
+        if rule.get("yard_ft"):   # required side and rear yards measured on the parcel shape (taken on every side: conservative)
+            g = _yard_geom(slug).get(p["printkey"])
+            if g is None or g.area <= 0:
+                rule_p = dict(rule_p, missing="parcel shape not in the geometry pull, so the required yards cannot be measured: units MISSING")
+            else:
+                eff = max(0.0, g.buffer(-rule["yard_ft"]).area) / g.area
+                if eff < rule_p["cov"]:
+                    rule_p["cov"] = eff; yard_note = f"; coverage {eff:.0%} after the {rule['yard_ft']} ft side and rear yards, taken on every side of the parcel shape (conservative), is below the {rule['cov']:.0%} cap"
+        u, bsf, how = envelope(rule_p, lot)
+        how += yard_note
         fl = []
         ov = (p.get(R.get("overlay_field") or "") or "").strip()
         if ov: fl.append(R.get("overlay_flags", {}).get(ov, f"overlay {ov}: standards not in the verified pack (UNREAD)"))
@@ -332,7 +360,7 @@ def run(slug):
                  f"- District {d}; basis: {e['district_basis']}",
                  "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e['envelope_basis']})"]
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")
-        lines += [f"- {x}" for x in R.get("flags_all", [])]
+        lines += [f"- {x}" for x in R.get("flags_all", []) if not (pk in R.get("parcel_districts", {}) and x.startswith("District from the assessor"))]   # a parcel whose district comes from a named list or map does not carry the assessor-field caveat
         if sales_gap: lines.append(f"- {sales_gap}")
         lines += [f"- {x}" for x in R.get("town_lines", [])]
         lines += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",

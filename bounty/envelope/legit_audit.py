@@ -151,7 +151,7 @@ FAR = {  # independent rule table from the verified ledgers (not imported from t
 
 # Dec 17 form-based massing, recomputed independently from the parcel shapes (Yonkers D-MX / UR-HD / L-MX; Port Chester CD): footprint x stories / 795
 FBR = {"yonkers": {"D-MX": (10, None, 6, 0), "UR-HD": (20, None, 6, 0), "L-MX": (0, .70, 6, 0)},
-       "port-chester": {"CD-4": (7, None, 3, 15), "CD-4MU": (3, .80, 3, 15), "CD-5": (0, None, 6, 0), "CD-5W": (12, .80, 4, 0), "CD-5T": (0, None, 9, 0), "CD-6": (0, None, 12, 0), "CD-6T": (0, None, 15, 0)}}
+       "port-chester": {"CD-4": (7, .70, 3, 15), "CD-4MU": (3, .80, 3, 15), "CD-5": (0, None, 6, 0), "CD-5W": (12, .80, 4, 0), "CD-5T": (0, None, 9, 0), "CD-6": (0, None, 12, 0), "CD-6T": (0, None, 15, 0)}}
 _FBG = {}
 def fb_geom(t, k):
     if t not in _FBG:
@@ -169,7 +169,13 @@ def fb_recompute(t, k, d, lot):
         c = list(g.minimum_rotated_rectangle.exterior.coords); a, b = math.dist(c[0], c[1]), math.dist(c[1], c[2])
         if max(a, b) > 120: fp = max(0.0, fp - (deep - yard) * min(a, b))
     if cov is not None and cov < 1.0: fp = min(fp, cov * lot)
-    bsf = fp * st; return math.floor(bsf / DIV), bsf
+    bsf = fp * st
+    if t == "yonkers" and d in ("D-MX", "UR-HD"):
+        global _MB
+        if "_MB" not in globals(): _MB = {r["printkey"]: int(r["mapb_ft"]) for r in csv.DictReader(open(P("snapshot", "yonkers", "mapb_heights_tmp0811.csv")))}
+        h = _MB.get(k, 66)
+        if h in (100, 120, 150, 200): bsf += min(12000.0, fp) * ((1 + (h - 12) // 10) - st)
+    return math.floor(bsf / DIV), bsf
 def recompute(l):
     t, k = l["tk"], l["key"]
     if t == "mount-vernon":

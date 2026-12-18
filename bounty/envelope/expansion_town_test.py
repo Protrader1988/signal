@@ -14,6 +14,16 @@ def dist_of0(R, p):
     if R.get("district_split") and d: d = d.split(R["district_split"])[0].strip()   # layers whose code field joins code and name ("R-1 / Neighborhood Housing")
     d = R.get("district_alias", {}).get(d, d)   # assessor spellings mapped to the code's district names (RMF -> R-MF), each alias listed in the rules file
     return f"{(p.get(R['district_prefix_field']) or '').strip()}:{d}" if d and R.get("district_prefix_field") else d
+_YS = {}
+def yard_shapes(t):
+    if t not in _YS:
+        import shapely
+        from shapely.geometry import shape
+        from pyproj import Transformer
+        tf = Transformer.from_crs("EPSG:4326", "EPSG:2234", always_xy=True)
+        G = json.load(open(os.path.join(R0, "snapshot", t, "layers", "parcels_geometry.geojson")))
+        _YS[t] = {f["properties"]["printkey"]: shapely.transform(shape(f["geometry"]), lambda c: __import__("numpy").column_stack(tf.transform(c[:, 0], c[:, 1]))) for f in G["features"]}
+    return _YS[t]
 def ok(c, m): print(f"{'PASS' if c else 'FAIL'}  {m}")
 towns = sorted(os.path.basename(p)[:-11] for p in glob.glob(os.path.join(R0, "rules", "expansion", "towns", "*_rules.json")))
 for t in towns:
@@ -38,7 +48,12 @@ for t in towns:
     bad2 = []
     for x in fin:
         lot = lot_of(snap[x["printkey"]], R["backbone"])
-        u, bsf, _ = envelope(dict(R["districts"][x["district"]], unit_divisor_override=R.get("unit_divisor")), lot)
+        rr = dict(R["districts"][x["district"]], unit_divisor_override=R.get("unit_divisor"))
+        if rr.get("yard_ft"):   # independent yard recompute: parcel shape in CT State Plane (ft), inset by the yard, area ratio against the coverage cap
+            g = yard_shapes(t).get(x["printkey"])
+            if g is None: bad2.append(x["printkey"]); continue
+            rr["cov"] = min(rr["cov"], max(0.0, g.buffer(-rr["yard_ft"]).area) / g.area)
+        u, bsf, _ = envelope(rr, lot)
         if R.get("abutting_cap") and ENV.get(x["printkey"], {}).get("abutting_cap"):
             cap = float(ENV[x["printkey"]]["abutting_cap"]); u2 = math.floor(lot / cap)
             if u is not None and u2 < u: u, bsf = u2, u2 * (R.get("unit_divisor") or 795)
