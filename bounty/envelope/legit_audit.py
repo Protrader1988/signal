@@ -227,8 +227,8 @@ def recompute(l):
     if t == "port-chester" and lot: return lot, dist, math.floor(0.81 * lot / DIV), 0.81 * lot
     return lot, dist, None, None
 def brief_vals(path):
-    tx = open(path).read()
-    u = re.search(r"- (\d+) units; ([\d,]+) SF buildable", tx); c = re.search(r"= \$([\d,]+) maximum land", tx)
+    tx = open(path).read()   # Dec 18 units line: lawful-rule or design-scenario form
+    u = re.search(r"- (\d+) units[;:,][^\n]*?; ([\d,]+) SF buildable", tx); c = re.search(r"= \$([\d,]+) maximum land", tx)
     a = re.search(r"(?:Acquisition \(actual\)|- Active ask): \$([\d,]+)", tx); st = "LIVE" if "**LIVE:" in tx else "HELD" if "**HELD" in tx else "?"
     return (int(u.group(1)) if u else None, int(u.group(2).replace(",", "")) if u else None, int(c.group(1).replace(",", "")) if c else None, float(a.group(1).replace(",", "")) if a else None, st)
 rnd = random.Random(20261213); traced = 0; recomputed = 0
