@@ -701,10 +701,13 @@
      "zoning": "Zoning verified by Muse (fetch pack + Dec 12 verification + Dec 12 supplement). BUILT Dec 17: districts TRACED from the adopted Boswell McClave map (July 1999, revision block through 04-16-10; eCode360 Ch. 410 Attachment 5) onto 9,694 NJOGIS parcels (raster sheet fitted by street names, refined on lot lines in 200 px tiles: lot-line agreement median 12.0 ft, 80th percentile 26.6 ft; leader-arrow labels resolved to the area each arrow tip sits in; a district assigned only at 80%+ of a parcel's readable map area; 1,588 parcels without a district, fail closed). The revision block postdates every §410-9 subsection, so the sheet is the operative depiction of the chain; §410-9's lot lists use the pre-renumbering tax map and were applied as a check only. Held: R-5A, R-6A, R-10A, C-1B (named §410-9 chain-area hold: trace conflicts with documented current lots), R-12, R-7B, R-8, C-1A (capped), C-3 and C-3/D-1 (conditional only), R-7A (affordable-restricted), D-3, D-5, D-6 (redevelopment). §410-86E 10% set-aside flagged on every brief. Every brief parcel checked by eye against the sheet (1 removed: 461-469 West St crosses the R-5 / C-5 line). 1 brief, HELD.",
      "history": "VERIFIED by Muse; built by Claude Dec 17 on the traced adopted map",
      "slug": "fort-lee",
-     "state": "BUILT-HELD",
+     "state": "RELEASED",
      "pack": "bounty/rules/expansion/towns/fort-lee_rules.json",
      "briefs": 1,
-     "released": null
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-17"
+     }
     },
     {
      "town": "Edgewater",
@@ -712,10 +715,13 @@
      "zoning": "Zoning verified by Muse. BUILT Dec 17: districts TRACED from the adopted CME map (Jan 12, 2018; 4 sheets; title block: 'Adopted March 18, 2019 - ORD NO. 2019-001') onto 4,595 NJOGIS parcels (vector sheets georeferenced to the parcels by block labels and lot lines; a district assigned only at 80%+ of a parcel's sampled area; 304 parcels below that, fail closed). SWR (239 parcels, redevelopment zone, no text in the pack) and SRH held; AHO overlay and the map's mandatory-affordable pattern flagged, not priced; riparian grant parcels set aside. Ord. 2022-017 adopted Nov 21, 2022 (Disposition List, Ch. DL), text in inbox: Block 91 Lot 2 (339 River Road) is R-3, applied over the trace. 25 briefs, HELD.",
      "history": "VERIFIED by Muse; built by Claude Dec 17 on the traced adopted map",
      "slug": "edgewater",
-     "state": "BUILT-HELD",
+     "state": "RELEASED",
      "pack": "bounty/rules/expansion/towns/edgewater_rules.json",
      "briefs": 25,
-     "released": null
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-17"
+     }
     },
     {
      "town": "Hoboken",
@@ -735,9 +741,12 @@
      "zoning": "Zoning verified by Muse (READY, Dec 12). BUILT Dec 17: district from the Hudson County April 2026 Zone_ depiction (labeled), checked against the adopted map (Ch. 23 Attachment 2:1) and corrected by the law's own geography: RA-1 Exhibit A (Attachment 2:2, Supp 26, Dec 2018) traced onto the parcels (Blocks 53 and 56 Boulevard East frontage, county R-4, now RA-1; the Belle Ave to Dyer Pl area already R-2 on the depiction) and §23-4.2a (already R-3 on the depiction). R-4 released and priced (92 parcels; none reaches 6 units on its lot); R/B-1 and R/B-2 priced; R-5 (19, legacy label) held; 1,603 parcels carry no county value (fail closed). Ord. 2-2025 read: R-1 one-family 4,000 SF cap only. 16 briefs, HELD.",
      "history": "VERIFIED by Muse (Dec 12, READY); built by Claude Dec 17 on the county depiction with R-4 held for RA-1 Exhibit A",
      "slug": "weehawken",
-     "state": "BUILT-HELD",
+     "state": "RELEASED",
      "briefs": 16,
-     "released": null
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-17"
+     }
     },
     {
      "town": "Montclair",
@@ -757,9 +766,12 @@
      "zoning": "Zoning verified by Muse (fetch pack + Dec 11-12 closures + Dec 12 verification). BUILT Dec 17: districts TRACED from the adopted map (Ord. 4502-79, May 1, 1979; sheet dated January 1, 2005; amendment table through Ord. 6377-03) onto 23,602 NJOGIS parcels (vector sheet fitted on its lot lines in 150 pt tiles; 272 district labels read from the sheet's lettering; a district assigned only at 80%+ of a parcel's readable map area; 2,295 parcels without a district, fail closed). The sheet's district lines break in places, so every brief parcel was checked by eye (1 removed: 1 Clifton Blvd lies across the City line). Held: B-A1, PD-2, PD-3, PCRD, PRC, PSRC, ASCH (capped). Ord. 8090-26 20% set-aside flagged on every 10+ unit brief. Zoning map amendments after Ord. 6377-03 not on the sheet: flagged. 3 briefs, HELD.",
      "history": "VERIFIED by Muse; built by Claude Dec 17 on the traced adopted map",
      "slug": "clifton",
-     "state": "BUILT-HELD",
+     "state": "RELEASED",
      "briefs": 3,
-     "released": null
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-17"
+     }
     }
    ],
    "removed": [
