@@ -1,10 +1,10 @@
 # BOUNTY input register (Job 16)
 
-Generated 2026-12-18 21:13 UTC by bounty/engine/input_register.mjs from subsidy_params.json, cost_params.json, brief_config.json, the code literals and the input tables listed in input_classes.json.
+Generated 2026-12-18 23:52 UTC by bounty/engine/input_register.mjs from subsidy_params.json, cost_params.json, brief_config.json, the code literals and the input tables listed in input_classes.json.
 
 Standing rule (Nikko, 2026-12-08): every numeric input is local to what is actually priced, a published term, Nikko's own convention, or a genuinely national figure verified current. Anything unsourced, stale or survey-blended where a local actual exists is MISSING, never estimated. A number that cannot be entered here with a source does not stay in the engine; the acceptance run fails on one.
 
-**470 numeric inputs** (459 param values + 11 code literals) and 5 input tables: 51 LOCAL OBSERVED · 341 PUBLISHED TERMS · 53 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING. Register violations: 0.
+**472 numeric inputs** (461 param values + 11 code literals) and 5 input tables: 51 LOCAL OBSERVED · 341 PUBLISHED TERMS · 55 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING. Register violations: 0.
 
 Null params (MISSING, they do not price) are listed in each program's own record and in program_coverage.md; they carry no number, so they have no row here.
 
@@ -478,8 +478,10 @@ PULLED 2026-12-08 (Job 16 follow-up, Nikko's go): underwrite.py ASSUMPTIONS empt
 | cost_params.parking_sf_per_space.value | 300 | NIKKO CONVENTION | Nikko's planning area per parking space (300 SF incl. aisle); reports parking fit, never prices | 2026-12-06 |
 | cost_params.stress.perm_rate_bump | 0.01 | NIKKO CONVENTION | Job 10 Part 3 stress convention (perm +100 bp, exit cap +50 bp) | 2026-12-06 |
 | cost_params.stress.exit_cap_bump | 0.005 | NIKKO CONVENTION | Job 10 Part 3 stress convention (perm +100 bp, exit cap +50 bp) | 2026-12-06 |
-| brief_config.offer_standard_psf | 120 | NIKKO CONVENTION | Nikko, two lines: offers at $120/BSF standard | 2026-12-18 |
-| brief_config.offer_max_psf | 125 | NIKKO CONVENTION | Nikko, two lines: offers never above $125/BSF | 2026-12-18 |
+| brief_config.ceiling_standard_psf | 120 | NIKKO CONVENTION | Nikko, two lines: standard ceiling $120/BSF (most payable, not an offer) | 2026-12-18 |
+| brief_config.ceiling_max_psf | 125 | NIKKO CONVENTION | Nikko, two lines: ceiling (max) $125/BSF, never above (most payable, not an offer) | 2026-12-18 |
+| brief_config.opening_offer_low_psf | 80 | NIKKO CONVENTION | Nikko: opening offers start at $80-$100/BSF and negotiate up toward the ceiling | 2026-12-18 |
+| brief_config.opening_offer_high_psf | 100 | NIKKO CONVENTION | Nikko: opening offers start at $80-$100/BSF and negotiate up toward the ceiling | 2026-12-18 |
 | brief_config.screen_track_psf | 150 | NIKKO CONVENTION | Nikko, two lines: screen / track at $150/BSF | 2026-12-18 |
 | brief_config.vacancy | 0.05 | NIKKO CONVENTION | Nikko convention (5% on all income; reproduces the Dec 4 benchmarks) | 2026-12-06 |
 | brief_config.opex_per_unit | 6500 | NIKKO CONVENTION | Nikko convention from the Bronx record ($6,500/unit) | 2026-12-06 |
