@@ -1,0 +1,13 @@
+{
+ "town": "City of Yonkers, NY (parcel geometry only)",
+ "county_layer": 483,
+ "save_parcel_geometry": true,
+ "zoning_layers": [
+  {
+   "name": "city_zoning",
+   "url": "https://services1.arcgis.com/gBhxGcfCoIWU5257/arcgis/rest/services/Yonkers_Zoning_Map/FeatureServer/0",
+   "code_field": "Zone_Type"
+  }
+ ],
+ "compare": []
+}
