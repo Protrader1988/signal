@@ -1,11 +1,11 @@
-# Guarded run: integrity (2026-12-18T19:02:58Z)
+# Guarded run: integrity (2026-12-18T19:19:02Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-18T18:25:13Z at code 33347d44. Inputs watched: 580 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-18T19:02:58Z at code 7d7b458d. Inputs watched: 581 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/item-e-yonkers-1-485-1-walking-distance.md (4,513 bytes)
+- ADDED bounty/inbox/danbury-official-zoning-map-revised-july-2026.pdf (21,455,508 bytes)
 
 ## Input-size guard (integrity)
 
