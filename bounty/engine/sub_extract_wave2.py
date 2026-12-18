@@ -85,6 +85,11 @@ def main():
                      "permittee_business": (r.get("permittee_s_business_name") or "").strip(), "license_type": r.get("permittee_s_license_type", ""),
                      "license_number": r.get("permittee_s_license__", ""), "owner_as_recorded": ow, "owner_carries_rroku": "Y" if "RROKU" in ow.upper() else "N",
                      "estimated_job_cost": "", "issued_date": (r.get("issuance_date") or "")[:10], "source_dataset": "DOB Permit Issuance (ipu4-2q9a)"})
+    # the SQL LIKE also matches other surnames that contain the letters (FRROKU): keep only the surname RROKU as a whole word
+    WORD = re.compile(r"\bRROKU\b")
+    dropped = sorted({r["permittee"] for r in out2 if not (WORD.search(r["permittee"].upper()) or WORD.search(r["permittee_business"].upper()))})
+    out2 = [r for r in out2 if WORD.search(r["permittee"].upper()) or WORD.search(r["permittee_business"].upper())]
+    for r in out2: r["owner_carries_rroku"] = "Y" if WORD.search(r["owner_as_recorded"].upper()) else "N"
     out2.sort(key=lambda r: (r["owner_carries_rroku"], r["job_number"], r["issued_date"]))
     with open(os.path.join(OUT, "rroku_trade_footprint.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, F2); w.writeheader(); w.writerows(out2)
@@ -95,7 +100,7 @@ def main():
                  "Until it is read, the substantive filed costs remain the permit estimated_job_costs (first pass) and are labeled as filed-cost totals, not contract values.\n")
     run = {"pulled_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "bis_jobs_queried": len(js), "bis_jobs_with_permits": len({r["job_number"] for r in out1}),
            "permit_issuance_rows": len(out1), "rows_with_phone": sum(1 for r in out1 if r["phone_as_recorded"]),
-           "rroku_permit_rows": len(out2), "rroku_jobs_owner_not_rroku": len(jobs_other), "rroku_jobs_total": len({r["job_number"] for r in out2}),
+           "rroku_permit_rows": len(out2), "excluded_other_surnames": dropped, "rroku_jobs_owner_not_rroku": len(jobs_other), "rroku_jobs_total": len({r["job_number"] for r in out2}),
            "datasets": {"ipu4-2q9a": "DOB Permit Issuance", "rbx6-tga4": "DOB NOW: Build Approved Permits"}}
     json.dump(run, open(os.path.join(OUT, "run.json"), "w"), indent=1)
     print(json.dumps(run))

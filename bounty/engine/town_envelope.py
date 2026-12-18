@@ -121,7 +121,7 @@ def env_far(r, lot):
 # straight-line distance (station point: MTA Rail Stations, data.ny.gov wxmd-5cpm, Yonkers 0YK, 40.936833 / -73.901741) is a lower bound on it, so it can rule a tier out, never in.
 NOTE4 = {
  "1.-495-125": "1.45 acres; nearest lot line 2,040 ft straight-line from the station, so the walk exceeds 1/8 mile (660 ft) and tier a (435 ft, 1 acre) is out; tiers b (1.5 acres) and c (4 acres) need more lot area; Note 4 gives no height",
- "1.-485-1": "4.82 acres; nearest lot line 1,681 ft straight-line from the station, so the walk exceeds 1/8 mile and tier a is out; tier b (300 ft, walk 1/8 to 1/3 mile) or tier c (400 ft, walk 1/3 to 1/2 mile) or neither turns on the walking distance over public street sidewalks, NOT MEASURED (HELD as a named open item: no sidewalk network in hand); tower footprints would follow §43-221B(3)(a) for the same band",
+ "1.-485-1": "4.82 acres; tier a (435 ft, walk 1/8 mile) and tier b (300 ft, walk 1/3 mile) ruled out; Muse item E (Dec 18) measured the walk on the OpenStreetMap street network as the sidewalk proxy, station to the lot's nearest edge (straight line 1,675 ft): 2,680 ft (FOSSGIS routed-foot) and 2,972 ft (OSRM foot), both over the 2,640 ft half-mile line, the shorter by 40 ft, inside the 292 ft spread between the routers; tier c (400 ft, walk 1/3 to 1/2 mile) is neither ruled in nor out by routing, so it stays HELD as a named open item until a field or city sidewalk-network measurement; tower footprints would follow §43-221B(3)(a)[3] if tier c applies",
 }
 def build(town):
     rows = []
