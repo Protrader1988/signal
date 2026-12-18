@@ -105,3 +105,22 @@ for t in towns:
     neg = any(r["district_traced"] and float(r["trace_share"]) < 0.8 for r in seeded)
     ok(not low and not unk and "TRACED FROM THE ADOPTED MAP" in R["district_basis"] and neg,
        f"XT-TR {t}: {sum(1 for r in TR if r['district_traced'])} traced districts, none under the 80% share rule ({len(low)} found), every code classified (unknown: {unk}), basis labeled; a seeded 61% assignment is caught")
+# XT10 (Muse, Dec 18, 2026): outside NYC the town's own density rule sets the count; a count no town rule sets prints only as
+# "design scenario @795 SF avg gross (not an as-of-right count)" with the lawful count named open. Read across every town brief, independent of the build.
+sys.path.insert(0, os.path.join(R0, "engine")); import town_schema as _TS
+_lines, _bad, _chk, _mis = 0, [], 0, []
+_LAW = re.compile(r"^- (\d+) units, the lawful count under the town rule: \S")
+_DES = re.compile(r"^- (\d+) units: design scenario @795 SF avg gross \(not an as-of-right count\); lawful count OPEN: \S")
+for _f in glob.glob(os.path.join(R0, "data", "town_briefs", "*", "*.md")):
+    _x = open(_f).read(); _ul = [l for l in _x.splitlines() if re.match(r"- \d+ units", l)]
+    _lines += 1
+    if len(_ul) != 1 or not (_LAW.match(_ul[0]) or _DES.match(_ul[0])): _bad.append(_f); continue
+    if _DES.match(_ul[0]) and "lawful unit count" not in _x: _bad.append(_f + " (UNREAD line)")
+    _m = re.search(r"the lawful count under the town rule: units = lot / ([\d,]+) SF of (?:lot|land) per (?:dwelling )?unit", _ul[0]); _lot = re.search(r"; lot ([\d,]+) SF", _x)
+    if _m and _lot:
+        _chk += 1; _u = int(_LAW.match(_ul[0]).group(1)); _calc = math.floor(int(_lot.group(1).replace(",", "")) / int(_m.group(1).replace(",", "")))
+        if abs(_calc - _u) > 1: _mis.append(f"{_f}: {_u} vs {_calc}")
+try:
+    _TS.check_brief("seed", "X", "## 2. As-of-right envelope\n- 38 units; 30,236 SF buildable (BSF / 795)\n- Ceiling: x\n- Offer: x\n- Hard cost: $1 to $2 ($200 to $250/SF; $200 is a floor)\n"); _neg = False
+except _TS.SchemaError: _neg = True
+ok(not _bad and not _mis and _neg, f"XT10 town unit counts (Muse, Dec 18): every town brief either cites the town's lawful count rule or labels the count 'design scenario @795 SF avg gross (not an as-of-right count)' with the lawful count named open ({_lines} briefs; {len(_bad)} bad{': ' + _bad[0] if _bad else ''}); {_chk} lot-per-unit counts recomputed from the printed lot ({len(_mis)} off by more than 1{': ' + _mis[0] if _mis else ''}); a seeded bare count is refused by the schema: {_neg}")

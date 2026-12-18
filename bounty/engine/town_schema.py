@@ -62,6 +62,20 @@ def recorded_context(price, date, source):
     if CONTEXT_FORBIDDEN.search(source): raise SchemaError("recorded-sale source text carries a comparison or verdict word")
     return s
 
+LAWFUL_MARK = "; LAWFUL COUNT: "
+DENSITY_MARK = "; DENSITY ALLOWS: "
+DESIGN_LABEL = "design scenario @795 SF avg gross (not an as-of-right count)"
+COUNT_OPEN_DEFAULT = "the district text read states no per-acre, lot-area-per-unit or floor-area-per-unit standard, so no lawful unit count is set by the code read; named open item"
+def units_line(units, bsf, basis, count_open=None):
+    """Outside NYC the town's own density rule sets the count. A count no town rule sets prints only as a labeled design scenario, with the lawful count named open (Muse, Dec 18, 2026)."""
+    if LAWFUL_MARK in basis:
+        rule = basis.split(LAWFUL_MARK, 1)[1]
+        return f"- {units} units, the lawful count under the town rule: {rule}; {int(bsf):,} SF buildable ({basis.split(LAWFUL_MARK, 1)[0]})"
+    if DENSITY_MARK in basis:   # the code's density allows more units than the massing fits: the code sets a ceiling, not this count
+        b0, dens = basis.split(DENSITY_MARK, 1)
+        return f"- {units} units: {DESIGN_LABEL}; lawful count OPEN: the town's density rule allows up to {dens}, and the floor area at 795 SF avg gross fits {units}; the lawful count turns on unit sizes; {int(bsf):,} SF buildable ({b0})"
+    return f"- {units} units: {DESIGN_LABEL}; lawful count OPEN: {count_open or COUNT_OPEN_DEFAULT}; {int(bsf):,} SF buildable ({basis})"
+
 def check_row(r):
     """Validate one finder row; raises SchemaError naming the brief."""
     pk = r.get("printkey", "?")
@@ -107,6 +121,9 @@ def check_brief(town, pk, text):
         if re.match(r"- Recorded sale \d", l) and (not l.rstrip().endswith("background context only") or CONTEXT_FORBIDDEN.search(re.sub(r"\(.*\)", "", l))): bad(f"recorded-sale line is not display-only: {l!r}")
         if re.search(r"screen: (PASS|FAIL)|^- All-in|^- TDC", l): bad(f"retired verdict or cost line: {l!r}")
     if "($200 to $250/SF; $200 is a floor)" not in text: bad("no hard-cost band line")
+    ul = [l for l in text.splitlines() if re.match(r"- \d+ units", l)]
+    if len(ul) != 1 or not (re.match(r"- \d+ units, the lawful count under the town rule: ", ul[0]) or re.match(r"- \d+ units: " + re.escape(DESIGN_LABEL) + r"; lawful count OPEN: \S", ul[0])):
+        bad(f"units line neither cites the town's lawful count rule nor carries the design-scenario label with the lawful count named open: {ul[:1]!r}")
     hc = re.search(r"Hard cost: \$([\d,]+) to \$([\d,]+)", text)
     bsf = re.search(r"; ([\d,]+) SF buildable", text)
     if not hc or not bsf: bad("hard-cost or buildable line unreadable")

@@ -175,7 +175,7 @@ def run(town):
                  "", row_banner, "",
                  "## 1. Site", f"- Print key {pk}; lot {int(float(e['lot_sf'])):,} SF; property class {cls or 'MISSING on the roll'}; owner of record {owner or 'MISSING on the roll'} (NYS {rel})",
                  f"- District {d}; basis: {basis}",
-                 "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e.get('envelope_basis') or e.get('basis')}; 795 SF/unit design divisor: a design scenario, the town code governs the count)"]
+                 "## 2. As-of-right envelope", TS.units_line(units, bsf, e.get('envelope_basis') or e.get('basis'))]
         if flags: lines.append(f"- Flags (not priced): {flags}")
         lines += [f"- {x}" for x in TOWN_LINES.get(town, [])]
         if town == "mount-vernon":
@@ -191,7 +191,7 @@ def run(town):
                   f"- Assessed value: {av_ref}",
                   f"- Hard cost: ${bsf * HL:,.0f} to ${bsf * HH:,.0f} (${HL} to ${HH}/SF; $200 is a floor)"]
         lines += ["", "---", f"- Complete and cited: site, district, envelope, parking rule, ceiling and offer ({rate_txt}), hard-cost band" + (", active ask position" if askv is not None else ""),
-                  f"- UNREAD or MISSING: bedroom mix (parking count){'' if askv is not None else '; active ask (none on an active listing)'}",
+                  f"- UNREAD or MISSING: {'' if TS.LAWFUL_MARK in (e.get('envelope_basis') or e.get('basis') or '') else 'lawful unit count (the units shown are a design scenario @795, named open in section 2); '}bedroom mix (parking count){'' if askv is not None else '; active ask (none on an active listing)'}",
                   "- Acceptance: see bounty/data/acceptance_run.md"]
         text = "\n".join(lines) + "\n"
         row = {"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis_p,

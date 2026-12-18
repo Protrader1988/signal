@@ -22,7 +22,8 @@ for p in csv.DictReader(open(os.path.join(ROOT, "snapshot/white-plains/parcels.c
         cap = d["coverage"] * lot * d["stories"] if d.get("stories") else None
         bsf = min(units * DIV, cap) if cap else units * DIV
         if cap and cap < units * DIV: units = math.floor(cap / DIV)
-        basis = f"{sfdu} SF/DU" + (f", capped by {d['coverage']:.0%} coverage x {d['stories']} stories" if cap and cap < math.floor(lot / sfdu) * DIV else "")
+        capped = bool(cap and cap < math.floor(lot / sfdu) * DIV)
+        basis = f"{sfdu} SF/DU" + (f", capped by {d['coverage']:.0%} coverage x {d['stories']} stories; DENSITY ALLOWS: {math.floor(lot / sfdu)} units at {sfdu:,} SF of lot per dwelling unit (White Plains Zoning Ordinance §5.3 dimensional schedule, {z})" if capped else f"; LAWFUL COUNT: units = lot / {sfdu:,} SF of lot per dwelling unit (White Plains Zoning Ordinance §5.3 dimensional schedule, {z})")
     else:
         bsf = d["far"] * lot; units = math.floor(bsf / DIV); basis = f"FAR {d['far']} (R/N/C)"; sfdu_note = ""
     if units < 6: continue   # town test: 6+ units as-of-right

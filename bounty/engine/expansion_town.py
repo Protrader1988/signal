@@ -28,6 +28,12 @@ def lot_of(p, B):
         except ValueError: return 0.0
     return float(p.get("lot_sf") or 0)
 
+def _ins(how, txt):
+    """Insert envelope text before the count marker (LAWFUL COUNT / DENSITY ALLOWS), which must stay last."""
+    for m in ("; LAWFUL COUNT: ", "; DENSITY ALLOWS: "):
+        if m in how: return how.replace(m, txt + m, 1)
+    return how + txt
+
 _YG = {}
 def _yard_geom(town):
     if town not in _YG:
@@ -60,18 +66,19 @@ def envelope(R, lot):
             res = st - f.get("nonres", 0)
             bsf = f["cov"] * lot * res
             if f.get("far") is not None and f["far"] * lot < bsf: bsf = f["far"] * lot
-            u = math.floor(bsf / div)
+            u = math.floor(bsf / div); lc = None; dc = None
             if f.get("sfdu"):
                 u2 = math.floor(lot / f["sfdu"])
-                if u2 < u: u, bsf = u2, u2 * div
-            if f.get("cap_units") and u > f["cap_units"]: u = f["cap_units"]; bsf = u * div
+                if u2 < u: u, bsf = u2, u2 * div; lc = f"units = lot / {f['sfdu']:,} SF of lot per unit ({f['cite']})"
+                else: dc = f"{u2} units at {f['sfdu']:,} SF of lot per unit ({f['cite']})"
+            if f.get("cap_units") and u > f["cap_units"]: u = f["cap_units"]; bsf = u * div; lc = f"the {f['cap_units']}-unit cap of the {f['name']} form ({f['cite']})"
             txt = (f"{f['name']} ({f['cite']}): {f['cov']:.0%} coverage x {res} residential floor{'s' if res != 1 else ''}"
                    + (f" above a ground story of other use" if f.get("nonres") else "") + (f", capped at FAR {f['far']}" if f.get("far") is not None else "") + (f", {f['sfdu']:,} SF of lot per unit" if f.get("sfdu") else "")
                    + (f", cap {f['cap_units']} units" if f.get("cap_units") else ", no unit cap") + f" = {u} units")
             notes.append(txt)
-            if best is None or u > best[0]: best = (u, bsf, txt)
+            if best is None or u > best[0]: best = (u, bsf, txt, lc, dc)
         if best is None: return None, None, f"{R['cite']}: " + "; ".join(notes)
-        return best[0], best[1], f"{R['cite']}: best as-of-right form: {best[2]}; forms checked: " + " | ".join(notes) + f"; {div} SF/unit design divisor (a design scenario; ZR §23-52 is NYC law and the town code governs the count)" + (f"; {R['note']}" if R.get("note") else "")
+        return best[0], best[1], f"{R['cite']}: best as-of-right form: {best[2]}; forms checked: " + " | ".join(notes) + f"; BSF / {div} SF avg gross where no town rule sets the count" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {best[3]}" if best[3] else f"; DENSITY ALLOWS: {best[4]}" if best[4] else "")
     return envelope_simple(R, lot)
 
 def envelope_simple(R, lot):
@@ -92,17 +99,18 @@ def envelope_simple(R, lot):
         u = n   # n units fit: required lot for n units = (base + add x (n-1)) x (1 + step x (n-1))
         how = (f"{R['cite']}: units = largest n with ({E['base']:,} + {E['add']:,} x (n-1)) x (1 + {E['step']:.0%} x (n-1)) SF <= lot" if E["step"] else
                f"{R['cite']}: {E['base']:,} SF of lot for the first {k} units plus {E['add']:,} SF per additional unit")
+        lc = f"the {R['cite']} lot-area schedule ({n} units)"
         if R.get("cov") and R.get("stories"):
             u2 = math.floor(R["cov"] * lot * R["stories"] / div)
-            if u2 < u: u = u2
+            if u2 < u: u = u2; lc = None; how += f" ({n} units by the code schedule)"
             how += f"; capped by {R['cov']:.0%} principal-building coverage x {R['stories']} stories"
-        return u, u * div, how + f"; BSF = units x {div}" + (f"; {R['note']}" if R.get("note") else "")
+        return u, u * div, how + f"; BSF = units x {div}" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else "")
     if R.get("density_only"):   # the verified figures give land per unit but no residential FAR or coverage: units from density, BSF = units x divisor
         div = R.get("unit_divisor_override") or 795
         if lot < R.get("minlot", 0): return None, None, f"below the {R['minlot']:,} SF minimum lot ({R['cite']})"
         u = math.floor(lot / R["sfdu"])
         if R.get("cap_units") and u > R["cap_units"]: u = R["cap_units"]
-        return u, u * div, f"{R['cite']}: units = lot / {R['sfdu']:,} SF of land per unit (no residential FAR or coverage in the verified figures); BSF = units x {div}" + (f"; {R['note']}" if R.get("note") else "")
+        return u, u * div, f"{R['cite']}: units = lot / {R['sfdu']:,} SF of land per unit (no residential FAR or coverage in the verified figures); BSF = units x {div}" + (f"; {R['note']}" if R.get("note") else "") + f"; LAWFUL COUNT: units = lot / {R['sfdu']:,} SF of land per unit ({R['cite']})" + (f", capped at {R['cap_units']} units" if R.get("cap_units") and u == R["cap_units"] else "")
     """Units on the verified figures only: BSF = lesser of FAR x lot and coverage x lot x stories; units = BSF / divisor, capped by land per unit and by any as-of-right unit ceiling."""
     div = R.get("unit_divisor_override") or 795
     if lot < R.get("minlot", 0): return None, None, f"below the {R['minlot']:,} SF minimum lot ({R['cite']})"
@@ -114,21 +122,24 @@ def envelope_simple(R, lot):
         bsf = b2 if bsf is None else min(bsf, b2)
     if bsf is None: return None, None, f"{R['cite']}: no FAR or coverage-and-height figure in the verified ledger (units MISSING)"
     if R.get("bsf_cap") and bsf > R["bsf_cap"]: bsf = R["bsf_cap"]; parts.append(f"the {R['bsf_cap']:,} SF floor-area cap per lot")
-    u = math.floor(bsf / div); how = "BSF = " + ("lesser of " if len(parts) > 1 else "") + " and ".join(parts)
+    u = math.floor(bsf / div); how = "BSF = " + ("lesser of " if len(parts) > 1 else "") + " and ".join(parts); lc = None
     if R.get("sf_per_unit_of_floor"):   # code divisor of residential floor area per unit (e.g. Hastings MR-O §295-72.1E(5): floor area / 1,000, rounded)
         u2 = round(bsf / R["sf_per_unit_of_floor"])
-        if u2 < u: u = u2; how += f"; units = residential floor area / {R['sf_per_unit_of_floor']:,} rounded (code rule)"
+        if u2 < u: u = u2; how += f"; units = residential floor area / {R['sf_per_unit_of_floor']:,} rounded (code rule)"; lc = f"units = residential floor area / {R['sf_per_unit_of_floor']:,}, rounded ({R['cite']})"
+    dc = None
     if R.get("sfdu"):
         u2 = math.floor(lot * R.get("net", 1.0) / R["sfdu"])
-        if u2 < u: u, bsf = u2, u2 * div
+        if u2 >= u: dc = f"{u2} units at {R['sfdu']:,} SF of {'net ' if R.get('net') else ''}land per unit ({R['cite']})"
+        if u2 < u: u, bsf = u2, u2 * div; lc = f"units = {'net ' if R.get('net') else ''}lot / {R['sfdu']:,} SF of land per unit ({R['cite']})"
         how += f"; units capped at {R['sfdu']:,} SF of land per unit"
     if R.get("max_du_acre"):
         u3 = math.floor(lot / 43560 * R["max_du_acre"])
-        if u3 < u: u, bsf = u3, u3 * div
+        if u3 >= u and (dc is None or u3 < int(dc.split()[0])): dc = f"{u3} units at {R['max_du_acre']} DU per acre ({R['cite']})"
+        if u3 < u: u, bsf = u3, u3 * div; lc = f"{R['max_du_acre']} DU per acre ({R['cite']})"
         how += f"; units capped at {R['max_du_acre']} DU per acre"
     if R.get("cap_units") and u > R["cap_units"]:
-        u, bsf = R["cap_units"], R["cap_units"] * div; how += f"; as-of-right ceiling {R['cap_units']} DU per development"
-    return u, bsf, f"{R['cite']}: {how}; {div} SF/unit design divisor (a design scenario; ZR §23-52 is NYC law and the town code governs the count)" + (f"; {R['note']}" if R.get("note") else "")
+        u, bsf = R["cap_units"], R["cap_units"] * div; how += f"; as-of-right ceiling {R['cap_units']} DU per development"; lc = f"the as-of-right ceiling of {R['cap_units']} DU per development ({R['cite']})"
+    return u, bsf, f"{R['cite']}: {how}; BSF / {div} SF avg gross where no town rule sets the count" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else f"; DENSITY ALLOWS: {dc}" if dc else "")
 
 def sales_ct(slug, R):
     """CT OPM recorded sales (latest arm's-length sale per normalized address since the rules' 'since' date)."""
@@ -259,7 +270,7 @@ def run(slug):
                 if eff < rule_p["cov"]:
                     rule_p["cov"] = eff; yard_note = f"; coverage {eff:.0%} after the {rule['yard_ft']} ft side and rear yards, taken on every side of the parcel shape (conservative), is below the {rule['cov']:.0%} cap"
         u, bsf, how = envelope(rule_p, lot)
-        how += yard_note
+        how = _ins(how, yard_note)
         fl = []
         ov = (p.get(R.get("overlay_field") or "") or "").strip()
         if ov: fl.append(R.get("overlay_flags", {}).get(ov, f"overlay {ov}: standards not in the verified pack (UNREAD)"))
@@ -294,9 +305,9 @@ def run(slug):
             u2 = math.floor(lot / cap); e["abutting_cap"] = cap
             if u2 < e["units"]:
                 e["units"], e["bsf"] = u2, u2 * (R.get("unit_divisor") or 795)
-                e["envelope_basis"] += f"; {AB['cite']}: the most restrictive abutting residential district is {worst} at {cap:,} SF of lot area per unit, so units cap at {u2}"
+                e["envelope_basis"] = re.sub(r"; (LAWFUL COUNT|DENSITY ALLOWS): .*$", "", e["envelope_basis"]) + f"; {AB['cite']}: the most restrictive abutting residential district is {worst} at {cap:,} SF of lot area per unit, so units cap at {u2}; LAWFUL COUNT: {u2} units at {cap:,} SF of lot area per unit ({AB['cite']}, abutting {worst})"
             else:
-                e["envelope_basis"] += f"; {AB['cite']}: most restrictive abutting residential district {worst} ({cap:,} SF/unit) does not bind"
+                e["envelope_basis"] = _ins(e["envelope_basis"], f"; {AB['cite']}: most restrictive abutting residential district {worst} ({cap:,} SF/unit) does not bind")
     F = ["printkey", "sbl", "address", "district", "district_basis", "overlay", "lot_sf", "units", "bsf", "envelope_basis", "flags", "owner", "class"] + (["abutting_cap"] if AB else [])
     with atomic_open(os.path.join(ROOT, "data", f"{slug}_envelope.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, F); w.writeheader(); w.writerows(env)
@@ -358,7 +369,7 @@ def run(slug):
                  "## 1. Site",
                  f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'MISSING on the parcel layer'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
                  f"- District {d}; basis: {e['district_basis']}",
-                 "## 2. As-of-right envelope", f"- {units} units; {int(bsf):,} SF buildable ({e['envelope_basis']})"]
+                 "## 2. As-of-right envelope", TS.units_line(units, bsf, e['envelope_basis'], R["districts"].get(d, {}).get("count_open"))]
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")
         lines += [f"- {x}" for x in R.get("flags_all", []) if not (pk in R.get("parcel_districts", {}) and x.startswith("District from the assessor"))]   # a parcel whose district comes from a named list or map does not carry the assessor-field caveat
         if sales_gap: lines.append(f"- {sales_gap}")
@@ -375,7 +386,7 @@ def run(slug):
                   f"- Hard cost: ${bsf * HL:,.0f} to ${bsf * HH:,.0f} (${HL} to ${HH}/SF; $200 is a floor)",
                   "", "---",
                   f"- Complete and cited: site, district, envelope, parking rule, ceiling and offer ({rate_txt}), hard-cost band" + (", active ask position" if askv is not None else ""),
-                  f"- UNREAD or MISSING: bedroom mix (parking count){'' if askv is not None else '; active ask (none on an active listing or broker figure)'}" + ("; " + "; ".join(x for x in [e['flags']] if 'UNREAD' in x) if 'UNREAD' in e['flags'] else ""),
+                  f"- UNREAD or MISSING: {'' if TS.LAWFUL_MARK in e['envelope_basis'] else 'lawful unit count (the units shown are a design scenario @795, named open in section 2); '}bedroom mix (parking count){'' if askv is not None else '; active ask (none on an active listing or broker figure)'}" + ("; " + "; ".join(x for x in [e['flags']] if 'UNREAD' in x) if 'UNREAD' in e['flags'] else ""),
                   "- Acceptance: see bounty/data/acceptance_run.md"]
         text = "\n".join(lines) + "\n"
         row = {"town": slug, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis,

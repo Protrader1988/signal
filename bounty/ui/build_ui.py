@@ -32,7 +32,8 @@ for t, name in TOWNS.items():
                      "nosearch": "" if (addr and owner) else "Searchable by print key only: " + ("no street address" if not addr else "") + (" and " if not addr and not owner else "") + ("no owner" if not owner else "") + " on the county parcel layer or the NYS 2025 roll for this print key",
                      "units": int(r["units"]), "bsf": int(r["bsf"]), "lot": int(float(r["lot_sf"] or 0)), "acq": num(r["ask"]), "acqb": r.get("ask_basis", ""), "psf": num(r["ask_per_bsf"]),
                      "ceil": num(r["ceiling"]), "offer_px": num(r["offer"]), "crate": r["ceiling_rate"], "pos": r["ask_position"], "pkind": "live" if r["ask"] else "off-market", "rctx": r["recorded_sale_context"], "pref": "", "screen": r["screen"], "status": r["status"], "owner": r["owner"], "cls": r["class"],
-                     "env": e.get("envelope_basis") or e.get("basis") or "", "flags": e.get("flags", ""), "brief": GH + f"data/town_briefs/{t}/{r['printkey'].replace('/', '_')}.md"})
+                     "env": e.get("envelope_basis") or e.get("basis") or "", "flags": e.get("flags", ""), "brief": GH + f"data/town_briefs/{t}/{r['printkey'].replace('/', '_')}.md",
+                     "ub": "lawful" if "; LAWFUL COUNT: " in (e.get("envelope_basis") or e.get("basis") or "") else "design"})   # Dec 18: a count no town rule sets shows as a design scenario @795, never as the count
 idx = json.load(open(os.path.join(R, "data/briefs/index.json")))
 LOTFIX = {str(c["lot"]["bbl"]): float(c["lot"]["lot_sf"]) for c in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules", "standing_corrections.json"))).get("corrections", []) if c.get("lot")}
 PL = {str(x["BBL"]).split(".")[0]: x for x in csv.DictReader(gzip.open(os.path.join(R, "snapshot", "bx", "pluto.csv.gz"), "rt"))}
