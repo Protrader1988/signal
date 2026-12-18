@@ -11,6 +11,7 @@ Reads the first pass (bounty/inbox/sub-extraction-2026-12-12/projects.csv) and w
   run.json                  counts, datasets, pull time.
 Nothing is inferred: every value is the source record's own; a blank stays blank.
 """
+import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../guard")); from guard import atomic_open, atomic_write  # outputs replaced atomically
 import csv, json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
@@ -63,7 +64,7 @@ def main():
         if k in seen: continue
         seen.add(k); out1.append(row)
     out1.sort(key=lambda r: (r["job_number"], r["permit_type"], r["issuance_date"]))
-    with open(os.path.join(OUT, "permit_issuance_team.csv"), "w", newline="") as fh:
+    with atomic_open(os.path.join(OUT, "permit_issuance_team.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, F1); w.writeheader(); w.writerows(out1)
     # 2. RROKU trade footprint
     now = get("rbx6-tga4", "upper(applicant_last_name) like '%RROKU%' OR upper(applicant_business_name) like '%RROKU%'")
@@ -91,10 +92,10 @@ def main():
     out2 = [r for r in out2 if WORD.search(r["permittee"].upper()) or WORD.search(r["permittee_business"].upper())]
     for r in out2: r["owner_carries_rroku"] = "Y" if WORD.search(r["owner_as_recorded"].upper()) else "N"
     out2.sort(key=lambda r: (r["owner_carries_rroku"], r["job_number"], r["issued_date"]))
-    with open(os.path.join(OUT, "rroku_trade_footprint.csv"), "w", newline="") as fh:
+    with atomic_open(os.path.join(OUT, "rroku_trade_footprint.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, F2); w.writeheader(); w.writerows(out2)
     jobs_other = {r["job_number"] for r in out2 if r["owner_carries_rroku"] == "N"}
-    with open(os.path.join(OUT, "pw3_status.md"), "w") as fh:
+    with atomic_open(os.path.join(OUT, "pw3_status.md"), "w") as fh:
         fh.write("# PW3 cost affidavits: not pulled (named open item)\n\nPW3 (Cost Affidavit) is a document in each job's DOB NOW public-portal document list "
                  "(a8-dobnow / DOB NOW: Build public portal), not a field of any NYC Open Data dataset. It is read per job in the portal; this CI pull cannot reach it. "
                  "Until it is read, the substantive filed costs remain the permit estimated_job_costs (first pass) and are labeled as filed-cost totals, not contract values.\n")
@@ -102,7 +103,7 @@ def main():
            "permit_issuance_rows": len(out1), "rows_with_phone": sum(1 for r in out1 if r["phone_as_recorded"]),
            "rroku_permit_rows": len(out2), "excluded_other_surnames": dropped, "rroku_jobs_owner_not_rroku": len(jobs_other), "rroku_jobs_total": len({r["job_number"] for r in out2}),
            "datasets": {"ipu4-2q9a": "DOB Permit Issuance", "rbx6-tga4": "DOB NOW: Build Approved Permits"}}
-    json.dump(run, open(os.path.join(OUT, "run.json"), "w"), indent=1)
+    atomic_write(os.path.join(OUT, "run.json"), json.dumps(run, indent=1))
     print(json.dumps(run))
 
 if __name__ == "__main__": main()
