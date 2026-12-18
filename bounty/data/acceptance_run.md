@@ -2,10 +2,11 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-18T01:54:52Z at code 0e0ff4d3a. Inputs watched: 681 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-18T02:01:42Z at code 5b04fd7bc. Inputs watched: 681 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/town_scope_draft.json: 39,522 bytes, 8 keys -> 40,004 bytes, 8 keys
+- RESIZED bounty/rules/expansion/towns/port-chester-geom_snapshot.json: 352 bytes, 5 keys -> 745 bytes, 5 keys
+- RESIZED bounty/rules/expansion/towns/yonkers-geom_snapshot.json: 328 bytes, 5 keys -> 743 bytes, 5 keys
 
 ## Input-size guard (full_run)
 
@@ -13,7 +14,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 188 inputs within the rule
 
-Started 2026-12-18T01:58:18Z · finished 2026-12-18T01:59:03Z · code 5b04fd7bc
+Started 2026-12-18T02:31:31Z · finished 2026-12-18T02:32:40Z · code ef7f497d2
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 17 of 17 screen-passing lot sets with a real price carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 8,507 rows (8507 not in the current finder).
 Brief count reconciliation: 147 brief files = 147 briefs.csv rows = 142 with a verdict (13 PURSUE, 0 HOLD, 11 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 146 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-18 01:58 2026-12-18 01:59 UTC
+Briefs generated in this run: 147 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-18 02:32 UTC
 
 ```
 == brief_test.mjs
@@ -884,4 +885,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 794 PASS / 0 FAIL (counted from the lines above; code 5b04fd7bc, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 794 PASS / 0 FAIL (counted from the lines above; code ef7f497d2, clean committed tree for engine, envelope and rules at run start)
