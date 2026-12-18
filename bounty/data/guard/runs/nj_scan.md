@@ -1,11 +1,12 @@
-# Guarded run: nj_scan (2026-12-18T16:27:42Z)
+# Guarded run: nj_scan (2026-12-18T16:40:11Z)
 
 ## Input changes since last run (nj_scan)
 
-Last run: 2026-12-18T14:28:33Z at code 0309eb47. Inputs watched: 116 files under bounty/data/history.json, bounty/rules/expansion.
+Last run: 2026-12-18T16:27:42Z at code f9635df8. Inputs watched: 116 files under bounty/data/history.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/rules/expansion/towns/danbury_rules.json: 12,771 bytes, 17 keys -> 160,025 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 12,308 bytes, 11 keys -> 12,852 bytes, 11 keys
 
 ## Input-size guard (nj_scan)
 
