@@ -1,11 +1,14 @@
-# Guarded run: full_run (2026-12-18T18:05:27Z)
+# Guarded run: full_run (2026-12-18T18:11:12Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-18T17:59:49Z at code 7f9fdeab3. Inputs watched: 703 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-18T18:05:27Z at code 1c1c85109. Inputs watched: 707 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- ADDED bounty/inbox/item-a-yonkers-map-g-lmx-heights.md (5,242 bytes)
+- ADDED bounty/inbox/item-b-yonkers-dmx-walking-distance-tiers.md (5,200 bytes)
+- ADDED bounty/inbox/item-c-danbury-mu-tod-80ft-height.md (4,367 bytes)
+- ADDED bounty/inbox/item-d-danbury-mu-tod-map-exhibit.md (2,927 bytes)
 
 ## Input-size guard (full_run)
 
