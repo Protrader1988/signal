@@ -1,16 +1,11 @@
-# Guarded run: integrity (2026-12-18T14:30:50Z)
+# Guarded run: integrity (2026-12-18T14:32:42Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-18T14:28:03Z at code 39b803c7. Inputs watched: 572 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-18T14:30:50Z at code 219a1dae. Inputs watched: 572 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/yonkers-tmp0811-go-dmx-maps-memo.pdf (280,006 bytes)
-- ADDED bounty/inbox/yonkers-tmp0811-map-a-key-streets.pdf (72,158 bytes)
-- ADDED bounty/inbox/yonkers-tmp0811-map-b-height-district.pdf (137,359 bytes)
-- ADDED bounty/inbox/yonkers-tmp0811-map-c-sidewalk-width.pdf (75,372 bytes)
-- ADDED bounty/inbox/yonkers-tmp0811-ordinance-full-text-legistar.pdf (148,200 bytes)
-- ADDED bounty/inbox/yonkers-tmp0811-parcel-schedules-1-2.pdf (368,578 bytes)
+- No input file added, removed or resized.
 
 ## Input-size guard (integrity)
 
