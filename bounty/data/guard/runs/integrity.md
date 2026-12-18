@@ -1,12 +1,11 @@
-# Guarded run: integrity (2026-12-18T18:25:13Z)
+# Guarded run: integrity (2026-12-18T19:02:58Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-18T18:04:49Z at code 1de914a3. Inputs watched: 579 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-18T18:25:13Z at code 33347d44. Inputs watched: 580 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/danbury-section2-definitions-current.pdf (325,465 bytes)
-- ADDED bounty/inbox/danbury-transit-community-middle-housing-definition.txt (985 bytes)
+- ADDED bounty/inbox/item-e-yonkers-1-485-1-walking-distance.md (4,513 bytes)
 
 ## Input-size guard (integrity)
 
