@@ -1,8 +1,8 @@
-# Guarded run: integrity (2026-12-18T16:42:38Z)
+# Guarded run: integrity (2026-12-18T16:56:57Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-18T16:28:19Z at code bcd7cac3. Inputs watched: 573 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-18T16:42:38Z at code 8f9345b4. Inputs watched: 573 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
