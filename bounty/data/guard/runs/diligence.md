@@ -1,8 +1,8 @@
-# Guarded run: diligence (2026-12-18T19:09:51Z)
+# Guarded run: diligence (2026-12-18T19:54:08Z)
 
 ## Input changes since last run (diligence)
 
-Last run: 2026-12-18T18:40:14Z at code 7795b0006. Inputs watched: 151 files under bounty/inbox/live_deals.csv, bounty/data/briefs.
+Last run: 2026-12-18T19:09:51Z at code 05f722f8c. Inputs watched: 151 files under bounty/inbox/live_deals.csv, bounty/data/briefs.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
