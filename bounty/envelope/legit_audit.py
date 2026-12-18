@@ -148,6 +148,28 @@ FAR = {  # independent rule table from the verified ledgers (not imported from t
  "new-rochelle": {"RMF-0.5": (.5, .30, 3, 7000, 3500), "RMF-0.7": (.7, .35, 3, 7000, 0), "RMF-1.0": (1.0, .35, 7, 7000, 0), "RMF-1.3": (1.3, .40, 7, 7000, 0), "RMF-2.0": (2.0, .50, 14, 40000, 0),
                   "RMF-SC-4.0": (4.0, .50, 12, 20000, 250), "DMU": (4.0, 1.0, 20, 0, 0), "DMUR": (5.5, 1.0, 24, 0, 0), "NB-H": (4.0, .70, 7, 0, 0), "NA": (2.0, .70, -3, 0, 0), "NB": (.5, .50, -2, 0, 0), "NB-2.0": (2.0, 1.0, -3, 0, 0), "DB": (2.0, .90, -6, 0, 0)},
  "peekskill": {"R-4": (.6, .25, 3, 0, 5000), "R-6": (1.5, .25, 10, 20000, 2000)}}
+
+# Dec 17 form-based massing, recomputed independently from the parcel shapes (Yonkers D-MX / UR-HD / L-MX; Port Chester CD): footprint x stories / 795
+FBR = {"yonkers": {"D-MX": (10, None, 6, 0), "UR-HD": (20, None, 6, 0), "L-MX": (0, .70, 6, 0)},
+       "port-chester": {"CD-4": (7, None, 3, 15), "CD-4MU": (3, .80, 3, 15), "CD-5": (0, None, 6, 0), "CD-5W": (12, .80, 4, 0), "CD-5T": (0, None, 9, 0), "CD-6": (0, None, 12, 0), "CD-6T": (0, None, 15, 0)}}
+_FBG = {}
+def fb_geom(t, k):
+    if t not in _FBG:
+        from shapely.geometry import shape
+        from shapely.ops import transform
+        from pyproj import Transformer
+        tr = Transformer.from_crs(4326, 2263, always_xy=True).transform
+        _FBG[t] = {f["properties"]["printkey"]: transform(tr, shape(f["geometry"])) for f in json.load(open(P("snapshot", f"{t}-geom", "layers", "parcels_geometry.geojson")))["features"]}
+    return _FBG[t].get(k)
+def fb_recompute(t, k, d, lot):
+    yard, cov, st, deep = FBR[t][d]; g = fb_geom(t, k)
+    if g is None: return None, None
+    fp = g.area if not yard else max(0.0, g.buffer(-yard).area)
+    if deep:
+        c = list(g.minimum_rotated_rectangle.exterior.coords); a, b = math.dist(c[0], c[1]), math.dist(c[1], c[2])
+        if max(a, b) > 120: fp = max(0.0, fp - (deep - yard) * min(a, b))
+    if cov is not None and cov < 1.0: fp = min(fp, cov * lot)
+    bsf = fp * st; return math.floor(bsf / DIV), bsf
 def recompute(l):
     t, k = l["tk"], l["key"]
     if t == "mount-vernon":
@@ -181,6 +203,8 @@ def recompute(l):
             return lot, dist, best or None, (best * DIV) if best else None
         return lot, dist, None, None
     p = SRCPAR[t].get(k); lot = float(p["lot_sf"]) if p else None; dist = SRCDIST[t].get(k)
+    if t in FBR and lot and l["dist"] in FBR[t]:
+        u, bsf = fb_recompute(t, k, l["dist"], lot); return lot, dist, u, bsf
     if t == "white-plains" and lot:
         d = WPE.get(l["dist"], {})
         if "sf_per_du" in d:
@@ -225,7 +249,7 @@ ok(not any(n.startswith("B") for n in DEF), f"LB sample traced end to end: {trac
 REL = json.load(open(P("rules", "expansion", "towns", "town_release.json")))
 for l in L:
     if l["tk"] in TOWNS and l["status"].startswith("LIVE") and not REL.get(l["tk"], {}).get("released"): defect("C1 LIVE label without a release record", f"{l['town']} {l['key']}")
-    if l["tk"] in TOWNS and l["status"].startswith("HELD") and REL.get(l["tk"], {}).get("released") and not REL[l["tk"]].get("held_districts") and not REL[l["tk"]].get("schema_conversion", {}).get("held"): defect("C1 HELD label on a released town", f"{l['town']} {l['key']}")
+    if l["tk"] in TOWNS and l["status"].startswith("HELD") and REL.get(l["tk"], {}).get("released") and not REL[l["tk"]].get("held_districts") and not REL[l["tk"]].get("schema_conversion", {}).get("held") and not (REL[l["tk"]].get("form_based", {}).get("held") and l["dist"] in REL[l["tk"]]["form_based"].get("districts", [])): defect("C1 HELD label on a released town", f"{l['town']} {l['key']}")
 slug_of = lambda f: f.replace("_pack.json", "")
 packs = {"White Plains": "white-plains_pack.json", "Port Chester": "port-chester_pack.json", "Peekskill": "peekskill_pack.json", "New Rochelle": "new-rochelle_pack.json", "Mount Vernon": "mount-vernon_pack.json"}
 INBOX = os.listdir(P("inbox"))
