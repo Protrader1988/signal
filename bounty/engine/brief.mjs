@@ -24,8 +24,8 @@ import { lawfulUnits, designUnits, CITE as UNIT_CITE } from "../../site/envelope
 import { CFG, proforma, recycleBreakeven, valueBreakeven, priceAtRecycle, route2Max } from "./proforma.mjs";
 import { voucher, amiRent, parseMix, ADMINS } from "./rents.mjs";
 import { subsidyRoute, subsidyLines, inventoryLines, updateLines, scaleMix, datedSheetLines } from "./subsidy.mjs";
-// Dec 18 (Nikko, two lines): screen / track at $150/BSF; offers at $120/BSF standard, never above $125/BSF. Every brief prints the offer
-// at $125 with the $120 standard offer alongside; a price's $/BSF prints with its band: OFFERABLE (<= $125), IN-SCREEN ($125-150),
+// Dec 18 (Nikko, two lines, as clarified): screen / track at $150/BSF; $120 / $125 are CEILINGS (the most payable), never offers. Every
+// brief prints the ceiling (max) at $125 with the standard ceiling at $120 alongside, and the opening offer at $80-$100/BSF; a price's $/BSF prints with its band: OFFERABLE (<= $125), IN-SCREEN ($125-150),
 // OVER-SCREEN (> $150). approvals_in_hand.csv no longer sets a price tier: a sourced row prints as a fact only.
 const APPROVED = (() => { const f = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "inbox", "approvals_in_hand.csv");
   try { return new Map(parseCSV(fs.readFileSync(f, "utf8")).filter((r) => /bronx/i.test(r.town || "") && (r.source || "").trim()).map((r) => [String(r.printkey).trim(), r])); } catch { return new Map(); } })();
@@ -253,13 +253,16 @@ export function brief(bbls) {
   for (const u of priceUpdates.filter((u) => bbls.includes(String(u.bbl)))) prices.push({ kind: "broker-confirmed", v: num(u.price), src: `price_updates.csv ${u.date} (${u.source}): ${u.note}`, checked: u.date });
   for (const l of lst) if (num(l.price)) prices.push({ kind: "ask", v: num(l.price), src: `listings.csv ${l.date} (${l.source})`, checked: l.date });
   // Nikko's ruling, Dec 13 (LA4): a verdict rests only on a price the market produced (broker-confirmed, ask, recorded sale).
-  // An offer letter is Nikko's own offer: a labeled reference line, never a price basis. The $125 offer is a maximum, never a price.
+  // An offer letter is Nikko's own offer: a labeled reference line, never a price basis. The $125 ceiling is the most payable, never a price and never an offer.
   const offers = ltr.filter((l) => l.price).map((l) => `Nikko's offer, ${l.date} (letter ${l.ref}, ${l.terms}, ${$(l.price)}): not a price basis`);
-  const offerMax = std.governing * CFG.offer_max_psf, offerStd = std.governing * CFG.offer_standard_psf;
+  const ceilMax = std.governing * CFG.ceiling_max_psf, ceilStd = std.governing * CFG.ceiling_standard_psf;
+  const openLo = std.governing * CFG.opening_offer_low_psf, openHi = std.governing * CFG.opening_offer_high_psf;
+  const openingLine = `Opening offer: ${$(openLo)}\u2013${$(openHi)} (lawful BSF \u00d7 $${CFG.opening_offer_low_psf}\u2013$${CFG.opening_offer_high_psf}); offers start here and negotiate up toward the ceiling`;
+  const openingShort = `opening offer ${$(openLo)}\u2013${$(openHi)} ($${CFG.opening_offer_low_psf}\u2013$${CFG.opening_offer_high_psf}/BSF)`;
   const claims = lst.map((l) => (l.notes || "").match(/broker states ([^,;]+)/i)).filter(Boolean).map((m) => m[1]);
   const market = prices.find((p) => p.kind === "broker-confirmed") || prices.find((p) => p.kind === "ask") || null;
-  // with no market price the economics are shown AT the $125 offer maximum (the most we offer): a cap test, not a price and not a verdict
-  const basis = market || { kind: "NO ACTUAL PRICE (economics at the $125/BSF offer maximum)", v: offerMax, src: `governing BSF x $${CFG.offer_max_psf}`, cap: true };
+  // with no market price the economics are shown AT the $125 ceiling (max): a max-payable test, not a price, not an offer and not a verdict
+  const basis = market || { kind: "NO ACTUAL PRICE (economics at the $125/BSF ceiling (max), a max-payable test)", v: ceilMax, src: `governing BSF x $${CFG.ceiling_max_psf}`, cap: true };
   // a broker-confirmed price (price_updates.csv) is the record: it retires the listing ask to a superseded note (Muse Job 12, 2a)
   const confirmed = prices.find((p) => p.kind === "broker-confirmed");
   const superseded = confirmed ? prices.filter((p) => p.kind === "ask" && p.v !== confirmed.v) : [];
@@ -267,8 +270,8 @@ export function brief(bbls) {
   const distinct = [...new Set(live.map((p) => p.v))];
   const psf = (v) => std.governing ? v / std.governing : null;
   const appr = approvedFor(bbls);
-  const screen = (v) => { const x = psf(v); return x == null ? "n/a" : x <= CFG.offer_max_psf ? "OFFERABLE" : x <= CFG.screen_track_psf ? "IN-SCREEN" : "OVER-SCREEN"; };
-  const tierLine = `Two lines: screen / track at $${CFG.screen_track_psf}/BSF; offers at $${CFG.offer_standard_psf}/BSF standard, never above $${CFG.offer_max_psf}/BSF. Offer at $${CFG.offer_max_psf}: ${Math.round(std.governing).toLocaleString()} lawful BSF x $${CFG.offer_max_psf} = ${$(offerMax)}, with the $${CFG.offer_standard_psf} standard offer ${$(offerStd)} alongside`
+  const screen = (v) => { const x = psf(v); return x == null ? "n/a" : x <= CFG.ceiling_max_psf ? "OFFERABLE" : x <= CFG.screen_track_psf ? "IN-SCREEN" : "OVER-SCREEN"; };
+  const tierLine = `Two lines: screen / track at $${CFG.screen_track_psf}/BSF; ceilings at $${CFG.ceiling_standard_psf}/BSF standard, never above $${CFG.ceiling_max_psf}/BSF: the most payable, not offers. Ceiling (max): ${Math.round(std.governing).toLocaleString()} lawful BSF x $${CFG.ceiling_max_psf} = ${$(ceilMax)}, with the standard ceiling ${$(ceilStd)} (x $${CFG.ceiling_standard_psf}) alongside. ${openingLine}`
     + (appr ? `. Approvals on record (a fact, not a price tier): ${bbls.map((b) => APPROVED.get(String(b)).source).join("; ")}` : "");
   blocks.push(["4. Price basis", [
     ...live.map((p) => `${p.kind} (${p.kind === "ask" || p.kind === "broker-confirmed" ? "active" : "recorded"}): ${$(p.v)} = ${$(psf(p.v), 2)}/BSF at ask → ${screen(p.v)} (${p.src})`),
@@ -278,10 +281,10 @@ export function brief(bbls) {
     ...offers,
     ...(distinct.length > 1 ? [`CONFLICT: the record carries ${distinct.length} prices (${distinct.map((v) => $(v)).join(" vs ")}); no pick made`] : []),
     ...(claims.length ? claims.map((c) => `Broker claim (not an input): ${c}`) : []),
-    market ? `Basis used for the economics: ${basis.kind} ${$(basis.v)}` : `Economics below are run at the $${CFG.offer_max_psf}/BSF offer maximum (${$(offerMax)}) to show what the site can carry; the most we offer, not a price`,
+    market ? `Basis used for the economics: ${basis.kind} ${$(basis.v)}` : `Economics below are run at the $${CFG.ceiling_max_psf}/BSF ceiling (max) (${$(ceilMax)}), a max-payable test of what the site can carry; not a price and not an offer (opening offer ${$(openLo)}\u2013${$(openHi)})`,
   ]]);
-  Object.assign(row, market ? { price_basis: basis.kind, price: basis.v, price_per_bsf: psf(basis.v) == null ? "" : +psf(basis.v).toFixed(2), screen: screen(basis.v), offer_125: Math.round(offerMax), offer_120: Math.round(offerStd), market: "ACTIVE", price_conflict: distinct.length > 1 ? "Y" : "" }
-    : { price_basis: "NO ACTUAL PRICE", price: "", price_per_bsf: "", screen: "NO ACTUAL PRICE (offer math only)", offer_125: Math.round(offerMax), offer_120: Math.round(offerStd), market: "OFF-MARKET", offer_reference: offers.join("; "), price_conflict: distinct.length > 1 ? "Y" : "" });
+  Object.assign(row, market ? { price_basis: basis.kind, price: basis.v, price_per_bsf: psf(basis.v) == null ? "" : +psf(basis.v).toFixed(2), screen: screen(basis.v), ceiling_125: Math.round(ceilMax), ceiling_120: Math.round(ceilStd), opening_low: Math.round(openLo), opening_high: Math.round(openHi), market: "ACTIVE", price_conflict: distinct.length > 1 ? "Y" : "" }
+    : { price_basis: "NO ACTUAL PRICE", price: "", price_per_bsf: "", screen: "NO ACTUAL PRICE (ceiling and opening-offer math only)", ceiling_125: Math.round(ceilMax), ceiling_120: Math.round(ceilStd), opening_low: Math.round(openLo), opening_high: Math.round(openHi), market: "OFF-MARKET", offer_reference: offers.join("; "), price_conflict: distinct.length > 1 ? "Y" : "" });
 
   // 5-6. Economics + ladder (Dec 4 planning-band conventions, per unit, deal-specific) ------------------
   const bsf = std.governing, land = basis.v;
@@ -455,20 +458,20 @@ export function brief(bbls) {
   // 10. Recommendation -----------------------------------------------------------------------
   const conflicted = st.some((s) => s.status === "CONFLICTED") || distinct.length > 1;
   const sold = st.some((s) => /UNDER CONTRACT/i.test(s.status));
-  const walk = rent == null ? null : Math.min(offerMax, priceAtRecycle(D, CFG.working_recycle_breakeven_psf));
+  const walk = rent == null ? null : Math.min(ceilMax, priceAtRecycle(D, CFG.working_recycle_breakeven_psf));
   const settle = rent == null ? null : Math.min(walk, priceAtRecycle(D, CFG.strong_recycle_breakeven_psf));
   const open = settle == null ? null : 0.85 * settle;
   const terms = (v) => v <= CFG.cash_terms_max_price ? "cash" : "financed";
   let rec, recWord;
   if (sold) { recWord = "CLOSED-OR-STALE"; rec = `Under contract per the ledger: not available.`; }
-  else if (!market) { recWord = "NO ACTUAL PRICE"; rec = `Off-market: no ask, broker-confirmed figure or recorded sale is in hand, so there is no verdict (Nikko, Dec 13). Offer at $${CFG.offer_max_psf}/BSF: ${$(offerMax)}, with the $${CFG.offer_standard_psf}/BSF standard offer ${$(offerStd)} alongside.${offers.length ? ` Reference only: ${offers.join("; ")}.` : ""}`; }
+  else if (!market) { recWord = "NO ACTUAL PRICE"; rec = `Off-market: no ask, broker-confirmed figure or recorded sale is in hand, so there is no verdict (Nikko, Dec 13). Ceiling (max) ${$(ceilMax)} at $${CFG.ceiling_max_psf}/BSF, standard ceiling ${$(ceilStd)}; ${openingShort}.${offers.length ? ` Reference only: ${offers.join("; ")}.` : ""}`; }
   else if (conflicted) { recWord = "UNVERIFIABLE"; rec = `The record conflicts (${st.some((s) => s.status === "CONFLICTED") ? "status" : "price"}); settle it at deed / broker level before deciding.${qual && rent != null && qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
   else if (rent == null) { recWord = "NO RECOMMENDATION"; rec = `The economics need this site's sourced rent inputs (block 5). Screen alone: ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF.`; }
-  else if (screen(basis.v) !== "OFFERABLE") { recWord = screen(basis.v); rec = `${basis.kind} ${$(basis.v)} (active) is ${$(psf(basis.v), 2)}/BSF at ask: ${recWord === "IN-SCREEN" ? `above the $${CFG.offer_max_psf} offer maximum, inside the $${CFG.screen_track_psf} screen` : `above the $${CFG.screen_track_psf} screen`}; tracked, not dropped. Offer at $${CFG.offer_max_psf}/BSF: ${$(offerMax)}, with the $${CFG.offer_standard_psf}/BSF standard offer ${$(offerStd)} alongside; an ask is a starting point, not a sale price.${headline === "BELOW BUILD FLOOR" ? " Below the build floor at any price." : ""} It recycles up to ${rbe == null ? "no" : $(rbe, 2) + "/SF"} hard cost.${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
+  else if (screen(basis.v) !== "OFFERABLE") { recWord = screen(basis.v); rec = `${basis.kind} ${$(basis.v)} (active) is ${$(psf(basis.v), 2)}/BSF at ask: ${recWord === "IN-SCREEN" ? `above the $${CFG.ceiling_max_psf} ceiling (max), inside the $${CFG.screen_track_psf} screen` : `above the $${CFG.screen_track_psf} screen`}; tracked, not dropped. Ceiling (max) ${$(ceilMax)} at $${CFG.ceiling_max_psf}/BSF, standard ceiling ${$(ceilStd)}; ${openingShort}; an ask is a starting point, not a sale price.${headline === "BELOW BUILD FLOOR" ? " Below the build floor at any price." : ""} It recycles up to ${rbe == null ? "no" : $(rbe, 2) + "/SF"} hard cost.${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
   else if (headline === "BELOW BUILD FLOOR") { recWord = "PASS"; rec = `Passes the screen but is below the build floor. Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF but recycle does not clear at any buildable cost (break-even ${rbe == null ? "none" : $(rbe, 2) + "/SF"}, below the $${CFG.build_floor_psf} floor). Pursue only at or under the walk price.${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}`; }
   else { recWord = "PURSUE"; rec = `Screens ${screen(basis.v)} at ${$(psf(basis.v), 2)}/BSF and recycles up to ${$(rbe, 2)}/SF hard (${headline}). Confirm availability before any offer.${row.units_econ >= 100 ? ` 100+ units: the 485-x wage requirement is unpriced.` : ""}${qual().length ? ` Qualifiers: ${qual().join("; ")}.` : ""}${stressFragile ? " STRESS-FRAGILE." : ""}`; }
   const ladderLine = walk == null ? `Offer ladder: ${MISSING("open / settle / walk", "rent inputs missing")}` : walk > 0
-    ? `Offer ladder (never above the $${CFG.offer_max_psf}/BSF offer maximum ${$(offerMax)}; $${CFG.offer_standard_psf}/BSF standard ${$(offerStd)}; cash terms at or under ${$(CFG.cash_terms_max_price)}, financed above): open ${$(open)} · settle ${$(settle)} (break-even $${CFG.strong_recycle_breakeven_psf}) · walk ${$(walk)} (break-even $${CFG.working_recycle_breakeven_psf})`
+    ? `Offer ladder (never above the $${CFG.ceiling_max_psf}/BSF ceiling (max) ${$(ceilMax)}; standard ceiling ${$(ceilStd)}; ${openingShort}; cash terms at or under ${$(CFG.cash_terms_max_price)}, financed above): open ${$(open)} · settle ${$(settle)} (break-even $${CFG.strong_recycle_breakeven_psf}) · walk ${$(walk)} (break-even $${CFG.working_recycle_breakeven_psf})`
     : `Offer ladder: no price recycles at $${CFG.working_recycle_breakeven_psf}/SF hard; walk is $0.`;
   blocks.push(["10. Recommendation", [`${recWord}: ${rec}`, ladderLine, "Nothing here feeds a letter until Muse verifies it against its test."]]);
   Object.assign(row, { state: stateWord || "candidate", recommendation: recWord, open: open == null ? "" : Math.round(open), settle: settle == null ? "" : Math.round(settle), walk: walk == null ? "" : Math.round(walk) });

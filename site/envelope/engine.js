@@ -276,9 +276,10 @@ export function analyze(lots, opts = {}) {
   // --- price ---
   if (opts.price > 0) {
     result.price = { ask: opts.price, perBSF: round(opts.price / Math.max(1, s.zfa), 2),
-                     perFittable: round(opts.price / Math.max(1, s.governing), 2), offerStandard: 120, offerMax: 125, screenTrack: 150 };   // two lines (Nikko, Dec 18)
+                     perFittable: round(opts.price / Math.max(1, s.governing), 2), ceilingStandard: 120, ceilingMax: 125, openingLow: 80, openingHigh: 100, screenTrack: 150 };   // two lines (Nikko, Dec 18): ceilings are the most payable, not offers
     result.price.pass = result.price.perFittable <= 125 ? "OFFERABLE" : result.price.perFittable <= 150 ? "IN-SCREEN" : "OVER-SCREEN";
-    result.price.offer125 = Math.round(125 * s.governing); result.price.offer120 = Math.round(120 * s.governing);
+    result.price.ceiling125 = Math.round(125 * s.governing); result.price.ceiling120 = Math.round(120 * s.governing);
+    result.price.openingLow = Math.round(80 * s.governing); result.price.openingHigh = Math.round(100 * s.governing);
   }
 
   // --- parking (constraint line) ---

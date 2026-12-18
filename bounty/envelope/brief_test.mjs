@@ -20,7 +20,7 @@ const has = (b, re) => re.test(b.md);
 // 2. E 169th
 { const b = brief(["2028390081"]); const r = b.row;
   check(2, "E 169th 30,240 SF / 38 units on the standard wide-street tier", r.bsf_std === 30240 && r.units_design_795 === 38 && /wide-street row/.test(r.tier_basis), r.tier_basis.slice(0, 40));
-  check(2, "E 169th two lines: offer $3,780,000 at $125/BSF with the $120 standard $3,628,800 alongside", r.offer_125 === 3780000 && r.offer_120 === 3628800 && has(b, /Offer at \$125: 30,240 lawful BSF x \$125 = \$3,780,000, with the \$120 standard offer \$3,628,800 alongside/), `$${r.offer_125.toLocaleString()} / $${r.offer_120.toLocaleString()}`);
+  check(2, "E 169th two lines: ceiling (max) $3,780,000 at $125/BSF with the standard ceiling $3,628,800; opening offer $2,419,200-$3,024,000 ($80-$100/BSF)", r.ceiling_125 === 3780000 && r.ceiling_120 === 3628800 && r.opening_low === 2419200 && r.opening_high === 3024000 && has(b, /Ceiling \(max\): 30,240 lawful BSF x \$125 = \$3,780,000, with the standard ceiling \$3,628,800 \(x \$120\) alongside\. Opening offer: \$2,419,200\u2013\$3,024,000 \(lawful BSF \u00d7 \$80\u2013\$100\)/), `$${r.ceiling_125.toLocaleString()} / $${r.ceiling_120.toLocaleString()} / $${r.opening_low.toLocaleString()}-$${r.opening_high.toLocaleString()}`);
   const line = (b.md.match(/letter E169-01 \([^\n]*/) || [""])[0];
   check(2, "E 169th: the $1,365,336 letter is Nikko's offer, printed as a reference line only; no price basis, no screen (Nikko's LA4 ruling, Dec 13)", /Nikko's offer, [^\n]*\$1,365,336\): not a price basis/.test(b.md) && r.price_basis === "NO ACTUAL PRICE" && r.recommendation === "NO ACTUAL PRICE", r.price_basis); }
 // 3. 742 E 214th

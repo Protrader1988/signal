@@ -7,8 +7,8 @@ DR1 no code path treats a recorded sale as a verdict input. Bronx briefs price o
     cannot take one at all (town_schema.price_fields has no recorded-sale parameter; schema_test TS10 proves the offer
     is identical with and without it).
 DR2 no listed site is discarded on price without its offers. Every resolved Bronx listing in listings.csv, whatever
-    its band, stays in the finder (listing band) carrying its two-lines offers (offer_125 with offer_120 alongside); every
-    town finder row carrying an ask carries both offers and its band.
+    its band, stays in the finder (listing band) carrying its ceilings (ceiling_125 max, ceiling_120 standard) and its
+    opening offer (opening_low-opening_high, $80-$100); every town finder row carrying an ask carries the same and its band.
 """
 import csv, glob, inspect, os, re, sys
 
@@ -49,7 +49,7 @@ def listing_gaps(listings, finder):
         if (r.get("town") or "").strip().lower() not in ("bronx", "the bronx") or not r.get("bbl_resolved"): continue
         if r.get("screen", "").startswith(("NO RESIDENTIAL", "UNRESOLVED")): continue          # no lawful residential BSF: nothing to price
         f = have.get(r["bbl_resolved"])                     # exact lot set: a package priced as one lot is a gap too
-        if not f or not f.get("offer_125") or float(f["offer_125"]) <= 0 or not f.get("offer_120") or float(f["offer_120"]) <= 0: gaps.append(f"{r['address']} ({r.get('screen', '')})")
+        if not f or any(not f.get(k) or float(f[k]) <= 0 for k in ("ceiling_125", "ceiling_120", "opening_low", "opening_high")): gaps.append(f"{r['address']} ({r.get('screen', '')})")
     return gaps
 L = list(csv.DictReader(open(os.path.join(R, "inbox", "listings.csv"))))
 F = list(csv.DictReader(open(os.path.join(R, "data", "finder_candidates.csv"))))
@@ -60,10 +60,10 @@ for p in glob.glob(os.path.join(R, "data", "town_finder_*.csv")):
     for r in csv.DictReader(open(p)):
         if r.get("ask"):
             tn += 1
-            if not (r.get("offer_125") and r.get("offer_120") and r.get("ask_band")): tgaps.append(f"{os.path.basename(p)}:{r.get('address')}")
+            if not (r.get("ceiling_125") and r.get("ceiling_120") and r.get("opening_low") and r.get("opening_high") and r.get("ask_band")): tgaps.append(f"{os.path.basename(p)}:{r.get('address')}")
 ok(not gaps and not tgaps,
-   f"DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set ({sum(1 for r in L if r.get('bbl_resolved'))} resolved, {len(over)} with an ask above the $125 offer maximum) is in the finder with its $125 offer and $120 standard offer; "
-   f"all {tn} town rows with an ask carry both offers and a band (gaps: {(gaps + tgaps)[:3] or 'none'})")
+   f"DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set ({sum(1 for r in L if r.get('bbl_resolved'))} resolved, {len(over)} with an ask above the $125 ceiling) is in the finder with its ceilings ($125 max, $120 standard) and $80-$100 opening offer; "
+   f"all {tn} town rows with an ask carry both ceilings, the opening band and a band (gaps: {(gaps + tgaps)[:3] or 'none'})")
 drop = next((r["bbl_resolved"] for r in over), None) or next(r["bbl_resolved"] for r in L if r.get("bbl_resolved") and not r.get("screen", "").startswith(("NO RESIDENTIAL", "UNRESOLVED")))
 ok(bool(listing_gaps(L, [r for r in F if r["bbls"] != drop])),
    f"DR2 negative: a seeded finder that drops one over-screen listing ({drop}) is caught")
@@ -86,14 +86,14 @@ ok(bool(label_bad(BR + [{"key": "seed", "recommendation": "OVER-ASK", "screen": 
 RETIRED = TSC.RETIRED
 def tier_bad(briefs, md, listings):
     """Dec 18: the $125-approvals tier and the $120 ceiling are retired everywhere: no brief field, brief text or listing screen states them."""
-    bad = [f"{b['key']} {k}" for b in briefs for k in ("max_land_125", "ceiling_120") if b.get(k)]
+    bad = [f"{b['key']} {k}" for b in briefs for k in ("max_land_125", "offer_125", "offer_120") if b.get(k)]
     bad += [f"{b['key']} screen {b['screen']}" for b in briefs if RETIRED.search(b.get("screen") or "") or "WITH APPROVALS" in (b.get("screen") or "")]
     bad += [k for k, t in md.items() if RETIRED.search(t)]
     bad += [f"listing {r['address']}" for r in listings if "WITH APPROVALS" in (r.get("screen") or "")]
     return bad
 tb = tier_bad(BR, MD, L)
-ok(not tb, f"DR4 retired wording (Dec 18): no Bronx brief, brief field or listing states the $125-approvals tier or a $120 ceiling ({len(MD)} briefs read) (bad: {tb[:3] or 'none'})")
-ok(bool(tier_bad(BR + [{"key": "2000000001", "max_land_125": "1", "screen": "PASS WITH APPROVALS IN HAND"}], {"seed.md": "Works at $120: the $120 ceiling; approvals not in hand"}, L)), "DR4 negative: a seeded $125-approvals figure and $120-ceiling text are caught")
+ok(not tb, f"DR4 retired wording (Dec 18, as clarified): no Bronx brief, brief field or listing states the $125-approvals tier or presents $120 / $125 as an offer ({len(MD)} briefs read) (bad: {tb[:3] or 'none'})")
+ok(bool(tier_bad(BR + [{"key": "2000000001", "max_land_125": "1", "screen": "PASS WITH APPROVALS IN HAND"}], {"seed.md": "Works at $120: approvals not in hand. Offer at $125: $1,000,000, with the $120 standard offer alongside"}, L)), "DR4 negative: a seeded $125-approvals figure and '$125 as an offer' text are caught")
 FC = F
 dofb = [r["bbls"] for r in FC if "DOF" in (r.get("price_basis") or "") or (r["kind"] == "off-market" and (r.get("price_per_bsf") or r.get("under_line_pct")))]
 LD = list(csv.DictReader(open(os.path.join(R, "data", "finder_lowdensity.csv"))))

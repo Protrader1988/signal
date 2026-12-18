@@ -59,15 +59,15 @@ export const valueBreakeven = (d) => bisect((h) => proforma({ ...d, hard: h }).y
 /** price at which the recycle break-even equals `hard` (0 if no price does). */
 export const priceAtRecycle = (d, hard) => { const f = (p) => proforma({ ...d, price: p, hard }).trapped; if (f(0) > 0) return 0; return bisect(f, 0, 1e9) ?? 1e9; };
 
-/** Route 2 (financing) max viable price, Muse's exact definition: highest price in $5,000 steps from $0 to the $125/BSF offer maximum at which
+/** Route 2 (financing) max viable price, Muse's exact definition: highest price in $5,000 steps from $0 to the $125/BSF ceiling (max) at which
  *  (a) perm (lesser of 70% stacked value, 1.20x DSCR size) >= construction loan, (b) equity in <= 30% of total uses,
  *  (c) cash-on-cash on trapped cash (total uses - refi) >= 3% (passes when nothing is trapped). Returns { price, binds } (price null = none). */
 export function route2Max(d, hard) {
-  const ceil = CFG.offer_max_psf * d.bsf, step = CFG.route2.price_step;
+  const ceil = CFG.ceiling_max_psf * d.bsf, step = CFG.route2.price_step;
   const tests = (p) => { const r = proforma({ ...d, price: p, hard });
     return { a: r.perm >= r.loan, b: r.cashIn <= CFG.route2.max_equity_pct_of_uses * r.uses, c: r.cashOnCash >= CFG.route2.min_cash_on_cash }; };
   let best = null, firstFail = null;
   for (let p = 0; p <= ceil + 1e-6; p += step) { const t = tests(p); if (t.a && t.b && t.c) best = p; else if (best != null && !firstFail) firstFail = t; }
-  const binds = best == null ? "no price passes" : best + step > ceil ? "the $125/BSF offer maximum" : firstFail ? [!firstFail.a && "(a) perm retires the loan", !firstFail.b && "(b) equity in <= 30%", !firstFail.c && "(c) cash-on-cash >= 3%"].filter(Boolean).join(", ") : "";
+  const binds = best == null ? "no price passes" : best + step > ceil ? "the $125/BSF ceiling (max)" : firstFail ? [!firstFail.a && "(a) perm retires the loan", !firstFail.b && "(b) equity in <= 30%", !firstFail.c && "(c) cash-on-cash >= 3%"].filter(Boolean).join(", ") : "";
   return { price: best, binds };
 }

@@ -1,10 +1,10 @@
 // Off-market decision briefs at finder scale (Muse Job 13, item 7). Off-market is the core play: no seller price exists, so the
-// platform computes OUR offer on the two lines: never above $125/BSF, the $120/BSF standard alongside; the ladder comes from the break-evens. The DOF
+// platform computes OUR offer: opening offers $80-$100/BSF, negotiating up toward the ceiling ($125/BSF max, $120 standard: the most payable, not offers); the ladder comes from the break-evens. The DOF
 // assessed value is not an input (Nikko, Dec 17): it neither selects, ranks nor prices these rows.
 //
 // Selection: off-market finder candidates (no ask on file), taken in finder rank order. Lots already carrying a live brief in bounty/data/briefs are skipped (that brief governs).
 // Outputs:
-//   bounty/data/offmarket/index.csv        every briefed row: rank, verdict, the $125 and $120 offers and ladder, break-evens, route, lane, blockers
+//   bounty/data/offmarket/index.csv        every briefed row: rank, verdict, the $125 / $120 ceilings, the $80-$100 opening band and ladder, break-evens, route, lane, blockers
 //   bounty/data/offmarket/top/<key>.md      full briefs for the first TOP (default 500) ranks, committed
 //   $OFFMARKET_ALL_DIR/<batch>/<key>.md     full briefs for every rank (CI packs these into a release asset)
 // Usage: node bounty/engine/offmarket_batch.mjs [--limit N] [--top N]
@@ -44,7 +44,7 @@ const outTop = stageDir(outTopFinal);   // Dec 15: the top briefs are built in t
 const allDir = process.env.OFFMARKET_ALL_DIR || null;
 const sec = (md, n) => md.split(/\n## /).find((s) => s.startsWith(`${n}.`)) || "";
 const esc = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-const cols = ["om_rank", "finder_rank", "key", "address", "district", "units_lawful", "price_basis", "verdict", "offer_125", "offer_120", "open", "settle", "walk", "terms", "recycle_breakeven_psf", "room_over_floor_psf", "best_stack", "best_stack_be", "lane", "blockers", "brief"];
+const cols = ["om_rank", "finder_rank", "key", "address", "district", "units_lawful", "price_basis", "verdict", "ceiling_125", "ceiling_120", "opening_low", "opening_high", "open", "settle", "walk", "terms", "recycle_breakeven_psf", "room_over_floor_psf", "best_stack", "best_stack_be", "lane", "blockers", "brief"];
 const t0 = Date.now(); let errs = 0; const done = [], promote = [];
 // 1. brief every selected row (md kept only where it will be written)
 const tmp = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || "/tmp", "om-"));
@@ -56,7 +56,7 @@ for (const r of pick) {
   const fname = `${b.key.replace(/\+/g, "_")}.md`; writeAtomic(path.join(tmp, fname), b.md);
   const v = /^- (PURSUE|IN-SCREEN|OVER-SCREEN|PASS|UNVERIFIABLE|CLOSED-OR-STALE|NO RECOMMENDATION|NO ACTUAL PRICE):/m.exec(sec(b.md, 10))?.[1] || b.row.recommendation || b.row.state || "";
   const best = Math.max(+(b.row.recycle_breakeven_psf || -1e9), +(b.row.subsidy_best_be || -1e9));
-  done.push({ r, b: { key: b.key, row: b.row, md: null }, fname, v, best, o125: b.row.offer_125 ?? "", o120: b.row.offer_120 ?? "",
+  done.push({ r, b: { key: b.key, row: b.row, md: null }, fname, v, best, o125: b.row.ceiling_125 ?? "", o120: b.row.ceiling_120 ?? "", olo: b.row.opening_low ?? "", ohi: b.row.opening_high ?? "",
     basis: /Basis used for the economics: ([^\n$]*?) \$/.exec(b.md)?.[1] || "", blk: sec(b.md, 9).split("\n").slice(1).filter((l) => /^- /.test(l)).map((l) => l.slice(2, 90)).slice(0, 3).join(" | ") });
   if (done.length % 500 === 0) console.log(`${done.length} briefs, ${((Date.now() - t0) / done.length).toFixed(0)} ms each`);
 }
@@ -69,7 +69,7 @@ for (const [i, d] of done.entries()) {
   const batch = `b${String(Math.floor(i / BATCH) + 1).padStart(2, "0")}`, src = path.join(tmp, d.fname), row = d.b.row;
   if (i < TOP) fs.copyFileSync(src, path.join(outTop, d.fname));
   if (allDir) { fs.mkdirSync(path.join(allDir, batch), { recursive: true }); fs.copyFileSync(src, path.join(allDir, batch, d.fname)); }
-  lines.push([i + 1, d.r.rank, d.b.key, row.address, d.r.district, d.r.units_lawful, d.basis, d.v, d.o125, d.o120, row.open, row.settle, row.walk,
+  lines.push([i + 1, d.r.rank, d.b.key, row.address, d.r.district, d.r.units_lawful, d.basis, d.v, d.o125, d.o120, d.olo, d.ohi, row.open, row.settle, row.walk,
     row.walk === "" ? "" : +row.walk <= 2000000 ? "cash" : "financed", row.recycle_breakeven_psf, d.best > -1e8 ? (d.best - 200).toFixed(2) : "", row.subsidy_best, row.subsidy_best_be, row.lane, d.blk,
     i < TOP ? `bounty/data/offmarket/top/${d.fname}` : `release asset offmarket-briefs (${batch}/${d.fname})`].map(esc).join(","));
 }
@@ -81,8 +81,8 @@ writeAtomic(path.join(ROOT, "data", "offmarket", "index.csv"), lines.join("\n") 
 writeAtomic(path.join(ROOT, "data", "offmarket", "README.md"), [
   "# Off-market decision briefs", "", DATA_AS_OF, "",
   `Generated ${new Date().toISOString().slice(0, 10)}. ${n} briefs for off-market finder candidates (no ask on file), taken in finder rank order and ranked here by the economics: PURSUE first, then by break-even room over the $200 floor (best of the bank-route recycle and the best market stack), then finder rank. The DOF proxy only selected the rows; it never prices or ranks. ${errs} errors. Lots already carrying a live brief are skipped; ${promote.length} lots whose brief found a real price (our letter, a listing ask, a broker figure) were promoted to the live brief set (promote.txt); duplicate finder rows were briefed once.`, "",
-  "Each brief computes our offer on the two lines (Dec 18): never above $125/BSF of governing floor area, with the $120/BSF standard offer alongside; the open / settle / walk ladder comes from the break-evens and never exceeds $125/BSF. DOF assessed value does not select, rank or price any row.", "",
-  `- index.csv: every row with verdict, the $125 and $120 offers, ladder, break-evens, route, lane and blockers`,
+  "Each brief computes our offer on the two lines (Dec 18): opening offers start at $80-$100/BSF of governing floor area and negotiate up toward the ceiling ($125/BSF max, $120/BSF standard: the most payable, not offers); the open / settle / walk ladder comes from the break-evens and never exceeds the $125 ceiling. DOF assessed value does not select, rank or price any row.", "",
+  `- index.csv: every row with verdict, the $125 / $120 ceilings, the opening band, ladder, break-evens, route, lane and blockers`,
   `- top/: full briefs for ranks 1-${Math.min(TOP, n)}`,
   `- all ranks: GitHub release "offmarket-briefs" (asset offmarket-briefs.tar.gz, batches of ${BATCH})`, "",
   "Nothing here feeds a letter until Muse verifies it against its test.", ""].join("\n"));

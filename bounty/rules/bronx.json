@@ -58,8 +58,10 @@
   },
   "screen": {
     "config": "bounty/engine/brief_config.json",
-    "offer_standard_psf": 120,
-    "offer_max_psf": 125,
+    "ceiling_standard_psf": 120,
+    "ceiling_max_psf": 125,
+    "opening_offer_low_psf": 80,
+    "opening_offer_high_psf": 100,
     "screen_track_psf": 150,
     "build_floor_psf": 200,
     "unit_divisor_sf": 680,

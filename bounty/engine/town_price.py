@@ -1,8 +1,8 @@
 """Priced briefs for the Westchester expansion towns (White Plains, Mount Vernon).
 Envelope rows: bounty/data/wp_envelope.csv, bounty/data/mv_envelope.csv (6+ units as-of-right only).
 Pricing (Nikko, Dec 13 correction): Nikko's numbers only. Acquisition = an ACTUAL price for the parcel (a recorded arm's-length sale from
-NYS ORPTS Sales Web, as pulled into Muse's inputs). Two lines (Dec 18, 2026): screen / track at $150/BSF; offers at $120 standard, never above
-$125; every brief prints the offer at $125 with the $120 standard offer alongside, and an ask's $/BSF with its band; no verdict. The assessed value prints as a labeled reference line only; no equalization-derived price, no proxy verdict.
+NYS ORPTS Sales Web, as pulled into Muse's inputs). Two lines (Dec 18, 2026): screen / track at $150/BSF; ceilings $120 standard, never above
+$125 (the most payable); opening offers $80-$100; every brief prints the ceiling (max) at $125 with the standard ceiling at $120 alongside (the most payable, not offers) and the opening offer at $80-$100, and an ask's $/BSF with its band; no verdict. The assessed value prints as a labeled reference line only; no equalization-derived price, no proxy verdict.
 Costs: hard $200-250/SF, TDC $350-400/SF on BSF (Nikko convention; $200/SF is a floor). Parking prints as code spaces only; no parking dollars.
 Owner filter at pricing: public / institutional owners and 6xx-9xx property classes are set aside, counted, never priced.
 Output: bounty/data/town_briefs/<town>/<printkey>.md and bounty/data/town_finder_<town>.csv, all HELD for Muse's verification."""
@@ -189,13 +189,13 @@ def run(town):
                   *([f"- {ctx}"] if ctx else []),
                   f"- Assessed value: {av_ref}",
                   f"- Hard cost: ${bsf * HL:,.0f} to ${bsf * HH:,.0f} (${HL} to ${HH}/SF; $200 is a floor)"]
-        lines += ["", "---", f"- Complete and cited: site, district, envelope, parking rule, offer at $125 with $120 alongside, hard-cost band" + (", active ask $/BSF and band" if askv is not None else ""),
+        lines += ["", "---", f"- Complete and cited: site, district, envelope, parking rule, ceiling (max) $125 with the standard ceiling $120 alongside, opening offer $80-$100, hard-cost band" + (", active ask $/BSF and band" if askv is not None else ""),
                   f"- UNREAD or MISSING: {'' if TS.LAWFUL_MARK in (e.get('envelope_basis') or e.get('basis') or '') else 'lawful unit count (the units shown are a design scenario @795, named open in section 2); '}bedroom mix (parking count){'' if askv is not None else '; active ask (none on an active listing)'}",
                   "- Acceptance: see bounty/data/acceptance_run.md"]
         text = "\n".join(lines) + "\n"
         row = {"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis_p,
                "ask": "" if askv is None else round(askv), "ask_basis": "" if ask is None else f"active ask {ask[1]}", "ask_per_bsf": "" if psf is None else round(psf, 2),
-               "ask_band": band or "", "offer_125": PF["offer_125"], "offer_120": PF["offer_120"], "price_lines": TS.PRICE_LINES, "market": PF["market"], "hard_low_psf": HL, "hard_high_psf": HH,
+               "ask_band": band or "", "ceiling_125": PF["ceiling_125"], "ceiling_120": PF["ceiling_120"], "opening_low": PF["opening_low"], "opening_high": PF["opening_high"], "price_lines": TS.PRICE_LINES, "market": PF["market"], "hard_low_psf": HL, "hard_high_psf": HH,
                "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": row_status}
         TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(town, pk, text)   # fail closed
         atomic_write(os.path.join(out_dir, pk.replace("/", "_") + ".md"), text)

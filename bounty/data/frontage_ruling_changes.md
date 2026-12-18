@@ -4,7 +4,7 @@ Ruling: the ZR §23-22 fn 1 wide-street row governs the 100 ft strip along every
 
 ## Envelope changes (376 finder lot sets)
 
-| address | std BSF before | after | lawful units before | after | $120 standard offer before | after |
+| address | std BSF before | after | lawful units before | after | $120 standard ceiling before | after |
 |---|---|---|---|---|---|---|
 | 211 LANDING ROAD | 445,276 | 532,227 | 655 | 782 | $53,433,120 | $63,867,240 |
 | 2100 BARTOW AVENUE | 2,051,374 | 2,109,096 | 3016 | 3101 | $246,164,880 | $253,091,520 |

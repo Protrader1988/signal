@@ -88,15 +88,27 @@
       "date": "2026-02-23"
     },
     {
-      "path": "brief_config.offer_standard_psf",
+      "path": "brief_config.ceiling_standard_psf",
       "class": "NIKKO CONVENTION",
-      "source": "Nikko, two lines: offers at $120/BSF standard",
+      "source": "Nikko, two lines: standard ceiling $120/BSF (most payable, not an offer)",
       "date": "2026-12-18"
     },
     {
-      "path": "brief_config.offer_max_psf",
+      "path": "brief_config.ceiling_max_psf",
       "class": "NIKKO CONVENTION",
-      "source": "Nikko, two lines: offers never above $125/BSF",
+      "source": "Nikko, two lines: ceiling (max) $125/BSF, never above (most payable, not an offer)",
+      "date": "2026-12-18"
+    },
+    {
+      "path": "brief_config.opening_offer_low_psf",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko: opening offers start at $80-$100/BSF and negotiate up toward the ceiling",
+      "date": "2026-12-18"
+    },
+    {
+      "path": "brief_config.opening_offer_high_psf",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko: opening offers start at $80-$100/BSF and negotiate up toward the ceiling",
       "date": "2026-12-18"
     },
     {

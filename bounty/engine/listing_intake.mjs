@@ -12,7 +12,7 @@ import { loadSnapshotNode, parseCSV as parsePlain } from "../../site/envelope/sn
 import { churchState } from "../../site/envelope/church.js";
 import { writeAtomic, stageDir, commitDir } from "../guard/safeio.mjs";   // Dec 15: outputs replaced atomically, folders staged and swapped
 import { applyLotOverrides } from "./lot_overrides.mjs";
-// Dec 18 (Nikko, two lines): screen / track at $150/BSF; offers at $120 standard, never above $125. A listing's $/BSF at ask prints with
+// Dec 18 (Nikko, two lines, as clarified): screen / track at $150/BSF; ceilings $120 standard, never above $125 (the most payable); opening offers $80-$100. A listing's $/BSF at ask prints with
 // its band: OFFERABLE (<= $125), IN-SCREEN ($125-150), OVER-SCREEN (> $150); nothing is dropped on price. approvals_in_hand.csv sets no tier.
 const APPROVED = (() => { const f = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "inbox", "approvals_in_hand.csv");
   try { return new Map(parsePlain(fs.readFileSync(f, "utf8")).filter((r) => /bronx/i.test(r.town || "") && (r.source || "").trim()).map((r) => [String(r.printkey).trim(), r])); } catch { return new Map(); } })();
@@ -23,7 +23,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
 const FILE = process.env.LISTINGS_CSV || path.join(ROOT, "inbox", "listings.csv");
 const NEW = ["bbl_resolved", "fittable_sf", "bsf_governing", "price_per_bsf", "screen", "fit_verdict", "intake_note"];
-const OFFER_MAX = 125, SCREEN_TRACK = 150;
+const CEILING_MAX = 125, SCREEN_TRACK = 150;   // ceilings are the most payable, not offers (Dec 18)
 const S = await loadSnapshotNode(path.dirname(SNAP), path.basename(SNAP));
 applyLotOverrides(S);   // verified lot areas from standing_corrections.json (Dec 17)
 const ADDR = JSON.parse(fs.readFileSync(ADDR_INDEX, "utf8"));
@@ -91,7 +91,7 @@ for (const r of rows.slice(1)) {
   const site = analyze(lots, { inMIH: lots.some((l) => l.mih.inMIH) });
   const t = site.result.tiers.std, price = +String(rec.price).replace(/[^\d.]/g, "") || 0;
   const psf = price && t.governing ? price / t.governing : 0;
-  const screen = !price ? "NO PRICE" : !t.governing ? "NO RESIDENTIAL" : psf <= OFFER_MAX ? "OFFERABLE" : psf <= SCREEN_TRACK ? "IN-SCREEN" : "OVER-SCREEN";   // Dec 18: two-lines bands; every band is tracked, never dropped
+  const screen = !price ? "NO PRICE" : !t.governing ? "NO RESIDENTIAL" : psf <= CEILING_MAX ? "OFFERABLE" : psf <= SCREEN_TRACK ? "IN-SCREEN" : "OVER-SCREEN";   // Dec 18: two-lines bands; every band is tracked, never dropped
   const cs = lots.map((l) => churchState(l.bbl, l.church, CLEARED)).find((c) => c.state !== "none");
   set({ bbl_resolved: res.bbls.join("+"), fittable_sf: t.fittable ?? "", bsf_governing: t.governing, price_per_bsf: psf ? psf.toFixed(2) : "",
         screen: cs && !cs.target ? "CHURCH-HELD" : cs ? `${screen} (CHURCH-CLEARED)` : screen, fit_verdict: site.result.verdict,

@@ -113,9 +113,9 @@ for l in circ: defect("A4 Bronx verdict priced at its own offer figure (no actua
 for l in bx:
     if (l["acqb"] or "").startswith("letter"): defect("A4 Bronx verdict priced at Nikko's own offer-letter figure (an offer, not a recorded sale or an ask)", f"{l['key']} {l['addr']} {l['rec']}")
 nap = [l for l in bx if l.get("rec") == "NO ACTUAL PRICE"]
-bad_nap = [l for l in nap if l["acq"] is not None or l["psf"] is not None or l["screen"] != "NO ACTUAL PRICE (offer math only)"]
+bad_nap = [l for l in nap if l["acq"] is not None or l["psf"] is not None or l["screen"] != "NO ACTUAL PRICE (ceiling and opening-offer math only)"]
 letter_basis = [l for l in bx if (l["acqb"] or "").startswith("letter")]
-ok(not circ and not letter_basis and not bad_nap, f"LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {dict(pb)}; verdicts on the lot's own offer figure {len(circ)}, on an offer letter {len(letter_basis)}; {len(nap)} lots NO ACTUAL PRICE with offer math only, no band, no price")
+ok(not circ and not letter_basis and not bad_nap, f"LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {dict(pb)}; verdicts on the lot's own ceiling {len(circ)}, on an offer letter {len(letter_basis)}; {len(nap)} lots NO ACTUAL PRICE with ceiling and opening-offer math only, no band, no price")
 # gates: every READ points at a logged session; every NOT READ has none
 LOG = json.load(open(P("rules", "live_map_reads.json")))["reads"]
 for l in bx:
@@ -238,7 +238,7 @@ def recompute(l):
     return lot, dist, None, None
 def brief_vals(path):
     tx = open(path).read()   # Dec 18 units line: lawful-rule or design-scenario form
-    u = re.search(r"- (\d+) units[;:,][^\n]*?; ([\d,]+) SF buildable", tx); c = re.search(r"- Offer: \$([\d,]+) at \$125/BSF \([\d,]+ lawful BSF x \$125\), with the \$120/BSF standard offer \$([\d,]+) alongside", tx)
+    u = re.search(r"- (\d+) units[;:,][^\n]*?; ([\d,]+) SF buildable", tx); c = re.search(r"- Ceiling \(max\): \$([\d,]+) \([\d,]+ lawful BSF x \$125\), with the standard ceiling \$([\d,]+) ", tx)
     a = re.search(r"(?:Acquisition \(actual\)|- Active ask): \$([\d,]+)", tx); st = "LIVE" if "**LIVE:" in tx else "HELD" if "**HELD" in tx else "?"
     return (int(u.group(1)) if u else None, int(u.group(2).replace(",", "")) if u else None, (int(c.group(1).replace(",", "")), int(c.group(2).replace(",", ""))) if c else None, float(a.group(1).replace(",", "")) if a else None, st)
 rnd = random.Random(20261213); traced = 0; recomputed = 0
@@ -250,7 +250,7 @@ for l in SAMPLE:
     fr = next(r for r in FR[t] if r["printkey"] == k)
     bu, bb, bc, ba, bst = brief_vals(P("data", "town_briefs", t, k.replace("/", "_") + ".md"))
     if (l["units"], l["bsf"]) != (int(fr["units"]), int(fr["bsf"])) or (bu, bb) != (l["units"], l["bsf"]): defect("B1 UI / brief / finder figures disagree", f"{l['town']} {k}: UI {l['units']}/{l['bsf']} brief {bu}/{bb} finder {fr['units']}/{fr['bsf']}")
-    if bc is None or abs(bc[0] - l["bsf"] * 125) > 1 or abs(bc[1] - l["bsf"] * 120) > 1 or l.get("o125") != bc[0] or l.get("o120") != bc[1]: defect("B1 two-lines offers do not recompute (BSF x $125 with BSF x $120 alongside) or differ between brief and Finder", f"{l['town']} {k}")
+    if bc is None or abs(bc[0] - l["bsf"] * 125) > 1 or abs(bc[1] - l["bsf"] * 120) > 1 or l.get("c125") != bc[0] or l.get("c120") != bc[1] or abs((l.get("olo") or 0) - l["bsf"] * 80) > 1 or abs((l.get("ohi") or 0) - l["bsf"] * 100) > 1: defect("B1 two-lines ceilings / opening offer do not recompute (BSF x $125 max, x $120 standard, x $80-$100 opening) or differ between brief and Finder", f"{l['town']} {k}")
     if l["acq"] is not None and l.get("band") != ("OFFERABLE" if l["acq"] / l["bsf"] <= 125 else "IN-SCREEN" if l["acq"] / l["bsf"] <= 150 else "OVER-SCREEN"): defect("B1 band does not recompute from the ask ($125 / $150 lines)", f"{l['town']} {k}")
     if (ba or None) != (l["acq"] or None): defect("B1 brief acquisition differs from the Finder", f"{l['town']} {k}")
     if not l["status"].startswith(bst): defect("B1 brief release banner differs from the finder status", f"{l['town']} {k}")
