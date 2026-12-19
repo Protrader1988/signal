@@ -1,9 +1,9 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2026-12-19T13:01:59Z at code ea87fac3e. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2026-12-19T13:39:05Z at code acc6eb151. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/listings.csv: 48,591 bytes, 83 rows -> 49,770 bytes, 85 rows
+- RESIZED bounty/inbox/zoning.csv: 546,011 bytes, 107 rows -> 564,935 bytes, 110 rows
 
 ## Input-size guard (listing_intake)
 
@@ -49,5 +49,5 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 215 E 179th St 2028120006 OFFERABLE $78.09
 ✓ 690 & 698 E 166th St 2026400024+2026400027 OFFERABLE $76.45
 ✓ 2241 Walton Ave 2031860079 OFFERABLE $101.42
-✗ 681 Tremont Ave
-intake: 35 Bronx listings evaluated, 1 unresolved (named above)
+✓ 681 Tremont Ave 2030790042 OFFERABLE $11.49
+intake: 36 Bronx listings evaluated, 0 unresolved (named above)
