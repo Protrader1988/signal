@@ -5,7 +5,7 @@
 Last run: 2026-12-19T13:07:11Z at code ea87fac3e. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/listings.csv: 48,591 bytes, 83 rows -> 50,021 bytes, 85 rows
+- RESIZED bounty/inbox/listings.csv: 48,591 bytes, 83 rows -> 50,078 bytes, 85 rows
 
 ## Input-size guard (full_run)
 
@@ -13,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-19T13:33:36Z · finished 2026-12-19T13:34:32Z · code ec1b06133
+Started 2026-12-19T13:39:55Z · finished 2026-12-19T13:40:44Z · code acc6eb151
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 24 of 24 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,862 rows (12862 not in the current finder).
 Brief count reconciliation: 150 brief files = 150 briefs.csv rows = 145 with a verdict (15 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 12 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 149 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 150 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-19 13:34 UTC
+Briefs generated in this run: 150 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-19 13:40 UTC
 
 ```
 == brief_test.mjs
@@ -306,7 +306,7 @@ LEDGER KEYS PASS
 PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 186/187 = 99.5% (17 in the finder's R4A/R5 screen file); not re-found: 5235 Broadway 1022150593 (PERMANENT MISS, Nikko Dec 17: borough 1 lot (Marble Hill), outside the Bronx snapshot; stays in the denominator, no coverage extension); excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  the R4A/R5 screen file holds only R4A-R5D lots (so a re-find there is a low-density re-find, not a stray)
 PASS  no private lot is excluded as public: MapPLUTO OwnerType P is private (DCP data dictionary); F2 excludes C, M, O only (D-6)  — 0 type-P lots excluded as public
-PASS  every Bronx listing carries an envelope at intake  — 35 of 35 listings evaluated (20 in qualifying districts); unresolvable rows are named in finder.md
+PASS  every Bronx listing carries an envelope at intake  — 35 of 36 listings evaluated (20 in qualifying districts); unresolvable rows are named in finder.md
 PASS  top-20: no church-held parcel (church lots only if both limbs are cleared)
 PASS  top-20: no pure-manufacturing parcel
 PASS  top-20: no already-sold parcel (ledger + ACRIS deeds since 2025-12)
@@ -887,4 +887,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 796 PASS / 0 FAIL (counted from the lines above; code ec1b06133, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 796 PASS / 0 FAIL (counted from the lines above; code acc6eb151, clean committed tree for engine, envelope and rules at run start)
