@@ -1,9 +1,9 @@
 dropped 1 phantom session(s) with no price movement at all
-panel 104 tickers x 1002 sessions, through 2026-12-16
+panel 104 tickers x 1003 sessions, through 2026-12-17
 purged 3 phantom day-records across all books
-lab: 13 books, 45 live days, allocator sharpe -12.26 vs equal-weight -12.27 vs SPY -2.34
-  mom_12_1         w=0.08 live_sharpe=-4.33 hindsight_sharpe=0.99 status=live
-  lowvol           w=0.08 live_sharpe=-2.64 hindsight_sharpe=-0.08 status=live
-  near_high        w=0.08 live_sharpe=-4.0 hindsight_sharpe=0.1 status=live
-  invvol_mom       w=0.08 live_sharpe=-4.13 hindsight_sharpe=0.9 status=live
-  dual_mom         w=0.08 live_sharpe=-4.33 hindsight_sharpe=0.99 status=live
+lab: 13 books, 46 live days, allocator sharpe -9.48 vs equal-weight -9.48 vs SPY -1.5
+  mom_12_1         w=0.08 live_sharpe=-3.1 hindsight_sharpe=1.03 status=live
+  lowvol           w=0.08 live_sharpe=-2.13 hindsight_sharpe=-0.03 status=live
+  dual_mom         w=0.08 live_sharpe=-3.1 hindsight_sharpe=1.03 status=live
+  invvol_mom       w=0.08 live_sharpe=-3.11 hindsight_sharpe=0.93 status=live
+  policy_tilt      w=0.08 live_sharpe=-3.22 hindsight_sharpe=1.02 status=live

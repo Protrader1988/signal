@@ -324,84 +324,91 @@
       "date": "2026-12-16",
       "value": 101678.42,
       "spy": 90451.38
+    },
+    {
+      "date": "2026-12-18",
+      "value": 108290.53,
+      "spy": 94510.42
     }
   ],
   "spy_start": 769.6400146484375,
   "start_value": 100000.0,
   "theme_index": {
-    "Space": 70.3255,
-    "Defense": 93.614,
-    "Mining and critical minerals": 248.5994,
-    "Energy": 78.2134,
-    "AI and chips": 69.95,
-    "Magnets and rare earths": 51.6464
+    "Space": 81.0952,
+    "Defense": 100.1651,
+    "Mining and critical minerals": 223.6365,
+    "Energy": 84.9661,
+    "AI and chips": 76.5343,
+    "Magnets and rare earths": 56.7006
   },
   "theme_prev": {
-    "Space": 16664.621391302127,
-    "Defense": 18432.92863821685,
-    "Mining and critical minerals": 17569.94521673712,
-    "Energy": 16832.518964101433,
-    "AI and chips": 18184.542153141057,
-    "Magnets and rare earths": 13993.862669269554
+    "Space": 19216.65884633871,
+    "Defense": 19722.858333358497,
+    "Mining and critical minerals": 15805.67667398216,
+    "Energy": 18285.787672812035,
+    "AI and chips": 19896.225471870428,
+    "Magnets and rare earths": 15363.325289509416
   },
   "last_rebalance": {
     "date": "2026-12-02",
     "cost": 11.41,
     "names": 85
   },
-  "updated": "2026-12-16",
-  "value": 101678.42,
-  "return_pct": 1.68,
-  "spy_return_pct": -9.55,
+  "updated": "2026-12-18",
+  "value": 108290.53,
+  "return_pct": 8.29,
+  "spy_return_pct": -5.49,
   "max_drawdown_pct": -30.38,
-  "days_tracked": 47,
+  "days_tracked": 48,
   "themes": [
     {
       "theme": "Space",
       "names": 12,
-      "value": 16664.62,
-      "weight_pct": 16.4,
-      "return_pct": -29.67,
+      "value": 19216.66,
+      "weight_pct": 17.7,
+      "return_pct": -18.9,
       "missing": []
     },
     {
       "theme": "Defense",
       "names": 17,
-      "value": 18432.93,
-      "weight_pct": 18.1,
-      "return_pct": -6.39,
+      "value": 19722.86,
+      "weight_pct": 18.2,
+      "return_pct": 0.17,
       "missing": []
     },
     {
       "theme": "Mining and critical minerals",
       "names": 8,
-      "value": 17569.95,
-      "weight_pct": 17.3,
-      "return_pct": 148.6,
-      "missing": []
+      "value": 15805.68,
+      "weight_pct": 14.6,
+      "return_pct": 123.64,
+      "missing": [
+        "OMEX"
+      ]
     },
     {
       "theme": "Energy",
       "names": 16,
-      "value": 16832.52,
-      "weight_pct": 16.6,
-      "return_pct": -21.79,
+      "value": 18285.79,
+      "weight_pct": 16.9,
+      "return_pct": -15.03,
       "missing": []
     },
     {
       "theme": "AI and chips",
       "names": 26,
-      "value": 18184.54,
-      "weight_pct": 17.9,
-      "return_pct": -30.05,
+      "value": 19896.23,
+      "weight_pct": 18.4,
+      "return_pct": -23.47,
       "missing": []
     },
     {
       "theme": "Magnets and rare earths",
       "names": 6,
-      "value": 13993.86,
-      "weight_pct": 13.8,
-      "return_pct": -48.35,
+      "value": 15363.33,
+      "weight_pct": 14.2,
+      "return_pct": -43.3,
       "missing": []
     }
   ],

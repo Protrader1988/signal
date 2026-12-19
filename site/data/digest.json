@@ -1,4 +1,34 @@
 {
-  "available": false,
-  "note": "AI digest temporarily unavailable (RuntimeError). The real headlines below are unaffected."
+  "available": true,
+  "generated_utc": "2026-12-19T01:06:51.686940+00:00",
+  "model": "gemini-flash-latest",
+  "market": {
+    "lean": "leaning bullish",
+    "confidence": "medium",
+    "summary": "Major indexes have staged their strongest three-day rally since April 2025, pulling the Nasdaq out of correction territory on the back of explosive gains in mega-cap tech like Nvidia. However, momentum faces immediate tests as index futures turn mixed following Micron's weak sales outlook and a fresh 25-basis-point rate hike from the Fed.",
+    "bull": "Broad index breadth is powerful, marked by a 1,057-point jump in the Dow and big rallies in tech names like Nvidia and AMD that pulled major benchmarks out of correction territory.",
+    "bear": "The Fed pushed through another 25-basis-point rate hike despite a surprise loss of 6,000 jobs in November, while cracks are showing in corporate fundamentals via Micron's weak guidance and Nike's sliding earnings.",
+    "watch": "Whether index gains can hold against mixed futures post-Micron and how markets digest further Fed rate hike plans alongside a contracting labor market."
+  },
+  "takes": [
+    {
+      "topic": "Semiconductors & AI",
+      "lean": "neutral",
+      "confidence": "medium",
+      "note": "The AI trade is seeing sharp dispersion; Nvidia's rally and AMD's 22% jump contrast with Micron's post-earnings slide triggered by a disappointing sales outlook."
+    },
+    {
+      "topic": "Federal Reserve & Macro Policy",
+      "lean": "leaning bearish",
+      "confidence": "medium",
+      "note": "The Fed hiked rates by 25 basis points and plans further tightening right as US employment unexpectedly contracted by 6,000 jobs, elevating policy risk."
+    },
+    {
+      "topic": "Consumer Discretionary",
+      "lean": "bearish",
+      "confidence": "medium",
+      "note": "Persistent slides in Nike's revenue and EPS indicate the consumer space remains under heavy pressure despite broader index gains."
+    }
+  ],
+  "disclaimer": "AI interpretation of real public headlines. Not a forecast, not investment advice \u2014 markets can move against any read. Confidence levels reflect genuine uncertainty."
 }
