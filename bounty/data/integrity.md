@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-19T15:33:43Z
+# BOUNTY integrity — 2026-12-19T16:04:31Z
 
-**CONFLICTS**: 29 named conflicts
+**CONFLICTS**: 27 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -28,7 +28,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (10)
+## schema (8)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
@@ -37,8 +37,6 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **pipeline.csv** line 37: line 37 has 9 fields, header has 8 → quote any value containing a comma
 - **screen.csv**: expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score → restore the columns (downstream readers use them)
 - **zoning.csv** line 109 · 681 Tremont Ave: line 109 has 51 fields, header has 30 → quote any value containing a comma
-- **zoning.csv** line 110 · 2241 Walton Ave: line 110 has 25 fields, header has 30 → quote any value containing a comma
-- **zoning.csv** line 111 · 517 Bergen Ave: line 111 has 25 fields, header has 30 → quote any value containing a comma
 
 ## status (2)
 - **evaluated.csv** line 157 · 2800 Webster Avenue · BBL 2032730109: ledger says SOLD (2026-06-11) but evaluated.csv line 157 still carries it → mark SOLD in evaluated.csv (or remove from targets)
