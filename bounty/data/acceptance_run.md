@@ -2,18 +2,20 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-19T16:55:05Z at code 7533f85c2. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-19T17:49:49Z at code 4fb3d2489. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/evaluated.csv: 109,450 bytes, 201 rows -> 120,986 bytes, 220 rows
+- RESIZED bounty/inbox/listings.csv: 51,224 bytes, 86 rows -> 51,744 bytes, 88 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
+- bounty/inbox/evaluated.csv: 201 -> 220 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 191 inputs within the rule
 
-Started 2026-12-19T17:45:22Z · finished 2026-12-19T17:46:16Z · code 4fb3d2489
+Started 2026-12-19T18:13:29Z · finished 2026-12-19T18:14:40Z · code e15efcc11
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +33,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 26 of 26 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,862 rows (12862 not in the current finder).
 Brief count reconciliation: 152 brief files = 152 briefs.csv rows = 147 with a verdict (17 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 12 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 151 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 152 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-19 17:45 2026-12-19 17:46 UTC
+Briefs generated in this run: 152 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-19 18:14 UTC
 
 ```
 == brief_test.mjs
@@ -859,7 +861,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13011 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (152) unit-basis lines, tier lines and 795 labels: 2178 figures checked, 0 wrong
-PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 287 figures checked, 0 wrong
+PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 293 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 36 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 43 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 138 figures checked, 0 wrong
@@ -887,4 +889,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 796 PASS / 0 FAIL (counted from the lines above; code 4fb3d2489, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 796 PASS / 0 FAIL (counted from the lines above; code e15efcc11, clean committed tree for engine, envelope and rules at run start)
