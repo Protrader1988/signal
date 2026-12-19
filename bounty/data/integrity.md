@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-19T16:04:31Z
+# BOUNTY integrity — 2026-12-19T16:47:10Z
 
-**CONFLICTS**: 27 named conflicts
+**CONFLICTS**: 28 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -38,9 +38,10 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **screen.csv**: expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score → restore the columns (downstream readers use them)
 - **zoning.csv** line 109 · 681 Tremont Ave: line 109 has 51 fields, header has 30 → quote any value containing a comma
 
-## status (2)
+## status (3)
 - **evaluated.csv** line 157 · 2800 Webster Avenue · BBL 2032730109: ledger says SOLD (2026-06-11) but evaluated.csv line 157 still carries it → mark SOLD in evaluated.csv (or remove from targets)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
+- **evaluated.csv** line 197 · 3817 Bailey Ave · BBL 2032710079: ledger says UNDER CONTRACT (date ?) but evaluated.csv line 197 still carries it → mark UNDER CONTRACT in evaluated.csv (or remove from targets)
 
 ## accepted exceptions (4, not conflicts)
 - board_export.csv line 129: Holland Ave Lot 78: the title cloud does not exist: verdict/group row, exempt from the BBL check (Muse 2026-12-06 §6.5)
