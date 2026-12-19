@@ -13,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-19T17:38:33Z · finished 2026-12-19T17:39:33Z · code b503caa26
+Started 2026-12-19T17:45:22Z · finished 2026-12-19T17:46:16Z · code 4fb3d2489
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 26 of 26 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,862 rows (12862 not in the current finder).
 Brief count reconciliation: 152 brief files = 152 briefs.csv rows = 147 with a verdict (17 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 12 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 151 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 152 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-19 17:39 UTC
+Briefs generated in this run: 152 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-19 17:45 2026-12-19 17:46 UTC
 
 ```
 == brief_test.mjs
@@ -887,4 +887,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 796 PASS / 0 FAIL (counted from the lines above; code b503caa26, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 796 PASS / 0 FAIL (counted from the lines above; code 4fb3d2489, clean committed tree for engine, envelope and rules at run start)
