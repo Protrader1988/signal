@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-19T13:34:32Z
+# BOUNTY integrity — 2026-12-19T13:40:36Z
 
-**CONFLICTS**: 26 named conflicts
+**CONFLICTS**: 28 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -28,9 +28,11 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (7)
+## schema (9)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
+- **listings.csv** line 85: blank line at line 85 → delete the blank line
+- **listings.csv** line 86 · 2241 Walton Ave: line 86 has 35 fields, header has 18 → quote any value containing a comma
 - **market.csv** line 42: blank line at line 42 → delete the blank line
 - **pipeline.csv** line 35: line 35 has 9 fields, header has 8 → quote any value containing a comma
 - **pipeline.csv** line 36: line 36 has 9 fields, header has 8 → quote any value containing a comma
