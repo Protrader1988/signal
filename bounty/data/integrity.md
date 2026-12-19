@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-19T23:35:43Z
+# BOUNTY integrity — 2026-12-19T23:41:08Z
 
-**CONFLICTS**: 32 named conflicts
+**CONFLICTS**: 31 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -28,9 +28,8 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (12)
+## schema (11)
 - **evaluated.csv** line 203: blank line at line 203 → delete the blank line
-- **evaluated.csv** line 368 · 681 Tremont Ave: line 368 has 31 fields, header has 16 → quote any value containing a comma
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **listings.csv** line 88: blank line at line 88 → delete the blank line
