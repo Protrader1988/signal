@@ -573,13 +573,16 @@
      "town": "Greenwich",
      "order": 4,
      "8_30g": "MISSING: 2025 list not read",
-     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 285 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 285 briefs and finder rows, RELEASED Dec 20 by Nikko after the cap fix and source verification (2 parcels held by name)",
      "history": "UNBUILT: own code not yet read district by district",
      "slug": "greenwich",
-     "state": "BUILT-HELD",
+     "state": "RELEASED",
      "pack": "bounty/rules/expansion/towns/greenwich_rules.json",
      "briefs": 285,
-     "released": null
+     "released": {
+      "by": "Nikko",
+      "date": "2026-12-20"
+     }
     },
     {
      "town": "Westport",
