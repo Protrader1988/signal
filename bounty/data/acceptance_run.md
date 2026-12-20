@@ -2,10 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-20T18:23:46Z at code 0dc304b4d. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-20T20:37:04Z at code 6ccf32a74. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/listings.csv: 55,799 bytes, 93 rows -> 54,799 bytes, 92 rows
+- No input file added, removed or resized.
 
 ## Input-size guard (full_run)
 
@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-20T18:32:39Z · finished 2026-12-20T18:33:30Z · code 4c0a326a2
+Started 2026-12-20T20:37:12Z · finished 2026-12-20T20:38:39Z · code ec9aeea5e
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 28 of 28 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,855 rows (12855 not in the current finder).
 Brief count reconciliation: 157 brief files = 157 briefs.csv rows = 152 with a verdict (17 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 15 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 156 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 18:33 UTC
+Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 20:38 UTC
 
 ```
 == brief_test.mjs
@@ -422,7 +422,7 @@ PASS  XT3 cortlandt: no existing apartment building (class-411 equivalent), cond
 PASS  XT4 cortlandt: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 cortlandt: one brief file per finder row and no orphan briefs (33 files, 33 rows)
 PASS  XT6 cortlandt: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
-PASS  XT7 cortlandt: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT7 cortlandt: release state matches town_release.json (released)
 PASS  XT8 cortlandt: every parcel in a 6+ district is accounted for: 33 briefs + named set-asides {'public / institutional / exempt': 3, 'below the minimum lot area for every 6+ form': 20} = 56 of 56 district parcels; 8 parcels without a district on the layer named
 PASS  XT9 cortlandt: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: PVD 59, COND M-1 1
 PASS  XT1 croton-on-hudson: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
@@ -593,7 +593,7 @@ PASS  XT3 montclair: no existing apartment building (class-411 equivalent), cond
 PASS  XT4 montclair: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 montclair: one brief file per finder row and no orphan briefs (80 files, 80 rows)
 PASS  XT6 montclair: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
-PASS  XT7 montclair: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT7 montclair: release state matches town_release.json (released)
 PASS  XT8 montclair: every parcel in a 6+ district is accounted for: 80 briefs + named set-asides {'condominium units / common elements': 625, 'existing apartment buildings (class-411 equivalent)': 27, 'public / institutional / exempt': 35, 'under 6 units as-of-right': 42, 'below the minimum lot area for every 6+ form': 944} = 1753 of 1753 district parcels; 11 parcels without a district on the layer named
 PASS  XT9 montclair: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-A 174, C-2 78
 PASS  XT1 mount-kisco: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (16 briefs; districts ['CN', 'RM-10', 'RM-12', 'RM-29'])
@@ -859,7 +859,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13011 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (157) unit-basis lines, tier lines and 795 labels: 2254 figures checked, 0 wrong
-PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 380 figures checked, 0 wrong
+PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 381 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 38 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 45 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 148 figures checked, 0 wrong
@@ -887,4 +887,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 796 PASS / 0 FAIL (counted from the lines above; code 4c0a326a2, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 796 PASS / 0 FAIL (counted from the lines above; code ec9aeea5e, clean committed tree for engine, envelope and rules at run start)
