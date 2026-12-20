@@ -72,12 +72,12 @@ def envelope(R, lot):
                 u2 = math.floor(lot / f["sfdu"])
                 if u2 < u: u, bsf = u2, u2 * div; lc = f"units = lot / {f['sfdu']:,} SF of lot per unit ({f['cite']})"
                 else: dc = f"{u2} units at {f['sfdu']:,} SF of lot per unit ({f['cite']})"
-            if f.get("cap_units") and u > f["cap_units"]: u = f["cap_units"]; bsf = u * div; lc = f"the {f['cap_units']}-unit cap of the {f['name']} form ({f['cite']})"
+            if f.get("cap_units") and u > f["cap_units"]: u = f["cap_units"]; lc = f"the {f['cap_units']}-unit cap of the {f['name']} form ({f['cite']}); the cap limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a): a unit cap caps units, never floor area
             txt = (f"{f['name']} ({f['cite']}): {f['cov']:.0%} coverage x {res} residential floor{'s' if res != 1 else ''}"
                    + (f" above a ground story of other use" if f.get("nonres") else "") + (f", capped at FAR {f['far']}" if f.get("far") is not None else "") + (f", {f['sfdu']:,} SF of lot per unit" if f.get("sfdu") else "")
                    + (f", cap {f['cap_units']} units" if f.get("cap_units") else ", no unit cap") + f" = {u} units")
             notes.append(txt)
-            if best is None or u > best[0]: best = (u, bsf, txt, lc, dc)
+            if best is None or (u, bsf) > (best[0], best[1]): best = (u, bsf, txt, lc, dc)   # equal units (e.g. two forms at the cap): the larger lawful envelope
         if best is None: return None, None, f"{R['cite']}: " + "; ".join(notes)
         return best[0], best[1], f"{R['cite']}: best as-of-right form: {best[2]}; forms checked: " + " | ".join(notes) + f"; BSF / {div} SF avg gross where no town rule sets the count" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {best[3]}" if best[3] else f"; DENSITY ALLOWS: {best[4]}" if best[4] else "")
     return envelope_simple(R, lot)
@@ -139,7 +139,7 @@ def envelope_simple(R, lot):
         if u3 < u: u, bsf = u3, u3 * div; lc = f"{R['max_du_acre']} DU per acre ({R['cite']})"
         how += f"; units capped at {R['max_du_acre']} DU per acre"
     if R.get("cap_units") and u > R["cap_units"]:
-        u, bsf = R["cap_units"], R["cap_units"] * div; how += f"; as-of-right ceiling {R['cap_units']} DU per development"; lc = f"the as-of-right ceiling of {R['cap_units']} DU per development ({R['cite']})"
+        u = R["cap_units"]; how += f"; as-of-right ceiling {R['cap_units']} DU per development (units only; the floor area stays the lawful envelope)"; lc = f"the as-of-right ceiling of {R['cap_units']} DU per development ({R['cite']}); the cap limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a)
     return u, bsf, f"{R['cite']}: {how}; BSF / {div} SF avg gross where no town rule sets the count" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else f"; DENSITY ALLOWS: {dc}" if dc else "")
 
 def sales_ct(slug, R):
