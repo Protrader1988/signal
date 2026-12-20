@@ -2,20 +2,19 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-19T18:47:43Z at code 50734f52b. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-20T11:48:59Z at code 776bc3fcd. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/evaluated.csv: 186,109 bytes, 354 rows -> 206,431 bytes, 379 rows
-- RESIZED bounty/inbox/listings.csv: 52,770 bytes, 90 rows -> 54,711 bytes, 92 rows
+- RESIZED bounty/inbox/evaluated.csv: 206,431 bytes, 379 rows -> 222,887 bytes, 412 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 354 -> 379 rows; append-only log (growth expected; a shrink still stops the job)
+- bounty/inbox/evaluated.csv: 379 -> 412 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 191 inputs within the rule
 
-Started 2026-12-20T11:43:51Z · finished 2026-12-20T11:44:57Z · code 776bc3fcd
+Started 2026-12-20T14:12:51Z · finished 2026-12-20T14:13:42Z · code ad11121a9
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,9 +30,9 @@ Inputs (sha256, first 12):
 - bounty/snapshot/manifest.json 6111f36aa21d
 
 Briefs coverage (finder, 13,012 candidate lot sets): 28 of 28 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,862 rows (12862 not in the current finder).
-Brief count reconciliation: 154 brief files = 154 briefs.csv rows = 149 with a verdict (17 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 13 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 153 live briefs: all but the 1 KILLED.
+Brief count reconciliation: 154 brief files = 154 briefs.csv rows = 149 with a verdict (16 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 14 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 153 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 154 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 11:44 UTC
+Briefs generated in this run: 154 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 14:13 UTC
 
 ```
 == brief_test.mjs
@@ -861,7 +860,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13011 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (154) unit-basis lines, tier lines and 795 labels: 2208 figures checked, 0 wrong
-FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 354 figures checked, 50 wrong; first: evaluated.csv 2026-12-19 2534 Hone Ave: no §23-52 label
+FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 368 figures checked, 64 wrong; first: evaluated.csv 2026-12-19 2534 Hone Ave: no §23-52 label
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 38 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 43 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 144 figures checked, 0 wrong
@@ -884,11 +883,11 @@ PASS  LM-1 White Plains Envelope tab: governing rule and district basis present 
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 149 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2619 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
 PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 795 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
-PASS  LM-5 Decide says plainly: "Bronx: 0 of 17 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
+PASS  LM-5 Decide says plainly: "Bronx: 0 of 16 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
 PASS  LN no-blanks gate: every field of all 17996 lots is populated from its source, or is a named open item with its route (2737 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
 ```
 
 ## Aggregate
 
-TOTAL: 795 PASS / 2 FAIL (counted from the lines above; code 776bc3fcd, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 795 PASS / 2 FAIL (counted from the lines above; code ad11121a9, clean committed tree for engine, envelope and rules at run start)
