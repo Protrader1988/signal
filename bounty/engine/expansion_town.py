@@ -366,7 +366,9 @@ def run(slug):
         if p.get("Sale_Price") not in (None, "", "0", "0.0", "None"):
             cama_sale = f"Assessor's last sale on the CAMA record: ${float(p['Sale_Price']):,.0f} ({(p.get('Sale_Date') or '')[:10] or 'sale date not on the record'}); no arm's-length flag on the CAMA layer, so reference only"
         addr = e["address"] or f"Parcel {pk} (no street address on the parcel layer)"
-        lines = [f"# {addr} ({pk}), {R['name']}", "", banner, "",
+        HP = rel.get("held_parcels", {})   # Dec 20: parcels held by name inside a town, each with its printed reason (town_release.json)
+        st_p, bn_p = (status, banner) if pk not in HP else (f"HELD by name: {HP[pk]['why']}", f"**HELD by name ({HP[pk]['by']}, {HP[pk]['date']}): {HP[pk]['why']}. Not live until the hold is closed.**")
+        lines = [f"# {addr} ({pk}), {R['name']}", "", bn_p, "",
                  "## 1. Site",
                  f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'MISSING on the parcel layer'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
                  f"- District {d}; basis: {e['district_basis']}",
@@ -391,7 +393,7 @@ def run(slug):
         row = {"town": slug, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis,
                "ask": "" if askv is None else round(askv), "ask_basis": "" if ask is None else (f"broker-confirmed {ask[1]}" if basis == "BROKER-CONFIRMED" else f"active ask {ask[1]}"),
                "ask_per_bsf": "" if psf is None else round(psf, 2), "ask_band": band or "", "ceiling_125": PF["ceiling_125"], "ceiling_120": PF["ceiling_120"], "opening_low": PF["opening_low"], "opening_high": PF["opening_high"], "price_lines": TS.PRICE_LINES, "market": PF["market"],
-               "hard_low_psf": HL, "hard_high_psf": HH, "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": status}
+               "hard_low_psf": HL, "hard_high_psf": HH, "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": st_p}
         TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(slug, pk, text)   # fail closed: one violation stops the town build
         atomic_write(os.path.join(out_dir, re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"), text)
         finder.append({k: row[k] for k in TS.FIELDS})
