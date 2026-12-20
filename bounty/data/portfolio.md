@@ -162,7 +162,7 @@ Cash columns are the base case at the $200/SF build floor (bank rule). "Trapped"
 | 152 | 690 EAST 166 STREET + 698 EAST 166 STREET (2026400024+2026400027) | n/a | n/a | n/a (n/a) | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | none (market route) |
 | 153 | 1349 INTERVALE AVENUE + 1347 INTERVALE AVENUE + 1345 INTERVALE AVENUE + 1343 INTERVALE AVENUE + 1341 INTERVALE AVENUE + 1339 INTERVALE AVENUE + 1337 INTERVALE AVENUE + 1335 INTERVALE AVENUE (2029650222+2029650223+2029650224+2029650225+2029650226+2029650227+2029650228+2029650229) | UNVERIFIABLE | SOLO | $1,000,000 (ask) | $297.77 | 485-x only (standard tier) ($320.76) | $329.04 | $2,290,632 | cash out $6,930,161 | $496.75 | $800.78 ELLA / $780.87 Mixed (9%) | $626.71 | HAF: rolling, non-competitive (50+ units) · 4% + HDC: HDC bond allocation; HDC 2026 Series K/L/M terms due Dec 15 · 9% / NCF-9%: HCR 2027 round dates MISSING; AHP Jan 8 / Feb 8, 2027 |
 
-## Off-market: our computed offers (12,862 lots, ranked)
+## Off-market: our computed offers (12,855 lots, ranked)
 
 No seller price exists for these lots. Each brief computes our offer on the two lines: opening offers $80-$100/BSF of governing floor area, negotiating up toward the ceiling ($125/BSF max, $120/BSF standard: the most payable, not offers); the ladder comes from the break-evens. Ranked PURSUE first, then by break-even room over the $200 floor. The DOF market-value proxy only selected them. Full briefs: ranks 1-500 in bounty/data/offmarket/top/, all ranks in the GitHub release "offmarket-briefs". The first 500 rows print below; all rows are in bounty/data/offmarket/index.csv and the HTML view.
 
