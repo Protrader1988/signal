@@ -3,7 +3,7 @@
 Last run: 2026-12-20T18:19:06Z at code 0dc304b4d. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/listings.csv: 55,799 bytes, 93 rows -> 54,799 bytes, 92 rows
 
 ## Input-size guard (listing_intake)
 
@@ -49,9 +49,8 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 215 E 179th St 2028120006 OFFERABLE $78.09
 ✓ 690 & 698 E 166th St 2026400024+2026400027 OFFERABLE $76.45
 ✓ 2241 Walton Ave 2031860079 OFFERABLE $101.42
-✓ 681 Tremont Ave 2030790042 OFFERABLE $11.49
 ✓ 700 Gerard Ave 2024730008 OFFERABLE $123.88
 ✓ 4636 3rd Ave 2030550056 OFFERABLE $122.20
 ✓ 3061 3rd Ave 2023780061 IN-SCREEN $132.09
 ✓ 3537 Holland Ave 2046570077 OFFERABLE $89.47
-intake: 40 Bronx listings evaluated, 0 unresolved (named above)
+intake: 39 Bronx listings evaluated, 0 unresolved (named above)
