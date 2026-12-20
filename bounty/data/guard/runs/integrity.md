@@ -1,17 +1,17 @@
-# Guarded run: integrity (2026-12-20T00:54:54Z)
+# Guarded run: integrity (2026-12-20T11:41:28Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-19T23:41:08Z at code 48e552c6. Inputs watched: 581 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-20T00:54:54Z at code 4a81100d. Inputs watched: 581 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/evaluated.csv: 198,869 bytes, 370 rows -> 206,431 bytes, 379 rows
 
 ## Input-size guard (integrity)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 368 -> 370 rows; append-only log (growth expected; a shrink still stops the job)
+- bounty/inbox/evaluated.csv: 370 -> 379 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 66 inputs within the rule
 
 ## Result (integrity)
