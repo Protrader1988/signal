@@ -1,9 +1,9 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2026-12-20T14:11:53Z at code ad11121a9. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2026-12-20T15:37:31Z at code 9027d6109. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/zoning.csv: 564,935 bytes, 110 rows -> 592,873 bytes, 115 rows
+- RESIZED bounty/inbox/listings.csv: 54,711 bytes, 92 rows -> 55,487 bytes, 93 rows
 
 ## Input-size guard (listing_intake)
 
@@ -53,4 +53,5 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 700 Gerard Ave 2024730008 OFFERABLE $123.88
 ✓ 4636 3rd Ave 2030550056 OFFERABLE $122.20
 ✓ 3061 3rd Ave 2023780061 IN-SCREEN $132.09
-intake: 39 Bronx listings evaluated, 0 unresolved (named above)
+✓ 3537 Holland Ave 2046570077 OFFERABLE $89.47
+intake: 40 Bronx listings evaluated, 0 unresolved (named above)
