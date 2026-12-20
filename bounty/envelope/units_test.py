@@ -67,15 +67,22 @@ T = [(os.path.basename(p), open(p).read()) for p in sorted(glob.glob(os.path.joi
 neg = [("seed", "[unit basis: 13 = standard tier, 8,122 SF / 680 per ZR §23-52 x] and 31 units @795")]
 report("UV3", f"Bronx briefs ({len(T)}) unit-basis lines, tier lines and 795 labels", *uv3(T), len(uv3(neg)[0]) == 2)
 
+EXEMPT = "§23-52 exempt (FAIL-ZONING basis)"
 # UV4 Muse's NYC records (offmarket.csv, evaluated.csv): computed_units = lawful(computed_bsf), labeled; special density prints no cap
 def uv4(R, notecol, fname):
     bad, n = [], 0
     for r in R:
+        note = r.get(notecol) or ""
+        # FAIL-ZONING exemption: valid only on an evaluated.csv row whose verdict is FAIL-ZONING; anywhere else it is a false exemption
+        exempt = EXEMPT in note
+        if exempt and (fname != "evaluated.csv" or (r.get("verdict") or "").strip() != "FAIL-ZONING"):
+            bad.append(f"{fname} {r['date']} {r['address']}: false exemption ('{EXEMPT}' on verdict {(r.get('verdict') or '').strip() or 'none'})"); continue
         if (r.get("town") or "").strip().lower() not in NYC: continue
-        b, u, note = num(r.get("computed_bsf") or ""), (r.get("computed_units") or "").strip(), r.get(notecol) or ""
+        b, u = num(r.get("computed_bsf") or ""), (r.get("computed_units") or "").strip()
         if not b or not u.isdigit() or int(u) == 0: continue
         n += 1
         if "no §23-52 cap" in note: continue   # §12-10 special density area: no divisor count applies
+        if exempt: continue                     # FAIL-ZONING row: multifamily not lawful as-of-right, §23-52 cap does not govern
         if int(u) != U.lawful_units(b): bad.append(f"{fname} {r['date']} {r['address']}: {b:,.0f} SF -> {u} (want {U.lawful_units(b)})")
         elif "§23-52" not in note: bad.append(f"{fname} {r['date']} {r['address']}: no §23-52 label")
     return bad, n
@@ -83,7 +90,12 @@ bad = n = 0; allbad = []
 for f, col in (("offmarket.csv", "notes"), ("evaluated.csv", "reason")):
     b_, n_ = uv4(rows(os.path.join(B, "inbox", f)), col, f); allbad += b_; n += n_
 seed = {"town": "Bronx", "computed_bsf": "113121", "computed_units": "142", "notes": "x", "date": "seed", "address": "seed"}
-report("UV4", "offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled)", allbad, n, len(uv4([seed, dict(seed, computed_units="166")], "notes", "seed")[0]) == 2)
+ex = dict(seed, computed_units="1", notes="x " + EXEMPT, verdict="FAIL-ZONING")
+selftest = (len(uv4([seed, dict(seed, computed_units="166")], "notes", "seed")[0]) == 2
+            and len(uv4([ex], "notes", "evaluated.csv")[0]) == 0               # valid exemption passes
+            and len(uv4([dict(ex, verdict="PASS")], "notes", "evaluated.csv")[0]) == 1   # other verdict: false exemption
+            and len(uv4([ex], "notes", "offmarket.csv")[0]) == 1)              # offmarket.csv: false exemption
+report("UV4", "offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded)", allbad, n, selftest)
 
 # UV5 listings intake (Bronx): 'standard tier N u lawful max (ZR §23-52)' = lawful(bsf_governing)
 RX5 = re.compile(r"standard tier (\d+) u lawful max \(ZR §23-52\) / (\d+) design @795")
