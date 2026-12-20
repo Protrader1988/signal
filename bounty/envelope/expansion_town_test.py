@@ -86,7 +86,9 @@ for t in towns:
         if re.search(r"owner of record ,|district ;|\bNone\b|\bnan\b|: \n|\(\)\s*,", s) or "Hard cost: $" not in s or "- Two lines: " not in s or "- Ceiling (max): " not in s or "- Opening offer: " not in s or TS.RETIRED.search(s) or re.search(r"\bTDC\b|\bNOI\b|tax rate", s): blanks.append(os.path.basename(f))
     ok(not blanks, f"XT6 {t}: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input ({len(blanks)} defective)")
     rel = REL.get(t, {})
-    held = all(("HELD" in x["status"]) != bool(rel.get("released")) for x in fin)
+    HP = rel.get("held_parcels", {})   # Dec 20: a parcel held by name stays HELD inside a released town, and only a parcel listed there may
+    held = all((("HELD" in x["status"]) != bool(rel.get("released"))) if x["printkey"] not in HP else x["status"].startswith("HELD by name") for x in fin) \
+        and all(x["status"].startswith("HELD by name") == (x["printkey"] in HP) for x in fin)
     ok(held, f"XT7 {t}: release state matches town_release.json ({'released' if rel.get('released') else 'HELD: not live until Muse verifies and Nikko releases'})")
     dkeys = {p["printkey"] for p in plist if dist_of0(R, p) in R['districts'] and (p["printkey"] or "").strip()}
     pk_par = len(dkeys)
@@ -129,3 +131,19 @@ try:
     _TS.check_brief("seed", "X", "## 2. As-of-right envelope\n- 38 units; 30,236 SF buildable (BSF / 795)\n- Ceiling: x\n- Offer: x\n- Hard cost: $1 to $2 ($200 to $250/SF; $200 is a floor)\n"); _neg = False
 except _TS.SchemaError: _neg = True
 ok(not _bad and not _mis and _neg, f"XT10 town unit counts (Muse, Dec 18): every town brief either cites the town's lawful count rule or labels the count 'design scenario @795 SF avg gross (not an as-of-right count)' with the lawful count named open ({_lines} briefs; {len(_bad)} bad{': ' + _bad[0] if _bad else ''}); {_chk} lot-per-unit counts recomputed from the printed lot ({len(_mis)} off by more than 1{': ' + _mis[0] if _mis else ''}); a seeded bare count is refused by the schema: {_neg}")
+
+# XT-CAP (Dec 20, Nikko's ruling (a)): a unit cap caps units only. Every brief whose count is set by a unit cap carries the ruling's
+# marker, and its priced BSF is the lawful envelope, never cap x 795 (seeded negative: an old-form cap brief is caught).
+def _cap_defects(texts):
+    bad = []
+    for name, s in texts:
+        if re.search(r"-unit cap of the|as-of-right ceiling of \d+ DU per development", s):
+            m = re.search(r"^- (\d+) units", s, re.M); b = re.search(r"Ceiling \(max\): \$[\d,]+ \(([\d,]+) lawful BSF", s)
+            if "the cap limits units only, the floor area stays the lawful envelope" not in s: bad.append(f"{name}: no cap-ruling marker")
+            elif m and b and int(b.group(1).replace(",", "")) == int(m.group(1)) * 795: bad.append(f"{name}: BSF = units x 795")
+    return bad
+_T = [(f, open(f).read()) for f in glob.glob(os.path.join(R0, "data", "town_briefs", "*", "*.md"))]
+_capn = sum(1 for _, s in _T if re.search(r"-unit cap of the|as-of-right ceiling of \d+ DU per development", s))
+_neg = [("seed", "- 9 units, the lawful count under the town rule: the 9-unit cap of the X form; 7,155 SF buildable\n- Ceiling (max): $894,375 (7,155 lawful BSF x $125)")]
+_bad = _cap_defects(_T)
+ok(not _bad and len(_cap_defects(_neg)) == 1, f"XT-CAP unit caps cap units only: {_capn} cap-bound briefs carry the lawful envelope BSF{'' if not _bad else ': ' + '; '.join(_bad[:3])}")
