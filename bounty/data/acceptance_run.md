@@ -2,12 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-20T15:42:40Z at code 9027d6109. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-20T17:48:57Z at code 1d46589b6. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/data/offmarket/promote.txt: 0 bytes -> 66 bytes
-- RESIZED bounty/inbox/evaluated.csv: 222,887 bytes, 412 rows -> 225,775 bytes, 416 rows
-- RESIZED bounty/inbox/listings.csv: 54,718 bytes, 92 rows -> 55,799 bytes, 93 rows
+- RESIZED bounty/inbox/evaluated.csv: 222,887 bytes, 412 rows -> 229,362 bytes, 416 rows
 
 ## Input-size guard (full_run)
 
@@ -16,9 +14,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 - bounty/inbox/evaluated.csv: 412 -> 416 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 191 inputs within the rule
 
-Started 2026-12-20T17:51:10Z · finished 2026-12-20T17:52:19Z · code 4138e5e48
+Started 2026-12-20T17:54:23Z · finished 2026-12-20T17:55:26Z · code f92a3f37d
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -34,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 29 of 29 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,855 rows (12855 not in the current finder).
 Brief count reconciliation: 157 brief files = 157 briefs.csv rows = 152 with a verdict (18 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 15 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 156 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 17:51 2026-12-20 17:52 UTC
+Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 17:55 UTC
 
 ```
 == brief_test.mjs
@@ -862,7 +860,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13011 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (157) unit-basis lines, tier lines and 795 labels: 2254 figures checked, 0 wrong
-FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 380 figures checked, 73 wrong; first: offmarket.csv 2026-12-20 980 Southern Boulevard: no §23-52 label
+FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 380 figures checked, 1 wrong; first: evaluated.csv 2026-12-19 5505 Palisade Ave: 24,335 SF -> 1 (want 36)
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 39 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 45 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 148 figures checked, 0 wrong
@@ -892,4 +890,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 795 PASS / 2 FAIL (counted from the lines above; code 4138e5e48, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 795 PASS / 2 FAIL (counted from the lines above; code f92a3f37d, clean committed tree for engine, envelope and rules at run start)
