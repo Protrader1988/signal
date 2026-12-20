@@ -1,11 +1,11 @@
-# Guarded run: nys_scan (2026-12-18T19:54:11Z)
+# Guarded run: nys_scan (2026-12-20T21:21:36Z)
 
 ## Input changes since last run (nys_scan)
 
-Last run: 2026-12-18T19:49:03Z at code 41b4ac63. Inputs watched: 116 files under bounty/data/history.json, bounty/rules/expansion.
+Last run: 2026-12-18T19:54:11Z at code 75cd3383. Inputs watched: 116 files under bounty/data/history.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/rules/expansion/towns/town_release.json: 13,172 bytes, 11 keys -> 14,801 bytes, 13 keys
 
 ## Input-size guard (nys_scan)
 
