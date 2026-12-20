@@ -1,9 +1,9 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2026-12-19T18:25:06Z at code 8b3de8442. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2026-12-19T18:42:35Z at code 50734f52b. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/listings.csv: 52,247 bytes, 89 rows -> 52,770 bytes, 90 rows
+- RESIZED bounty/inbox/listings.csv: 52,770 bytes, 90 rows -> 54,377 bytes, 92 rows
 
 ## Input-size guard (listing_intake)
 
@@ -51,4 +51,6 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 2241 Walton Ave 2031860079 OFFERABLE $101.42
 ✓ 681 Tremont Ave 2030790042 OFFERABLE $11.49
 ✓ 700 Gerard Ave 2024730008 OFFERABLE $113.06
-intake: 37 Bronx listings evaluated, 0 unresolved (named above)
+✓ 4636 3rd Ave 2030550056 OFFERABLE $122.20
+✓ 3061 3rd Ave 2023780061 IN-SCREEN $132.09
+intake: 39 Bronx listings evaluated, 0 unresolved (named above)

@@ -1,9 +1,9 @@
-# BOUNTY finder — 2026-12-19
+# BOUNTY finder — 2026-12-20
 
 Snapshot: MapPLUTO 26v3 (extracted 2026-12-06); ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published); DOF roll 2027; updated 2026-09-14
 
 89,169 Bronx lots scanned · 30,404 in R6+ / C-equivalent / MX districts · excluded {"occupied multifamily":6495,"land use 08":382,"public owner":1122,"church-held":830,"regulated housing company / co-op":1583,"land use 09":70,"transport / utility":37,"condominium":199} · 11,064 underbuilt
-13,012 candidates: 11453 single lots, 1553 assemblages / clusters, 691 same-owner zoning lots, 5 filed zoning lots (DOB NOW, claimed), 42734 R4A/R5 screen rows (finder_lowdensity.csv), 37 listings
+13,012 candidates: 11451 single lots, 1553 assemblages / clusters, 691 same-owner zoning lots, 5 filed zoning lots (DOB NOW, claimed), 42734 R4A/R5 screen rows (finder_lowdensity.csv), 39 listings
 Ranking: the pipeline band (10-150 lawful units, ZR §23-52) first, by units weighted by distance under the $125 ceiling (max), a lot set with an ACRIS deed since 2025-12 after the unsold ones; then every listing; then larger and smaller sites.
 Off-market rows carry no price (DOF assessed value is never a price input); ceilings are $125/BSF max with the $120/BSF standard (the most payable, not offers); opening offers $80-$100/BSF. Letter-ready requires an ACRIS owner match; mailing addresses only where a deed states one.
 
