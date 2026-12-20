@@ -5,7 +5,7 @@
 Last run: 2026-12-20T20:50:30Z at code b75e49862. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/town_release.json: 14,474 bytes, 13 keys -> 14,801 bytes, 13 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 14,474 bytes, 13 keys -> 15,223 bytes, 14 keys
 
 ## Input-size guard (full_run)
 
@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-20T21:21:02Z · finished 2026-12-20T21:21:53Z · code 9e3f474ae
+Started 2026-12-20T21:25:54Z · finished 2026-12-20T21:26:53Z · code b6e4853af
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 28 of 28 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,855 rows (12855 not in the current finder).
 Brief count reconciliation: 157 brief files = 157 briefs.csv rows = 152 with a verdict (17 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 15 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 156 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 21:21 UTC
+Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 21:26 UTC
 
 ```
 == brief_test.mjs
@@ -789,6 +789,7 @@ PASS  XT-TR clifton: 21307 traced districts, none under the 80% share rule (0 fo
 PASS  XT-TR edgewater: 4291 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 PASS  XT-TR fort-lee: 8105 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 PASS  XT10 town unit counts (Muse, Dec 18): every town brief either cites the town's lawful count rule or labels the count 'design scenario @795 SF avg gross (not an as-of-right count)' with the lawful count named open (17847 briefs; 0 bad); 3477 lot-per-unit counts recomputed from the printed lot (0 off by more than 1); a seeded bare count is refused by the schema: True
+PASS  XT-CAP unit caps cap units only: 5406 cap-bound briefs carry the lawful envelope BSF
 == ui_test.py
 PASS  UI1 every finder row is reachable from search by its print key (17847 town rows + 152 Bronx briefs; print keys unique across towns)
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
@@ -887,4 +888,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 795 PASS / 1 FAIL (counted from the lines above; code 9e3f474ae, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 797 PASS / 0 FAIL (counted from the lines above; code b6e4853af, clean committed tree for engine, envelope and rules at run start)
