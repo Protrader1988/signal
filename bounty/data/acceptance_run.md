@@ -2,19 +2,19 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-20T11:48:59Z at code 776bc3fcd. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-20T14:16:53Z at code ad11121a9. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/evaluated.csv: 206,431 bytes, 379 rows -> 222,887 bytes, 412 rows
+- RESIZED bounty/inbox/offmarket.csv: 346,691 bytes, 286 rows -> 359,733 bytes, 295 rows
+- RESIZED bounty/inbox/zoning.csv: 564,935 bytes, 110 rows -> 592,873 bytes, 115 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 379 -> 412 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 191 inputs within the rule
 
-Started 2026-12-20T14:12:51Z · finished 2026-12-20T14:13:42Z · code ad11121a9
+Started 2026-12-20T15:38:30Z · finished 2026-12-20T15:39:25Z · code 9027d6109
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -32,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 28 of 28 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,862 rows (12862 not in the current finder).
 Brief count reconciliation: 154 brief files = 154 briefs.csv rows = 149 with a verdict (16 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 14 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 153 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 154 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 14:13 UTC
+Briefs generated in this run: 154 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 15:39 UTC
 
 ```
 == brief_test.mjs
@@ -274,7 +274,7 @@ PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites
 == input_register.mjs (Job 16)
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 472 inputs, 0 violations
 REGISTER: 51 LOCAL OBSERVED · 341 PUBLISHED TERMS · 55 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
-big sites: 72 at >=150 lawful units (12 resurrected)
+big sites: 74 at >=150 lawful units (12 resurrected)
 | 1240 Edward L Grant Highway | std | 566 → 662 | 450,388 SF → **662** |  | REPRODUCES |
 | 1058 Union Avenue | std | 236 → 311 | 211,514 SF → **311** |  | REPRODUCES |
 | 1058 Union Avenue | aff | 419 → 490 | 333,590 SF → **490** |  | REPRODUCES |
@@ -304,7 +304,7 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 204/205 = 99.5% (23 in the finder's R4A/R5 screen file); not re-found: 5235 Broadway 1022150593 (PERMANENT MISS, Nikko Dec 17: borough 1 lot (Marble Hill), outside the Bronx snapshot; stays in the denominator, no coverage extension); excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 213/214 = 99.5% (26 in the finder's R4A/R5 screen file); not re-found: 5235 Broadway 1022150593 (PERMANENT MISS, Nikko Dec 17: borough 1 lot (Marble Hill), outside the Bronx snapshot; stays in the denominator, no coverage extension); excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  the R4A/R5 screen file holds only R4A-R5D lots (so a re-find there is a low-density re-find, not a stray)
 PASS  no private lot is excluded as public: MapPLUTO OwnerType P is private (DCP data dictionary); F2 excludes C, M, O only (D-6)  — 0 type-P lots excluded as public
 PASS  every Bronx listing carries an envelope at intake  — 39 of 39 listings evaluated (24 in qualifying districts); unresolvable rows are named in finder.md
@@ -860,14 +860,14 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13011 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (154) unit-basis lines, tier lines and 795 labels: 2208 figures checked, 0 wrong
-FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 368 figures checked, 64 wrong; first: evaluated.csv 2026-12-19 2534 Hone Ave: no §23-52 label
+FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled): 377 figures checked, 73 wrong; first: offmarket.csv 2026-12-20 980 Southern Boulevard: no §23-52 label
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 38 figures checked, 0 wrong
-PASS  UV6 zoning.csv envelope notes: 43 figures checked, 0 wrong
-PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 144 figures checked, 0 wrong
+PASS  UV6 zoning.csv envelope notes: 45 figures checked, 0 wrong
+PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 148 figures checked, 0 wrong
 PASS  UV8 deal_inputs.csv modeled design counts labeled: 1 figures checked, 0 wrong
 PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)
 PASS  UV10a engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage: 12 figures checked, 0 wrong
-PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 230 figures checked, 0 wrong
+PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 232 figures checked, 0 wrong
 units_test: FAILED (1 failing)
 FAIL  units_test.py exited 1:  (no silent failures)
 == legit_audit.py
@@ -890,4 +890,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 795 PASS / 2 FAIL (counted from the lines above; code ad11121a9, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 795 PASS / 2 FAIL (counted from the lines above; code 9027d6109, clean committed tree for engine, envelope and rules at run start)

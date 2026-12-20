@@ -1,11 +1,11 @@
-# Guarded run: listing_intake (2026-12-20T14:11:53Z)
+# Guarded run: listing_intake (2026-12-20T15:37:31Z)
 
 ## Input changes since last run (listing_intake)
 
-Last run: 2026-12-20T11:42:58Z at code 776bc3fcd. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2026-12-20T14:11:53Z at code ad11121a9. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/zoning.csv: 564,935 bytes, 110 rows -> 592,873 bytes, 115 rows
 
 ## Input-size guard (listing_intake)
 
