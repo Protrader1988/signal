@@ -5,7 +5,7 @@
 Last run: 2026-12-20T21:25:03Z at code 9e3f474ae. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/town_release.json: 14,801 bytes, 13 keys -> 16,797 bytes, 14 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 14,801 bytes, 13 keys -> 15,223 bytes, 14 keys
 
 ## Input-size guard (full_run)
 
@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-20T21:31:36Z · finished 2026-12-20T21:32:56Z · code 387a18f01
+Started 2026-12-20T21:32:30Z · finished 2026-12-20T21:33:39Z · code b8a7ed181
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 28 of 28 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,855 rows (12855 not in the current finder).
 Brief count reconciliation: 157 brief files = 157 briefs.csv rows = 152 with a verdict (17 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 15 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 156 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 21:32 UTC
+Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-20 21:33 UTC
 
 ```
 == brief_test.mjs
@@ -521,7 +521,7 @@ PASS  XT3 greenwich: no existing apartment building (class-411 equivalent), cond
 PASS  XT4 greenwich: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 4 recorded-sale context lines)
 PASS  XT5 greenwich: one brief file per finder row and no orphan briefs (285 files, 285 rows)
 PASS  XT6 greenwich: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
-PASS  XT7 greenwich: release state matches town_release.json (released)
+PASS  XT7 greenwich: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 greenwich: every parcel in a 6+ district is accounted for: 285 briefs + named set-asides {'nursing-home conversion route only: an existing, vacant nursing home converted by Summary Review; no new-construction yield; site-specific (no nursing home identified on this parcel record)': 11876, 'condominium units / common elements': 6, 'public / institutional / exempt': 30, 'under 6 units as-of-right': 559} = 12756 of 12756 district parcels; 22 parcels without a district on the layer named
 PASS  XT9 greenwich: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-PHD-E 9, RA-C4 147, R-C12 6, RA-C2 71, BEX-50 1, RA-CC4 1, RA-CC4-HO 33, RA-C1 26, R-C7 11, R-PHD-SU 8, zz 3, RC-12-HO 3, P 6, RC-7-HO 2, GB-IND-RE 2, R-PR 17, H-1 2, H-2 2, R-C20 6, LBR 1, W 1, RC-20-HO 1
 PASS  XT1 harrison: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['GA', 'MF', 'MFR'])
@@ -888,4 +888,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 797 PASS / 0 FAIL (counted from the lines above; code 387a18f01, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 797 PASS / 0 FAIL (counted from the lines above; code b8a7ed181, clean committed tree for engine, envelope and rules at run start)
