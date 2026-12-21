@@ -1,6 +1,6 @@
 ## Input changes since last run (zoning_radar)
 
-Last run: 2026-12-21T02:13:52Z at code 57fd266a. Inputs watched: 0 files under none (network sources only).
+Last run: 2026-12-21T03:12:13Z at code e1d1cc7d. Inputs watched: 0 files under none (network sources only).
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -15,8 +15,7 @@ PASS: 0 inputs within the rule (baseline run)
 
 $ python bounty/engine/zoning_radar.py
 ZAP: 186 map/text amendments since 730d
-  news Putnam Valley: HTTP Error 429: Too Many Requests
-  news Wappingers: HTTP Error 429: Too Many Requests
-  news Darien: HTTP Error 429: Too Many Requests
-news radar: 40 scored items
-zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5774, 'news_items': 40}
+  news Brewster: HTTP Error 429: Too Many Requests
+  news Philipstown: HTTP Error 429: Too Many Requests
+news radar: 42 scored items
+zoning radar: {'nyc_total': 186, 'nyc_upzonings': 104, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5774, 'news_items': 42}
