@@ -1,11 +1,11 @@
-# Guarded run: region_scan (2026-12-20T21:21:38Z)
+# Guarded run: region_scan (2026-12-21T02:13:54Z)
 
 ## Input changes since last run (region_scan)
 
-Last run: 2026-12-18T19:54:14Z at code 75cd3383. Inputs watched: 115 files under bounty/rules/expansion.
+Last run: 2026-12-20T21:21:38Z at code 9e3f474a. Inputs watched: 115 files under bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/town_release.json: 13,172 bytes, 11 keys -> 14,801 bytes, 13 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 14,801 bytes, 13 keys -> 16,470 bytes, 14 keys
 
 ## Input-size guard (region_scan)
 
