@@ -47,7 +47,7 @@ for t in towns:
         if r["printkey"] not in ENV or float(r["lot_sf"] or 0) > float(ENV[r["printkey"]]["lot_sf"] or 0): ENV[r["printkey"]] = r
     bad2 = []
     for x in fin:
-        lot = lot_of(snap[x["printkey"]], R["backbone"])
+        lot = lot_of(snap[x["printkey"]], R["backbone"]); B0 = R["backbone"]
         rr = dict(R["districts"][x["district"]], unit_divisor_override=R.get("unit_divisor"))
         if rr.get("yard_ft"):   # independent yard recompute: parcel shape in CT State Plane (ft), inset by the yard, area ratio against the coverage cap
             g = yard_shapes(t).get(x["printkey"])
@@ -57,6 +57,8 @@ for t in towns:
         if R.get("abutting_cap") and ENV.get(x["printkey"], {}).get("abutting_cap"):
             cap = float(ENV[x["printkey"]]["abutting_cap"]); u2 = math.floor(lot / cap)
             if u is not None and u2 < u: u = u2   # Dec 20 ruling (a): the abutting density limits units only; bsf stays the lawful envelope
+        for sb in rr.get("street_bonus_units", []):   # Hoboken C-2: plus one unit on Court Street, only where the density rule set the count
+            if u is not None and re.search(sb["re"], (snap[x["printkey"]].get(B0.get("address_field", "address")) or x.get("address") or "").upper()) and u == math.floor(lot / rr["sfdu"]): u += sb["units"]
         if u != int(x["units"]) or int(bsf) != int(x["bsf"]) or int(x["units"]) < 6: bad2.append(x["printkey"])
     ok(not bad2, f"XT2 {t}: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied ({len(fin) - len(bad2)}/{len(fin)})")
     B = R["backbone"]
