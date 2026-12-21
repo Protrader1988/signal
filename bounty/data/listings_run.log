@@ -1,6 +1,6 @@
 ## Input changes since last run (listings)
 
-Last run: 2026-12-17T18:26:03Z at code 29488921. Inputs watched: 4 files under bounty/data/nyc_deals.json, bounty/data/nys_deals.json, bounty/data/ct_deals.json, bounty/data/nj_deals.json.
+Last run: 2026-12-18T18:07:36Z at code b6f62d23. Inputs watched: 4 files under bounty/data/nyc_deals.json, bounty/data/nys_deals.json, bounty/data/ct_deals.json, bounty/data/nj_deals.json.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -15,4 +15,4 @@ PASS: 4 inputs within the rule
 
 $ python bounty/engine/listings.py
 listings: 0 targets, 0 due for a check
-listings: {'generated': '2026-12-18', 'targets': 0, 'checked_today': 0, 'listed_now': 0, 'note': 'AI + Google Search derived. A hit means a listing was found in search results for that address; a miss means nothing was found, not that the lot is unavailable.'}
+listings: {'generated': '2026-12-21', 'targets': 0, 'checked_today': 0, 'listed_now': 0, 'note': 'AI + Google Search derived. A hit means a listing was found in search results for that address; a miss means nothing was found, not that the lot is unavailable.'}
