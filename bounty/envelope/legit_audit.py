@@ -196,11 +196,11 @@ def recompute(l):
         if d == "RMF-10":
             u = math.floor(lot / 1200); cap = 0.40 * lot * 3
             if u * DIV > cap: u = math.floor(cap / DIV)
-            return lot, dist, u, u * DIV
+            return lot, dist, u, cap   # Dec 20 ruling (a): density limits units only; BSF is the 40% x 3 stories envelope
         if d == "RMF-15":
             u = 2 + math.floor((lot - 4500) / 660); cap = 0.40 * lot * 7
             if u * DIV > cap: u = math.floor(cap / DIV)
-            return lot, dist, u, u * DIV
+            return lot, dist, u, cap   # Dec 20 ruling (a)
         if d == "TOD-1": return lot, dist, math.floor(8.0 * lot / DIV), 8.0 * lot
         if d == "DTOAD": return lot, dist, math.floor(7.5 * lot / DIV), 7.5 * lot
         if d.startswith("MVW"):      # §267-19B(4)-(5) as read on eCode360: (min lot, min width, coverage, stories, non-residential stories, open space SF/unit)
@@ -226,13 +226,13 @@ def recompute(l):
         if "sf_per_du" in d:
             u = math.floor(lot / d["sf_per_du"]); cap = d["coverage"] * lot * d["stories"] if d.get("stories") else None
             if cap and cap < u * DIV: u = math.floor(cap / DIV)
-            return lot, dist, u, (min(u * DIV, cap) if cap else u * DIV)
+            return lot, dist, u, (cap if cap else u * DIV)   # Dec 20 ruling (a): BSF is the coverage x stories envelope; units x 795 only where none exists (labeled design)
         if "far" in d: return lot, dist, math.floor(d["far"] * lot / DIV), d["far"] * lot
     if t in FAR and lot and l["dist"] in FAR[t]:
         far, cov, st, mn, per = FAR[t][l["dist"]]
         if l["dist"] == "R-5": return lot, dist, None, None
         bsf = min(far * lot, cov * lot * (abs(st) - 1 if st < 0 else st)); u = math.floor(bsf / DIV)
-        if per: u2 = math.floor(lot / per); u, bsf = (u2, u2 * DIV) if u2 < u else (u, bsf)
+        if per: u2 = math.floor(lot / per); u = min(u, u2)   # Dec 20 ruling (a): density limits units only
         return lot, dist, u, bsf
     if t == "port-chester" and lot: return lot, dist, math.floor(0.81 * lot / DIV), 0.81 * lot
     return lot, dist, None, None
