@@ -2,12 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-21T02:34:19Z at code c2dade0c5. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-21T03:17:14Z at code e1d1cc7d5. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/edgewater_rules.json: 9,019 bytes, 23 keys -> 9,547 bytes, 23 keys
-- RESIZED bounty/rules/expansion/towns/weehawken_rules.json: 7,613 bytes, 22 keys -> 8,026 bytes, 22 keys
-- RESIZED bounty/rules/expansion/towns/white-plains_envelope.json: 3,292 bytes, 4 keys -> 4,431 bytes, 4 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (full_run)
 
@@ -15,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-21T03:15:09Z · finished 2026-12-21T03:16:16Z · code 15f9fb371
+Started 2026-12-21T03:21:47Z · finished 2026-12-21T03:23:00Z · code 774181574
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -33,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 28 of 28 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,855 rows (12855 not in the current finder).
 Brief count reconciliation: 157 brief files = 157 briefs.csv rows = 152 with a verdict (17 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 15 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 156 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-21 03:15 2026-12-21 03:16 UTC
+Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-21 03:22 UTC
 
 ```
 == brief_test.mjs
@@ -891,4 +889,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 798 PASS / 0 FAIL (counted from the lines above; code 15f9fb371, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 798 PASS / 0 FAIL (counted from the lines above; code 774181574, clean committed tree for engine, envelope and rules at run start)
