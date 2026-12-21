@@ -2,10 +2,12 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-21T02:17:33Z at code 388b03865. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-21T02:34:19Z at code c2dade0c5. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/data/watch_flags.json: 9,345,904 bytes -> 5,719,967 bytes
+- RESIZED bounty/rules/expansion/towns/edgewater_rules.json: 9,019 bytes, 23 keys -> 9,547 bytes, 23 keys
+- RESIZED bounty/rules/expansion/towns/weehawken_rules.json: 7,613 bytes, 22 keys -> 8,026 bytes, 22 keys
+- RESIZED bounty/rules/expansion/towns/white-plains_envelope.json: 3,292 bytes, 4 keys -> 4,431 bytes, 4 keys
 
 ## Input-size guard (full_run)
 
@@ -13,7 +15,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-21T02:28:40Z · finished 2026-12-21T02:29:47Z · code c2dade0c5
+Started 2026-12-21T03:11:33Z · finished 2026-12-21T03:12:52Z · code e1d1cc7d5
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +33,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,012 candidate lot sets): 28 of 28 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,855 rows (12855 not in the current finder).
 Brief count reconciliation: 157 brief files = 157 briefs.csv rows = 152 with a verdict (17 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 15 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 156 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-21 02:29 UTC
+Briefs generated in this run: 157 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-21 03:12 UTC
 
 ```
 == brief_test.mjs
@@ -498,7 +500,7 @@ PASS  XT7 fairfield: release state matches town_release.json (HELD: not live unt
 PASS  XT8 fairfield: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {"CAPPED §6.3.2 conversion: residential by conversion of an existing commercial building that was vacant or under 50% occupied for the prior year; yield is capped by the existing building's floor area, which is not in the parcel record: not printable": 421} = 421 of 421 district parcels; 54 parcels without a district on the layer named
 PASS  XT9 fairfield: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: CDBD/A 1, DCD/C 1, C/DCD 1
 PASS  XT1 fort-lee: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (9 briefs; districts ['C-1B', 'R-5A', 'R-6'])
-PASS  XT2 fort-lee: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (9/9)
+FAIL  XT2 fort-lee: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (8/9)
 PASS  XT3 fort-lee: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 fort-lee: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 fort-lee: one brief file per finder row and no orphan briefs (9 files, 9 rows)
@@ -759,7 +761,7 @@ PASS  XT7 tuckahoe: release state matches town_release.json (HELD: not live unti
 PASS  XT8 tuckahoe: every parcel in a 6+ district is accounted for: 4 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 506, 'public / institutional / exempt': 3, 'below the minimum lot area for every 6+ form': 84} = 597 of 597 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 tuckahoe: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: UNZONED 8
 PASS  XT1 weehawken: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (16 briefs; districts ['R/B-1', 'R/B-2'])
-PASS  XT2 weehawken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (16/16)
+FAIL  XT2 weehawken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (2/16)
 PASS  XT3 weehawken: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 weehawken: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 weehawken: one brief file per finder row and no orphan briefs (16 files, 16 rows)
@@ -889,4 +891,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 798 PASS / 0 FAIL (counted from the lines above; code c2dade0c5, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 796 PASS / 2 FAIL (counted from the lines above; code e1d1cc7d5, clean committed tree for engine, envelope and rules at run start)
