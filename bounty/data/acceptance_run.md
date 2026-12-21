@@ -500,7 +500,7 @@ PASS  XT7 fairfield: release state matches town_release.json (HELD: not live unt
 PASS  XT8 fairfield: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {"CAPPED §6.3.2 conversion: residential by conversion of an existing commercial building that was vacant or under 50% occupied for the prior year; yield is capped by the existing building's floor area, which is not in the parcel record: not printable": 421} = 421 of 421 district parcels; 54 parcels without a district on the layer named
 PASS  XT9 fairfield: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: CDBD/A 1, DCD/C 1, C/DCD 1
 PASS  XT1 fort-lee: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (9 briefs; districts ['C-1B', 'R-5A', 'R-6'])
-FAIL  XT2 fort-lee: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (8/9)
+PASS  XT2 fort-lee: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (9/9)
 PASS  XT3 fort-lee: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 fort-lee: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 fort-lee: one brief file per finder row and no orphan briefs (9 files, 9 rows)
