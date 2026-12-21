@@ -1,4 +1,4 @@
-# BOUNTY integrity — 2026-12-20T18:25:06Z
+# BOUNTY integrity — 2026-12-21T04:05:41Z
 
 **CONFLICTS**: 30 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
@@ -32,7 +32,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **evaluated.csv** line 203: blank line at line 203 → delete the blank line
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
-- **listings.csv** line 88: blank line at line 88 → delete the blank line
+- **listings.csv** line 87: blank line at line 87 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
 - **offmarket.csv** line 278: blank line at line 278 → delete the blank line
 - **pipeline.csv** line 35: line 35 has 9 fields, header has 8 → quote any value containing a comma
