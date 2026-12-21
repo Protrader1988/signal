@@ -56,7 +56,7 @@ for t in towns:
         u, bsf, _ = envelope(rr, lot)
         if R.get("abutting_cap") and ENV.get(x["printkey"], {}).get("abutting_cap"):
             cap = float(ENV[x["printkey"]]["abutting_cap"]); u2 = math.floor(lot / cap)
-            if u is not None and u2 < u: u, bsf = u2, u2 * (R.get("unit_divisor") or 795)
+            if u is not None and u2 < u: u = u2   # Dec 20 ruling (a): the abutting density limits units only; bsf stays the lawful envelope
         if u != int(x["units"]) or int(bsf) != int(x["bsf"]) or int(x["units"]) < 6: bad2.append(x["printkey"])
     ok(not bad2, f"XT2 {t}: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied ({len(fin) - len(bad2)}/{len(fin)})")
     B = R["backbone"]
@@ -147,3 +147,22 @@ _capn = sum(1 for _, s in _T if re.search(r"-unit cap of the|as-of-right ceiling
 _neg = [("seed", "- 9 units, the lawful count under the town rule: the 9-unit cap of the X form; 7,155 SF buildable\n- Ceiling (max): $894,375 (7,155 lawful BSF x $125)")]
 _bad = _cap_defects(_T)
 ok(not _bad and len(_cap_defects(_neg)) == 1, f"XT-CAP unit caps cap units only: {_capn} cap-bound briefs carry the lawful envelope BSF{'' if not _bad else ': ' + '; '.join(_bad[:3])}")
+
+# XT-DENS (Dec 20, ruling (a) on the density path): a lot-area-per-unit, DU-per-acre or abutting-density rule limits units only.
+# Every brief whose lawful count comes from such a rule carries the ruling's marker and a BSF that is not units x 795; where the
+# verified figures give no envelope at all, the basis must label BSF = units x 795 a DESIGN FIGURE (seeded negative is caught).
+DENS_RX = re.compile(r"the lawful count under the town rule: (units = (net )?lot / [\d,]+ SF of (land|lot) per|[\d.]+ DU per acre|units = 2 \+ \(lot)")
+def _dens_defects(texts):
+    bad = []
+    for name, s in texts:
+        if not DENS_RX.search(s) or "the cap limits units only" in s: continue
+        m = re.search(r"^- (\d+) units", s, re.M); b = re.search(r"Ceiling \(max\): \$[\d,]+ \(([\d,]+) lawful BSF", s)
+        nofig = "no residential FAR or coverage in the verified figures" in s or "DESIGN FIGURE" in s
+        if nofig: continue
+        if "the density rule limits units only, the floor area stays the lawful envelope" not in s: bad.append(f"{name}: no density-ruling marker")
+        elif m and b and int(b.group(1).replace(",", "")) == int(m.group(1)) * 795: bad.append(f"{name}: BSF = units x 795")
+    return bad
+_densn = sum(1 for _, s in _T if DENS_RX.search(s) and "the cap limits units only" not in s)
+_dneg = [("seed", "- 6 units, the lawful count under the town rule: units = lot / 3,500 SF of land per unit (X); 4,770 SF buildable\n- Ceiling (max): $596,250 (4,770 lawful BSF x $125)")]
+_dbad = _dens_defects(_T)
+ok(not _dbad and len(_dens_defects(_dneg)) == 1, f"XT-DENS density rules limit units only: {_densn} density-count briefs carry the lawful envelope BSF or a labeled design figure{'' if not _dbad else ': ' + '; '.join(_dbad[:3])}")
