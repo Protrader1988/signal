@@ -549,7 +549,7 @@ PASS  XT7 hastings-on-hudson: release state matches town_release.json (HELD: not
 PASS  XT8 hastings-on-hudson: every parcel in a 6+ district is accounted for: 82 briefs + named set-asides {'public / institutional / exempt': 14, 'existing apartment buildings (class-411 equivalent)': 223, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 12, 'under 6 units as-of-right': 60, 'below the minimum lot area for every 6+ form': 69} = 460 of 460 district parcels; 3 parcels without a district on the layer named
 PASS  XT9 hastings-on-hudson: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 hoboken: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (76 briefs; districts ['C-2', 'R-1', 'R-2', 'R-3'])
-FAIL  XT2 hoboken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (26/76)
+PASS  XT2 hoboken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (76/76)
 PASS  XT3 hoboken: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 hoboken: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 hoboken: one brief file per finder row and no orphan briefs (76 files, 76 rows)
@@ -648,7 +648,7 @@ PASS  XT7 newark: release state matches town_release.json (HELD: not live until 
 PASS  XT8 newark: every parcel in a 6+ district is accounted for: 1727 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 288, 'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 16, 'public / institutional / exempt': 433, 'below the minimum lot area for every 6+ form': 4161} = 6625 of 6625 district parcels; 65 parcels without a district on the layer named
 PASS  XT9 newark: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-3 12329
 PASS  XT1 north-castle: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (8 briefs; districts ['CB-A', 'R-MF', 'R-MF-SS'])
-FAIL  XT2 north-castle: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (3/8)
+PASS  XT2 north-castle: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (8/8)
 PASS  XT3 north-castle: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 north-castle: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 north-castle: one brief file per finder row and no orphan briefs (8 files, 8 rows)
@@ -675,7 +675,7 @@ PASS  XT7 ossining: release state matches town_release.json (HELD: not live unti
 PASS  XT8 ossining: every parcel in a 6+ district is accounted for: 22 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 23, 'public / institutional / exempt': 2, 'below the minimum lot area for every 6+ form': 673, 'under 6 units as-of-right': 23} = 743 of 743 district parcels; 2 parcels without a district on the layer named
 PASS  XT9 ossining: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: OSV:NC-2 95, OSV:NC-1 48, OSV:CDD 26, OSV:PW-a 7, OSV:PW-b 45, OSV:VC 234, OSV:SP-n 33, OSV:PW-c 30, OSV:IR 9, OSV:P-O 60, OST:O-RM 7
 PASS  XT1 pelham: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['Bus-1', 'Bus-2', 'Res M', 'Res M-1'])
-FAIL  XT2 pelham: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (17/32)
+PASS  XT2 pelham: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
 PASS  XT3 pelham: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 pelham: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 2 recorded-sale context lines)
 PASS  XT5 pelham: one brief file per finder row and no orphan briefs (32 files, 32 rows)
@@ -684,7 +684,7 @@ PASS  XT7 pelham: release state matches town_release.json (HELD: not live until 
 PASS  XT8 pelham: every parcel in a 6+ district is accounted for: 32 briefs + named set-asides {'public / institutional / exempt': 6, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 70, 'existing apartment buildings (class-411 equivalent)': 7, 'under 6 units as-of-right': 15, 'below the minimum lot area for every 6+ form': 60} = 190 of 190 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 pelham: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 pleasantville: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (64 briefs; districts ['A-1'])
-FAIL  XT2 pleasantville: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/64)
+PASS  XT2 pleasantville: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (64/64)
 PASS  XT3 pleasantville: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 pleasantville: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 4 recorded-sale context lines)
 PASS  XT5 pleasantville: one brief file per finder row and no orphan briefs (64 files, 64 rows)
