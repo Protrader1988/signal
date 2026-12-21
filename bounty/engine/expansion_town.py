@@ -276,6 +276,9 @@ def run(slug):
                     rule_p["cov"] = eff; yard_note = f"; coverage {eff:.0%} after the {rule['yard_ft']} ft side and rear yards, taken on every side of the parcel shape (conservative), is below the {rule['cov']:.0%} cap"
         u, bsf, how = envelope(rule_p, lot)
         how = _ins(how, yard_note)
+        for sb in rule.get("street_bonus_units", []):   # e.g. Hoboken C-2: lot area / 330 plus one unit on Court Street (density count only)
+            if u is not None and re.search(sb["re"], (p.get("address") or "").upper()) and TS.LAWFUL_MARK in how and u < math.floor(bsf / (R.get("unit_divisor_override") or 795)) + 1:
+                u += sb["units"]; how = how + f"; plus {sb['units']} unit ({sb['why']})"
         fl = []
         ov = (p.get(R.get("overlay_field") or "") or "").strip()
         if ov: fl.append(R.get("overlay_flags", {}).get(ov, f"overlay {ov}: standards not in the verified pack (UNREAD)"))

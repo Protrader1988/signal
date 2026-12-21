@@ -8,59 +8,61 @@
  "unit_divisor": 795,
  "districts": {
   "R-MF": {
-   "cite": "\u00a7355-24B(1); \u00a7355-4 density-unit weighting",
-   "density_only": true,
+   "cite": "§355-24B(1); §355-4 density-unit weighting",
    "sfdu": 8333,
-   "note": "one density unit per 25,000 SF of NET lot area; an efficiency counts 1/3 of a density unit, so 8,333 SF per efficiency (units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land); net lot area deductions (\u00a7355-18) not measured, gross used; height cell lives only in the \u00a7355-21 schedule (unread), so no floor-area check"
+   "note": "no FAR (§355-21 residence schedule has no FAR column; none printed); site-level coverage 12% x 3 stories / 30 ft = 0.36 x lot envelope, before yards and the 50% open-space rule; units on density units (§355-4 weighting): one per 25,000 SF of NET lot area, an efficiency counting 1/3, so 8,333 SF per efficiency (an upper bound; net deductions not measured, gross used); density binds well before the envelope (ruling (a): units only); AFFH §355-24I: 10% at 10+ units, 50-year term, no fee-in-lieu, no bonus",
+   "cov": 0.12,
+   "stories": 3
   },
   "R-MF-A": {
-   "cite": "\u00a7355-25B(1)",
-   "density_only": true,
+   "cite": "§355-25B(1)",
    "sfdu": 4667,
-   "note": "one density unit per 14,000 SF of net land area: 4,667 SF per efficiency (units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land); gross lot used"
+   "note": "no FAR; Perimeter coverage 20% x 3 stories / 30 ft = 0.60 x lot envelope (sub-lot rows never apply to a whole site); one density unit per 14,000 SF of net land, 4,667 SF per efficiency (upper bound; gross used); density binds (ruling (a)); AFFH §355-24I",
+   "cov": 0.2,
+   "stories": 3
   },
   "R-MF-SS": {
-   "cite": "\u00a7355-28B",
+   "cite": "§355-28B",
    "far": 0.9,
    "note": "FAR 0.9 on net lot area, all units in a single structure; gross lot used (an upper bound)"
   },
   "CB-A": {
-   "cite": "\u00a7355-29B(2)(c), (5)",
+   "cite": "§355-29B(2)(c), (5)",
    "far": 0.18,
    "cov": 0.3,
    "stories": 2,
    "minlot": 130680,
-   "note": "multifamily is 20-40% of total floor area on the second story: residential floor area priced at 40% of FAR 0.45 (= 0.18 x lot); 3-acre minimum; at least 20% of dwellings AFFH (\u00a7355-24I)"
+   "note": "multifamily is 20-40% of total floor area on the second story: residential floor area priced at 40% of FAR 0.45 (= 0.18 x lot); 3-acre minimum; at least 20% of dwellings AFFH (§355-24I)"
   }
  },
  "excluded": {
   "R-MF-SCH": "excluded (verified)",
   "GCCFO": "excluded (verified)",
-  "R-4A": "one-family district (\u00a7355-5; verified exclusion)",
-  "R-2A": "one-family district (\u00a7355-5; verified exclusion)",
-  "R-1.5A": "one-family district (\u00a7355-5; verified exclusion)",
-  "R-1A": "one-family district (\u00a7355-5; verified exclusion)",
-  "R-3/4A": "one-family district (\u00a7355-5; verified exclusion)",
-  "R-1/2A": "one-family district (\u00a7355-5; verified exclusion)",
-  "R-10": "one-family district (\u00a7355-5; verified exclusion)",
-  "R-5": "one-family district (\u00a7355-5; verified exclusion)",
-  "R-2F": "two-family (\u00a7355-4)",
-  "CB-B": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "CB": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "RB": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "GB": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "NB": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "SC": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "OB": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "OBH": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "RO": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "DOB-20A": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "PLI": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "RELIP": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "PBO": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "PBO-2A": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "IND A": "verified exclusion (\u00a7\u00a7355-29/355-30)",
-  "IND AA": "verified exclusion (\u00a7\u00a7355-29/355-30)"
+  "R-4A": "one-family district (§355-5; verified exclusion)",
+  "R-2A": "one-family district (§355-5; verified exclusion)",
+  "R-1.5A": "one-family district (§355-5; verified exclusion)",
+  "R-1A": "one-family district (§355-5; verified exclusion)",
+  "R-3/4A": "one-family district (§355-5; verified exclusion)",
+  "R-1/2A": "one-family district (§355-5; verified exclusion)",
+  "R-10": "one-family district (§355-5; verified exclusion)",
+  "R-5": "one-family district (§355-5; verified exclusion)",
+  "R-2F": "two-family (§355-4)",
+  "CB-B": "verified exclusion (§§355-29/355-30)",
+  "CB": "verified exclusion (§§355-29/355-30)",
+  "RB": "verified exclusion (§§355-29/355-30)",
+  "GB": "verified exclusion (§§355-29/355-30)",
+  "NB": "verified exclusion (§§355-29/355-30)",
+  "SC": "verified exclusion (§§355-29/355-30)",
+  "OB": "verified exclusion (§§355-29/355-30)",
+  "OBH": "verified exclusion (§§355-29/355-30)",
+  "RO": "verified exclusion (§§355-29/355-30)",
+  "DOB-20A": "verified exclusion (§§355-29/355-30)",
+  "PLI": "verified exclusion (§§355-29/355-30)",
+  "RELIP": "verified exclusion (§§355-29/355-30)",
+  "PBO": "verified exclusion (§§355-29/355-30)",
+  "PBO-2A": "verified exclusion (§§355-29/355-30)",
+  "IND A": "verified exclusion (§§355-29/355-30)",
+  "IND AA": "verified exclusion (§§355-29/355-30)"
  },
  "held_districts": {
   "R-MF-DA": "grade corrected by the verification (not firm): FAR 0.4, 1 unit per 4,200 SF, not priced"
@@ -68,10 +70,10 @@
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],
- "parking": "per Article IX (\u00a7355-57); R-MF one-third to two-thirds enclosed (\u00a7355-24H(2)); CB-A shared-peak reduction up to 25% by the Planning Board",
+ "parking": "per Article IX (§355-57); R-MF one-third to two-thirds enclosed (§355-24H(2)); CB-A shared-peak reduction up to 25% by the Planning Board",
  "parking_source": "North Castle Ch. 355 Article IX",
  "town_lines": [
-  "AFFH per \u00a7355-24I in the R-MF districts and CB-A; a rule, not priced here"
+  "AFFH per §355-24I in the R-MF districts and CB-A; a rule, not priced here"
  ],
  "backbone": {
   "kind": "westchester_county",

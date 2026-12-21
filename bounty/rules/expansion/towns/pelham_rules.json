@@ -8,7 +8,7 @@
  "unit_divisor": 795,
  "districts": {
   "Res M": {
-   "cite": "\u00a798-45A(2); \u00a798-52; Article IX",
+   "cite": "§98-45A(2); §98-52; Article IX",
    "sfdu": 1600,
    "cov": 0.3,
    "stories": 3,
@@ -16,7 +16,7 @@
    "note": "1,600 SF of lot per unit; multifamily minimum lot 10,000 SF, width 100 ft; coverage 30%; 40 ft or 3 stories; 250 SF usable open space per unit"
   },
   "Res M-1": {
-   "cite": "\u00a798-57A(2); \u00a798-59; \u00a798-58; \u00a798-61",
+   "cite": "§98-57A(2); §98-59; §98-58; §98-61",
    "sfdu": 480,
    "cov": 0.37,
    "stories": 6,
@@ -24,14 +24,15 @@
    "note": "1 unit per 480 SF of site; coverage 37% at the lowest residential floor; 65 ft or 6 stories, and no point higher than twice its distance to the nearest Residence B-1 boundary (not measured); 100 ft or 1.5x height setback from Wolfs Lane / Sparks Ave (not applied)"
   },
   "Bus-1": {
-   "cite": "\u00a798-72A(1) (imports Residence M uses); \u00a798-79; \u00a798-74",
-   "density_only": true,
+   "cite": "§98-72A(1) (imports Residence M uses), A(16); §98-74B; §98-77; §98-79 (Village of Pelham Code Ch. 98, Article XII)",
+   "cov": 0.7,
+   "stories": 4,
    "sfdu": 1600,
    "minlot": 5000,
-   "note": "1,600 SF of lot per unit; height 40 ft with no story count printed, so no floor-area check; coverage 70% for residential stories"
+   "note": "Village of Pelham Business-1 (Pelham Manor standards never apply); no FAR exists for Business-1; coverage 70% for a residential story (81% for an exclusively nonresidential story); height 40 ft with no story cap for multifamily: 4 stories is an ENGINE CONVENTION (40 ft at 10 ft per story), not a code figure; 1,600 SF of lot per unit sets units only (ruling (a)); minimum lot 5,000 SF; Floating Zone §98-106.3 is discretionary, never as-of-right; Chapter 25 AFFH; parking 1.5 spaces per unit"
   },
   "Bus-2": {
-   "cite": "\u00a798-81A(1); \u00a798-88; \u00a798-83; \u00a798-86",
+   "cite": "§98-81A(1); §98-88; §98-83; §98-86",
    "sfdu": 625,
    "cov": 0.7,
    "stories": 4,
@@ -53,8 +54,8 @@
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],
- "parking": "1.5 spaces per unit (\u00a798-113B); Business-2 1.0 per unit (\u00a798-113B exception); M-1 1 per unit (\u00a798-69)",
- "parking_source": "Pelham Ch. 98 \u00a798-113B, \u00a798-69",
+ "parking": "1.5 spaces per unit (§98-113B); Business-2 1.0 per unit (§98-113B exception); M-1 1 per unit (§98-69)",
+ "parking_source": "Pelham Ch. 98 §98-113B, §98-69",
  "town_lines": [
   "Chapter 25 Affordable AFFH (L.L. No. 2-2026) applies as verified; a rule, not priced here"
  ],

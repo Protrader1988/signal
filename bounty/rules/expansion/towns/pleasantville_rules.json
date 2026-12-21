@@ -8,22 +8,24 @@
  "unit_divisor": 795,
  "districts": {
   "R-4": {
-   "cite": "\u00a7185-15A(6)",
+   "cite": "§185-15A(6)",
    "missing": true,
    "missing_label": "Schedule II / VII density and bulk cells UNREAD (G-4): multiple dwellings of 4+ units permitted, yield not printable"
   },
   "R-3": {
-   "cite": "\u00a7185-14A(4) (townhouses)",
+   "cite": "§185-14A(4) (townhouses)",
    "density_only": true,
    "minlot": 10000,
    "note": "townhouses only: max 18 per acre (2,420 SF of parcel per unit), minimum parcel 10,000 SF, max 10 per structure; Schedule II cells unread",
    "sfdu": 2420
   },
   "A-1": {
-   "cite": "\u00a7185-19A(17), H(2)",
-   "density_only": true,
+   "cite": "§185-19A(17), H(2); §185-36 Schedule VI (Ch. 185 through L.L. No. 3-2026)",
    "sfdu": 500,
-   "note": "residential above the ground floor; 500 SF of lot per unit; efficiency to 2BR only; Schedule VI envelope (FAR 2.0, 3 stories) rests on the 2017 redline and is not applied"
+   "note": "Schedule VI: FAR 2.0 governs (80% coverage x 3 stories / 36 ft = 2.4 does not bind); residential above the ground floor (ground-floor residential by special permit only), so residential floors are at most 80% x 2 upper stories = 1.6 FAR-equivalent within the 2.0 total (printed, total priced); Subarea 4 stories / 48 ft and the H(8) incentives are discretionary, not priced; 500 SF of lot per unit sets units only (ruling (a)); §185-44A: 10% AAFFH at 10+ units, 50-year term, no fee-in-lieu",
+   "far": 2.0,
+   "cov": 0.8,
+   "stories": 3
   }
  },
  "excluded": {
@@ -39,13 +41,13 @@
   "C-1": "no multifamily as-of-right (verified exclusion)",
   "C-2": "no multifamily as-of-right (verified exclusion)",
   "OB": "no multifamily as-of-right (verified exclusion)",
-  "R-1": "one-family (\u00a7185-11; verified exclusion)",
-  "R": "one-family (\u00a7185-10)",
-  "RR": "one-family (\u00a7185-9)",
-  "A-2": "residential by special permit only (\u00a7185-20C(3))",
-  "M-1": "no residential (\u00a7185-23)",
-  "B": "no residential (\u00a7185-21)",
-  "B-1": "residential by special permit only, nonprofit limited-income (\u00a7185-22C(4))"
+  "R-1": "one-family (§185-11; verified exclusion)",
+  "R": "one-family (§185-10)",
+  "RR": "one-family (§185-9)",
+  "A-2": "residential by special permit only (§185-20C(3))",
+  "M-1": "no residential (§185-23)",
+  "B": "no residential (§185-21)",
+  "B-1": "residential by special permit only, nonprofit limited-income (§185-22C(4))"
  },
  "held_districts": {
   "C-O": "code-tier read still owed",
@@ -56,10 +58,10 @@
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],
- "parking": "R-4: not less than 1.5x nor more than 2.5x as many spaces as units (\u00a7185-15A(6)(h))",
- "parking_source": "Pleasantville Ch. 185 \u00a7185-15A(6)(h)",
+ "parking": "R-4: not less than 1.5x nor more than 2.5x as many spaces as units (§185-15A(6)(h))",
+ "parking_source": "Pleasantville Ch. 185 §185-15A(6)(h)",
  "town_lines": [
-  "\u00a7185-44A: at least 10% AAFFH units in every multifamily development of 10 or more units; a rule, not priced here"
+  "§185-44A: at least 10% AAFFH units in every multifamily development of 10 or more units; a rule, not priced here"
  ],
  "backbone": {
   "kind": "westchester_county",
