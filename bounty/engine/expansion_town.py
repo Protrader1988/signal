@@ -70,7 +70,7 @@ def envelope(R, lot):
             u = math.floor(bsf / div); lc = None; dc = None
             if f.get("sfdu"):
                 u2 = math.floor(lot / f["sfdu"])
-                if u2 < u: u, bsf = u2, u2 * div; lc = f"units = lot / {f['sfdu']:,} SF of lot per unit ({f['cite']})"
+                if u2 < u: u = u2; lc = f"units = lot / {f['sfdu']:,} SF of lot per unit ({f['cite']}); the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a), density path
                 else: dc = f"{u2} units at {f['sfdu']:,} SF of lot per unit ({f['cite']})"
             if f.get("cap_units") and u > f["cap_units"]: u = f["cap_units"]; lc = f"the {f['cap_units']}-unit cap of the {f['name']} form ({f['cite']}); the cap limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a): a unit cap caps units, never floor area
             txt = (f"{f['name']} ({f['cite']}): {f['cov']:.0%} coverage x {res} residential floor{'s' if res != 1 else ''}"
@@ -83,6 +83,7 @@ def envelope(R, lot):
     return envelope_simple(R, lot)
 
 def envelope_simple(R, lot):
+    M = "; the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"
     if R.get("tiers"):   # lot-size tiers (e.g. under 1 acre / 1 acre and over): the tier the lot falls in governs
         for t in R["tiers"]:
             if lot < t.get("max_lot", float("inf")):
@@ -101,11 +102,14 @@ def envelope_simple(R, lot):
         how = (f"{R['cite']}: units = largest n with ({E['base']:,} + {E['add']:,} x (n-1)) x (1 + {E['step']:.0%} x (n-1)) SF <= lot" if E["step"] else
                f"{R['cite']}: {E['base']:,} SF of lot for the first {k} units plus {E['add']:,} SF per additional unit")
         lc = f"the {R['cite']} lot-area schedule ({n} units)"
-        if R.get("cov") and R.get("stories"):
-            u2 = math.floor(R["cov"] * lot * R["stories"] / div)
+        if R.get("cov") and R.get("stories"):   # Dec 20 ruling (a): the schedule limits units only; BSF is the lawful coverage x stories envelope
+            env = R["cov"] * lot * R["stories"]
+            u2 = math.floor(env / div)
             if u2 < u: u = u2; lc = None; how += f" ({n} units by the code schedule)"
+            else: lc += M
             how += f"; capped by {R['cov']:.0%} principal-building coverage x {R['stories']} stories"
-        return u, u * div, how + f"; BSF = units x {div}" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else "")
+            return u, env, how + f"; BSF = {R['cov']:.0%} coverage x lot x {R['stories']} stories (lawful envelope)" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else "")
+        return u, u * div, how + f"; BSF = units x {div} (DESIGN FIGURE: the verified figures give no coverage-and-height or FAR envelope)" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else "")
     if R.get("density_only"):   # the verified figures give land per unit but no residential FAR or coverage: units from density, BSF = units x divisor
         div = R.get("unit_divisor_override") or 795
         if lot < R.get("minlot", 0): return None, None, f"below the {R['minlot']:,} SF minimum lot ({R['cite']})"
@@ -131,12 +135,12 @@ def envelope_simple(R, lot):
     if R.get("sfdu"):
         u2 = math.floor(lot * R.get("net", 1.0) / R["sfdu"])
         if u2 >= u: dc = f"{u2} units at {R['sfdu']:,} SF of {'net ' if R.get('net') else ''}land per unit ({R['cite']})"
-        if u2 < u: u, bsf = u2, u2 * div; lc = f"units = {'net ' if R.get('net') else ''}lot / {R['sfdu']:,} SF of land per unit ({R['cite']})"
+        if u2 < u: u = u2; lc = f"units = {'net ' if R.get('net') else ''}lot / {R['sfdu']:,} SF of land per unit ({R['cite']}); the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a), density path
         how += f"; units capped at {R['sfdu']:,} SF of land per unit"
     if R.get("max_du_acre"):
         u3 = math.floor(lot / 43560 * R["max_du_acre"])
         if u3 >= u and (dc is None or u3 < int(dc.split()[0])): dc = f"{u3} units at {R['max_du_acre']} DU per acre ({R['cite']})"
-        if u3 < u: u, bsf = u3, u3 * div; lc = f"{R['max_du_acre']} DU per acre ({R['cite']})"
+        if u3 < u: u = u3; lc = f"{R['max_du_acre']} DU per acre ({R['cite']}); the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a), density path
         how += f"; units capped at {R['max_du_acre']} DU per acre"
     if R.get("cap_units") and u > R["cap_units"]:
         u = R["cap_units"]; how += f"; as-of-right ceiling {R['cap_units']} DU per development (units only; the floor area stays the lawful envelope)"; lc = f"the as-of-right ceiling of {R['cap_units']} DU per development ({R['cite']}); the cap limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a)
@@ -305,7 +309,7 @@ def run(slug):
             worst = max(nb, key=nb.get); cap = nb[worst]; lot = e["lot_sf"]
             u2 = math.floor(lot / cap); e["abutting_cap"] = cap
             if u2 < e["units"]:
-                e["units"], e["bsf"] = u2, u2 * (R.get("unit_divisor") or 795)
+                e["units"] = u2   # Dec 20 ruling (a): the abutting-district density limits units only; bsf stays the lawful envelope
                 e["envelope_basis"] = re.sub(r"; (LAWFUL COUNT|DENSITY ALLOWS): .*$", "", e["envelope_basis"]) + f"; {AB['cite']}: the most restrictive abutting residential district is {worst} at {cap:,} SF of lot area per unit, so units cap at {u2}; LAWFUL COUNT: {u2} units at {cap:,} SF of lot area per unit ({AB['cite']}, abutting {worst})"
             else:
                 e["envelope_basis"] = _ins(e["envelope_basis"], f"; {AB['cite']}: most restrictive abutting residential district {worst} ({cap:,} SF/unit) does not bind")

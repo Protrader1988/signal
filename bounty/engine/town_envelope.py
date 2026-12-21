@@ -112,9 +112,9 @@ def env_far(r, lot):
         net = lot * r.get("net", 1.0); per = r["sfdu_big"] if r.get("big") and lot > r["big"] else r["sfdu"]
         u2 = math.floor(net / per)
         bind = u2 < u
-        if bind: u = u2; bsf = u * DIV
+        if bind: u = u2   # Dec 20 ruling (a): the density rule limits units only; bsf stays the lawful envelope
         how += f"; units capped at {per:,} SF of {'net ' if r.get('net') else ''}land per unit"
-        if bind: return u, bsf, f"{r['cite']}: {how}" + (f"; {r['note']}" if r.get("note") else "") + f"; LAWFUL COUNT: units = {'net ' if r.get('net') else ''}lot / {per:,} SF of land per unit ({r['cite']})"
+        if bind: return u, bsf, f"{r['cite']}: {how}" + (f"; {r['note']}" if r.get("note") else "") + f"; LAWFUL COUNT: units = {'net ' if r.get('net') else ''}lot / {per:,} SF of land per unit ({r['cite']}); the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"
         return u, bsf, f"{r['cite']}: {how}; BSF / 795 SF avg gross where no town rule sets the count" + (f"; {r['note']}" if r.get("note") else "") + f"; DENSITY ALLOWS: {u2} units at {per:,} SF of {'net ' if r.get('net') else ''}land per unit ({r['cite']})"
     return u, bsf, f"{r['cite']}: {how}; BSF / 795 SF avg gross where no town rule sets the count" + (f"; {r['note']}" if r.get("note") else "")
 # Table 43-8 Note 4 tiers for lots of 1 acre or more in the Map B maximum height district (Muse item B, Dec 18). Walking distance is over public street sidewalks;

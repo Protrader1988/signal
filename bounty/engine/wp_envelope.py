@@ -20,10 +20,10 @@ for p in csv.DictReader(open(os.path.join(ROOT, "snapshot/white-plains/parcels.c
         else: sfdu_note = ""
         units = math.floor(lot / sfdu)
         cap = d["coverage"] * lot * d["stories"] if d.get("stories") else None
-        bsf = min(units * DIV, cap) if cap else units * DIV
+        bsf = cap if cap else units * DIV   # Dec 20 ruling (a): the density rule limits units only; bsf is the lawful coverage x stories envelope
         if cap and cap < units * DIV: units = math.floor(cap / DIV)
         capped = bool(cap and cap < math.floor(lot / sfdu) * DIV)
-        basis = f"{sfdu} SF/DU" + (f", capped by {d['coverage']:.0%} coverage x {d['stories']} stories; DENSITY ALLOWS: {math.floor(lot / sfdu)} units at {sfdu:,} SF of lot per dwelling unit (White Plains Zoning Ordinance §5.3 dimensional schedule, {z})" if capped else f"; LAWFUL COUNT: units = lot / {sfdu:,} SF of lot per dwelling unit (White Plains Zoning Ordinance §5.3 dimensional schedule, {z})")
+        basis = f"{sfdu} SF/DU" + (f", capped by {d['coverage']:.0%} coverage x {d['stories']} stories; DENSITY ALLOWS: {math.floor(lot / sfdu)} units at {sfdu:,} SF of lot per dwelling unit (White Plains Zoning Ordinance §5.3 dimensional schedule, {z})" if capped else f"; LAWFUL COUNT: units = lot / {sfdu:,} SF of lot per dwelling unit (White Plains Zoning Ordinance §5.3 dimensional schedule, {z}){"; the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)" if cap else '; BSF = units x 795 (DESIGN FIGURE: no coverage-and-stories envelope in the verified schedule)'}")
     else:
         bsf = d["far"] * lot; units = math.floor(bsf / DIV); basis = f"FAR {d['far']} (R/N/C)"; sfdu_note = ""
     if units < 6: continue   # town test: 6+ units as-of-right

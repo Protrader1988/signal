@@ -44,12 +44,12 @@ def env(d, lot, pk, geom=None):
         if lot < 10000: return None, None, "below RMF-10 10,000 SF minimum lot", ""
         u = math.floor(lot / 1200); cap = 0.40 * lot * 3; lc = f"; LAWFUL COUNT: units = lot / 1,200 SF/DU (Att. 1, RMF-10)"
         if u * DIV > cap: lc = f"; DENSITY ALLOWS: {u} units at 1,200 SF/DU (Att. 1, RMF-10)"; u = math.floor(cap / DIV)
-        return u, u * DIV, "Att. 1: 1,200 SF/DU; 3 stories / 42 ft; 40% coverage" + lc, ""
+        return u, cap, "Att. 1: 1,200 SF/DU; 3 stories / 42 ft; 40% coverage; BSF = 40% coverage x lot x stories (lawful envelope)" + lc + ("; the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)" if "LAWFUL COUNT" in lc else ""), ""   # Dec 20 ruling (a)
     if d == "RMF-15":
         if lot < 15000: return None, None, "below RMF-15 15,000 SF minimum lot", ""
         u = 2 + math.floor((lot - 4500) / 660); cap = 0.40 * lot * 7; lc = "; LAWFUL COUNT: units = 2 + (lot - 4,500 SF) / 660 SF/DU (Att. 1, RMF-15: 2,250 SF/DU for the first two units, 660 SF/DU after)"
         if u * DIV > cap: lc = f"; DENSITY ALLOWS: {u} units at 2,250 SF/DU for the first two + 660 SF/DU after (Att. 1, RMF-15)"; u = math.floor(cap / DIV)
-        return u, u * DIV, "Att. 1: 2,250 SF/DU for the first two units + 660 SF/DU after; 70 ft (read as 7 stories, inference); 40% coverage" + lc, ""
+        return u, cap, "Att. 1: 2,250 SF/DU for the first two units + 660 SF/DU after; 70 ft (read as 7 stories, inference); 40% coverage; BSF = 40% coverage x lot x stories (lawful envelope)" + lc + ("; the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)" if "LAWFUL COUNT" in lc else ""), ""   # Dec 20 ruling (a)
     if d == "TOD-1":
         bsf = 8.0 * lot
         fl = "below the 15,000 SF / 100 ft TOD-1 minimum: as-of-right only as part of an assembly on the block" if lot < 15000 else ""
