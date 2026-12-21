@@ -135,14 +135,16 @@
    "density_only": true,
    "sfdu": 1245,
    "minlot": 2500,
-   "note": "B-2 Shadyside: multifamily above the first story; 35 du/ac; 4 stories / 45 ft; no FAR or coverage stated, so no floor-area check"
+   "note": "B-2 Shadyside: multifamily above the first story; 35 du/ac; 4 stories / 45 ft; no FAR or coverage stated, so no floor-area check",
+   "design_bsf_note": "§240-130D (Ch. 240 through Dec 15, 2025; Muse live read Dec 20, 2026) states no FAR and no coverage for B-2, only height (4 stories / 45 ft, residential above the first floor) and density (35 DU/ac), so no lawful floor-area envelope is computable; BSF = units x 795 SF avg gross"
   },
   "MCRD": {
    "cite": "§240-123B, C(1), D(1)(f), E",
-   "density_only": true,
    "sfdu": 1742,
    "minlot": 653400,
-   "note": "single parcel only (Block 91, Lot 1); 25 du/ac; 5 stories / 55 ft from the parking-deck roof; multifamily above the first story; 15-acre minimum tract"
+   "note": "§240-123 (Ch. 240 through Dec 15, 2025; Muse live read Dec 20, 2026): coverage 80% by buildings and impervious material on the roof of the parking deck; residential 5 stories / 55 ft measured from the deck roof; 25 DU/ac sets units only (ruling (a)); FAR 0.30 applies to a single nonresidential use only; single parcel only (Block 91, Lot 1); 15-acre minimum tract",
+   "cov": 0.8,
+   "stories": 5
   }
  },
  "excluded": {

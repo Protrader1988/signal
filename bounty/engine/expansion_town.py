@@ -383,7 +383,7 @@ def run(slug):
         lines += [f"- {x}" for x in R.get("town_lines", [])]
         lines += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",
                   "## 3. Price",
-                  *TS.price_section(bsf, PF, None if askv is None else f"{'broker-confirmed ' if basis == 'BROKER-CONFIRMED' else 'listing '}{ask[1]}; {ask[2]}"),
+                  *TS.price_section(bsf, PF, None if askv is None else f"{'broker-confirmed ' if basis == 'BROKER-CONFIRMED' else 'listing '}{ask[1]}; {ask[2]}", R["districts"].get(e["district"], {}).get("design_bsf_note") if isinstance(R["districts"].get(e["district"]), dict) else None),
                   *([f"- {ap_txt}"] if ap_txt else []),
                   *([f"- {ctx}"] if ctx else []),
                   f"- Assessed value: {av_ref}",

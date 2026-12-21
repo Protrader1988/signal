@@ -59,12 +59,15 @@ def price_fields(bsf, ask, basis):
     out.update({"ask": ask, "psf": psf, "band": b, "screen": f"{basis} {b}; opening offer $80-$100/BSF, ceiling $125 max"})
     return out
 
-def price_section(bsf, PF, ask_desc=None):
+def price_section(bsf, PF, ask_desc=None, design_note=None):
     """Section 3 head lines, the same in every town brief: the two lines, the ceiling (max) at $125 with the standard ceiling at $120 alongside
     (the most payable, not offers), the opening offer band at $80-$100, and the ask (active, with $/BSF at ask and its band) or the off-market statement."""
+    # Dec 21 (ruling (a)): where the governing text sets no floor-area envelope at all, the BSF is a design figure and is printed as one, never as lawful BSF
+    lab = "design BSF" if design_note else "lawful BSF"
     L = [f"- Two lines: screen / track at ${SCREEN_LINE}/BSF; ceilings at ${CEILING_STANDARD}/BSF standard, never above ${CEILING_MAX}/BSF: the most payable, not offers",
-         f"- Ceiling (max): ${PF['ceiling_125']:,.0f} ({int(bsf):,} lawful BSF x ${CEILING_MAX}), with the standard ceiling ${PF['ceiling_120']:,.0f} ({int(bsf):,} lawful BSF x ${CEILING_STANDARD}) alongside; the most payable, not an offer; no price input values the site",
-         f"- Opening offer: ${PF['opening_low']:,.0f}\u2013${PF['opening_high']:,.0f} (lawful BSF \u00d7 ${OPEN_LOW}\u2013${OPEN_HIGH}); offers start here and negotiate up toward the ceiling"]
+         f"- Ceiling (max): ${PF['ceiling_125']:,.0f} ({int(bsf):,} {lab} x ${CEILING_MAX}), with the standard ceiling ${PF['ceiling_120']:,.0f} ({int(bsf):,} {lab} x ${CEILING_STANDARD}) alongside; the most payable, not an offer; no price input values the site",
+         f"- Opening offer: ${PF['opening_low']:,.0f}\u2013${PF['opening_high']:,.0f} ({lab} \u00d7 ${OPEN_LOW}\u2013${OPEN_HIGH}); offers start here and negotiate up toward the ceiling"]
+    if design_note: L.insert(2, f"- Ceiling basis: DESIGN FIGURE, not lawful BSF: {design_note}; named open item")
     if PF["ask"] is not None:
         L.append(f"- Active ask: ${PF['ask']:,.0f} ({ask_desc}); ${PF['psf']:,.2f}/BSF at ask: {PF['band']} (OFFERABLE at or under ${CEILING_MAX}, IN-SCREEN ${CEILING_MAX} to ${SCREEN_LINE}, OVER-SCREEN above ${SCREEN_LINE}); the live number the opening offer negotiates against")
     else:
