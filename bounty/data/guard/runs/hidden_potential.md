@@ -1,17 +1,11 @@
-# Guarded run: hidden_potential (2026-12-21T04:07:19Z)
+# Guarded run: hidden_potential (2026-12-21T19:55:29Z)
 
 ## Input changes since last run (hidden_potential)
 
-Last run: 2026-12-21T03:12:17Z at code e1d1cc7d. Inputs watched: 116 files under bounty/data/onmarket_watch.json, bounty/rules/expansion.
+Last run: 2026-12-21T04:07:19Z at code 173577a9. Inputs watched: 116 files under bounty/data/onmarket_watch.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/hoboken_rules.json: 4,974 bytes, 16 keys -> 5,511 bytes, 16 keys
-- RESIZED bounty/rules/expansion/towns/pelham_rules.json: 3,183 bytes, 16 keys -> 3,546 bytes, 16 keys
-- RESIZED bounty/rules/expansion/towns/pleasantville_rules.json: 3,424 bytes, 16 keys -> 3,772 bytes, 16 keys
-- RESIZED bounty/rules/expansion/towns/scarsdale_rules.json: 3,625 bytes, 17 keys -> 4,169 bytes, 17 keys
-- RESIZED bounty/rules/expansion/towns/stamford_rules.json: 12,452 bytes, 20 keys -> 13,670 bytes, 20 keys
-- RESIZED bounty/rules/expansion/towns/tarrytown_rules.json: 5,585 bytes, 16 keys -> 5,891 bytes, 16 keys
-- RESIZED bounty/rules/expansion/towns/yorktown_rules.json: 2,846 bytes, 16 keys -> 3,256 bytes, 16 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (hidden_potential)
 
