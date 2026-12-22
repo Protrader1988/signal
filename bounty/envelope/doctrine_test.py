@@ -111,4 +111,22 @@ shown = {b: r["shape"] for r in FC for b in r["bbls"].split("+") if "teardown ta
 ok(not f3 and {"2023080015", "2022830001"} <= set(shown) and all(re.search(r"built FAR [\d.]+ of standard [\d.]+ = \d+% built", v) for v in shown.values()),
    f"DR6 F3 admits filed teardown targets: no open offmarket.csv target is excluded for its built ratio; {len(shown)} enter as teardowns with the ratio printed (26 Bruckner: {shown.get('2023080015', 'MISSING')[-60:]}; 250 Willis: {shown.get('2022830001', 'MISSING')[-60:]}) (excluded: {f3[:3] or 'none'})")
 
+# DR7 THE LADDER (Nikko, Dec 22): every Bronx brief that prints a ceiling also prints the ladder: the ask (or none), the ceiling in dollars at $125 / $120,
+# the $100 and $80/BSF rungs in dollars with the % against the ask, and the units with the ZR §23-52 basis; each figure recomputed from the brief's own BSF.
+def ladder_bad(md):
+    bad = []
+    for k, t in md.items():
+        if "Ceiling (max)" not in t: continue
+        b = re.search(r"Ceiling \(max\): ([\d,]+) lawful BSF", t); lad = re.search(r"Ladder · improvement rungs below the ceiling [^\n]*at \$100/BSF: \$([\d,]+), ([^;]+); at \$80/BSF: \$([\d,]+), ([^\n]+)", t)
+        ce = re.search(r"Ladder · ceiling, our maximum \(not an opening offer\): \$([\d,]+) at \$125/BSF absolute; \$([\d,]+) at \$120/BSF standard", t)
+        if not (b and lad and ce and "Ladder · ask: " in t and re.search(r"Ladder · units: \d+ lawful as-of-right units \(standard-tier BSF [\d,]+ / 680 per ZR §23-52", t)): bad.append(f"{k}: ladder line missing"); continue
+        B = int(b.group(1).replace(",", "")); f = lambda x: int(x.replace(",", ""))
+        if abs(f(lad.group(1)) - B * 100) > 50 or abs(f(lad.group(3)) - B * 80) > 50 or abs(f(ce.group(1)) - B * 125) > 63 or abs(f(ce.group(2)) - B * 120) > 60: bad.append(f"{k}: rung not BSF x rate")
+        a = re.search(r"Ladder · ask: \$([\d,]+) = ", t)
+        if a and not re.match(r"\d+\.\d% (below|above) ask", lad.group(2)): bad.append(f"{k}: % against the ask missing")
+    return bad
+_lb = ladder_bad(MD)
+ok(not _lb and ladder_bad({"seed.md": "- Ceiling (max): 1,000 lawful BSF x $125 = $125,000"}),
+   f"DR7 the ladder (Dec 22): every Bronx brief with a ceiling prints the ask, the ceiling at $125 / $120, the $100 and $80/BSF rungs with the % against the ask, and the ZR §23-52 units, recomputed from its own BSF ({sum(1 for t in MD.values() if 'Ceiling (max)' in t)} briefs; bad: {_lb[:3] or 'none'})")
+
 print(f"DOCTRINE TESTS: {'PASS' if not FAILS else f'{FAILS} FAILED'}"); sys.exit(1 if FAILS else 0)

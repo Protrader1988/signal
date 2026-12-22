@@ -38,7 +38,7 @@ for r in latest.values():
     out.append({"address": r["address"], "bbl": bbl, "zoning": r["zoning"], "filed": r["date"], "owner": r.get("owner_name", ""),
                 "bsf_std": int(round(bsf)), "lawful_units_std": law, "bsf_aff": int(round(aff)) if aff else "",
                 "lawful_units_aff": law_a if law_a is not None else "", "aff_source": "finder envelope (bsf_aff), same lot" if aff else "no finder row for this exact lot set: affordable tier not computed",
-                "ceiling_125": o125, "ceiling_120": o120, "rung_100": round(bsf * 100), "rung_80": round(bsf * 80), "opening_low": round(bsf * 80), "opening_high": round(bsf * 100),   # the ladder (Dec 22): no ask on an off-market filing, so no % below ask "land_per_unit_125": round(o125 / law), "prior_units_795": old, "prior_land_per_unit_125_795": round(o125 / old) if old else "",
+                "ceiling_125": o125, "ceiling_120": o120, "rung_100": round(bsf * 100), "rung_80": round(bsf * 80), "opening_low": round(bsf * 80), "opening_high": round(bsf * 100), "land_per_unit_125": round(o125 / law), "prior_units_795": old, "prior_land_per_unit_125_795": round(o125 / old) if old else "",
                 "resurrected": "Y" if old < 150 <= law else "",
                 "geometry_check": (f"verified tax-map geometry on file ({GEOM[bbl]['lot']['lot_sf']:,} SF)" if bbl in GEOM else "no verified geometry on file: MapPLUTO lot"),
                 "far_row": (lambda m: m.group(0) if m else "")(re.search(r"FAR row: [^=;]*", r.get("notes", ""))),

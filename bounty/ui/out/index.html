@@ -62,7 +62,7 @@ const passing=l=>(l.band||l.screen)==='OFFERABLE';   // two lines (Dec 18): an a
 // THE LADDER (Nikko, Dec 22): ask and $/BSF; ceiling $125 absolute / $120 standard; the $100 and $80/BSF rungs with the % below the ask; units with their basis
 const pctA=(l,v)=>l.acq?`${Math.abs((l.acq-v)/l.acq*100).toFixed(1)}% ${l.acq>=v?'below':'above'} ask`:'no ask';
 const unitBasis=l=>l.tk==='bronx'?'lawful as-of-right units (standard-tier BSF / 680 per ZR §23-52)':`per ${l.town} density/massing rules`+(l.ub==='design'?' (design scenario @795; the code read sets no density count)':'');
-const offerTxt=l=>`ceiling ${m(l.c125)} at $125/BSF absolute, ${m(l.c120)} at $120/BSF standard (the most payable, not opening offers); rungs ${m(l.ohi)} at $100/BSF (${pctA(l,l.ohi)}), ${m(l.olo)} at $80/BSF (${pctA(l,l.olo)}): the $80\u2013$100 opening band`;
+const offerTxt=l=>`ceiling ${m(l.c125)} at $125/BSF absolute, ${m(l.c120)} at $120/BSF standard (the most payable, not opening offers); rungs ${m(l.ohi)} at $100/BSF (${pctA(l,l.ohi)}), ${m(l.olo)} at $80/BSF (${pctA(l,l.olo)}): the $80\u2013$100 opening offer band`;
 function status(l){
   if(l.tk==='bronx'&&l.rec==='NO ACTUAL PRICE')return `Off-market, no price input: ${offerTxt(l)}`+(l.offer?' · offer on file is a reference only':'');
   if(l.tk==='bronx'){const g=l.gate==='NOT READ'?' · live map read required before deciding':/^READ/.test(l.gate||'')?' · live map read logged':'';return `${l.rec}${l.psf!=null?` at $${Math.round(l.psf)}/BSF`:''}${g}`}
