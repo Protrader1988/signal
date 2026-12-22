@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-21T20:28:19Z
+# BOUNTY integrity — 2026-12-22T04:44:14Z
 
-**CONFLICTS**: 30 named conflicts
+**CONFLICTS**: 40 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -39,6 +39,18 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **pipeline.csv** line 36: line 36 has 9 fields, header has 8 → quote any value containing a comma
 - **pipeline.csv** line 37: line 37 has 9 fields, header has 8 → quote any value containing a comma
 - **screen.csv**: expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score → restore the columns (downstream readers use them)
+
+## stale (10)
+- **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+- **listings.csv** line 3 · 1716 Barnes Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+- **listings.csv** line 4 · 1831 Paulding Avenue: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+- **listings.csv** line 5 · 2468 St Raymonds Avenue: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+- **listings.csv** line 6 · 129 E 233rd Street: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+- **listings.csv** line 7 · 524 N Terrace Avenue: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+- **listings.csv** line 8 · 652-654 Noble Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+- **listings.csv** line 9 · 111 Calhoun Pl: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+- **listings.csv** line 10 · 203-205 Lenox Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+- **listings.csv** line 11 · 556 Westside Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
 
 ## status (3)
 - **evaluated.csv** line 157 · 2800 Webster Avenue · BBL 2032730109: ledger says SOLD (2026-06-11) but evaluated.csv line 157 still carries it → mark SOLD in evaluated.csv (or remove from targets)

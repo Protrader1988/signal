@@ -1,12 +1,13 @@
 {
- "generated_utc": "2026-12-21T20:28:19Z",
+ "generated_utc": "2026-12-22T04:44:14Z",
  "verdict": "CONFLICTS",
- "count": 30,
+ "count": 40,
  "acris_good_through": "2026-11-30",
  "by_check": {
   "schema": 10,
   "duplicate": 2,
   "status": 3,
+  "stale": 10,
   "sale-price": 8,
   "church": 4,
   "board": 3
@@ -146,6 +147,96 @@
    "address": "3817 Bailey Ave",
    "detail": "ledger says UNDER CONTRACT (date ?) but evaluated.csv line 197 still carries it",
    "fix": "mark UNDER CONTRACT in evaluated.csv (or remove from targets)"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 2,
+   "bbl": "",
+   "address": "1815 Schieffelin Ave",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 3,
+   "bbl": "",
+   "address": "1716 Barnes Ave",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 4,
+   "bbl": "",
+   "address": "1831 Paulding Avenue",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 5,
+   "bbl": "",
+   "address": "2468 St Raymonds Avenue",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 6,
+   "bbl": "",
+   "address": "129 E 233rd Street",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 7,
+   "bbl": "",
+   "address": "524 N Terrace Avenue",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 8,
+   "bbl": "",
+   "address": "652-654 Noble Ave",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 9,
+   "bbl": "",
+   "address": "111 Calhoun Pl",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 10,
+   "bbl": "",
+   "address": "203-205 Lenox Ave",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
+  },
+  {
+   "check": "stale",
+   "file": "listings.csv",
+   "row": 11,
+   "bbl": "",
+   "address": "556 Westside Ave",
+   "detail": "status unstated not re-checked since 2026-11-21 (31 days)",
+   "fix": "re-check listing status"
   },
   {
    "check": "sale-price",
