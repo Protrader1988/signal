@@ -2,7 +2,7 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-22T12:17:26Z at code 573ab733a. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-22T12:13:37Z at code b85fa920d. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
 - RESIZED bounty/data/finder_candidates.csv: 3,848,134 bytes, 13,014 rows -> 4,562,029 bytes, 13,014 rows
@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-22T12:17:26Z · finished 2026-12-22T12:18:48Z · code 573ab733a
+Started 2026-12-22T12:23:03Z · finished 2026-12-22T12:23:50Z · code 573ab733a
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,855 rows (12855 not in the current finder).
 Brief count reconciliation: 160 brief files = 160 briefs.csv rows = 155 with a verdict (17 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 159 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 160 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-22 12:18 UTC
+Briefs generated in this run: 160 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-22 12:23 UTC
 
 ```
 == brief_test.mjs
@@ -366,7 +366,7 @@ PASS  XT9 ardsley: every district code on the parcel join is ledgered (firm, exc
 PASS  XT1 bedford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (129 briefs; districts ['CB', 'NB', 'PB-O', 'PB-R', 'VA'])
 PASS  XT2 bedford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (129/129)
 PASS  XT3 bedford: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 bedford: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 bedford: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 bedford: one brief file per finder row and no orphan briefs (129 files, 129 rows)
 PASS  XT6 bedford: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 bedford: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -384,7 +384,7 @@ PASS  XT9 briarcliff-manor: every district code on the parcel join is ledgered (
 PASS  XT1 bridgeport: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (7650 briefs; districts ['DX1', 'DX2', 'MX1', 'MX2', 'MXN', 'NX2', 'NX3', 'NX4', 'RX1', 'RX2'])
 PASS  XT2 bridgeport: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (7650/7650)
 PASS  XT3 bridgeport: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 bridgeport: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 543 recorded-sale context lines)
+FAIL  XT4 bridgeport: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 543 recorded-sale context lines)
 PASS  XT5 bridgeport: one brief file per finder row and no orphan briefs (7650 files, 7650 rows)
 PASS  XT6 bridgeport: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 bridgeport: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -393,7 +393,7 @@ PASS  XT9 bridgeport: every district code on the parcel join is ledgered (firm, 
 PASS  XT1 bronxville: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (45 briefs; districts ['Business A', 'Business B', 'Residence B', 'Residence C', 'Residence D'])
 PASS  XT2 bronxville: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (45/45)
 PASS  XT3 bronxville: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 bronxville: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 3 recorded-sale context lines)
+FAIL  XT4 bronxville: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 3 recorded-sale context lines)
 PASS  XT5 bronxville: one brief file per finder row and no orphan briefs (45 files, 45 rows)
 PASS  XT6 bronxville: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 bronxville: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -402,7 +402,7 @@ PASS  XT9 bronxville: every district code on the parcel join is ledgered (firm, 
 PASS  XT1 clifton: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (3 briefs; districts ['R-B2', 'R-B3'])
 PASS  XT2 clifton: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (3/3)
 PASS  XT3 clifton: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 clifton: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 clifton: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 clifton: one brief file per finder row and no orphan briefs (3 files, 3 rows)
 PASS  XT6 clifton: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 clifton: release state matches town_release.json (released)
@@ -411,7 +411,7 @@ PASS  XT9 clifton: every district code on the parcel join is ledgered (firm, exc
 PASS  XT1 cortlandt: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (33 briefs; districts ['DNO', 'MOD'])
 PASS  XT2 cortlandt: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (33/33)
 PASS  XT3 cortlandt: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 cortlandt: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 cortlandt: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 cortlandt: one brief file per finder row and no orphan briefs (33 files, 33 rows)
 PASS  XT6 cortlandt: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 cortlandt: release state matches town_release.json (released)
@@ -429,7 +429,7 @@ PASS  XT9 croton-on-hudson: every district code on the parcel join is ledgered (
 PASS  XT1 danbury: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (1060 briefs; districts ['D-TOD', 'MU-TOD', 'RH-3', 'RH3', 'RMF-4', 'RMF-6', 'RMF4', 'RR10'])
 PASS  XT2 danbury: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (1060/1060)
 PASS  XT3 danbury: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 danbury: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (1 active asks, 40 recorded-sale context lines)
+FAIL  XT4 danbury: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (1 active asks, 40 recorded-sale context lines)
 PASS  XT5 danbury: one brief file per finder row and no orphan briefs (1060 files, 1060 rows)
 PASS  XT6 danbury: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 danbury: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -447,7 +447,7 @@ PASS  XT9 darien: every district code on the parcel join is ledgered (firm, excl
 PASS  XT1 dobbs-ferry: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (163 briefs; districts ['B', 'CP', 'DB', 'DG', 'DT', 'MDR-H', 'MF-1', 'MF-2'])
 PASS  XT2 dobbs-ferry: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (163/163)
 PASS  XT3 dobbs-ferry: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 dobbs-ferry: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 15 recorded-sale context lines)
+FAIL  XT4 dobbs-ferry: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 15 recorded-sale context lines)
 PASS  XT5 dobbs-ferry: one brief file per finder row and no orphan briefs (163 files, 163 rows)
 PASS  XT6 dobbs-ferry: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 dobbs-ferry: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -456,7 +456,7 @@ PASS  XT9 dobbs-ferry: every district code on the parcel join is ledgered (firm,
 PASS  XT1 eastchester: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (23 briefs; districts ['M1500', 'M350', 'M700', 'ORB', 'RTD'])
 PASS  XT2 eastchester: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (23/23)
 PASS  XT3 eastchester: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 eastchester: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 3 recorded-sale context lines)
+FAIL  XT4 eastchester: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 3 recorded-sale context lines)
 PASS  XT5 eastchester: one brief file per finder row and no orphan briefs (23 files, 23 rows)
 PASS  XT6 eastchester: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 eastchester: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -465,7 +465,7 @@ PASS  XT9 eastchester: every district code on the parcel join is ledgered (firm,
 PASS  XT1 edgewater: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (25 briefs; districts ['B-2', 'CBD', 'MXD-1', 'MXD-2', 'MXD-3', 'R-3', 'R-4', 'R-5'])
 PASS  XT2 edgewater: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (25/25)
 PASS  XT3 edgewater: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 edgewater: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 edgewater: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 edgewater: one brief file per finder row and no orphan briefs (25 files, 25 rows)
 PASS  XT6 edgewater: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 edgewater: release state matches town_release.json (released)
@@ -474,7 +474,7 @@ PASS  XT9 edgewater: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 elmsford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['B', 'R-3'])
 PASS  XT2 elmsford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
 PASS  XT3 elmsford: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 elmsford: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 4 recorded-sale context lines)
+FAIL  XT4 elmsford: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 4 recorded-sale context lines)
 PASS  XT5 elmsford: one brief file per finder row and no orphan briefs (32 files, 32 rows)
 PASS  XT6 elmsford: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 elmsford: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -492,7 +492,7 @@ PASS  XT9 fairfield: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 fort-lee: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (9 briefs; districts ['C-1B', 'R-5A', 'R-6'])
 PASS  XT2 fort-lee: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (9/9)
 PASS  XT3 fort-lee: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 fort-lee: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 fort-lee: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 fort-lee: one brief file per finder row and no orphan briefs (9 files, 9 rows)
 PASS  XT6 fort-lee: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 fort-lee: release state matches town_release.json (released)
@@ -501,7 +501,7 @@ PASS  XT9 fort-lee: every district code on the parcel join is ledgered (firm, ex
 PASS  XT1 greenburgh: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (30 briefs; districts ['CA', 'M-14', 'M-174', 'M-6'])
 PASS  XT2 greenburgh: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (30/30)
 PASS  XT3 greenburgh: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 greenburgh: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 1 recorded-sale context lines)
+FAIL  XT4 greenburgh: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 1 recorded-sale context lines)
 PASS  XT5 greenburgh: one brief file per finder row and no orphan briefs (30 files, 30 rows)
 PASS  XT6 greenburgh: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 greenburgh: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -510,7 +510,7 @@ PASS  XT9 greenburgh: every district code on the parcel join is ledgered (firm, 
 PASS  XT1 greenwich: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (285 briefs; districts ['CGB', 'CGBR', 'GB', 'GBO', 'LB', 'LBR-2'])
 PASS  XT2 greenwich: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (285/285)
 PASS  XT3 greenwich: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 greenwich: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 4 recorded-sale context lines)
+FAIL  XT4 greenwich: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 4 recorded-sale context lines)
 PASS  XT5 greenwich: one brief file per finder row and no orphan briefs (285 files, 285 rows)
 PASS  XT6 greenwich: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 greenwich: release state matches town_release.json (released)
@@ -519,7 +519,7 @@ PASS  XT9 greenwich: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 harrison: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['GA', 'MF', 'MFR'])
 PASS  XT2 harrison: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
 PASS  XT3 harrison: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 harrison: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 2 recorded-sale context lines)
+FAIL  XT4 harrison: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 2 recorded-sale context lines)
 PASS  XT5 harrison: one brief file per finder row and no orphan briefs (32 files, 32 rows)
 PASS  XT6 harrison: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 harrison: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -528,7 +528,7 @@ PASS  XT9 harrison: every district code on the parcel join is ledgered (firm, ex
 PASS  XT1 hastings-on-hudson: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (82 briefs; districts ['CC', 'MR-1.5', 'MR-2.5', 'MR-C', 'MR-O'])
 PASS  XT2 hastings-on-hudson: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (82/82)
 PASS  XT3 hastings-on-hudson: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 hastings-on-hudson: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 6 recorded-sale context lines)
+FAIL  XT4 hastings-on-hudson: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 6 recorded-sale context lines)
 PASS  XT5 hastings-on-hudson: one brief file per finder row and no orphan briefs (82 files, 82 rows)
 PASS  XT6 hastings-on-hudson: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 hastings-on-hudson: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -537,7 +537,7 @@ PASS  XT9 hastings-on-hudson: every district code on the parcel join is ledgered
 PASS  XT1 hoboken: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (76 briefs; districts ['C-2', 'R-1', 'R-2', 'R-3'])
 PASS  XT2 hoboken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (76/76)
 PASS  XT3 hoboken: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 hoboken: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 hoboken: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 hoboken: one brief file per finder row and no orphan briefs (76 files, 76 rows)
 PASS  XT6 hoboken: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 hoboken: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -555,7 +555,7 @@ PASS  XT9 irvington: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 jersey-city: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (495 briefs; districts ['NC-1', 'NC-2', 'R-2', 'R-3', 'RC-1', 'RC-2', 'RC-3', 'WPD'])
 PASS  XT2 jersey-city: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (495/495)
 PASS  XT3 jersey-city: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 jersey-city: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 jersey-city: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 jersey-city: one brief file per finder row and no orphan briefs (495 files, 495 rows)
 PASS  XT6 jersey-city: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 jersey-city: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -564,7 +564,7 @@ PASS  XT9 jersey-city: every district code on the parcel join is ledgered (firm,
 PASS  XT1 larchmont: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (25 briefs; districts ['MF', 'RB'])
 PASS  XT2 larchmont: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (25/25)
 PASS  XT3 larchmont: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 larchmont: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 larchmont: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 larchmont: one brief file per finder row and no orphan briefs (25 files, 25 rows)
 PASS  XT6 larchmont: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 larchmont: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -573,7 +573,7 @@ PASS  XT9 larchmont: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 mamaroneck: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (28 briefs; districts ['MMT:B-R', 'MMT:R-TA', 'MMV:RM-2', 'MMV:RM-3'])
 PASS  XT2 mamaroneck: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (28/28)
 PASS  XT3 mamaroneck: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 mamaroneck: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 mamaroneck: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 mamaroneck: one brief file per finder row and no orphan briefs (28 files, 28 rows)
 PASS  XT6 mamaroneck: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 mamaroneck: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -582,7 +582,7 @@ PASS  XT9 mamaroneck: every district code on the parcel join is ledgered (firm, 
 PASS  XT1 montclair: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (80 briefs; districts ['C-1', 'C-3', 'N-C', 'OR-3', 'OR-4', 'R-3'])
 PASS  XT2 montclair: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (80/80)
 PASS  XT3 montclair: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 montclair: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 montclair: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 montclair: one brief file per finder row and no orphan briefs (80 files, 80 rows)
 PASS  XT6 montclair: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 montclair: release state matches town_release.json (released)
@@ -591,7 +591,7 @@ PASS  XT9 montclair: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 mount-kisco: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (16 briefs; districts ['CN', 'RM-10', 'RM-12', 'RM-29'])
 PASS  XT2 mount-kisco: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (16/16)
 PASS  XT3 mount-kisco: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 mount-kisco: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 3 recorded-sale context lines)
+FAIL  XT4 mount-kisco: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 3 recorded-sale context lines)
 PASS  XT5 mount-kisco: one brief file per finder row and no orphan briefs (16 files, 16 rows)
 PASS  XT6 mount-kisco: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 mount-kisco: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -609,7 +609,7 @@ PASS  XT9 mount-pleasant: every district code on the parcel join is ledgered (fi
 PASS  XT1 new-canaan: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (62 briefs; districts ['BUSA', 'BUSB', 'BUSC'])
 PASS  XT2 new-canaan: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (62/62)
 PASS  XT3 new-canaan: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 new-canaan: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 5 recorded-sale context lines)
+FAIL  XT4 new-canaan: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 5 recorded-sale context lines)
 PASS  XT5 new-canaan: one brief file per finder row and no orphan briefs (62 files, 62 rows)
 PASS  XT6 new-canaan: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 new-canaan: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -618,7 +618,7 @@ PASS  XT9 new-canaan: every district code on the parcel join is ledgered (firm, 
 PASS  XT1 new-castle: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (4 briefs; districts ['MFR-M'])
 PASS  XT2 new-castle: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (4/4)
 PASS  XT3 new-castle: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 new-castle: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 new-castle: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 new-castle: one brief file per finder row and no orphan briefs (4 files, 4 rows)
 PASS  XT6 new-castle: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 new-castle: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -627,7 +627,7 @@ PASS  XT9 new-castle: every district code on the parcel join is ledgered (firm, 
 PASS  XT1 newark: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (1727 briefs; districts ['C-1', 'C-2', 'C-3', 'INST', 'MX-1', 'MX-2', 'MX-3', 'R-4', 'R-5', 'R-6'])
 PASS  XT2 newark: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (1727/1727)
 PASS  XT3 newark: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 newark: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 newark: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 newark: one brief file per finder row and no orphan briefs (1727 files, 1727 rows)
 PASS  XT6 newark: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 newark: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -636,7 +636,7 @@ PASS  XT9 newark: every district code on the parcel join is ledgered (firm, excl
 PASS  XT1 north-castle: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (8 briefs; districts ['CB-A', 'R-MF', 'R-MF-SS'])
 PASS  XT2 north-castle: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (8/8)
 PASS  XT3 north-castle: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 north-castle: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 north-castle: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 north-castle: one brief file per finder row and no orphan briefs (8 files, 8 rows)
 PASS  XT6 north-castle: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 north-castle: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -645,7 +645,7 @@ PASS  XT9 north-castle: every district code on the parcel join is ledgered (firm
 PASS  XT1 norwalk: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (161 briefs; districts ['CD-3', 'CD-3C', 'CD-3W', 'CD-4', 'CD-4W'])
 PASS  XT2 norwalk: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (161/161)
 PASS  XT3 norwalk: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 norwalk: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 7 recorded-sale context lines)
+FAIL  XT4 norwalk: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 7 recorded-sale context lines)
 PASS  XT5 norwalk: one brief file per finder row and no orphan briefs (161 files, 161 rows)
 PASS  XT6 norwalk: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 norwalk: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -654,7 +654,7 @@ PASS  XT9 norwalk: every district code on the parcel join is ledgered (firm, exc
 PASS  XT1 ossining: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (22 briefs; districts ['OST:GB', 'OST:MF', 'OST:N-C', 'OSV:MF-2'])
 PASS  XT2 ossining: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (22/22)
 PASS  XT3 ossining: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 ossining: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 1 recorded-sale context lines)
+FAIL  XT4 ossining: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 1 recorded-sale context lines)
 PASS  XT5 ossining: one brief file per finder row and no orphan briefs (22 files, 22 rows)
 PASS  XT6 ossining: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 ossining: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -663,7 +663,7 @@ PASS  XT9 ossining: every district code on the parcel join is ledgered (firm, ex
 PASS  XT1 pelham: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['Bus-1', 'Bus-2', 'Res M', 'Res M-1'])
 PASS  XT2 pelham: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
 PASS  XT3 pelham: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 pelham: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 2 recorded-sale context lines)
+FAIL  XT4 pelham: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 2 recorded-sale context lines)
 PASS  XT5 pelham: one brief file per finder row and no orphan briefs (32 files, 32 rows)
 PASS  XT6 pelham: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 pelham: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -672,7 +672,7 @@ PASS  XT9 pelham: every district code on the parcel join is ledgered (firm, excl
 PASS  XT1 pleasantville: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (64 briefs; districts ['A-1'])
 PASS  XT2 pleasantville: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (64/64)
 PASS  XT3 pleasantville: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 pleasantville: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 4 recorded-sale context lines)
+FAIL  XT4 pleasantville: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 4 recorded-sale context lines)
 PASS  XT5 pleasantville: one brief file per finder row and no orphan briefs (64 files, 64 rows)
 PASS  XT6 pleasantville: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 pleasantville: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -690,7 +690,7 @@ PASS  XT9 ridgefield: every district code on the parcel join is ledgered (firm, 
 PASS  XT1 rye: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (21 briefs; districts ['B-2', 'RA-1', 'RA-2', 'RA-3', 'RA-4'])
 PASS  XT2 rye: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (21/21)
 PASS  XT3 rye: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 rye: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 rye: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 rye: one brief file per finder row and no orphan briefs (21 files, 21 rows)
 PASS  XT6 rye: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 rye: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -699,7 +699,7 @@ PASS  XT9 rye: every district code on the parcel join is ledgered (firm, exclude
 PASS  XT1 scarsdale: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (17 briefs; districts ['Business A', 'PUD-1.0', 'VCO-2.0', 'VCR-2.0'])
 PASS  XT2 scarsdale: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (17/17)
 PASS  XT3 scarsdale: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 scarsdale: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 scarsdale: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 scarsdale: one brief file per finder row and no orphan briefs (17 files, 17 rows)
 PASS  XT6 scarsdale: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 scarsdale: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -708,7 +708,7 @@ PASS  XT9 scarsdale: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 sleepy-hollow: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (94 briefs; districts ['C-2', 'R-5'])
 PASS  XT2 sleepy-hollow: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (94/94)
 PASS  XT3 sleepy-hollow: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 sleepy-hollow: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 5 recorded-sale context lines)
+FAIL  XT4 sleepy-hollow: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 5 recorded-sale context lines)
 PASS  XT5 sleepy-hollow: one brief file per finder row and no orphan briefs (94 files, 94 rows)
 PASS  XT6 sleepy-hollow: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 sleepy-hollow: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -717,7 +717,7 @@ PASS  XT9 sleepy-hollow: every district code on the parcel join is ledgered (fir
 PASS  XT1 somers: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (2 briefs; districts ['PH'])
 PASS  XT2 somers: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (2/2)
 PASS  XT3 somers: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 somers: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 somers: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 somers: one brief file per finder row and no orphan briefs (2 files, 2 rows)
 PASS  XT6 somers: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 somers: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -726,7 +726,7 @@ PASS  XT9 somers: every district code on the parcel join is ledgered (firm, excl
 PASS  XT1 stamford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (381 briefs; districts ['C-B', 'C-C', 'C-I', 'C-L', 'C-N', 'NX-D', 'R-5', 'R-H', 'R-HD', 'R-MF', 'RM-1', 'TCD-D'])
 PASS  XT2 stamford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (381/381)
 PASS  XT3 stamford: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 stamford: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 10 recorded-sale context lines)
+FAIL  XT4 stamford: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 10 recorded-sale context lines)
 PASS  XT5 stamford: one brief file per finder row and no orphan briefs (381 files, 381 rows)
 PASS  XT6 stamford: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 stamford: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -735,7 +735,7 @@ PASS  XT9 stamford: every district code on the parcel join is ledgered (firm, ex
 PASS  XT1 tarrytown: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (4 briefs; districts ['M-1', 'M-2'])
 PASS  XT2 tarrytown: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (4/4)
 PASS  XT3 tarrytown: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 tarrytown: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 tarrytown: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 tarrytown: one brief file per finder row and no orphan briefs (4 files, 4 rows)
 PASS  XT6 tarrytown: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 tarrytown: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -744,7 +744,7 @@ PASS  XT9 tarrytown: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 tuckahoe: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (4 briefs; districts ['AP 3'])
 PASS  XT2 tuckahoe: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (4/4)
 PASS  XT3 tuckahoe: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 tuckahoe: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 tuckahoe: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 tuckahoe: one brief file per finder row and no orphan briefs (4 files, 4 rows)
 PASS  XT6 tuckahoe: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 tuckahoe: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -753,7 +753,7 @@ PASS  XT9 tuckahoe: every district code on the parcel join is ledgered (firm, ex
 PASS  XT1 weehawken: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (13 briefs; districts ['R/B-1', 'R/B-2'])
 PASS  XT2 weehawken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (13/13)
 PASS  XT3 weehawken: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 weehawken: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
+FAIL  XT4 weehawken: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 weehawken: one brief file per finder row and no orphan briefs (13 files, 13 rows)
 PASS  XT6 weehawken: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 weehawken: release state matches town_release.json (released)
@@ -762,7 +762,7 @@ PASS  XT9 weehawken: every district code on the parcel join is ledgered (firm, e
 PASS  XT1 westport: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (182 briefs; districts ['BCD', 'BCD/H', 'BPD', 'CPD', 'DD2', 'DDD2', 'DDD4', 'GBD', 'GBD/S', 'HSD', 'RBD', 'RORD1', 'RORD2', 'RORD3', 'RPOD'])
 PASS  XT2 westport: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (182/182)
 PASS  XT3 westport: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 westport: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 5 recorded-sale context lines)
+FAIL  XT4 westport: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 5 recorded-sale context lines)
 PASS  XT5 westport: one brief file per finder row and no orphan briefs (182 files, 182 rows)
 PASS  XT6 westport: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 westport: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -771,7 +771,7 @@ PASS  XT9 westport: every district code on the parcel join is ledgered (firm, ex
 PASS  XT1 yorktown: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (10 briefs; districts ['R-3'])
 PASS  XT2 yorktown: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (10/10)
 PASS  XT3 yorktown: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
-PASS  XT4 yorktown: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 2 recorded-sale context lines)
+FAIL  XT4 yorktown: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 2 recorded-sale context lines)
 PASS  XT5 yorktown: one brief file per finder row and no orphan briefs (10 files, 10 rows)
 PASS  XT6 yorktown: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 yorktown: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
@@ -799,8 +799,8 @@ PASS  FH4 the not-found answer names exactly what was searched; town cards read 
 PASS  FH5 an expansion-town address (15 Olean St, Norwalk) loads the town shards on demand and opens its HELD lot page
 PASS  FH6 a town carried as a verified negative answers for every parcel: '92 Half Mile Road Darien' opens its parcel page with the town-wide answer, basis and verification (got #ans-1: '92 HALF MILE ROAD\n\nDarien · parcel 02-024-00\n\nAnswer\nTOWN-WIDE: zero as-of-right 6+ routes (verified negative)\nWhy\nevery')
 == schema_test.py
-PASS  TS1 every built finder row passes the closed town-stage schema (17872 rows, 53 towns; failing: [])
-PASS  TS2 every built brief passes the text rules: two-lines, ceiling (max) and opening-offer lines, no retired wording ($125-approvals tier; $120 / $125 as an offer), $200-250 band, named open items, no rent / tax / NOI / debt input (17872 briefs; failing: [])
+FAIL  TS1 every built finder row passes the closed town-stage schema (17872 rows, 53 towns; failing: ['bedford 72.5-1-51', 'bedford 84.14-1-1', 'bedford 82.12-1-5', 'bedford 49.19-2-19', 'bedford 60.7-2-37', 'bedford 84.7-2-5', 'bedford 71.12-2-3', 'bedford 60.7-2-38'])
+FAIL  TS2 every built brief passes the text rules: two-lines, ceiling (max) and opening-offer lines, no retired wording ($125-approvals tier; $120 / $125 as an offer), $200-250 band, named open items, no rent / tax / NOI / debt input (17872 briefs; failing: ['bedford 72.5-1-51', 'bedford 84.14-1-1', 'bedford 82.12-1-5', 'bedford 49.19-2-19', 'bedford 60.7-2-37', 'bedford 84.7-2-5', 'bedford 71.12-2-3', 'bedford 60.7-2-38'])
 PASS  TS3 rule 1: a price basis outside LIVE ASK / BROKER-CONFIRMED / NO ACTUAL PRICE is rejected (a recorded sale is not a basis) (negative test: 4/4 seeded violations rejected)
 PASS  TS4 rule 2: off-market carries no price input; a recorded sale is display-only, with no $/BSF, band or verdict; ceiling and opening offer are the two-lines math (negative test: 8/8 seeded violations rejected)
 PASS  TS5 rule 2: two lines (Dec 18, as clarified): the ceiling (max) is BSF x $125 with the standard ceiling BSF x $120 alongside and the opening offer BSF x $80-$100; the $125-approvals tier and $120 / $125 as an offer cannot be written (negative test: 10/10 seeded violations rejected)
@@ -877,4 +877,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 791 PASS / 3 FAIL (counted from the lines above; code 573ab733a, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 750 PASS / 44 FAIL (counted from the lines above; code 573ab733a, clean committed tree for engine, envelope and rules at run start)
