@@ -58,7 +58,7 @@ for t in towns:
             cap = float(ENV[x["printkey"]]["abutting_cap"]); u2 = math.floor(lot / cap)
             if u is not None and u2 < u: u = u2   # Dec 20 ruling (a): the abutting density limits units only; bsf stays the lawful envelope
         for sb in rr.get("street_bonus_units", []):   # Hoboken C-2: plus one unit on Court Street, only where the density rule set the count
-            if u is not None and re.search(sb["re"], (snap[x["printkey"]].get(B0.get("address_field", "address")) or x.get("address") or "").upper()) and u == math.floor(lot / rr["sfdu"]): u += sb["units"]
+            if u is not None and re.search(sb["re"], (snap[x["printkey"]].get(B0.get("address_field", "address")) or x.get("address") or "").upper()) and u == math.floor(lot / rr.get("sfdu", (rr.get("forms") or [{}])[0].get("sfdu", 1))) and u < math.floor(bsf / 795): u += sb["units"]   # only where the density rule (not the 795 fit) set the count
         if u != int(x["units"]) or int(bsf) != int(x["bsf"]) or int(x["units"]) < 6: bad2.append(x["printkey"])
     ok(not bad2, f"XT2 {t}: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied ({len(fin) - len(bad2)}/{len(fin)})")
     B = R["backbone"]
@@ -161,7 +161,7 @@ def _dens_defects(texts):
         m = re.search(r"^- (\d+) units", s, re.M); b = re.search(r"Ceiling \(max\): \$[\d,]+ \(([\d,]+) lawful BSF", s)
         nofig = "no residential FAR or coverage in the verified figures" in s or "DESIGN FIGURE" in s
         if nofig: continue
-        if "the density rule limits units only, the floor area stays the lawful envelope" not in s: bad.append(f"{name}: no density-ruling marker")
+        if "the density rule limits units only, the floor area stays the lawful envelope" not in s and "the town density rule governs the count (Nikko's ruling, Dec 21)" not in s: bad.append(f"{name}: no density-ruling marker")
         elif m and b and int(b.group(1).replace(",", "")) == int(m.group(1)) * 795: bad.append(f"{name}: BSF = units x 795")
     return bad
 _densn = sum(1 for _, s in _T if DENS_RX.search(s) and "the cap limits units only" not in s)
