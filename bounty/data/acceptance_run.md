@@ -863,7 +863,7 @@ PASS  AP2 every seeded defect is refused with the target byte-identical and the 
 PASS  AP3 the inbox-append workflow runs the route under the guard (byte-identical rollback on failure) and commits only after commit-ok
 APPEND TESTS: PASS
 == units_test.py
-PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13012 figures checked, 0 wrong
+PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13011 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (160) unit-basis lines, tier lines and 795 labels: 2302 figures checked, 0 wrong
 FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 417 figures checked, 36 wrong; first: offmarket.csv 2026-12-21 367 Grand Concourse: no §23-52 label
