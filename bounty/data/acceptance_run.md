@@ -6,6 +6,7 @@ Last run: 2026-12-22T04:57:34Z at code c82d52b7a. Inputs watched: 711 files unde
 Threshold for a resize line: more than 1% in bytes.
 
 - RESIZED bounty/inbox/evaluated.csv: 252,560 bytes, 449 rows -> 258,882 bytes, 449 rows
+- RESIZED bounty/inbox/underwriting.csv: 234,807 bytes, 89 rows -> 242,182 bytes, 89 rows
 
 ## Input-size guard (full_run)
 
@@ -13,9 +14,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-22T05:04:06Z · finished 2026-12-22T05:05:06Z · code 921e21e5e
+Started 2026-12-22T05:02:45Z · finished 2026-12-22T05:04:31Z · code 94c64549f
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,855 rows (12855 not in the current finder).
 Brief count reconciliation: 160 brief files = 160 briefs.csv rows = 155 with a verdict (17 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 159 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 160 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-22 05:04 2026-12-22 05:05 UTC
+Briefs generated in this run: 160 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-22 05:03 2026-12-22 05:04 UTC
 
 ```
 == brief_test.mjs
@@ -891,4 +892,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 797 PASS / 2 FAIL (counted from the lines above; code 921e21e5e, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 797 PASS / 2 FAIL (counted from the lines above; code 94c64549f, clean committed tree for engine, envelope and rules at run start)
