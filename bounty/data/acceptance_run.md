@@ -8,6 +8,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/offmarket/index.csv: 6,338,887 bytes, 12,855 rows -> 6,528,564 bytes, 12,852 rows
 - RESIZED bounty/data/offmarket/promote.txt: 66 bytes -> 0 bytes
 - RESIZED bounty/inbox/offmarket.csv: 375,062 bytes, 305 rows -> 385,538 bytes, 311 rows
+- RESIZED bounty/inbox/zoning.csv: 599,239 bytes, 117 rows -> 611,405 bytes, 119 rows
 
 ## Input-size guard (full_run)
 
@@ -15,7 +16,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-22T15:32:28Z · finished 2026-12-22T15:34:03Z · code 053046a21
+Started 2026-12-22T16:12:19Z · finished 2026-12-22T16:13:53Z · code 72aff6cea
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
@@ -33,7 +34,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 161 brief files = 161 briefs.csv rows = 156 with a verdict (18 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 160 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-22 15:33 2026-12-22 15:34 UTC
+Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-22 16:13 UTC
 
 ```
 == brief_test.mjs
@@ -892,4 +893,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code 053046a21, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code 72aff6cea, clean committed tree for engine, envelope and rules at run start)
