@@ -1,8 +1,8 @@
-# Guarded run: ct_scan (2026-12-22T12:18:52Z)
+# Guarded run: ct_scan (2026-12-22T12:50:21Z)
 
 ## Input changes since last run (ct_scan)
 
-Last run: 2026-12-22T12:06:32Z at code b85fa920. Inputs watched: 116 files under bounty/data/history.json, bounty/rules/expansion.
+Last run: 2026-12-22T12:18:52Z at code 573ab733. Inputs watched: 116 files under bounty/data/history.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
