@@ -3,7 +3,7 @@
 Last run: 2026-12-21T21:40:24Z at code 6c313a4e2. Inputs watched: 28 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/zoning.csv: 588,626 bytes, 115 rows -> 598,474 bytes, 117 rows
 
 ## Input-size guard (envelope_batch)
 
@@ -65,5 +65,7 @@ $ node bounty/engine/envelope_batch.mjs
 ✗ LIST-2026-12-20-3 1016830050: not a Bronx BBL (1016830050): outside the Bronx-only scope
 ✓ LIST-2026-12-20-4 2024730008 → FITS fittable 65877 ratio 1.295
 ✓ LIST-2026-12-20-5 2030550056 → FITS fittable 49180 ratio 1.541
-envelope: 45 NYC rows written, 6 failed, 64 skipped (non-NYC or no BBL)
+✓ LIST-2026-12-21-1 2046570077 → FITS fittable 12625 ratio 1.329
+✓ LIST-2026-12-21-2 2023780061 → FITS fittable 36838 ratio 1.298
+envelope: 47 NYC rows written, 6 failed, 64 skipped (non-NYC or no BBL)
 ::warning::envelope write-back: 6 NYC rows could not be computed (named above)

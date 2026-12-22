@@ -1,4 +1,4 @@
-# Guarded run: finder (2026-12-22T04:44:34Z)
+# Guarded run: finder (2026-12-22T04:52:56Z)
 
 ## Input changes since last run (finder)
 
@@ -6,6 +6,7 @@ Last run: 2026-12-21T21:40:37Z at code 6c313a4e2. Inputs watched: 29 files under
 Threshold for a resize line: more than 1% in bytes.
 
 - RESIZED bounty/inbox/listings.csv: 54,799 bytes, 92 rows -> 58,370 bytes, 95 rows
+- RESIZED bounty/inbox/zoning.csv: 588,626 bytes, 115 rows -> 599,238 bytes, 117 rows
 
 ## Input-size guard (finder)
 
