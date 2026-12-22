@@ -33,9 +33,6 @@
   },
   "C-2": {
    "cite": "§196-19D, §196-19D(2)(d), §196-19E Use Table (Mixed-Use Buildings P; Residential Buildings C), eCode360 HO0741 version 2026-11-04 as corrected by the Dec 12, 2026 verbatim supplement",
-   "cov": 0.6,
-   "stories": 5,
-   "sfdu": 330,
    "street_bonus_units": [
     {
      "re": "\\bCOURT ST",
@@ -43,7 +40,17 @@
      "why": "one additional unit on Court Street, §196-19"
     }
    ],
-   "note": "firm in mixed-use form only; no FAR in §196-19; lot coverage 60% for principal buildings (corroborated; the §196-19D(2) text did not render by fetch: PENDING live-browser confirmation) x 5 stories / 52 ft = 3.00 FAR-equivalent total building BSF (priced); residential on the upper 4 floors over a commercial ground floor = 2.40 FAR-equivalent, printed alongside; density lot area / 330 sets units only (ruling (a)); Ch. 65A 10% set-aside does not attach to a strictly as-of-right permitted-use build (§65A-2B(5)); residential development fee 1.5% (§65B-4A(1)); parking §196-44: none for the first 5 units, 1 per unit after"
+   "forms": [
+    {
+     "name": "Mixed-Use Building (residential above a commercial ground floor)",
+     "cite": "§196-19D, §196-19D(2)(d), §196-19E",
+     "cov": 0.6,
+     "stories": 5,
+     "nonres": 1,
+     "sfdu": 330
+    }
+   ],
+   "note": "firm in mixed-use form only (Mixed-Use Buildings P; Residential Buildings C, §196-19E): priced on the residential floors under Ruling 1 (Dec 21): 60% coverage x 4 residential floors = 2.40 FAR-equivalent; total building 60% x 5 stories / 52 ft = 3.00 FAR-equivalent printed, not priced; no FAR in §196-19; the 60% coverage figure is corroborated but the §196-19D(2) text did not render by fetch: PENDING live-browser confirmation; density lot area / 330 (plus one unit on Court Street) sets units only (ruling (a)); Ch. 65A 10% set-aside does not attach to a strictly as-of-right permitted-use build (§65A-2B(5)); residential development fee 1.5% (§65B-4A(1)); parking §196-44: none for the first 5 units, 1 per unit after"
   }
  },
  "excluded": {

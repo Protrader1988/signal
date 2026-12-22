@@ -21,11 +21,18 @@
   },
   "A-1": {
    "cite": "§185-19A(17), H(2); §185-36 Schedule VI (Ch. 185 through L.L. No. 3-2026)",
-   "sfdu": 500,
-   "note": "Schedule VI: FAR 2.0 governs (80% coverage x 3 stories / 36 ft = 2.4 does not bind); residential above the ground floor (ground-floor residential by special permit only), so residential floors are at most 80% x 2 upper stories = 1.6 FAR-equivalent within the 2.0 total (printed, total priced); Subarea 4 stories / 48 ft and the H(8) incentives are discretionary, not priced; 500 SF of lot per unit sets units only (ruling (a)); §185-44A: 10% AAFFH at 10+ units, 50-year term, no fee-in-lieu",
-   "far": 2.0,
-   "cov": 0.8,
-   "stories": 3
+   "forms": [
+    {
+     "name": "Residential above the ground floor (ground-floor residential by special permit only)",
+     "cite": "§185-19A(17), H(2); §185-36 Schedule VI",
+     "cov": 0.8,
+     "stories": 3,
+     "far": 2.0,
+     "nonres": 1,
+     "sfdu": 500
+    }
+   ],
+   "note": "priced on the residential floors under Ruling 1 (Dec 21): 80% coverage x 2 upper stories = 1.60 FAR-equivalent, within the Schedule VI FAR 2.0 total (printed, not priced: the ground floor is not as-of-right residential); 3 stories / 36 ft; Subarea 4 stories / 48 ft and the H(8) incentives are discretionary, not priced; 500 SF of lot per unit sets units only (ruling (a)); §185-44A: 10% AAFFH at 10+ units, 50-year term, no fee-in-lieu"
   }
  },
  "excluded": {

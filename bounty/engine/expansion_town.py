@@ -64,7 +64,7 @@ def envelope(R, lot):
             st = f["stories"]
             if f.get("stories_rule"):   # e.g. Newark high-rise: 10 stories + 1 per additional 1,000 SF of lot area over 10,000 SF, max 20
                 r_ = f["stories_rule"]; st = min(r_["max"], r_["base"] + max(0, math.floor((lot - r_["over"]) / r_["per_sf"])))
-            res = st - f.get("nonres", 0)
+            res = st - f.get("nonres", 0)   # TS.MIXED_USE_RULE: a required non-residential ground floor is not residential floor area; the residential floors are priced
             bsf = f["cov"] * lot * res
             if f.get("far") is not None and f["far"] * lot < bsf: bsf = f["far"] * lot
             u = math.floor(bsf / div); lc = None; dc = None

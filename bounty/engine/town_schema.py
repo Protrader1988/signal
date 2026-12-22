@@ -19,7 +19,8 @@ class SchemaError(ValueError):
     pass
 
 PRICE_BASIS = ("LIVE ASK", "BROKER-CONFIRMED", "NO ACTUAL PRICE")
-CEILING_STANDARD, CEILING_MAX, SCREEN_LINE = 120, 125, 150   # two lines (Dec 18): ceilings (most payable) $120 standard, never above $125; screen / track at $150
+CEILING_STANDARD, CEILING_MAX, SCREEN_LINE = 120, 125, 150
+MIXED_USE_RULE = 'Ruling 1 (Nikko, Dec 21, 2026; one rule, platform-wide): the ceiling prices on the most floor area the code lawfully allows for residential use. Where a district caps the residential component separately from total floor area, the residential cap governs the priced BSF. Where the code requires a non-residential ground floor (residential above the ground floor only, or residential-only buildings not permitted as of right), the residential floors are the most floor area lawfully allowed for residential use and govern; the total lawful envelope prints alongside, not priced.'   # forms with "nonres" price residential floors only (expansion_town.envelope)   # two lines (Dec 18): ceilings (most payable) $120 standard, never above $125; screen / track at $150
 OPEN_LOW, OPEN_HIGH = 80, 100                                  # opening offers start at $80-$100/BSF and negotiate up toward the ceiling (Nikko, Dec 18)
 PRICE_LINES = "ceiling (max) $125/BSF with the standard ceiling $120/BSF alongside, the most payable, not offers; opening offer $80-$100/BSF; screen / track at $150/BSF"
 BANDS = ("OFFERABLE", "IN-SCREEN", "OVER-SCREEN")
