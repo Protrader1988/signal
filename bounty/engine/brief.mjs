@@ -200,11 +200,6 @@ export function brief(bbls) {
     `Fit: ${site.result.verdict} · fit ratio ${std.fitRatio ?? "n/a"} (fittable ${std.fittable == null ? "n/a" : sf(std.fittable)}) · height ${std.heights ? `${std.heights.base}' base / ${std.heights.height}' max` : "n/a"}`,
     `Included in governing: ${(site.result.included || []).length ? site.result.included.map((x) => `${x.tier} +${sf(x.delta)}`).join("; ") : "none"} · ${site.farRow}`,
     `Site-driven upside: ${upside.length ? upside.map((x) => `${x.tier}${x.delta ? " +" + sf(x.delta) : ""}`).join("; ") : "none"}`,
-    // Dec 22 ruling: a wide-street row that a zoning review computed but the Digital City Map has not verified prints as a flagged upside, never priced
-    ...(/narrow-assumed/.test(std.basis) ? zoning.filter((z) => bbls.some((b) => String(z.parcel_id || "").includes(String(b)))).flatMap((z) => {
-      const m = String(z.max_units_estimate || "").match(/Wide-street standard[^:]*:\s*(\d[\d,]*\s*x\s*[\d.]+\s*=\s*[\d,]+\s*BSF);\s*[\d,]+\s*\/\s*680\s*=\s*[\d.]+\s*so\s*(\d+)\s*units/i);
-      return m ? [`Flagged upside (zoning review ${z.id}, ${z.date}; not priced until the Digital City Map sheet for the frontage is read): wide-street row ${m[1]}, ${m[2]} units lawful max (ZR §23-52); the brief prices the narrow-assumed row`] : [];
-    }) : []),
     "Street classification:", ...streetLines,
     ...parkLines,
   ]]);
