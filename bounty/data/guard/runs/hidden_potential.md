@@ -1,8 +1,8 @@
-# Guarded run: hidden_potential (2026-12-22T12:50:24Z)
+# Guarded run: hidden_potential (2026-12-22T17:39:56Z)
 
 ## Input changes since last run (hidden_potential)
 
-Last run: 2026-12-22T12:18:55Z at code 573ab733. Inputs watched: 116 files under bounty/data/onmarket_watch.json, bounty/rules/expansion.
+Last run: 2026-12-22T12:50:24Z at code bdf06696. Inputs watched: 116 files under bounty/data/onmarket_watch.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
