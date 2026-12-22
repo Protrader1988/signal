@@ -251,7 +251,7 @@ function render(site) {
     ["Governing BSF", fmt(s.governing) + " SF", gov ? "envelope governs" : "FAR governs"],
     ["Units (std)", `${fmt(s.governingUnitsLawful)} <span class="muted" style="font-size:12px">lawful max, ZR §23-52</span>`, `${fmt(s.governingUnitsDesign795)} design scenario @795 SF avg gross (not as-of-right)`],
     [`${affLabel} BSF`, fmt(u.governing) + " SF", `${fmt(u.governingUnitsLawful)} lawful max (§23-52) · ${fmt(u.governingUnitsDesign795)} design @795`],
-    ...(r.price ? [["Price / BSF", "$" + fmt(r.price.perFittable), `${r.price.pass} · $${fmt(r.price.perBSF)} per ZFA SF · opening offer $${fmt(r.price.openingLow)}\u2013$${fmt(r.price.openingHigh)} ($80\u2013$100/BSF) · ceiling $${fmt(r.price.ceiling125)} max at $125, $${fmt(r.price.ceiling120)} standard at $120 · screen / track $150`]] : []),
+    ...(r.price ? [["Price / BSF", "$" + fmt(r.price.perFittable), `${r.price.pass} · $${fmt(r.price.perBSF)} per ZFA SF · opening offer $${fmt(r.price.openingLow)}\u2013$${fmt(r.price.openingHigh)} ($80\u2013$100/BSF) · ceiling $${fmt(r.price.ceiling125)} at $125/BSF absolute, $${fmt(r.price.ceiling120)} at $120/BSF standard (the most payable, not opening offers) · ladder: $${fmt(r.price.rung100)} at $100/BSF (${r.price.rung100VsAsk}), $${fmt(r.price.rung80)} at $80/BSF (${r.price.rung80VsAsk}) · units ${fmt(s.governingUnitsLawful)} lawful as-of-right (standard-tier BSF / 680 per ZR §23-52) · screen / track $150`]] : []),
   ].map(([k, v, sub]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(sub)}</div></div>`).join("");
 
   // tiers

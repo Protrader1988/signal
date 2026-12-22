@@ -280,6 +280,10 @@ export function analyze(lots, opts = {}) {
     result.price.pass = result.price.perFittable <= 125 ? "OFFERABLE" : result.price.perFittable <= 150 ? "IN-SCREEN" : "OVER-SCREEN";
     result.price.ceiling125 = Math.round(125 * s.governing); result.price.ceiling120 = Math.round(120 * s.governing);
     result.price.openingLow = Math.round(80 * s.governing); result.price.openingHigh = Math.round(100 * s.governing);
+    // THE LADDER (Nikko, Dec 22): the $100 and $80/BSF rungs below the ceiling, with the % below the ask
+    result.price.rung100 = Math.round(100 * s.governing); result.price.rung80 = Math.round(80 * s.governing);
+    const vs = (v) => `${Math.abs((opts.price - v) / opts.price * 100).toFixed(1)}% ${opts.price >= v ? "below" : "above"} ask`;
+    result.price.rung100VsAsk = vs(result.price.rung100); result.price.rung80VsAsk = vs(result.price.rung80);
   }
 
   // --- parking (constraint line) ---

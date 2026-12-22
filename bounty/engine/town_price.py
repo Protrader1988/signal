@@ -184,7 +184,7 @@ def run(town):
             lines.append("- Parking fee-in-lieu: 50% reduction applies to approvals Nov 1, 2025 to Jan 31, 2027 (Zoning Amendment 2026-05-27); stated as a fact, not priced")
         lines += [f"- Parking: {pk_txt}, in spaces ({pk_src}); bedroom mix not set, so the per-bedroom term prints as a rule; no parking cost",
                   "## 3. Price",
-                  *TS.price_section(bsf, PF, None if askv is None else f"listing {ask[1]}; {ask[2]}"),
+                  *TS.price_section(bsf, PF, None if askv is None else f"listing {ask[1]}; {ask[2]}", None, units, TS.town_unit_basis(NAMES[town], e.get('envelope_basis') or e.get('basis') or "", bsf)),   # Dec 22 ladder
                   *([f"- {ap_txt}"] if ap_txt else []),
                   *([f"- {ctx}"] if ctx else []),
                   f"- Assessed value: {av_ref}",
@@ -195,7 +195,7 @@ def run(town):
         text = "\n".join(lines) + "\n"
         row = {"town": town, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis_p,
                "ask": "" if askv is None else round(askv), "ask_basis": "" if ask is None else f"active ask {ask[1]}", "ask_per_bsf": "" if psf is None else round(psf, 2),
-               "ask_band": band or "", "ceiling_125": PF["ceiling_125"], "ceiling_120": PF["ceiling_120"], "opening_low": PF["opening_low"], "opening_high": PF["opening_high"], "price_lines": TS.PRICE_LINES, "market": PF["market"], "hard_low_psf": HL, "hard_high_psf": HH,
+               "ask_band": band or "", "ceiling_125": PF["ceiling_125"], "ceiling_120": PF["ceiling_120"], "rung_100": PF["rung_100"], "rung_80": PF["rung_80"], "opening_low": PF["opening_low"], "opening_high": PF["opening_high"], "price_lines": TS.PRICE_LINES, "market": PF["market"], "hard_low_psf": HL, "hard_high_psf": HH,
                "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": row_status}
         TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(town, pk, text)   # fail closed
         atomic_write(os.path.join(out_dir, pk.replace("/", "_") + ".md"), text)

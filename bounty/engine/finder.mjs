@@ -1,4 +1,6 @@
 // BOUNTY Bronx-wide opportunity finder (Job 6). One pass over every Bronx tax lot in the snapshot.
+const vsAsk = (ask, v) => ask ? `${Math.abs((ask - v) / ask * 100).toFixed(1)}% ${ask >= v ? "below" : "above"} ask` : "no ask (off-market)";   // the ladder's % against the ask (Dec 22)
+
 //
 // Off-market: underbuilt lots in as-of-right multifamily districts (R6 and up, commercial districts with an R6+
 // equivalent, MX), i.e. vacant, or building coverage <= 30%, or pre-1970 low-rise (<= 3 floors), or one-story,
@@ -115,6 +117,8 @@ function evaluate(bbls, kind, shape, extra = {}) {
     kind, shape, bbls: bbls.join("+"), address: lots.map((l) => l.address).join(" + "), district: [...new Set(lots.flatMap((l) => l.districts))].join("/"),
     lot_sf: site.summary.lotArea, bsf_std: t.governing, bsf_aff: u.governing, units_design_795: t.governingUnitsDesign795, units_lawful: t.governingUnitsLawful,
     fittable_sf: t.fittable ?? "", fit_verdict: site.result.verdict, ceiling_125: Math.round(ceil125), ceiling_120: Math.round(ceil120), opening_low: Math.round(t.governing * OPEN_LO), opening_high: Math.round(t.governing * OPEN_HI),
+    rung_100: Math.round(t.governing * 100), rung_80: Math.round(t.governing * 80),   // THE LADDER (Nikko, Dec 22): the $100 and $80/BSF rungs below the ceiling, with the % below the ask
+    rung_100_vs_ask: vsAsk(price, t.governing * 100), rung_80_vs_ask: vsAsk(price, t.governing * 80),
     price: price || "", price_basis: priceBasis, price_per_bsf: ref && t.governing ? +(ref / t.governing).toFixed(2) : "",
     under_line_pct: ref && ceil125 ? +((1 - ref / ceil125) * 100).toFixed(1) : "",
     owner: owners.join("; "), owner_check: acrisChecked ? (ownerOK ? "ACRIS-confirmed" : `ACRIS mismatch: last deed to ${deedInfo.map((d) => d?.grantee || "none").join(" / ")}`) : `pending: not in the ACRIS watch yet (added on the next weekly pull)`,
@@ -375,7 +379,7 @@ const listings = cand.filter((r) => r.band === "listing"); const others = cand.f
 cand.length = 0; cand.push(...others.filter((r) => r.band === "pipeline band"), ...listings, ...others.filter((r) => r.band !== "pipeline band"));
 cand.forEach((r, i) => (r.rank = i + 1));
 const cols = ["rank", "band", "kind", "shape", "bbls", "address", "district", "lot_sf", "bsf_std", "bsf_aff", "units_design_795", "units_lawful", "fittable_sf", "fit_verdict",
-  "ceiling_125", "ceiling_120", "opening_low", "opening_high", "price", "price_basis", "price_per_bsf", "under_line_pct", "owner", "owner_check", "letter_ready", "mailing_address", "recent_sale", "flags", "source"];
+  "ceiling_125", "ceiling_120", "rung_100", "rung_80", "rung_100_vs_ask", "rung_80_vs_ask", "opening_low", "opening_high", "price", "price_basis", "price_per_bsf", "under_line_pct", "owner", "owner_check", "letter_ready", "mailing_address", "recent_sale", "flags", "source"];
 const enc = (v) => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
 writeAtomic(path.join(ROOT, "data", "finder_candidates.csv"), [cols.join(","), ...cand.map((r) => cols.map((c) => enc(r[c])).join(","))].join("\n") + "\n");
 const snap = `MapPLUTO ${S.manifest.datasets.pluto?.publisher_release} (extracted ${String(S.manifest.datasets.pluto?.extracted_utc).slice(0, 10)}); ${acrisGood}; DOF ${S.manifest.datasets.dof?.publisher_release}`;
@@ -384,7 +388,7 @@ const md = [`# BOUNTY finder — ${new Date().toISOString().slice(0, 10)}`, "", 
   `${cand.length.toLocaleString()} candidates: ${cand.filter((r) => r.kind === "off-market" && !/assemblage|cluster/.test(r.shape)).length} single lots, ${asmCount} assemblages / clusters, ${soCount} same-owner zoning lots, ${claimedCount} filed zoning lots (DOB NOW, claimed), ${ldRows.length} R4A/R5 screen rows (finder_lowdensity.csv), ${listed} listings` + (listingMiss.length ? ` (${listingMiss.length} listings did not resolve: ${listingMiss.join("; ")})` : ""),
   `Ranking: the pipeline band (${BAND[0]}-${BAND[1]} lawful units, ZR §23-52) first, by units weighted by distance under the $${CEIL_MAX} ceiling (max), a lot set with an ACRIS deed since 2025-12 after the unsold ones; then every listing; then larger and smaller sites.`,
   `Off-market rows carry no price (DOF assessed value is never a price input); ceilings are $125/BSF max with the $120/BSF standard (the most payable, not offers); opening offers $80-$100/BSF. Letter-ready requires an ACRIS owner match; mailing addresses only where a deed states one.`, "",
-  "| # | band | kind | address | district | lawful units (§23-52) | BSF std | ceiling @$125 max / @$120 std | opening offer @$80-$100 | $/BSF | owner check |", "|---|---|---|---|---|---|---|---|---|---|---|",
-  ...cand.slice(0, 50).map((r) => `| ${r.rank} | ${r.band} | ${r.kind} · ${r.shape} | ${r.address} | ${r.district} | ${r.units_lawful} | ${r.bsf_std.toLocaleString()} | $${r.ceiling_125.toLocaleString()} / $${r.ceiling_120.toLocaleString()} | $${r.opening_low.toLocaleString()}\u2013$${r.opening_high.toLocaleString()} | ${r.price_per_bsf ? "$" + r.price_per_bsf + " (" + r.price_basis + ")" : "—"} | ${r.owner_check.slice(0, 40)} |`)];
+  "| # | band | kind | address | district | lawful units (§23-52) | BSF std | ask ($/BSF) | ceiling @$125 absolute / @$120 std | rung @$100 (vs ask) | rung @$80 (vs ask) | owner check |", "|---|---|---|---|---|---|---|---|---|---|---|---|",
+  ...cand.slice(0, 50).map((r) => `| ${r.rank} | ${r.band} | ${r.kind} · ${r.shape} | ${r.address} | ${r.district} | ${r.units_lawful} | ${r.bsf_std.toLocaleString()} | ${r.price ? "$" + Math.round(r.price).toLocaleString() + " = $" + r.price_per_bsf + "/BSF (" + r.price_basis + ")" : "none (off-market)"} | $${r.ceiling_125.toLocaleString()} / $${r.ceiling_120.toLocaleString()} | $${r.rung_100.toLocaleString()} (${r.rung_100_vs_ask}) | $${r.rung_80.toLocaleString()} (${r.rung_80_vs_ask}) | ${r.owner_check.slice(0, 40)} |`)];
 writeAtomic(path.join(ROOT, "data", "finder.md"), md.join("\n") + "\n");
 console.log(md.slice(0, 7).join("\n"));

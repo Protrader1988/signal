@@ -21,6 +21,7 @@ class SchemaError(ValueError):
 PRICE_BASIS = ("LIVE ASK", "BROKER-CONFIRMED", "NO ACTUAL PRICE")
 CEILING_STANDARD, CEILING_MAX, SCREEN_LINE = 120, 125, 150
 MIXED_USE_RULE = 'Ruling 1 (Nikko, Dec 21, 2026; one rule, platform-wide): the ceiling prices on the most floor area the code lawfully allows for residential use. Where a district caps the residential component separately from total floor area, the residential cap governs the priced BSF. Where the code requires a non-residential ground floor (residential above the ground floor only, or residential-only buildings not permitted as of right), the residential floors are the most floor area lawfully allowed for residential use and govern; the total lawful envelope prints alongside, not priced.'   # forms with "nonres" price residential floors only (expansion_town.envelope)   # two lines (Dec 18): ceilings (most payable) $120 standard, never above $125; screen / track at $150
+RUNG_HIGH, RUNG_LOW = 100, 80                                  # the ladder's improvement rungs below the ceiling (Nikko, Dec 22): the ends of the opening band
 OPEN_LOW, OPEN_HIGH = 80, 100                                  # opening offers start at $80-$100/BSF and negotiate up toward the ceiling (Nikko, Dec 18)
 PRICE_LINES = "ceiling (max) $125/BSF with the standard ceiling $120/BSF alongside, the most payable, not offers; opening offer $80-$100/BSF; screen / track at $150/BSF"
 BANDS = ("OFFERABLE", "IN-SCREEN", "OVER-SCREEN")
@@ -28,7 +29,7 @@ RETIRED = re.compile(r"approvals (not )?in hand|\$125 only|CEILING-ONLY|(at|unde
                      r"|offers? (at |of )?\$12[05]|\$12[05](/BSF)? (standard )?offer|standard offer|offer maximum|(?<!opening-)offer math only|- Offer: \$", re.I)   # $120 / $125 presented as an offer (Dec 18 clarification)
 HARD_LOW, HARD_HIGH = 200, 250
 FIELDS = ("town", "printkey", "address", "district", "units", "bsf", "lot_sf", "price_basis", "market", "ask", "ask_basis", "ask_per_bsf", "ask_band",
-          "ceiling_125", "ceiling_120", "opening_low", "opening_high", "price_lines", "hard_low_psf", "hard_high_psf", "recorded_sale_context", "screen", "owner", "class", "status")
+          "ceiling_125", "ceiling_120", "rung_100", "rung_80", "opening_low", "opening_high", "price_lines", "hard_low_psf", "hard_high_psf", "recorded_sale_context", "screen", "owner", "class", "status")
 CONTEXT_FORBIDDEN = re.compile(r"/BSF|ceiling|offer|opening|under|over|PASS|FAIL|verdict|screen|band|per buildable", re.I)
 FORBIDDEN_FIELD = re.compile(r"rent|tax|noi|debt|loan|dscr|stack|cap_?rate|yield|recycle|tdc", re.I)
 FORBIDDEN_TEXT = re.compile(r"\b(rents?|rental income|NOI|net operating income|DSCR|debt|loan|stacked|tax rate|property tax(es)?|cap rate|yield on cost|recycle|TDC)\b", re.I)
@@ -49,7 +50,8 @@ def price_fields(bsf, ask, basis):
     """The only constructor of a brief's price fields. There is no recorded-sale parameter: a recorded sale cannot enter any calculation."""
     if basis not in PRICE_BASIS: raise SchemaError(f"price basis {basis!r} is not one of {PRICE_BASIS}")
     if not bsf or bsf <= 0: raise SchemaError("no lawful buildable SF: no brief")
-    out = {"price_basis": basis, "ceiling_125": round(bsf * CEILING_MAX), "ceiling_120": round(bsf * CEILING_STANDARD), "opening_low": round(bsf * OPEN_LOW), "opening_high": round(bsf * OPEN_HIGH),
+    out = {"price_basis": basis, "ceiling_125": round(bsf * CEILING_MAX), "ceiling_120": round(bsf * CEILING_STANDARD), "rung_100": round(bsf * RUNG_HIGH), "rung_80": round(bsf * RUNG_LOW),
+           "opening_low": round(bsf * OPEN_LOW), "opening_high": round(bsf * OPEN_HIGH),
            "market": "OFF-MARKET" if basis == "NO ACTUAL PRICE" else "ACTIVE"}
     if basis == "NO ACTUAL PRICE":
         if ask is not None: raise SchemaError("a price was supplied with basis NO ACTUAL PRICE (off-market sites carry no price input)")
@@ -60,7 +62,30 @@ def price_fields(bsf, ask, basis):
     out.update({"ask": ask, "psf": psf, "band": b, "screen": f"{basis} {b}; opening offer $80-$100/BSF, ceiling $125 max"})
     return out
 
-def price_section(bsf, PF, ask_desc=None, design_note=None):
+def pct_vs_ask(ask, v):
+    """The ladder's % against the ask: how far a rung sits below (or above) the ask."""
+    if not ask: return "no ask to measure against (off-market)"
+    d = (ask - v) / ask * 100
+    return f"{abs(d):.1f}% {'below' if d >= 0 else 'above'} ask"
+
+def ladder(bsf, ask, units, unit_basis, lab="lawful BSF"):
+    """THE LADDER (Nikko, Dec 22, 2026): every site prints, together: the ask and its $/BSF on the lawful BSF; the ceiling at $125/BSF absolute and
+    $120/BSF standard in $/BSF and dollars (the most payable, not opening offers); the $100 and $80/BSF rungs in dollars with the % below the ask;
+    and the units on the same presentation with their basis in words. Computed on the same BSF the ceiling uses; it changes no figure."""
+    if not bsf or bsf <= 0 or units in (None, ""): raise SchemaError("ladder needs the lawful BSF and a unit count")
+    r100, r80 = round(bsf * RUNG_HIGH), round(bsf * RUNG_LOW)
+    return [(f"- Ladder · ask: ${ask:,.0f} = ${ask / bsf:,.2f}/BSF on {int(bsf):,} {lab}" if ask else "- Ladder · ask: none (off-market, no price input); the rungs carry no % against an ask"),
+            f"- Ladder · ceiling, our maximum (not an opening offer): ${round(bsf * CEILING_MAX):,} at ${CEILING_MAX}/BSF absolute; ${round(bsf * CEILING_STANDARD):,} at ${CEILING_STANDARD}/BSF standard",
+            f"- Ladder · improvement rungs below the ceiling (the ${OPEN_LOW}\u2013${OPEN_HIGH} opening band): at ${RUNG_HIGH}/BSF: ${r100:,}, {pct_vs_ask(ask, r100)}; at ${RUNG_LOW}/BSF: ${r80:,}, {pct_vs_ask(ask, r80)}",
+            f"- Ladder · units: {units} {unit_basis}"]
+
+def town_unit_basis(town, units_basis_text, bsf):
+    """Units in words on a town brief, the way NYC briefs name the ZR 23-52 basis."""
+    if LAWFUL_MARK in units_basis_text: return f"per {town} density/massing rules (the lawful count under the town rule)"
+    if DENSITY_MARK in units_basis_text: return f"per {town} density/massing rules ({int(bsf):,} SF lawful envelope at 795 SF avg gross; the town density rule allows more and limits units only)"
+    return f"per {town} density/massing rules (design scenario @795 SF avg gross; the code read sets no density count, named open item)"
+
+def price_section(bsf, PF, ask_desc=None, design_note=None, units=None, unit_basis=None):
     """Section 3 head lines, the same in every town brief: the two lines, the ceiling (max) at $125 with the standard ceiling at $120 alongside
     (the most payable, not offers), the opening offer band at $80-$100, and the ask (active, with $/BSF at ask and its band) or the off-market statement."""
     # Dec 21 (ruling (a)): where the governing text sets no floor-area envelope at all, the BSF is a design figure and is printed as one, never as lawful BSF
@@ -73,6 +98,7 @@ def price_section(bsf, PF, ask_desc=None, design_note=None):
         L.append(f"- Active ask: ${PF['ask']:,.0f} ({ask_desc}); ${PF['psf']:,.2f}/BSF at ask: {PF['band']} (OFFERABLE at or under ${CEILING_MAX}, IN-SCREEN ${CEILING_MAX} to ${SCREEN_LINE}, OVER-SCREEN above ${SCREEN_LINE}); the live number the opening offer negotiates against")
     else:
         L.append("- No active ask: off-market, no price input")
+    if units is not None: L += ladder(bsf, PF["ask"], units, unit_basis, lab)
     return L
 
 def recorded_context(price, date, source):
@@ -111,7 +137,7 @@ def check_row(r):
     try: hard_band(lo, hi)
     except SchemaError as e: bad(str(e))
     if str(r["price_lines"]) != PRICE_LINES: bad("price lines text is not the two-lines doctrine")
-    for f_, rate in (("ceiling_125", CEILING_MAX), ("ceiling_120", CEILING_STANDARD), ("opening_low", OPEN_LOW), ("opening_high", OPEN_HIGH)):
+    for f_, rate in (("ceiling_125", CEILING_MAX), ("ceiling_120", CEILING_STANDARD), ("rung_100", RUNG_HIGH), ("rung_80", RUNG_LOW), ("opening_low", OPEN_LOW), ("opening_high", OPEN_HIGH)):
         if abs(float(r[f_]) - bsf * rate) > 1: bad(f"{f_} {r[f_]} is not BSF x ${rate}")
     if r["market"] != ("OFF-MARKET" if r["price_basis"] == "NO ACTUAL PRICE" else "ACTIVE"): bad("market field does not match the price basis")
     ctx = str(r["recorded_sale_context"] or "")
@@ -127,7 +153,7 @@ def check_row(r):
         if r["ask_band"] != band(ask / bsf): bad("band does not match $/BSF at ask against the two lines")
         if r["screen"] != f"{r['price_basis']} {r['ask_band']}; opening offer $80-$100/BSF, ceiling $125 max": bad("live screen malformed")
         if not re.match(r"(active ask|broker-confirmed) \d{4}-\d{2}-\d{2}", str(r["ask_basis"])): bad("ask basis must name an active listing or broker figure with its date")
-    for k in ("town", "printkey", "district", "units", "bsf", "lot_sf", "ceiling_125", "ceiling_120", "opening_low", "opening_high", "price_lines", "market", "screen", "status", "price_basis"):
+    for k in ("town", "printkey", "district", "units", "bsf", "lot_sf", "ceiling_125", "ceiling_120", "rung_100", "rung_80", "opening_low", "opening_high", "price_lines", "market", "screen", "status", "price_basis"):
         v = str(r[k]).strip()
         if not v or PLACEHOLDER.search(v): bad(f"field {k} is blank or a placeholder ({v!r}); a missing input must be a named open item")
     return True
@@ -138,6 +164,8 @@ def check_brief(town, pk, text):
     m = FORBIDDEN_TEXT.search(body)
     if m: bad(f"town-stage brief carries a decision-stage input ({m.group(0)!r})")
     if "\n- Ceiling (max): " not in text or "\n- Opening offer: " not in text or "\n- Two lines: " not in text: bad("no ceiling, opening-offer or two-lines line")
+    for k in ("\n- Ladder · ask: ", "\n- Ladder · ceiling, our maximum (not an opening offer): $", "\n- Ladder · improvement rungs below the ceiling", "\n- Ladder · units: "):
+        if k not in text: bad(f"ladder line missing ({k.strip()!r}): a blank rung is a defect (Nikko, Dec 22)")
     m = RETIRED.search(text)
     if m: bad(f"brief states the retired $120-ceiling / $125-approvals wording: {m.group(0)!r}")
     for l in text.splitlines():

@@ -38,7 +38,7 @@ for r in latest.values():
     out.append({"address": r["address"], "bbl": bbl, "zoning": r["zoning"], "filed": r["date"], "owner": r.get("owner_name", ""),
                 "bsf_std": int(round(bsf)), "lawful_units_std": law, "bsf_aff": int(round(aff)) if aff else "",
                 "lawful_units_aff": law_a if law_a is not None else "", "aff_source": "finder envelope (bsf_aff), same lot" if aff else "no finder row for this exact lot set: affordable tier not computed",
-                "ceiling_125": o125, "ceiling_120": o120, "opening_low": round(bsf * 80), "opening_high": round(bsf * 100), "land_per_unit_125": round(o125 / law), "prior_units_795": old, "prior_land_per_unit_125_795": round(o125 / old) if old else "",
+                "ceiling_125": o125, "ceiling_120": o120, "rung_100": round(bsf * 100), "rung_80": round(bsf * 80), "opening_low": round(bsf * 80), "opening_high": round(bsf * 100),   # the ladder (Dec 22): no ask on an off-market filing, so no % below ask "land_per_unit_125": round(o125 / law), "prior_units_795": old, "prior_land_per_unit_125_795": round(o125 / old) if old else "",
                 "resurrected": "Y" if old < 150 <= law else "",
                 "geometry_check": (f"verified tax-map geometry on file ({GEOM[bbl]['lot']['lot_sf']:,} SF)" if bbl in GEOM else "no verified geometry on file: MapPLUTO lot"),
                 "far_row": (lambda m: m.group(0) if m else "")(re.search(r"FAR row: [^=;]*", r.get("notes", ""))),
@@ -79,9 +79,9 @@ md = ["# Big-site list, re-issued under the Dec 17 unit rule", "",
       f"{len(out)} open NYC sites at 150 or more lawful units; {sum(1 for x in out if x['resurrected'])} of them were under 150 on the retired 795 count.", "",
       "## Reference points (Muse's audit + corrected sheet, Dec 17)", "",
       "| site | tier | Muse | repo BSF → lawful units | BSF that Muse's figure needs | result |", "|---|---|---|---|---|---|", *lines, "",
-      "## Sites", "", "| # | address | zoning | BSF std | lawful units std | BSF aff | lawful units aff | ceiling @$125 max / @$120 std | opening offer @$80-$100 | land $/unit @$125 | was @795 | resurrected |",
-      "|---|---|---|---|---|---|---|---|---|---|---|---|",
-      *[f"| {i} | {x['address']} | {x['zoning']} | {x['bsf_std']:,} | {x['lawful_units_std']} | {x['bsf_aff'] and f'{x[chr(98)+chr(115)+chr(102)+chr(95)+chr(97)+chr(102)+chr(102)]:,}' or '—'} | {x['lawful_units_aff'] or '—'} | ${x['ceiling_125']:,} / ${x['ceiling_120']:,} | ${x['opening_low']:,}\u2013${x['opening_high']:,} | ${x['land_per_unit_125']:,} | {x['prior_units_795']} (${x['prior_land_per_unit_125_795']:,}/unit) | {x['resurrected'] or ''} |" for i, x in enumerate(out, 1)],
+      "## Sites", "", "| # | address | zoning | BSF std | lawful units std | BSF aff | lawful units aff | ask | ceiling @$125 absolute / @$120 std | rung @$100 / @$80 (no ask) | land $/unit @$125 | was @795 | resurrected |",
+      "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+      *[f"| {i} | {x['address']} | {x['zoning']} | {x['bsf_std']:,} | {x['lawful_units_std']} | {x['bsf_aff'] and f'{x[chr(98)+chr(115)+chr(102)+chr(95)+chr(97)+chr(102)+chr(102)]:,}' or '—'} | {x['lawful_units_aff'] or '—'} | none (off-market) | ${x['ceiling_125']:,} / ${x['ceiling_120']:,} | ${x['rung_100']:,} / ${x['rung_80']:,} | ${x['land_per_unit_125']:,} | {x['prior_units_795']} (${x['prior_land_per_unit_125_795']:,}/unit) | {x['resurrected'] or ''} |" for i, x in enumerate(out, 1)],
       "", "625 Atlantic Ave (Brooklyn): Special Downtown Brooklyn District, a §12-10 special density area, so no §23-52 cap applies and it carries no divisor count. It is not an open filing in the repo, so it has no row here."]
 atomic_write(os.path.join(R, "data", "big_sites_lawful.md"), "\n".join(md) + "\n")
 print(f"big sites: {len(out)} at >=150 lawful units ({sum(1 for x in out if x['resurrected'])} resurrected)")
