@@ -1,16 +1,17 @@
-# Guarded run: offmarket (2026-12-22T13:24:35Z)
+# Guarded run: offmarket (2026-12-22T14:14:01Z)
 
 ## Input changes since last run (offmarket)
 
-Last run: 2026-12-20T16:16:43Z at code 06a44afd. Inputs watched: 190 files under bounty/data/finder_candidates.csv, bounty/data/universe_exceptions.csv, bounty/data/briefs, bounty/snapshot/bx.
+Last run: 2026-12-20T16:16:43Z at code 06a44afd. Inputs watched: 191 files under bounty/data/finder_candidates.csv, bounty/data/universe_exceptions.csv, bounty/data/briefs, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/data/briefs/2030550053_2030550056_2030550057.md (44,355 bytes)
-- ADDED bounty/data/briefs/2030960006.md (36,801 bytes)
-- ADDED bounty/data/briefs/2030960009.md (37,022 bytes)
-- ADDED bounty/data/briefs/2031860078_2031860079_2031860080.md (41,629 bytes)
-- ADDED bounty/data/briefs/2042580016_2042580018.md (36,799 bytes)
-- ADDED bounty/data/briefs/2046570077.md (35,881 bytes)
+- ADDED bounty/data/briefs/2023450018.md (40,200 bytes)
+- ADDED bounty/data/briefs/2030550053_2030550056_2030550057.md (44,357 bytes)
+- ADDED bounty/data/briefs/2030960006.md (36,787 bytes)
+- ADDED bounty/data/briefs/2030960009.md (37,025 bytes)
+- ADDED bounty/data/briefs/2031860078_2031860079_2031860080.md (41,626 bytes)
+- ADDED bounty/data/briefs/2042580016_2042580018.md (36,791 bytes)
+- ADDED bounty/data/briefs/2046570077.md (35,725 bytes)
 - RESIZED bounty/data/briefs/2022760050_2022760054.md: 41,936 bytes -> 42,493 bytes
 - RESIZED bounty/data/briefs/2022770050.md: 38,428 bytes -> 38,986 bytes
 - RESIZED bounty/data/briefs/2022960026.md: 39,222 bytes -> 39,779 bytes
@@ -18,9 +19,9 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/briefs/2023680048.md: 40,838 bytes -> 39,400 bytes
 - RESIZED bounty/data/briefs/2023700002_2023700004_2023700005_2023700007_2023700008_2023700009.md: 51,056 bytes -> 47,701 bytes
 - RESIZED bounty/data/briefs/2023750009.md: 35,767 bytes -> 36,246 bytes
-- RESIZED bounty/data/briefs/2023780061.md: 36,045 bytes -> 36,526 bytes
+- RESIZED bounty/data/briefs/2023780061.md: 36,045 bytes -> 36,614 bytes
 - RESIZED bounty/data/briefs/2024630040.md: 39,569 bytes -> 40,126 bytes
-- RESIZED bounty/data/briefs/2024730008.md: 34,994 bytes -> 35,475 bytes
+- RESIZED bounty/data/briefs/2024730008.md: 34,994 bytes -> 35,492 bytes
 - RESIZED bounty/data/briefs/2024830045.md: 39,540 bytes -> 40,097 bytes
 - RESIZED bounty/data/briefs/2024880023_2024880025.md: 46,471 bytes -> 47,028 bytes
 - RESIZED bounty/data/briefs/2024880025.md: 39,929 bytes -> 40,486 bytes
@@ -35,11 +36,11 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/briefs/2026000100.md: 37,136 bytes -> 37,617 bytes
 - RESIZED bounty/data/briefs/2026100001.md: 39,773 bytes -> 40,328 bytes
 - RESIZED bounty/data/briefs/2026400027.md: 35,714 bytes -> 36,193 bytes
-- RESIZED bounty/data/briefs/2026660056_2026660058_2026660059_2026660060_2026660066.md: 51,729 bytes -> 50,547 bytes
+- RESIZED bounty/data/briefs/2026660056_2026660058_2026660059_2026660060_2026660066.md: 51,729 bytes -> 50,548 bytes
 - RESIZED bounty/data/briefs/2027230054_2027230063.md: 39,867 bytes -> 40,422 bytes
 - RESIZED bounty/data/briefs/2027350020.md: 41,355 bytes -> 39,198 bytes
 - RESIZED bounty/data/briefs/2027420003.md: 39,237 bytes -> 39,795 bytes
-- RESIZED bounty/data/briefs/2027420030.md: 37,957 bytes -> 38,688 bytes
+- RESIZED bounty/data/briefs/2027420030.md: 37,957 bytes -> 38,704 bytes
 - RESIZED bounty/data/briefs/2027900051_2027900052_2027900053_2027900054.md: 42,600 bytes -> 43,152 bytes
 - RESIZED bounty/data/briefs/2027900052.md: 35,899 bytes -> 36,442 bytes
 - RESIZED bounty/data/briefs/2027900053.md: 35,945 bytes -> 36,497 bytes
@@ -49,7 +50,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/briefs/2028000047_2028000048_2028000049_2028000050_2028000051_2028000053.md: 47,498 bytes -> 48,050 bytes
 - RESIZED bounty/data/briefs/2028000049.md: 35,398 bytes -> 35,941 bytes
 - RESIZED bounty/data/briefs/2028000050.md: 35,641 bytes -> 36,186 bytes
-- RESIZED bounty/data/briefs/2028080082.md: 38,373 bytes -> 38,930 bytes
+- RESIZED bounty/data/briefs/2028080082.md: 38,373 bytes -> 38,931 bytes
 - RESIZED bounty/data/briefs/2028120006.md: 35,967 bytes -> 36,444 bytes
 - RESIZED bounty/data/briefs/2028140075_2028140077_2028140078_2028140080.md: 49,905 bytes -> 48,117 bytes
 - RESIZED bounty/data/briefs/2028200059_2028200060_2028200061.md: 40,498 bytes -> 40,011 bytes
@@ -82,19 +83,19 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/briefs/2030170060.md: 40,028 bytes -> 40,465 bytes
 - RESIZED bounty/data/briefs/2030260047_2030260050_2030260053_2030260055.md: 49,731 bytes -> 48,581 bytes
 - RESIZED bounty/data/briefs/2030320025_2030320027_2030320029_2030320030_2030320033.md: 54,661 bytes -> 50,630 bytes
-- RESIZED bounty/data/briefs/2030550056.md: 38,023 bytes -> 38,504 bytes
+- RESIZED bounty/data/briefs/2030550056.md: 38,023 bytes -> 38,695 bytes
 - RESIZED bounty/data/briefs/2030870010_2030870011_2030870014.md: 43,984 bytes -> 44,536 bytes
 - RESIZED bounty/data/briefs/2030870014.md: 36,957 bytes -> 37,509 bytes
 - RESIZED bounty/data/briefs/2030930050_2030930051_2030930053_2030930056.md: 48,517 bytes -> 45,837 bytes
-- RESIZED bounty/data/briefs/2030960003_2030960005_2030960006_2030960008_2030960009.md: 46,941 bytes -> 49,126 bytes
-- RESIZED bounty/data/briefs/2030960005_2030960006_2030960008_2030960009.md: 42,279 bytes -> 44,161 bytes
+- RESIZED bounty/data/briefs/2030960003_2030960005_2030960006_2030960008_2030960009.md: 46,941 bytes -> 52,163 bytes
+- RESIZED bounty/data/briefs/2030960005_2030960006_2030960008_2030960009.md: 42,279 bytes -> 46,830 bytes
 - RESIZED bounty/data/briefs/2030960008.md: 36,273 bytes -> 36,823 bytes
 - RESIZED bounty/data/briefs/2031110042_2031110043_2031110044_2031110045_2031110046_2031110048.md: 51,726 bytes -> 49,785 bytes
 - RESIZED bounty/data/briefs/2031120018.md: 39,640 bytes -> 40,197 bytes
 - RESIZED bounty/data/briefs/2031120018_2031120021.md: 42,750 bytes -> 43,308 bytes
 - RESIZED bounty/data/briefs/2031580016.md: 37,255 bytes -> 37,810 bytes
 - RESIZED bounty/data/briefs/2031770027_2031770028_2031770029_2031770030_2031770031.md: 48,657 bytes -> 47,978 bytes
-- RESIZED bounty/data/briefs/2031860079.md: 36,469 bytes -> 36,949 bytes
+- RESIZED bounty/data/briefs/2031860079.md: 36,469 bytes -> 36,917 bytes
 - RESIZED bounty/data/briefs/2032480046.md: 35,546 bytes -> 36,098 bytes
 - RESIZED bounty/data/briefs/2032490034.md: 35,425 bytes -> 35,903 bytes
 - RESIZED bounty/data/briefs/2032520154_2032520156_2032520158_2032520160_2032520161_2032520164_2032520166_2032520167.md: 51,021 bytes -> 48,277 bytes
@@ -112,7 +113,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/briefs/2039520017.md: 40,139 bytes -> 40,624 bytes
 - RESIZED bounty/data/briefs/2039790064.md: 33,722 bytes -> 34,190 bytes
 - RESIZED bounty/data/briefs/2040340039.md: 34,618 bytes -> 35,086 bytes
-- RESIZED bounty/data/briefs/2040420236.md: 38,668 bytes -> 39,075 bytes
+- RESIZED bounty/data/briefs/2040420236.md: 38,668 bytes -> 39,090 bytes
 - RESIZED bounty/data/briefs/2040440033.md: 34,306 bytes -> 34,775 bytes
 - RESIZED bounty/data/briefs/2040530043.md: 34,067 bytes -> 34,535 bytes
 - RESIZED bounty/data/briefs/2040620018_2040620019_2040620021_2040620022_2040620023_2040620024_2040620025_2040620026.md: 54,245 bytes -> 54,797 bytes
@@ -134,9 +135,10 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/data/briefs/2053860055.md: 34,091 bytes -> 34,559 bytes
 - RESIZED bounty/data/briefs/2053880038.md: 35,213 bytes -> 35,681 bytes
 - RESIZED bounty/data/briefs/2057080093_2057080095_2057080097_2057080100.md: 43,489 bytes -> 42,501 bytes
-- RESIZED bounty/data/briefs/briefs.csv: 164,468 bytes, 154 rows -> 172,014 bytes, 160 rows
-- RESIZED bounty/data/briefs/index.json: 386,479 bytes, 154 keys -> 407,269 bytes, 160 keys
-- RESIZED bounty/data/finder_candidates.csv: 3,847,336 bytes, 13,012 rows -> 4,562,029 bytes, 13,014 rows
+- RESIZED bounty/data/briefs/acceptance.json: 3,495 bytes, 4 keys -> 3,456 bytes, 4 keys
+- RESIZED bounty/data/briefs/briefs.csv: 164,468 bytes, 154 rows -> 173,703 bytes, 161 rows
+- RESIZED bounty/data/briefs/index.json: 386,479 bytes, 154 keys -> 410,475 bytes, 161 keys
+- RESIZED bounty/data/finder_candidates.csv: 3,847,336 bytes, 13,012 rows -> 4,562,040 bytes, 13,014 rows
 
 ## Input-size guard (offmarket)
 
