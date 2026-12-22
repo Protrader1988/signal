@@ -16,6 +16,10 @@
 - Ceiling (max): $1,296,875 (10,375 lawful BSF x $125), with the standard ceiling $1,245,000 (10,375 lawful BSF x $120) alongside; the most payable, not an offer; no price input values the site
 - Opening offer: $830,000–$1,037,500 (lawful BSF × $80–$100); offers start here and negotiate up toward the ceiling
 - No active ask: off-market, no price input
+- Ladder · ask: none (off-market, no price input); the rungs carry no % against an ask
+- Ladder · ceiling, our maximum (not an opening offer): $1,296,875 at $125/BSF absolute; $1,245,000 at $120/BSF standard
+- Ladder · improvement rungs below the ceiling (the $80–$100 opening band): at $100/BSF: $1,037,500, no ask to measure against (off-market); at $80/BSF: $830,000, no ask to measure against (off-market)
+- Ladder · units: 11 per Town of New Canaan, CT density/massing rules (the lawful count under the town rule)
 - Assessed value: assessed value not on the parcel layer
 - Hard cost: $2,075,000 to $2,593,750 ($200 to $250/SF; $200 is a floor)
 
