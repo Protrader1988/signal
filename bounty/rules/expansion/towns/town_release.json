@@ -269,5 +269,43 @@
     "why": "6-unit borderline (same class as 33620-01-4520/S, found by checking all 285 briefs): on the Town layer's lot area (15,900 SF) the CGB envelope is 4,770 SF = 6.000 units at 795; on the geometry-derived lot area (15,879 SF, parcel polygon in CT State Plane ft) it is 4,764 SF, i.e. 5 units, below the 6-unit screen; held until the lot area is settled"
    }
   }
+ },
+ "jersey-city": {
+  "released": true,
+  "by": "Nikko",
+  "date": "2026-12-22",
+  "verified_by": "Muse (§345-43.D.6 read) and Claude (adopted-map check)",
+  "scope": "491 briefs and finder rows on the City Zoning_Districts layer, checked against the adopted City of Jersey City Zoning Map as of Nov 19, 2025 (Ord. 22-084, §345-35): 491 of 495 match; R-3 and WPD repriced on the §345-43.D.6 band table (44 briefs, units 616 to 906, floor area unchanged); held by name: the 4 Scatter Site Redevelopment Plan lots (81 units withdrawn)",
+  "basis": "Nikko's word Dec 22, 2026: 'RELEASE JERSEY CITY'; reprice 919e9a2cb, 485206290; adopted-map check 4fbbf4e16, afdcf50b9, 8c0d974e2",
+  "open_items": [
+   "Municode spot-check of §345-43.D.6",
+   "§345-43.F pre-2021 zoning per lot",
+   "§345-59.7 Affordable Housing Overlay geography",
+   "Scatter Site Redevelopment Plan standards (the 4 held lots)",
+   "Palisades Preservation, Historic Districts and Hackensack River Greenway overlay texts"
+  ],
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town; open items are named items, not release blockers.",
+  "held_parcels": {
+   "0906_16502_28": {
+    "by": "Nikko",
+    "date": "2026-12-22",
+    "why": "669 Bergen Ave: Scatter Site Redevelopment Plan site on the adopted City of Jersey City Zoning Map (as of Nov 19, 2025, Ord. 22-084); the plan's standards govern and were not read; unpriced until they are (Nikko's release, Dec 22)"
+   },
+   "0906_18703_9": {
+    "by": "Nikko",
+    "date": "2026-12-22",
+    "why": "746 Grand St: Scatter Site Redevelopment Plan site on the adopted City of Jersey City Zoning Map (as of Nov 19, 2025, Ord. 22-084); the plan's standards govern and were not read; unpriced until they are (Nikko's release, Dec 22)"
+   },
+   "0906_18302_3": {
+    "by": "Nikko",
+    "date": "2026-12-22",
+    "why": "793 Communipaw Ave: Scatter Site Redevelopment Plan site on the adopted City of Jersey City Zoning Map (as of Nov 19, 2025, Ord. 22-084); the plan's standards govern and were not read; unpriced until they are (Nikko's release, Dec 22)"
+   },
+   "0906_5101_1": {
+    "by": "Nikko",
+    "date": "2026-12-22",
+    "why": "364-366 Palisade Ave: Scatter Site Redevelopment Plan site on the adopted City of Jersey City Zoning Map (as of Nov 19, 2025, Ord. 22-084); the plan's standards govern and were not read; unpriced until they are (Nikko's release, Dec 22)"
+   }
+  }
  }
 }
