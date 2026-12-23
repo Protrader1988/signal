@@ -2,10 +2,17 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-23T21:35:34Z at code db3d86388. Inputs watched: 715 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-23T19:43:28Z at code 8e388bc8c. Inputs watched: 715 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- ADDED bounty/inbox/maps/danbury/danbury-official-zoning-map-revised-july-2026.pdf (21,455,508 bytes)
+- ADDED bounty/inbox/maps/dobbs-ferry/Ch300 Attachment 8 Zoning Map rev 2021-07-13.pdf (159,330 bytes)
+- ADDED bounty/inbox/maps/dobbs-ferry/Ch300 Attachment 9 Zoning Geo Reference Map color 200ppi rev 2021-07-13.pdf (614,340 bytes)
+- ADDED bounty/inbox/maps/jersey-city/City of Jersey City Zoning Map as of 2025-11-19 (Ord 22-084).pdf (5,342,962 bytes)
+- RESIZED bounty/inbox/comps.csv: 6,182 bytes, 35 rows -> 7,033 bytes, 39 rows
+- RESIZED bounty/inbox/precedents.csv: 17,462 bytes, 39 rows -> 21,326 bytes, 46 rows
+- RESIZED bounty/rules/expansion/towns/danbury_rules.json: 438,037 bytes, 19 keys -> 1,785,657 bytes, 21 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 22,723 bytes, 16 keys -> 35,841 bytes, 17 keys
 
 ## Input-size guard (full_run)
 
@@ -13,9 +20,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-23T21:36:13Z · finished 2026-12-23T21:37:31Z · code 046b8cfe6
+Started 2026-12-23T21:43:47Z · finished 2026-12-23T21:44:44Z · code 0bc30f1dc
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +38,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 161 brief files = 161 briefs.csv rows = 156 with a verdict (18 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 160 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 21:36 2026-12-23 21:37 UTC
+Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 21:44 UTC
 
 ```
 == brief_test.mjs
@@ -890,4 +897,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code 046b8cfe6, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code 0bc30f1dc, clean committed tree for engine, envelope and rules at run start)
