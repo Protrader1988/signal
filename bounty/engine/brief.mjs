@@ -267,11 +267,15 @@ export function brief(bbls) {
   // THE LADDER (Nikko, Dec 22, 2026): ask and its $/BSF on the lawful BSF; the ceiling at $125 absolute / $120 standard in $/BSF and dollars; the $100 and $80/BSF
   // improvement rungs in dollars with the % below the ask; the units on the same presentation with their basis (ZR §23-52). Same BSF as the ceiling; changes no figure.
   const r100 = std.governing * 100, r80 = std.governing * 80;
+  const RUNGS = [110, 100, 90, 80];   // the ladder in $10 steps below the $120 standard ceiling (Nikko, Dec 22, 2026)
+  const RUNG_NOTE = { 110: "", 100: ` (top of the $${CFG.opening_offer_low_psf}\u2013$${CFG.opening_offer_high_psf} opening band)`, 90: ` (within the $${CFG.opening_offer_low_psf}\u2013$${CFG.opening_offer_high_psf} opening band)`, 80: ` (bottom of the $${CFG.opening_offer_low_psf}\u2013$${CFG.opening_offer_high_psf} opening band)` };
   const ladderLines = (mk) => {
-    const pct = (v) => mk ? (() => { const d = (mk.v - v) / mk.v * 100; return `${Math.abs(d).toFixed(1)}% ${d >= 0 ? "below" : "above"} ask`; })() : "no ask to measure against (off-market)";
-    return [mk ? `Ladder · ask: ${$(mk.v)} = ${$(mk.v / std.governing, 2)}/BSF on ${Math.round(std.governing).toLocaleString("en-US")} lawful BSF` : `Ladder · ask: none (off-market, no price input); the rungs carry no % against an ask`,
-      `Ladder · ceiling, our maximum (not an opening offer): ${$(ceilMax)} at $${CFG.ceiling_max_psf}/BSF absolute; ${$(ceilStd)} at $${CFG.ceiling_standard_psf}/BSF standard`,
-      `Ladder · improvement rungs below the ceiling (the $${CFG.opening_offer_low_psf}\u2013$${CFG.opening_offer_high_psf} opening band): at $100/BSF: ${$(r100)}, ${pct(r100)}; at $80/BSF: ${$(r80)}, ${pct(r80)}`,
+    // a rung under the ask is a discount (% below ask); a rung at or above the ask is headroom, never a discount; off-market: no discount figure
+    const pct = (v) => !mk ? "no ask, no discount figure (off-market)" : v < mk.v ? `${((mk.v - v) / mk.v * 100).toFixed(1)}% below ask` : `${$(v - mk.v)} headroom above ask (the ask is already at or under this rung)`;
+    const R = (v) => Math.round(v);
+    return [mk ? `Ladder · ask: ${$(mk.v)} = ${$(mk.v / std.governing, 2)}/BSF on ${Math.round(std.governing).toLocaleString("en-US")} lawful BSF` : `Ladder · ask: none (off-market, no price input); every rung prints in dollars, no discount figure`,
+      `Ladder · ceiling, our maximum (not an opening offer): ${$(ceilMax)} at $${CFG.ceiling_max_psf}/BSF absolute, ${pct(R(ceilMax))}; ${$(ceilStd)} at $${CFG.ceiling_standard_psf}/BSF standard, ${pct(R(ceilStd))}`,
+      ...RUNGS.map((k) => `Ladder · rung $${k}/BSF${RUNG_NOTE[k]}: ${$(std.governing * k)}, ${pct(R(std.governing * k))}`),
       `Ladder · units: ${u680(std)} lawful as-of-right units (standard-tier BSF ${Math.round(std.governing).toLocaleString("en-US")} / 680 per ZR §23-52, a fraction of 0.75 or more rounding up)`];
   };
   const claims = lst.map((l) => (l.notes || "").match(/broker states ([^,;]+)/i)).filter(Boolean).map((m) => m[1]);
@@ -299,8 +303,8 @@ export function brief(bbls) {
     ...(claims.length ? claims.map((c) => `Broker claim (not an input): ${c}`) : []),
     market ? `Basis used for the economics: ${basis.kind} ${$(basis.v)}` : `Economics below are run at the $${CFG.ceiling_max_psf}/BSF ceiling (max) (${$(ceilMax)}), a max-payable test of what the site can carry; not a price and not an offer (opening offer ${$(openLo)}\u2013${$(openHi)})`,
   ]]);
-  Object.assign(row, market ? { price_basis: basis.kind, price: basis.v, price_per_bsf: psf(basis.v) == null ? "" : +psf(basis.v).toFixed(2), screen: screen(basis.v), ceiling_125: Math.round(ceilMax), ceiling_120: Math.round(ceilStd), rung_100: Math.round(r100), rung_80: Math.round(r80), opening_low: Math.round(openLo), opening_high: Math.round(openHi), market: "ACTIVE", price_conflict: distinct.length > 1 ? "Y" : "" }
-    : { price_basis: "NO ACTUAL PRICE", price: "", price_per_bsf: "", screen: "NO ACTUAL PRICE (ceiling and opening-offer math only)", ceiling_125: Math.round(ceilMax), ceiling_120: Math.round(ceilStd), rung_100: Math.round(r100), rung_80: Math.round(r80), opening_low: Math.round(openLo), opening_high: Math.round(openHi), market: "OFF-MARKET", offer_reference: offers.join("; "), price_conflict: distinct.length > 1 ? "Y" : "" });
+  Object.assign(row, market ? { price_basis: basis.kind, price: basis.v, price_per_bsf: psf(basis.v) == null ? "" : +psf(basis.v).toFixed(2), screen: screen(basis.v), ceiling_125: Math.round(ceilMax), ceiling_120: Math.round(ceilStd), rung_110: Math.round(std.governing * 110), rung_100: Math.round(r100), rung_90: Math.round(std.governing * 90), rung_80: Math.round(r80), opening_low: Math.round(openLo), opening_high: Math.round(openHi), market: "ACTIVE", price_conflict: distinct.length > 1 ? "Y" : "" }
+    : { price_basis: "NO ACTUAL PRICE", price: "", price_per_bsf: "", screen: "NO ACTUAL PRICE (ceiling and opening-offer math only)", ceiling_125: Math.round(ceilMax), ceiling_120: Math.round(ceilStd), rung_110: Math.round(std.governing * 110), rung_100: Math.round(r100), rung_90: Math.round(std.governing * 90), rung_80: Math.round(r80), opening_low: Math.round(openLo), opening_high: Math.round(openHi), market: "OFF-MARKET", offer_reference: offers.join("; "), price_conflict: distinct.length > 1 ? "Y" : "" });
 
   // 5-6. Economics + ladder (Dec 4 planning-band conventions, per unit, deal-specific) ------------------
   const bsf = std.governing, land = basis.v;

@@ -22,6 +22,7 @@ PRICE_BASIS = ("LIVE ASK", "BROKER-CONFIRMED", "NO ACTUAL PRICE")
 CEILING_STANDARD, CEILING_MAX, SCREEN_LINE = 120, 125, 150
 MIXED_USE_RULE = 'Ruling 1 (Nikko, Dec 21, 2026; one rule, platform-wide): the ceiling prices on the most floor area the code lawfully allows for residential use. Where a district caps the residential component separately from total floor area, the residential cap governs the priced BSF. Where the code requires a non-residential ground floor (residential above the ground floor only, or residential-only buildings not permitted as of right), the residential floors are the most floor area lawfully allowed for residential use and govern; the total lawful envelope prints alongside, not priced.'   # forms with "nonres" price residential floors only (expansion_town.envelope)   # two lines (Dec 18): ceilings (most payable) $120 standard, never above $125; screen / track at $150
 RUNG_HIGH, RUNG_LOW = 100, 80                                  # the ladder's improvement rungs below the ceiling (Nikko, Dec 22): the ends of the opening band
+RUNGS = (110, 100, 90, 80)                                      # the ladder in $10 steps below the $120 standard ceiling (Nikko, Dec 22, 2026): $110, $100, $90, $80
 OPEN_LOW, OPEN_HIGH = 80, 100                                  # opening offers start at $80-$100/BSF and negotiate up toward the ceiling (Nikko, Dec 18)
 PRICE_LINES = "ceiling (max) $125/BSF with the standard ceiling $120/BSF alongside, the most payable, not offers; opening offer $80-$100/BSF; screen / track at $150/BSF"
 BANDS = ("OFFERABLE", "IN-SCREEN", "OVER-SCREEN")
@@ -29,7 +30,7 @@ RETIRED = re.compile(r"approvals (not )?in hand|\$125 only|CEILING-ONLY|(at|unde
                      r"|offers? (at |of )?\$12[05]|\$12[05](/BSF)? (standard )?offer|standard offer|offer maximum|(?<!opening-)offer math only|- Offer: \$", re.I)   # $120 / $125 presented as an offer (Dec 18 clarification)
 HARD_LOW, HARD_HIGH = 200, 250
 FIELDS = ("town", "printkey", "address", "district", "units", "bsf", "lot_sf", "price_basis", "market", "ask", "ask_basis", "ask_per_bsf", "ask_band",
-          "ceiling_125", "ceiling_120", "rung_100", "rung_80", "opening_low", "opening_high", "price_lines", "hard_low_psf", "hard_high_psf", "recorded_sale_context", "screen", "owner", "class", "status")
+          "ceiling_125", "ceiling_120", "rung_110", "rung_100", "rung_90", "rung_80", "opening_low", "opening_high", "price_lines", "hard_low_psf", "hard_high_psf", "recorded_sale_context", "screen", "owner", "class", "status")
 CONTEXT_FORBIDDEN = re.compile(r"/BSF|ceiling|offer|opening|under|over|PASS|FAIL|verdict|screen|band|per buildable", re.I)
 FORBIDDEN_FIELD = re.compile(r"rent|tax|noi|debt|loan|dscr|stack|cap_?rate|yield|recycle|tdc", re.I)
 FORBIDDEN_TEXT = re.compile(r"\b(rents?|rental income|NOI|net operating income|DSCR|debt|loan|stacked|tax rate|property tax(es)?|cap rate|yield on cost|recycle|TDC)\b", re.I)
@@ -50,7 +51,7 @@ def price_fields(bsf, ask, basis):
     """The only constructor of a brief's price fields. There is no recorded-sale parameter: a recorded sale cannot enter any calculation."""
     if basis not in PRICE_BASIS: raise SchemaError(f"price basis {basis!r} is not one of {PRICE_BASIS}")
     if not bsf or bsf <= 0: raise SchemaError("no lawful buildable SF: no brief")
-    out = {"price_basis": basis, "ceiling_125": round(bsf * CEILING_MAX), "ceiling_120": round(bsf * CEILING_STANDARD), "rung_100": round(bsf * RUNG_HIGH), "rung_80": round(bsf * RUNG_LOW),
+    out = {"price_basis": basis, "ceiling_125": round(bsf * CEILING_MAX), "ceiling_120": round(bsf * CEILING_STANDARD), **{f"rung_{k}": round(bsf * k) for k in RUNGS},
            "opening_low": round(bsf * OPEN_LOW), "opening_high": round(bsf * OPEN_HIGH),
            "market": "OFF-MARKET" if basis == "NO ACTUAL PRICE" else "ACTIVE"}
     if basis == "NO ACTUAL PRICE":
@@ -63,21 +64,24 @@ def price_fields(bsf, ask, basis):
     return out
 
 def pct_vs_ask(ask, v):
-    """The ladder's % against the ask: how far a rung sits below (or above) the ask."""
-    if not ask: return "no ask to measure against (off-market)"
-    d = (ask - v) / ask * 100
-    return f"{abs(d):.1f}% {'below' if d >= 0 else 'above'} ask"
+    """The ladder's figure against the ask: a rung under the ask is a discount (% below ask); a rung at or above the ask is headroom, never a discount."""
+    if not ask: return "no ask, no discount figure (off-market)"
+    if v < ask: return f"{(ask - v) / ask * 100:.1f}% below ask"
+    return f"${v - ask:,.0f} headroom above ask (the ask is already at or under this rung)"
+
+RUNG_NOTE = {110: "", 100: f" (top of the ${OPEN_LOW}\u2013${OPEN_HIGH} opening band)", 90: f" (within the ${OPEN_LOW}\u2013${OPEN_HIGH} opening band)", 80: f" (bottom of the ${OPEN_LOW}\u2013${OPEN_HIGH} opening band)"}
 
 def ladder(bsf, ask, units, unit_basis, lab="lawful BSF"):
-    """THE LADDER (Nikko, Dec 22, 2026): every site prints, together: the ask and its $/BSF on the lawful BSF; the ceiling at $125/BSF absolute and
-    $120/BSF standard in $/BSF and dollars (the most payable, not opening offers); the $100 and $80/BSF rungs in dollars with the % below the ask;
-    and the units on the same presentation with their basis in words. Computed on the same BSF the ceiling uses; it changes no figure."""
+    """THE LADDER (Nikko, Dec 22, 2026; $10 steps added the same day): every site prints, together: the ask and its $/BSF on the lawful BSF; the ceiling
+    at $125/BSF absolute and $120/BSF standard (the most payable, not opening offers); the rungs at $110, $100, $90 and $80/BSF; each in dollars with the
+    % below the ask (headroom where the ask is already under the rung; no discount figure off-market); and the units with their basis in words.
+    Computed on the same BSF the ceiling uses; it changes no figure."""
     if not bsf or bsf <= 0 or units in (None, ""): raise SchemaError("ladder needs the lawful BSF and a unit count")
-    r100, r80 = round(bsf * RUNG_HIGH), round(bsf * RUNG_LOW)
-    return [(f"- Ladder · ask: ${ask:,.0f} = ${ask / bsf:,.2f}/BSF on {int(bsf):,} {lab}" if ask else "- Ladder · ask: none (off-market, no price input); the rungs carry no % against an ask"),
-            f"- Ladder · ceiling, our maximum (not an opening offer): ${round(bsf * CEILING_MAX):,} at ${CEILING_MAX}/BSF absolute; ${round(bsf * CEILING_STANDARD):,} at ${CEILING_STANDARD}/BSF standard",
-            f"- Ladder · improvement rungs below the ceiling (the ${OPEN_LOW}\u2013${OPEN_HIGH} opening band): at ${RUNG_HIGH}/BSF: ${r100:,}, {pct_vs_ask(ask, r100)}; at ${RUNG_LOW}/BSF: ${r80:,}, {pct_vs_ask(ask, r80)}",
-            f"- Ladder · units: {units} {unit_basis}"]
+    c125, c120 = round(bsf * CEILING_MAX), round(bsf * CEILING_STANDARD)
+    return ([(f"- Ladder · ask: ${ask:,.0f} = ${ask / bsf:,.2f}/BSF on {int(bsf):,} {lab}" if ask else "- Ladder · ask: none (off-market, no price input); every rung prints in dollars, no discount figure"),
+             f"- Ladder · ceiling, our maximum (not an opening offer): ${c125:,} at ${CEILING_MAX}/BSF absolute, {pct_vs_ask(ask, c125)}; ${c120:,} at ${CEILING_STANDARD}/BSF standard, {pct_vs_ask(ask, c120)}"]
+            + [f"- Ladder · rung ${k}/BSF{RUNG_NOTE[k]}: ${round(bsf * k):,}, {pct_vs_ask(ask, round(bsf * k))}" for k in RUNGS]
+            + [f"- Ladder · units: {units} {unit_basis}"])
 
 def town_unit_basis(town, units_basis_text, bsf):
     """Units in words on a town brief, the way NYC briefs name the ZR 23-52 basis."""
@@ -137,7 +141,7 @@ def check_row(r):
     try: hard_band(lo, hi)
     except SchemaError as e: bad(str(e))
     if str(r["price_lines"]) != PRICE_LINES: bad("price lines text is not the two-lines doctrine")
-    for f_, rate in (("ceiling_125", CEILING_MAX), ("ceiling_120", CEILING_STANDARD), ("rung_100", RUNG_HIGH), ("rung_80", RUNG_LOW), ("opening_low", OPEN_LOW), ("opening_high", OPEN_HIGH)):
+    for f_, rate in (("ceiling_125", CEILING_MAX), ("ceiling_120", CEILING_STANDARD), *((f"rung_{k}", k) for k in RUNGS), ("opening_low", OPEN_LOW), ("opening_high", OPEN_HIGH)):
         if abs(float(r[f_]) - bsf * rate) > 1: bad(f"{f_} {r[f_]} is not BSF x ${rate}")
     if r["market"] != ("OFF-MARKET" if r["price_basis"] == "NO ACTUAL PRICE" else "ACTIVE"): bad("market field does not match the price basis")
     ctx = str(r["recorded_sale_context"] or "")
@@ -153,7 +157,7 @@ def check_row(r):
         if r["ask_band"] != band(ask / bsf): bad("band does not match $/BSF at ask against the two lines")
         if r["screen"] != f"{r['price_basis']} {r['ask_band']}; opening offer $80-$100/BSF, ceiling $125 max": bad("live screen malformed")
         if not re.match(r"(active ask|broker-confirmed) \d{4}-\d{2}-\d{2}", str(r["ask_basis"])): bad("ask basis must name an active listing or broker figure with its date")
-    for k in ("town", "printkey", "district", "units", "bsf", "lot_sf", "ceiling_125", "ceiling_120", "rung_100", "rung_80", "opening_low", "opening_high", "price_lines", "market", "screen", "status", "price_basis"):
+    for k in ("town", "printkey", "district", "units", "bsf", "lot_sf", "ceiling_125", "ceiling_120", "rung_110", "rung_100", "rung_90", "rung_80", "opening_low", "opening_high", "price_lines", "market", "screen", "status", "price_basis"):
         v = str(r[k]).strip()
         if not v or PLACEHOLDER.search(v): bad(f"field {k} is blank or a placeholder ({v!r}); a missing input must be a named open item")
     return True
@@ -164,7 +168,7 @@ def check_brief(town, pk, text):
     m = FORBIDDEN_TEXT.search(body)
     if m: bad(f"town-stage brief carries a decision-stage input ({m.group(0)!r})")
     if "\n- Ceiling (max): " not in text or "\n- Opening offer: " not in text or "\n- Two lines: " not in text: bad("no ceiling, opening-offer or two-lines line")
-    for k in ("\n- Ladder · ask: ", "\n- Ladder · ceiling, our maximum (not an opening offer): $", "\n- Ladder · improvement rungs below the ceiling", "\n- Ladder · units: "):
+    for k in ("\n- Ladder · ask: ", "\n- Ladder · ceiling, our maximum (not an opening offer): $", *(f"\n- Ladder · rung ${r}/BSF" for r in RUNGS), "\n- Ladder · units: "):
         if k not in text: bad(f"ladder line missing ({k.strip()!r}): a blank rung is a defect (Nikko, Dec 22)")
     m = RETIRED.search(text)
     if m: bad(f"brief states the retired $120-ceiling / $125-approvals wording: {m.group(0)!r}")

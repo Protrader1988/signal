@@ -403,7 +403,7 @@ def run(slug):
         text = "\n".join(lines) + "\n"
         row = {"town": slug, "printkey": pk, "address": e["address"], "district": d, "units": units, "bsf": int(bsf), "lot_sf": e["lot_sf"], "price_basis": basis,
                "ask": "" if askv is None else round(askv), "ask_basis": "" if ask is None else (f"broker-confirmed {ask[1]}" if basis == "BROKER-CONFIRMED" else f"active ask {ask[1]}"),
-               "ask_per_bsf": "" if psf is None else round(psf, 2), "ask_band": band or "", "ceiling_125": PF["ceiling_125"], "ceiling_120": PF["ceiling_120"], "rung_100": PF["rung_100"], "rung_80": PF["rung_80"], "opening_low": PF["opening_low"], "opening_high": PF["opening_high"], "price_lines": TS.PRICE_LINES, "market": PF["market"],
+               "ask_per_bsf": "" if psf is None else round(psf, 2), "ask_band": band or "", "ceiling_125": PF["ceiling_125"], "ceiling_120": PF["ceiling_120"], "rung_110": PF["rung_110"], "rung_100": PF["rung_100"], "rung_90": PF["rung_90"], "rung_80": PF["rung_80"], "opening_low": PF["opening_low"], "opening_high": PF["opening_high"], "price_lines": TS.PRICE_LINES, "market": PF["market"],
                "hard_low_psf": HL, "hard_high_psf": HH, "recorded_sale_context": ctx, "screen": screen, "owner": owner, "class": cls, "status": st_p}
         TS.check_row({k: row[k] for k in TS.FIELDS}); TS.check_brief(slug, pk, text)   # fail closed: one violation stops the town build
         atomic_write(os.path.join(out_dir, re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"), text)
