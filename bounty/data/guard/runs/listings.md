@@ -1,8 +1,8 @@
-# Guarded run: listings (2026-12-22T19:55:11Z)
+# Guarded run: listings (2026-12-23T19:35:46Z)
 
 ## Input changes since last run (listings)
 
-Last run: 2026-12-21T21:40:14Z at code 6c313a4e. Inputs watched: 4 files under bounty/data/nyc_deals.json, bounty/data/nys_deals.json, bounty/data/ct_deals.json, bounty/data/nj_deals.json.
+Last run: 2026-12-22T19:55:11Z at code 7e397f1e. Inputs watched: 4 files under bounty/data/nyc_deals.json, bounty/data/nys_deals.json, bounty/data/ct_deals.json, bounty/data/nj_deals.json.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
