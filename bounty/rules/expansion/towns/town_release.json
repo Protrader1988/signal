@@ -1,5 +1,5 @@
 {
- "_note": "Release state for the Westchester town briefs and finder rows, as of 2026-12-13 (third release). ALL BUILT TOWNS LIVE, released by Nikko after Muse's verification: White Plains, Mount Vernon (incl. MX-1 and MVW), New Rochelle, Yonkers, Peekskill, Port Chester. Nothing held. Remaining queue: towns with verified code but no parcel-district layer (New Canaan, Norwalk, Fort Lee, Edgewater, Hoboken) and the named fetch items. Open items printed inside the briefs: actual prices where no recorded sale exists (ceiling math), missing assessments, bedroom mix for parking counts.",
+ "_note": "Release state for the Westchester town briefs and finder rows, as of 2026-12-13 (third release). ALL BUILT TOWNS LIVE, released by Nikko after Muse's verification: White Plains, Mount Vernon (incl. MX-1 and MVW), New Rochelle, Yonkers, Peekskill, Port Chester. Nothing held. Remaining queue: towns with verified code but no parcel-district layer (New Canaan, Norwalk, Fort Lee, Edgewater, Hoboken) and the named fetch items. Open items printed inside the briefs: actual prices where no recorded sale exists (ceiling math), missing assessments, bedroom mix for parking counts. STANDING RULE (Nikko, Dec 22, 2026): 'everything needs to be verified and fixed then they should be automatically released.' A town that completes verification with everything fixed is released in the same run that verifies it, with no per-town word; named partial holds inside a town do not block its release; a town that cannot be verified carries its named hold with cause.",
  "white-plains": {
   "released": true,
   "by": "Nikko",
@@ -305,6 +305,55 @@
     "by": "Nikko",
     "date": "2026-12-22",
     "why": "364-366 Palisade Ave: Scatter Site Redevelopment Plan site on the adopted City of Jersey City Zoning Map (as of Nov 19, 2025, Ord. 22-084); the plan's standards govern and were not read; unpriced until they are (Nikko's release, Dec 22)"
+   }
+  }
+ },
+ "dobbs-ferry": {
+  "released": true,
+  "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+  "date": "2026-12-22",
+  "verified_by": "Claude (adopted-map check); Muse (map-amendment read)",
+  "scope": "163 briefs and finder rows on the Westchester County depiction, checked against the Village of Dobbs Ferry Zoning Map revised through July 13, 2021 (§300-31; Chapter 300 Attachments 8 and 9): 156 match; 7 lots whose reference point falls on a district line held by name inside the town, priced as built",
+  "basis": "adopted-map check a39173070, ecffb7146; Muse read the Chapter 300 Disposition List and legislation through Oct 13, 2026: no map-amending local law after L.L. No. 3-2021 (17 zoning amendments since 2010 plus L.L. No. 6-2011, all text only except L.L. 3-2021, which the sheet reflects)",
+  "open_items": [
+   "lot shapes for the 7 lots on a district line (which side of the line each lot lies on)"
+  ],
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town; open items are named items, not release blockers.",
+  "held_parcels": {
+   "3.100-71-47": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-22",
+    "why": "225 ASHFORD AVE: the lot's reference point falls on the DT / MDR-1 district line on the adopted Village Zoning Map (revised through July 13, 2021); which side the lot lies on needs the lot's own shape, not read; priced as built"
+   },
+   "3.80-39-11": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-22",
+    "why": "43 MAIN ST: the lot's reference point falls on the DT / DB district line on the adopted Village Zoning Map (revised through July 13, 2021); which side the lot lies on needs the lot's own shape, not read; priced as built"
+   },
+   "3.80-39-17": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-22",
+    "why": "73 MAIN ST: the lot's reference point falls on the DB / MDR-2 district line on the adopted Village Zoning Map (revised through July 13, 2021); which side the lot lies on needs the lot's own shape, not read; priced as built"
+   },
+   "3.80-39-16": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-22",
+    "why": "67 MAIN ST: the lot's reference point falls on the DB / MDR-2 district line on the adopted Village Zoning Map (revised through July 13, 2021); which side the lot lies on needs the lot's own shape, not read; priced as built"
+   },
+   "3.80-40-28": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-22",
+    "why": "153 MAIN ST: the lot's reference point falls on the DB / MDR-2 or WF-B district line on the adopted Village Zoning Map (revised through July 13, 2021); which side the lot lies on needs the lot's own shape, not read; priced as built"
+   },
+   "3.80-40-29": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-22",
+    "why": "81 CEDAR ST: the lot's reference point falls on the DB / MDR-2 district line on the adopted Village Zoning Map (revised through July 13, 2021); which side the lot lies on needs the lot's own shape, not read; priced as built"
+   },
+   "3.80-42-3": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-22",
+    "why": "373 BROADWAY: the lot's reference point falls on the B / DB district line on the adopted Village Zoning Map (revised through July 13, 2021); which side the lot lies on needs the lot's own shape, not read; priced as built"
    }
   }
  }
