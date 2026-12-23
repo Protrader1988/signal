@@ -1,4 +1,4 @@
-# BOUNTY integrity — 2026-12-23T04:18:59Z
+# BOUNTY integrity — 2026-12-23T18:14:33Z
 
 **CONFLICTS**: 75 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
@@ -41,7 +41,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **screen.csv**: expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score → restore the columns (downstream readers use them)
 
 ## snapshot (1)
-- **manifest.json**: dob is 9 days old (cadence 7) → snapshot refresh is failing
+- **manifest.json**: dob is 10 days old (cadence 7) → snapshot refresh is failing
 
 ## stale (44)
 - **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
