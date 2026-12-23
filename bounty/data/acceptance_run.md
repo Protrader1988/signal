@@ -19,9 +19,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 - bounty/inbox/rules.csv: 171 -> 226 rows; named reason (Claude, recording the Dec 23 consolidated paste (Muse, relayed via Nikko), 2026-12-23): rules 2026-12-23: 55 rows appended (Westport CT 28, Darien CT 27), commit 83a62b35d
 PASS: 191 inputs within the rule
 
-Started 2026-12-23T17:29:44Z · finished 2026-12-23T17:31:18Z · code e41e3ab7d
+Started 2026-12-23T17:31:34Z · finished 2026-12-23T17:32:55Z · code e41e3ab7d
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -37,7 +37,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 161 brief files = 161 briefs.csv rows = 156 with a verdict (18 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 160 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 17:30 2026-12-23 17:31 UTC
+Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 17:32 UTC
 
 ```
 == brief_test.mjs
@@ -279,7 +279,7 @@ PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites
 == input_register.mjs (Job 16)
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 472 inputs, 0 violations
 REGISTER: 51 LOCAL OBSERVED · 341 PUBLISHED TERMS · 55 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
-big sites: 83 at >=150 lawful units (12 resurrected)
+big sites: 84 at >=150 lawful units (12 resurrected)
 | 1240 Edward L Grant Highway | std | 566 → 662 | 450,388 SF → **662** |  | REPRODUCES |
 | 1058 Union Avenue | std | 236 → 311 | 211,514 SF → **311** |  | REPRODUCES |
 | 1058 Union Avenue | aff | 419 → 490 | 333,590 SF → **490** |  | REPRODUCES |
@@ -871,7 +871,7 @@ PASS  UV3 Bronx briefs (161) unit-basis lines, tier lines and 795 labels: 2315 f
 PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 464 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 41 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 50 figures checked, 0 wrong
-PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 166 figures checked, 0 wrong
+PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 168 figures checked, 0 wrong
 PASS  UV8 deal_inputs.csv modeled design counts labeled: 1 figures checked, 0 wrong
 PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)
 PASS  UV10a engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage: 12 figures checked, 0 wrong
