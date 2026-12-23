@@ -1,13 +1,12 @@
-# Guarded run: hidden_potential (2026-12-23T17:31:02Z)
+# Guarded run: hidden_potential (2026-12-23T21:45:06Z)
 
 ## Input changes since last run (hidden_potential)
 
-Last run: 2026-12-23T03:45:12Z at code afdcf50b. Inputs watched: 116 files under bounty/data/onmarket_watch.json, bounty/rules/expansion.
+Last run: 2026-12-23T17:31:02Z at code 4ad8a12d. Inputs watched: 116 files under bounty/data/onmarket_watch.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/town_scope_draft.json: 41,274 bytes, 8 keys -> 41,687 bytes, 8 keys
-- RESIZED bounty/rules/expansion/towns/dobbs-ferry_rules.json: 6,321 bytes, 17 keys -> 9,657 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/town_release.json: 16,470 bytes, 14 keys -> 22,723 bytes, 16 keys
+- RESIZED bounty/rules/expansion/towns/danbury_rules.json: 438,037 bytes, 19 keys -> 1,785,657 bytes, 21 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 22,723 bytes, 16 keys -> 35,841 bytes, 17 keys
 
 ## Input-size guard (hidden_potential)
 
