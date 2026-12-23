@@ -1,28 +1,30 @@
 {
  "town": "Town of Bedford, NY",
  "built": "2026-12-14",
- "status": "HELD for Muse verification and Nikko's release",
+ "status": "LIVE (released 2026-12-23)",
  "parcels": 6258,
  "parcels_without_district": 0,
  "parcels_by_district": {
-  "4A": 2061,
-  "1A": 812,
-  "2A": 578,
-  "1/2A": 829,
+  "4A": 2052,
+  "1A": 808,
+  "RB": 79,
+  "2A": 570,
+  "1/2A": 826,
   "NB": 18,
-  "CB": 176,
-  "TF": 373,
-  "1/4A": 832,
+  "CB": 129,
+  "TF": 371,
+  "1/4A": 829,
   "EL": 2,
-  "LI": 132,
+  "LI": 129,
   "VA": 332,
   "PB-O": 27,
   "DH": 71,
-  "PB-O(K)": 6,
-  "PB-R": 9
+  "PB-O(K)": 5,
+  "PB-R": 9,
+  "MF": 1
  },
- "excluded_district_parcels": 5623,
- "multifamily_district_parcels": 564,
+ "excluded_district_parcels": 5669,
+ "multifamily_district_parcels": 518,
  "held_district_parcels": {
   "DH": {
    "parcels": 71,
@@ -30,22 +32,21 @@
   }
  },
  "unledgered_district_codes": {},
- "briefs": 129,
+ "briefs": 88,
  "set_aside": {
   "public / institutional / exempt": 16,
   "units on a shared common lot (one polygon, several parcel keys: condo / association)": 301,
   "existing apartment buildings (class-411 equivalent)": 12,
-  "below the minimum lot area for every 6+ form": 12,
-  "no parcel key on the parcel layer": 2,
-  "under 6 units as-of-right": 92
+  "below the minimum lot area for every 6+ form": 13,
+  "under 6 units as-of-right": 88
  },
  "screen": {
-  "OFF-MARKET: no ask; ceiling and opening-offer math only": 129
+  "OFF-MARKET: no ask; ceiling and opening-offer math only": 88
  },
  "recorded_sales_in_hand": 1,
  "sales_gap": "",
  "asks_matched": 0,
- "units_6plus": 2361,
+ "units_6plus": 1467,
  "sources": {
   "parcels": null,
   "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",

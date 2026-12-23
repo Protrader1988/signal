@@ -408,5 +408,25 @@
     "why": "district line: the adopted Official Zoning Map (revised July 2026) splits this lot (D-TOD 62%, R-3 34%, RMF-6 3%); priced on D-TOD but held by name until the split is resolved"
    }
   }
+ },
+ "bedford": {
+  "released": true,
+  "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+  "date": "2026-12-23",
+  "verified_by": "Claude (map check); Muse (map fetch and route log)",
+  "scope": "88 briefs and finder rows, checked against the Town of Bedford Consolidated Zoning Map (2023), revised through Nov 27, 2023 (Town Clerk signed 11/27/23): of 129 depiction briefs, 87 match (CB 56, VA 26, NB 10, PB-R 3, PB-O 1, less the 1 held), 41 withdrawn (894 units) where the sheet puts the Route 117 / Bedford Rd corridor in RB, not the county's CB strip; 1 held by name; 12 McLain St set to MF (Nov 2023 amendment) but under the 2-acre MF minimum, so no brief",
+  "basis": "sheet registered on the county district lines (97% of boundary length within 3 px at 200 ppi); each brief polygon's label read on the sheet",
+  "open_items": [
+   "the 45 adopted sectional maps (§125-5A) are not posted online; this check rests on the consolidated sheet, which §125-5B calls general information only",
+   "map-amending local laws after Nov 27, 2023 not yet extracted from the Chapter 125 disposition list"
+  ],
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
+  "held_parcels": {
+   "49.19-2-31": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-23",
+    "why": "36 Hillside Ave: the county depicts VA, but the sheet's small bold-bounded box on Bedford Rd at Katonah carries no label of its own (the nearby CB and PB-O(K) labels point elsewhere); district not readable on the consolidated sheet"
+   }
+  }
  }
 }
