@@ -2,10 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-23T03:19:23Z at code 92d8aa72d. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-23T03:36:28Z at code ad07662a0. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 26,837 bytes, 17 keys -> 34,295 bytes, 18 keys
+- RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 34,295 bytes, 18 keys -> 95,968 bytes, 22 keys
 
 ## Input-size guard (full_run)
 
@@ -13,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-23T03:32:44Z · finished 2026-12-23T03:33:28Z · code ad07662a0
+Started 2026-12-23T03:43:55Z · finished 2026-12-23T03:45:13Z · code afdcf50b9
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 161 brief files = 161 briefs.csv rows = 156 with a verdict (18 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 160 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 03:33 UTC
+Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 03:44 2026-12-23 03:45 UTC
 
 ```
 == brief_test.mjs
@@ -560,15 +560,15 @@ PASS  XT6 irvington: no blank, None or placeholder field in any brief; every bri
 PASS  XT7 irvington: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
 PASS  XT8 irvington: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 4, 'below the minimum lot area for every 6+ form': 69} = 73 of 73 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 irvington: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: B 110, I 8
-PASS  XT1 jersey-city: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (495 briefs; districts ['NC-1', 'NC-2', 'R-2', 'R-3', 'RC-1', 'RC-2', 'RC-3', 'WPD'])
-PASS  XT2 jersey-city: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (495/495)
+PASS  XT1 jersey-city: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (491 briefs; districts ['NC-1', 'NC-2', 'R-2', 'R-3', 'RC-1', 'RC-2', 'RC-3', 'WPD'])
+PASS  XT2 jersey-city: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (491/491)
 PASS  XT3 jersey-city: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 jersey-city: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
-PASS  XT5 jersey-city: one brief file per finder row and no orphan briefs (495 files, 495 rows)
+PASS  XT5 jersey-city: one brief file per finder row and no orphan briefs (491 files, 491 rows)
 PASS  XT6 jersey-city: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 jersey-city: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 jersey-city: every parcel in a 6+ district is accounted for: 495 briefs + named set-asides {'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 4, 'existing apartment buildings (class-411 equivalent)': 198, 'public / institutional / exempt': 112, 'condominium units / common elements': 1466, 'below the minimum lot area for every 6+ form': 2671, 'no 6+ route on this lot (district rule)': 1517, 'under 6 units as-of-right': 1380} = 7843 of 7843 district parcels; 66 parcels without a district on the layer named
-PASS  XT9 jersey-city: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: N.J.S.E.A. 252, Summit Avenue 48, Tonnele Avenue Light Industrial 1, Cambridge North 29, Central Avenue Block 2901 24, 325 Palisade 59, Beacon Avenue 17, Hopkins and Central 3, Hoboken Avenue 6, Jersey Avenue Park 53, Jersey Avenue Light Rail 427, Journal Square 2060 1368, St. John's 843, Jersey Avenue Tenth Street 90, Enos Jones 156, Holland Tunnel 10, Newport 1413, Hackensack River Edge RDP 26, Ninth Street II 62, Ninth Street 132, Hamilton Square 131, Betz Brewery 2, Fayette-Broadway 10, Sixth Street Embankment 13, Grove Street N.D.P. 137, Luis Munoz Marin 16, Block 10102 2, Sip Avenue Gateway 61, Merseles Street 56, Village 209, School #2 32, 8 Erie 32, Henderson Street South 7, 174 Newark Avenue 1, Newark Ave RDP 42, 244 Bay Street 1, Powerhouse 1392, Morgan Grove Marin 25, Laurel Saddlewood 39, Paulus Hook 2, Exchange Place 7, Exchange Place North 477, Harsimus Cove Station 1110, Block 11606 1, Montgomery Street 167, Montgomery Gateway 128, Dixon Crucible 503, Wayne Street 7, Grove and Mercer 29, Majestic Theater 54, Grove Street Station 1, Columbus Corner 5, Block 239 Lot 47 1, Grove Street II 70, Gregory Park 6, Block 13102 3, McGinley Square 42, Armory 1, The Beacon 340, Bates Street 50, Bright and Varick 1, Bright Street RDP 72, Liberty Harbor North 1100, Grand Jersey 45, Majestic Theater II 4, Grand Street 26, Tidewater 413, Colgate 1507, 1 Exchange Place 1, Boland Street RDP 45, Jackson Hill 595, Summit and Fairmount 3, Morris Canal 1394, Lafayette Park 148, Liberty Harbor 110, Marine Industrial 3, Boyd McGuiness Park 7, 23-25 Duncan RDP 25, Western Gateway 5, Communipaw West Community Center 2, Jackson Avenue 87, Green Villa 134, 826 Ocean 1, Canal Crossing 109, Water Street 206, Route 440 - Culver 50, West Side Ave 102, NJCU West Campus 22, Bayfront I 18, Ocean/Bayview 203, Garfield Ave 17, Caven Point 921, Claremont Industrial 21, Turnkey 191, Droyers Point 1420, Chapel Avenue Industrial Park 11, Greenville Industrial 66, Ocean Avenue South 103, Republic Container 118
+PASS  XT8 jersey-city: every parcel in a 6+ district is accounted for: 491 briefs + named set-asides {'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 4, 'existing apartment buildings (class-411 equivalent)': 198, 'public / institutional / exempt': 112, 'condominium units / common elements': 1466, 'below the minimum lot area for every 6+ form': 2671, 'no 6+ route on this lot (district rule)': 1517, 'under 6 units as-of-right': 1380} = 7839 of 7839 district parcels; 66 parcels without a district on the layer named
+PASS  XT9 jersey-city: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: N.J.S.E.A. 252, Summit Avenue 48, Tonnele Avenue Light Industrial 1, Cambridge North 29, Central Avenue Block 2901 24, 325 Palisade 59, Scatter Site RDP 4, Beacon Avenue 17, Hopkins and Central 3, Hoboken Avenue 6, Jersey Avenue Park 53, Jersey Avenue Light Rail 427, Journal Square 2060 1368, St. John's 843, Jersey Avenue Tenth Street 90, Enos Jones 156, Holland Tunnel 10, Newport 1413, Hackensack River Edge RDP 26, Ninth Street II 62, Ninth Street 132, Hamilton Square 131, Betz Brewery 2, Fayette-Broadway 10, Sixth Street Embankment 13, Grove Street N.D.P. 137, Luis Munoz Marin 16, Block 10102 2, Sip Avenue Gateway 61, Merseles Street 56, Village 209, School #2 32, 8 Erie 32, Henderson Street South 7, 174 Newark Avenue 1, Newark Ave RDP 42, 244 Bay Street 1, Powerhouse 1392, Morgan Grove Marin 25, Laurel Saddlewood 39, Paulus Hook 2, Exchange Place 7, Exchange Place North 477, Harsimus Cove Station 1110, Block 11606 1, Montgomery Street 167, Montgomery Gateway 128, Dixon Crucible 503, Wayne Street 7, Grove and Mercer 29, Majestic Theater 54, Grove Street Station 1, Columbus Corner 5, Block 239 Lot 47 1, Grove Street II 70, Gregory Park 6, Block 13102 3, McGinley Square 42, Armory 1, The Beacon 340, Bates Street 50, Bright and Varick 1, Bright Street RDP 72, Liberty Harbor North 1100, Grand Jersey 45, Majestic Theater II 4, Grand Street 26, Tidewater 413, Colgate 1507, 1 Exchange Place 1, Boland Street RDP 45, Jackson Hill 595, Summit and Fairmount 3, Morris Canal 1394, Lafayette Park 148, Liberty Harbor 110, Marine Industrial 3, Boyd McGuiness Park 7, 23-25 Duncan RDP 25, Western Gateway 5, Communipaw West Community Center 2, Jackson Avenue 87, Green Villa 134, 826 Ocean 1, Canal Crossing 109, Water Street 206, Route 440 - Culver 50, West Side Ave 102, NJCU West Campus 22, Bayfront I 18, Ocean/Bayview 203, Garfield Ave 17, Caven Point 921, Claremont Industrial 21, Turnkey 191, Droyers Point 1420, Chapel Avenue Industrial Park 11, Greenville Industrial 66, Ocean Avenue South 103, Republic Container 118
 PASS  XT1 larchmont: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (25 briefs; districts ['MF', 'RB'])
 PASS  XT2 larchmont: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (25/25)
 PASS  XT3 larchmont: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
@@ -788,16 +788,16 @@ PASS  XT9 yorktown: every district code on the parcel join is ledgered (firm, ex
 PASS  XT-TR clifton: 21307 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 PASS  XT-TR edgewater: 4291 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 PASS  XT-TR fort-lee: 8105 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
-PASS  XT10 town unit counts (Muse, Dec 18): every town brief either cites the town's lawful count rule or labels the count 'design scenario @795 SF avg gross (not an as-of-right count)' with the lawful count named open (17872 briefs; 0 bad); 3375 lot-per-unit counts recomputed from the printed lot (0 off by more than 1); a seeded bare count is refused by the schema: True
+PASS  XT10 town unit counts (Muse, Dec 18): every town brief either cites the town's lawful count rule or labels the count 'design scenario @795 SF avg gross (not an as-of-right count)' with the lawful count named open (17868 briefs; 0 bad); 3375 lot-per-unit counts recomputed from the printed lot (0 off by more than 1); a seeded bare count is refused by the schema: True
 PASS  XT-CAP unit caps cap units only: 5406 cap-bound briefs carry the lawful envelope BSF
 PASS  XT-DENS density rules limit units only: 3450 density-count briefs carry the lawful envelope BSF or a labeled design figure
 == ui_test.py
-PASS  UI1 every finder row is reachable from search by its print key (17872 town rows + 156 Bronx briefs; print keys unique across towns)
+PASS  UI1 every finder row is reachable from search by its print key (17868 town rows + 156 Bronx briefs; print keys unique across towns)
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
 PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
 PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
 PASS  UI5 owner / developer index: 188,479 names, 319,152 records from 37 sources; the best-known names return records: LUMAJ 391, TINAJ 129, RROKU 432, WESTORCHARD 276
-PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 730 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
+PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 729 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 PASS  UI7 address and name matching: 7 address cases ('8 First Ave' finds the roll's '8 FIRST AV ,S'; a wrong house number does not) and 4 name cases ('Marsha Jackson' finds 'JACKSON, MARSHA') give the expected result in the builder and identically in the page's JS
 == finder_helper_test.py
 PASS  FH1 address search: '8 First Ave', the roll form '8 FIRST AV ,S' and '8 First Ave Mount Vernon' each open the 8 First Ave lot page (3/3); '1720 boone avenue bronx' opens the Boone lot
@@ -807,8 +807,8 @@ PASS  FH4 the not-found answer names exactly what was searched; town cards read 
 PASS  FH5 an expansion-town address (15 Olean St, Norwalk) loads the town shards on demand and opens its HELD lot page
 PASS  FH6 a town carried as a verified negative answers for every parcel: '92 Half Mile Road Darien' opens its parcel page with the town-wide answer, basis and verification (got #ans-1: '92 HALF MILE ROAD\n\nDarien · parcel 02-024-00\n\nAnswer\nTOWN-WIDE: zero as-of-right 6+ routes (verified negative)\nWhy\nevery')
 == schema_test.py
-PASS  TS1 every built finder row passes the closed town-stage schema (17872 rows, 53 towns; failing: [])
-PASS  TS2 every built brief passes the text rules: two-lines, ceiling (max) and opening-offer lines, no retired wording ($125-approvals tier; $120 / $125 as an offer), $200-250 band, named open items, no rent / tax / NOI / debt input (17872 briefs; failing: [])
+PASS  TS1 every built finder row passes the closed town-stage schema (17868 rows, 53 towns; failing: [])
+PASS  TS2 every built brief passes the text rules: two-lines, ceiling (max) and opening-offer lines, no retired wording ($125-approvals tier; $120 / $125 as an offer), $200-250 band, named open items, no rent / tax / NOI / debt input (17868 briefs; failing: [])
 PASS  TS3 rule 1: a price basis outside LIVE ASK / BROKER-CONFIRMED / NO ACTUAL PRICE is rejected (a recorded sale is not a basis) (negative test: 4/4 seeded violations rejected)
 PASS  TS4 rule 2: off-market carries no price input; a recorded sale is display-only, with no $/BSF, band or verdict; ceiling and opening offer are the two-lines math (negative test: 8/8 seeded violations rejected)
 PASS  TS5 rule 2: two lines (Dec 18, as clarified): the ceiling (max) is BSF x $125 with the standard ceiling BSF x $120 alongside and the opening offer BSF x $80-$100; the $125-approvals tier and $120 / $125 as an offer cannot be written (negative test: 10/10 seeded violations rejected)
@@ -836,10 +836,11 @@ PASS  G5 seeded changes to shared inputs (a file resized 50 -> 60 rows, a file a
 PASS  G5b the acceptance record opens with the full run's input diff and size check (this run's section is in place)
 GUARD TESTS: PASS
 == scope_test.py
-PASS  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): none
+FAIL  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): ['Jersey City: briefs 495 != repo 491']
 PASS  SC2 every town with rules or briefs in the repo (53) has a scope entry; missing: none
 PASS  SC4 negative: a seeded stale entry (Montclair marked UNBUILT, as the Dec 15 watch found it) is caught
-SCOPE TESTS: PASS
+SCOPE TESTS: 1 FAILED
+FAIL  scope_test.py exited 1:  (no silent failures)
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = the ask alone, no deed amount and (Dec 17) no DOF proxy; town price_fields(bsf, ask, basis) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
@@ -881,13 +882,13 @@ PASS  LB sample traced end to end: 72 lots (White Plains 12, Mount Vernon 12, Ne
 PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release record, read log, commit or verification file, DOB / ZAP evidence)
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 156 (now read from MapPLUTO per BBL, summed or joined for assemblies)
-PASS  LM-3 lots with no address or owner: 2616 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
+PASS  LM-3 lots with no address or owner: 2612 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
 PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 18 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
-PASS  LN no-blanks gate: every field of all 18028 lots is populated from its source, or is a named open item with its route (2734 MISSING items, each with a route); blanks or placeholders: 0
+PASS  LN no-blanks gate: every field of all 18024 lots is populated from its source, or is a named open item with its route (2730 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
 ```
 
 ## Aggregate
 
-TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code ad07662a0, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 798 PASS / 2 FAIL (counted from the lines above; code afdcf50b9, clean committed tree for engine, envelope and rules at run start)
