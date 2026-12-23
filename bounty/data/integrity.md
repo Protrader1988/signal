@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-23T03:12:08Z
+# BOUNTY integrity — 2026-12-23T04:18:59Z
 
-**CONFLICTS**: 76 named conflicts
+**CONFLICTS**: 75 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -28,7 +28,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (11)
+## schema (10)
 - **evaluated.csv** line 203: blank line at line 203 → delete the blank line
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
@@ -39,7 +39,6 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **pipeline.csv** line 36: line 36 has 9 fields, header has 8 → quote any value containing a comma
 - **pipeline.csv** line 37: line 37 has 9 fields, header has 8 → quote any value containing a comma
 - **screen.csv**: expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score → restore the columns (downstream readers use them)
-- **zoning.csv** line 121 · 749 E 180th St: line 121 has 25 fields, header has 30 → quote any value containing a comma
 
 ## snapshot (1)
 - **manifest.json**: dob is 9 days old (cadence 7) → snapshot refresh is failing
