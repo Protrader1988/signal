@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-23T03:43:55Z · finished 2026-12-23T03:45:13Z · code afdcf50b9
+Started 2026-12-23T03:50:52Z · finished 2026-12-23T03:52:14Z · code a70e5a695
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 161 brief files = 161 briefs.csv rows = 156 with a verdict (18 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 160 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 03:44 2026-12-23 03:45 UTC
+Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 03:51 2026-12-23 03:52 UTC
 
 ```
 == brief_test.mjs
@@ -836,11 +836,10 @@ PASS  G5 seeded changes to shared inputs (a file resized 50 -> 60 rows, a file a
 PASS  G5b the acceptance record opens with the full run's input diff and size check (this run's section is in place)
 GUARD TESTS: PASS
 == scope_test.py
-FAIL  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): ['Jersey City: briefs 495 != repo 491']
+PASS  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): none
 PASS  SC2 every town with rules or briefs in the repo (53) has a scope entry; missing: none
 PASS  SC4 negative: a seeded stale entry (Montclair marked UNBUILT, as the Dec 15 watch found it) is caught
-SCOPE TESTS: 1 FAILED
-FAIL  scope_test.py exited 1:  (no silent failures)
+SCOPE TESTS: PASS
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = the ask alone, no deed amount and (Dec 17) no DOF proxy; town price_fields(bsf, ask, basis) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
@@ -891,4 +890,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 798 PASS / 2 FAIL (counted from the lines above; code afdcf50b9, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code a70e5a695, clean committed tree for engine, envelope and rules at run start)
