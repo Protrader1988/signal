@@ -1,14 +1,11 @@
-# Guarded run: integrity (2026-12-23T21:43:14Z)
+# Guarded run: integrity (2026-12-23T22:42:56Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-23T20:37:05Z at code 71cca1c8. Inputs watched: 585 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-23T21:43:14Z at code 0bc30f1d. Inputs watched: 585 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/maps/danbury/danbury-official-zoning-map-revised-july-2026.pdf (21,455,508 bytes)
-- ADDED bounty/inbox/maps/dobbs-ferry/Ch300 Attachment 8 Zoning Map rev 2021-07-13.pdf (159,330 bytes)
-- ADDED bounty/inbox/maps/dobbs-ferry/Ch300 Attachment 9 Zoning Geo Reference Map color 200ppi rev 2021-07-13.pdf (614,340 bytes)
-- ADDED bounty/inbox/maps/jersey-city/City of Jersey City Zoning Map as of 2025-11-19 (Ord 22-084).pdf (5,342,962 bytes)
+- RESIZED bounty/inbox/pipeline.csv: 12,891 bytes, 38 rows -> 13,720 bytes, 40 rows
 
 ## Input-size guard (integrity)
 
