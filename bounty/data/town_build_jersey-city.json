@@ -8,10 +8,10 @@
   "N.J.S.E.A.": 252,
   "HC": 205,
   "R-1": 25824,
-  "RC-2": 1217,
+  "RC-2": 1216,
   "RC-1": 723,
   "Summit Avenue": 48,
-  "NC-1": 1475,
+  "NC-1": 1472,
   "P/O": 80,
   "Tonnele Avenue Light Industrial": 1,
   "Cambridge North": 29,
@@ -21,6 +21,7 @@
   "R-3": 2487,
   "325 Palisade": 59,
   "G": 8,
+  "Scatter Site RDP": 4,
   "Beacon Avenue": 17,
   "R-2": 232,
   "Hopkins and Central": 3,
@@ -130,7 +131,7 @@
   "Republic Container": 118
  },
  "excluded_district_parcels": 31565,
- "multifamily_district_parcels": 7843,
+ "multifamily_district_parcels": 7839,
  "held_district_parcels": {
   "N.J.S.E.A.": {
    "parcels": 252,
@@ -155,6 +156,10 @@
   "325 Palisade": {
    "parcels": 59,
    "why": "redevelopment plan area (named on the City's Zoning_Districts layer): governed by its own plan, ledgered separately, never priced as a firm general district"
+  },
+  "Scatter Site RDP": {
+   "parcels": 4,
+   "why": "the adopted City of Jersey City Zoning Map (as of Nov 19, 2025) marks this lot as a Scatter Site Redevelopment Plan site (red dot centered within 9 ft of the parcel point); the redevelopment plan's own standards govern and were not read, so the lot is not priced on the base district (open item)"
   },
   "Beacon Avenue": {
    "parcels": 17,
@@ -530,7 +535,7 @@
   }
  },
  "unledgered_district_codes": {},
- "briefs": 495,
+ "briefs": 491,
  "set_aside": {
   "lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)": 4,
   "existing apartment buildings (class-411 equivalent)": 198,
@@ -541,12 +546,12 @@
   "under 6 units as-of-right": 1380
  },
  "screen": {
-  "OFF-MARKET: no ask; ceiling and opening-offer math only": 495
+  "OFF-MARKET: no ask; ceiling and opening-offer math only": 491
  },
  "recorded_sales_in_hand": 0,
  "sales_gap": "",
  "asks_matched": 1,
- "units_6plus": 11217,
+ "units_6plus": 11136,
  "sources": {
   "parcels": {
    "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
