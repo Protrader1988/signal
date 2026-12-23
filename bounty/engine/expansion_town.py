@@ -387,6 +387,7 @@ def run(slug):
         lines += [f"- {x}" for x in R.get("flags_all", []) if not (pk in R.get("parcel_districts", {}) and x.startswith("District from the assessor"))]   # a parcel whose district comes from a named list or map does not carry the assessor-field caveat
         if sales_gap: lines.append(f"- {sales_gap}")
         lines += [f"- {x}" for x in R.get("town_lines", [])]
+        lines += [f"- {x}" for x in R.get("parcel_flags", {}).get(pk, [])]   # per-parcel labeled notes from an adopted-map read (overlays shown on the adopted map; never a basis change)
         lines += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",
                   "## 3. Price",
                   *TS.price_section(bsf, PF, None if askv is None else f"{'broker-confirmed ' if basis == 'BROKER-CONFIRMED' else 'listing '}{ask[1]}; {ask[2]}", R["districts"].get(e["district"], {}).get("design_bsf_note") if isinstance(R["districts"].get(e["district"]), dict) else None, units, TS.town_unit_basis(R["name"], e["envelope_basis"], bsf)),   # Dec 22 ladder
