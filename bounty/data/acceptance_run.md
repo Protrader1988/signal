@@ -2,12 +2,11 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-23T04:03:37Z at code 8c0d974e2. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-23T04:41:15Z at code 3d7f8bc15. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/data/finder_candidates.csv: 4,562,042 bytes, 13,014 rows -> 7,510,935 bytes, 13,014 rows
-- RESIZED bounty/rules/expansion/towns/dobbs-ferry_rules.json: 6,321 bytes, 17 keys -> 9,306 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/town_release.json: 16,470 bytes, 14 keys -> 18,932 bytes, 15 keys
+- RESIZED bounty/rules/expansion/towns/dobbs-ferry_rules.json: 9,306 bytes, 19 keys -> 9,657 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 18,932 bytes, 15 keys -> 22,723 bytes, 16 keys
 
 ## Input-size guard (full_run)
 
@@ -15,7 +14,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-23T04:35:48Z · finished 2026-12-23T04:37:01Z · code 3d7f8bc15
+Started 2026-12-23T04:51:07Z · finished 2026-12-23T04:51:54Z · code 783b8d2e5
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -33,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 161 brief files = 161 briefs.csv rows = 156 with a verdict (18 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 160 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 04:36 2026-12-23 04:37 UTC
+Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 04:51 UTC
 
 ```
 == brief_test.mjs
@@ -460,7 +459,7 @@ PASS  XT3 dobbs-ferry: no existing apartment building (class-411 equivalent), co
 PASS  XT4 dobbs-ferry: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 15 recorded-sale context lines)
 PASS  XT5 dobbs-ferry: one brief file per finder row and no orphan briefs (163 files, 163 rows)
 PASS  XT6 dobbs-ferry: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
-PASS  XT7 dobbs-ferry: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT7 dobbs-ferry: release state matches town_release.json (released)
 PASS  XT8 dobbs-ferry: every parcel in a 6+ district is accounted for: 163 briefs + named set-asides {'public / institutional / exempt': 23, 'existing apartment buildings (class-411 equivalent)': 185, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 26, 'below the minimum lot area for every 6+ form': 128, 'under 6 units as-of-right': 28} = 553 of 553 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 dobbs-ferry: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 eastchester: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (23 briefs; districts ['M1500', 'M350', 'M700', 'ORB', 'RTD'])
@@ -838,10 +837,11 @@ PASS  G5 seeded changes to shared inputs (a file resized 50 -> 60 rows, a file a
 PASS  G5b the acceptance record opens with the full run's input diff and size check (this run's section is in place)
 GUARD TESTS: PASS
 == scope_test.py
-PASS  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): none
+FAIL  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): ['Dobbs Ferry: released {\'by\': \'Nikko (standing rule)\', \'date\': \'2026-12-22\'} != repo {\'by\': "Nikko\'s standing rule (Dec 22, 2026: verified and fixed releases automatically)", \'date\': \'2026-12-22\'}']
 PASS  SC2 every town with rules or briefs in the repo (53) has a scope entry; missing: none
 PASS  SC4 negative: a seeded stale entry (Montclair marked UNBUILT, as the Dec 15 watch found it) is caught
-SCOPE TESTS: PASS
+SCOPE TESTS: 1 FAILED
+FAIL  scope_test.py exited 1:  (no silent failures)
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = the ask alone, no deed amount and (Dec 17) no DOF proxy; town price_fields(bsf, ask, basis) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
@@ -892,4 +892,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code 3d7f8bc15, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 798 PASS / 2 FAIL (counted from the lines above; code 783b8d2e5, clean committed tree for engine, envelope and rules at run start)

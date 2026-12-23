@@ -1,13 +1,12 @@
-# Guarded run: full_run (2026-12-23T04:41:15Z)
+# Guarded run: full_run (2026-12-23T04:55:00Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-23T04:03:37Z at code 8c0d974e2. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-23T04:41:15Z at code 3d7f8bc15. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/data/finder_candidates.csv: 4,562,042 bytes, 13,014 rows -> 7,510,935 bytes, 13,014 rows
-- RESIZED bounty/rules/expansion/towns/dobbs-ferry_rules.json: 6,321 bytes, 17 keys -> 9,306 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/town_release.json: 16,470 bytes, 14 keys -> 18,932 bytes, 15 keys
+- RESIZED bounty/rules/expansion/towns/dobbs-ferry_rules.json: 9,306 bytes, 19 keys -> 9,657 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 18,932 bytes, 15 keys -> 22,723 bytes, 16 keys
 
 ## Input-size guard (full_run)
 
