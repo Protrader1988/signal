@@ -1,11 +1,11 @@
-# Guarded run: full_run (2026-12-23T03:50:04Z)
+# Guarded run: full_run (2026-12-23T04:03:37Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-23T03:36:28Z at code ad07662a0. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-23T03:50:04Z at code afdcf50b9. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 34,295 bytes, 18 keys -> 95,968 bytes, 22 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (full_run)
 
