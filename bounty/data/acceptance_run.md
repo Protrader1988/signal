@@ -837,11 +837,10 @@ PASS  G5 seeded changes to shared inputs (a file resized 50 -> 60 rows, a file a
 PASS  G5b the acceptance record opens with the full run's input diff and size check (this run's section is in place)
 GUARD TESTS: PASS
 == scope_test.py
-FAIL  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): ['Dobbs Ferry: released {\'by\': \'Nikko (standing rule)\', \'date\': \'2026-12-22\'} != repo {\'by\': "Nikko\'s standing rule (Dec 22, 2026: verified and fixed releases automatically)", \'date\': \'2026-12-22\'}']
+PASS  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): none
 PASS  SC2 every town with rules or briefs in the repo (53) has a scope entry; missing: none
 PASS  SC4 negative: a seeded stale entry (Montclair marked UNBUILT, as the Dec 15 watch found it) is caught
-SCOPE TESTS: 1 FAILED
-FAIL  scope_test.py exited 1:  (no silent failures)
+SCOPE TESTS: PASS
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = the ask alone, no deed amount and (Dec 17) no DOF proxy; town price_fields(bsf, ask, basis) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
