@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-22T19:11:47Z
+# BOUNTY integrity — 2026-12-23T00:53:30Z
 
-**CONFLICTS**: 41 named conflicts
+**CONFLICTS**: 75 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -43,17 +43,51 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 ## snapshot (1)
 - **manifest.json**: dob is 9 days old (cadence 7) → snapshot refresh is failing
 
-## stale (10)
-- **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
-- **listings.csv** line 3 · 1716 Barnes Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
-- **listings.csv** line 4 · 1831 Paulding Avenue: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
-- **listings.csv** line 5 · 2468 St Raymonds Avenue: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
-- **listings.csv** line 6 · 129 E 233rd Street: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
-- **listings.csv** line 7 · 524 N Terrace Avenue: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
-- **listings.csv** line 8 · 652-654 Noble Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
-- **listings.csv** line 9 · 111 Calhoun Pl: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
-- **listings.csv** line 10 · 203-205 Lenox Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
-- **listings.csv** line 11 · 556 Westside Ave: status unstated not re-checked since 2026-11-21 (31 days) → re-check listing status
+## stale (44)
+- **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 3 · 1716 Barnes Ave: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 4 · 1831 Paulding Avenue: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 5 · 2468 St Raymonds Avenue: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 6 · 129 E 233rd Street: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 7 · 524 N Terrace Avenue: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 8 · 652-654 Noble Ave: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 9 · 111 Calhoun Pl: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 10 · 203-205 Lenox Ave: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 11 · 556 Westside Ave: status unstated not re-checked since 2026-11-21 (32 days) → re-check listing status
+- **listings.csv** line 12 · 145 Beverly Rd: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 13 · 89 Neptune Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 14 · 753 Den Rd: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 15 · 3729 Paulding Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 16 · 182-184 Lincoln Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 17 · 1001 Summit Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 18 · 1730 Hunt Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 19 · 1074 University Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 20 · 4165 Laconia Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 21 · 1148 E 211th St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 22 · 113 Old Bay St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 23 · 120 Smith St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 24 · 931 2nd St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 25 · 298 Bleloch Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 26 · 806 Bay St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 27 · 527 Union Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 28 · 26 Pratt St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 29 · 83 Horton Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 30 · 1 Bayview Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 31 · 17 3rd St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 32 · 59 Crescent Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 33 · 1 Lemke Pl: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 34 · 292 5th Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 35 · 27 High St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 36 · 73 Melrose Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 37 · 6029 Huxley Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 38 · 2808 Palisade Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 39 · 528 Undercliff Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 40 · 107 Old Palisade Rd: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 41 · 408 E 154th St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 42 · 757 Warburton Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 43 · 143 Oliver Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 44 · 127 Downing St: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
+- **listings.csv** line 62 · 1331-1343 Intervale Ave: status unstated not re-checked since 2026-11-22 (31 days) → re-check listing status
 
 ## status (3)
 - **evaluated.csv** line 157 · 2800 Webster Avenue · BBL 2032730109: ledger says SOLD (2026-06-11) but evaluated.csv line 157 still carries it → mark SOLD in evaluated.csv (or remove from targets)
