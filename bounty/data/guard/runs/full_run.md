@@ -1,4 +1,4 @@
-# Guarded run: full_run (2026-12-23T04:33:15Z)
+# Guarded run: full_run (2026-12-23T04:41:15Z)
 
 ## Input changes since last run (full_run)
 
@@ -7,6 +7,7 @@ Threshold for a resize line: more than 1% in bytes.
 
 - RESIZED bounty/data/finder_candidates.csv: 4,562,042 bytes, 13,014 rows -> 7,510,935 bytes, 13,014 rows
 - RESIZED bounty/rules/expansion/towns/dobbs-ferry_rules.json: 6,321 bytes, 17 keys -> 9,306 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 16,470 bytes, 14 keys -> 18,932 bytes, 15 keys
 
 ## Input-size guard (full_run)
 
