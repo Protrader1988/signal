@@ -18,9 +18,12 @@
 - Ceiling (max): $191,904,500 (1,535,236 lawful BSF x $125), with the standard ceiling $184,228,320 (1,535,236 lawful BSF x $120) alongside; the most payable, not an offer; no price input values the site
 - Opening offer: $122,818,880–$153,523,600 (lawful BSF × $80–$100); offers start here and negotiate up toward the ceiling
 - No active ask: off-market, no price input
-- Ladder · ask: none (off-market, no price input); the rungs carry no % against an ask
-- Ladder · ceiling, our maximum (not an opening offer): $191,904,500 at $125/BSF absolute; $184,228,320 at $120/BSF standard
-- Ladder · improvement rungs below the ceiling (the $80–$100 opening band): at $100/BSF: $153,523,600, no ask to measure against (off-market); at $80/BSF: $122,818,880, no ask to measure against (off-market)
+- Ladder · ask: none (off-market, no price input); every rung prints in dollars, no discount figure
+- Ladder · ceiling, our maximum (not an opening offer): $191,904,500 at $125/BSF absolute, no ask, no discount figure (off-market); $184,228,320 at $120/BSF standard, no ask, no discount figure (off-market)
+- Ladder · rung $110/BSF: $168,875,960, no ask, no discount figure (off-market)
+- Ladder · rung $100/BSF (top of the $80–$100 opening band): $153,523,600, no ask, no discount figure (off-market)
+- Ladder · rung $90/BSF (within the $80–$100 opening band): $138,171,240, no ask, no discount figure (off-market)
+- Ladder · rung $80/BSF (bottom of the $80–$100 opening band): $122,818,880, no ask, no discount figure (off-market)
 - Ladder · units: 639 per City of Norwalk, CT density/massing rules (the lawful count under the town rule)
 - Assessed value: assessed value not on the parcel layer
 - Hard cost: $307,047,200 to $383,809,000 ($200 to $250/SF; $200 is a floor)
