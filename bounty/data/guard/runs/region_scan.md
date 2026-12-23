@@ -1,11 +1,11 @@
-# Guarded run: region_scan (2026-12-22T17:39:56Z)
+# Guarded run: region_scan (2026-12-23T03:42:24Z)
 
 ## Input changes since last run (region_scan)
 
-Last run: 2026-12-22T12:50:24Z at code bdf06696. Inputs watched: 115 files under bounty/rules/expansion.
+Last run: 2026-12-22T17:39:56Z at code 78518c06. Inputs watched: 115 files under bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 26,837 bytes, 17 keys -> 34,295 bytes, 18 keys
 
 ## Input-size guard (region_scan)
 
