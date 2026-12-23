@@ -141,10 +141,10 @@ def envelope_simple(R, lot):
         if u2 < u: u = u2; lc = f"units = {'net ' if R.get('net') else ''}lot / {R['sfdu']:,} SF of land per unit ({R['cite']}); the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a), density path
         how += f"; units capped at {R['sfdu']:,} SF of land per unit"
     if R.get("max_du_acre"):
-        u3 = math.floor(lot / 43560 * R["max_du_acre"])
+        u3 = math.floor(lot / 43560 * R["max_du_acre"] + (0.5 if R.get("du_round") == "half_up" else 0))   # du_round half_up: a code footnote rounds fractions of 0.5 or more up (Jersey City §345-43.D.6)
         if u3 >= u and (dc is None or u3 < int(dc.split()[0])): dc = f"{u3} units at {R['max_du_acre']} DU per acre ({R['cite']})"
         if u3 < u: u = u3; lc = f"{R['max_du_acre']} DU per acre ({R['cite']}); the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a), density path
-        how += f"; units capped at {R['max_du_acre']} DU per acre"
+        how += f"; units capped at {R['max_du_acre']} DU per acre" + (" (fractions of 0.5 or more round up, per the code footnote)" if R.get("du_round") == "half_up" else "")
     if R.get("cap_units") and u > R["cap_units"]:
         u = R["cap_units"]; how += f"; as-of-right ceiling {R['cap_units']} DU per development (units only; the floor area stays the lawful envelope)"; lc = f"the as-of-right ceiling of {R['cap_units']} DU per development ({R['cite']}); the cap limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a)
     return u, bsf, f"{R['cite']}: {how}; BSF / {div} SF avg gross where no town rule sets the count" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else f"; DENSITY ALLOWS: {dc}" if dc else "")
