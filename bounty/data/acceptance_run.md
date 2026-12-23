@@ -2,10 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-23T03:50:04Z at code afdcf50b9. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-23T04:03:37Z at code 8c0d974e2. Inputs watched: 711 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/data/finder_candidates.csv: 4,562,042 bytes, 13,014 rows -> 7,510,935 bytes, 13,014 rows
 
 ## Input-size guard (full_run)
 
@@ -13,9 +13,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-23T03:57:49Z · finished 2026-12-23T03:58:59Z · code 8c0d974e2
+Started 2026-12-23T04:05:53Z · finished 2026-12-23T04:07:03Z · code 5ea8fbec4
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 161 brief files = 161 briefs.csv rows = 156 with a verdict (18 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 160 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 03:58 UTC
+Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 04:06 2026-12-23 04:07 UTC
 
 ```
 == brief_test.mjs
@@ -851,7 +851,7 @@ PASS  DR4 retired wording (Dec 18, as clarified): no Bronx brief, brief field or
 PASS  DR4 negative: a seeded $125-approvals figure and '$125 as an offer' text are caught
 PASS  DR5 DOF assessed value is not a price input: no off-market finder row carries a price, $/BSF or under-line figure (12,968 rows); the R4A/R5 screen is ranked by units, not assessed value; the off-market batch neither filters nor ranks on it (bad: none)
 PASS  DR6 F3 admits filed teardown targets: no open offmarket.csv target is excluded for its built ratio; 3 enter as teardowns with the ratio printed (26 Bruckner: uilt FAR 3.02 of standard 6.02 = 50% built; counted full-lot; 250 Willis: built FAR 1.58 of standard 2.2 = 72% built; counted full-lot) (excluded: none)
-PASS  DR7 the ladder (Dec 22): every Bronx brief with a ceiling prints the ask, the ceiling at $125 / $120, the $100 and $80/BSF rungs with the % against the ask, and the ZR §23-52 units, recomputed from its own BSF (156 briefs; bad: none)
+PASS  DR7 the ladder (Dec 22): every Bronx brief with a ceiling prints the ask, the ceiling at $125 / $120 and the $110, $100, $90 and $80/BSF rungs, each against the ask (discount, headroom, or none off-market), and the ZR §23-52 units, recomputed from its own BSF (156 briefs; bad: none)
 DOCTRINE TESTS: PASS
 == append_test.py
 PASS  AP1 a complete 2-part batch appends exactly its 3 rows (CRLF kept), records the growth as a named reason (to 5 rows), writes the ledger and removes the batch
@@ -882,7 +882,7 @@ PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 156 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2612 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 798 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 18 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
 PASS  LN no-blanks gate: every field of all 18024 lots is populated from its source, or is a named open item with its route (2730 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
@@ -890,4 +890,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code 8c0d974e2, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code 5ea8fbec4, clean committed tree for engine, envelope and rules at run start)
