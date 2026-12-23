@@ -129,7 +129,8 @@
  "parking": "multifamily 1.0 space per efficiency unit plus 0.25 per additional bedroom (1BR 1.25, 2BR 1.50, 3BR 1.75); mixed-use: commercial requirement plus 1 per unit plus 0.25 per bedroom; may be waived or reduced by the Board of Trustees or Planning Board where adequate on-street parking exists",
  "parking_source": "Dobbs Ferry Ch. 300 Appendix C, Table C-1",
  "town_lines": [
-  "Inclusionary \u00a7300-40: 10+ units at least 10% affordable (5-9 units one unit; the Village Board may require up to 15% on appropriate sites); rental \u226460% AMI, for-sale \u226480% AMI; a rule, not priced here"
+  "Inclusionary \u00a7300-40: 10+ units at least 10% affordable (5-9 units one unit; the Village Board may require up to 15% on appropriate sites); rental \u226460% AMI, for-sale \u226480% AMI; a rule, not priced here",
+  "District checked against the Village of Dobbs Ferry Zoning Map, revised through July 13, 2021 (\u00a7300-31; Chapter 300 Attachments 8 and 9): the district used here matches the adopted map at this lot unless a line below says the lot sits on a district line (Dec 22 adopted-map check)"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -161,5 +162,34 @@
   "OF4": "OF-4",
   "OF5": "OF-5",
   "OF6": "OF-6"
+ },
+ "parcel_flags": {
+  "3.100-71-47": [
+   "Adopted-map check (Village Zoning Map, revised through July 13, 2021): this lot's reference point falls on the DT / MDR-1 district line; which side the lot lies on needs the lot's own shape, not read (open item); priced on DT as built"
+  ],
+  "3.80-39-11": [
+   "Adopted-map check (Village Zoning Map, revised through July 13, 2021): this lot's reference point falls on the DT / DB district line; which side the lot lies on needs the lot's own shape, not read (open item); priced on DT as built"
+  ],
+  "3.80-39-17": [
+   "Adopted-map check (Village Zoning Map, revised through July 13, 2021): this lot's reference point falls on the DB / MDR-2 district line; which side the lot lies on needs the lot's own shape, not read (open item); priced on DB as built"
+  ],
+  "3.80-40-28": [
+   "Adopted-map check (Village Zoning Map, revised through July 13, 2021): this lot's reference point falls on the DB / MDR-2 / WF-B district line; which side the lot lies on needs the lot's own shape, not read (open item); priced on DB as built"
+  ],
+  "3.80-39-16": [
+   "Adopted-map check (Village Zoning Map, revised through July 13, 2021): this lot's reference point falls on the DB / MDR-2 district line; which side the lot lies on needs the lot's own shape, not read (open item); priced on DB as built"
+  ],
+  "3.80-42-3": [
+   "Adopted-map check (Village Zoning Map, revised through July 13, 2021): this lot's reference point falls on the B / DB district line; which side the lot lies on needs the lot's own shape, not read (open item); priced on B as built"
+  ],
+  "3.80-40-29": [
+   "Adopted-map check (Village Zoning Map, revised through July 13, 2021): this lot's reference point falls on the DB / MDR-2 district line; which side the lot lies on needs the lot's own shape, not read (open item); priced on DB as built"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "Village of Dobbs Ferry Zoning Map, revised through July 13, 2021 (L.L. 3-2021), \u00a7300-31; read on Chapter 300 Attachment 9 (Zoning Geo Reference Map, color, 200 ppi, eCode360 Supp 27, Jun 2023), with Attachment 8 (the zoning map sheet) for labels",
+  "method": "sheet registered to the county district boundaries on the village outline and district edges (affine; median 0.5 px, 90th percentile 1.6 px, about 6.3 ft per px); every briefed parcel's reference point read against the sheet's district colors (legend swatches) within a 50 ft radius; points on a district line read by eye",
+  "result": "156 of 163 briefs: district on the adopted map matches the built layer; 7 reference points sit on a district line (named per brief); 0 found in a different district",
+  "date": "2026-12-22"
  }
 }
