@@ -362,13 +362,13 @@
   "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
   "date": "2026-12-23",
   "verified_by": "Claude (adopted-map check of every parcel); Muse (code verification Dec 12)",
-  "scope": "1,034 briefs and finder rows, every one of the City's 24,583 mapped parcels checked against the Official Zoning Map of the City of Danbury, revised July 2026 (§3.B). Of the 1,060 earlier briefs: 966 match; 94 corrected (88 withdrawn, 7,013 units, where the map puts the lot in R-3, RA-8, IL-40, CG-20, CN-5 or a multifamily district too small for 6 units; 6 repriced, 1,301 to 63 units); 62 new briefs where the map puts a parcel the 2023 assessor field left blank or mislabeled in a priced district (4,168 units, 37 of them held for no assessor record). 3,309 parcel districts set from the map town-wide. LIVE: 108 briefs (1,539 units) in RMF-4, RMF-6, RMF-10, RH-3 and RR-10; HELD as a group: 885 D-TOD and MU-TOD rows (form-based massing convention); HELD by name: 41",
+  "scope": "997 briefs and finder rows; every parcel on the City's parcel lines (24,583) checked against the Official Zoning Map of the City of Danbury, revised July 2026 (§3.B). Of the 1,060 earlier briefs: 966 match; 94 corrected: 88 withdrawn (7,013 units) where the map puts the lot in R-3 (40), RA-8 (2), IL-40 (2), CG-20 (2) or CN-5 (1), or in RMF-4 (28) or RH-3 (13) at under 6 units; 6 repriced from D-TOD to RMF-4 or RH-3 (1,301 to 63 units). 25 new briefs (397 units) where the map puts a lot the 2023 assessor field left blank or under a legacy code in a priced district. 2,993 parcel districts set from the map town-wide. LIVE: 108 briefs (1,539 units) in RMF-4, RMF-6, RMF-10, RH-3 and RR-10; HELD as a group: 885 D-TOD and MU-TOD rows (form-based massing convention); HELD by name: 4 district-line lots",
   "basis": "adopted-map check of every parcel (geo-registered map, median 0.33 px fit, fill color matched to the legend swatches, contact-sheet checks of each change class); Muse's Dec 12 code verification (danbury-verification-2026-12-12.md)",
   "open_items": [
    "form-based massing convention for D-TOD and MU-TOD (885 rows held as a group)",
-   "37 mapped parcels with no CT CAMA record (no owner, address or use class)",
    "4 lots split by a district line (J15013, J15014, I15118, H13240)",
-   "PHD-OZ heights (85 ft, to 125 ft) not priced"
+   "316 mapped parcels with no CT CAMA record (no owner, address or use class) left unbriefed",
+   "PHD-OZ lots not yet read off the map; D-TOD priced at the 65 ft base"
   ],
   "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town; the D-TOD and MU-TOD rows stay held as a group for the form-based massing convention, as Yonkers and Port Chester hold theirs.",
   "form_based": {
@@ -382,75 +382,10 @@
    "note": "D-TOD (§5.F.2: 65 ft, 100% coverage, no story count, no unit standard) and MU-TOD (§5.J) are massed under the form-based convention (12 ft ground floor + 10 ft floors read from the height cap). The code defines Height and Story (§2) but sets no floor-to-floor height, so the story count is a convention, not a code figure: HELD for Muse's verification of the convention; the town and every other row are released."
   },
   "held_parcels": {
-   "K09098": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-10, but a brief needs an owner and address"
-   },
-   "H10080": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in MU-TOD, but a brief needs an owner and address"
-   },
-   "L09033": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-10, but a brief needs an owner and address"
-   },
-   "L08054": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-10, but a brief needs an owner and address"
-   },
-   "H16104": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
-   "H13UNK": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "I12007": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in MU-TOD, but a brief needs an owner and address"
-   },
-   "H14356-1": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "M14002": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-10, but a brief needs an owner and address"
-   },
-   "H13020": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "H16031": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
-   "J14247": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
    "J15013": {
     "by": "Nikko's standing rule",
     "date": "2026-12-23",
     "why": "district line: the adopted Official Zoning Map (revised July 2026) splits this lot (D-TOD 65%, RMF-4 33%, IL-40 2%); priced on D-TOD but held by name until the split is resolved"
-   },
-   "H14137": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
    },
    "J15014": {
     "by": "Nikko's standing rule",
@@ -462,130 +397,10 @@
     "date": "2026-12-23",
     "why": "district line: the adopted Official Zoning Map (revised July 2026) splits this lot (RH-3 54%, RMF-4 44%, IL-40 1%); priced on RH3 but held by name until the split is resolved"
    },
-   "J13051": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "I15121": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RH-3, but a brief needs an owner and address"
-   },
-   "I12190": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RH-3, but a brief needs an owner and address"
-   },
-   "I12005": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in MU-TOD, but a brief needs an owner and address"
-   },
-   "J16138": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
-   "H15125": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
-   "I12013": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in MU-TOD, but a brief needs an owner and address"
-   },
-   "I11063": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in MU-TOD, but a brief needs an owner and address"
-   },
-   "H14247": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RH-3, but a brief needs an owner and address"
-   },
-   "J16087": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
-   "I15341": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RH-3, but a brief needs an owner and address"
-   },
-   "J16064": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
-   "I13263": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "K16140": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
-   "I14101": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "J15218": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
-   "I14128": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
    "H13240": {
     "by": "Nikko's standing rule",
     "date": "2026-12-23",
     "why": "district line: the adopted Official Zoning Map (revised July 2026) splits this lot (D-TOD 62%, R-3 34%, RMF-6 3%); priced on D-TOD but held by name until the split is resolved"
-   },
-   "I12081": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "K1400Q": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RMF-4, but a brief needs an owner and address"
-   },
-   "H12221": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "I09139": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in RR-10, but a brief needs an owner and address"
-   },
-   "I12087": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "I14384": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
-   },
-   "I12084": {
-    "by": "Nikko's standing rule",
-    "date": "2026-12-23",
-    "why": "no assessor record for this parcel (no address, owner or use class in the CT CAMA layer); the adopted map puts it in D-TOD, but a brief needs an owner and address"
    }
   }
  }

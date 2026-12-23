@@ -3,66 +3,66 @@
  "built": "2026-12-14",
  "status": "LIVE (released 2026-12-23)",
  "parcels": 24675,
- "parcels_without_district": 61,
+ "parcels_without_district": 424,
  "parcels_by_district": {
-  "IL-40": 43,
   "RA80": 1219,
-  "RA-80": 258,
-  "LCI-40": 38,
+  "RA-80": 226,
   "RA40": 5682,
   "LCI4": 4,
+  "LCI-40": 36,
+  "IL-40": 36,
   "IL40": 471,
   "RA20": 4287,
-  "RA-20": 150,
-  "RA-40": 219,
+  "RA-20": 95,
+  "RA-40": 205,
   "R-O": 3,
   "RO": 1,
   "CG20": 340,
-  "RA-8": 318,
+  "RA-8": 309,
   "RA8": 2059,
   "MURM": 5,
-  "RMF-6": 810,
+  "RMF-6": 797,
   "RA2": 1,
-  "RMF-4": 1400,
-  "PND": 719,
+  "RMF-4": 1328,
+  "PND": 713,
   "RMF46": 14,
   "RMF10": 65,
-  "CG-20": 44,
+  "CG-20": 38,
   "RMF4": 598,
   "RM12": 161,
   "R3": 1686,
-  "R-3": 258,
+  "R-3": 187,
   "IG80": 97,
-  "CA-80": 49,
   "CA80": 89,
+  "CA-80": 42,
   "RH3": 368,
   "CN5": 45,
-  "D-TOD": 1207,
-  "RMF-10": 246,
+  "D-TOD": 1181,
+  "RMF-10": 236,
   "CL10": 76,
   "RMF1": 440,
   "RMF-1": 30,
   "CN-5": 2,
-  "RH-3": 84,
   "CRP": 1,
+  "RH-3": 73,
   "RM8": 60,
-  "CL-10": 4,
   "RMF6": 100,
-  "IG-80": 13,
-  "MU-TOD": 642,
+  "IG-80": 10,
+  "MU-TOD": 631,
+  "CL-10": 2,
   "CN20": 20,
-  "RR-10": 29,
+  "RR-10": 23,
   "RR10": 159
  },
- "excluded_district_parcels": 17483,
- "multifamily_district_parcels": 5708,
+ "excluded_district_parcels": 17286,
+ "multifamily_district_parcels": 5559,
  "held_district_parcels": {
-  "LCI-40": {
-   "parcels": 38,
-   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
-  },
   "LCI4": {
    "parcels": 4,
+   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
+  },
+  "LCI-40": {
+   "parcels": 36,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "CG20": {
@@ -82,19 +82,19 @@
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "CG-20": {
-   "parcels": 44,
+   "parcels": 38,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "RM12": {
    "parcels": 161,
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
-  "CA-80": {
-   "parcels": 49,
-   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
-  },
   "CA80": {
    "parcels": 89,
+   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
+  },
+  "CA-80": {
+   "parcels": 42,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "CN5": {
@@ -126,7 +126,7 @@
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "CL-10": {
-   "parcels": 4,
+   "parcels": 2,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "CN20": {
@@ -135,21 +135,21 @@
   }
  },
  "unledgered_district_codes": {},
- "briefs": 1034,
+ "briefs": 997,
  "set_aside": {
-  "condominium units / common elements": 90,
   "existing apartment buildings (class-411 equivalent)": 61,
   "public / institutional / exempt": 113,
-  "under 6 units as-of-right": 4410
+  "under 6 units as-of-right": 4374,
+  "condominium units / common elements": 14
  },
  "screen": {
   "LIVE ASK OFFERABLE; opening offer $80-$100/BSF, ceiling $125 max": 1,
-  "OFF-MARKET: no ask; ceiling and opening-offer math only": 1033
+  "OFF-MARKET: no ask; ceiling and opening-offer math only": 996
  },
  "recorded_sales_in_hand": 1625,
  "sales_gap": "",
  "asks_matched": 1,
- "units_6plus": 95285,
+ "units_6plus": 91514,
  "sources": {
   "parcels": {
    "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
