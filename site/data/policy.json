@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-22T03:04:40.884450+00:00",
+  "generated_utc": "2026-12-23T02:00:59.950959+00:00",
   "method": "Market model event study. Alpha and beta are fitted by OLS on the 250 sessions ending 21 before each announcement; abnormal return is the stock's return minus what that fitted market sensitivity predicts. Window figures are buy-and-hold abnormal returns \u2014 compounded, the way a holder experiences them \u2014 while the event-time chart shows the cumulative daily path. Day 0 is the announcement session, which is mostly gapped and therefore mostly unbuyable; every other window starts at the day-0 close, the first price a retail account could actually pay. Deals with under 60 estimation observations fall back to a plain market adjustment and are labelled.",
   "limits": "Read the sample sizes before the medians. 34 events across 8 structures, with 6 of those structures large enough to report a median at all, is a small sample: the bootstrap intervals and sign-test p-values are printed so that stays visible rather than hidden, and a median whose interval straddles zero is not evidence. Nothing here is a backtest, none of it is advice, and the forward ledger below is the only part that will ever be genuinely out of sample.",
   "coverage": {
@@ -400,7 +400,7 @@
         "3": 0.89,
         "4": 2.18,
         "5": 0.84,
-        "6": 1.09,
+        "6": 1.08,
         "7": 6.98,
         "8": 3.38,
         "9": 2.95,
@@ -4587,7 +4587,7 @@
         0.34,
         1.55,
         0.86,
-        0.55,
+        0.54,
         6.13,
         3.45,
         3.74,
@@ -6103,7 +6103,7 @@
       "thesis": null,
       "recipient": "LOCKHEED MARTIN",
       "federal": {
-        "total": 41086139265.0,
+        "total": 41086490012.0,
         "count": 300,
         "last_action": "2026-12-16",
         "top_agency": "Department of Defense",
@@ -6120,7 +6120,7 @@
       "thesis": null,
       "recipient": "RTX",
       "federal": {
-        "total": 16652947110.0,
+        "total": 16669499368.0,
         "count": 300,
         "last_action": "2026-11-17",
         "top_agency": "Department of Defense",
@@ -6137,7 +6137,7 @@
       "thesis": null,
       "recipient": "GENERAL DYNAMICS",
       "federal": {
-        "total": 9579714958.0,
+        "total": 9589849831.0,
         "count": 300,
         "last_action": "2026-12-18",
         "top_agency": "Department of Defense",
@@ -6154,7 +6154,7 @@
       "thesis": null,
       "recipient": "HUNTINGTON INGALLS",
       "federal": {
-        "total": 8561073223.0,
+        "total": 8561681727.0,
         "count": 300,
         "last_action": "2026-12-16",
         "top_agency": "Department of Defense",
@@ -6188,7 +6188,7 @@
       "thesis": null,
       "recipient": "L3HARRIS",
       "federal": {
-        "total": 2806236045.0,
+        "total": 2828975303.0,
         "count": 300,
         "last_action": "2026-12-17",
         "top_agency": "Department of Defense",
@@ -6222,7 +6222,7 @@
       "thesis": null,
       "recipient": "AEROVIRONMENT",
       "federal": {
-        "total": 1105902917.0,
+        "total": 1106098317.0,
         "count": 116,
         "last_action": "2026-12-17",
         "top_agency": "Department of Defense",
@@ -6720,7 +6720,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 60084272.37
+          "amount": 38257156.48
         },
         {
           "period": "FY2025 Q2",
@@ -6748,16 +6748,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 1869031901.39
+          "amount": 1877400361.02
         },
         {
           "period": "FY2027 Q1",
           "amount": 59875181.45
         }
       ],
-      "last4": 5074978752.2,
+      "last4": 5083347211.83,
       "prior4": 5883250858.9,
-      "yoy_pct": -13.7,
+      "yoy_pct": -13.6,
       "link": "https://www.usaspending.gov/search?keywords=shipbuilding"
     },
     {
@@ -6770,7 +6770,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 47110661.53
+          "amount": 11290030.89
         },
         {
           "period": "FY2025 Q2",
@@ -6798,14 +6798,14 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 1320625704.05
+          "amount": 1320738053.85
         },
         {
           "period": "FY2027 Q1",
           "amount": 7693262.66
         }
       ],
-      "last4": 3151554304.83,
+      "last4": 3151666654.6299996,
       "prior4": 2200180729.7000003,
       "yoy_pct": 43.2,
       "link": "https://www.usaspending.gov/search?keywords=unmanned%20aircraft"
@@ -6870,7 +6870,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 30835160.05
+          "amount": 20381078.07
         },
         {
           "period": "FY2025 Q2",
@@ -6898,16 +6898,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 529931343.47
+          "amount": 561450861.75
         },
         {
           "period": "FY2027 Q1",
           "amount": 987125.08
         }
       ],
-      "last4": 1273109023.49,
+      "last4": 1304628541.77,
       "prior4": 1358138058.3300002,
-      "yoy_pct": -6.3,
+      "yoy_pct": -3.9,
       "link": "https://www.usaspending.gov/search?keywords=semiconductor"
     },
     {
@@ -6922,7 +6922,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 385171.66
+          "amount": 384476.86
         },
         {
           "period": "FY2025 Q2",
@@ -6950,16 +6950,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 109594094.9
+          "amount": 112310114.81
         },
         {
           "period": "FY2027 Q1",
           "amount": 2735441.19
         }
       ],
-      "last4": 300500850.0,
+      "last4": 303216869.91,
       "prior4": 114247990.63,
-      "yoy_pct": 163.0,
+      "yoy_pct": 165.4,
       "link": "https://www.usaspending.gov/search?keywords=rare%20earth"
     },
     {
@@ -7113,7 +7113,7 @@
   ],
   "pipeline": [
     {
-      "id": "8",
+      "id": "9",
       "companies": [
         "Atomic Industries, Inc."
       ],
@@ -7133,16 +7133,52 @@
       "already_tracked": false
     },
     {
-      "id": "3",
+      "id": "8",
+      "companies": [],
+      "tickers": [],
+      "sector": null,
+      "instrument": "none",
+      "stage": "announced",
+      "amount_usd": 700000000000.0,
+      "agency": "White House",
+      "summary": "President Trump announced nearly $700 billion in commercial deals for U.S. companies secured at the G20 summit.",
+      "quote": "secured nearly $700 billion in new commercial deals",
+      "confidence": "medium",
+      "date": "2026-12-16",
+      "link": "https://www.whitehouse.gov/fact-sheets/2026/12/president-trumps-strong-leadership-delivers-billions-in-deals-for-americans-at-g20-miami/",
+      "source": "White House",
+      "title": "President trumps strong leadership delivers billions in deals for americans at g20 miami",
+      "already_tracked": false
+    },
+    {
+      "id": "4",
       "companies": [],
       "tickers": [],
       "sector": "anthracite coal",
       "instrument": "tariff",
       "stage": "announced",
       "amount_usd": null,
-      "agency": "Secretary of Commerce",
-      "summary": "The President is taking action regarding imports of anthracite coal to protect the domestic industry.",
-      "quote": "Today, I am taking action to prevent the destabilization of a bedrock American industry and protect the United States anthracite coal sector from the economic and national security threats",
+      "agency": "White House",
+      "summary": "President Trump signed a proclamation imposing tariffs on imports of anthracite coal.",
+      "quote": "The Proclamation imposes a 100% ad valorem tariff on imports of anthracite coal.",
+      "confidence": "medium",
+      "date": "2026-12-21",
+      "link": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-adjusts-imports-of-anthracite-coal-into-the-united-states/",
+      "source": "White House",
+      "title": "Fact sheet president donald j trump adjusts imports of anthracite coal into the united states",
+      "already_tracked": false
+    },
+    {
+      "id": "5",
+      "companies": [],
+      "tickers": [],
+      "sector": "anthracite coal",
+      "instrument": "tariff",
+      "stage": "announced",
+      "amount_usd": null,
+      "agency": "White House",
+      "summary": "President Trump issued a proclamation taking action to protect the U.S. anthracite coal sector from imports.",
+      "quote": "protect the United States anthracite coal sector from the economic and national security threats posed by imported anthracite coal",
       "confidence": "medium",
       "date": "2026-12-21",
       "link": "https://www.whitehouse.gov/presidential-actions/2026/12/adjusting-imports-of-anthracite-coal-into-the-united-states/",
@@ -7151,7 +7187,7 @@
       "already_tracked": false
     },
     {
-      "id": "1",
+      "id": "2",
       "companies": [],
       "tickers": [],
       "sector": null,
@@ -7160,7 +7196,7 @@
       "amount_usd": null,
       "agency": "Department of War's Office of Strategic Capital",
       "summary": "The Department of War's Office of Strategic Capital signed a conditional loan commitment.",
-      "quote": "Department of War's Office of Strategic Capital Signs Conditional Loan Commitment of up to",
+      "quote": "Department of War's Office of Strategic Capital Signs Conditional Loan Commitment",
       "confidence": "low",
       "date": "2026-12-22",
       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUlk0MGRQUDRSOWt5NjV6ZkVKTm9QTHVmZ1Jwc1BtRC1ubXF3aFFRamQ3ZUNwNUxaNnR3UVZnTkZvQ2xJSThfVmVpdmRZQ1ExWWdoVmFVam5TdWNSQ1ExQUswelBUeVhBLVlYbWl0dkZVMzgyeE00ekxqSEhRVkdzLUdBQ2M3RHU0MG1FSUQ3aGVEQWxLekVyUFZrRTlSSmx0WWJvZUdXQmtqODhJZlBGREt6cnA4TjNSOEZPU3loWEI2TENZSmhSV2J6elBSa0Q3bGN0TQ?oc=5",
@@ -7171,14 +7207,36 @@
   ],
   "reading": {
     "ok": true,
-    "model": "gemini-flash-latest",
+    "model": "gemini-3.6-flash",
     "stats": {
-      "not_a_deal": 7
+      "not_a_deal": 5
     },
-    "note": "3 records from 10 documents \u2014 not a deal 7",
-    "generated_utc": "2026-12-22T02:59:08+00:00"
+    "note": "5 records from 10 documents \u2014 not a deal 5",
+    "generated_utc": "2026-12-23T01:54:54+00:00"
   },
   "detection": [
+    {
+      "company": "Department of War Completes Exercise to Bolster U.S. Government Preparedness to Attribute Nuclear Attacks",
+      "title": "Department of War Completes Exercise to Bolster U.S. Government Preparedness to Attribute Nuclear Attacks",
+      "link": "https://www.war.gov/News/Releases/Release/Article/4684423/department-of-war-completes-exercise-to-bolster-us-government-preparedness-to-a/",
+      "date": "2026-12-22",
+      "source": "Dept. of War",
+      "evidence": {
+        "industry": [
+          "nuclear"
+        ],
+        "instrument": [],
+        "money": [],
+        "tickers": [],
+        "score": 2
+      },
+      "matched": "nuclear",
+      "ticker": null,
+      "quality": "agency release",
+      "named": [],
+      "candidates": [],
+      "status": "unverified"
+    },
     {
       "company": "Department of War's Office of Strategic Capital Signs Conditional Loan Commitment of up to - U.S. Department of War (.gov)",
       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUlk0MGRQUDRSOWt5NjV6ZkVKTm9QTHVmZ1Jwc1BtRC1ubXF3aFFRamQ3ZUNwNUxaNnR3UVZnTkZvQ2xJSThfVmVpdmRZQ1ExWWdoVmFVam5TdWNSQ1ExQUswelBUeVhBLVlYbWl0dkZVMzgyeE00ekxqSEhRVkdzLUdBQ2M3RHU0MG1FSUQ3aGVEQWxLekVyUFZrRTlSSmx0WWJvZUdXQmtqODhJZlBGREt6cnA4TjNSOEZPU3loWEI2TENZSmhSV2J6elBSa0Q3bGN0TQ?oc=5",
@@ -7222,6 +7280,37 @@
       "candidates": [
         "Fox Corporation"
       ],
+      "status": "unverified"
+    },
+    {
+      "title": "Fact sheet president donald j trump adjusts imports of anthracite coal into the united states",
+      "company": "Fact sheet president donald j trump adjusts imports of anthracite coal into the united states",
+      "link": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-adjusts-imports-of-anthracite-coal-into-the-united-states/",
+      "date": "2026-12-21",
+      "date_precision": "day",
+      "source": "White House",
+      "kind": "news",
+      "matched": "semiconductor, drone, munitions \u00b7 section 232, tariff",
+      "evidence": {
+        "industry": [
+          "semiconductor",
+          "drone",
+          "munitions"
+        ],
+        "instrument": [
+          "section 232",
+          "tariff"
+        ],
+        "money": [],
+        "tickers": [],
+        "score": 4
+      },
+      "desc": "Fact Sheet: President Donald J. Trump Adjusts Imports of Anthracite Coal into the United States &#8211; The White House Skip to content Fact Sheets Fact Sheet: President Donald J. Trump Adjusts Imports of Anthracite Coal into the United States The White House December 21, 2026 STRENGTHENING AMERICAN INDUSTRY: Today, President Donald J. Trump signed a Proclamation pursuant to Section 232 of the Trade Expansion Act of 1962 to address the impact of imports on the health of the U.S. anthracite coal sector and on U.S. national security. The Proclamation imposes a 100% ad valorem tariff on imports of anthracite coal. The Proclamation imposes a 15% ad valorem tariff on anthracite coal from the European Union, Japan, Liechtenstein, the Republic of Korea, Switzerland, and Taiwan, and a 10% ad valorem tariff on anthracite coal from the United Kingdom. The tariffs will take effect 21 days after signing. ADDRESSING THE THREAT TO NATIONAL SECURITY: President Trump recognizes that anthracite coal is an integral component used in the steelmaking industry to produce munitions, ships, and numerous products for America\u2019s defense and critical infrastructure. Anthracite coal plays a critical role in t",
+      "form": "white house",
+      "ticker": null,
+      "quality": "white house",
+      "named": [],
+      "candidates": [],
       "status": "unverified"
     },
     {
@@ -7381,38 +7470,6 @@
       "quality": "white house",
       "named": [],
       "status": "in registry"
-    },
-    {
-      "title": "Joint statement on framework for united states colombia agreement on reciprocal trade",
-      "company": "Joint statement on framework for united states colombia agreement on reciprocal trade",
-      "link": "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-framework-for-united-states-colombia-agreement-on-reciprocal-trade/",
-      "date": "2026-12-16",
-      "date_precision": "day",
-      "source": "White House",
-      "kind": "briefings statements",
-      "matched": "pharmaceutical, supply chain \u00b7 tariff, export control",
-      "evidence": {
-        "industry": [
-          "pharmaceutical",
-          "supply chain"
-        ],
-        "instrument": [
-          "tariff",
-          "export control"
-        ],
-        "money": [],
-        "tickers": [
-          "INTC"
-        ],
-        "score": 6
-      },
-      "desc": "JOINT STATEMENT ON FRAMEWORK FOR UNITED STATES-COLOMBIA AGREEMENT ON RECIPROCAL TRADE &#8211; The White House Skip to content Briefings & Statements JOINT STATEMENT ON FRAMEWORK FOR UNITED STATES-COLOMBIA AGREEMENT ON RECIPROCAL TRADE The White House December 16, 2026 The United States of America (the United States) and the Republic of Colombia (Colombia) have substantially concluded negotiation of an Agreement on Reciprocal Trade (Agreement) that further strengthens our bilateral economic and security relationship. The Agreement will build upon our longstanding economic engagement, including under the United States-Colombia Trade Promotion Agreement, which entered into force in 2012. Key terms of the Agreement will include: Tariffs & Quotas: Colombia has committed to eliminate remaining tariffs and quotas on agricultural imports from the United States. The United States commits to provide preferential or most-favored nation treatment for certain Colombian exports to the United States and to take Colombia\u2019s commitments into account in certain tariff actions. Non-Tariff Barriers: The United States and Colombia will work together to address Colombia\u2019s non-tariff barriers that affect ",
-      "form": "white house",
-      "ticker": null,
-      "quality": "white house",
-      "named": [],
-      "candidates": [],
-      "status": "unverified"
     },
     {
       "company": "Department of War's Office of Strategic Capital Signs Conditional Loan Commitment of up to $1.125 Billion With Atomic Industries, Inc.",
@@ -7657,40 +7714,34 @@
       "quality": "award record",
       "named": [],
       "status": "unverified"
-    },
-    {
-      "company": "Joint Press Statement on the Seventh U.S.-ROK Nuclear Consultative Group Meeting",
-      "title": "Joint Press Statement on the Seventh U.S.-ROK Nuclear Consultative Group Meeting",
-      "link": "https://www.war.gov/News/Releases/Release/Article/4672468/joint-press-statement-on-the-seventh-us-rok-nuclear-consultative-group-meeting/",
-      "date": "2026-12-09",
-      "source": "Dept. of War",
-      "evidence": {
-        "industry": [
-          "nuclear"
-        ],
-        "instrument": [],
-        "money": [],
-        "tickers": [],
-        "score": 2
-      },
-      "matched": "nuclear",
-      "ticker": null,
-      "quality": "agency release",
-      "named": [],
-      "candidates": [
-        "Seventh U.S.-ROK Nuclear Consultative Group"
-      ],
-      "status": "unverified"
     }
   ],
   "documents": [
     {
-      "title": "Revisions to Occupational Radiation Protection Requirements To Support Reform of Nuclear Reactor Testing",
-      "link": "https://www.federalregister.gov/documents/2026/12/21/2026-25906/revisions-to-occupational-radiation-protection-requirements-to-support-reform-of-nuclear-reactor",
-      "date": "2026-12-21",
-      "source": "Energy Department",
-      "kind": "Proposed Rule",
+      "title": "DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction",
+      "link": "https://www.federalregister.gov/documents/2026/12/22/2026-26073/dpas-directive-allocation-order-and-additional-requirements-for-recoverable-critical-minerals-and",
+      "date": "2026-12-22",
+      "source": "Commerce Department, Industry and Security Bureau",
+      "kind": "Rule",
+      "matched": "critical minerals"
+    },
+    {
+      "title": "Blue Energy Global, Inc; Blue Energy Center-Port of Victoria Nuclear Unit 1; Phased Construction Permit Application-Limited Work Authorization",
+      "link": "https://www.federalregister.gov/documents/2026/12/22/2026-25980/blue-energy-global-inc-blue-energy-center-port-of-victoria-nuclear-unit-1-phased-construction-permit",
+      "date": "2026-12-22",
+      "source": "Nuclear Regulatory Commission",
+      "kind": "Notice",
       "matched": "nuclear"
+    },
+    {
+      "title": "Contracts for Dec. 22, 2026",
+      "company": "Contracts for Dec. 22, 2026",
+      "link": "https://www.war.gov/News/Contracts/Contract/Article/4684469/contracts-for-dec-22-2026/",
+      "date": "2026-12-22",
+      "source": "DoW contracts",
+      "kind": "contracts digest",
+      "matched": "daily contracts",
+      "form": "contract"
     },
     {
       "title": "Contracts for Dec. 21, 2026",
@@ -7741,16 +7792,6 @@
       "kind": "contracts digest",
       "matched": "daily contracts",
       "form": "contract"
-    },
-    {
-      "title": "Contracts for Dec. 14, 2026",
-      "company": "Contracts for Dec. 14, 2026",
-      "link": "https://www.war.gov/News/Contracts/Contract/Article/4677487/contracts-for-dec-14-2026/",
-      "date": "2026-12-14",
-      "source": "DoW contracts",
-      "kind": "contracts digest",
-      "matched": "daily contracts",
-      "form": "contract"
     }
   ],
   "ledger": {
@@ -7770,7 +7811,7 @@
         "backfilled": false,
         "return_since_seen_pct": 4.8,
         "last_price": 24.08,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "TMQ:2026-09-11",
@@ -7782,7 +7823,7 @@
         "backfilled": true,
         "return_since_seen_pct": -61.3,
         "last_price": 1.26,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "RGTI:2026-09-08",
@@ -7794,7 +7835,7 @@
         "backfilled": true,
         "return_since_seen_pct": -18.9,
         "last_price": 12.78,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "QBTS:2026-09-08",
@@ -7806,7 +7847,7 @@
         "backfilled": true,
         "return_since_seen_pct": -38.7,
         "last_price": 10.49,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "AA:2026-08-31",
@@ -7818,7 +7859,7 @@
         "backfilled": true,
         "return_since_seen_pct": -17.7,
         "last_price": 36.56,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "KTOS:2026-08-14",
@@ -7830,7 +7871,7 @@
         "backfilled": true,
         "return_since_seen_pct": -26.7,
         "last_price": 34.78,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "AVAV:2026-08-14",
@@ -7842,7 +7883,7 @@
         "backfilled": true,
         "return_since_seen_pct": -10.4,
         "last_price": 143.27,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "RCAT:2026-08-14",
@@ -7854,7 +7895,7 @@
         "backfilled": true,
         "return_since_seen_pct": -63.0,
         "last_price": 2.5,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "ONDS:2026-08-14",
@@ -7866,7 +7907,7 @@
         "backfilled": true,
         "return_since_seen_pct": -30.3,
         "last_price": 5.15,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "GFS:2026-07-29",
@@ -7878,7 +7919,7 @@
         "backfilled": true,
         "return_since_seen_pct": -17.4,
         "last_price": 39.5,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "IBM:2026-06-22",
@@ -7890,7 +7931,7 @@
         "backfilled": true,
         "return_since_seen_pct": 22.6,
         "last_price": 281.44,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       },
       {
         "key": "QBTS:2026-06-22",
@@ -7902,7 +7943,7 @@
         "backfilled": true,
         "return_since_seen_pct": -38.7,
         "last_price": 10.49,
-        "last_update": "2026-12-22"
+        "last_update": "2026-12-23"
       }
     ]
   },
@@ -7910,62 +7951,62 @@
     "sector_flow": {
       "ok": true,
       "note": "8 of 8 sectors returned quarterly data",
-      "checked_utc": "2026-12-22T02:57:50+00:00"
+      "checked_utc": "2026-12-23T01:53:13+00:00"
     },
     "sec_tickers": {
       "ok": false,
       "note": "HTTP Error 403: Forbidden",
-      "checked_utc": "2026-12-22T02:57:59+00:00"
+      "checked_utc": "2026-12-23T01:53:22+00:00"
     },
     "whitehouse": {
       "ok": true,
       "note": "6 of 30 posts cleared the evidence bar (24 bodies read)",
-      "checked_utc": "2026-12-22T02:58:16+00:00"
+      "checked_utc": "2026-12-23T01:53:48+00:00"
     },
     "dow_rss": {
       "ok": true,
       "note": "14 releases",
-      "checked_utc": "2026-12-22T02:58:16+00:00"
+      "checked_utc": "2026-12-23T01:53:48+00:00"
     },
     "sec_edgar": {
       "ok": false,
       "note": "HTTP Error 403: Forbidden \u2014 detection continues on the award and news feeds",
-      "checked_utc": "2026-12-22T02:58:48+00:00"
+      "checked_utc": "2026-12-23T01:54:23+00:00"
     },
     "usaspending_recent": {
       "ok": true,
       "note": "17 of 80 awards over $50M kept (15 facility operators dropped)",
-      "checked_utc": "2026-12-22T02:58:50+00:00"
+      "checked_utc": "2026-12-23T01:54:25+00:00"
     },
     "news_detect": {
       "ok": true,
       "note": "15 headlines",
-      "checked_utc": "2026-12-22T02:58:52+00:00"
+      "checked_utc": "2026-12-23T01:54:27+00:00"
     },
     "federal_register": {
       "ok": true,
-      "note": "1 documents",
-      "checked_utc": "2026-12-22T02:58:54+00:00"
+      "note": "2 documents",
+      "checked_utc": "2026-12-23T01:54:30+00:00"
     },
     "dow_contracts": {
       "ok": true,
       "note": "6 daily digests",
-      "checked_utc": "2026-12-22T02:58:54+00:00"
+      "checked_utc": "2026-12-23T01:54:31+00:00"
     },
     "reading": {
       "ok": true,
-      "note": "3 records from 10 documents \u2014 not a deal 7",
-      "checked_utc": "2026-12-22T02:59:08+00:00"
+      "note": "5 records from 10 documents \u2014 not a deal 5",
+      "checked_utc": "2026-12-23T01:54:54+00:00"
     },
     "usaspending_agg": {
       "ok": true,
       "note": "matched UNUSUAL MACHINES INC",
-      "checked_utc": "2026-12-22T03:04:40+00:00"
+      "checked_utc": "2026-12-23T02:00:59+00:00"
     },
     "usaspending": {
       "ok": true,
       "note": "queried [Action Date,Award Amount,Awarding Agency,End Date,Last Modified Date,R]",
-      "checked_utc": "2026-12-22T03:04:40+00:00"
+      "checked_utc": "2026-12-23T02:00:59+00:00"
     }
   },
   "counts": {
@@ -7973,8 +8014,8 @@
     "testable": 34,
     "radar": 9,
     "detection": 24,
-    "documents": 7,
-    "pipeline": 3,
+    "documents": 8,
+    "pipeline": 5,
     "flow": 8
   }
 }

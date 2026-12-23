@@ -1,6 +1,6 @@
 {
   "as_of_equity": "2026-12-21",
-  "as_of_crypto": "2026-12-22",
+  "as_of_crypto": "2026-12-23",
   "conditions": {
     "available": true,
     "as_of": "2026-12-21",
@@ -48,7 +48,7 @@
     {
       "ticker": "VLO",
       "rank": 1,
-      "score": 2.51,
+      "score": 2.49,
       "entry_ref": 360.98,
       "mom_6m_pct": 39.4,
       "mom_12m_pct": 112.1,
@@ -59,7 +59,7 @@
     {
       "ticker": "PSX",
       "rank": 2,
-      "score": 2.34,
+      "score": 2.33,
       "entry_ref": 248.6,
       "mom_6m_pct": 44.0,
       "mom_12m_pct": 92.9,
@@ -81,7 +81,7 @@
     {
       "ticker": "TGT",
       "rank": 4,
-      "score": 1.6,
+      "score": 1.59,
       "entry_ref": 159.19,
       "mom_6m_pct": 26.7,
       "mom_12m_pct": 74.9,
@@ -92,7 +92,7 @@
     {
       "ticker": "TMO",
       "rank": 5,
-      "score": 1.37,
+      "score": 1.35,
       "entry_ref": 721.57,
       "mom_6m_pct": 46.9,
       "mom_12m_pct": 22.8,
@@ -103,7 +103,7 @@
     {
       "ticker": "GILD",
       "rank": 6,
-      "score": 1.27,
+      "score": 1.25,
       "entry_ref": 155.66,
       "mom_6m_pct": 33.9,
       "mom_12m_pct": 39.6,
@@ -114,7 +114,7 @@
     {
       "ticker": "COP",
       "rank": 7,
-      "score": 1.17,
+      "score": 1.16,
       "entry_ref": 132.37,
       "mom_6m_pct": 24.4,
       "mom_12m_pct": 50.6,
@@ -125,7 +125,7 @@
     {
       "ticker": "AMGN",
       "rank": 8,
-      "score": 1.06,
+      "score": 1.05,
       "entry_ref": 470.13,
       "mom_6m_pct": 27.2,
       "mom_12m_pct": 38.0,
@@ -136,7 +136,7 @@
     {
       "ticker": "CVX",
       "rank": 9,
-      "score": 0.95,
+      "score": 0.94,
       "entry_ref": 204.29,
       "mom_6m_pct": 19.3,
       "mom_12m_pct": 44.9,
@@ -147,7 +147,7 @@
     {
       "ticker": "KO",
       "rank": 10,
-      "score": 0.89,
+      "score": 0.88,
       "entry_ref": 92.78,
       "mom_6m_pct": 20.4,
       "mom_12m_pct": 39.2,
@@ -158,7 +158,7 @@
     {
       "ticker": "EOG",
       "rank": 11,
-      "score": 0.84,
+      "score": 0.83,
       "entry_ref": 143.57,
       "mom_6m_pct": 12.4,
       "mom_12m_pct": 50.3,
@@ -178,16 +178,16 @@
     "btc_trend": {
       "available": true,
       "on": false,
-      "price": 45376.73,
-      "sma_150": 70588.07,
-      "gap_pct": -35.7,
+      "price": 47090.0,
+      "sma_150": 70470.64,
+      "gap_pct": -33.2,
       "since": "2026-11-12",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "rule": "Hold Bitcoin while its price is above its 150-day average; otherwise hold cash.",
       "evidence": "2015 to 2026 backtest: 76% a year vs 66% for holding, worst drop -62% vs -83%. Since mid-2022 (data it was not fitted to): 35% a year vs 40%, worst drop -28% vs -53%."
     },
     "label": "RISK-MANAGED BETA \u2014 not a signal edge. High risk (historical drawdowns ~-59% even vol-targeted).",
-    "as_of": "2026-12-22"
+    "as_of": "2026-12-23"
   },
   "disclaimer": "Educational signals from a validated momentum model. Not investment advice. Execute in your own brokerage at your discretion."
 }

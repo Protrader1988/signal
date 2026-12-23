@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-22T03:05:55+00:00",
+  "generated_utc": "2026-12-23T02:02:14+00:00",
   "blended": {
     "TGT": 0.0691,
     "ABNB": 0.0582,
@@ -45,8 +45,8 @@
   "n_books": 13,
   "live_days": 47,
   "phantom_purge": {
-    "removed": 3,
-    "on": "2026-12-22"
+    "removed": 2,
+    "on": "2026-12-23"
   },
   "rules": {
     "cost_bps": 5.0,
@@ -78,7 +78,7 @@
         "FDX": 0.1,
         "ABNB": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0837,
       "live": {
         "days": 34,
@@ -181,7 +181,7 @@
         "WMT": 0.1,
         "MA": 0.1
       },
-      "turnover": 0.4,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 40,
@@ -290,7 +290,7 @@
         "ABNB": 0.1,
         "AMGN": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 45,
@@ -404,7 +404,7 @@
         "FDX": 0.1668,
         "ABNB": 0.1034
       },
-      "turnover": 0.293,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 47,
@@ -520,7 +520,7 @@
         "FDX": 0.1,
         "ABNB": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 34,
@@ -623,7 +623,7 @@
         "FDX": 0.0952,
         "ABNB": 0.0952
       },
-      "turnover": 0.191,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 35,
@@ -814,7 +814,7 @@
         "AMGN": 0.1,
         "SBUX": 0.1
       },
-      "turnover": 1.4,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 47,
@@ -930,7 +930,7 @@
         "SBUX": 0.1,
         "KO": 0.1
       },
-      "turnover": 0.8,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 46,
@@ -1045,7 +1045,7 @@
         "GILD": 0.1,
         "ABNB": 0.1
       },
-      "turnover": 0.2,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 41,
@@ -1147,15 +1147,15 @@
       "turnover": 0,
       "weight": 0.0833,
       "live": {
-        "days": 21,
+        "days": 20,
         "cum_pct": -14.77,
-        "ann_pct": -85.32,
-        "vol_pct": 41.72,
-        "sharpe": -4.38,
+        "ann_pct": -86.66,
+        "vol_pct": 42.72,
+        "sharpe": -4.49,
         "max_dd_pct": -16.62,
-        "hit_pct": 28.6,
+        "hit_pct": 30.0,
         "t_stat": -1.26,
-        "years_to_prove": 0.5,
+        "years_to_prove": 0.4,
         "proven": false
       },
       "hindsight": {
@@ -1207,8 +1207,7 @@
         -0.0005,
         0.028455,
         0.010866,
-        -0.012499,
-        0.0
+        -0.012499
       ]
     },
     {
@@ -1228,7 +1227,7 @@
         "FDX": 0.1,
         "ABNB": 0.1
       },
-      "turnover": 1.0,
+      "turnover": 0.0,
       "weight": 0.0833,
       "live": {
         "days": 19,
@@ -1296,7 +1295,7 @@
       "turnover": 0,
       "weight": 0.0,
       "live": {
-        "days": 1
+        "days": 0
       },
       "hindsight": {
         "days": 503,
@@ -1316,9 +1315,7 @@
         "kind": "rank IC"
       },
       "retired_reason": null,
-      "curve": [
-        0.0
-      ]
+      "curve": []
     }
   ],
   "allocator": {

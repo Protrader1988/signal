@@ -1,5 +1,6 @@
-panel 104 tickers x 1002 sessions, through 2026-12-21
-purged 3 phantom day-records across all books
+dropped 1 phantom session(s) with no price movement at all
+panel 104 tickers x 1001 sessions, through 2026-12-21
+purged 2 phantom day-records across all books
 lab: 13 books, 47 live days, allocator sharpe -8.56 vs equal-weight -8.56 vs SPY -1.04
   mom_12_1         w=0.08 live_sharpe=-2.93 hindsight_sharpe=1.04 status=live
   lowvol           w=0.08 live_sharpe=-1.54 hindsight_sharpe=0.04 status=live
