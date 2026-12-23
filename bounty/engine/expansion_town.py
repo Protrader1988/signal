@@ -378,6 +378,9 @@ def run(slug):
         addr = e["address"] or f"Parcel {pk} (no street address on the parcel layer)"
         HP = rel.get("held_parcels", {})   # Dec 20: parcels held by name inside a town, each with its printed reason (town_release.json)
         st_p, bn_p = (status, banner) if pk not in HP else (f"HELD by name: {HP[pk]['why']}", f"**HELD by name ({HP[pk]['by']}, {HP[pk]['date']}): {HP[pk]['why']}. Not live until the hold is closed.**")
+        FB = rel.get("form_based", {})   # Dec 23: a released town can hold its form-based districts as a group (as Yonkers and Port Chester do), named in town_release.json
+        if pk not in HP and FB.get("held") and e["district"] in FB.get("districts", []):
+            st_p, bn_p = "HELD for Muse verification (form-based massing)", f"**HELD: not live until Muse verifies ({e["district"]}: form-based massing convention of {FB['date']}; the town itself is released).**"
         lines = [f"# {addr} ({pk}), {R['name']}", "", bn_p, "",
                  "## 1. Site",
                  f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'MISSING on the parcel layer'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
