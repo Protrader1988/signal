@@ -362,24 +362,29 @@
   "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
   "date": "2026-12-23",
   "verified_by": "Claude (adopted-map check of every parcel); Muse (code verification Dec 12)",
-  "scope": "997 briefs and finder rows; every parcel on the City's parcel lines (24,583) checked against the Official Zoning Map of the City of Danbury, revised July 2026 (§3.B). Of the 1,060 earlier briefs: 966 match; 94 corrected: 88 withdrawn (7,013 units) where the map puts the lot in R-3 (40), RA-8 (2), IL-40 (2), CG-20 (2) or CN-5 (1), or in RMF-4 (28) or RH-3 (13) at under 6 units; 6 repriced from D-TOD to RMF-4 or RH-3 (1,301 to 63 units). 25 new briefs (397 units) where the map puts a lot the 2023 assessor field left blank or under a legacy code in a priced district. 2,993 parcel districts set from the map town-wide. LIVE: 108 briefs (1,539 units) in RMF-4, RMF-6, RMF-10, RH-3 and RR-10; HELD as a group: 885 D-TOD and MU-TOD rows (form-based massing convention); HELD by name: 4 district-line lots",
+  "scope": "997 briefs and finder rows; every parcel on the City's parcel lines (24,583) checked against the Official Zoning Map of the City of Danbury, revised July 2026 (§3.B). Of the 1,060 earlier briefs: 966 match; 94 corrected: 88 withdrawn (7,013 units) where the map puts the lot in R-3 (40), RA-8 (2), IL-40 (2), CG-20 (2) or CN-5 (1), or in RMF-4 (28) or RH-3 (13) at under 6 units; 6 repriced from D-TOD to RMF-4 or RH-3 (1,301 to 63 units). 25 new briefs (397 units) where the map puts a lot the 2023 assessor field left blank or under a legacy code in a priced district. 2,993 parcel districts set from the map town-wide. LIVE: 993 briefs (108 in RMF-4, RMF-6, RMF-10, RH-3 and RR-10; 885 D-TOD and MU-TOD after Nikko's Dec 23 story-count ruling); HELD by name: 4 district-line lots",
   "basis": "adopted-map check of every parcel (geo-registered map, median 0.33 px fit, fill color matched to the legend swatches, contact-sheet checks of each change class); Muse's Dec 12 code verification (danbury-verification-2026-12-12.md)",
   "open_items": [
-   "form-based massing convention for D-TOD and MU-TOD (885 rows held as a group)",
    "4 lots split by a district line (J15013, J15014, I15118, H13240)",
    "316 mapped parcels with no CT CAMA record (no owner, address or use class) left unbriefed",
    "PHD-OZ lots not yet read off the map; D-TOD priced at the 65 ft base"
   ],
-  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town; the D-TOD and MU-TOD rows stay held as a group for the form-based massing convention, as Yonkers and Port Chester hold theirs.",
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town. The D-TOD and MU-TOD rows were held for the massing convention until Nikko's Dec 23 ruling released them.",
   "form_based": {
-   "held": true,
+   "held": false,
    "date": "Dec 17, 2026",
    "districts": [
     "D-TOD",
     "MU-TOD"
    ],
    "by": "Nikko's direction (envelopes from the form-based rules as adopted)",
-   "note": "D-TOD (§5.F.2: 65 ft, 100% coverage, no story count, no unit standard) and MU-TOD (§5.J) are massed under the form-based convention (12 ft ground floor + 10 ft floors read from the height cap). The code defines Height and Story (§2) but sets no floor-to-floor height, so the story count is a convention, not a code figure: HELD for Muse's verification of the convention; the town and every other row are released."
+   "note": "D-TOD (§5.F.2: 65 ft, 100% coverage, no story count, no unit standard) and MU-TOD (§5.J) are massed under the form-based convention (12 ft ground floor + 10 ft floors read from the height cap). The code defines Height and Story (§2) but sets no floor-to-floor height, so the story count is a convention, not a code figure: HELD for Muse's verification of the convention; the town and every other row are released.",
+   "released": {
+    "by": "Nikko",
+    "date": "2026-12-23",
+    "ruling": "12 ft ground floor from the record (§5.J.9.d; §8.F.10(4)); 10 ft upper floors as a platform convention, labeled on every brief; stories = 1 + floor((height - 12) / 10)",
+    "via": "Muse email Dec 23, 2026 ([Muse] Venture: adopted-map program batch 1 maps, Danbury convention ruling)"
+   }
   },
   "held_parcels": {
    "J15013": {
