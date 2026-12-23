@@ -89,7 +89,10 @@ for t in towns:
     ok(not blanks, f"XT6 {t}: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input ({len(blanks)} defective)")
     rel = REL.get(t, {})
     HP = rel.get("held_parcels", {})   # Dec 20: a parcel held by name stays HELD inside a released town, and only a parcel listed there may
-    held = all((("HELD" in x["status"]) != bool(rel.get("released"))) if x["printkey"] not in HP else x["status"].startswith("HELD by name") for x in fin) \
+    FB = rel.get("form_based", {}); FBD = set(FB.get("districts", [])) if FB.get("held") else set()   # Dec 23: a released town may hold its form-based districts as a group (as Yonkers and Port Chester do); only listed districts may
+    fbrow = lambda x: x["printkey"] not in HP and x["district"] in FBD
+    held = all(x["status"].startswith("HELD for Muse verification (form-based") == fbrow(x) for x in fin) \
+        and all((("HELD" in x["status"]) != bool(rel.get("released"))) if x["printkey"] not in HP else x["status"].startswith("HELD by name") for x in fin if not fbrow(x)) \
         and all(x["status"].startswith("HELD by name") == (x["printkey"] in HP) for x in fin)
     ok(held, f"XT7 {t}: release state matches town_release.json ({'released' if rel.get('released') else 'HELD: not live until Muse verifies and Nikko releases'})")
     dkeys = {p["printkey"] for p in plist if dist_of0(R, p) in R['districts'] and (p["printkey"] or "").strip()}
