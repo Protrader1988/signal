@@ -1,110 +1,73 @@
 {
  "town": "City of Danbury, CT",
  "built": "2026-12-14",
- "status": "HELD for Muse verification and Nikko's release",
+ "status": "LIVE (released 2026-12-23)",
  "parcels": 24675,
- "parcels_without_district": 429,
+ "parcels_without_district": 61,
  "parcels_by_district": {
-  "RA80": 1249,
-  "RA40": 5930,
-  "LCI4": 34,
-  "RA-80": 47,
-  "RA00": 2,
-  "IL-40": 20,
-  "RA8": 2102,
-  "IL40": 526,
-  "RA20": 4454,
-  "RA": 1,
-  "RA-20": 70,
-  "R-0": 3,
+  "IL-40": 43,
+  "RA80": 1219,
+  "RA-80": 258,
+  "LCI-40": 38,
+  "RA40": 5682,
+  "LCI4": 4,
+  "IL40": 471,
+  "RA20": 4287,
+  "RA-20": 150,
+  "RA-40": 219,
+  "R-O": 3,
   "RO": 1,
-  "RA-40": 58,
-  "IL80": 1,
-  "RA-4": 2,
-  "CG20": 361,
-  "RA74": 1,
-  "RA-8": 286,
+  "CG20": 340,
+  "RA-8": 318,
+  "RA8": 2059,
   "MURM": 5,
-  "RMF-6": 18,
+  "RMF-6": 810,
   "RA2": 1,
-  "PND": 771,
-  "RMF46": 277,
+  "RMF-4": 1400,
+  "PND": 719,
+  "RMF46": 14,
   "RMF10": 65,
-  "RA-2": 1,
-  "RMF-4": 67,
-  "CG-20": 15,
-  "RMF4": 748,
-  "RM12": 1263,
-  "R8": 1,
-  "D-TOD": 1288,
-  "R3": 1716,
-  "CN5": 46,
-  "CL10": 84,
-  "R-3": 97,
-  "RA12": 2,
-  "IG80": 98,
-  "CA80": 91,
-  "R-O": 1,
-  "RM20": 1,
-  "CA8": 26,
-  "RH3": 375,
-  "CA-80": 8,
-  "RMF1": 441,
+  "CG-20": 44,
+  "RMF4": 598,
+  "RM12": 161,
+  "R3": 1686,
+  "R-3": 258,
+  "IG80": 97,
+  "CA-80": 49,
+  "CA80": 89,
+  "RH3": 368,
+  "CN5": 45,
+  "D-TOD": 1207,
+  "RMF-10": 246,
+  "CL10": 76,
+  "RMF1": 440,
   "RMF-1": 30,
-  "RA4": 1,
-  "RA3": 2,
-  "CRP": 2,
-  "RM15": 1,
-  "CCBD": 1,
-  "RM8": 367,
-  "RH-3": 37,
-  "1L40": 1,
-  "CLCB": 1,
+  "CN-5": 2,
+  "RH-3": 84,
+  "CRP": 1,
+  "RM8": 60,
+  "CL-10": 4,
   "RMF6": 100,
-  "RM-8": 1,
-  "IG-80": 5,
-  "RM16": 34,
-  "RM4": 88,
-  "RD": 1,
-  "RM-1": 1,
-  "MU-TOD": 629,
-  "IG": 1,
-  "CL-20": 1,
-  "RS": 1,
-  "CN20": 125,
-  "RR10": 161,
-  "RAUO": 1
+  "IG-80": 13,
+  "MU-TOD": 642,
+  "CN20": 20,
+  "RR-10": 29,
+  "RR10": 159
  },
- "excluded_district_parcels": 17432,
- "multifamily_district_parcels": 3488,
+ "excluded_district_parcels": 17483,
+ "multifamily_district_parcels": 5708,
  "held_district_parcels": {
-  "LCI4": {
-   "parcels": 34,
+  "LCI-40": {
+   "parcels": 38,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
-  "RA00": {
-   "parcels": 2,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RA": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "R-0": {
-   "parcels": 3,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RA-4": {
-   "parcels": 2,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
+  "LCI4": {
+   "parcels": 4,
+   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "CG20": {
-   "parcels": 361,
+   "parcels": 340,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
-  },
-  "RA74": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "MURM": {
    "parcels": 5,
@@ -115,150 +78,78 @@
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "RMF46": {
-   "parcels": 277,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RA-2": {
-   "parcels": 1,
+   "parcels": 14,
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "CG-20": {
-   "parcels": 15,
+   "parcels": 44,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "RM12": {
-   "parcels": 1263,
+   "parcels": 161,
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
-  "R8": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
+  "CA-80": {
+   "parcels": 49,
+   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
+  },
+  "CA80": {
+   "parcels": 89,
+   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "CN5": {
-   "parcels": 46,
+   "parcels": 45,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "CL10": {
-   "parcels": 84,
-   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
-  },
-  "RA12": {
-   "parcels": 2,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "CA80": {
-   "parcels": 91,
-   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
-  },
-  "RM20": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "CA8": {
-   "parcels": 26,
-   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
-  },
-  "CA-80": {
-   "parcels": 8,
+   "parcels": 76,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "RMF1": {
-   "parcels": 441,
+   "parcels": 440,
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "RMF-1": {
    "parcels": 30,
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
-  "RA4": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RA3": {
+  "CN-5": {
    "parcels": 2,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
+   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
   "CRP": {
-   "parcels": 2,
+   "parcels": 1,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
-  },
-  "RM15": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "CCBD": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
   "RM8": {
-   "parcels": 367,
+   "parcels": 60,
    "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
   },
-  "1L40": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "CLCB": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RM-8": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RM16": {
-   "parcels": 34,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RM4": {
-   "parcels": 88,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RD": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RM-1": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "IG": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "CL-20": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "RS": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
-  },
-  "CN20": {
-   "parcels": 125,
+  "CL-10": {
+   "parcels": 4,
    "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   },
-  "RAUO": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger (legacy or mistyped assessor value): resolve against the Official Zoning Map"
+  "CN20": {
+   "parcels": 20,
+   "why": "CAPPED: middle housing of 6 to 9 units by Summary Review (eff. 07/01/2026) or a narrow route; the middle-housing tables are not applied in this build: not priced"
   }
  },
  "unledgered_district_codes": {},
- "briefs": 1060,
+ "briefs": 1034,
  "set_aside": {
-  "existing apartment buildings (class-411 equivalent)": 55,
-  "public / institutional / exempt": 104,
-  "under 6 units as-of-right": 2248,
-  "condominium units / common elements": 14
+  "condominium units / common elements": 90,
+  "existing apartment buildings (class-411 equivalent)": 61,
+  "public / institutional / exempt": 113,
+  "under 6 units as-of-right": 4410
  },
  "screen": {
   "LIVE ASK OFFERABLE; opening offer $80-$100/BSF, ceiling $125 max": 1,
-  "OFF-MARKET: no ask; ceiling and opening-offer math only": 1059
+  "OFF-MARKET: no ask; ceiling and opening-offer math only": 1033
  },
  "recorded_sales_in_hand": 1625,
  "sales_gap": "",
  "asks_matched": 1,
- "units_6plus": 99368,
+ "units_6plus": 95285,
  "sources": {
   "parcels": {
    "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",

@@ -564,13 +564,16 @@
      "town": "Danbury",
      "order": 3,
      "8_30g": "exempt on 2023 list (10.51%); 2025 not read",
-     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 93 briefs and finder rows, HELD for Muse's verification and Nikko's release Dec 17: D-TOD massed under a form-based convention (100% coverage x 6 stories read from 65 ft at a 12 ft ground floor + 10 ft floors; held for Muse's verification): 855 D-TOD briefs. Exclusion fix: the CT layer's class value 'Apartment' and condo units (Parcel_Type 3 / Condo Main) were not being set aside; 12 earlier briefs removed (93 -> 81 outside D-TOD). MU-TOD still MISSING geography (named file: the June 23, 2026 map amendment exhibit or the City's current zoning layer).",
+     "zoning": "Zoning verified by Muse against own code (Dec 12). BUILT Dec 14 on the Doctrine v2 town schema. Dec 23: every parcel checked against the Official Zoning Map of the City of Danbury, revised July 2026; 94 briefs corrected, 62 added, 3,309 parcel districts set from the map. RELEASED Dec 23 under Nikko's standing rule: 108 briefs LIVE; D-TOD and MU-TOD rows (885) HELD for Muse's verification of the form-based massing convention; 41 held by name",
      "history": "UNBUILT: own code not yet read district by district",
      "slug": "danbury",
-     "state": "BUILT-HELD",
+     "state": "RELEASED",
      "pack": "bounty/rules/expansion/towns/danbury_rules.json",
-     "briefs": 1060,
-     "released": null
+     "briefs": 1034,
+     "released": {
+      "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+      "date": "2026-12-23"
+     }
     },
     {
      "town": "Greenwich",
