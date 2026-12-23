@@ -147,12 +147,12 @@ map.on("moveend", drawLots);
 function verdict(v) { const c = v === "FITS" ? "v-FITS" : v === "UPSIDE FOUND" ? "v-UPSIDE" : v === "ENVELOPE-LIMITED" ? "v-LIMITED" : "v-X"; return `<span class="v ${c}">${esc(v)}</span>`; }
 const priceOf = (e) => +String(e?.listing?.price || "").replace(/[^\d.]/g, "") || 0;
 
-const vsAsk = (ask, v) => ask ? `${Math.abs((ask - v) / ask * 100).toFixed(1)}% ${ask >= v ? "below" : "above"} ask` : "no ask";   // the ladder (Nikko, Dec 22)
+const vsAsk = (ask, v) => !ask ? "no ask, no discount figure" : v < ask ? `${((ask - v) / ask * 100).toFixed(1)}% below ask` : `$${fmt(v - ask)} headroom above ask`;   // the ladder (Nikko, Dec 22): a rung under the ask is a discount, at or above it is headroom
 function screenLine(site, price) {
   const t = site.result.tiers.std, gov = t.governing;
   if (!price || !gov) return "";
   const psf = price / gov, ok = psf <= CEIL_MAX ? "OFFERABLE" : psf <= SCREEN_TRACK ? "IN-SCREEN" : "OVER-SCREEN";
-  return `<div style="margin-top:6px"><b class="${ok === "OVER-SCREEN" ? "down" : "em"}">${ok}</b> · $${fmt(psf, 2)} per ${t.fitRatio != null && t.fitRatio < 1 ? "fittable" : "lawful"} BSF at ask (standard tier); opening offer $${fmt(OPEN_LO * gov)}\u2013$${fmt(OPEN_HI * gov)} ($${OPEN_LO}\u2013$${OPEN_HI}/BSF); ceiling $${fmt(CEIL_MAX * gov)} at $${CEIL_MAX}/BSF absolute, $${fmt(CEIL_STD * gov)} at $${CEIL_STD}/BSF standard (the most payable, not opening offers); ladder: $${fmt(100 * gov)} at $100/BSF (${vsAsk(price, 100 * gov)}), $${fmt(80 * gov)} at $80/BSF (${vsAsk(price, 80 * gov)}); units ${fmt(t.governingUnitsLawful)} lawful as-of-right (standard-tier BSF / 680 per ZR §23-52)</div>`;
+  return `<div style="margin-top:6px"><b class="${ok === "OVER-SCREEN" ? "down" : "em"}">${ok}</b> · $${fmt(psf, 2)} per ${t.fitRatio != null && t.fitRatio < 1 ? "fittable" : "lawful"} BSF at ask (standard tier); opening offer $${fmt(OPEN_LO * gov)}\u2013$${fmt(OPEN_HI * gov)} ($${OPEN_LO}\u2013$${OPEN_HI}/BSF); ceiling $${fmt(CEIL_MAX * gov)} at $${CEIL_MAX}/BSF absolute (${vsAsk(price, CEIL_MAX * gov)}), $${fmt(CEIL_STD * gov)} at $${CEIL_STD}/BSF standard (${vsAsk(price, CEIL_STD * gov)}) (the most payable, not opening offers); ladder: ${[110, 100, 90, 80].map((k) => `$${fmt(k * gov)} at $${k}/BSF (${vsAsk(price, k * gov)})`).join(", ")}; units ${fmt(t.governingUnitsLawful)} lawful as-of-right (standard-tier BSF / 680 per ZR §23-52)</div>`;
 }
 
 async function openLot(bbl, shift) {
