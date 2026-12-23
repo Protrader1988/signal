@@ -7,6 +7,7 @@ Threshold for a resize line: more than 1% in bytes.
 
 - RESIZED bounty/data/finder_candidates.csv: 4,562,042 bytes, 13,014 rows -> 7,510,935 bytes, 13,014 rows
 - RESIZED bounty/rules/expansion/towns/dobbs-ferry_rules.json: 6,321 bytes, 17 keys -> 9,306 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 16,470 bytes, 14 keys -> 18,932 bytes, 15 keys
 
 ## Input-size guard (full_run)
 
@@ -14,7 +15,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 191 inputs within the rule
 
-Started 2026-12-23T04:27:22Z · finished 2026-12-23T04:28:49Z · code ecffb7146
+Started 2026-12-23T04:31:36Z · finished 2026-12-23T04:32:46Z · code 3d7f8bc15
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -32,7 +33,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,014 candidate lot sets): 31 of 31 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 161 brief files = 161 briefs.csv rows = 156 with a verdict (18 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 160 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 04:28 UTC
+Briefs generated in this run: 161 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-23 04:32 UTC
 
 ```
 == brief_test.mjs
@@ -567,7 +568,7 @@ PASS  XT3 jersey-city: no existing apartment building (class-411 equivalent), co
 PASS  XT4 jersey-city: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 jersey-city: one brief file per finder row and no orphan briefs (491 files, 491 rows)
 PASS  XT6 jersey-city: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
-PASS  XT7 jersey-city: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT7 jersey-city: release state matches town_release.json (released)
 PASS  XT8 jersey-city: every parcel in a 6+ district is accounted for: 491 briefs + named set-asides {'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 4, 'existing apartment buildings (class-411 equivalent)': 198, 'public / institutional / exempt': 112, 'condominium units / common elements': 1466, 'below the minimum lot area for every 6+ form': 2671, 'no 6+ route on this lot (district rule)': 1517, 'under 6 units as-of-right': 1380} = 7839 of 7839 district parcels; 66 parcels without a district on the layer named
 PASS  XT9 jersey-city: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: N.J.S.E.A. 252, Summit Avenue 48, Tonnele Avenue Light Industrial 1, Cambridge North 29, Central Avenue Block 2901 24, 325 Palisade 59, Scatter Site RDP 4, Beacon Avenue 17, Hopkins and Central 3, Hoboken Avenue 6, Jersey Avenue Park 53, Jersey Avenue Light Rail 427, Journal Square 2060 1368, St. John's 843, Jersey Avenue Tenth Street 90, Enos Jones 156, Holland Tunnel 10, Newport 1413, Hackensack River Edge RDP 26, Ninth Street II 62, Ninth Street 132, Hamilton Square 131, Betz Brewery 2, Fayette-Broadway 10, Sixth Street Embankment 13, Grove Street N.D.P. 137, Luis Munoz Marin 16, Block 10102 2, Sip Avenue Gateway 61, Merseles Street 56, Village 209, School #2 32, 8 Erie 32, Henderson Street South 7, 174 Newark Avenue 1, Newark Ave RDP 42, 244 Bay Street 1, Powerhouse 1392, Morgan Grove Marin 25, Laurel Saddlewood 39, Paulus Hook 2, Exchange Place 7, Exchange Place North 477, Harsimus Cove Station 1110, Block 11606 1, Montgomery Street 167, Montgomery Gateway 128, Dixon Crucible 503, Wayne Street 7, Grove and Mercer 29, Majestic Theater 54, Grove Street Station 1, Columbus Corner 5, Block 239 Lot 47 1, Grove Street II 70, Gregory Park 6, Block 13102 3, McGinley Square 42, Armory 1, The Beacon 340, Bates Street 50, Bright and Varick 1, Bright Street RDP 72, Liberty Harbor North 1100, Grand Jersey 45, Majestic Theater II 4, Grand Street 26, Tidewater 413, Colgate 1507, 1 Exchange Place 1, Boland Street RDP 45, Jackson Hill 595, Summit and Fairmount 3, Morris Canal 1394, Lafayette Park 148, Liberty Harbor 110, Marine Industrial 3, Boyd McGuiness Park 7, 23-25 Duncan RDP 25, Western Gateway 5, Communipaw West Community Center 2, Jackson Avenue 87, Green Villa 134, 826 Ocean 1, Canal Crossing 109, Water Street 206, Route 440 - Culver 50, West Side Ave 102, NJCU West Campus 22, Bayfront I 18, Ocean/Bayview 203, Garfield Ave 17, Caven Point 921, Claremont Industrial 21, Turnkey 191, Droyers Point 1420, Chapel Avenue Industrial Park 11, Greenville Industrial 66, Ocean Avenue South 103, Republic Container 118
 PASS  XT1 larchmont: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (25 briefs; districts ['MF', 'RB'])
@@ -891,4 +892,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code ecffb7146, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code 3d7f8bc15, clean committed tree for engine, envelope and rules at run start)
