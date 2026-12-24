@@ -1,0 +1,29 @@
+# Greenburgh (Town, unincorporated area) Adopted Zoning Map: FETCHED
+
+## The sheet
+
+- File: `greenburgh-zoning-map-2024-05-08-wayback.pdf` (7,120,355 bytes, 1 page, 1716.48 x 2590.92 pts; PDF created June 3, 2024).
+- Source: the Town's own DocumentCenter, item 13053, "Town of Greenburgh Zoning Map 5-8-24," retrieved from the Wayback Machine capture of that item (capture 20250622093813, https://www.greenburghny.com/DocumentCenter/View/13053/Town-of-Greenburgh-Zoning-Map-5-8-24). Direct fetch of greenburghny.com from this environment returns a Cloudflare block page, so the Town's own posted file was taken from the archive capture of the same item; the file is the Town's posted PDF, byte size 7,120,355 as captured.
+- Title on the face: "ZONING MAP, TOWN OF GREENBURGH (UNINCORPORATED)," with the Town seal. The incorporated villages inside the Town (Tarrytown, Irvington, Ardsley, Dobbs Ferry, Hastings, Elmsford) are shown greyed out; this map governs the unincorporated area only.
+- Posted by: Town of Greenburgh, Community Development and Conservation, 177 Hillside Avenue, Greenburgh NY 10607 (block on the face).
+- Signatures on the face: hand-signed by the Town Supervisor (Paul J. Feiner) and by the Commissioner of Community Development and Conservation, each dated 6/3/2024. Note printed at the foot of the sheet, verbatim: "Disclaimer: The official Zoning Map of the Town of Greenburgh (unincorporated), reflecting all amendments adopted by the Town Board, shall be hand-signed by the Town Supervisor and by the Commissioner of the Department of Community Development and Conservation, and shall bear the embossed seal of the Town of Greenburgh thereon." This is a restatement of the Sec. 285-7A signature requirement, not a not-official disclaimer. Caveat: the embossed seal itself does not reproduce in the posted copy; the two hand signatures and dates do.
+- Revision table on the face: 09/12/12 Adopted by Town Board; 02/13/13 Adopted by Town Board; 04/22/15 Adopted by Town Board; 01/24/17 CA District Restoration; 09/19/17 Creation of M-SH-62 District; 03/28/18 Revision: Appendix E; 11/14/18 UR District, R-5/LTF and R-5 LMF; 7/24/19 PUD, Greystone; 7/13/22 P/O DS Dist to R-10 (Arthur Ln); 8/10/22 CD Overlay, Elmwood; 05/08/24 SD (Solar District) Overlay.
+- Legend on the face: zoning district boundaries, Conservation District overlay, Solar District overlay, unincorporated parcels, plus the full district list (R-40 through R-5, M-6, M-10, M-14, M-22, M-25, M-174, M-SH-62, R-5/LMF, R-5/LTF, PH, PED, PUD, OB, OB-1, LOB, DS, CA, HC, CB, IB, LI, GI, PD, UR, and overlays CD and SD) and a table of the 12 Planned Unit Developments with their prior underlying zoning.
+
+## Adopting provision
+
+Chapter 285 (Zoning), Sec. 285-7 (eCode360 GR0237): districts are shown on the "Zoning Map, Town of Greenburgh (unincorporated)"; the official map, reflecting all amendments adopted by the Town Board, is dated and hand-signed by the Town Supervisor and the Commissioner of Community Development and Conservation, bears the embossed seal, and is kept with the Town Clerk; Sec. 285-7 as amended by L.L. No. 9-2012 requires copies to be posted on the Town website. The official map dated September 12, 2012 was adopted as the official map by Town Board resolution of January 23, 2013 (agendaquick minutes packet). This sheet is that map as revised and re-signed through May 8, 2024.
+
+## Currency gaps: post-sheet items
+
+1. Text-fixed map amendment NOT on this sheet: the Knolls rezoning, adopted by the Town Board on October 14, 2026 (vote 4-1), changing the Knolls property on Grasslands Road from PUD to R-30 for a continuing care retirement community (Bethel Communities). Its local law number could not be confirmed from the sources read: the eCode360 New Laws list for Greenburgh, read December 24, 2026, runs through L.L. No. 7-2026 (adopted October 14, 2026) plus two unparsed General Code filings headed "GC - LL #8" and "GC - LL #9" whose subjects the list page does not state. The Knolls parcel holds by force of the law text regardless of the sheet.
+2. Pending, NOT adopted as of the record read: TB 25-04, comprehensive Chapter 285 text and map amendments (new TR Tarrytown Road district replacing R-7.5, LI, IB, UR, CB, R-20 and DS along Route 119; new M-30 multifamily district; proposed rezonings of 90 and 100 Manhattan Avenue and 33 Oak Street from UR to M-30). The Planning Board gave positive recommendations on November 4, 2026; no adopted TB 25-04 local law appears in the New Laws list read December 24, 2026. Nothing in TB 25-04 is law yet and nothing from it is priced.
+3. Checked and not map amendments: the two 2026 Chapter 285 laws, L.L. No. 2-2026 (adopted April 8, 2026, accessory dwelling units; text amendments to Secs. 285-5, 285-10, 285-36, 285-38, 285-39, 285-56 and Sec. 250-19) and L.L. No. 3-2026 (adopted June 10, 2026, definition of "Family," Sec. 285-5). Neither changes any district boundary.
+
+## Rejected depiction (documented, not used)
+
+DocumentCenter item 16111, "Zoning Map 3-11-26 TB Referral DRAFT 2-24-2026": a referral draft prepared for the pending TB 25-04 case. Its sheet carries a revision table running to 12/10/25, including a line reading "DRAFT - TR/M-30 Additions." It is a draft for a pending referral, not the adopted sheet, and was not used. The adopted standalone map items found in the Town's DocumentCenter (via the Wayback CDX index) are items 6328 (11-14-18), 6900 and 8168 (7-24-19), 9639 to 9641 (8-10-22) and 13053 (5-8-24); item 13053 is the latest standalone adopted map item found.
+
+## Status
+
+FETCHED. The signed adopted sheet, revised through May 8, 2024 and signed June 3, 2024, is on file above. The Knolls parcel (Grasslands Road) is held by name against it on the October 14, 2026 law text; TB 25-04 areas are unchanged in law until the Town Board adopts them.
