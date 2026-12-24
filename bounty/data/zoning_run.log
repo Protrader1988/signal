@@ -1,6 +1,6 @@
 ## Input changes since last run (zoning_radar)
 
-Last run: 2026-12-23T17:30:58Z at code 4ad8a12d. Inputs watched: 0 files under none (network sources only).
+Last run: 2026-12-23T21:45:01Z at code 0bc30f1d. Inputs watched: 0 files under none (network sources only).
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -15,5 +15,6 @@ PASS: 0 inputs within the rule (baseline run)
 
 $ python bounty/engine/zoning_radar.py
 ZAP: 185 map/text amendments since 730d
-news radar: 42 scored items
-zoning radar: {'nyc_total': 185, 'nyc_upzonings': 103, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5768, 'news_items': 42}
+  news Cortlandt: HTTP Error 429: Too Many Requests
+news radar: 44 scored items
+zoning radar: {'nyc_total': 185, 'nyc_upzonings': 103, 'nyc_in_review_or_approved': 127, 'nyc_lots_covered': 5768, 'news_items': 44}
