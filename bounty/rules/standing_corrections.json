@@ -169,6 +169,22 @@
    "set": {},
    "basis": "Verified tax-map polygon 1,950 SF and its district intersection replace the MapPLUTO lot and the superseded 1,153 SF R5 portion for 1148 E 211th St.",
    "confirmed_by": "Muse, Dec 17, 2026 B8 supply (relayed by Nikko)"
+  },
+  {
+   "id": "SC-2026-12-24-geom-2031490153",
+   "match": {
+    "address": "265 E 181st St",
+    "town": "Bronx",
+    "bbl": "2031490153"
+   },
+   "lot": {
+    "bbl": "2031490153",
+    "lot_sf": 6804,
+    "basis": "DOF Digital Tax Map polygon (Socrata i38t-6if2, pulled Dec 24, 2026; dataset rows last updated Dec 1, 2026) governs: 6,803.7 SF in EPSG:2263, the third independent computation at that figure (zoning review recomputation, strip measurement, fresh pull); supersedes the 6,763 SF read from the Dec 24 daily listing search, whose method its run log does not record and which cannot be reproduced from the current polygon; PLUTO/ZoLa 6,280 SF is the remaining outlier"
+   },
+   "confirmed_by": "Muse, e181-inputs-reconciliation-2026-12-24 (relayed by Nikko Dec 24, 2026)",
+   "set": {},
+   "basis": "Verified tax-map lot area 6,804 SF replaces the 6,763 SF listing-search read for 265 E 181st St"
   }
  ]
 }
