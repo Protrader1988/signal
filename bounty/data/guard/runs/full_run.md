@@ -1,13 +1,12 @@
-# Guarded run: full_run (2026-12-24T22:21:53Z)
+# Guarded run: full_run (2026-12-24T22:53:42Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-24T21:41:10Z at code 710e12ed9. Inputs watched: 774 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-24T22:21:53Z at code 9e16a3970. Inputs watched: 775 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/corner-strip-held54-2026-12-24.md (26,769 bytes)
-- ADDED bounty/inbox/maps/claude-paste-corner54-2026-12-24.md (2,880 bytes)
-- RESIZED bounty/snapshot/bx/corner_strip.csv: 647,603 bytes, 4,259 rows -> 661,400 bytes, 4,259 rows
+- ADDED bounty/inbox/claude-paste-ALL-2026-12-24-evening.md (5,042 bytes)
+- RESIZED bounty/rules/expansion/town_scope_draft.json: 42,890 bytes, 8 keys -> 45,799 bytes, 8 keys
 
 ## Input-size guard (full_run)
 
