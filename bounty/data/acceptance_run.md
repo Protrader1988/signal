@@ -2,21 +2,24 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-24T14:23:26Z at code 5d1916b35. Inputs watched: 727 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-24T16:21:07Z at code a1e2d2170. Inputs watched: 730 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/tarrytown_rules.json: 6,144 bytes, 16 keys -> 6,502 bytes, 17 keys
+- ADDED bounty/inbox/pleasantville-185-16A-17A-use-lists-2026-12-24.md (7,846 bytes)
+- ADDED bounty/inbox/scarsdale-parcel-geometry-2026-12-24.md (7,846 bytes)
+- ADDED bounty/inbox/yorktown-article-xxxi-read-2026-12-24.md (15,937 bytes)
+- RESIZED bounty/inbox/offmarket.csv: 398,865 bytes, 319 rows -> 413,689 bytes, 328 rows
+- RESIZED bounty/rules/expansion/towns/scarsdale_rules.json: 10,451 bytes, 18 keys -> 11,533 bytes, 20 keys
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 635 -> 636 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 191 inputs within the rule
 
-Started 2026-12-24T16:16:40Z · finished 2026-12-24T16:17:36Z · code a1e2d2170
+Started 2026-12-24T17:00:03Z · finished 2026-12-24T17:01:43Z · code 0e163f3f6
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -32,7 +35,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,015 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-24 16:17 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-24 17:01 UTC
 
 ```
 == brief_test.mjs
@@ -304,7 +307,7 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 237/238 = 99.6% (32 in the finder's R4A/R5 screen file); not re-found: 5235 Broadway 1022150593 (PERMANENT MISS, Nikko Dec 17: borough 1 lot (Marble Hill), outside the Bronx snapshot; stays in the denominator, no coverage extension); excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 244/247 = 98.8% (33 in the finder's R4A/R5 screen file); not re-found: 5235 Broadway 1022150593 (PERMANENT MISS, Nikko Dec 17: borough 1 lot (Marble Hill), outside the Bronx snapshot; stays in the denominator, no coverage extension); 380 East 201 Street 2032800028 R5A A1 (not in either finder file); 2967 Perry Avenue 2032920112 R5B A7 (not in either finder file); excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  the R4A/R5 screen file holds only R4A-R5D lots (so a re-find there is a low-density re-find, not a stray)
 PASS  no private lot is excluded as public: MapPLUTO OwnerType P is private (DCP data dictionary); F2 excludes C, M, O only (D-6)  — 0 type-P lots excluded as public
 PASS  every Bronx listing carries an envelope at intake  — 43 of 43 listings evaluated (27 in qualifying districts); unresolvable rows are named in finder.md
@@ -863,7 +866,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13014 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (162) unit-basis lines, tier lines and 795 labels: 2330 figures checked, 0 wrong
-PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 476 figures checked, 0 wrong
+PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 485 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 42 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 50 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 168 figures checked, 0 wrong
@@ -891,4 +894,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code a1e2d2170, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code 0e163f3f6, clean committed tree for engine, envelope and rules at run start)
