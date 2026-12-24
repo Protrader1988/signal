@@ -1,13 +1,11 @@
-# Guarded run: integrity (2026-12-24T22:15:25Z)
+# Guarded run: integrity (2026-12-24T22:48:08Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-24T21:33:48Z at code 710e12ed. Inputs watched: 644 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-24T22:15:25Z at code 9e16a397. Inputs watched: 645 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/corner-strip-held54-2026-12-24.md (26,769 bytes)
-- ADDED bounty/inbox/maps/claude-paste-corner54-2026-12-24.md (2,880 bytes)
-- RESIZED bounty/snapshot/bx/corner_strip.csv: 647,603 bytes, 4,259 rows -> 661,400 bytes, 4,259 rows
+- ADDED bounty/inbox/claude-paste-ALL-2026-12-24-evening.md (5,042 bytes)
 
 ## Input-size guard (integrity)
 
