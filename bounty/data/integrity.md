@@ -1,4 +1,4 @@
-# BOUNTY integrity — 2026-12-24T13:21:25Z
+# BOUNTY integrity — 2026-12-24T13:46:47Z
 
 **CONFLICTS**: 88 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
@@ -39,7 +39,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 
 ## snapshot (2)
 - **manifest.json**: acris_master is 9 days old (cadence 7) → snapshot refresh is failing
-- **manifest.json**: dob is 10 days old (cadence 7) → snapshot refresh is failing
+- **manifest.json**: dob is 11 days old (cadence 7) → snapshot refresh is failing
 
 ## stale (59)
 - **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (33 days) → re-check listing status
