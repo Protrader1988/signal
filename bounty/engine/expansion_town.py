@@ -107,8 +107,8 @@ def envelope_simple(R, lot):
             u2 = math.floor(env / div)
             if u2 < u: u = u2; lc = None; how += f" ({n} units by the code schedule)"
             else: lc += M
-            how += f"; capped by {R['cov']:.0%} principal-building coverage x {R['stories']} stories"
-            return u, env, how + f"; BSF = {R['cov']:.0%} coverage x lot x {R['stories']} stories (lawful envelope)" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else "")
+            how += f"; capped by {R['cov']:.0%} {R.get('cov_kind', 'principal-building coverage')} x {R['stories']} stories"
+            return u, env, how + f"; BSF = {R['cov']:.0%} {R.get('cov_kind', 'coverage')} x lot x {R['stories']} stories ({R.get('env_label', 'lawful envelope')})" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else "")
         return u, u * div, how + f"; BSF = units x {div} (DESIGN FIGURE: the verified figures give no coverage-and-height or FAR envelope)" + (f"; {R['note']}" if R.get("note") else "") + (f"; LAWFUL COUNT: {lc}" if lc else "")
     if R.get("density_only"):   # the verified figures give land per unit but no residential FAR or coverage: units from density, BSF = units x divisor
         div = R.get("unit_divisor_override") or 795
@@ -279,6 +279,10 @@ def run(slug):
                     rule_p["cov"] = eff; yard_note = f"; coverage {eff:.0%} after the {rule['yard_ft']} ft side and rear yards, taken on every side of the parcel shape (conservative), is below the {rule['cov']:.0%} cap"
         u, bsf, how = envelope(rule_p, lot)
         how = _ins(how, yard_note)
+        PE = R.get("parcel_envelopes", {}).get(p["printkey"])   # Dec 24: a per-lot envelope computed from the code's yard rules where the district sets no FAR or coverage (Scarsdale Business A)
+        if PE and u is not None:
+            bsf, g_, r_ = TS.yard_envelope(lot, PE); how = re.sub(r"; BSF = units x \d+", "", how)
+            how = _ins(how, f"; BSF = " + PE["basis"].replace("{total}", f"{bsf:,}").replace("{ground}", f"{g_:,}").replace("{res}", f"{r_:,}"))
         for sb in rule.get("street_bonus_units", []):   # e.g. Hoboken C-2: lot area / 330 plus one unit on Court Street (density count only)
             if u is not None and re.search(sb["re"], (p.get("address") or "").upper()) and TS.LAWFUL_MARK in how and u < math.floor(bsf / (R.get("unit_divisor_override") or 795)) + 1:
                 u += sb["units"]; how = how + f"; plus {sb['units']} unit ({sb['why']})"
@@ -393,7 +397,7 @@ def run(slug):
         lines += [f"- {x}" for x in R.get("parcel_flags", {}).get(pk, [])]   # per-parcel labeled notes from an adopted-map read (overlays shown on the adopted map; never a basis change)
         lines += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",
                   "## 3. Price",
-                  *TS.price_section(bsf, PF, None if askv is None else f"{'broker-confirmed ' if basis == 'BROKER-CONFIRMED' else 'listing '}{ask[1]}; {ask[2]}", R["districts"].get(e["district"], {}).get("design_bsf_note") if isinstance(R["districts"].get(e["district"]), dict) else None, units, TS.town_unit_basis(R["name"], e["envelope_basis"], bsf)),   # Dec 22 ladder
+                  *TS.price_section(bsf, PF, None if askv is None else f"{'broker-confirmed ' if basis == 'BROKER-CONFIRMED' else 'listing '}{ask[1]}; {ask[2]}", (R["districts"].get(e["district"], {}).get("design_bsf_note") if isinstance(R["districts"].get(e["district"]), dict) and pk not in R.get("parcel_envelopes", {}) else None), units, TS.town_unit_basis(R["name"], e["envelope_basis"], bsf), bsf_label=("envelope BSF (flagged readings, see section 2)" if pk in R.get("parcel_envelopes", {}) else "convention-envelope BSF (PLATFORM CONVENTION height)" if isinstance(R["districts"].get(e["district"]), dict) and "CONVENTION" in R["districts"][e["district"]].get("env_label", "") else None)),   # Dec 22 ladder
                   *([f"- {ap_txt}"] if ap_txt else []),
                   *([f"- {ctx}"] if ctx else []),
                   f"- Assessed value: {av_ref}",

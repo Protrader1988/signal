@@ -54,6 +54,11 @@ for t in towns:
             if g is None: bad2.append(x["printkey"]); continue
             rr["cov"] = min(rr["cov"], max(0.0, g.buffer(-rr["yard_ft"]).area) / g.area)
         u, bsf, _ = envelope(rr, lot)
+        PE = R.get("parcel_envelopes", {}).get(x["printkey"])
+        if PE and u is not None:   # independent recompute of the Dec 24 yard-bounded envelope from its stored inputs
+            W, D = PE["rect"]; k = lot / (W * D)
+            pl = lambda s_: max(0.0, W - 2 * s_["side"]) * max(0.0, D - s_["front"] - s_["rear"]) * k
+            bsf = round(pl(PE["ground"]) + PE["res_plates"] * pl(PE["res"]))
         if R.get("abutting_cap") and ENV.get(x["printkey"], {}).get("abutting_cap"):
             cap = float(ENV[x["printkey"]]["abutting_cap"]); u2 = math.floor(lot / cap)
             if u is not None and u2 < u: u = u2   # Dec 20 ruling (a): the abutting density limits units only; bsf stays the lawful envelope

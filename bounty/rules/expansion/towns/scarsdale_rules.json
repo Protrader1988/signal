@@ -12,7 +12,7 @@
    "density_only": true,
    "sfdu": 2000,
    "note": "residences above the ground floor; 1 family per 2,000 SF of lot; 4 stories / 46 ft; no coverage figure read, so no floor-area check",
-   "design_bsf_note": "Business A has no FAR and no coverage cap (Article IV coverage and Article XVI FAR are Residence A only; §310-28.1A FAR table is Village Center only); the lawful envelope is yard-bounded per lot (§§310-37, 310-40, 310-44, 310-45, 310-55A: front setback by street width, +10 ft on a county or state highway, side yards only next to a residence district), and the street widths, highway status and residence-district adjacency of these lots are not in hand, so it is not computed; height 4 stories / 46 ft with residences above the ground floor; BSF = units x 795 SF avg gross"
+   "design_bsf_note": "Business A has no FAR and no coverage cap (Article IV coverage and Article XVI FAR are Residence A only; §310-28.1A FAR table is Village Center only); the lawful envelope is yard-bounded per lot (§§310-37, 310-40, 310-44, 310-45, 310-55A: front setback by street width, +10 ft on a county or state highway, side yards only next to a residence district), and the street widths, highway status and residence-district adjacency of these lots are not in hand, so it is not computed; height 4 stories / 46 ft with residences above the ground floor; BSF = units x 795 SF avg gross; where a lot carries a per-lot yard-bounded envelope (parcel_envelopes, Dec 24, 2026), that envelope replaces this design figure"
   },
   "VCR-2.0": {
    "cite": "§310-12B(1)(b)[2]; §310-28.1A(1)",
@@ -87,5 +87,97 @@
   "PUD 0.8-1.4": "PUD-0.8 to 1.4",
   "PUD 1.0": "PUD-1.0",
   "Res C": "Residence C"
+ },
+ "parcel_envelopes": {
+  "18.02.59A": {
+   "basis": "yard-bounded envelope {total} SF (Ch. 310, read Dec 24, 2026): ground plate {ground} + 3 residential plates {res}; lot modeled as its minimum bounding rectangle 354 x 153 ft (NYS tax-parcel polygon, Muse's read Dec 24, 2026), long side taken as the street frontage (ASSUMED, labeled), plates scaled by lot / rectangle area; ground: front 40 ft (§310-37 step-back credit: ground floor set at the 30 ft Residence C figure (§310-35D) plus the 10 ft state-highway addition (§310-40), NY-125), rear 10 ft (§310-45), sides 0; residential plates: front 20 ft (10 ft §310-37 business figure, the most restrictive street-width branch since street width is unpublished, plus 10 ft §310-40), rear 20 ft (§310-44 three-story figure applied to the 4-story building as the top printed bracket, FLAGGED READING), sides 15 ft (§310-55A); height 4 stories / 46 ft (§310-28); not taken: the §310-45 railroad rear-yard exception; not deducted: the §310-55A 10 ft residence-district-boundary side yard (flag)",
+   "rect": [
+    354,
+    153
+   ],
+   "ground": {
+    "front": 40,
+    "rear": 10,
+    "side": 0
+   },
+   "res": {
+    "front": 20,
+    "rear": 20,
+    "side": 15
+   },
+   "res_plates": 3
+  },
+  "18.02.88A": {
+   "basis": "yard-bounded envelope {total} SF (Ch. 310, read Dec 24, 2026): ground plate {ground} + 3 residential plates {res}; lot modeled as its minimum bounding rectangle 349 x 137 ft (NYS tax-parcel polygon, Muse's read Dec 24, 2026), long side taken as the street frontage (ASSUMED, labeled), plates scaled by lot / rectangle area; ground: front 40 ft (§310-37 step-back credit: ground floor set at the 30 ft Residence C figure (§310-35D) plus the 10 ft state-highway addition (§310-40), NY-125), rear 10 ft (§310-45), sides 0; residential plates: front 20 ft (10 ft §310-37 business figure, the most restrictive street-width branch since street width is unpublished, plus 10 ft §310-40), rear 20 ft (§310-44 three-story figure applied to the 4-story building as the top printed bracket, FLAGGED READING), sides 15 ft (§310-55A); height 4 stories / 46 ft (§310-28); not taken: the §310-45 railroad rear-yard exception; not deducted: the §310-55A 10 ft residence-district-boundary side yard (flag)",
+   "rect": [
+    349,
+    137
+   ],
+   "ground": {
+    "front": 40,
+    "rear": 10,
+    "side": 0
+   },
+   "res": {
+    "front": 20,
+    "rear": 20,
+    "side": 15
+   },
+   "res_plates": 3
+  },
+  "18.03.52": {
+   "basis": "yard-bounded envelope {total} SF (Ch. 310, read Dec 24, 2026): ground plate {ground} + 3 residential plates {res}; lot modeled as its minimum bounding rectangle 236 x 236 ft (NYS tax-parcel polygon, Muse's read Dec 24, 2026), long side taken as the street frontage (ASSUMED, labeled), plates scaled by lot / rectangle area; ground: front 40 ft (§310-37 step-back credit: ground floor set at the 30 ft Residence C figure (§310-35D) plus the 10 ft state-highway addition (§310-40), NY-125), rear 10 ft (§310-45), sides 0; residential plates: front 20 ft (10 ft §310-37 business figure, the most restrictive street-width branch since street width is unpublished, plus 10 ft §310-40), rear 20 ft (§310-44 three-story figure applied to the 4-story building as the top printed bracket, FLAGGED READING), sides 15 ft (§310-55A); height 4 stories / 46 ft (§310-28); not taken: the §310-45 railroad rear-yard exception; not deducted: the §310-55A 10 ft residence-district-boundary side yard (flag)",
+   "rect": [
+    236,
+    236
+   ],
+   "ground": {
+    "front": 40,
+    "rear": 10,
+    "side": 0
+   },
+   "res": {
+    "front": 20,
+    "rear": 20,
+    "side": 15
+   },
+   "res_plates": 3
+  },
+  "18.03.52A": {
+   "basis": "yard-bounded envelope {total} SF (Ch. 310, read Dec 24, 2026): ground plate {ground} + 3 residential plates {res}; lot modeled as its minimum bounding rectangle 126 x 121 ft (NYS tax-parcel polygon, Muse's read Dec 24, 2026), long side taken as the street frontage (ASSUMED, labeled), plates scaled by lot / rectangle area; ground: front 40 ft (§310-37 step-back credit: ground floor set at the 30 ft Residence C figure (§310-35D) plus the 10 ft state-highway addition (§310-40), NY-125), rear 10 ft (§310-45), sides 0; residential plates: front 20 ft (10 ft §310-37 business figure, the most restrictive street-width branch since street width is unpublished, plus 10 ft §310-40), rear 20 ft (§310-44 three-story figure applied to the 4-story building as the top printed bracket, FLAGGED READING), sides 15 ft (§310-55A); height 4 stories / 46 ft (§310-28); not taken: the §310-45 railroad rear-yard exception; not deducted: the §310-55A 10 ft residence-district-boundary side yard (flag)",
+   "rect": [
+    126,
+    121
+   ],
+   "ground": {
+    "front": 40,
+    "rear": 10,
+    "side": 0
+   },
+   "res": {
+    "front": 20,
+    "rear": 20,
+    "side": 15
+   },
+   "res_plates": 3
+  },
+  "18.05.60": {
+   "basis": "yard-bounded envelope {total} SF (Ch. 310, read Dec 24, 2026): ground plate {ground} + 3 residential plates {res}; lot modeled as its minimum bounding rectangle 243 x 125 ft (NYS tax-parcel polygon, Muse's read Dec 24, 2026), long side taken as the street frontage (ASSUMED, labeled), plates scaled by lot / rectangle area; ground: front 40 ft (§310-37 step-back credit: ground floor set at the 30 ft Residence C figure (§310-35D) plus the 10 ft state-highway addition (§310-40), NY-125), rear 10 ft (§310-45), sides 0; residential plates: front 20 ft (10 ft §310-37 business figure, the most restrictive street-width branch since street width is unpublished, plus 10 ft §310-40), rear 20 ft (§310-44 three-story figure applied to the 4-story building as the top printed bracket, FLAGGED READING), sides 15 ft (§310-55A); height 4 stories / 46 ft (§310-28); not taken: the §310-45 railroad rear-yard exception; not deducted: the §310-55A 10 ft residence-district-boundary side yard (flag)",
+   "rect": [
+    243,
+    125
+   ],
+   "ground": {
+    "front": 40,
+    "rear": 10,
+    "side": 0
+   },
+   "res": {
+    "front": 20,
+    "rear": 20,
+    "side": 15
+   },
+   "res_plates": 3
+  }
  }
 }

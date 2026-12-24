@@ -89,11 +89,11 @@ def town_unit_basis(town, units_basis_text, bsf):
     if DENSITY_MARK in units_basis_text: return f"per {town} density/massing rules ({int(bsf):,} SF lawful envelope at 795 SF avg gross; the town density rule allows more and limits units only)"
     return f"per {town} density/massing rules (design scenario @795 SF avg gross; the code read sets no density count, named open item)"
 
-def price_section(bsf, PF, ask_desc=None, design_note=None, units=None, unit_basis=None):
+def price_section(bsf, PF, ask_desc=None, design_note=None, units=None, unit_basis=None, bsf_label=None):
     """Section 3 head lines, the same in every town brief: the two lines, the ceiling (max) at $125 with the standard ceiling at $120 alongside
     (the most payable, not offers), the opening offer band at $80-$100, and the ask (active, with $/BSF at ask and its band) or the off-market statement."""
     # Dec 21 (ruling (a)): where the governing text sets no floor-area envelope at all, the BSF is a design figure and is printed as one, never as lawful BSF
-    lab = "design BSF" if design_note else "lawful BSF"
+    lab = "design BSF" if design_note else (bsf_label or "lawful BSF")   # Dec 24: a convention or flagged-reading envelope names itself, never "lawful"
     L = [f"- Two lines: screen / track at ${SCREEN_LINE}/BSF; ceilings at ${CEILING_STANDARD}/BSF standard, never above ${CEILING_MAX}/BSF: the most payable, not offers",
          f"- Ceiling (max): ${PF['ceiling_125']:,.0f} ({int(bsf):,} {lab} x ${CEILING_MAX}), with the standard ceiling ${PF['ceiling_120']:,.0f} ({int(bsf):,} {lab} x ${CEILING_STANDARD}) alongside; the most payable, not an offer; no price input values the site",
          f"- Opening offer: ${PF['opening_low']:,.0f}\u2013${PF['opening_high']:,.0f} ({lab} \u00d7 ${OPEN_LOW}\u2013${OPEN_HIGH}); offers start here and negotiate up toward the ceiling"]
@@ -189,3 +189,12 @@ def check_brief(town, pk, text):
     if m: bad(f"blank or placeholder value {m.group(0)!r} near {text[max(0, m.start() - 60):m.end() + 20]!r}; a missing input must be a named open item")
     if "UNREAD or MISSING:" not in text: bad("no named open-items line")
     return True
+
+
+def yard_envelope(lot, PE):
+    """Dec 24 (Scarsdale Business A): yard-bounded envelope on the lot's bounding rectangle W x D (frontage W), plates scaled by lot / (W x D).
+    Returns (total, ground plate, residential plates combined), each rounded to whole SF."""
+    W, D = PE["rect"]; k = lot / (W * D)
+    def plate(s): return max(0.0, W - 2 * s["side"]) * max(0.0, D - s["front"] - s["rear"]) * k
+    g, r = plate(PE["ground"]), PE["res_plates"] * plate(PE["res"])
+    return round(g + r), round(g), round(r)
