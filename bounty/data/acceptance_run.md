@@ -2,29 +2,12 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-24T20:02:36Z at code 5da6b3b05. Inputs watched: 774 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-24T21:41:10Z at code 710e12ed9. Inputs watched: 774 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
 - ADDED bounty/inbox/corner-strip-held54-2026-12-24.md (26,769 bytes)
-- ADDED bounty/inbox/corner-strip-held63-remeasure-2026-12-24.md (17,855 bytes)
-- ADDED bounty/inbox/maps/claude-paste-bronxville-window-closed-2026-12-24.md (1,356 bytes)
-- ADDED bounty/inbox/maps/claude-paste-browser-lookups-2026-12-24.md (2,264 bytes)
 - ADDED bounty/inbox/maps/claude-paste-corner54-2026-12-24.md (2,880 bytes)
-- ADDED bounty/inbox/maps/claude-paste-corner63-remeasure-2026-12-24.md (3,322 bytes)
-- ADDED bounty/inbox/maps/claude-paste-county-route-wave2-2026-12-24.md (4,035 bytes)
-- ADDED bounty/inbox/maps/claude-paste-dos-checks-2026-12-24.md (2,364 bytes)
-- ADDED bounty/inbox/maps/claude-paste-scarsdale-ll7-2026-12-24.md (1,988 bytes)
-- ADDED bounty/inbox/maps/elmsford/elmsford-zoning-map-documentcenter-229.pdf (8,254,744 bytes)
-- ADDED bounty/inbox/maps/scarsdale/README.md (9,129 bytes)
-- ADDED bounty/inbox/maps/scarsdale/scarsdale-ll7-2013-dos-filed-text.pdf (251,935 bytes)
-- RESIZED bounty/inbox/maps/bedford/README.md: 5,096 bytes -> 14,061 bytes
-- RESIZED bounty/inbox/maps/bronxville/README.md: 11,945 bytes -> 20,964 bytes
-- RESIZED bounty/inbox/maps/elmsford/README.md: 2,953 bytes -> 10,982 bytes
-- RESIZED bounty/inbox/maps/harrison/README.md: 2,865 bytes -> 11,167 bytes
-- RESIZED bounty/inbox/maps/mamaroneck-town/README.md: 5,719 bytes -> 14,997 bytes
-- RESIZED bounty/inbox/maps/north-castle/README.md: 9,500 bytes -> 16,745 bytes
-- RESIZED bounty/inbox/maps/tuckahoe/README.md: 8,110 bytes -> 13,064 bytes
-- RESIZED bounty/snapshot/bx/corner_strip.csv: 644,966 bytes, 4,259 rows -> 661,400 bytes, 4,259 rows
+- RESIZED bounty/snapshot/bx/corner_strip.csv: 647,603 bytes, 4,259 rows -> 661,400 bytes, 4,259 rows
 
 ## Input-size guard (full_run)
 
@@ -32,7 +15,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 192 inputs within the rule
 
-Started 2026-12-24T22:08:21Z · finished 2026-12-24T22:09:44Z · code 1d87e60af
+Started 2026-12-24T22:16:29Z · finished 2026-12-24T22:17:37Z · code 9e16a3970
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -50,7 +33,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,015 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-24 22:09 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-24 22:17 UTC
 
 ```
 == brief_test.mjs
@@ -910,4 +893,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code 1d87e60af, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code 9e16a3970, clean committed tree for engine, envelope and rules at run start)
