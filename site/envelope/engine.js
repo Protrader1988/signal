@@ -68,7 +68,14 @@ export function wideShareOf(lot, depth) {
   if (!D) return front || cross || rear ? 1 : 0;
   // depth-wise coverage from the front and/or rear strips (union along the depth axis)
   const dCov = front && rear ? Math.min(D, 2 * reach) / D : front || rear ? Math.min(D, reach) / D : 0;
-  const wCov = cross && W ? Math.min(W, reach) / W : cross ? 1 : 0;
+  // Dec 24, 2026 (Nikko-approved corner-strip fix): PLUTO's frontage on a corner lot can be the cross-street side, so it is never
+  // read as the extent along the front street. The corner strip is measured on the DOF tax-map polygon (perpendicular from the
+  // cross-street lot edge, bounty/tools/corner_strip.py); with no polygon reading, the larger of PLUTO frontage and depth is the
+  // extent (conservative: the strip is never overstated). CORNER_STRIP_LEGACY=1 restores the old rule for the impact count only.
+  const legacy = typeof process !== "undefined" && process.env && process.env.CORNER_STRIP_LEGACY === "1";
+  const ext = Math.max(W, D);
+  const wCov = !cross ? 0 : legacy ? (W ? Math.min(W, reach) / W : 1)
+    : lot.crossStrip && lot.crossStrip.share != null ? lot.crossStrip.share : ext ? Math.min(ext, reach) / ext : 1;
   return 1 - (1 - dCov) * (1 - wCov);   // union of the depth strips and the corner strip: the overlap is counted once
 }
 /** The FAR-row label every envelope figure prints: each frontage, whether it is verified wide, and the share it governs. */

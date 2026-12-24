@@ -36,6 +36,7 @@ export function lotFromSnapshot(p, c = {}) {
     portionSource: split ? (portions && portions.length ? "DCP zoning districts x lot polygon (snapshot)" : "SPLIT LOT, GIS portions unavailable: equal-split placeholder, VERIFY") : null,
     wide: fw != null && fw >= WIDE_STREET_FT, sideWide: cw != null && cw >= WIDE_STREET_FT,
     streetInfo: { street: c.front_street || "", frontWidth: fw, crossStreet: c.cross_street || "", crossWidth: cw },
+    crossStrip: c.strip_share !== undefined && c.strip_share !== "" ? { share: +c.strip_share, extent: +c.strip_extent_ft, method: c.strip_method } : null,   // Dec 24 corner-strip fix
     wideSource: fw != null ? `${c.front_street}: ${fw} ft mapped (DCM snapshot)` : "street width not in snapshot: narrow assumed (conservative)",
     overlays: [p.Overlay1, p.Overlay2].filter(Boolean), special: [p.SPDist1, p.SPDist2, p.SPDist3].filter(Boolean),
     landmark: p.Landmark || "", histdist: p.HistDist || "", edesig: c.e_designation || p.EDesigNum || "",
@@ -54,6 +55,10 @@ export async function loadSnapshotNode(dir, sub = "bx") {   // sub: the geograph
   const csv = (name) => parseCSV(zlib.gunzipSync(fs.readFileSync(path.join(dir, sub, name))).toString("utf8"));
   const pluto = new Map(csv("pluto.csv.gz").map((r) => [String(r.BBL), r]));
   const context = new Map(csv("lot_context.csv.gz").map((r) => [String(r.bbl), r]));
+  try {   // Dec 24: polygon-measured corner strips (bounty/tools/corner_strip.py); absent file = conservative fallback everywhere
+    const cs = parseCSV(fs.readFileSync(path.join(dir, sub, "corner_strip.csv"), "utf8"));
+    for (const r of cs) { const c = context.get(String(r.bbl)); if (c && r.strip_share !== "") Object.assign(c, { strip_share: r.strip_share, strip_extent_ft: r.extent_ft, strip_method: r.method }); }
+  } catch { /* no corner_strip.csv */ }
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
   return { pluto, context, manifest, lot: (bbl) => { const p = pluto.get(String(bbl)); return p ? lotFromSnapshot(p, context.get(String(bbl))) : null; } };
 }
