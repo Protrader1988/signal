@@ -1,14 +1,14 @@
-# Guarded run: integrity (2026-12-24T20:39:02Z)
+# Guarded run: integrity (2026-12-24T20:46:44Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-24T19:55:53Z at code 5da6b3b0. Inputs watched: 634 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-24T20:39:02Z at code e128dc42. Inputs watched: 636 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/maps/a5e2a78c-claude-paste-dos-checks-2026-12-24.md (2,364 bytes)
-- ADDED bounty/inbox/maps/scarsdale/README.md (6,968 bytes)
-- RESIZED bounty/inbox/maps/bronxville/README.md: 11,945 bytes -> 13,327 bytes
-- RESIZED bounty/inbox/maps/tuckahoe/README.md: 8,110 bytes -> 13,064 bytes
+- ADDED bounty/inbox/maps/5c0f2701-claude-paste-scarsdale-ll7-2026-12-24.md (1,988 bytes)
+- ADDED bounty/inbox/maps/scarsdale/scarsdale-ll7-2013-dos-filed-text.pdf (251,935 bytes)
+- RESIZED bounty/inbox/maps/north-castle/README.md: 9,500 bytes -> 16,745 bytes
+- RESIZED bounty/inbox/maps/scarsdale/README.md: 6,968 bytes -> 9,129 bytes
 
 ## Input-size guard (integrity)
 
