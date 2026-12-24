@@ -1,15 +1,15 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2026-12-24T17:08:40Z at code c837c1918. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2026-12-24T17:19:52Z at code 9d0456967. Inputs watched: 30 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/zoning.csv: 618,451 bytes, 120 rows -> 625,306 bytes, 121 rows
+- ADDED bounty/snapshot/bx/corner_strip.csv (620,669 bytes, 4,259 rows)
 
 ## Input-size guard (listing_intake)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-PASS: 22 inputs within the rule
+PASS: 23 inputs within the rule
 
 ## Run (listing_intake)
 
@@ -47,7 +47,7 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 365 E 197th Street 2032830097 IN-SCREEN $130.04
 ✓ 1328 University Ave 2025320011 OFFERABLE $104.65
 ✓ 215 E 179th St 2028120006 OFFERABLE $78.09
-✓ 690 & 698 E 166th St 2026400024+2026400027 OFFERABLE $76.45
+✓ 690 & 698 E 166th St 2026400024+2026400027 OFFERABLE $78.59
 ✓ 2241 Walton Ave 2031860079 OFFERABLE $98.07
 ✓ 700 Gerard Ave 2024730008 OFFERABLE $119.67
 ✓ 4636 3rd Ave 2030550056 OFFERABLE $119.56
@@ -56,5 +56,5 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 745 E 180th St 2030960009 OFFERABLE $80.86
 ✓ 749 E 180th St 2030960006 OFFERABLE $103.54
 ✓ 1976 & 1982 Cruger Ave 2042580016+2042580018 OFFERABLE $110.64
-✓ 265 E 181st St 2031490153 OFFERABLE $72.08
+✓ 265 E 181st St 2031490153 OFFERABLE $72.73
 intake: 43 Bronx listings evaluated, 0 unresolved (named above)

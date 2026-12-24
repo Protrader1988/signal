@@ -1,15 +1,15 @@
 ## Input changes since last run (envelope_batch)
 
-Last run: 2026-12-24T17:08:37Z at code c837c1918. Inputs watched: 28 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-24T17:19:50Z at code 9d0456967. Inputs watched: 29 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/zoning.csv: 618,451 bytes, 120 rows -> 625,306 bytes, 121 rows
+- ADDED bounty/snapshot/bx/corner_strip.csv (620,669 bytes, 4,259 rows)
 
 ## Input-size guard (envelope_batch)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-PASS: 21 inputs within the rule
+PASS: 22 inputs within the rule
 
 ## Run (envelope_batch)
 
@@ -33,7 +33,7 @@ $ node bounty/engine/envelope_batch.mjs
 ✓ hunt-1730-hunt-ave-bronx 2040340039 → FITS fittable  ratio 
 ✓ LIST-2026-11-23-UNI 2025260048 → FITS fittable 12277 ratio 1.512
 ✓ LIST-2026-11-23-SOU 2026000030 → FITS fittable 94950 ratio 2.251
-✓ LIST-2026-11-23-E166 2026400024+2026400027 → FITS fittable 96883 ratio 2.279
+✓ LIST-2026-11-23-E166 2026400024+2026400027 → FITS fittable 96883 ratio 2.343
 ✓ hunt-4165-laconia-ave-bronx 2048780082 → FITS fittable  ratio 
 ✓ hunt-1148-e-211th-st-bronx 2047050060 → FITS fittable  ratio 
 ✓ hunt-1720-boone-ave-bronx 2030150019 → FITS fittable 102966 ratio 1.949
@@ -70,6 +70,6 @@ $ node bounty/engine/envelope_batch.mjs
 ✓ LIST-2026-12-22-1 2030960009 → FITS fittable 18280 ratio 1.642
 ✓ LIST-2026-12-22-3 2042580016+2042580018 → FITS fittable  ratio 
 ✓ LIST-2026-12-22-2 2030960006 → FITS fittable 14856 ratio 1.538
-✓ LIST-2026-12-24-1 2031490153 → FITS fittable 45472 ratio 1.681
+✓ LIST-2026-12-24-1 2031490153 → FITS fittable 45472 ratio 1.696
 envelope: 51 NYC rows written, 6 failed, 64 skipped (non-NYC or no BBL)
 ::warning::envelope write-back: 6 NYC rows could not be computed (named above)
