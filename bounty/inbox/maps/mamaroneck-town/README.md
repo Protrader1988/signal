@@ -66,3 +66,29 @@ Result for Route B: no sectional sheet and no consolidated current map PDF exist
 ### Result after the second wave
 
 No parcel level district source that is the Town's own adopted sheet was found on any second wave route. The county publishes the Town's districts only as its own compilation and depiction, which its attribution disclaims as an adopted map. The Town's own library holds the 1959 base sheet and law by law annexed changes, but no current consolidated or sectional sheet. Status after the second wave: still HELD WITH CAUSE, now on a two wave exhaustion log. Named routes that remain open for the next wave: (1) extraction of the county layer's per town YEARUPDATED values for the record (provenance already settled; the values would date the depiction, not cure it); (2) the New York Zoning Atlas per jurisdiction source note for this town, to identify which municipal map vintage its analysts used; (3) any future Town WebLink addition of the Clerk's amended map copies, which converts this town to FETCHED on that sheet plus the amendment record.
+
+## Addendum, December 24, 2026 (municipal-site, Laserfiche and CivicWeb wave; YEARUPDATED extraction completed)
+
+Context: the county route addendum above worked the county and state shelves and searched the Town Laserfiche library by terms. This addendum works the library and board document routes directly, on the Elmsford lesson: enumerate what the Town's own document systems actually hold, through the search engine index of their document pages, and not only through site search. Online routes only; no one was contacted; nothing was written to GitHub.
+
+### Route D: Laserfiche WebLink index enumerated by document
+
+A "zoning" query against doclibrary.townofmamaroneckny.org was run December 24, 2026. The WebLink documents the index exposes are: the 1959 Zoning Ordinance (DocView id=354433, the first wave's base record, whose Addenda item 5 is the 1959 map); Local Law No. 5 of 2013 (id=150634); Local Law No. 6 of 2013 (id=150636, the Model Housing Ordinance); Local Law No. 3 of 1984 (id=54066, site plan approval); and the Town's 1958 annual report (id=330823). No standalone map document, no sectional sheet and no revised map PDF appears in the library's indexed documents.
+
+One item in that enumeration is worth stating exactly. Local Law No. 5 of 2013, Section 8 (DocView id=150634), provides: "The Town Clerk is directed to create a revised zoning map for the Town of Mamaroneck that substitutes 'B-R' for 'B' and 'SB-R' for 'SB' wherever those initials appear on the present zoning map to denote the locations of those zoning districts." That is a relabeling direction by law text, with no boundary change, and it matches the district list the law itself enacts in the new section 240-5. The revised map the law directs the Clerk to create is not itself a document in the library index. The law text is therefore a text-fixed item (the B and SB labels read as B-R and SB-R wherever they appear), not a route to the sheet.
+
+### Route E: CivicWeb document library enumerated
+
+Queries against townofmamaroneckny.civicweb.net for zoning map material were run December 24, 2026 (the county wave's CivicWeb coverage was board packets generally; this wave enumerated the library's indexed documents by the map terms). The library's indexed documents are board application packets: site plan sets with applicant zoning analyses, building permit applications, certificates of occupancy and ZBA packets. One packet (the 87 Hickory Grove Dr ZBA packet) embeds the Town's assessment map, prepared by the Sanborn Map Company, map date April 2009. An assessment map is a tax map, not a zoning sheet, and the packet is an application record. No zoning map sheet is in the CivicWeb library.
+
+### Route F: Town GIS and planning pages
+
+No Town page publishing a zoning sheet was found on any query in this wave. The Town's OpenGov GIS layers remain the depiction class excluded in the first wave.
+
+### Part B: YEARUPDATED extraction for the Town of Mamaroneck (closing the item left owed above)
+
+The county route addendum recorded the per town YEARUPDATED extraction as owed. It was run December 24, 2026 against DataHub_EnvironmentandPlanning layer 207 through the layer's query endpoint, using grouped statistics on the YEARUPDATED field and verified against a per municipality count query; the two agree. For the Town of Mamaroneck's own polygons (county codes MUN MMT, TOWN MMT): 35 polygons, and every polygon carries YEARUPDATED 2011. No other year is present. (The county carries the two villages inside the Town under separate municipality codes in the same layer: Larchmont, MUN LAR, 25 polygons, all 2011; Village of Mamaroneck, MUN MMV, 57 polygons within the Town, all 2016, with a further 20 MMV polygons in Rye Town. Those are village records, not the Town's.) The 2011 value dates the county depiction of the Town to the start of the county's compilation window. The layer is a disclaimed compilation, so the value closes the record only; it does not change the provenance verdict or this town's status.
+
+### Result after this wave
+
+Still HELD WITH CAUSE, now on a two wave log across both route families. The Town's own document systems hold the 1959 base sheet, the law by law amendment record, and a 2013 law directing a relabeled map that was never posted; no current consolidated or sectional sheet is published anywhere in them. Remaining named routes: the New York Zoning Atlas per jurisdiction source note for this town, and any future Town WebLink addition of the Clerk's amended map copies, which converts this town to FETCHED on that sheet plus the amendment record. The 28 briefs stay held.
