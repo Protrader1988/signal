@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-24T12:53:28Z
+# BOUNTY integrity — 2026-12-24T13:21:25Z
 
-**CONFLICTS**: 92 named conflicts
+**CONFLICTS**: 88 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -29,16 +29,12 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 - **comps.csv** line 37 · 1814 Palisade Place · BBL 2028770552: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (10)
-- **evaluated.csv** line 203: blank line at line 203 → delete the blank line
+## schema (6)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **listings.csv** line 87: blank line at line 87 → delete the blank line
 - **market.csv** line 42: blank line at line 42 → delete the blank line
 - **offmarket.csv** line 278: blank line at line 278 → delete the blank line
-- **pipeline.csv** line 35: line 35 has 9 fields, header has 8 → quote any value containing a comma
-- **pipeline.csv** line 36: line 36 has 9 fields, header has 8 → quote any value containing a comma
-- **pipeline.csv** line 37: line 37 has 9 fields, header has 8 → quote any value containing a comma
 - **screen.csv**: expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score → restore the columns (downstream readers use them)
 
 ## snapshot (2)
