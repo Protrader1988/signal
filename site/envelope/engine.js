@@ -74,7 +74,8 @@ export function wideShareOf(lot, depth) {
   // extent (conservative: the strip is never overstated). CORNER_STRIP_LEGACY=1 restores the old rule for the impact count only.
   const legacy = typeof process !== "undefined" && process.env && process.env.CORNER_STRIP_LEGACY === "1";
   const ext = Math.max(W, D);
-  const wCov = !cross ? 0 : legacy ? (W ? Math.min(W, reach) / W : 1)
+  const held = lot.crossStrip && lot.crossStrip.verify === "HELD";   // failed the Dec 24 full verification: held by name, figures keep the legacy rule
+  const wCov = !cross ? 0 : legacy || held ? (W ? Math.min(W, reach) / W : 1)
     : lot.crossStrip && lot.crossStrip.share != null ? lot.crossStrip.share : ext ? Math.min(ext, reach) / ext : 1;
   return 1 - (1 - dCov) * (1 - wCov);   // union of the depth strips and the corner strip: the overlap is counted once
 }
