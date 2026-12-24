@@ -2,30 +2,26 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-24T19:42:11Z at code e9961cb6a. Inputs watched: 762 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-24T20:02:36Z at code 5da6b3b05. Inputs watched: 772 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/156c2311-e181-deed-check-2026-12-24.md (7,009 bytes)
-- ADDED bounty/inbox/274a79b9-e181-inputs-reconciliation-2026-12-24.md (6,470 bytes)
-- ADDED bounty/inbox/3d589638-corner-strip-expressway-lots-2026-12-24.md (6,383 bytes)
-- ADDED bounty/inbox/maps/bedford/post-2023-amendments-2026-12-24.md (5,959 bytes)
-- ADDED bounty/inbox/maps/bronxville/bronxville-ll6-2011-dos-filed-text.pdf (250,269 bytes)
-- ADDED bounty/inbox/maps/claude-paste-dos-texts-2026-12-24.md (2,117 bytes)
-- ADDED bounty/inbox/maps/greenburgh/README.md (5,855 bytes)
-- ADDED bounty/inbox/maps/larchmont/README.md (4,895 bytes)
-- ADDED bounty/inbox/maps/mamaroneck-town/README.md (5,719 bytes)
-- ADDED bounty/inbox/maps/mount-kisco/README.md (3,119 bytes)
-- ADDED bounty/inbox/maps/north-castle/README.md (9,500 bytes)
-- ADDED bounty/inbox/maps/north-castle/addendum-dl-sweep-2026-12-24.md (3,393 bytes)
-- ADDED bounty/inbox/maps/ossining/README.md (11,506 bytes)
-- ADDED bounty/inbox/maps/ossining/ossining-ch200-attachment1-zoning-map-amendments.pdf (71,385 bytes)
-- ADDED bounty/inbox/maps/somers/README.md (12,616 bytes)
-- ADDED bounty/inbox/maps/somers/somers-ll2-2024-dos-filed-text.pdf (125,288 bytes)
-- ADDED bounty/inbox/maps/tarrytown/README.md (8,607 bytes)
-- ADDED bounty/inbox/maps/tuckahoe/README.md (8,110 bytes)
-- ADDED bounty/inbox/maps/yorktown/README.md (11,082 bytes)
-- RESIZED bounty/inbox/maps/bronxville/README.md: 4,718 bytes -> 11,945 bytes
-- RESIZED bounty/rules/expansion/town_scope_draft.json: 42,431 bytes, 8 keys -> 42,890 bytes, 8 keys
+- ADDED bounty/inbox/corner-strip-held63-remeasure-2026-12-24.md (17,855 bytes)
+- ADDED bounty/inbox/maps/claude-paste-bronxville-window-closed-2026-12-24.md (1,356 bytes)
+- ADDED bounty/inbox/maps/claude-paste-browser-lookups-2026-12-24.md (2,264 bytes)
+- ADDED bounty/inbox/maps/claude-paste-corner63-remeasure-2026-12-24.md (3,322 bytes)
+- ADDED bounty/inbox/maps/claude-paste-county-route-wave2-2026-12-24.md (4,035 bytes)
+- ADDED bounty/inbox/maps/claude-paste-dos-checks-2026-12-24.md (2,364 bytes)
+- ADDED bounty/inbox/maps/claude-paste-scarsdale-ll7-2026-12-24.md (1,988 bytes)
+- ADDED bounty/inbox/maps/elmsford/elmsford-zoning-map-documentcenter-229.pdf (8,254,744 bytes)
+- ADDED bounty/inbox/maps/scarsdale/README.md (9,129 bytes)
+- ADDED bounty/inbox/maps/scarsdale/scarsdale-ll7-2013-dos-filed-text.pdf (251,935 bytes)
+- RESIZED bounty/inbox/maps/bedford/README.md: 5,096 bytes -> 14,061 bytes
+- RESIZED bounty/inbox/maps/bronxville/README.md: 11,945 bytes -> 20,964 bytes
+- RESIZED bounty/inbox/maps/elmsford/README.md: 2,953 bytes -> 10,982 bytes
+- RESIZED bounty/inbox/maps/harrison/README.md: 2,865 bytes -> 11,167 bytes
+- RESIZED bounty/inbox/maps/mamaroneck-town/README.md: 5,719 bytes -> 14,997 bytes
+- RESIZED bounty/inbox/maps/north-castle/README.md: 9,500 bytes -> 16,745 bytes
+- RESIZED bounty/inbox/maps/tuckahoe/README.md: 8,110 bytes -> 13,064 bytes
 
 ## Input-size guard (full_run)
 
@@ -33,9 +29,9 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 192 inputs within the rule
 
-Started 2026-12-24T19:56:56Z · finished 2026-12-24T19:58:16Z · code 5da6b3b05
+Started 2026-12-24T21:27:02Z · finished 2026-12-24T21:28:14Z · code 49d71e21f
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -51,7 +47,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,015 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-24 19:57 2026-12-24 19:58 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-24 21:27 2026-12-24 21:28 UTC
 
 ```
 == brief_test.mjs
@@ -911,4 +907,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code 5da6b3b05, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code 49d71e21f, clean committed tree for engine, envelope and rules at run start)
