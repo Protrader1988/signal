@@ -1,9 +1,9 @@
 ## Input changes since last run (envelope_batch)
 
-Last run: 2026-12-24T17:19:50Z at code 9d0456967. Inputs watched: 29 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-24T18:16:38Z at code bb189e184. Inputs watched: 29 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/snapshot/bx/corner_strip.csv (620,669 bytes, 4,259 rows)
+- RESIZED bounty/snapshot/bx/corner_strip.csv: 620,669 bytes, 4,259 rows -> 644,475 bytes, 4,259 rows
 
 ## Input-size guard (envelope_batch)
 
@@ -70,6 +70,6 @@ $ node bounty/engine/envelope_batch.mjs
 ✓ LIST-2026-12-22-1 2030960009 → FITS fittable 18280 ratio 1.642
 ✓ LIST-2026-12-22-3 2042580016+2042580018 → FITS fittable  ratio 
 ✓ LIST-2026-12-22-2 2030960006 → FITS fittable 14856 ratio 1.538
-✓ LIST-2026-12-24-1 2031490153 → FITS fittable 45472 ratio 1.696
+✓ LIST-2026-12-24-1 2031490153 → FITS fittable 45752 ratio 1.696
 envelope: 51 NYC rows written, 6 failed, 64 skipped (non-NYC or no BBL)
 ::warning::envelope write-back: 6 NYC rows could not be computed (named above)
