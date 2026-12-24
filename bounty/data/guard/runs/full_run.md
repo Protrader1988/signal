@@ -1,15 +1,11 @@
-# Guarded run: full_run (2026-12-24T17:15:22Z)
+# Guarded run: full_run (2026-12-24T17:25:15Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-24T16:21:07Z at code a1e2d2170. Inputs watched: 730 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-24T17:15:22Z at code c837c1918. Inputs watched: 730 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/pleasantville-185-16A-17A-use-lists-2026-12-24.md (7,846 bytes)
-- ADDED bounty/inbox/scarsdale-parcel-geometry-2026-12-24.md (7,846 bytes)
-- ADDED bounty/inbox/yorktown-article-xxxi-read-2026-12-24.md (15,937 bytes)
-- RESIZED bounty/inbox/offmarket.csv: 398,865 bytes, 319 rows -> 413,689 bytes, 328 rows
-- RESIZED bounty/rules/expansion/towns/scarsdale_rules.json: 10,451 bytes, 18 keys -> 11,533 bytes, 20 keys
+- RESIZED bounty/inbox/zoning.csv: 618,451 bytes, 120 rows -> 625,306 bytes, 121 rows
 
 ## Input-size guard (full_run)
 
