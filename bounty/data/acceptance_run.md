@@ -2,20 +2,36 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-24T17:25:15Z at code 9d0456967. Inputs watched: 731 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-24T18:22:30Z at code bb189e184. Inputs watched: 743 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/snapshot/bx/corner_strip.csv (620,669 bytes, 4,259 rows)
+- ADDED bounty/inbox/maps/greenburgh/greenburgh-zoning-map-2024-05-08-wayback.pdf (7,120,355 bytes)
+- ADDED bounty/inbox/maps/larchmont/larchmont-map-of-village-of-larchmont-1955-rev-jan-24-2000.pdf (15,452,145 bytes)
+- ADDED bounty/inbox/maps/mount-kisco/mount-kisco-zoning-map-rev-2019-08-05.pdf (980,243 bytes)
+- ADDED bounty/inbox/maps/north-castle/north-castle-zoning-map-june-2023-certified.pdf (8,414,336 bytes)
+- ADDED bounty/inbox/maps/ossining/ossining-town-zoning-map-rev-2014-08-26.pdf (681,235 bytes)
+- ADDED bounty/inbox/maps/scarsdale/scarsdale-official-zoning-map-effective-2019-05-01.pdf (1,675,469 bytes)
+- ADDED bounty/inbox/maps/somers/somers-town-of-somers-zoning-map-1959-rev-jul-9-2015.pdf (1,375,781 bytes)
+- ADDED bounty/inbox/maps/tarrytown/tarrytown-official-zoning-map-ll7-2001-sheet-2019.pdf (1,204,681 bytes)
+- ADDED bounty/inbox/maps/tuckahoe/tuckahoe-zoning-map-of-the-incorporated-village-of-tuckahoe-2014-adopted-jul-14-2014.pdf (3,713,196 bytes)
+- ADDED bounty/inbox/maps/yorktown-current/yorktown-ch300-attachment-5-appendix-e-yorktown-heights-pdd-boundary-supp84-dec2021.pdf (955,793 bytes)
+- ADDED bounty/inbox/maps/yorktown-current/yorktown-ch300-attachment-6-appendix-f-lake-osceola-overlay-supp84-dec2021.pdf (597,530 bytes)
+- ADDED bounty/inbox/maps/yorktown/yorktown-official-zoning-map-rev-nov-2018-approved-mar-26-2019.pdf (7,958,404 bytes)
+- RESIZED bounty/rules/expansion/towns/hastings-on-hudson_rules.json: 4,127 bytes, 15 keys -> 5,654 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 28,219 bytes, 18 keys -> 29,974 bytes, 19 keys
+- RESIZED bounty/rules/standing_corrections.json: 7,651 bytes, 2 keys -> 8,562 bytes, 2 keys
+- RESIZED bounty/snapshot/bx/corner_strip.csv: 620,669 bytes, 4,259 rows -> 644,475 bytes, 4,259 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
+- bounty/inbox/evaluated.csv: 636 -> 637 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 192 inputs within the rule
 
-Started 2026-12-24T18:17:32Z · finished 2026-12-24T18:18:33Z · code bb189e184
+Started 2026-12-24T19:21:09Z · finished 2026-12-24T19:22:22Z · code 36ac6d85c
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -31,7 +47,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,015 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-24 18:18 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-24 19:21 2026-12-24 19:22 UTC
 
 ```
 == brief_test.mjs
@@ -327,6 +343,7 @@ PASS  SC1 SC-2026-12-17-geom-2039320182: 0 listings row(s), 0 site record(s) car
 PASS  SC1 SC-2026-12-17-geom-2031120018: 0 listings row(s), 0 site record(s) carry the correction
 PASS  SC1 SC-2026-12-17-geom-2031120021: 0 listings row(s), 0 site record(s) carry the correction
 PASS  SC1 SC-2026-12-17-geom-2047050060: 1 listings row(s), 1 site record(s) carry the correction
+PASS  SC1 SC-2026-12-24-geom-2031490153: 1 listings row(s), 1 site record(s) carry the correction
 == lowdensity_test.py
 PASS  LD1 3914 Laconia Ave R5D: lawful max 27 / QRS none (ZR §23-52); design @795 standard 23 (want 23), QRS none (want none); n/a (R5D)
 PASS  LD2 4231 Byron Ave R5: lawful max 27 / QRS 36 (ZR §23-52); design @795 standard 23 (want 23), QRS 31 (want 31); conditional (GTZ met; frontage unverified)
@@ -539,8 +556,8 @@ PASS  XT3 hastings-on-hudson: no existing apartment building (class-411 equivale
 PASS  XT4 hastings-on-hudson: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 6 recorded-sale context lines)
 PASS  XT5 hastings-on-hudson: one brief file per finder row and no orphan briefs (82 files, 82 rows)
 PASS  XT6 hastings-on-hudson: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
-PASS  XT7 hastings-on-hudson: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 hastings-on-hudson: every parcel in a 6+ district is accounted for: 82 briefs + named set-asides {'public / institutional / exempt': 14, 'existing apartment buildings (class-411 equivalent)': 223, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 12, 'under 6 units as-of-right': 60, 'below the minimum lot area for every 6+ form': 69} = 460 of 460 district parcels; 3 parcels without a district on the layer named
+PASS  XT7 hastings-on-hudson: release state matches town_release.json (released)
+PASS  XT8 hastings-on-hudson: every parcel in a 6+ district is accounted for: 82 briefs + named set-asides {'public / institutional / exempt': 15, 'existing apartment buildings (class-411 equivalent)': 223, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 12, 'under 6 units as-of-right': 60, 'below the minimum lot area for every 6+ form': 69} = 461 of 461 district parcels; 3 parcels without a district on the layer named
 PASS  XT9 hastings-on-hudson: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 hoboken: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (76 briefs; districts ['C-2', 'R-1', 'R-2', 'R-3'])
 PASS  XT2 hoboken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (76/76)
@@ -862,7 +879,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13014 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (162) unit-basis lines, tier lines and 795 labels: 2330 figures checked, 0 wrong
-PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 485 figures checked, 0 wrong
+PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 486 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 42 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 51 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 168 figures checked, 0 wrong
@@ -890,4 +907,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 799 PASS / 0 FAIL (counted from the lines above; code bb189e184, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code 36ac6d85c, clean committed tree for engine, envelope and rules at run start)
