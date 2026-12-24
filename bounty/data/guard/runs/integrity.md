@@ -1,14 +1,11 @@
-# Guarded run: integrity (2026-12-24T17:08:43Z)
+# Guarded run: integrity (2026-12-24T17:19:43Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-24T16:25:40Z at code ceb1ff62. Inputs watched: 600 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-24T17:08:43Z at code c837c191. Inputs watched: 600 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/pleasantville-185-16A-17A-use-lists-2026-12-24.md (7,846 bytes)
-- ADDED bounty/inbox/scarsdale-parcel-geometry-2026-12-24.md (7,846 bytes)
-- ADDED bounty/inbox/yorktown-article-xxxi-read-2026-12-24.md (15,937 bytes)
-- RESIZED bounty/inbox/offmarket.csv: 398,865 bytes, 319 rows -> 413,689 bytes, 328 rows
+- RESIZED bounty/inbox/zoning.csv: 618,451 bytes, 120 rows -> 625,306 bytes, 121 rows
 
 ## Input-size guard (integrity)
 
