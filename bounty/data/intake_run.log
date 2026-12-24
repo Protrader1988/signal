@@ -1,9 +1,9 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2026-12-23T22:32:18Z at code 92dd71043. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2026-12-23T22:55:33Z at code 7c3cbac80. Inputs watched: 29 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/listings.csv: 59,671 bytes, 95 rows -> 61,008 bytes, 96 rows
 
 ## Input-size guard (listing_intake)
 
@@ -56,4 +56,5 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 745 E 180th St 2030960009 OFFERABLE $80.86
 ✓ 749 E 180th St 2030960006 OFFERABLE $103.54
 ✓ 1976 & 1982 Cruger Ave 2042580016+2042580018 OFFERABLE $110.64
-intake: 42 Bronx listings evaluated, 0 unresolved (named above)
+✓ 265 E 181st St 2031490153 OFFERABLE $72.08
+intake: 43 Bronx listings evaluated, 0 unresolved (named above)
