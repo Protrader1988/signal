@@ -303,12 +303,15 @@
      "town": "Hastings-on-Hudson",
      "order": 16,
      "pack": "bounty/rules/expansion/towns/hastings-on-hudson_rules.json",
-     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 82 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 82 briefs and finder rows, HELD for Muse's verification and Nikko's release || Dec 24: checked against the Zoning Map (June 22, 2004, amended through Oct 2006): 82 match, 1 LI parcel corrected (village-owned, set aside), 1 held on a district line, 579 Broadway held by name; RELEASED under Nikko's standing rule",
      "history": "UNBUILT: own code not yet read district by district",
      "slug": "hastings-on-hudson",
-     "state": "BUILT-HELD",
+     "state": "RELEASED",
      "briefs": 82,
-     "released": null
+     "released": {
+      "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+      "date": "2026-12-24"
+     }
     },
     {
      "town": "Irvington",

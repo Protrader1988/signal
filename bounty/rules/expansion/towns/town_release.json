@@ -428,5 +428,30 @@
     "why": "36 Hillside Ave: the county depicts VA, but the sheet's small bold-bounded box on Bedford Rd at Katonah carries no label of its own (the nearby CB and PB-O(K) labels point elsewhere); district not readable on the consolidated sheet"
    }
   }
+ },
+ "hastings-on-hudson": {
+  "released": true,
+  "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+  "date": "2026-12-24",
+  "verified_by": "Claude (adopted-map check)",
+  "scope": "82 depiction briefs checked against the Zoning Map (adopted June 22, 2004, amended through Oct 4, 2006): 82 match (CC 46, MR-1.5 12, MR-O 12, MR-C 9, MR-2.5 3); 1 held by name on a district line (390 Warburton Ave); missed-brief check: 1 parcel differs in a priced district (Warburton Ave, 4.100-93-12, LI on the sheet, county R-7.5), set to LI but village-owned, so set aside as public, no brief; 579 Broadway held by name (L.L. No. H of 2024, MR-1.5, not on the sheet)",
+  "basis": "sheet registered on the county district lines; every parcel read by fill color; disagreements read by eye (red label text and district lines produced false CC reads, discarded)",
+  "open_items": [
+   "sheet currency: amendments after Oct 4, 2006 other than L.L. No. H of 2024 not on the sheet",
+   "579 Broadway (4.30-23-1): L.L. No. H of 2024 rezoned it to MR-1.5; held by name, no brief built until the amending law's map is read"
+  ],
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
+  "held_parcels": {
+   "4.100-94-10": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "390 Warburton Ave: the parcel point sits on the paper street where the sheet's MR-O and MR-1.5 fills meet; district not readable on the sheet"
+   },
+   "4.30-23-1": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "579 Broadway: L.L. No. H of 2024 rezoned it to MR-1.5 after the sheet's Oct 2006 cutoff; held until the amending law's map is read"
+   }
+  }
  }
 }

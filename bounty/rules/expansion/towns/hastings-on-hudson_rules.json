@@ -8,13 +8,13 @@
  "unit_divisor": 795,
  "districts": {
   "MR-2.5": {
-   "cite": "\u00a7295-71A(2), E",
+   "cite": "§295-71A(2), E",
    "cov": 0.25,
    "stories": 2,
    "note": "no minimum lot, no SF per unit and no FAR in the code: building coverage 25% x 2 stories / 35 ft; open space 100 SF per studio plus 200 SF per bedroom"
   },
   "MR-1.5": {
-   "cite": "\u00a7295-72A(1), D, E (L.L. 4-2018)",
+   "cite": "§295-72A(1), D, E (L.L. 4-2018)",
    "sfdu": 1500,
    "far": 0.75,
    "cov": 0.35,
@@ -22,7 +22,7 @@
    "note": "1,500 SF per unit; FAR 0.75; building coverage 35%; 3 stories / 40 ft"
   },
   "MR-O": {
-   "cite": "\u00a7295-72.1A(4)-(5), D, E (L.L. 8-2021)",
+   "cite": "§295-72.1A(4)-(5), D, E (L.L. 8-2021)",
    "far": 1.37,
    "cov": 0.55,
    "stories": 3,
@@ -31,18 +31,18 @@
    "note": "FAR 1.37; coverage 55%; 3 stories / 35 ft; E(5): units = floor area for dwellings / 1,000, rounded"
   },
   "MR-C": {
-   "cite": "\u00a7295-72.2A(2), D, E",
+   "cite": "§295-72.2A(2), D, E",
    "cov": 0.8,
    "stories": 3,
    "minlot": 2500,
    "note": "no FAR and no SF per unit in the code: total building coverage 80% x 3 stories / 40 ft (Plane B step-back not applied)"
   },
   "CC": {
-   "cite": "\u00a7295-76A(16), D, E",
+   "cite": "§295-76A(16), D, E",
    "forms": [
     {
      "name": "Mixed-use building (ground floor nonresidential as-of-right)",
-     "cite": "\u00a7295-76A(16)",
+     "cite": "§295-76A(16)",
      "cov": 1.0,
      "stories": 3,
      "nonres": 1,
@@ -52,11 +52,11 @@
    "note": "no FAR and no coverage cap in the code: full lot x upper floors (yards not applied); 3 stories / 40 ft"
   },
   "LI": {
-   "cite": "\u00a7295-77A(1), D, E",
+   "cite": "§295-77A(1), D, E",
    "forms": [
     {
      "name": "Mixed-use building (nonresidential ground floor)",
-     "cite": "\u00a7295-77A(1), E",
+     "cite": "§295-77A(1), E",
      "cov": 0.15,
      "stories": 2,
      "nonres": 1,
@@ -86,10 +86,11 @@
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],
- "parking": "multifamily 1.25 spaces per studio, 1.5 per 1BR and more per larger unit (\u00a7295-36); MR-O: none on lots under 40 ft wide, 0.8 per unit on wider lots (\u00a7295-72.1F)",
- "parking_source": "Hastings-on-Hudson Ch. 295 \u00a7\u00a7295-36, 295-72.1F",
+ "parking": "multifamily 1.25 spaces per studio, 1.5 per 1BR and more per larger unit (§295-36); MR-O: none on lots under 40 ft wide, 0.8 per unit on wider lots (§295-72.1F)",
+ "parking_source": "Hastings-on-Hudson Ch. 295 §§295-36, 295-72.1F",
  "town_lines": [
-  "Inclusionary: none in Ch. 295 (verified)"
+  "Inclusionary: none in Ch. 295 (verified)",
+  "Adopted-map check Dec 24, 2026: Zoning Map adopted June 22, 2004, amended through Oct 4, 2006 (L.L. No. 7 of 2006); later map laws are not on the sheet (L.L. No. H of 2024, 579 Broadway to MR-1.5, held by name)"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -103,5 +104,25 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "parcel_districts": {
+  "4.100-93-12": "LI"
+ },
+ "parcel_districts_basis": {
+  "4.100-93-12": "LI by the Zoning Map, Village of Hastings-on-Hudson, adopted June 22, 2004, amended by L.L. No. 7 of 2006 effective Oct 4, 2006 (bounty/inbox/maps/hastings-on-hudson/; §295-7): the Warburton Ave parcel west of Nodine St lies inside the sheet's LI (Limited Industrial) district; the county depiction (R-7.5) differs"
+ },
+ "parcel_flags": {
+  "4.100-94-10": [
+   "District line: the parcel point sits on the paper street where the sheet's MR-O and MR-1.5 fills meet; district not readable on the sheet"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "Zoning Map, Village of Hastings-on-Hudson",
+  "adopted": "June 22, 2004 (L.L. No. 5-2004 inferred from the matching dates)",
+  "latest_amendment_on_sheet": "L.L. No. 7 of 2006, effective Oct 4, 2006",
+  "file": "bounty/inbox/maps/hastings-on-hudson/hastings-on-hudson-zoning-map-2004.pdf (Wayback capture 20240602200721 of DocumentCenter item 117)",
+  "method": "county polygons registered on the sheet's red district lines (similarity fit, 85% of boundary within 3 px at 400 dpi); every brief and every village parcel read by legend fill color at its point; disagreements read by eye",
+  "date": "2026-12-24",
+  "caveat": "the sheet runs through Oct 2006; L.L. No. H of 2024 (579 Broadway to MR-1.5) is not on it"
  }
 }
