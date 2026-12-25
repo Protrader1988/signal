@@ -8,15 +8,15 @@
  "unit_divisor": 795,
  "districts": {
   "R-3": {
-   "cite": "\u00a7335-7B, C(1)-(6); \u00a7335-4F(4)",
+   "cite": "§335-7B, C(1)-(6); §335-4F(4)",
    "sfdu": 2500,
    "cov": 0.25,
    "stories": 2,
    "minlot": 10000,
-   "note": "2,500 SF of land per unit; coverage 25%; 2.5 stories / 35 ft counted as 2 (\u00a7335-7C(3) controls over \u00a7335-14A(2))"
+   "note": "2,500 SF of land per unit; coverage 25%; 2.5 stories / 35 ft counted as 2 (§335-7C(3) controls over §335-14A(2))"
   },
   "B": {
-   "cite": "\u00a7335-9, \u00a7335-9D, \u00a7335-14B",
+   "cite": "§335-9, §335-9D, §335-14B",
    "tiers": [
     {
      "max_lot": 40000,
@@ -31,7 +31,7 @@
    ],
    "cov": 0.4,
    "stories": 15,
-   "note": "site plan by the Board of Trustees (procedural); height up to 150 ft under \u00a7335-14B conditions (lot width at least 100 ft): read as 15 stories, density governs"
+   "note": "site plan by the Board of Trustees (procedural); height up to 150 ft under §335-14B conditions (lot width at least 100 ft): read as 15 stories, density governs"
   }
  },
  "excluded": {
@@ -42,19 +42,20 @@
   "CBD": "no 6+ multifamily as-of-right (verified exclusion)",
   "LI": "no 6+ multifamily as-of-right (verified exclusion)",
   "PO": "no 6+ multifamily as-of-right (verified exclusion)",
-  "LO": "Limited Office: residential capped at two families (\u00a7335-12B(1)(a); verified exclusion)"
+  "LO": "Limited Office: residential capped at two families (§335-12B(1)(a); verified exclusion)"
  },
  "held_districts": {
-  "NB": "PROVISIONAL (\u00a7335-10.1): not priced",
+  "NB": "PROVISIONAL (§335-10.1): not priced",
   "UNZONED": "county depiction marks these parcels unzoned: no district to price"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],
- "parking": "R-3 2 spaces per family (\u00a7335-4F(5)); Business at least 2 per unit plus 10% visitor/service (\u00a7335-9D)",
- "parking_source": "Elmsford Ch. 335 \u00a7\u00a7335-4F, 335-9D",
+ "parking": "R-3 2 spaces per family (§335-4F(5)); Business at least 2 per unit plus 10% visitor/service (§335-9D)",
+ "parking_source": "Elmsford Ch. 335 §§335-4F, 335-9D",
  "town_lines": [
-  "Inclusionary: no village-wide mandate; only special-permit routes carry set-asides (verified)"
+  "Inclusionary: no village-wide mandate; only special-permit routes carry set-asides (verified)",
+  "Adopted-map check Dec 24, 2026: Village of Elmsford Zoning Map adopted Jan 21, 2014 (Mayor's signature on the sheet; §335-5A); 23 briefs match, 5 corrected B to NB (the sheet's NB district along Valley Ave; NB is not priced, §335-10.1 provisional), 4 held by name on district lines"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -72,5 +73,47 @@
  "district_alias": {
   "R-0": "R-O",
   "CB": "CBD"
+ },
+ "parcel_districts": {
+  "5.40-59-1": "NB",
+  "5.40-59-5.1": "NB",
+  "5.40-58-1": "NB",
+  "5.40-58-5": "NB",
+  "5.20-24-12": "NB",
+  "5.40-59-6": "NB"
+ },
+ "parcel_districts_basis": {
+  "5.40-59-1": "NB by the Village of Elmsford Zoning Map adopted Jan 21, 2014 (Mayor's signature on the sheet; bounty/inbox/maps/elmsford/; §335-5A): 25 Valley Ave lies inside the sheet's NB district (Valley Ave / Undercliff Ave / Woodland Ave strip); the county depiction (B) predates the sheet's own revision row 'Rezone B-Business to NB Neighborhood Business'",
+  "5.40-59-5.1": "NB by the Village of Elmsford Zoning Map adopted Jan 21, 2014 (§335-5A): 35 Valley Ave lies under the sheet's NB label; the county depiction (B) predates the B-to-NB rezoning recorded on the sheet",
+  "5.40-58-1": "NB by the Village of Elmsford Zoning Map adopted Jan 21, 2014 (§335-5A): 59 Valley Ave lies inside the sheet's NB district west of Woodland Ave, bounded by the village line; the county depiction (B) predates the B-to-NB rezoning recorded on the sheet",
+  "5.40-58-5": "NB by the Village of Elmsford Zoning Map adopted Jan 21, 2014 (§335-5A): 55 Valley Ave lies inside the sheet's NB district west of Woodland Ave; the county depiction (B) predates the B-to-NB rezoning recorded on the sheet",
+  "5.20-24-12": "NB by the Village of Elmsford Zoning Map adopted Jan 21, 2014 (§335-5A): 3 Valley Ave (east of First St) lies inside the sheet's NB district, west of the NB/B line at West Main St; the county depiction (B) predates the B-to-NB rezoning recorded on the sheet",
+  "5.40-59-6": "NB by the Village of Elmsford Zoning Map adopted Jan 21, 2014 (§335-5A): 35 Valley Ave (RMC Development) lies under the sheet's NB label; the county depiction (RCD) differs"
+ },
+ "parcel_flags": {
+  "5.80-123-5": [
+   "District line: the parcel point sits on the sheet's B / R-1 line (Fairmont St rear lots); district not readable on the sheet"
+  ],
+  "5.50-85-16": [
+   "District line: the parcel point sits on the sheet's B / R-2 line at North Evarts Ave; district not readable on the sheet"
+  ],
+  "5.50-90-1": [
+   "District line: the parcel point sits at the jog of the sheet's B / R-2 line at North Perkins Ave; district not readable on the sheet"
+  ],
+  "5.20-24-8": [
+   "District line: the parcel point sits on the sheet's NB / B line at West Main St; district not readable on the sheet"
+  ],
+  "5.20-12-1": [
+   "Missed-brief check: 134 N Central Ave (16,479 SF; county LI) sits on the sheet's LI / B line at Vernon Ave; district not readable on the sheet, so no brief is built"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "Village of Elmsford Zoning Map (VHB Engineering, Surveying and Landscape Architecture, P.C.)",
+  "adopted": "January 21, 2014 (adoption block signed on the Mayor line, dated 1/21/14); adopted under §335-5A, 'the current Zoning Map'",
+  "latest_amendment_on_sheet": "revision row (date cell blank): NB, 'Rezone B-Business to NB Neighborhood Business'; L.L. No. 2-2014 (Jan 21, 2014) created the NB district text",
+  "file": "bounty/inbox/maps/elmsford/elmsford-zoning-map-documentcenter-229.pdf (Village DocumentCenter item 229, 'Village Zoning Map PDF')",
+  "method": "county polygons registered on the sheet's red district lines (similarity fit at 100 dpi, rotation for the sheet's north-right orientation; overlay checked by eye); every brief read by eye at its point; missed-brief check: every non-public parcel of 10,000 SF or more outside the county's B and R-3 located in the sheet's red-line regions, and every one landing on a line read by eye",
+  "date": "2026-12-24",
+  "caveat": "the sheet's revision row is undated and the Disposition List labels Chapter 335 laws generically, so a boundary change folded into a later text law cannot be excluded from the list alone"
  }
 }

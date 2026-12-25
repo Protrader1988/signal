@@ -1,31 +1,36 @@
 {
  "town": "Village of Elmsford, NY",
  "built": "2026-12-14",
- "status": "HELD for Muse verification and Nikko's release",
+ "status": "LIVE (released 2026-12-24)",
  "parcels": 1387,
  "parcels_without_district": 0,
  "parcels_by_district": {
-  "B": 132,
+  "NB": 6,
   "LI": 90,
   "UNZONED": 18,
+  "B": 127,
   "R-2": 722,
   "R-1": 253,
   "R-O": 85,
   "CBD": 52,
-  "RCD": 24,
+  "RCD": 23,
   "R-3": 1,
   "LO": 10
  },
- "excluded_district_parcels": 1236,
- "multifamily_district_parcels": 133,
+ "excluded_district_parcels": 1235,
+ "multifamily_district_parcels": 128,
  "held_district_parcels": {
+  "NB": {
+   "parcels": 6,
+   "why": "PROVISIONAL (\u00a7335-10.1): not priced"
+  },
   "UNZONED": {
    "parcels": 18,
    "why": "county depiction marks these parcels unzoned: no district to price"
   }
  },
  "unledgered_district_codes": {},
- "briefs": 32,
+ "briefs": 27,
  "set_aside": {
   "existing apartment buildings (class-411 equivalent)": 1,
   "units on a shared common lot (one polygon, several parcel keys: condo / association)": 4,
@@ -33,12 +38,12 @@
   "below the minimum lot area for every 6+ form": 92
  },
  "screen": {
-  "OFF-MARKET: no ask; ceiling and opening-offer math only": 32
+  "OFF-MARKET: no ask; ceiling and opening-offer math only": 27
  },
  "recorded_sales_in_hand": 4,
  "sales_gap": "",
  "asks_matched": 0,
- "units_6plus": 989,
+ "units_6plus": 820,
  "sources": {
   "parcels": {
    "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0",
