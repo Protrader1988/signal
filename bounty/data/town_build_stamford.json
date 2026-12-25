@@ -1,145 +1,122 @@
 {
  "town": "City of Stamford, CT",
  "built": "2026-12-14",
- "status": "HELD for Muse verification and Nikko's release",
+ "status": "LIVE (released 2026-12-24)",
  "parcels": 25717,
- "parcels_without_district": 183,
+ "parcels_without_district": 24,
  "parcels_by_district": {
-  "RA-3": 404,
-  "MZN": 227,
-  "P": 101,
-  "RA-2": 700,
-  "RA-1": 5846,
-  "R-10": 4590,
-  "C-N": 258,
-  "R-20": 1910,
-  "CD": 11,
-  "R-D": 72,
-  "RM-1": 326,
-  "R-7 1/2": 4613,
-  "R-5": 2075,
-  "VC": 199,
-  "ML": 108,
-  "M-G": 369,
-  "HTD": 10,
-  "BD": 5,
-  "R-6": 2073,
-  "C-B": 51,
-  "C-L": 106,
-  "CSC-D": 1,
-  "R-MF": 981,
-  "R-H": 75,
-  "MXD": 28,
-  "C-I": 32,
-  "PD": 5,
-  "CG": 55,
-  "MRD": 5,
-  "C-C": 112,
-  "MD": 4,
-  "HCDD": 2,
-  "CCN": 1,
-  "R-HD": 18,
-  "TCD-D": 65,
-  "NX-D": 48,
-  "CWD": 16,
-  "SRDN": 1,
-  "CL/MG": 1,
-  "SRDS": 11,
-  "DWD": 5,
-  "IP-D": 14
+  "RA-3": 417,
+  "P": 105,
+  "RA-2": 703,
+  "RA-1": 5950,
+  "NO-RECORD": 64,
+  "R-10": 4620,
+  "C-N": 296,
+  "R-20": 1938,
+  "CMC": 15,
+  "RM-1": 334,
+  "R-7 1/2": 4646,
+  "R-5": 2078,
+  "V-C1": 104,
+  "M-L": 130,
+  "M-G": 387,
+  "HT-D": 11,
+  "R-6": 2091,
+  "C-L": 135,
+  "C-B": 49,
+  "R-MF": 964,
+  "R-H": 71,
+  "C-G1": 1,
+  "MX-D": 29,
+  "C-I": 34,
+  "P-D": 6,
+  "R-HD": 28,
+  "C-G2": 54,
+  "MRD-D": 8,
+  "C-C": 113,
+  "HCD-D": 6,
+  "M-D": 5,
+  "V-C2": 140,
+  "TCD-D": 66,
+  "NX-D": 49,
+  "C-WD": 15,
+  "SRD-N": 1,
+  "SRD-S": 13,
+  "DW-D": 5,
+  "IP-D": 12
  },
- "excluded_district_parcels": 20693,
- "multifamily_district_parcels": 4147,
+ "excluded_district_parcels": 20869,
+ "multifamily_district_parcels": 4516,
  "held_district_parcels": {
-  "MZN": {
-   "parcels": 227,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  "NO-RECORD": {
+   "parcels": 64,
+   "why": "the parcel polygon carries no CAMA record (no owner, address, class or assessor zone): a right-of-way, road or unkeyed polygon, not a site; not priced"
   },
-  "CD": {
+  "CMC": {
+   "parcels": 15,
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
+  },
+  "M-L": {
+   "parcels": 130,
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
+  },
+  "HT-D": {
    "parcels": 11,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
   },
-  "VC": {
-   "parcels": 199,
-   "why": "assessor code is ambiguous between two verified districts (VC: V-C1 or V-C2; CG: C-G1 or C-G2): resolve against the Official Zoning Map"
+  "MX-D": {
+   "parcels": 29,
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
   },
-  "ML": {
-   "parcels": 108,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  "P-D": {
+   "parcels": 6,
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
   },
-  "HTD": {
-   "parcels": 10,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  "MRD-D": {
+   "parcels": 8,
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
   },
-  "BD": {
+  "HCD-D": {
+   "parcels": 6,
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
+  },
+  "M-D": {
    "parcels": 5,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
   },
-  "MXD": {
-   "parcels": 28,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  "C-WD": {
+   "parcels": 15,
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
   },
-  "PD": {
-   "parcels": 5,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
-  },
-  "CG": {
-   "parcels": 55,
-   "why": "assessor code is ambiguous between two verified districts (VC: V-C1 or V-C2; CG: C-G1 or C-G2): resolve against the Official Zoning Map"
-  },
-  "MRD": {
-   "parcels": 5,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
-  },
-  "MD": {
-   "parcels": 4,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
-  },
-  "HCDD": {
-   "parcels": 2,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
-  },
-  "CCN": {
+  "SRD-N": {
    "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
   },
-  "CWD": {
-   "parcels": 16,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  "SRD-S": {
+   "parcels": 13,
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
   },
-  "SRDN": {
-   "parcels": 1,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
-  },
-  "CL/MG": {
-   "parcels": 1,
-   "why": "split-zoned parcel on the assessor record: resolve against the Official Zoning Map"
-  },
-  "SRDS": {
-   "parcels": 11,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
-  },
-  "DWD": {
+  "DW-D": {
    "parcels": 5,
-   "why": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+   "why": "multifamily only by Special Permit, designation or Board authorization (Regulations; Dec 12 verification): not priced"
   }
  },
  "unledgered_district_codes": {},
- "briefs": 381,
+ "briefs": 553,
  "set_aside": {
-  "public / institutional / exempt": 84,
-  "condominium units / common elements": 150,
-  "existing apartment buildings (class-411 equivalent)": 97,
-  "under 6 units as-of-right": 1305,
-  "below the minimum lot area for every 6+ form": 2108
+  "public / institutional / exempt": 105,
+  "condominium units / common elements": 164,
+  "existing apartment buildings (class-411 equivalent)": 127,
+  "under 6 units as-of-right": 1377,
+  "below the minimum lot area for every 6+ form": 2168
  },
  "screen": {
-  "OFF-MARKET: no ask; ceiling and opening-offer math only": 381
+  "OFF-MARKET: no ask; ceiling and opening-offer math only": 553
  },
  "recorded_sales_in_hand": 3449,
  "sales_gap": "",
  "asks_matched": 0,
- "units_6plus": 12002,
+ "units_6plus": 15663,
  "sources": {
   "parcels": {
    "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
