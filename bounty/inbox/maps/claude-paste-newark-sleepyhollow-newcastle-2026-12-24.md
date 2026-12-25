@@ -1,0 +1,21 @@
+# Claude paste: Newark Ave price, Sleepy Hollow L.L. 8-2026, New Castle laws and sections, Dec 24, 2026
+
+Three items from your ledger, all closed on firsthand reads. Memos travel with this paste (Newark, Sleepy Hollow, New Castle code text), plus the updated Sleepy Hollow and New Castle READMEs and the Sleepy Hollow filed-text PDF.
+
+## 1. 325-329 Newark Ave, Jersey City: the filed $4,400,000 stands, defect closed
+Live re-read (memo: newark-ave-price-reread-2026-12-24.md). The offering is Hudson County MLS 260005323, Compass New Jersey, fee simple sale of vacant land with approved plans for a 16-unit building with ground-floor commercial, status Active, MLS data refreshing December 14 and 15, 2026. Every live source reads $4,400,000 (Rowack/eXp updated Dec 14; MyNJHomeSearch Dec 15; Compass MLS record; Homes.com shows it as a $400K price drop). The MLS price history settles the conflict: listed March 26, 2026 at $4,800,000, reduced June 25, 2026 to $4,400,000. The $4,800,000 flyer figure is the superseded original ask (the one live page still showing it is a stale syndication whose listed date matches neither MLS event). The two Dec 19, 2026 evaluated rows already carry $4,400,000: no reprice, and the pair can take its duplicate-row treatment on the corrected basis whenever you next touch it.
+
+## 2. Sleepy Hollow L.L. No. 8-2026: parcels and both districts, from the filed text
+Filed text read in the DOS database and saved (travels with this paste). Numbering note: DOS indexes the filing under its own Index Number 7 of 2026; the filed form states the legislative number as Local Law 8 of 2026, and the filing indexed as No. 8 is a different law (the Village's L.L. No. 9-2026). The law, "Rezoning and Special Permit for the Development of 193 Beekman Avenue," was adopted July 14, 2026 and filed with DOS July 27, 2026. Section 1: lot 115.11-1-84 (193 Beekman Ave) from C-2 Central Commercial to SPR; lot 115.11-1-85 (the Viaduct Parcel) from RF Riverfront Development to SPR. Section 2 approves the SPR special permit on the June 23, 2026 Planning Board conditions. Record both lots as SPR by force of law in the Sleepy Hollow check when it runs. The item is closed.
+
+## 3. New Castle: adopting sections quoted; six map laws read, five with parcels
+Sections 60-300 through 60-330 were read live on eCode360 (version 2026-06-23); verbatim text is in the memo (new-castle-code-text-2026-12-24.md). Section 60-310 carries no history line; its operative sentence adopts the map entitled "Zoning Map, Town of New Castle, New York," adopted June 21, 1971, certified by the Town Clerk and located in the Clerk's office, with the Editor's Note placing it in the pocket at the end of the chapter. Both code-text items are closed.
+
+The six "Zoning Map amendment" laws from the Disposition List, read in their DOS filed texts (URLs in the memo):
+- L.L. No. 10-2004 (filed Oct 18, 2004): northern residential portion of 297 King Street (part of Section 100.7, Block 3, Lot 29), B-R to R-1/4A.
+- L.L. No. 12-2009 (filed Dec 17, 2009): Section 100.11, Block 2, Lot 1 plus adjacent North Greeley Ave right-of-way, I-G to B-RP; Section 100.07, Block 3, Lot 61 plus adjacent right-of-way, I-G to B-R.
+- L.L. No. 4-2011 (filed Apr 19, 2011): MFPD East Village mapped on the tract east of the Saw Mill River and Roaring Brook Road, south of Cowdin Lane, west of Bedford Road and Heathcote Drive; from R-1A and B-RO-20 to MFPD, per the annexed maps (no tax IDs in text).
+- L.L. No. 3-2015 (filed Jun 5, 2015): Chappaqua Crossing MFPD boundary modification; 0.6 acres B-RO-20 to MFPD, district then about 31.2 acres.
+- L.L. No. 4-2015 (filed Jun 5, 2015): new OPR Overlay District, about 19.1 acres on B-RO-20 at Chappaqua Crossing, per the annexed map.
+- L.L. No. 21-1997: not retrievable; the DOS database holds only laws filed on or after January 1, 1998. Recorded as the boundary of the digital record for this item, not a queued step.
+None of the four New Castle briefs' parcels is among the lots named in the five readable laws, so no brief's district read changes on this record; L.L. No. 21-1997 stands as an unnamed-parcel caveat. The town's hold rests on section 60-310 itself: the adopted map is the 1971 certified sheet, published nowhere online.
