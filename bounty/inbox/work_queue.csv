@@ -1,23 +1,10 @@
 date_entered,address,town,state,missing_piece,route,source_row_date
-2026-12-25,1375 Intervale Ave,Bronx,NY,envelope derivation,"identify the second assemblage lot from the tax map sequence beside 1375 Intervale Ave, then apportion and price",2026-12-16
-2026-12-25,1927 Tomlinson Ave,Bronx,NY,envelope derivation,"identify the additional lot in PLUTO/DTM, then compute on the combined geometry",2026-12-16
-2026-12-25,521 & 541 East 149th Street,Bronx,NY,envelope derivation,"governing geometry from DTM polygons for both lots plus the Lot 50 air rights parcel, split apportionment, then price",2026-12-16
-2026-12-25,883 Bryant Ave,Bronx,NY,envelope derivation,"district from the adopted or official zoning map at the parcel, density and FAR from the code text, geometry from the tax map or county GIS, then price",2026-12-17
-2026-12-25,3608 & 3644 Holland Ave,Bronx,NY,envelope derivation,"split FAR apportionment for the R7A/R5 pair from the DTM polygons and ZR sections 23-21/23-22, then price",2026-12-17
-2026-12-25,1141 Washington Ave,Bronx,NY,envelope derivation,"split-lot residential fraction from the DTM polygon shares (M1-1 portion zero), then price the R7-2 portion",2026-12-17
-2026-12-25,1180 Longwood Ave,Bronx,NY,envelope derivation,"residential right from ZoLa and the ZR text for the district at 1180 Longwood Ave, geometry from DTM, then price",2026-12-17
-2026-12-25,5411 Post Rd,Bronx,NY,envelope derivation,"resolve the PLUTO/DTM address match (Socrata i38t-6if2), then compute the envelope from the district FAR in the current ZR table",2026-12-19
-2026-12-25,Undercliff Ave (Block 2533 Lot 72),Bronx,NY,envelope derivation,"DTM geometry verification of the lot and BSF, liveness on the same pass (OM dated Sep 2025, bid deadline passed)",2026-12-19
-2026-12-25,3398 Third Ave,Bronx,NY,envelope derivation,"geometry verification from the DTM polygon or county GIS, then price on the verified envelope",2026-12-19
-2026-12-25,1200 Waters Pl,Bronx,NY,envelope derivation,"offered-parcel identification and split apportionment from PLUTO/DTM (the listing is a portion of BBL 2042260070), then price",2026-12-20
+2026-12-25,1200 Waters Pl,Bronx,NY,envelope derivation,"offered-portion identification of BBL 2042260070 (DTM 381,111 SF, split M1-1/R5): a fresh Crexi or LoopNet search for the current Waters Place offering, or the broker OM; the Dec 20 Crexi card now resolves to an unrelated property (Muse, Dec 25)",2026-12-20
 2026-12-25,6029 Huxley Ave,Bronx,NY,envelope derivation,"PLUTO address resolution and the zoning conflict settled from the on-file zoning review for the parcel, then price",2026-12-20
 2026-12-25,1717 Sexton Pl,Bronx,NY,envelope derivation,"resolve the PLUTO/DTM address match (Socrata i38t-6if2), then compute the envelope from the district FAR in the current ZR table",2026-12-20
 2026-12-25,2526 E Tremont Ave,Bronx,NY,envelope derivation,"resolve the PLUTO/DTM address match (Socrata i38t-6if2), then compute the envelope from the district FAR in the current ZR table",2026-12-20
-2026-12-25,2101 Westchester Ave,Bronx,NY,envelope derivation,"resolve the PLUTO/DTM address match (Socrata i38t-6if2), then compute the envelope from the district FAR in the current ZR table",2026-12-20
 2026-12-25,1011 Bronx River Ave,Bronx,NY,envelope derivation,"resolve the PLUTO/DTM address match (Socrata i38t-6if2), then compute the envelope from the district FAR in the current ZR table",2026-12-20
-2026-12-25,521 & 541 E 149th St,Bronx,NY,envelope derivation,"DTM geometry and split/air-rights apportionment for the E 149th assemblage, then price on the verified envelope",2026-12-20
 2026-12-25,"University Avenue, Bronx, NY",Bronx,NY,envelope derivation,"parcel identification from the RIPCO OM cross streets (W 168th to W 170th): BBL set, DOF geometry, ZoLa and the interest read, then price on the verified envelope",2026-12-22
-2026-12-25,"220 City Island Ave, Bronx, NY",Bronx,NY,envelope derivation,"full geometry-first evaluation: parcel geometry, district from the official map or GIS, envelope from the current code, then the ladder",2026-12-22
 2026-12-25,85 Clay St,Brooklyn,NY,envelope derivation,"identify the assemblage component lots in PLUTO/DTM (the 85 Clay lot alone already computes), apportion by polygon, then price",2026-12-15
 2026-12-25,174-176 Ave T,Brooklyn,NY,envelope derivation,"identify the second lot of the 174-176 Ave T pair from PLUTO, then compute on the combined geometry",2026-12-16
 2026-12-25,3021-3043 Avenue V,Brooklyn,NY,envelope derivation,"geometry verification from the DTM polygon or county GIS, then price on the verified envelope",2026-12-19
