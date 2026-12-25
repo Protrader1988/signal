@@ -97,7 +97,9 @@
  ],
  "parking": "multifamily 2.5 spaces per unit (§305-63D); ID-TOD 1.05 per unit; a parking-fund payment mechanism exists (§305-63C(7)) with no codified amount",
  "parking_source": "Tarrytown Ch. 305 §305-63",
- "town_lines": [],
+ "town_lines": [
+  "Adopted-map check Dec 24, 2026: Village of Tarrytown Zoning Map (§305-5, L.L. No. 7-2001, 2019 print); 200 S Broadway (M2) and 16 Cottage St (M1) match; 51 and 57 N Broadway held (M2/RR line crosses the lots)"
+ ],
  "backbone": {
   "kind": "westchester_county",
   "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
@@ -115,5 +117,13 @@
   "1.40-16-33": [
    "Total-coverage bound: 18,402 SF x 40% total coverage x 3 stories = 22,082 SF (total coverage incl. accessory structures, not the residential basis; printed as a bound only, per Nikko's Dec 24, 2026 ruling)"
   ]
+ },
+ "adopted_map_check": {
+  "map": "Village of Tarrytown Zoning Map, §305-5 (certified by the Village Clerk as the Official Zoning Map, L.L. No. 7 of 2001; Village DocumentCenter item 296, 'Zoning Map - 2019')",
+  "adopted": "L.L. No. 7-2001; amendments table on the sheet runs 1955 through 2001",
+  "file": "bounty/inbox/maps/tarrytown/tarrytown-official-zoning-map-ll7-2001-sheet-2019.pdf",
+  "method": "county district lines registered on the sheet's heavy district lines (similarity fit at 50 dpi, then local refinement at 200 dpi: 93-94% within 3 px near the briefs); each brief read by eye on the overlay",
+  "date": "2026-12-24",
+  "caveat": "the sheet's amendments table ends in 2001; the 2014 Historic Commons rezoning (Sheet 1.221 Block 129 Lot 1; Sheet 1.260 Block 134 Lot 5) applies by its law text (HC, not priced); the Chapter DL sweep for later map laws is an open item"
  }
 }

@@ -590,5 +590,30 @@
   ],
   "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
   "held_parcels": {}
+ },
+ "tarrytown": {
+  "released": true,
+  "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+  "date": "2026-12-24",
+  "verified_by": "Claude (adopted-map check)",
+  "scope": "4 depiction briefs checked against the certified Zoning Map: 2 match (200 S Broadway M2; 16 Cottage St M1); 2 held by name (51 and 57 N Broadway: Broadway frontage reads RR on the sheet, rear M2)",
+  "basis": "sheet registered on the county district lines; district read by eye on the overlay",
+  "open_items": [
+   "51 and 57 N Broadway: lot polygons needed to measure the M2 part of each lot",
+   "Chapter DL sweep for post-2001 map laws beyond the 2014 HC rezoning"
+  ],
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
+  "held_parcels": {
+   "1.40-14-4": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "57 N Broadway: the adopted sheet draws the M2/RR line through the block south of Dixon St just west of the North Broadway frontage, so the lot's Broadway frontage reads RR (not priced) and its rear reads M2; the lot point sits about 50 ft west of that line, and the snapshot has no lot polygon to measure the M2 part, so the lot is not priced on its whole area"
+   },
+   "1.40-14-3": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "51 N Broadway: the adopted sheet draws the M2/RR line through the block south of Dixon St just west of the North Broadway frontage, so the lot's Broadway frontage reads RR (not priced) and its rear reads M2; the lot point sits about 50 ft west of that line, and the snapshot has no lot polygon to measure the M2 part, so the lot is not priced on its whole area"
+   }
+  }
  }
 }
