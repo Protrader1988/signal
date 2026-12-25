@@ -528,5 +528,25 @@
   ],
   "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
   "held_parcels": {}
+ },
+ "yorktown": {
+  "released": true,
+  "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+  "date": "2026-12-24",
+  "verified_by": "Claude (adopted-map check)",
+  "scope": "10 depiction briefs checked against the Official Zoning Map (mapped as of Jan 15, 2019; approved Mar 26, 2019): 9 match (R-3); 1 held by name on the R-3 edge (670 East Main St); missed-brief check over every town parcel by fill colour: 5 parcels on Old Crompond Rd read R-3 on the sheet (county R1-20) and are added (3258, 3290, 3302, 3326 and 3332 Old Crompond Rd); 3 others differ but are set aside (Lexington Ave and 3574 Lexington Ave are existing apartments; 1694 Decatur Rd is under the minimum lot)",
+  "basis": "sheet registered on the town outline; every parcel read by fill colour; disagreements read by eye",
+  "open_items": [
+   "L.L. No. 19-2024 (2302 and 2448 Catherine St to RSP-2) and L.L. No. 8-2025 (800 E Main St, OB to RSP-2) are not on the sheet; neither touches a brief",
+   "overlay districts and Transitional Zone designations cannot be read from the sheet"
+  ],
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
+  "held_parcels": {
+   "16.08-1-34": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "670 East Main St: the parcel point sits 11 ft from the edge of the sheet's R-3 fill; district not readable on the sheet"
+   }
+  }
  }
 }

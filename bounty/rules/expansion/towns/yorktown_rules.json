@@ -51,7 +51,9 @@
  ],
  "parking": "per the verified parking section (spaces only)",
  "parking_source": "Yorktown Ch. 300",
- "town_lines": [],
+ "town_lines": [
+  "Adopted-map check Dec 24, 2026: Town of Yorktown Official Zoning Map (districts mapped as of Jan 15, 2019; Town Board approval Mar 26, 2019; §300-6). CAVEAT: the sheet states it is for reference purposes and refers exact boundaries to the Building Official; overlay districts are not shown on it"
+ ],
  "backbone": {
   "kind": "westchester_county",
   "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
@@ -64,5 +66,33 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "parcel_districts": {
+  "26.18-1-14": "R-3",
+  "26.18-1-9": "R-3",
+  "26.18-1-11": "R-3",
+  "26.18-1-15": "R-3",
+  "26.18-1-16": "R-3"
+ },
+ "parcel_districts_basis": {
+  "26.18-1-14": "R-3 by the Town of Yorktown Official Zoning Map (districts mapped as of Jan 15, 2019; approved by the Town Board Mar 26, 2019; bounty/inbox/maps/yorktown/; §300-6): 3302 Old Crompond Rd lies inside the sheet's R-3 (Multifamily Residential) district north of Old Crompond Rd and the C-2R strip, under the sheet's own R-3 label; the county depiction (R1-20) differs",
+  "26.18-1-9": "R-3 by the Town of Yorktown Official Zoning Map (districts mapped as of Jan 15, 2019; approved by the Town Board Mar 26, 2019; bounty/inbox/maps/yorktown/; §300-6): 3332 Old Crompond Rd lies inside the sheet's R-3 (Multifamily Residential) district north of Old Crompond Rd and the C-2R strip, under the sheet's own R-3 label; the county depiction (R1-20) differs",
+  "26.18-1-11": "R-3 by the Town of Yorktown Official Zoning Map (districts mapped as of Jan 15, 2019; approved by the Town Board Mar 26, 2019; bounty/inbox/maps/yorktown/; §300-6): 3326 Old Crompond Rd lies inside the sheet's R-3 (Multifamily Residential) district north of Old Crompond Rd and the C-2R strip, under the sheet's own R-3 label; the county depiction (R1-20) differs",
+  "26.18-1-15": "R-3 by the Town of Yorktown Official Zoning Map (districts mapped as of Jan 15, 2019; approved by the Town Board Mar 26, 2019; bounty/inbox/maps/yorktown/; §300-6): 3290 Old Crompond Rd lies inside the sheet's R-3 (Multifamily Residential) district north of Old Crompond Rd and the C-2R strip, under the sheet's own R-3 label; the county depiction (R1-20) differs",
+  "26.18-1-16": "R-3 by the Town of Yorktown Official Zoning Map (districts mapped as of Jan 15, 2019; approved by the Town Board Mar 26, 2019; bounty/inbox/maps/yorktown/; §300-6): 3258 Old Crompond Rd lies inside the sheet's R-3 (Multifamily Residential) district north of Old Crompond Rd and the C-2R strip, under the sheet's own R-3 label; the county depiction (R1-20) differs"
+ },
+ "parcel_flags": {
+  "16.08-1-34": [
+   "District line: the parcel point sits 11 ft from the edge of the sheet's R-3 fill at its west tip on East Main St; district not readable on the sheet"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "Town of Yorktown, NY, Official Zoning Map (rev. Nov 2018)",
+  "adopted": "approved by the Town Board Mar 26, 2019 (signed approval block; Town Clerk's signature); districts mapped as of Jan 15, 2019",
+  "latest_amendment_on_sheet": "L.L. No. 1-2019 (Jan 15, 2019)",
+  "file": "bounty/inbox/maps/yorktown/yorktown-official-zoning-map-rev-nov-2018-approved-mar-26-2019.pdf",
+  "method": "county outline registered on the edge of the sheet's filled area (similarity fit, 94% within 2 px at 60 dpi); every brief and every town parcel read by fill colour at its point (150 dpi) against the sheet's R-3 fill; disagreements read by eye",
+  "date": "2026-12-24",
+  "caveat": "the sheet itself says it 'should only be used for reference purposes' and refers exact boundary determinations to the Building Official; overlays (Transitional Zone, Lake Mohegan, Farmland Preservation, Planned Design District Overlay) cannot be read from the sheet; L.L. No. 19-2024 and L.L. No. 8-2025 are not on it"
  }
 }
