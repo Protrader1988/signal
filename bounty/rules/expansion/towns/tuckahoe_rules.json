@@ -8,7 +8,7 @@
  "unit_divisor": 795,
  "districts": {
   "AP 3": {
-   "cite": "\u00a74-4.1.2; \u00a74-4.3; \u00a74-4.7; \u00a74-4.2",
+   "cite": "§4-4.1.2; §4-4.3; §4-4.7; §4-4.2",
    "sfdu": 950,
    "far": 1.0,
    "stories": 3,
@@ -33,7 +33,9 @@
  ],
  "parking": "per the verified Article IV/V parking figures (spaces only)",
  "parking_source": "Tuckahoe Zoning Arts. IV-V",
- "town_lines": [],
+ "town_lines": [
+  "Adopted-map check Dec 24, 2026: Village of Tuckahoe Zoning Map (2014, adopted 7-14-2014); all 4 AP 3 briefs match, read by street position"
+ ],
  "backbone": {
   "kind": "westchester_county",
   "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
@@ -46,5 +48,13 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "adopted_map_check": {
+  "map": "Zoning Map of the Incorporated Village of Tuckahoe, 2014 (BFJ Planning)",
+  "adopted": "adopted by the Village Board 7-14-2014 (sheet stamp; L.L. No. 5-2014)",
+  "file": "bounty/inbox/maps/tuckahoe/",
+  "method": "scanned black-and-white raster sheet read by eye at 150 dpi; each brief located by the sheet's street labels and by the county parcel centroids of its named neighbours; district pattern read against the legend; county line distances measured on the county layer",
+  "date": "2026-12-24",
+  "caveat": "sheet not registered (no colour lines to fit); locations read by street position; post-2014 map record is a confirmed negative"
  }
 }
