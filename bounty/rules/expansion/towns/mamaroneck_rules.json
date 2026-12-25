@@ -9,28 +9,28 @@
  "unit_divisor": 795,
  "districts": {
   "MMT:R-GA": {
-   "cite": "Town Ch. 240 \u00a7240-24A(2), \u00a7240-41",
+   "cite": "Town Ch. 240 §240-24A(2), §240-41",
    "sfdu": 3500,
    "cov": 0.25,
    "stories": 2,
    "note": "2.5 stories / 35 ft counted as 2; coverage 25%; open space 400 SF/unit; average unit 750 SF"
   },
   "MMT:R-A": {
-   "cite": "Town Ch. 240 \u00a7240-26A, \u00a7240-42",
+   "cite": "Town Ch. 240 §240-26A, §240-42",
    "sfdu": 2500,
    "cov": 0.25,
    "stories": 2,
    "note": "2.5 stories counted as 2; coverage 25%"
   },
   "MMT:R-TA": {
-   "cite": "Town Ch. 240 \u00a7240-27A, \u00a7240-43",
+   "cite": "Town Ch. 240 §240-27A, §240-43",
    "sfdu": 1500,
    "cov": 0.2,
    "stories": 6,
    "note": "6 stories / 70 ft; coverage 20%"
   },
   "MMT:B-R": {
-   "cite": "Town Ch. 240 \u00a7240-30A(5) and \u00a7240-45 as replaced by L.L. 5-2013",
+   "cite": "Town Ch. 240 §240-30A(5) and §240-45 as replaced by L.L. 5-2013",
    "far": 0.7,
    "stories": 4,
    "minlot": 10000,
@@ -54,7 +54,7 @@
    "minlot": 20000
   },
   "MMV:RM-3": {
-   "cite": "Village Ch. 342 Attachment 2; \u00a7342-16G",
+   "cite": "Village Ch. 342 Attachment 2; §342-16G",
    "sfdu": 800,
    "far": 1.2,
    "cov": 0.5,
@@ -104,15 +104,16 @@
   "MMV:MC-2": "no 6+ multifamily route as-of-right (verified exclusion)",
   "MMV:MR": "no 6+ multifamily route as-of-right (verified exclusion)",
   "MMV:P": "no 6+ multifamily route as-of-right (verified exclusion)",
-  "MMT:BMUB": "B-MUB: multifamily only by special permit after a Town Board zoning amendment (\u00a7240-25B, \u00a7240-92; verified exclusion)"
+  "MMT:BMUB": "B-MUB: multifamily only by special permit after a Town Board zoning amendment (§240-25B, §240-92; verified exclusion)"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted maps before any decision; Village Washingtonville R-4F to R-2F correction (L.L. 3-2025) and the TOD overlay are not on it"
  ],
- "parking": "Town \u00a7240-78: studio 1, 1BR 1.25, 2BR 2 (1.5 in B-R), 3BR 2.5 (2.0 in B-R); Planning Board may reduce B-R by up to 15%; Village \u00a7342-56: multifamily 1 per unit plus 1 per bedroom (row not yet read verbatim), TOD 1 per unit plus 1/4 per bedroom; no parking fee-in-lieu in the Town code",
- "parking_source": "Town Ch. 240 \u00a7240-78; Village Ch. 342 \u00a7342-56",
+ "parking": "Town §240-78: studio 1, 1BR 1.25, 2BR 2 (1.5 in B-R), 3BR 2.5 (2.0 in B-R); Planning Board may reduce B-R by up to 15%; Village §342-56: multifamily 1 per unit plus 1 per bedroom (row not yet read verbatim), TOD 1 per unit plus 1/4 per bedroom; no parking fee-in-lieu in the Town code",
+ "parking_source": "Town Ch. 240 §240-78; Village Ch. 342 §342-56",
  "town_lines": [
-  "Affordable: Town \u00a7240-28 / \u00a7\u00a7240-45G(3), 240-46G(4): 10+ units at least 10% fair and affordable (one unit at 5-9); Village Art. XV \u00a7342-103E: same trigger; rules, not priced here"
+  "Affordable: Town §240-28 / §§240-45G(3), 240-46G(4): 10+ units at least 10% fair and affordable (one unit at 5-9); Village Art. XV §342-103E: same trigger; rules, not priced here",
+  "District basis: Westchester County compilation depiction (Town polygons YEARUPDATED 2011 with post-2013 labels; Village of Mamaroneck polygons 2016; two county services agree on 27 of 28), read parcel by parcel; labeled as a county compilation depiction, never as the adopted map. Force-of-law items applied on top: L.L. No. 5-2013 Section 8 relabeling (old B to B-R along Boston Post Rd); no law text names any brief parcel's district. Overlays: Waterfront Revitalization Area on all 25 Town parcels (1986 LWRP text); FEMA Zone AE named on 8 parcels; no zoning overlay in the county compilation. Released on the labeled record basis by Nikko's decision of Dec 24, 2026; adopted sheet not published; check against it to follow if the Town of Mamaroneck publishes it"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -132,5 +133,133 @@
   "MMV:R-4F/P": "county composite label (R-4F with a '/P' suffix): resolve against the adopted map",
   "MMV:RM-SC": "RM/SC senior-restricted (counted separately; height in feet and width/depth cells unresolved)",
   "MMV:PB": "county label 'PB' is not in the verified district ledger; resolve against the adopted map"
+ },
+ "parcel_flags": {
+  "1-34-148": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-10-463": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Overlay: FEMA Special Flood Hazard Area, Zone AE (FEMA NFHL and county Flood Plains layer 157); Town Ch. 110 / Village Ch. 186",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-11-249": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Overlay: FEMA Special Flood Hazard Area, Zone AE (FEMA NFHL and county Flood Plains layer 157); Town Ch. 110 / Village Ch. 186",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-7-192": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "5-1-1": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "1-27-150": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-10-268": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Overlay: FEMA Special Flood Hazard Area, Zone AE (FEMA NFHL and county Flood Plains layer 157); Town Ch. 110 / Village Ch. 186",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "9-5-24": [
+   "Village of Mamaroneck parcel (county depiction MUN MMV, vintage 2016); Village LWRP coastal status NOT SOURCED (no queried service depicts it); TOD and Harbor Island Scenic overlays not named for this parcel by their texts",
+   "No overlay shown on the queried services (FEMA NFHL Zone X; no county floodplain, wetland or zoning overlay polygon)"
+  ],
+  "4-11-196.2": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-11-232": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Overlay: FEMA Special Flood Hazard Area, Zone AE (FEMA NFHL and county Flood Plains layer 157); Town Ch. 110 / Village Ch. 186",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "1-33-599": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "1-31-112": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-12-489": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-8-110": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "1-27-214": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-10-321": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-9-194": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-11-196.1": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Overlay: FEMA Special Flood Hazard Area, Zone AE (FEMA NFHL and county Flood Plains layer 157); Town Ch. 110 / Village Ch. 186",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "1-27-106": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-10-310": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "8-19-89": [
+   "Overlay: FEMA Special Flood Hazard Area, Zone AE (FEMA NFHL and county Flood Plains layer 157); Town Ch. 110 / Village Ch. 186",
+   "Village of Mamaroneck parcel (county depiction MUN MMV, vintage 2016); Village LWRP coastal status NOT SOURCED (no queried service depicts it); TOD and Harbor Island Scenic overlays not named for this parcel by their texts"
+  ],
+  "1-33-602": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-11-280": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Overlay: FEMA Special Flood Hazard Area, Zone AE (FEMA NFHL and county Flood Plains layer 157); Town Ch. 110 / Village Ch. 186",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "1-26-730": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "8-19-403.1": [
+   "Overlay: FEMA Special Flood Hazard Area, Zone AE (FEMA NFHL and county Flood Plains layer 157); Town Ch. 110 / Village Ch. 186",
+   "Village of Mamaroneck parcel (county depiction MUN MMV, vintage 2016); Village LWRP coastal status NOT SOURCED (no queried service depicts it); TOD and Harbor Island Scenic overlays not named for this parcel by their texts"
+  ],
+  "4-11-224": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "4-10-1": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ],
+  "1-32-300.1": [
+   "Overlay: Waterfront Revitalization Area (Town LWRP, Ch. 8; townwide per the 1986 LWRP text; the state boundary service does not reflect it)",
+   "Label vintage caveat: the county Town polygons carry YEARUPDATED 2011 but print the post-L.L. No. 5-2013 labels (B-R, SB-R)"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "NO ADOPTED SHEET IN HAND: the adopted sheet is not published (two search waves and the evidence pack's sweep); it exists only in the municipal clerk's office",
+  "adopted": "district basis: Westchester County compilation depiction (Town polygons YEARUPDATED 2011 with post-2013 labels; Village of Mamaroneck polygons 2016; two county services agree on 27 of 28), read parcel by parcel; labeled as a county compilation depiction, never as the adopted map",
+  "file": "bounty/inbox/maps/mamaroneck-town/evidence-pack-2026-12-24.md",
+  "method": "labeled record basis: two county compilation services read at each brief parcel, every force-of-law item applied on top, overlay status per parcel from the evidence pack",
+  "date": "2026-12-24",
+  "caveat": "check against the adopted sheet to follow if the municipality ever publishes it"
  }
 }

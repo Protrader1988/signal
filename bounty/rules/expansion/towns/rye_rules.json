@@ -8,34 +8,34 @@
  "unit_divisor": 795,
  "districts": {
   "RA-1": {
-   "cite": "\u00a7197-86 Table A Col 1(2); Attachment 1",
+   "cite": "§197-86 Table A Col 1(2); Attachment 1",
    "sfdu": 5000,
    "far": 0.4,
    "note": "FAR 0.40; 5,000 SF per family; 2.5 stories / 35 ft"
   },
   "RA-2": {
-   "cite": "\u00a7197-86 Table A Col 1(1)",
+   "cite": "§197-86 Table A Col 1(1)",
    "sfdu": 3500,
    "far": 0.45,
    "note": "FAR 0.45 (corrected); 3,500 SF per family; 2.5 stories / 35 ft"
   },
   "RA-3": {
-   "cite": "\u00a7197-86 Table A Col 1(1)-(2)",
+   "cite": "§197-86 Table A Col 1(1)-(2)",
    "sfdu": 2500,
    "far": 0.5,
    "note": "FAR 0.50; 2,500 SF per family; 2.5 stories / 40 ft"
   },
   "RA-4": {
-   "cite": "\u00a7197-86 Table A Col 1(1)",
+   "cite": "§197-86 Table A Col 1(1)",
    "sfdu": 2500,
    "far": 0.5,
-   "note": "FAR 0.50; 2,500 SF per family; 2.5 stories / 35 ft base (findings-based variable height under \u00a7197-13 not priced)"
+   "note": "FAR 0.50; 2,500 SF per family; 2.5 stories / 35 ft base (findings-based variable height under §197-13 not priced)"
   },
   "B-2": {
-   "cite": "\u00a7197-86 Table B Col 1(3); Attachment 2 (L.L. No. 5-2025)",
+   "cite": "§197-86 Table B Col 1(3); Attachment 2 (L.L. No. 5-2025)",
    "sfdu": 5000,
    "far": 2.0,
-   "note": "any number of dwelling units except on the first floor; dwelling FAR 2.0; 3 stories / 35 ft; Table B prints 5,000 SF per family; structures with 6+ units subject to \u00a7197-7 site plan"
+   "note": "any number of dwelling units except on the first floor; dwelling FAR 2.0; 3 stories / 35 ft; Table B prints 5,000 SF per family; structures with 6+ units subject to §197-7 site plan"
   }
  },
  "excluded": {
@@ -58,17 +58,18 @@
  },
  "held_districts": {
   "RA-5": "senior / handicapped apartments by private nonprofit sponsors with public financial assistance only; not a general market route",
-  "RA-6": "active senior residence; \u00a7197-2 (2,000 SF per family) and Table A (2,500 SF) conflict, both cites carried, neither picked",
+  "RA-6": "active senior residence; §197-2 (2,000 SF per family) and Table A (2,500 SF) conflict, both cites carried, neither picked",
   "B-1": "second-floor dwellings only; borderline as characterized",
   "RFWP": "floating zone by Council rezoning; not as-of-right"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],
- "parking": "\u00a7197-28 schedule rows UNREAD; apartment-house distribution rules per \u00a7197-8C",
- "parking_source": "Rye Ch. 197 \u00a7197-8C (schedule \u00a7197-28 unread)",
+ "parking": "§197-28 schedule rows UNREAD; apartment-house distribution rules per §197-8C",
+ "parking_source": "Rye Ch. 197 §197-8C (schedule §197-28 unread)",
  "town_lines": [
-  "No inclusionary mandate on apartment houses in Chapter 197 (verified)"
+  "No inclusionary mandate on apartment houses in Chapter 197 (verified)",
+  "District basis: Westchester County compilation depiction (Zoning_ecode copy last edited May 3, 2022 and Layer 83, City of Rye vintage 2016; the two agree on 20 of 21), read parcel by parcel; labeled as a county compilation depiction, never as the adopted map. Force-of-law items applied on top: L.L. No. 9-2014 (passed Nov 19, 2014, DOS filed Dec 2, 2014: 150 North St, 146-10-1-66, B-6 and B-1 to RA-5; not a brief parcel); L.L. No. 3-2018 (Jan 10, 2018: part of 280 Purchase St RA-2 to B-1; not a brief parcel); no law text names any brief parcel's district. Overlays: parking districts NOT SOURCED on all 21; no zoning overlay shown. Released on the labeled record basis by Nikko's decision of Dec 24, 2026; adopted sheet not published; check against it to follow if the City of Rye publishes it"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -82,5 +83,99 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "parcel_flags": {
+  "146-7-1-23": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-8-1-1-2": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-6-2-30-COMM": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-7-3-62": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "139-19-3-69-COMM": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-6-2-29-COMM": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-10-1-63-COMM": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "139-19-2-66-COMM": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-11-1-33-COMM": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "139-19-2-54-COMM": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-10-2-9-COMM": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "139-19-3-66": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-11-1-29-COMM": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "139-19-2-69": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "139-19-3-56": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "139-19-2-67": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-6-2-25": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "139-19-3-44": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-10-2-5": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-7-2-59": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ],
+  "146-10-2-18": [
+   "Parking district (§197-2C, Parking Districts Map): NOT SOURCED; the map is carried in no published source",
+   "No zoning overlay shown (Layer 83 OVERLAY blank; wczoneupdate22 no polygon)"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "NO ADOPTED SHEET IN HAND: the adopted sheet is not published (two search waves and the evidence pack's sweep); it exists only in the municipal clerk's office",
+  "adopted": "district basis: Westchester County compilation depiction (Zoning_ecode copy last edited May 3, 2022 and Layer 83, City of Rye vintage 2016; the two agree on 20 of 21), read parcel by parcel; labeled as a county compilation depiction, never as the adopted map",
+  "file": "bounty/inbox/maps/rye/evidence-pack-2026-12-24.md",
+  "method": "labeled record basis: two county compilation services read at each brief parcel, every force-of-law item applied on top, overlay status per parcel from the evidence pack",
+  "date": "2026-12-24",
+  "caveat": "check against the adopted sheet to follow if the municipality ever publishes it"
  }
 }

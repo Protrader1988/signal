@@ -1,7 +1,7 @@
 {
  "town": "Village of Sleepy Hollow, NY",
  "built": "2026-12-14",
- "status": "HELD for Muse verification and Nikko's release",
+ "status": "LIVE (released 2026-12-24)",
  "parcels": 2030,
  "parcels_without_district": 2,
  "parcels_by_district": {
@@ -10,7 +10,7 @@
   "CEM": 3,
   "R-2": 365,
   "R-3": 93,
-  "C-2": 240,
+  "C-2": 239,
   "R-6": 4,
   "R-5": 347,
   "PP": 5,
@@ -19,12 +19,13 @@
   "UNZONED": 7,
   "RF": 297,
   "W": 1,
+  "SPR": 1,
   "R-4A": 26,
   "R-2A": 200,
   "H": 4
  },
  "excluded_district_parcels": 1379,
- "multifamily_district_parcels": 591,
+ "multifamily_district_parcels": 590,
  "held_district_parcels": {
   "C-1": {
    "parcels": 50,
@@ -37,10 +38,14 @@
   "W": {
    "parcels": 1,
    "why": "county label 'W' is not in the verified district ledger; resolve against the adopted map"
+  },
+  "SPR": {
+   "parcels": 1,
+   "why": "Strategic Property Redevelopment (L.L. No. 8-2026): its density text has not been read into the rules, so it is not priced"
   }
  },
  "unledgered_district_codes": {},
- "briefs": 94,
+ "briefs": 93,
  "set_aside": {
   "existing apartment buildings (class-411 equivalent)": 38,
   "public / institutional / exempt": 14,
@@ -49,12 +54,12 @@
   "units on a shared common lot (one polygon, several parcel keys: condo / association)": 2
  },
  "screen": {
-  "OFF-MARKET: no ask; ceiling and opening-offer math only": 94
+  "OFF-MARKET: no ask; ceiling and opening-offer math only": 93
  },
  "recorded_sales_in_hand": 5,
  "sales_gap": "",
  "asks_matched": 0,
- "units_6plus": 1020,
+ "units_6plus": 972,
  "sources": {
   "parcels": null,
   "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",

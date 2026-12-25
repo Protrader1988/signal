@@ -8,7 +8,7 @@
  "unit_divisor": 795,
  "districts": {
   "MFR-C": {
-   "cite": "\u00a760-410H(2)(a)[1][a], (d); Schedule A",
+   "cite": "§60-410H(2)(a)[1][a], (d); Schedule A",
    "sfdu": 2200,
    "cov": 0.2,
    "stories": 3,
@@ -16,7 +16,7 @@
    "note": "gross lot area per unit: efficiency 2,200 / 1BR 3,300 / 2BR 4,400 / 3BR 5,500 / 4BR 6,600 SF; units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land; 1-acre development minimum; building coverage 20%; 3 stories / 35 ft; incentive density (to +50%) discretionary, never priced; frontage on a major or collector road and public water and sewer required"
   },
   "MFR-M": {
-   "cite": "\u00a760-410H(3) (MFR-C standards with the Millwood density table)",
+   "cite": "§60-410H(3) (MFR-C standards with the Millwood density table)",
    "sfdu": 3300,
    "cov": 0.2,
    "stories": 3,
@@ -24,7 +24,7 @@
    "note": "efficiency 3,300 / 1BR 4,950 / 2BR 6,600 SF; units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land"
   },
   "B-R": {
-   "cite": "\u00a760-410H(6); Schedule B (\u00a760-410B, Attachment 5)",
+   "cite": "§60-410H(6); Schedule B (§60-410B, Attachment 5)",
    "missing": true,
    "missing_label": "B-R apartments only in buildings also used for nonresidential purposes, each unit 300 to 1,000 SF and no more than 30% of the building (H(6)(b)); no per-unit density and no coverage cap in the code, so yield turns on yards and parking not modeled here: not printable"
   }
@@ -37,8 +37,8 @@
   "B-RO-150": "no 6+ multifamily as-of-right (verified exclusion)",
   "B-RO-20": "no 6+ multifamily as-of-right (verified exclusion)",
   "B-RO-4": "no 6+ multifamily as-of-right (verified exclusion)",
-  "I-G": "verified exclusion (\u00a760-300C)",
-  "I-P": "verified exclusion (\u00a760-300C)",
+  "I-G": "verified exclusion (§60-300C)",
+  "I-P": "verified exclusion (§60-300C)",
   "MFPD": "floating district by Town Board rezoning; designated-land standards unread (verified exclusion as-of-right)"
  },
  "held_districts": {
@@ -50,10 +50,11 @@
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],
- "parking": "per \u00a760-420F (residence and business rows as verified); MFR districts: one-third to 90% of required spaces enclosed or covered, at least 20% visitor",
- "parking_source": "New Castle Ch. 60 \u00a760-420F, \u00a760-410H(2)(e)",
+ "parking": "per §60-420F (residence and business rows as verified); MFR districts: one-third to 90% of required spaces enclosed or covered, at least 20% visitor",
+ "parking_source": "New Castle Ch. 60 §60-420F, §60-410H(2)(e)",
  "town_lines": [
-  "AFFH per \u00a760-410H(2)(a)[3] (MFR) and \u00a760-410H(6)(k) (B-R / B-RP, developments of 10 or more units); a rule, not priced here"
+  "AFFH per §60-410H(2)(a)[3] (MFR) and §60-410H(6)(k) (B-R / B-RP, developments of 10 or more units); a rule, not priced here",
+  "District basis: Westchester County compilation depiction (three county services, 2012, 2022 and 2023 vintages, all MFR-M at the four parcels), read parcel by parcel; labeled as a county compilation depiction, never as the adopted map. Force-of-law items applied on top: the five read map laws (the 2015 laws touch only Chappaqua parcels, none of the four Millwood brief parcels); L.L. No. 21-1997 unreadable on the digital record. Overlays: none shown in any county service. Released on the labeled record basis by Nikko's decision of Dec 24, 2026; adopted sheet not published; check against it to follow if the Town of New Castle publishes it"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -67,5 +68,31 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "parcel_flags": {
+  "91.15-1-26.-13": [
+   "Named MFR-M by three county services (D-1 YEARUPDATED 2023, D-2 last edited May 3, 2022, D-3 2012 vintage); no overlay in any",
+   "L.L. No. 21-1997 predates the DOS database and is unreadable on the digital record: the single open item over the town's district record"
+  ],
+  "91.15-1-24.-18": [
+   "Named MFR-M by three county services (D-1 YEARUPDATED 2023, D-2 last edited May 3, 2022, D-3 2012 vintage); no overlay in any",
+   "L.L. No. 21-1997 predates the DOS database and is unreadable on the digital record: the single open item over the town's district record"
+  ],
+  "91.15-1-26.-15": [
+   "Named MFR-M by three county services (D-1 YEARUPDATED 2023, D-2 last edited May 3, 2022, D-3 2012 vintage); no overlay in any",
+   "L.L. No. 21-1997 predates the DOS database and is unreadable on the digital record: the single open item over the town's district record"
+  ],
+  "91.15-1-24.-15": [
+   "Named MFR-M by three county services (D-1 YEARUPDATED 2023, D-2 last edited May 3, 2022, D-3 2012 vintage); no overlay in any",
+   "L.L. No. 21-1997 predates the DOS database and is unreadable on the digital record: the single open item over the town's district record"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "NO ADOPTED SHEET IN HAND: the adopted sheet is not published (two search waves and the evidence pack's sweep); it exists only in the municipal clerk's office",
+  "adopted": "district basis: Westchester County compilation depiction (three county services, 2012, 2022 and 2023 vintages, all MFR-M at the four parcels), read parcel by parcel; labeled as a county compilation depiction, never as the adopted map",
+  "file": "bounty/inbox/maps/new-castle/evidence-pack-2026-12-24.md",
+  "method": "labeled record basis: two county compilation services read at each brief parcel, every force-of-law item applied on top, overlay status per parcel from the evidence pack",
+  "date": "2026-12-24",
+  "caveat": "check against the adopted sheet to follow if the municipality ever publishes it"
  }
 }
