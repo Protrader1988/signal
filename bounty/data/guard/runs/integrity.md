@@ -1,17 +1,17 @@
-# Guarded run: integrity (2026-12-24T23:13:33Z)
+# Guarded run: integrity (2026-12-25T00:27:23Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-24T22:48:08Z at code 9a447513. Inputs watched: 650 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-24T23:13:33Z at code 8c1f26e1. Inputs watched: 655 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/maps/new-castle/README.md (9,915 bytes)
-- ADDED bounty/inbox/maps/pelham/README.md (8,120 bytes)
-- ADDED bounty/inbox/maps/pleasantville/README.md (8,942 bytes)
-- ADDED bounty/inbox/maps/rye/README.md (10,699 bytes)
-- ADDED bounty/inbox/maps/sleepy-hollow/README.md (8,122 bytes)
-- RESIZED bounty/inbox/maps/harrison/README.md: 11,167 bytes -> 14,167 bytes
-- RESIZED bounty/inbox/maps/mamaroneck-town/README.md: 14,997 bytes -> 19,616 bytes
+- ADDED bounty/inbox/maps/claude-paste-newark-sleepyhollow-newcastle-2026-12-24.md (4,263 bytes)
+- ADDED bounty/inbox/maps/new-castle/new-castle-code-text-2026-12-24.md (8,401 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/sleepy-hollow-ll8-2026-2026-12-24.md (5,541 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/sleepy-hollow-ll8-2026-dos-filed-text.pdf (274,506 bytes)
+- ADDED bounty/inbox/newark-ave-price-reread-2026-12-24.md (3,487 bytes)
+- RESIZED bounty/inbox/maps/new-castle/README.md: 9,915 bytes -> 16,124 bytes
+- RESIZED bounty/inbox/maps/sleepy-hollow/README.md: 8,122 bytes -> 11,250 bytes
 
 ## Input-size guard (integrity)
 
