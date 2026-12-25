@@ -1,4 +1,40 @@
 {
-  "available": false,
-  "note": "AI digest temporarily unavailable (RuntimeError). The real headlines below are unaffected."
+  "available": true,
+  "generated_utc": "2026-12-25T02:10:38.121674+00:00",
+  "model": "gemini-3.6-flash",
+  "market": {
+    "lean": "leaning bullish",
+    "confidence": "medium",
+    "summary": "Major U.S. indices capped off a second straight weekly gain as the 'Santa Claus rally' period kicked off, propelled by tech optimism and a China trade-truce extension. However, significant macro headwinds loom under the surface, including persistent PCE inflation pointing toward potential Fed rate hikes and slumping consumer confidence.",
+    "bull": "Strong year-end equity momentum, tech optimism, second straight weekly gains, and positive sentiment from a China trade-truce extension are driving the Santa Claus rally higher.",
+    "bear": "Sticky PCE inflation data makes a January or 2027 Fed rate hike look likely, while persistent anxiety over jobs and inflation is causing consumer confidence to slump.",
+    "watch": "Federal Reserve policy signals regarding rate hikes in early 2027 and incoming PCE inflation updates."
+  },
+  "takes": [
+    {
+      "topic": "Federal Reserve & Interest Rates",
+      "lean": "leaning bearish",
+      "confidence": "medium",
+      "note": "Sticky PCE inflation data is shifting expectations toward a potential Fed rate hike in early 2027, adding monetary policy friction back into the market backdrop."
+    },
+    {
+      "topic": "U.S. Consumer & Retail",
+      "lean": "leaning bearish",
+      "confidence": "medium",
+      "note": "Consumer confidence has slumped due to job and inflation anxiety, while retail winner Target faces 2027 tariff clouds despite strong year-to-date performance."
+    },
+    {
+      "topic": "Biotech & Pharma (GILD & AMGN)",
+      "lean": "leaning bullish",
+      "confidence": "medium",
+      "note": "Gilead is extending a 154% run while still trading at a discount, and Amgen has surged 45%, though analysts debate if it is time to take profits."
+    },
+    {
+      "topic": "U.S. Equity Momentum",
+      "lean": "leaning bullish",
+      "confidence": "medium",
+      "note": "The Dow, S&P 500, and Nasdaq all finished higher in shortened holiday trading, riding trade-truce headlines and traditional holiday tailwinds."
+    }
+  ],
+  "disclaimer": "AI interpretation of real public headlines. Not a forecast, not investment advice \u2014 markets can move against any read. Confidence levels reflect genuine uncertainty."
 }
