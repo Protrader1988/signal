@@ -2,10 +2,12 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-25T21:54:50Z at code baba7a5aef. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-25T22:01:12Z at code 7bafdbcbd3. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/rules/expansion/towns/larchmont_rules.json: 3,951 bytes, 19 keys -> 4,250 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/pleasantville_rules.json: 31,667 bytes, 18 keys -> 32,403 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/somers_rules.json: 5,503 bytes, 19 keys -> 5,866 bytes, 19 keys
 
 ## Input-size guard (full_run)
 
@@ -13,7 +15,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 200 inputs within the rule
 
-Started 2026-12-25T21:56:33Z · finished 2026-12-25T21:57:33Z · code 7bafdbcbd3
+Started 2026-12-25T22:07:36Z · finished 2026-12-25T22:08:56Z · code ce59f2b343
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +33,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-25 21:57 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-25 22:08 UTC
 
 ```
 == brief_test.mjs
@@ -621,7 +623,7 @@ PASS  XT3 new-canaan: no existing apartment building (class-411 equivalent), con
 PASS  XT4 new-canaan: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 5 recorded-sale context lines)
 PASS  XT5 new-canaan: one brief file per finder row and no orphan briefs (64 files, 64 rows)
 PASS  XT6 new-canaan: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
-PASS  XT7 new-canaan: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+PASS  XT7 new-canaan: release state matches town_release.json (released)
 PASS  XT8 new-canaan: every parcel in a 6+ district is accounted for: 64 briefs + named set-asides {'Retail Zone (Village District), regulations as amended effective July 1, 2026: mixed-use dwelling units by Summary Review (§4.2.C.13), no unit on the first floor, and the code states no FAR (§4.4.A: None), no density and no coverage for the Retail Zone; transit community middle housing is capped at 9 units per property with coverage set by the §3.5.D residence table (§4.2.C.14; §4.4.A), not modeled: no lawful envelope is printable': 91, 'public / institutional / exempt': 6, 'under 6 units as-of-right': 26, 'below the minimum lot area for every 6+ form': 28} = 215 of 215 district parcels; 112 parcels without a district on the layer named
 PASS  XT9 new-canaan: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: 600 412, 900 432, 730 48, 500 9, 700 23, 300 8, B-RE 1, 950 2, 850 8
 PASS  XT1 new-castle: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (4 briefs; districts ['MFR-M'])
@@ -891,4 +893,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code 7bafdbcbd3, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code ce59f2b343, clean committed tree for engine, envelope and rules at run start)
