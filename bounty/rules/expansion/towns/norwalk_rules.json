@@ -2,48 +2,48 @@
  "town": "Norwalk",
  "state": "CT",
  "name": "City of Norwalk, CT",
- "verified": "Muse verification 2026-12-12 (norwalk-verification-2026-12-12.md) + supplement 1 (2026-12-12, closes CD-4 / CD-4W / CD-3W; cites \u00a74.3.9.C) + supplement 2 (2026-12-12, overlays; awaiting Muse verification). Code: Norwalk Zoning Regulations eff. 2/19/2024, consolidated Rev. 12/11/26 (DocumentCenter View/34823).",
+ "verified": "Muse verification 2026-12-12 (norwalk-verification-2026-12-12.md) + supplement 1 (2026-12-12, closes CD-4 / CD-4W / CD-3W; cites §4.3.9.C) + supplement 2 (2026-12-12, overlays; awaiting Muse verification). Code: Norwalk Zoning Regulations eff. 2/19/2024, consolidated Rev. 12/11/26 (DocumentCenter View/34823).",
  "district_field": "city_zoning_2024",
  "district_basis": "City of Norwalk Zoning_Map_21924 layer 10, field ZONING (adopted map of 2/19/2024; last edited 2024-03-08), spatial join at each parcel's representative point. The assessor Zone field is pre-2024 and is never used. Post-adoption map amendments (SD-MW; individual rezonings) are not in the depiction.",
  "overlay_field": "city_overlay",
  "unit_divisor": 795,
  "districts": {
   "CD-3": {
-   "cite": "Table 4.3.9.A (Large MF P); Table 4.3.1-E; \u00a74.3.9.C.3",
+   "cite": "Table 4.3.9.A (Large MF P); Table 4.3.1-E; §4.3.9.C.3",
    "sfdu": 1650,
    "cov": 0.8,
    "cov_kind": "maximum impervious coverage (no building-coverage figure stated)",
    "stories": 3,
    "cap_units": 29,
-   "note": "3.5 stories counted as 3 full floors; 14-29 DU Site Plan (\u00a78.4.5, procedural); over 29 DU Special Permit (\u00a78.4.8), so the as-of-right ceiling is 29 DU per development"
+   "note": "3.5 stories counted as 3 full floors; 14-29 DU Site Plan (§8.4.5, procedural); over 29 DU Special Permit (§8.4.8), so the as-of-right ceiling is 29 DU per development"
   },
   "CD-3C": {
-   "cite": "Table 4.3.9.A (Large MF PL); \u00a74.3.9.C.4",
+   "cite": "Table 4.3.9.A (Large MF PL); §4.3.9.C.4",
    "sfdu": 1650,
    "cov": 0.8,
    "cov_kind": "maximum impervious coverage",
    "stories": 4,
    "cap_units": 149,
-   "note": "2 to 4 stories; 30-149 DU Site Plan (\u00a78.4.5, procedural); over 149 DU Special Permit; Main Street frontage conditions (\u00a74.3.9.G) apply"
+   "note": "2 to 4 stories; 30-149 DU Site Plan (§8.4.5, procedural); over 149 DU Special Permit; Main Street frontage conditions (§4.3.9.G) apply"
   },
   "CD-4": {
-   "cite": "Table 4.3.9.A (Large MF PL); Table 4.3.1-H; \u00a74.3.9.C.6",
+   "cite": "Table 4.3.9.A (Large MF PL); Table 4.3.1-H; §4.3.9.C.6",
    "sfdu": 500,
    "cov": 0.8,
    "cov_kind": "maximum impervious coverage",
    "stories": 6,
-   "note": "2 to 6.5 stories counted as 6 full floors; street-specific caps (e.g. Wall Street 4 stories) not applied per parcel; over 29 DU Site Plan (\u00a78.4.5), no Special Permit threshold at any size (\u00a74.3.9.C.6)"
+   "note": "2 to 6.5 stories counted as 6 full floors; street-specific caps (e.g. Wall Street 4 stories) not applied per parcel; over 29 DU Site Plan (§8.4.5), no Special Permit threshold at any size (§4.3.9.C.6)"
   },
   "CD-4W": {
-   "cite": "Table 4.3.9.A (Large MF PL); Table 4.3.1-I; \u00a74.3.9.C.6",
+   "cite": "Table 4.3.9.A (Large MF PL); Table 4.3.1-I; §4.3.9.C.6",
    "sfdu": 500,
    "cov": 0.8,
    "cov_kind": "maximum impervious coverage",
    "stories": 4,
-   "note": "2 to 4.5 stories counted as 4 full floors; density 1 DU/500 SF for developments of 4+ DU; over 29 DU Site Plan, no Special Permit threshold (\u00a74.3.9.C.6)"
+   "note": "2 to 4.5 stories counted as 4 full floors; density 1 DU/500 SF for developments of 4+ DU; over 29 DU Site Plan, no Special Permit threshold (§4.3.9.C.6)"
   },
   "CD-3W": {
-   "cite": "Table 4.3.9.A (Large MF NP, Small MF PL); Table 4.3.1-F; \u00a74.3.9.C.5",
+   "cite": "Table 4.3.9.A (Large MF NP, Small MF PL); Table 4.3.1-F; §4.3.9.C.5",
    "sfdu": 1650,
    "cov": 0.8,
    "cov_kind": "maximum impervious coverage",
@@ -67,24 +67,25 @@
   "WATER": "water polygon on the zoning layer"
  },
  "overlay_flags": {
-  "East Avenue Village District": "O-EAVD (\u00a73.3.3.B.4): village design review, no site-plan exemption (\u00a78.4.5.C); no use, density, height or parking change",
-  "East Norwalk Village TOD Zone": "O-EVTZ (\u00a73.3.3.B.4): consistency with the East Norwalk TOD Design Guidelines (external document, unread); 10% parking reduction within 1/8 mile of East Norwalk Station (Table 4.3.12.B-4); no density or height bonus",
-  "Merritt Station Village District Overlay Zone": "O-MSVD (\u00a73.3.3.B.4.e): in CD-4, Large Multifamily is not permitted in O-MSVD unless townhouse-stoop frontage or at least 50% of required frontage buildout is non-residential; North 7 Design Standards (external, unread)",
-  "Rowayton Avenue Village District": "O-RAVD (\u00a73.3.3.B.4): purpose and terms not extracted (Muse supplement 2 remainder)",
-  "Silvermine Village District": "O-STVD (\u00a73.3.3.B.4): public waterfront access must be retained or provided; Large Multifamily cell carries no asterisk, base status stands"
+  "East Avenue Village District": "O-EAVD (§3.3.3.B.4): village design review, no site-plan exemption (§8.4.5.C); no use, density, height or parking change",
+  "East Norwalk Village TOD Zone": "O-EVTZ (§3.3.3.B.4): consistency with the East Norwalk TOD Design Guidelines (external document, unread); 10% parking reduction within 1/8 mile of East Norwalk Station (Table 4.3.12.B-4); no density or height bonus",
+  "Merritt Station Village District Overlay Zone": "O-MSVD (§3.3.3.B.4.e): in CD-4, Large Multifamily is not permitted in O-MSVD unless townhouse-stoop frontage or at least 50% of required frontage buildout is non-residential; North 7 Design Standards (external, unread)",
+  "Rowayton Avenue Village District": "O-RAVD (§3.3.3.B.4): purpose and terms not extracted (Muse supplement 2 remainder)",
+  "Silvermine Village District": "O-STVD (§3.3.3.B.4): public waterfront access must be retained or provided; Large Multifamily cell carries no asterisk, base status stands"
  },
  "district_flags": {
-  "CD-4": "WS-Overlay (Wall Street) parcels are held until the WS-Overlay standards are read, and the WS-Overlay footprint is on no city GIS layer: this parcel's membership is UNREAD (route: \u00a73.3.3.B.4 WS-Overlay subsection and its map, View/34823)"
+  "CD-4": "WS-Overlay (Wall Street) parcels are held until the WS-Overlay standards are read, and the WS-Overlay footprint is on no city GIS layer: this parcel's membership is UNREAD (route: §3.3.3.B.4 WS-Overlay subsection and its map, View/34823)"
  },
  "flags_all": [
   "Per-parcel amendment chain not applied: the city depiction is frozen at the 2/19/2024 adopted map (amendments through #2026-68R, eff. 11/13/2026, including SD-MW and individual rezonings, are not on it)",
-  "Flood Hazard overlay (\u00a76.9) and Coastal Area Management (\u00a76.10) and Aquifer (City Code ch. 17) are not joined per parcel: check at brief time",
-  "PA 25-1 middle housing (2-9 DU, summary review) not counted: local codification unconfirmed; CGS \u00a78-30g is an appeals route, never priced"
+  "Flood Hazard overlay (§6.9) and Coastal Area Management (§6.10) and Aquifer (City Code ch. 17) are not joined per parcel: check at brief time",
+  "PA 25-1 middle housing (2-9 DU, summary review) not counted: local codification unconfirmed; CGS §8-30g is an appeals route, never priced"
  ],
- "parking": "\u226416 DU: not regulated (except inside the two designated traffic-mitigation areas); >16 DU: lesser of 1 per studio/1BR + 2 per 2BR+, 1.3 per DU, or a Parking Needs Assessment (#2026-38R, adopted 6/17/2026); CD-4/CD-4W over 16 DU may pay a fee-in-lieu of $20,000 per space (\u00a74.3.12.B.6)",
- "parking_source": "Norwalk Zoning Regulations \u00a74.3.12 as amended by #2026-38R",
+ "parking": "≤16 DU: not regulated (except inside the two designated traffic-mitigation areas); >16 DU: lesser of 1 per studio/1BR + 2 per 2BR+, 1.3 per DU, or a Parking Needs Assessment (#2026-38R, adopted 6/17/2026); CD-4/CD-4W over 16 DU may pay a fee-in-lieu of $20,000 per space (§4.3.12.B.6)",
+ "parking_source": "Norwalk Zoning Regulations §4.3.12 as amended by #2026-38R",
  "town_lines": [
-  "Workforce housing \u00a76.12: 3-9 DU one unit at \u226480% SMI or a 1% construction-cost fee; 10+ DU at least 10% at \u226460% SMI (parking then capped at 1 per DU) or \u226480% SMI plus the 1% fee; deed-restricted in perpetuity; a rule, not priced here"
+  "Workforce housing §6.12: 3-9 DU one unit at ≤80% SMI or a 1% construction-cost fee; 10+ DU at least 10% at ≤60% SMI (parking then capped at 1 per DU) or ≤80% SMI plus the 1% fee; deed-restricted in perpetuity; a rule, not priced here",
+  "Adopted-map check Dec 24, 2026: Norwalk Zoning Map effective Oct 16, 2026; 156 of 161 briefs match by sheet colour (CD-4, CD-3C, CD-3, CD-3W, CD-4W); 5 held on district lines; overlay status not sourced"
  ],
  "backbone": {
   "kind": "ct_cama",
@@ -99,5 +100,498 @@
   "since": "2023-01-01",
   "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
   "remarks_is_parcel_id": true
+ },
+ "parcel_flags": {
+  "5-71-3-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-35-20-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "PENN-CEN": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-37-2-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-40-19-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-72-1-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-40-21-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-68-8-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-69-1-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-21-174-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-48A-40-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-22C-41-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-41-12-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-24-8-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-37-32-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-22A-4-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-17-90-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-55-22-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-8-1-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-38A-22-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-55-4-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-76A-5-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-73A-1-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-57-11-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-58-22-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-72-36-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-17-4B-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-35-21-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-65-120-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-67-10-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-70-2-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-86-9-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-38A-5A-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-19-13B-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-42-4-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-25-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-41-10-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-72-35-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-71-26-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-73A-6-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-53-6-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-17-5-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-64-245-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-4-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-38A-40-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-64-42-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-38A-25-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-27-20-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-76-29-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-66-4-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-20-41-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-17-277-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-9-23-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-72-47-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-72-41-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-41-5-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-25-6-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-23-16-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-67-11-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-10-124-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-9-7-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-84-20-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "6-13C-6-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-45-11-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-37-24-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-38A-49-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-9-6-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-61-2-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-61-1-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-64-15-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-67-11A-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-68-17-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-9-4-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-24-5-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-64-12-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-55-5-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-24-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-9-9-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-92-15-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-51-12-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-60-3-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-56-2-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-87-17-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-9-24-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-41-11-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-55-2-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-40-26-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-26-2-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-35-27-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-64-34A-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-92-14-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-58-24-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-24-3-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-64-17-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-87-2-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-41-13-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-7-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-86-8-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-38A-43-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-76-38-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-59-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-9-48-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-75-19-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-75-20-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-1-6A-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-75-167-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-25-12-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-36-51-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-35-3A-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-76-26-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "3-15-2-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-55-3-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-65-313-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-38A-33-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-85-1-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-20-54-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-83-75-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-87-1-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-43-27-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "3-15-17-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-49-60B-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-33-17-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-75-56-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-68-33-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-35-121-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-81A-46-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-28-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "6-1D-17-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-68-5-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-40-25A-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-8-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-49-60A-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-55-15-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-75-51-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-75-127-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-57-4-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-67-6-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-40-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-41-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-11-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-58-2-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "3-9-14-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-92-4-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-76-19-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-65-77-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-76-31-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "5-65-117-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "3-55-9-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-43-13-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-43-1-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-43-12-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-60-9-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-43-9-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-43-22-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-36A-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-37-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-43-24-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "6-1D-15-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "2-43-25-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "1-29-36-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ],
+  "6-13C-16-0": [
+   "Overlay status NOT SOURCED per parcel: the sheet's overlay hatching (WSOD, STVD, Views and Vistas) was not read parcel by parcel"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "City of Norwalk Zoning Map, effective October 16, 2026 (DocumentCenter 32441)",
+  "adopted": "Building Zone Regulations Art. 2, §2.1.3 (the map is part of the regulations) and §2.1.7 (official map certified on file with the Town Clerk; the published PDF carries no signature block)",
+  "file": "bounty/inbox/maps/norwalk/norwalk-zoning-map-effective-2026-10-16-documentcenter-32441.pdf",
+  "method": "city 2024 layer outline registered on the sheet's coloured area, then refined by maximizing the colour match over 6,000 parcel points (99.0% agreement); district colours derived from the sheet itself; each brief read by the majority district colour within 4 and 10 px at 150 dpi, with close-ups where colours mix",
+  "date": "2026-12-24",
+  "caveat": "post-sheet: SD-MW Manresa Wild (approved Oct 21, 2026; Longshore Ave 0 and 3, not briefs); regulations text revised effective Dec 11, 2026"
  }
 }
