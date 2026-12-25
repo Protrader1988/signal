@@ -374,5 +374,16 @@
   "method": "labeled record basis: two county compilation services read at each brief parcel, every force-of-law item applied on top, overlay status per parcel from the evidence pack",
   "date": "2026-12-24",
   "caveat": "check against the adopted sheet to follow if the municipality ever publishes it"
- }
+ },
+ "data_gaps": [
+  {
+   "gap": "Pleasantville law-to-parcel crosswalk: PROVEN ZERO, a structural data gap, not unfinished matching",
+   "detail": "258 lot listings extracted from the DOS-filed laws (L.L. No. 3-1999, No. 13-1999, No. 8-2007) matched against every current PRINTKEY: 0 of 258 match. The laws use the old Village tax map sections; current keys are Mount Pleasant sections 99.xx and 106.x, with no transformation between systems. Positive control: L.L. No. 5-2019's modern-format key matches the live layer exactly.",
+   "routes": [
+    "a published old-to-new tax map concordance",
+    "a geographic join against the laws' Figure maps"
+   ],
+   "source": "Muse, Dec 25, 2026 (pleasantville-crosswalk-1999-2007.csv)"
+  }
+ ]
 }

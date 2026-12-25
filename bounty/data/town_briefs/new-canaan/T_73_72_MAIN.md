@@ -1,6 +1,6 @@
 # 22 EAST AVE MAIN (T/73/72/MAIN), Town of New Canaan, CT
 
-**HELD: built Dec 25, 2026 on the verified pack; not live until Muse verifies this build and Nikko releases it.**
+**LIVE: released by Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically) on 2026-12-25 after Muse's verification.**
 
 ## 1. Site
 - Parcel T/73/72/MAIN; lot 17,293 SF (GIS polygon area of the CAMA parcel layer); land use Residential; owner of record 22 EAST CONDOMINIUM (CT OPM / CT GIS Office Connecticut CAMA and Parcel Layer (municipal CAMA and parcels collected through the COGs) (last edited 2026-11-12))

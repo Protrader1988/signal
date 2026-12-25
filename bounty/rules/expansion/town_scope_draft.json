@@ -693,10 +693,13 @@
      "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 62 briefs and finder rows, HELD for Muse's verification and Nikko's release",
      "history": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side",
      "slug": "new-canaan",
-     "state": "BUILT-HELD",
+     "state": "RELEASED",
      "pack": "bounty/rules/expansion/towns/new-canaan_rules.json",
      "briefs": 64,
-     "released": null
+     "released": {
+      "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+      "date": "2026-12-25"
+     }
     },
     {
      "town": "Ridgefield",
