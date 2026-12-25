@@ -9,7 +9,7 @@
  "unit_divisor": 795,
  "districts": {
   "OSV:MF-1": {
-   "cite": "Village Ch. 270 Table A-2 (multifamily p), Table B-2, \u00a7270-11",
+   "cite": "Village Ch. 270 Table A-2 (multifamily p), Table B-2, §270-11",
    "sfdu": 3600,
    "cov": 0.2,
    "stories": 2,
@@ -24,7 +24,7 @@
    "note": "1,000 SF of lot per 1BR unit (1,500 2BR / 3,000 3BR / 3,600 4+BR): units at one bedroom each, an upper bound; 6 stories / 70 ft (Hudson Street frontage: no more than 10 ft above the west curb); coverage 20%"
   },
   "OST:MF": {
-   "cite": "Town Ch. 200 \u00a7200-16A(2), \u00a7200-22",
+   "cite": "Town Ch. 200 §200-16A(2), §200-22",
    "sfdu": 5500,
    "cov": 0.2,
    "stories": 2,
@@ -32,16 +32,16 @@
    "note": "4,000 SF per unit plus 1,500 SF per bedroom: 5,500 SF per 1BR unit (an upper bound); 2.5 stories counted as 2; coverage 20%; 400 SF children's play area per unit"
   },
   "OST:NC": {
-   "cite": "Town Ch. 200 \u00a7200-17A(11), \u00a7200-23",
+   "cite": "Town Ch. 200 §200-17A(11), §200-23",
    "sfdu": 5000,
    "cov": 0.3,
    "stories": 2,
    "minlot": 15000,
    "bsf_cap": 12000,
-   "note": "5,000 SF of lot per unit (6 units need 30,000 SF); 12,000 SF aggregate floor-area cap per lot; site plan approval (\u00a7200-50, procedural)"
+   "note": "5,000 SF of lot per unit (6 units need 30,000 SF); 12,000 SF aggregate floor-area cap per lot; site plan approval (§200-50, procedural)"
   },
   "OST:GB": {
-   "cite": "Town Ch. 200 \u00a7200-18A(18) importing \u00a7\u00a7200-16A(2)-(4), 200-22",
+   "cite": "Town Ch. 200 §200-18A(18) importing §§200-16A(2)-(4), 200-22",
    "sfdu": 5500,
    "cov": 0.2,
    "stories": 2,
@@ -49,13 +49,13 @@
    "note": "MF density imported: 5,500 SF per 1BR unit (upper bound); the Planning Board may modify width, depth, yards, open space and coverage at site plan (discretionary, not priced)"
   },
   "OST:N-C": {
-   "cite": "Town Ch. 200 \u00a7200-17A(11), \u00a7200-23",
+   "cite": "Town Ch. 200 §200-17A(11), §200-23",
    "sfdu": 5000,
    "cov": 0.3,
    "stories": 2,
    "minlot": 15000,
    "bsf_cap": 12000,
-   "note": "5,000 SF of lot per unit (6 units need 30,000 SF); 12,000 SF aggregate floor-area cap per lot; site plan approval (\u00a7200-50, procedural) (county label 'N-C' = Town NC)"
+   "note": "5,000 SF of lot per unit (6 units need 30,000 SF); 12,000 SF aggregate floor-area cap per lot; site plan approval (§200-50, procedural) (county label 'N-C' = Town NC)"
   }
  },
  "excluded": {
@@ -79,8 +79,8 @@
   "OST:R-7.5": "one-family district (verified exclusion)",
   "OST:R-5": "one-family district (verified exclusion)",
   "OST:R-80": "one-family district (verified exclusion)",
-  "OST:GB-1": "warehouse / utility / Town uses only (\u00a7200-18.1)",
-  "OST:BE": "residences prohibited (\u00a7200-19.1F(1))"
+  "OST:GB-1": "warehouse / utility / Town uses only (§200-18.1)",
+  "OST:BE": "residences prohibited (§200-19.1F(1))"
  },
  "held_districts": {
   "OST:MF-I": "multiple dwellings permitted as in MF, but no MF-I bulk table exists in the published code (G-1): use-only, never priced",
@@ -93,17 +93,18 @@
   "OSV:PW-a": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
   "OSV:PW-b": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
   "OSV:PW-c": "residential dwelling units are a CONDITIONAL use ('c', Table A-1), not as-of-right; not priced",
-  "OSV:P-O": "conditional residential (\u00a7270-17C); not priced",
-  "OST:O-RM": "county label 'O-RM' is not one of the 16 districts in \u00a7200-4 (O-RB / O-RE are); resolve against the adopted map"
+  "OSV:P-O": "conditional residential (§270-17C); not priced",
+  "OST:O-RM": "county label 'O-RM' is not one of the 16 districts in §200-4 (O-RB / O-RE are); resolve against the adopted map"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map chain before any decision",
-  "Village DO/CA optional overlay (\u00a7270-15.1) is elective and provisional; not priced"
+  "Village DO/CA optional overlay (§270-15.1) is elective and provisional; not priced"
  ],
- "parking": "Village: Table C-4 multifamily 1.0 studio / 1.5 1BR / 2.0 2BR+ (MF-1) and 1.25 / 1.5 / 2.0 (MF-2); Village payment-in-lieu of parking applies only in VC / SP-N / NC-2 (\u00a7270-30A(12)); Town: 2 per unit plus 0.5 per bedroom over 2 (\u00a7200-29A(1)), no fee-in-lieu",
- "parking_source": "Village Ch. 270 Appendix C; Town Ch. 200 \u00a7200-29",
+ "parking": "Village: Table C-4 multifamily 1.0 studio / 1.5 1BR / 2.0 2BR+ (MF-1) and 1.25 / 1.5 / 2.0 (MF-2); Village payment-in-lieu of parking applies only in VC / SP-N / NC-2 (§270-30A(12)); Town: 2 per unit plus 0.5 per bedroom over 2 (§200-29A(1)), no fee-in-lieu",
+ "parking_source": "Village Ch. 270 Appendix C; Town Ch. 200 §200-29",
  "town_lines": [
-  "Affordable: Village Ch. 62: 6+ units set aside 10% at \u226480% Westchester median (+10% density bonus, +15% where low-income); Town Art. VI: 10+ units at least 10% BMR (one BMR unit at 5-9), rental \u226460% AMI, 50-year term, no fee-in-lieu, mandatory density bonus (\u00a7200-34); rules, not priced here"
+  "Affordable: Village Ch. 62: 6+ units set aside 10% at ≤80% Westchester median (+10% density bonus, +15% where low-income); Town Art. VI: 10+ units at least 10% BMR (one BMR unit at 5-9), rental ≤60% AMI, 50-year term, no fee-in-lieu, mandatory density bonus (§200-34); rules, not priced here",
+  "Adopted-map check Dec 24, 2026: Town of Ossining Zoning Map (rev. Aug 26, 2014) with Attachment 1; 20 GB and 1 MF briefs match; 24 Old Albany Post Rd reads BE by L.L. No. 3-2014; post-sheet laws applied by their text; the Village of Ossining brief is held (the Town sheet does not govern it)"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -117,5 +118,35 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "parcel_districts": {
+  "80.14-2-13": "OST:BE",
+  "80.15-1-4.1": "OST:BE",
+  "89.08-1-83": "OST:MF",
+  "80.14-1-30": "OST:NC",
+  "80.14-1-28": "OST:NC"
+ },
+ "parcel_districts_basis": {
+  "80.14-2-13": "BE by force of L.L. No. 3-2014 (adopted Aug 26, 2014; General Electric Co.; Sec. 80.14, Block 2, Lot 13, R-5 to BE), the sheet's own revision date; earlier L.L. No. 4-2003 had moved 24 Old Albany Post Rd from NC to R-5; the county layer's N-C is superseded",
+  "80.15-1-4.1": "BE by force of L.L. No. 3-2014 (adopted Aug 26, 2014; General Electric Co.; Sec. 80.15, Block 1, Lot 4.1, R-30 to BE)",
+  "89.08-1-83": "MF by force of L.L. No. 3-2024 (adopted Sep 24, 2024; 40 Croton Dam Rd, tax lot 89.08-1-83, R-15 to MF), after the sheet's Aug 26, 2014 revision",
+  "80.14-1-30": "NC by force of L.L. No. 6-2017 (adopted Oct 3, 2017; 37A Old Albany Post Rd, tax parcel 80.14-1-30, GB-1 to NC)",
+  "80.14-1-28": "NC by force of L.L. No. 6-2017 (adopted Oct 3, 2017; 39 Old Albany Post Rd, tax parcel 80.14-1-28, GB-1 to NC)"
+ },
+ "parcel_flags": {
+  "90.06-1-1": [
+   "Tier 3 Solar Energy System Floating Zone applied by L.L. No. 4-2020 (Dec 8, 2020); underlying district unchanged"
+  ],
+  "81.18-2-1": [
+   "Tier 2 Battery Energy Storage System Floating Zone applied by L.L. No. 3-2021 (Apr 27, 2021); underlying district unchanged"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "Town of Ossining Zoning Map, revised through August 26, 2014 (Frederick P. Clark Associates; ArcMap PDF)",
+  "adopted": "Chapter 200 with Attachment 1 (zoning map amendments, Supplement 11, Sep 2024, read in full)",
+  "file": "bounty/inbox/maps/ossining/ossining-town-zoning-map-rev-2014-08-26.pdf",
+  "method": "county Town district lines registered on the sheet's red district lines (similarity fit at 30 dpi, 75% within 3 px); each brief read by eye at 200 dpi against the sheet's printed district labels, with close-ups for the four points nearest a line (45 to 120 ft from it)",
+  "date": "2026-12-24",
+  "caveat": "no certification or signature on the face; post-sheet laws apply by their text: L.L. No. 6-2017 (37A and 39 Old Albany Post Rd to NC), L.L. No. 4-2020 (solar floating zone), L.L. No. 3-2021 (BESS floating zone), L.L. No. 3-2024 (40 Croton Dam Rd to MF); L.L. No. 3-2014 (GE parcels to BE) adopted on the sheet's revision date and applied by its text; the L.L. No. 1-2017 conflict is resolved (no other parcel rezoned)"
  }
 }
