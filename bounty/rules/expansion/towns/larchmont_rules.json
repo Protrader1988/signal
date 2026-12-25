@@ -2,20 +2,20 @@
  "town": "Larchmont",
  "state": "NY",
  "name": "Village of Larchmont, NY",
- "verified": "Muse verification 2026-12-12 (larchmont-verification-2026-12-12.md): firm MF and RB; RC provisional (\u00a7381-39D unread); no FAR for multifamily.",
+ "verified": "Muse verification 2026-12-12 (larchmont-verification-2026-12-12.md): firm MF and RB; RC provisional (§381-39D unread); no FAR for multifamily.",
  "district_field": "county_zoning_ecode",
  "district_basis": "Westchester County Zoning_ecode compilation (MUN 'LAR'; last edited 2022-05-03), spatial join at each parcel's representative point: COUNTY DEPICTION",
  "unit_divisor": 795,
  "districts": {
   "MF": {
-   "cite": "MF A(5) (multifamily dwellings P), \u00a7381-39C; Attachment 2 MF column",
+   "cite": "MF A(5) (multifamily dwellings P), §381-39C; Attachment 2 MF column",
    "sfdu": 1500,
    "cov": 0.35,
    "stories": 2,
    "note": "1,500 SF of lot per family; principal coverage 35%; 2.5 stories / 30 ft counted as 2; not more than 20 units per building (groups of buildings allowed); 100 SF enclosed recreation space per unit"
   },
   "RB": {
-   "cite": "RB A(7) (multifamily P), \u00a7381-39C; Attachment 2 footnote (2) multifamily override",
+   "cite": "RB A(7) (multifamily P), §381-39C; Attachment 2 footnote (2) multifamily override",
    "sfdu": 1000,
    "cov": 0.35,
    "stories": 2,
@@ -33,14 +33,16 @@
   "W": "verified exclusion"
  },
  "held_districts": {
-  "RC": "PROVISIONAL: \u00a7381-39D unread (U3); footnote (2) scope to RC unclear"
+  "RC": "PROVISIONAL: §381-39D unread (U3); footnote (2) scope to RC unclear"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
  ],
- "parking": "payment in lieu of parking exists (\u00a7381-65) with no dollar figure in the code; parking schedule printed as spaces only once read (UNREAD here)",
- "parking_source": "Larchmont Ch. 381 \u00a7381-65",
- "town_lines": [],
+ "parking": "payment in lieu of parking exists (§381-65) with no dollar figure in the code; parking schedule printed as spaces only once read (UNREAD here)",
+ "parking_source": "Larchmont Ch. 381 §381-65",
+ "town_lines": [
+  "Adopted-map check Dec 24, 2026: Map of Village of Larchmont (rev. Jan 24, 2000); 23 of 25 briefs match; 2001 Palmer Ave reads RC (corrected, not priced); 6-14-567 held"
+ ],
  "backbone": {
   "kind": "westchester_county",
   "basis": "Westchester County MunicipalTaxParcels_Query parcel layer",
@@ -53,5 +55,19 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "parcel_districts": {
+  "6-2-370": "RC"
+ },
+ "parcel_districts_basis": {
+  "6-2-370": "RC on the adopted Map of Village of Larchmont (rev. Jan 24, 2000): the lot sits east of the sheet's RB/RC line at Palmer Ave, inside the RC area (about 80 ft from the west line, 45 ft from the north line); the county layer shows RB"
+ },
+ "adopted_map_check": {
+  "map": "Map of Village of Larchmont, New York (1955, revised through January 24, 2000)",
+  "adopted": "the Zoning Map referred to in §381-9 and adopted as part of §381-13 (Chapter 381)",
+  "file": "bounty/inbox/maps/larchmont/larchmont-map-of-village-of-larchmont-1955-rev-jan-24-2000.pdf",
+  "method": "county district lines registered on the sheet's heavy district lines (similarity fit at 50 dpi, about 44 degrees of rotation; local refinement at 200 dpi: 85% within 3 px); each brief read by eye on the overlay, with close-ups at the Palmer Ave RB/RC line, the Boston Post Rd strip west of Winans St and the Woodland Ave MF block",
+  "date": "2026-12-24",
+  "caveat": "the sheet runs through January 24, 2000; L.L. No. 8-2017 (Parcel 6-2-63 to RC) is the only later map amendment in the Chapter DL list and applies by its text; R-20 is listed in §381-13 but not drawn on the sheet"
  }
 }

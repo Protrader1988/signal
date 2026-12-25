@@ -615,5 +615,25 @@
     "why": "51 N Broadway: the adopted sheet draws the M2/RR line through the block south of Dixon St just west of the North Broadway frontage, so the lot's Broadway frontage reads RR (not priced) and its rear reads M2; the lot point sits about 50 ft west of that line, and the snapshot has no lot polygon to measure the M2 part, so the lot is not priced on its whole area"
    }
   }
+ },
+ "larchmont": {
+  "released": true,
+  "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+  "date": "2026-12-24",
+  "verified_by": "Claude (adopted-map check)",
+  "scope": "25 depiction briefs checked against the adopted map (rev. Jan 24, 2000): 23 match (22 RB, 1 MF); 1 corrected RB to RC (2001 Palmer Ave, RC not priced); 1 held by name (6-14-567, no address, about 18 ft from the RB line at the Boston Post Rd utility site); 20 North Ave matches RB at about 24 ft from the RC line",
+  "basis": "sheet registered on the county district lines; district read by eye on the overlay and close-ups",
+  "open_items": [
+   "6-14-567: parcel point about 18 ft from the RB line; needs the lot polygon",
+   "RC density text (§381-39D) still unread, so RC stays unpriced"
+  ],
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
+  "held_parcels": {
+   "6-14-567": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "6-14-567 (no address; Boston Post Rd at the utility station): the parcel point sits about 18 ft from the sheet's RB line; district not readable on the sheet"
+   }
+  }
  }
 }
