@@ -61,7 +61,9 @@
  ],
  "parking": "per §310-70A(1) (spaces only)",
  "parking_source": "Scarsdale Ch. 310 §310-70A(1)",
- "town_lines": [],
+ "town_lines": [
+  "Adopted-map check Dec 24, 2026: Official Zoning Map, Village of Scarsdale, effective May 1, 2019 (§310-4); all 17 briefs match by fill colour and by eye. CAVEAT: the posted copy's Village Clerk signature and date-adopted lines are blank"
+ ],
  "backbone": {
   "kind": "westchester_county",
   "basis": "NYS GIS Program Office Westchester County Parcels layer (NYS Tax Parcels program)",
@@ -183,7 +185,20 @@
  "parcel_envelopes_geometry": "bounty/inbox/scarsdale-parcel-geometry-2026-12-24.md (NYS Tax Parcels Public, layer 1, EPSG:2263, queried Dec 24, 2026): all five minimum-area rectangles reproduce the whole-foot inputs; lot areas are the service's CALC_ACRES x 43,560",
  "parcel_flags": {
   "18.02.88A": [
-   "Lot-area basis named: the envelope rests on the service's CALC_ACRES area, 37,891 SF; the net area of the polygon the service returns is 37,869 SF (a 39,169 SF outer ring less 13 inner rings of 100 SF each, origin unstated). On the net area the envelope is 97,572 SF, 56 SF (0.06%) below the filed 97,628 SF (geometry record, Dec 24, 2026)"
+   "Lot-area basis named: the envelope rests on the service's CALC_ACRES area, 37,891 SF; the net area of the polygon the service returns is 37,869 SF (a 39,169 SF outer ring less 13 inner rings of 100 SF each, origin unstated). On the net area the envelope is 97,572 SF, 56 SF (0.06%) below the filed 97,628 SF (geometry record, Dec 24, 2026)",
+   "L.L. No. 7-2013 (Nov 12, 2013) rezoned the adjoining Village-owned land (Section 18, Block 2, Lots 89 and 90, plus 5,715 SF of adjacent land) to Business A; that land is leased to this property and carries its driveway, sign, part of its parking and its utilities (L.L. No. 7-2013 Section 1); the envelope here is figured on this lot only"
+  ],
+  "02.05.2A.2": [
+   "Missed-brief check: Christie Pl (70,133 SF, class 330, no owner on the roll) reads PUD-1.4 on the sheet (fill matches the legend swatch exactly; county A-3); it appears to be the base lot of the built Christie Place PUD (condo units 02.05.2A1...); no brief is built until its ownership and use are read"
   ]
+ },
+ "adopted_map_check": {
+  "map": "Official Zoning Map, Village of Scarsdale (MRB group)",
+  "adopted": "effective map date May 1, 2019 (printed); §310-4 adopts the 'Official Zoning Map' dated Dec 22, 1964, updated Jan 21, 2013, filed with the Village Clerk",
+  "latest_amendment_on_sheet": "effective May 1, 2019; the only Disposition List map law, L.L. No. 7-2013, rezoned Village-owned land beside 2-4 Weaver St to Business A",
+  "file": "bounty/inbox/maps/scarsdale/scarsdale-official-zoning-map-effective-2019-05-01.pdf (Village DocumentCenter item 139)",
+  "method": "county outline registered on the edge of the sheet's filled area (similarity fit; overlay checked by eye against the district fills); every parcel classified by its fill colour against the sheet's legend swatches; every brief also read by eye",
+  "date": "2026-12-24",
+  "caveat": "the posted copy's Village Clerk signature and date-adopted lines are blank; the code text dates the map to the Jan 21, 2013 update while the sheet is effective May 1, 2019"
  }
 }
