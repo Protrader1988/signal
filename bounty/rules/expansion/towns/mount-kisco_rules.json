@@ -8,7 +8,7 @@
  "unit_divisor": 795,
  "districts": {
   "RM-10": {
-   "cite": "\u00a7110-12B(1)(c), C(2)",
+   "cite": "§110-12B(1)(c), C(2)",
    "sfdu": 1500,
    "cov": 0.25,
    "stories": 2,
@@ -16,7 +16,7 @@
    "note": "permitted on sites of 10,000 SF or more; 2.5 stories or 35 ft counted as 2 floors; building coverage 25%; net lot area per unit (gross lot used here)"
   },
   "RM-12": {
-   "cite": "\u00a7110-13B(1)(e), C(3)",
+   "cite": "§110-13B(1)(e), C(3)",
    "sfdu": 4500,
    "cov": 0.3,
    "stories": 2,
@@ -24,7 +24,7 @@
    "note": "SIZE-CONDITIONED: permitted only on sites of 40,000 SF or more (special permit below); 2.5 stories counted as 2"
   },
   "RM-29": {
-   "cite": "\u00a7110-14B(1)(e), C(3)",
+   "cite": "§110-14B(1)(e), C(3)",
    "sfdu": 1500,
    "cov": 0.3,
    "stories": 6,
@@ -32,7 +32,7 @@
    "note": "SIZE-CONDITIONED: permitted only on sites of 40,000 SF or more; 6 stories or 70 ft; C(1) prints both a tiered and a flat 30% coverage (flat 30% applied)"
   },
   "CN": {
-   "cite": "\u00a7110-18B(1)(k), C(7) (townhouse route)",
+   "cite": "§110-18B(1)(k), C(7) (townhouse route)",
    "sfdu": 2500,
    "cov": 0.35,
    "stories": 3,
@@ -60,22 +60,23 @@
   "CD-2": "no 6+ general multifamily as-of-right (verified exclusion)",
   "RD": "no 6+ general multifamily as-of-right (verified exclusion)",
   "PD": "no 6+ general multifamily as-of-right (verified exclusion)",
-  "SC": "no residential use (\u00a7110-24.1; verified exclusion)",
-  "GC": "no multifamily use (\u00a7110-25; verified exclusion)",
-  "R": "Recreation District (\u00a7110-27; verified exclusion)"
+  "SC": "no residential use (§110-24.1; verified exclusion)",
+  "GC": "no multifamily use (§110-25; verified exclusion)",
+  "R": "Recreation District (§110-27; verified exclusion)"
  },
  "held_districts": {
-  "CL-1": "firm townhouse route (\u00a7110-19.1) but not on the pre-2019 county depiction",
-  "DO": "Downtown Overlay (\u00a7110-27.4) opt-in firm route; not on the county depiction"
+  "CL-1": "firm townhouse route (§110-19.1) but not on the pre-2019 county depiction",
+  "DO": "Downtown Overlay (§110-27.4) opt-in firm route; not on the county depiction"
  },
  "flags_all": [
   "District from the pre-2019 county depiction: the 2019 rezoning areas (L.L. 1-2019) are not on it; verify against the adopted map before any decision",
-  "Downtown Overlay (opt-in, \u00a7110-27.4) may apply to downtown parcels; not joined per parcel"
+  "Downtown Overlay (opt-in, §110-27.4) may apply to downtown parcels; not joined per parcel"
  ],
- "parking": "multifamily studio 1.25 / 1BR 1.5 / 2BR 2.0 / 3BR 2.0 spaces per unit plus 0.25 guest per unit (Attachment 2 via \u00a7110-28K(1)); Downtown Overlay opt-in sites 1 per unit plus 0.25 per bedroom",
- "parking_source": "Mount Kisco Ch. 110 \u00a7110-28 and Attachment 2",
+ "parking": "multifamily studio 1.25 / 1BR 1.5 / 2BR 2.0 / 3BR 2.0 spaces per unit plus 0.25 guest per unit (Attachment 2 via §110-28K(1)); Downtown Overlay opt-in sites 1 per unit plus 0.25 per bedroom",
+ "parking_source": "Mount Kisco Ch. 110 §110-28 and Attachment 2",
  "town_lines": [
-  "Inclusionary: none (no mandatory set-aside, AMI band or housing fee-in-lieu in the code, verified)"
+  "Inclusionary: none (no mandatory set-aside, AMI band or housing fee-in-lieu in the code, verified)",
+  "Adopted-map check Dec 24, 2026: Zoning District Map (rev. Aug 5, 2019); all 16 briefs match; 1 Main St reads CB-1 by L.L. No. 2-2020; the 461 Lexington Ave / 634 Main St swap flagged by L.L. No. 2-2026"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -89,5 +90,27 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "parcel_districts": {
+  "69.73-2-20": "CB-1"
+ },
+ "parcel_districts_basis": {
+  "69.73-2-20": "CB-1 throughout by force of L.L. No. 2-2020 (map dated Aug 3, 2020): tax parcel 69.73-2-20, 1 Main St, from split CB-1 and RM-10 to CB-1; the county layer's RM-10 is superseded"
+ },
+ "parcel_flags": {
+  "80.64-2-15": [
+   "L.L. No. 2-2026 (adopted Aug 3, 2026; map dated July 20, 2026): portions of 461 Lexington Ave changed from CL-1 to PD in a land swap with 634 Main St; only the swapped portions changed"
+  ],
+  "80.64-2-6": [
+   "L.L. No. 2-2026 (adopted Aug 3, 2026; map dated July 20, 2026): portions of 634 Main St changed from PD to CL-1 in a land swap with 461 Lexington Ave; only the swapped portions changed"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "Zoning District Map, Village/Town of Mount Kisco (January 8, 2019, revised August 5, 2019)",
+  "adopted": "the Zoning Map adopted by the Village Board as part of the Zoning chapter",
+  "file": "bounty/inbox/maps/mount-kisco/mount-kisco-zoning-map-rev-2019-08-05.pdf",
+  "method": "county outline registered on the edge of the sheet's coloured area (similarity fit at 30 dpi, 87% within 2 px); each brief read by eye at 150 dpi and by sampling the sheet's fill colour at the parcel point against the district colours (RM-10 orange, RM-12 brown, RM-29 tan, CN salmon)",
+  "date": "2026-12-24",
+  "caveat": "post-sheet laws apply by their text: L.L. No. 2-2020 (1 Main St to CB-1 throughout) and L.L. No. 2-2026 (swapped portions of 461 Lexington Ave and 634 Main St)"
  }
 }
