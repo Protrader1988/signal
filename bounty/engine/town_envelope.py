@@ -52,7 +52,7 @@ def stories_from_ft(h): return 1 + int((h - 12) // 10)
 FB_YK = {  # footprint: lot less the required yard, taken inward on every side because the parcel record does not say which line is the rear (conservative)
  "D-MX": dict(cite="Table 43-8 (base height 66 ft unless Map B; front, side and side-front build-to 0; rear 10 ft residential; §43-221A); Map B tower heights not priced", h=66, yard=10, cov=None),
  "UR-HD": dict(cite="Table 43-9, UR-HD apartment house (66 ft unless Map B; build-to 0 per Map C; interior side 0; rear 20 ft; no lot area, width or coverage limit)", h=66, yard=20, cov=None),
- "L-MX": dict(cite="Art. XX §43-238 (base height 65 ft unless Map G; 12,000 SF residential tower footprint above 65 ft) and Table 43-3 (coverage 70%)", h=65, yard=0, cov=0.70),
+ "L-MX": dict(cite="Art. XX §43-238 (base height 65 ft unless Map G; 12,000 SF residential tower footprint above 65 ft) and Table 43-3 (43 Attachment 3, amended through Ord. No. 4-2025: L-MX building coverage 70%, front yard 0, rear yard 10 ft, FAR none)", h=65, yard=10, cov=0.70),
 }
 FB_PC = {  # Port Chester character districts: Tables 345.405.A-x as now codified (bounty/inbox/port-chester-345-405-current-ecode360.txt), checked Dec 18 against Article 4 (Tables J-1 / J-2)
  "CD-4": dict(cite="Table 345.405.A-5 as now codified (3 stories max; impervious surface 70% max; side 7 ft one / 10 ft total; rear 3 ft, 15 ft if lot depth > 120 ft)", st=3, yard=7, deep_rear=15, cov=0.70),
@@ -100,7 +100,7 @@ def env_fb(r, g, lot, stories):
         if r["cov"] * lot < fp: fp = r["cov"] * lot
         parts.append(f"coverage cap {r['cov']:.0%}")
     bsf = fp * stories; u = math.floor(bsf / DIV)
-    return u, bsf, (f"{r['cite']}: FORM-BASED MASSING CONVENTION (Dec 17, 2026; HELD for Muse's verification): footprint {fp:,.0f} SF ({'; '.join(parts) or 'full lot'}) x {stories} stories = {bsf:,.0f} SF; units at the 795 SF/unit divisor")
+    return u, bsf, (f"{r['cite']}: FORM-BASED MASSING CONVENTION (Dec 17, 2026: 12 ft ground floor, upper floors at 10 ft each, yards per the code taken inward; a convention, not a code figure): footprint {fp:,.0f} SF ({'; '.join(parts) or 'full lot'}) x {stories} stories = {bsf:,.0f} SF; units at the 795 SF/unit divisor")
 def env_far(r, lot):
     if lot < r.get("minlot", 0): return None, None, f"below the {r['minlot']:,} SF minimum lot ({r['cite']})"
     if r.get("upper_only"):
