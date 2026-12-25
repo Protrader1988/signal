@@ -810,12 +810,15 @@
      "town": "Hoboken",
      "order": 5,
      "pack": "bounty/rules/expansion/towns/hoboken_rules.json",
-     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 76 briefs and finder rows, HELD for Muse's verification and Nikko's release",
+     "zoning": "Zoning verified by Muse against own code; BUILT Dec 14 on the Doctrine v2 town schema: 76 briefs and finder rows, HELD for Muse's verification and Nikko's release || Dec 24, 2026: RELEASED on the adopted-map check (Feb 5, 2020 sheet): 74 of 76 match; 2 Willow Court lots held for J-94",
      "history": "VERIFIED by Muse against own live code (fetch pack + 2026-12-12 supplements); corrections ingested in town_corrections.json; pack not yet built on Claude side",
      "slug": "hoboken",
-     "state": "BUILT-HELD",
+     "state": "RELEASED",
      "briefs": 76,
-     "released": null
+     "released": {
+      "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+      "date": "2026-12-24"
+     }
     },
     {
      "town": "Weehawken",
