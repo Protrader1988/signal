@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T20:05:35Z",
+ "generated_utc": "2026-12-25T20:22:39Z",
  "verdict": "CONFLICTS",
  "count": 89,
  "acris_good_through": "2026-11-30",
@@ -89,10 +89,10 @@
   {
    "check": "status",
    "file": "evaluated.csv",
-   "row": 86,
+   "row": 85,
    "bbl": "2032730109",
    "address": "2800 Webster Avenue",
-   "detail": "ledger says SOLD (2026-06-11) but evaluated.csv line 86 still carries it",
+   "detail": "ledger says SOLD (2026-06-11) but evaluated.csv line 85 still carries it",
    "fix": "mark SOLD in evaluated.csv (or remove from targets)"
   },
   {
@@ -107,10 +107,10 @@
   {
    "check": "status",
    "file": "evaluated.csv",
-   "row": 109,
+   "row": 108,
    "bbl": "2032710079",
    "address": "3817 Bailey Ave",
-   "detail": "ledger says UNDER CONTRACT (date ?) but evaluated.csv line 109 still carries it",
+   "detail": "ledger says UNDER CONTRACT (date ?) but evaluated.csv line 108 still carries it",
    "fix": "mark UNDER CONTRACT in evaluated.csv (or remove from targets)"
   },
   {
