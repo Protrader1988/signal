@@ -2,40 +2,25 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-25T02:59:07Z at code b0df3125e. Inputs watched: 850 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-25T05:14:08Z at code b17c81a637. Inputs watched: 850 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/claude-paste-stamford-pack-2026-12-24.md (3,577 bytes)
-- ADDED bounty/inbox/maps/darien/pa25-1-priced-set-2026-12-24.md (247,899 bytes)
-- ADDED bounty/inbox/maps/darien/pa25-1-qualifying-2026-12-24.tsv (4,855 bytes, 93 rows)
-- ADDED bounty/inbox/maps/new-canaan/check-2026-12-24.md (1,495 bytes)
-- ADDED bounty/inbox/maps/stamford/README.md (7,948 bytes)
-- ADDED bounty/inbox/maps/stamford/README.pdf (53,256 bytes)
-- ADDED bounty/inbox/maps/stamford/reference-pdf-located-2026-12-24.md (805 bytes)
-- ADDED bounty/inbox/maps/stamford/stamford-zoning-polygons-hosted-featureserver.geojson (1,839,947 bytes)
-- ADDED bounty/inbox/pa25-1-ruling-run-2026-12-24.md (24,066 bytes)
-- ADDED bounty/inbox/pa25-1-statute-sections-16-17-18d-2026-12-24.md (2,737 bytes)
-- ADDED bounty/inbox/part-c-negative-towns-2026-12-24.md (3,801 bytes)
-- ADDED bounty/inbox/sweep-route-caps-2026-12-24.md (3,696 bytes)
-- REMOVED bounty/inbox/maps/stamford-adopted-map-locate-2026-12-24.md (was 805 bytes)
-- RESIZED bounty/rules/expansion/town_scope_draft.json: 51,848 bytes, 8 keys -> 53,276 bytes, 8 keys
-- RESIZED bounty/rules/expansion/towns/bedford_rules.json: 29,271 bytes, 19 keys -> 30,046 bytes, 20 keys
-- RESIZED bounty/rules/expansion/towns/bridgeport_rules.json: 9,575 bytes, 16 keys -> 940,998 bytes, 20 keys
-- RESIZED bounty/rules/expansion/towns/hoboken_rules.json: 5,802 bytes, 16 keys -> 21,602 bytes, 18 keys
-- RESIZED bounty/rules/expansion/towns/norwalk_rules.json: 6,635 bytes, 18 keys -> 32,768 bytes, 20 keys
-- RESIZED bounty/rules/expansion/towns/stamford_rules.json: 13,670 bytes, 20 keys -> 103,256 bytes, 26 keys
-- RESIZED bounty/rules/expansion/towns/town_release.json: 57,781 bytes, 38 keys -> 145,638 bytes, 43 keys
-- RESIZED bounty/rules/expansion/towns/westport_rules.json: 14,057 bytes, 16 keys -> 57,334 bytes, 20 keys
+- RESIZED bounty/inbox/evaluated.csv: 406,537 bytes, 638 rows -> 421,538 bytes, 650 rows
+- RESIZED bounty/inbox/maps/darien/pa25-1-priced-set-2026-12-24.md: 247,899 bytes -> 296,631 bytes
+- RESIZED bounty/inbox/maps/darien/pa25-1-qualifying-2026-12-24.tsv: 4,855 bytes, 93 rows -> 5,694 bytes, 93 rows
+- RESIZED bounty/inbox/offmarket.csv: 413,990 bytes, 328 rows -> 427,880 bytes, 337 rows
+- RESIZED bounty/inbox/pa25-1-ruling-run-2026-12-24.md: 24,066 bytes -> 25,414 bytes
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
+- bounty/inbox/evaluated.csv: 638 -> 650 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 198 inputs within the rule
 
-Started 2026-12-25T05:08:50Z · finished 2026-12-25T05:10:06Z · code b17c81a637
+Started 2026-12-25T16:13:54Z · finished 2026-12-25T16:14:47Z · code 4e3318cdd2
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -48,10 +33,10 @@ Inputs (sha256, first 12):
 - bounty/engine/subsidy_params.json 7aacd4fde004
 - bounty/snapshot/manifest.json 6111f36aa21d
 
-Briefs coverage (finder, 13,015 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
-Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 6 IN-SCREEN, 15 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
+Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
+Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-25 05:09 2026-12-25 05:10 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-25 16:14 UTC
 
 ```
 == brief_test.mjs
@@ -210,7 +195,7 @@ PASS  K5. NCF paid fee schedule tiered ($50K to 100 units, $20K to 250, $10K bey
 PASS  K6. BCP treatment note carried (capitalized remediation; credits syndicated or bought at conversion; excess 50/50); flag only, no cost
 PASS  K7. SHLP $100K / $210K and SARA $75K / $235K confirmed at July 2025 vintage
 PASS  K8. every subsidy brief prints its IH studio-rent basis (2025 AMI at 0.7 HHF election, or 2026 at 0.6) — 157 briefs
-PASS  K9. finder emits one row per lot set (no duplicate assemblage rows) — 13015 rows, 0 duplicates
+PASS  K9. finder emits one row per lot set (no duplicate assemblage rows) — 13016 rows, 0 duplicates
 PASS  K10. acceptance run prints the brief-count and off-market reconciliations
 PASS  K11. every 4% route under 120 units names NCF subsidy as an unpriced case-by-case option (standing rule, Muse 2026-12-08); no brief says the NCF columns are unverified or the subsidy is excluded — 87 sub-120 4% lines
 == acceptance.test.mjs
@@ -323,7 +308,7 @@ PASS  status.csv line 11: 2116 Crotona Avenue -> 2030960051
 PASS  status.csv line 12: 716-722 East 181 Street -> 2030960056
 LEDGER KEYS PASS
 == finder_test.py
-PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 244/247 = 98.8% (33 in the finder's R4A/R5 screen file); not re-found: 5235 Broadway 1022150593 (PERMANENT MISS, Nikko Dec 17: borough 1 lot (Marble Hill), outside the Bronx snapshot; stays in the denominator, no coverage extension); 380 East 201 Street 2032800028 R5A A1 (not in either finder file); 2967 Perry Avenue 2032920112 R5B A7 (not in either finder file); excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
+PASS  re-finds >= 90% of open offmarket.csv Bronx targets  — 251/256 = 98.0% (34 in the finder's R4A/R5 screen file); not re-found: 5235 Broadway 1022150593 (PERMANENT MISS, Nikko Dec 17: borough 1 lot (Marble Hill), outside the Bronx snapshot; stays in the denominator, no coverage extension); 380 East 201 Street 2032800028 R5A A1 (not in either finder file); 2967 Perry Avenue 2032920112 R5B A7 (not in either finder file); 3740 Willett Avenue 2046510022 R5A B1 (not in either finder file); 3301 Olinville Avenue 2046230060 R5A A1 (not in either finder file); excluded as closed/church: 2301 Grand Concourse (SOLD); 716-722 East 181 Street (KILLED); 2116 Crotona Avenue (KILLED); 288 Walton Avenue (KILLED)
 PASS  the R4A/R5 screen file holds only R4A-R5D lots (so a re-find there is a low-density re-find, not a stray)
 PASS  no private lot is excluded as public: MapPLUTO OwnerType P is private (DCP data dictionary); F2 excludes C, M, O only (D-6)  — 0 type-P lots excluded as public
 PASS  every Bronx listing carries an envelope at intake  — 43 of 43 listings evaluated (27 in qualifying districts); unresolvable rows are named in finder.md
@@ -864,14 +849,14 @@ SCOPE TESTS: PASS
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = the ask alone, no deed amount and (Dec 17) no DOF proxy; town price_fields(bsf, ask, basis) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
-PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (47 resolved, 15 with an ask above the $125 ceiling) is in the finder with its ceilings ($125 max, $120 standard) and $80-$100 opening offer; all 2 town rows with an ask carry both ceilings, the opening band and a band (gaps: none)
+PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (47 resolved, 16 with an ask above the $125 ceiling) is in the finder with its ceilings ($125 max, $120 standard) and $80-$100 opening offer; all 2 town rows with an ask carry both ceilings, the opening band and a band (gaps: none)
 PASS  DR2 negative: a seeded finder that drops one over-screen listing (2049020075) is caught
-PASS  DR3 two-lines labels (Dec 18): no Bronx brief or listing carries HOLD, FAIL, PASS or OVER-ASK as its screen; bands are OFFERABLE / IN-SCREEN / OVER-SCREEN (21 briefs above $125, 43 banded listings) (bad: none)
+PASS  DR3 two-lines labels (Dec 18): no Bronx brief or listing carries HOLD, FAIL, PASS or OVER-ASK as its screen; bands are OFFERABLE / IN-SCREEN / OVER-SCREEN (22 briefs above $125, 43 banded listings) (bad: none)
 PASS  DR3 negative: a seeded OVER-ASK verdict / PASS screen is caught
 PASS  DR4 retired wording (Dec 18, as clarified): no Bronx brief, brief field or listing states the $125-approvals tier or presents $120 / $125 as an offer (162 briefs read) (bad: none)
 PASS  DR4 negative: a seeded $125-approvals figure and '$125 as an offer' text are caught
-PASS  DR5 DOF assessed value is not a price input: no off-market finder row carries a price, $/BSF or under-line figure (12,968 rows); the R4A/R5 screen is ranked by units, not assessed value; the off-market batch neither filters nor ranks on it (bad: none)
-PASS  DR6 F3 admits filed teardown targets: no open offmarket.csv target is excluded for its built ratio; 3 enter as teardowns with the ratio printed (26 Bruckner: uilt FAR 3.02 of standard 6.02 = 50% built; counted full-lot; 250 Willis: built FAR 1.58 of standard 2.2 = 72% built; counted full-lot) (excluded: none)
+PASS  DR5 DOF assessed value is not a price input: no off-market finder row carries a price, $/BSF or under-line figure (12,969 rows); the R4A/R5 screen is ranked by units, not assessed value; the off-market batch neither filters nor ranks on it (bad: none)
+PASS  DR6 F3 admits filed teardown targets: no open offmarket.csv target is excluded for its built ratio; 4 enter as teardowns with the ratio printed (26 Bruckner: uilt FAR 3.02 of standard 6.02 = 50% built; counted full-lot; 250 Willis: built FAR 1.58 of standard 2.2 = 72% built; counted full-lot) (excluded: none)
 PASS  DR7 the ladder (Dec 22): every Bronx brief with a ceiling prints the ask, the ceiling at $125 / $120 and the $110, $100, $90 and $80/BSF rungs, each against the ask (discount, headroom, or none off-market), and the ZR §23-52 units, recomputed from its own BSF (157 briefs; bad: none)
 DOCTRINE TESTS: PASS
 == append_test.py
@@ -880,10 +865,10 @@ PASS  AP2 every seeded defect is refused with the target byte-identical and the 
 PASS  AP3 the inbox-append workflow runs the route under the guard (byte-identical rollback on failure) and commits only after commit-ok
 APPEND TESTS: PASS
 == units_test.py
-PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13014 figures checked, 0 wrong
+PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13015 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (162) unit-basis lines, tier lines and 795 labels: 2330 figures checked, 0 wrong
-PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 486 figures checked, 0 wrong
+PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 496 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 42 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 51 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 168 figures checked, 0 wrong
@@ -911,4 +896,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code b17c81a637, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code 4e3318cdd2, clean committed tree for engine, envelope and rules at run start)

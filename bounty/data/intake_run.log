@@ -1,9 +1,9 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2026-12-25T02:14:37Z at code f35fbf1b6. Inputs watched: 30 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2026-12-25T02:54:17Z at code b0df3125e. Inputs watched: 30 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/listings.csv: 61,441 bytes, 96 rows -> 62,256 bytes, 96 rows
 
 ## Input-size guard (listing_intake)
 
@@ -55,6 +55,6 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 3537 Holland Ave 2046570077 OFFERABLE $98.06
 ✓ 745 E 180th St 2030960009 OFFERABLE $80.86
 ✓ 749 E 180th St 2030960006 OFFERABLE $103.54
-✓ 1976 & 1982 Cruger Ave 2042580016+2042580018 OFFERABLE $110.64
+✓ 1976 & 1982 Cruger Ave 2042580016+2042580018 IN-SCREEN $142.25
 ✓ 265 E 181st St 2031490153 OFFERABLE $72.30
 intake: 43 Bronx listings evaluated, 0 unresolved (named above)
