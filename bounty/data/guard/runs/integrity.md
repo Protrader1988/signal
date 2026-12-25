@@ -1,19 +1,11 @@
-# Guarded run: integrity (2026-12-25T04:09:23Z)
+# Guarded run: integrity (2026-12-25T04:19:32Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-25T02:54:32Z at code b0df3125. Inputs watched: 716 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-25T04:09:23Z at code d22ac222. Inputs watched: 716 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/claude-paste-stamford-pack-2026-12-24.md (3,577 bytes)
-- ADDED bounty/inbox/maps/new-canaan/check-2026-12-24.md (1,495 bytes)
-- ADDED bounty/inbox/maps/stamford/README.md (7,948 bytes)
-- ADDED bounty/inbox/maps/stamford/README.pdf (53,256 bytes)
-- ADDED bounty/inbox/maps/stamford/reference-pdf-located-2026-12-24.md (805 bytes)
-- ADDED bounty/inbox/maps/stamford/stamford-zoning-polygons-hosted-featureserver.geojson (1,839,947 bytes)
-- ADDED bounty/inbox/pa25-1-ruling-run-2026-12-24.md (3,926 bytes)
-- ADDED bounty/inbox/part-c-negative-towns-2026-12-24.md (3,801 bytes)
-- REMOVED bounty/inbox/maps/stamford-adopted-map-locate-2026-12-24.md (was 805 bytes)
+- RESIZED bounty/inbox/pa25-1-ruling-run-2026-12-24.md: 3,926 bytes -> 9,168 bytes
 
 ## Input-size guard (integrity)
 
