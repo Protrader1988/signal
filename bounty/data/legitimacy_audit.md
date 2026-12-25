@@ -1,6 +1,6 @@
 # Legitimacy audit
 
-Run on the rebuilt Finder data (TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code 4e3318cdd). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
+Run on the rebuilt Finder data (TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code 3b096b13b). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
 
 ## Checks
 
@@ -17,7 +17,7 @@ Run on the rebuilt Finder data (TOTAL: 800 PASS / 0 FAIL (counted from the lines
 - PASS: LM-3 lots with no address or owner: 2619 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
 - PASS: LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 - PASS: LM-5 Decide says plainly: "Bronx: 0 of 19 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
-- PASS: LN no-blanks gate: every field of all 18083 lots is populated from its source, or is a named open item with its route (2737 MISSING items, each with a route); blanks or placeholders: 0
+- PASS: LN no-blanks gate: every field of all 18085 lots is populated from its source, or is a named open item with its route (2737 MISSING items, each with a route); blanks or placeholders: 0
 - PASS: LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
 
 ## Defects by name (count, then instances)
