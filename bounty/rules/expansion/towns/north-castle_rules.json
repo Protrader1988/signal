@@ -73,7 +73,8 @@
  "parking": "per Article IX (§355-57); R-MF one-third to two-thirds enclosed (§355-24H(2)); CB-A shared-peak reduction up to 25% by the Planning Board",
  "parking_source": "North Castle Ch. 355 Article IX",
  "town_lines": [
-  "AFFH per §355-24I in the R-MF districts and CB-A; a rule, not priced here"
+  "AFFH per §355-24I in the R-MF districts and CB-A; a rule, not priced here",
+  "Adopted-map check Dec 24, 2026: Town of North Castle Zoning Map as adopted by the Town Board June 14, 2023 (certified by the Town Clerk; §355-6); all 8 briefs match; Eagle Ridge (3 North Castle Dr) added as R-MF-A under L.L. No. 5-2023"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -92,5 +93,34 @@
   "RMF-SCH": "R-MF-SCH",
   "IND-A": "IND A",
   "IND-AA": "IND AA"
+ },
+ "parcel_districts": {
+  "108.03-1-62.1": "R-MF-A"
+ },
+ "parcel_districts_basis": {
+  "108.03-1-62.1": "R-MF-A by the Town of North Castle Zoning Map as adopted by the Town Board June 14, 2023 (certified by the Town Clerk; bounty/inbox/maps/north-castle/; §355-6) and by L.L. No. 5-2023 (adopted June 14, 2023: Eagle Ridge, 3 North Castle Drive, from OBH and R-MF-SCH to R-MF-A): the sheet's R-MF-A label sits on this parcel; the county depiction (OBH) predates the rezoning"
+ },
+ "parcel_flags": {
+  "118.02-1-1": [
+   "L.L. No. 7-2023 (Aug 9, 2023; after the sheet) reclassified portions of this lot from DOB-20A to R-MF-A and R-MF-SCH (113 King Street, Airport Campus); the split is not drawn on the June 2023 sheet, so no brief is built until the law's map is read"
+  ],
+  "113.04-1-13": [
+   "L.L. No. 7-2023 (Aug 9, 2023) reclassified portions of this lot from DOB-20A to R-MF-A and R-MF-SCH; the split is not drawn on the sheet; no brief built"
+  ],
+  "113.04-1-14": [
+   "L.L. No. 7-2023 (Aug 9, 2023) reclassified portions of this lot from DOB-20A to R-MF-A and R-MF-SCH; the split is not drawn on the sheet; no brief built"
+  ],
+  "113.04-1-20": [
+   "L.L. No. 7-2023 (Aug 9, 2023) reclassified portions of this lot from DOB-20A to R-MF-A and R-MF-SCH; the split is not drawn on the sheet; no brief built"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "Town of North Castle Zoning Map (June 2023)",
+  "adopted": "adopted by the Town Board June 14, 2023; certified by the Town Clerk (Alison Simon) on the sheet",
+  "latest_amendment_on_sheet": "L.L. No. 5-2023 (Eagle Ridge, June 14, 2023)",
+  "file": "bounty/inbox/maps/north-castle/north-castle-zoning-map-june-2023-certified.pdf (DocumentCenter item 1085)",
+  "method": "county polygons registered on the sheet's red district lines (similarity fit with the sheet's 18-degree map rotation, 99.9% of boundary within 3 px at 100 dpi); district labels read as text with positions; every brief read by eye at 250 dpi (leader-arrow labels for small polygons); label check over every sheet label against the registered county polygons",
+  "date": "2026-12-24",
+  "caveat": "L.L. No. 7-2023 (Airport Campus, portions of 4 lots) and L.L. No. 1-2025 (23 Bedford Banksville Rd to CB-B) are after the sheet; OBH and NB are enumerated in §355-5 but not mapped on the sheet"
  }
 }
