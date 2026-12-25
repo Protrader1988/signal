@@ -488,5 +488,30 @@
     "why": "14 W Main St: the parcel point sits on the sheet's NB / B line; district not readable on the sheet"
    }
   }
+ },
+ "eastchester": {
+  "released": true,
+  "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+  "date": "2026-12-24",
+  "verified_by": "Claude (adopted-map check)",
+  "scope": "23 depiction briefs checked against the Zoning Map (DRAFT sheet dated June 21, 2012, amendments through May 8, 1997): 21 match (ORB 9, RTD 5, M350 3, M700 2, M1500 2); 2 held by name on district lines (11 Maple Ave, 5 Hall Pl); the county 'M1' label resolved to M1000 from the sheet's own labels (3 polygons); missed-brief check: no other district label or priced boundary differs; 40 Mill Rd (county UNZONED) is ORB on the sheet but Town-owned (class 652), set aside as public",
+  "basis": "vector sheet registered on the county district lines; district read from the sheet's own text labels and red-line regions; points within 20 ft of a district line held by name",
+  "open_items": [
+   "DRAFT caveat: the posted sheet is stamped DRAFT (June 21, 2012); a signed or certified copy is not published",
+   "sheet currency: the amendment list on the sheet ends May 8, 1997; later map laws were not identified in this check"
+  ],
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
+  "held_parcels": {
+   "44./10/7": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "11 Maple Ave: the parcel point sits 15 ft from the sheet's M350 boundary at Maple Ave; district not readable on the sheet"
+   },
+   "39./1/5": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "5 Hall Pl: the parcel point sits 16 ft from the sheet's M1000 / M350 line at Hall Pl; district not readable on the sheet"
+   }
+  }
  }
 }

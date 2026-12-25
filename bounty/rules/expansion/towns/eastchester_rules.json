@@ -8,48 +8,48 @@
  "unit_divisor": 795,
  "districts": {
   "M2000": {
-   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "cite": "§4.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
    "sfdu": 2000,
    "cov": 0.22,
    "stories": 2,
    "note": "2.5 stories / 30 ft counted as 2"
   },
   "M1500": {
-   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "cite": "§4.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
    "sfdu": 1500,
    "cov": 0.3,
    "stories": 2,
    "note": "2.5 stories / 25 ft counted as 2"
   },
   "M1000": {
-   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "cite": "§4.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
    "sfdu": 1000,
    "cov": 0.35,
    "stories": 3,
    "note": "3 stories / 35 ft"
   },
   "M700": {
-   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "cite": "§4.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
    "sfdu": 700,
    "cov": 0.35,
    "stories": 4,
    "note": "4 stories / 45 ft; impervious 70%"
   },
   "M350": {
-   "cite": "\u00a74.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
+   "cite": "§4.C.5 (multi-family dwelling P in all M districts); MF regulations sheet (amended 9/21/04)",
    "sfdu": 350,
    "cov": 0.4,
    "stories": 6,
    "note": "6 stories / 65 ft"
   },
   "RTD": {
-   "cite": "\u00a74.C.5 RTD principal use 1 (any MF-district principal use); MF regulations sheet RTD row",
+   "cite": "§4.C.5 RTD principal use 1 (any MF-district principal use); MF regulations sheet RTD row",
    "sfdu": 600,
    "cov": 0.45,
    "stories": 3
   },
   "ORB": {
-   "cite": "\u00a74.C.6 ORB principal use 2 (M 700 uses and regulations, front and rear yards 50 ft, max 3 stories / 35 ft)",
+   "cite": "§4.C.6 ORB principal use 2 (M 700 uses and regulations, front and rear yards 50 ft, max 3 stories / 35 ft)",
    "sfdu": 700,
    "cov": 0.35,
    "stories": 3,
@@ -77,12 +77,13 @@
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision",
-  "Planning Board site plan and ARB referral (\u00a711.E.1) are procedural"
+  "Planning Board site plan and ARB referral (§11.E.1) are procedural"
  ],
- "parking": "multifamily 1.5 spaces for a 1BR unit plus 0.5 per additional bedroom (2BR 2.0, 3BR 2.5; no studio ratio printed); no parking in the front yard (\u00a713)",
- "parking_source": "Eastchester Zoning Ordinance \u00a713.D",
+ "parking": "multifamily 1.5 spaces for a 1BR unit plus 0.5 per additional bedroom (2BR 2.0, 3BR 2.5; no studio ratio printed); no parking in the front yard (§13)",
+ "parking_source": "Eastchester Zoning Ordinance §13.D",
  "town_lines": [
-  "Inclusionary: none for general multifamily (verified)"
+  "Inclusionary: none for general multifamily (verified)",
+  "Adopted-map check Dec 24, 2026 against the Zoning Map of the Town of Eastchester (adopted July 27, 1955, amended through May 8, 1997). CAVEAT: the posted sheet is stamped DRAFT (draft date June 21, 2012), not a signed or certified copy; district reads rest on that draft sheet"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -97,7 +98,28 @@
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
  },
- "held_districts": {
-  "M1": "county label 'M1' does not match a verified district name (the code's M districts are M 2000 / M 1500 / M 1000 / M 700 / M 350); likely M 1000, held until the label is confirmed against the adopted map"
+ "held_districts": {},
+ "district_alias": {
+  "M1": "M1000"
+ },
+ "district_alias_basis": {
+  "M1": "M1000 by the Town of Eastchester Zoning Map (adopted July 27, 1955, amended through May 8, 1997; DRAFT dated June 21, 2012; bounty/inbox/maps/eastchester/): each of the 3 county polygons labeled 'M1' carries the sheet's own label M1000 (sheet text labels located inside the registered county polygons, Dec 24, 2026)"
+ },
+ "parcel_flags": {
+  "44./10/7": [
+   "District line: the parcel point sits 15 ft from the sheet's M350 boundary at Maple Ave; district not readable on the sheet"
+  ],
+  "39./1/5": [
+   "District line: the parcel point sits 16 ft from the sheet's M1000 / M350 line at Hall Pl; district not readable on the sheet"
+  ]
+ },
+ "adopted_map_check": {
+  "map": "Zoning Map of the Town of Eastchester (adopted July 27, 1955; as amended through May 8, 1997)",
+  "adopted": "July 27, 1955, 'being part of the Zoning Ordinance of the Town of Eastchester'; amendment list on the sheet runs May 9, 1956 through May 8, 1997",
+  "latest_amendment_on_sheet": "May 8, 1997",
+  "file": "bounty/inbox/maps/eastchester/eastchester-zoning-map-adopted-1955-draft-2012.pdf",
+  "method": "vector sheet: county polygons registered on the sheet's red district lines (similarity fit at 100 dpi, 96.8% of boundary within 3 px); the sheet's own district labels read as text with their positions; each brief's district read from the red-line region holding its point (200 dpi), unresolved regions read by eye; label check: every sheet label located inside the registered county polygons (48 same, 12 naming-only R-10/R10 differences, 3 county 'M1' polygons labeled M1000 on the sheet, 1 RB label inside a county R-10 polygon, unpriced); boundary check: no priced county polygon boundary leaves the sheet's red lines by more than 6 px",
+  "date": "2026-12-24",
+  "caveat": "the sheet is stamped DRAFT (draft date June 21, 2012); it is the Town's posted map, but it is not a signed or certified copy"
  }
 }
