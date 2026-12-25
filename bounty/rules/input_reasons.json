@@ -40,6 +40,14 @@
    "by": "Claude, Bedford adopted-map check (Dec 23 program)",
    "date": "2026-12-23",
    "reason": "Bedford checked against the Town's Consolidated Zoning Map (2023): the 41 briefs in the county depiction's Route 117 CB strip sit in the sheet's RB region (excluded), so 129 briefs become 88"
+  },
+  {
+   "job": "*",
+   "input": "bounty/inbox/evaluated.csv",
+   "to": 311,
+   "by": "Claude, recording Nikko's workability ruling (Dec 25, 2026)",
+   "date": "2026-12-25",
+   "reason": "workability sweep: UNVERIFIABLE abolished as a verdict; 319 unfinished rows moved to bounty/inbox/work_queue.csv, 44 superseded rows removed (finished later rows exist), 311 rows remain under the five statuses; an intended move, not a truncation"
   }
  ]
 }
