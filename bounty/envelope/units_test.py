@@ -73,9 +73,9 @@ def uv4(R, notecol, fname):
     bad, n = [], 0
     for r in R:
         note = r.get(notecol) or ""
-        # FAIL-ZONING exemption: valid only on an evaluated.csv row whose verdict is FAIL-ZONING; anywhere else it is a false exemption
+        # FAIL-ZONING exemption: valid only on an evaluated.csv row whose verdict is DOES NOT WORK (the Dec 25 workability status that replaced FAIL-ZONING); anywhere else it is a false exemption
         exempt = EXEMPT in note
-        if exempt and (fname != "evaluated.csv" or (r.get("verdict") or "").strip() != "FAIL-ZONING"):
+        if exempt and (fname != "evaluated.csv" or (r.get("verdict") or "").strip() != "DOES NOT WORK"):
             bad.append(f"{fname} {r['date']} {r['address']}: false exemption ('{EXEMPT}' on verdict {(r.get('verdict') or '').strip() or 'none'})"); continue
         if (r.get("town") or "").strip().lower() not in NYC: continue
         b, u = num(r.get("computed_bsf") or ""), (r.get("computed_units") or "").strip()
@@ -90,10 +90,10 @@ bad = n = 0; allbad = []
 for f, col in (("offmarket.csv", "notes"), ("evaluated.csv", "reason")):
     b_, n_ = uv4(rows(os.path.join(B, "inbox", f)), col, f); allbad += b_; n += n_
 seed = {"town": "Bronx", "computed_bsf": "113121", "computed_units": "142", "notes": "x", "date": "seed", "address": "seed"}
-ex = dict(seed, computed_units="1", notes="x " + EXEMPT, verdict="FAIL-ZONING")
+ex = dict(seed, computed_units="1", notes="x " + EXEMPT, verdict="DOES NOT WORK")
 selftest = (len(uv4([seed, dict(seed, computed_units="166")], "notes", "seed")[0]) == 2
             and len(uv4([ex], "notes", "evaluated.csv")[0]) == 0               # valid exemption passes
-            and len(uv4([dict(ex, verdict="PASS")], "notes", "evaluated.csv")[0]) == 1   # other verdict: false exemption
+            and len(uv4([dict(ex, verdict="WORKS AS-OF-RIGHT")], "notes", "evaluated.csv")[0]) == 1   # other verdict: false exemption
             and len(uv4([ex], "notes", "offmarket.csv")[0]) == 1)              # offmarket.csv: false exemption
 report("UV4", "offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded)", allbad, n, selftest)
 
