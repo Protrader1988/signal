@@ -1,15 +1,16 @@
 {
  "town": "Town of Somers, NY",
  "built": "2026-12-14",
- "status": "HELD for Muse verification and Nikko's release",
+ "status": "LIVE (released 2026-12-24)",
  "parcels": 9304,
  "parcels_without_district": 4,
  "parcels_by_district": {
-  "R-80": 1712,
+  "MFR-BP": 6,
+  "R-80": 1709,
   "R-120": 209,
-  "R-40": 2508,
+  "R-40": 2504,
   "R-10": 1940,
-  "NS": 67,
+  "NS": 68,
   "BC": 10,
   "OLI": 12,
   "PH": 13,
@@ -20,11 +21,15 @@
   "OB-100": 2,
   "CRO": 1
  },
- "excluded_district_parcels": 9078,
+ "excluded_district_parcels": 9071,
  "multifamily_district_parcels": 13,
  "held_district_parcels": {
+  "MFR-BP": {
+   "parcels": 6,
+   "why": "Multifamily Residence Baldwin Place: on the adopted sheet and applied by L.L. No. 2-2025 and L.L. No. 4-2025; the district's density text has not been read into the rules, so it is not priced"
+  },
   "NS": {
-   "parcels": 67,
+   "parcels": 68,
    "why": "PROVISIONAL (standalone multifamily not listed)"
   },
   "BC": {

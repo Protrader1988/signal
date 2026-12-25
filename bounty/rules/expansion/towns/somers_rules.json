@@ -8,7 +8,7 @@
  "unit_divisor": 795,
  "districts": {
   "PH": {
-   "cite": "\u00a7170-23A; \u00a7170-23.4",
+   "cite": "§170-23A; §170-23.4",
    "far": 0.06,
    "cov": 0.15,
    "stories": 2,
@@ -16,21 +16,22 @@
   }
  },
  "excluded": {
-  "R-120": "one-family district (\u00a7170-12; verified exclusion)",
-  "R-80": "one-family district (\u00a7170-12; verified exclusion)",
-  "R-40": "one-family district (\u00a7170-12; verified exclusion)",
-  "R-10": "one-family district (\u00a7170-12; verified exclusion)",
-  "DRD": "density capped at the conventional one-family yield (\u00a7170-13.1; verified exclusion)",
+  "R-120": "one-family district (§170-12; verified exclusion)",
+  "R-80": "one-family district (§170-12; verified exclusion)",
+  "R-40": "one-family district (§170-12; verified exclusion)",
+  "R-10": "one-family district (§170-12; verified exclusion)",
+  "DRD": "density capped at the conventional one-family yield (§170-13.1; verified exclusion)",
   "B-HP": "verified exclusion (Article IV)",
   "OLI": "verified exclusion (Article VIA)",
   "OB-100": "verified exclusion (Article VIII)",
   "CRO": "verified exclusion"
  },
  "held_districts": {
-  "MFR-H": "multifamily residence district is a Town Board floating zone (\u00a7170-13; establishment lapses without site plan approval in 12 months): not priced on the county depiction",
+  "MFR-H": "multifamily residence district is a Town Board floating zone (§170-13; establishment lapses without site plan approval in 12 months): not priced on the county depiction",
   "NS": "PROVISIONAL (standalone multifamily not listed)",
   "CS": "PROVISIONAL (no per-unit density)",
-  "BC": "county label 'BC' is absent from the codified chapter (verification)"
+  "BC": "county label 'BC' is absent from the codified chapter (verification)",
+  "MFR-BP": "Multifamily Residence Baldwin Place: on the adopted sheet and applied by L.L. No. 2-2025 and L.L. No. 4-2025; the district's density text has not been read into the rules, so it is not priced"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
@@ -38,7 +39,8 @@
  "parking": "per Article X (spaces only)",
  "parking_source": "Somers Ch. 170 Article X",
  "town_lines": [
-  "\u226515% affordable units in PH (\u00a7170-23A); a rule, not priced here"
+  "≥15% affordable units in PH (§170-23A); a rule, not priced here",
+  "Adopted-map check Dec 24, 2026: Town of Somers Zoning Map (1959, revised through July 9, 2015; §170-5); both briefs match (PH). Later map laws apply by their text (L.L. No. 2-2024, 2-2025, 4-2025)"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -52,5 +54,32 @@
   "kind": "orpts_county",
   "since": "2023-01-01",
   "basis": "NYS ORPTS Sales Web county file (Westchester 2023-Current)"
+ },
+ "parcel_districts": {
+  "4.20-1-12": "MFR-BP",
+  "15.08-1-4": "MFR-BP",
+  "4.19-2-1": "MFR-BP",
+  "4.19-2-2": "MFR-BP",
+  "4.19-2-3": "MFR-BP",
+  "4.19-2-4": "MFR-BP",
+  "17.18-1-1.2": "NS"
+ },
+ "parcel_districts_basis": {
+  "4.20-1-12": "MFR-BP by force of L.L. No. 2-2025 (passed Feb 13, 2025; filed Dec 29, 2025; Trailside Estates; amends the Zoning Map under §170-5), not by the sheet (July 9, 2015 revision)",
+  "15.08-1-4": "MFR-BP by force of L.L. No. 2-2025 (passed Feb 13, 2025; filed Dec 29, 2025; Trailside Estates; amends the Zoning Map under §170-5), not by the sheet (July 9, 2015 revision)",
+  "4.19-2-1": "MFR-BP by force of L.L. No. 4-2025 (adopted Dec 10, 2025; North Edge, 29, 43, 45 Route 6 and 5 County Line Dr, from R-40 and R-80; amends the Zoning Map under §170-5), not by the sheet",
+  "4.19-2-2": "MFR-BP by force of L.L. No. 4-2025 (adopted Dec 10, 2025; North Edge, 29, 43, 45 Route 6 and 5 County Line Dr, from R-40 and R-80; amends the Zoning Map under §170-5), not by the sheet",
+  "4.19-2-3": "MFR-BP by force of L.L. No. 4-2025 (adopted Dec 10, 2025; North Edge, 29, 43, 45 Route 6 and 5 County Line Dr, from R-40 and R-80; amends the Zoning Map under §170-5), not by the sheet",
+  "4.19-2-4": "MFR-BP by force of L.L. No. 4-2025 (adopted Dec 10, 2025; North Edge, 29, 43, 45 Route 6 and 5 County Line Dr, from R-40 and R-80; amends the Zoning Map under §170-5), not by the sheet",
+  "17.18-1-1.2": "NS by force of L.L. No. 2-2024 (passed May 9, 2024; DOS filed June 28, 2024): 295 Route 100 rezoned from R-80 to NS"
+ },
+ "adopted_map_check": {
+  "map": "Town of Somers Zoning Map (dated 1959, revised through July 9, 2015)",
+  "adopted": "Chapter 170 adopted Apr 14, 1959; §170-5 adopts the 'Zoning Map, Town of Somers, New York, adopted 1959', as amended 'whether such amendments are or are not physically incorporated upon such map'",
+  "latest_amendment_on_sheet": "MFR-BP added by Town Board resolution July 9, 2015",
+  "file": "bounty/inbox/maps/somers/somers-town-of-somers-zoning-map-1959-rev-jul-9-2015.pdf",
+  "method": "county polygons registered on the sheet's green district lines (similarity fit, 87% within 3 px at 50 dpi); district labels read as text with positions; both briefs read by eye at 200 dpi; label check over every sheet label against the registered county polygons",
+  "date": "2026-12-24",
+  "caveat": "the sheet runs through July 9, 2015; post-sheet laws apply by their text: L.L. No. 2-2024 (295 Route 100 to NS), L.L. No. 2-2025 (Trailside, MFR-BP), L.L. No. 4-2025 (North Edge, MFR-BP), the Aug 10, 2023 Lincolndale rezone and the 259 Route 100 OLI rezone (parcels not all named)"
  }
 }
