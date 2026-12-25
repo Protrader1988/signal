@@ -809,5 +809,36 @@
   ],
   "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
   "held_parcels": {}
+ },
+ "westport": {
+  "released": true,
+  "by": "Nikko's standing rule (Dec 22, 2026: verified and fixed releases automatically)",
+  "date": "2026-12-24",
+  "verified_by": "Claude (adopted-map check)",
+  "scope": "182 briefs joined to the official layer: 171 match; 7 corrected labels released (no unit change); 3 held by name at district lines (601 Riverside Ave, 53 Saugatuck Ave, Main St C10088000)",
+  "basis": "the code-designated official GIS map, joined at each parcel point",
+  "open_items": [
+   "Village District Overlay (layer 53) and CTMD overlays (#873) per parcel",
+   "lot polygons for the 3 line holds",
+   "81 non-brief parcels of 7,000 SF or more whose assessor Zone is a split code (GBD/A 39, BPD/A 7, others) or blank while the official layer reads a priced district at the point: split lots stay unpriced until lot polygons measure the parts"
+  ],
+  "note": "Release changes the town's status, not any parcel's evidence: named holds stay named inside the town.",
+  "held_parcels": {
+   "C10088000": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "Main St (C10088000): the parcel point sits about 16 ft from a district line on the official layer; needs the lot polygon"
+   },
+   "C06002000": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "601 Riverside Ave (C06002000): the parcel point sits about 12 ft from the GBD/S line on the official layer; needs the lot polygon"
+   },
+   "B06080000": {
+    "by": "Nikko's standing rule",
+    "date": "2026-12-24",
+    "why": "53 Saugatuck Ave (B06080000): the parcel point sits about 13 ft from a district line on the official layer; needs the lot polygon"
+   }
+  }
  }
 }
