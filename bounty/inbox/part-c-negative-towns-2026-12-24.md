@@ -18,3 +18,7 @@ Map side, all eight towns: NO adopted sheet is filed for Irvington, Briarcliff M
 | Westport (superseded part) | Superseded: no negative stands | released Dec 24 on the official GIS map, 182 briefs (3 held) | n/a |
 
 None of the eight carries a CONFIRMED NEGATIVE stamp on this record. What would close each: the adopted sheet (all eight), plus the named code reads (Irvington B/WF, Briarcliff RT4B/B1A, Croton WDD, Mount Pleasant C-GC/PRDH-T1, Ardsley §200-29.1 and C-3) and, for Darien, Ridgefield and Fairfield, a ruling on how the statutory PA 25-1 middle-housing route is priced where the town has not codified it.
+
+
+## Dec 24, 2026 addendum: PA 25-1 ruling applied
+Nikko's ruling (price the §8-2s 2 to 9 unit summary-review route where Legally Allowed and Winnable, as FAIL-NOT-ASOFRIGHT / APPROVAL-BASIS) was run for Darien, Ridgefield and Fairfield: Gate 1 passes on the commercial and mixed-use lots; Gate 2 (Winnable) fails in all three towns; priced set: none. Full run: bounty/inbox/pa25-1-ruling-run-2026-12-24.md.
