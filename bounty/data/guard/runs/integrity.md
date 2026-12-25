@@ -1,11 +1,12 @@
-# Guarded run: integrity (2026-12-25T04:19:32Z)
+# Guarded run: integrity (2026-12-25T04:37:56Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-25T04:09:23Z at code d22ac222. Inputs watched: 716 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-25T04:19:32Z at code 15209c4e. Inputs watched: 717 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/pa25-1-ruling-run-2026-12-24.md: 3,926 bytes -> 9,168 bytes
+- ADDED bounty/inbox/pa25-1-statute-sections-16-17-18d-2026-12-24.md (2,737 bytes)
+- RESIZED bounty/inbox/pa25-1-ruling-run-2026-12-24.md: 9,168 bytes -> 17,306 bytes
 
 ## Input-size guard (integrity)
 
