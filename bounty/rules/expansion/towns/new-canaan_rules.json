@@ -2,51 +2,54 @@
  "town": "New Canaan",
  "state": "CT",
  "name": "Town of New Canaan, CT",
- "verified": "Muse verification 2026-12-12 (new-canaan-verification-2026-12-12.md) + supplement: FIRM 0; CAPPED 2 (Retail Zone, Business Zone, both Summary Review); 13 excluded; 6 discretionary.",
+ "verified": "Muse verification 2026-12-12 (new-canaan-verification-2026-12-12.md) + supplement: FIRM 0; CAPPED 2 (Retail Zone, Business Zone, both Summary Review); 13 excluded; 6 discretionary. | Dec 25, 2026: rebuilt on the regulations as amended effective July 1, 2026 (§4.2, §4.3, §4.4, read firsthand from the 250-page amended text) and the official map's Downtown Zoning inset (July 2026, effective 9/1/2026), per Muse's unblock memo.",
  "district_field": "Zone",
- "district_basis": "CT CAMA and Parcel Layer, assessor Zone field (municipal assessor record, the best official per-parcel zoning source on hand; no town zoning GIS layer found): ASSESSOR DEPICTION",
+ "district_basis": "CT CAMA and Parcel Layer, assessor Zone field, read through the July 1, 2026 consolidation (assessor Retail A/B = Retail Zone; Business A/B/C = Business Zone; regulations as amended effective July 1, 2026, §4.2 and §4.3) and checked against the Town of New Canaan Zoning Map, Downtown Zoning inset (July 2026, effective 9/1/2026): ASSESSOR DEPICTION read through the adopted consolidation",
  "unit_divisor": 795,
  "districts": {
   "BUSA": {
-   "cite": "\u00a74.3.C.18 (mixed-use dwelling units, Summary Review); \u00a74.4.A",
+   "cite": "§4.3.C.18 (dwelling units in a mixed-use development, Site Plan Approval); §4.4.A (Business Zone: FAR 0.6, min lot 5,000 SF, 2.5 stories / 30 ft)",
    "sfdu": 1500,
    "far": 0.6,
-   "note": "CAPPED: mixed-use dwelling units by Summary Review; 1 unit per 1,500 SF of lot (1 per 1,250 SF with the \u00a77.6.C on-site affordable bonus, not priced); max FAR 0.6 for the whole building (the residential share is less, so this is an upper bound); at least 50% of street frontage non-residential; 2.5 stories / 30 ft"
+   "minlot": 5000,
+   "note": "Business Zone (Village District), regulations as amended effective July 1, 2026: mixed-use dwelling units by Site Plan Approval (§4.3.C.18); 1 unit per 1,500 SF of lot (§4.3.C.18.b; 1 per 1,250 SF and FAR up to 1.5 only under the §7.6.C Inclusionary Zoning bonus, not priced); FAR 0.6 for the whole building, so the residential share is less and the figure is an upper bound (§4.4.A); minimum lot 5,000 SF (§4.4.A); non-residential uses on at least 50% of the street frontage at 40 ft depth (§4.3.C.18.d); 2.5 stories / 30 ft (35 ft total) (§4.4.A); 5+ units subject to Inclusionary Zoning §7.6.A; transit community middle housing by Summary Review capped at 9 units per property (§4.3.C.19), a route cap, not priced as the lot's count"
   },
   "BUSB": {
-   "cite": "\u00a74.3.C.18 (mixed-use dwelling units, Summary Review); \u00a74.4.A",
+   "cite": "§4.3.C.18 (dwelling units in a mixed-use development, Site Plan Approval); §4.4.A (Business Zone: FAR 0.6, min lot 5,000 SF, 2.5 stories / 30 ft)",
    "sfdu": 1500,
    "far": 0.6,
-   "note": "CAPPED: mixed-use dwelling units by Summary Review; 1 unit per 1,500 SF of lot (1 per 1,250 SF with the \u00a77.6.C on-site affordable bonus, not priced); max FAR 0.6 for the whole building (the residential share is less, so this is an upper bound); at least 50% of street frontage non-residential; 2.5 stories / 30 ft"
+   "minlot": 5000,
+   "note": "Business Zone (Village District), regulations as amended effective July 1, 2026: mixed-use dwelling units by Site Plan Approval (§4.3.C.18); 1 unit per 1,500 SF of lot (§4.3.C.18.b; 1 per 1,250 SF and FAR up to 1.5 only under the §7.6.C Inclusionary Zoning bonus, not priced); FAR 0.6 for the whole building, so the residential share is less and the figure is an upper bound (§4.4.A); minimum lot 5,000 SF (§4.4.A); non-residential uses on at least 50% of the street frontage at 40 ft depth (§4.3.C.18.d); 2.5 stories / 30 ft (35 ft total) (§4.4.A); 5+ units subject to Inclusionary Zoning §7.6.A; transit community middle housing by Summary Review capped at 9 units per property (§4.3.C.19), a route cap, not priced as the lot's count"
   },
   "BUSC": {
-   "cite": "\u00a74.3.C.18 (mixed-use dwelling units, Summary Review); \u00a74.4.A",
+   "cite": "§4.3.C.18 (dwelling units in a mixed-use development, Site Plan Approval); §4.4.A (Business Zone: FAR 0.6, min lot 5,000 SF, 2.5 stories / 30 ft)",
    "sfdu": 1500,
    "far": 0.6,
-   "note": "CAPPED: mixed-use dwelling units by Summary Review; 1 unit per 1,500 SF of lot (1 per 1,250 SF with the \u00a77.6.C on-site affordable bonus, not priced); max FAR 0.6 for the whole building (the residential share is less, so this is an upper bound); at least 50% of street frontage non-residential; 2.5 stories / 30 ft"
+   "minlot": 5000,
+   "note": "Business Zone (Village District), regulations as amended effective July 1, 2026: mixed-use dwelling units by Site Plan Approval (§4.3.C.18); 1 unit per 1,500 SF of lot (§4.3.C.18.b; 1 per 1,250 SF and FAR up to 1.5 only under the §7.6.C Inclusionary Zoning bonus, not priced); FAR 0.6 for the whole building, so the residential share is less and the figure is an upper bound (§4.4.A); minimum lot 5,000 SF (§4.4.A); non-residential uses on at least 50% of the street frontage at 40 ft depth (§4.3.C.18.d); 2.5 stories / 30 ft (35 ft total) (§4.4.A); 5+ units subject to Inclusionary Zoning §7.6.A; transit community middle housing by Summary Review capped at 9 units per property (§4.3.C.19), a route cap, not priced as the lot's count"
   },
   "RETA": {
-   "cite": "\u00a74.2.C.13, \u00a74.2.C.14; \u00a74.4.A",
+   "cite": "§4.2.C.13, §4.2.C.14; §4.4.A",
    "missing": true,
-   "missing_label": "CAPPED Retail Zone: mixed-use units have no density or FAR in the code; middle housing is capped at 9 units per property (units 750 SF or less) but coverage runs on the \u00a73.5.D sliding table, not modeled: not printable"
+   "missing_label": "Retail Zone (Village District), regulations as amended effective July 1, 2026: mixed-use dwelling units by Summary Review (§4.2.C.13), no unit on the first floor, and the code states no FAR (§4.4.A: None), no density and no coverage for the Retail Zone; transit community middle housing is capped at 9 units per property with coverage set by the §3.5.D residence table (§4.2.C.14; §4.4.A), not modeled: no lawful envelope is printable"
   },
   "RETB": {
-   "cite": "\u00a74.2.C.13, \u00a74.2.C.14; \u00a74.4.A",
+   "cite": "§4.2.C.13, §4.2.C.14; §4.4.A",
    "missing": true,
-   "missing_label": "CAPPED Retail Zone: mixed-use units have no density or FAR in the code; middle housing is capped at 9 units per property (units 750 SF or less) but coverage runs on the \u00a73.5.D sliding table, not modeled: not printable"
+   "missing_label": "Retail Zone (Village District), regulations as amended effective July 1, 2026: mixed-use dwelling units by Summary Review (§4.2.C.13), no unit on the first floor, and the code states no FAR (§4.4.A: None), no density and no coverage for the Retail Zone; transit community middle housing is capped at 9 units per property with coverage set by the §3.5.D residence table (§4.2.C.14; §4.4.A), not modeled: no lawful envelope is printable"
   }
  },
  "excluded": {
-  "4AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
-  "2AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
-  "1AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
-  ".5AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
-  "33AC": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
-  "ARES": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
-  "BRES": "Residence Zone: single-family only by zoning permit (\u00a73.2.B.1; verified exclusion)",
-  "APT": "Apartment Zone: multifamily by Special Permit only (\u00a75.4.C.2; verified exclusion)",
-  "WAVE": "Waveny Zone: no multifamily route (\u00a75.1)",
-  "PRO": "Park, Recreation and Open Space Zone: no multifamily route (\u00a75.2)"
+  "4AC": "Residence Zone: single-family only by zoning permit (§3.2.B.1; verified exclusion)",
+  "2AC": "Residence Zone: single-family only by zoning permit (§3.2.B.1; verified exclusion)",
+  "1AC": "Residence Zone: single-family only by zoning permit (§3.2.B.1; verified exclusion)",
+  ".5AC": "Residence Zone: single-family only by zoning permit (§3.2.B.1; verified exclusion)",
+  "33AC": "Residence Zone: single-family only by zoning permit (§3.2.B.1; verified exclusion)",
+  "ARES": "Residence Zone: single-family only by zoning permit (§3.2.B.1; verified exclusion)",
+  "BRES": "Residence Zone: single-family only by zoning permit (§3.2.B.1; verified exclusion)",
+  "APT": "Apartment Zone: multifamily by Special Permit only (§5.4.C.2; verified exclusion)",
+  "WAVE": "Waveny Zone: no multifamily route (§5.1)",
+  "PRO": "Park, Recreation and Open Space Zone: no multifamily route (§5.2)"
  },
  "held_districts": {
   "900": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
@@ -60,13 +63,13 @@
   "B-RE": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
  },
  "flags_all": [
-  "District from the assessor Zone field of the CT CAMA and Parcel Layer (municipal assessor record; not the adopted zoning map): verify against the Official Zoning Map before any decision; the assessor still carries pre-July 2026 Retail A/B and Business A/B/C codes, consolidated into the Retail Zone and Business Zone on July 1, 2026"
+  "District from the assessor Zone field of the CT CAMA and Parcel Layer, read through the July 1, 2026 consolidation of Retail A/B into the Retail Zone and Business A/B/C into the Business Zone; checked against the adopted Downtown Zoning inset (July 2026). The Business Zone expansion onto part of the Park Street lot at 77 Main St is a part-lot change not separable on the parcel layer and is not priced"
  ],
- "parking": "per \u00a76.2 (spaces only); parking needs assessment with the Summary Review site plan (\u00a76.2.F.1.a)",
- "parking_source": "New Canaan Zoning Regulations \u00a76.2",
+ "parking": "per §6.2 (spaces only); parking needs assessment with the Summary Review site plan (§6.2.F.1.a)",
+ "parking_source": "New Canaan Zoning Regulations §6.2",
  "town_lines": [
-  "CAPPED TOWN: no 6+ multifamily as-of-right by zoning permit; every brief here is a capped Summary Review route",
-  "Inclusionary \u00a77.6.C reaches 5+ unit projects in these zones"
+  "CAPPED TOWN: no 6+ multifamily as-of-right by zoning permit; every brief here is an approval route: Business Zone mixed-use dwelling units by Site Plan Approval (§4.3.C.18), never as-of-right",
+  "Inclusionary Zoning §7.6.A reaches buildings with 5+ units; the §7.6.C bonus (FAR to 1.5, 1 unit per 1,250 SF) is not priced"
  ],
  "backbone": {
   "kind": "ct_cama",
@@ -81,5 +84,14 @@
   "since": "2023-01-01",
   "basis": "CT OPM Real Estate Sales listing (data.ct.gov 5mzw-sjtu), arm's-length rows only (no non-use code)",
   "remarks_is_parcel_id": true
- }
+ },
+ "parcel_districts": {
+  "N/77/99": "BUSA",
+  "N/64/915": "BUSA"
+ },
+ "parcel_districts_basis": {
+  "N/77/99": "Town of New Canaan Zoning Map, Downtown Zoning inset (July 2026, effective 9/1/2026): Business Zone expanded to 182 Main St (assessor still carries BRES)",
+  "N/64/915": "Town of New Canaan Zoning Map, Downtown Zoning inset (July 2026, effective 9/1/2026): Business Zone expanded to 185 Main St (assessor still carries APT)"
+ },
+ "built": "Dec 25, 2026"
 }
