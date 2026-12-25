@@ -1,12 +1,11 @@
-# Guarded run: full_run (2026-12-25T02:53:26Z)
+# Guarded run: full_run (2026-12-25T02:59:07Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-25T02:20:08Z at code f35fbf1b6. Inputs watched: 839 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-25T02:53:26Z at code 8ecc41d10. Inputs watched: 839 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/maps/stamford-adopted-map-locate-2026-12-24.md (805 bytes)
-- RESIZED bounty/rules/expansion/towns/town_release.json: 55,012 bytes, 38 keys -> 57,781 bytes, 38 keys
+- No input file added, removed or resized.
 
 ## Input-size guard (full_run)
 
