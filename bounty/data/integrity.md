@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-26T21:45:41Z
+# BOUNTY integrity — 2026-12-26T21:47:47Z
 
-**CONFLICTS**: 83 named conflicts
+**CONFLICTS**: 78 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
 
 ## board (3)
@@ -9,7 +9,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **board_export.csv** line 130 · 4638 White Plains Rd: both file gaps closed in the deal's favor · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
 
 ## church (4)
-- **listings.csv** line 77 · 690 & 698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
+- **listings.csv** line 75 · 690 & 698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
 - **screen.csv** line 34 · 690 & 698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
 - **underwriting.csv** line 57 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
 - **zoning.csv** line 44 · 690-698 E 166th St · BBL 2026400024: church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD → hold out of targets unless buildability AND availability are verified in church_cleared.csv
@@ -25,12 +25,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **comps.csv** line 29 · 3431A E. Tremont Avenue · BBL 2054190113: sale 2026-12-01 is after ACRIS Open Data good-through 2026-11-30: UNVERIFIABLE until published
 - **comps.csv** line 34 · 1814 Palisade Place · BBL 2028770552: no ACRIS deed within 120 days of 2026-11-30 (last deed 2024-08-17) → verify the sale or drop the comp
 
-## schema (6)
-- **listings.csv** line 72: blank line at line 72 → delete the blank line
-- **listings.csv** line 74: blank line at line 74 → delete the blank line
-- **listings.csv** line 86: blank line at line 86 → delete the blank line
-- **market.csv** line 42: blank line at line 42 → delete the blank line
-- **offmarket.csv** line 278: blank line at line 278 → delete the blank line
+## schema (1)
 - **screen.csv**: expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score → restore the columns (downstream readers use them)
 
 ## stale (60)
