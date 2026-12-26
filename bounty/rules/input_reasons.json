@@ -56,6 +56,14 @@
    "by": "Claude, recording the Dec 25 queue burn-down waves (Muse, relayed via Nikko)",
    "date": "2026-12-25",
    "reason": "work queue burn-down Dec 25: entries cleared as their finished rows were filed to evaluated.csv (Bronx, Brooklyn, Queens/Manhattan/Staten Island, Westchester, Fairfield County, North Jersey waves) and three identity closures recorded; the queue holds only unfinished work, so the shrink is the work done, not a truncation"
+  },
+  {
+   "job": "integrity",
+   "input": "bounty/inbox/work_queue.csv",
+   "to": 14,
+   "by": "Claude, re-baselining the integrity guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "integrity baseline re-set to the committed queue: the 160-row baseline is from the last successful integrity run (Dec 25, code b4aa8b59) and predates the Dec 25-26 burn-down (waves 1 and 2, document-items and NCNDA-elsewhere resolutions, Staten Island scope removals), each step committed and verified; the queue holds only unfinished work, so 14 rows is the work done, not a wipe. Matches only 14 rows; once this run succeeds the guard pins 14 as the new baseline and the 25% fail-closed rule applies from there"
   }
  ]
 }
