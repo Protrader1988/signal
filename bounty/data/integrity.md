@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-26T19:35:10Z
+# BOUNTY integrity — 2026-12-26T19:36:32Z
 
-**CONFLICTS**: 89 named conflicts
+**CONFLICTS**: 86 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
 
 ## board (3)
@@ -17,16 +17,13 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 ## duplicate (1)
 - **offmarket.csv** line 235 · 1240 Edward L Grant Highway · BBL 2028710002: BBL 2028710002 appears on lines 203 and 235 → merge the rows or mark one superseded
 
-## sale-price (9)
-- **comps.csv** line 4 · 2302 Andrews Avenue North · BBL 2032180022: no ACRIS deed within 120 days of 2026-11-10 (last deed 2022-11-10) → verify the sale or drop the comp
-- **comps.csv** line 5 · 1077 Intervale Avenue · BBL 2027000048: BBL not in the ACRIS snapshot yet (added next weekly refresh)
-- **comps.csv** line 18 · 3022 Cruger Avenue · BBL 2045690011: no ACRIS deed within 120 days of 2026-11-18 (last deed 2026-07-17) → verify the sale or drop the comp
-- **comps.csv** line 19 · 2449 Grand Avenue · BBL 2032130040: BBL not in the ACRIS snapshot yet (added next weekly refresh)
-- **comps.csv** line 24 · 2795 Morris Avenue · BBL 2033180049: no ACRIS deed within 120 days of 2026-11-17 (last deed 2006-07-21) → verify the sale or drop the comp
-- **comps.csv** line 25 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
-- **comps.csv** line 27 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
-- **comps.csv** line 32 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
-- **comps.csv** line 37 · 1814 Palisade Place · BBL 2028770552: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+## sale-price (6)
+- **comps.csv** line 4 · 1077 Intervale Avenue · BBL 2027000048: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 17 · 3022 Cruger Avenue · BBL 2045690011: no ACRIS deed within 120 days of 2026-11-18 (last deed 2026-07-17) → verify the sale or drop the comp
+- **comps.csv** line 18 · 2449 Grand Avenue · BBL 2032130040: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 23 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 29 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 34 · 1814 Palisade Place · BBL 2028770552: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
 ## schema (7)
 - **evaluated.csv** line 623: blank line at line 623 → delete the blank line
