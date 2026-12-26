@@ -2,10 +2,11 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-26T21:24:22Z at code e119b271fc. Inputs watched: 856 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-26T21:59:52Z at code d64750cd92. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/town_release.json: 148,197 bytes, 45 keys -> 150,443 bytes, 46 keys
+- ADDED bounty/inbox/newark-rdv-reads-2026-12-26.md (13,531 bytes)
+- RESIZED bounty/inbox/work_queue.csv: 17,517 bytes, 14 rows -> 20,256 bytes, 15 rows
 
 ## Input-size guard (full_run)
 
@@ -13,7 +14,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 201 inputs within the rule
 
-Started 2026-12-26T21:55:04Z · finished 2026-12-26T21:56:09Z · code d64750cd92
+Started 2026-12-26T22:06:40Z · finished 2026-12-26T22:07:49Z · code a2a06286fb
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 21:55 2026-12-26 21:56 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 22:07 UTC
 
 ```
 == brief_test.mjs
@@ -273,6 +274,7 @@ PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites
 == input_register.mjs (Job 16)
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 472 inputs, 0 violations
 REGISTER: 51 LOCAL OBSERVED · 341 PUBLISHED TERMS · 55 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
+evaluated_live: 657 rows, 647 live, 10 superseded
 big sites: 84 at >=150 lawful units (12 resurrected)
 | 1240 Edward L Grant Highway | std | 566 → 662 | 450,388 SF → **662** |  | REPRODUCES |
 | 1058 Union Avenue | std | 236 → 311 | 211,514 SF → **311** |  | REPRODUCES |
@@ -820,7 +822,7 @@ PASS  TS9 rule 6: both town builds (expansion_town.py and the six towns' town_pr
 PASS  TS10 a brief's ceilings and opening offer are identical with and without its recorded sale: price_fields takes no recorded-sale input (['bsf', 'ask', 'basis']); recomputed without the sale on all 990 briefs that carry one, 0 differ []
 PASS  TS11 fail-closed publishing: ui/publish_gate.py passes only a committed acceptance run with 0 FAIL and no uncommitted rule or engine change; seeded with one FAIL it blocks and names the failing check
 == guard_test.py
-PASS  G1a no platform script truncates an output before its replacement exists: 48 Python and 16 JavaScript files scanned; every write goes through guard.atomic_open / atomic_write / writeAtomic (none found)
+PASS  G1a no platform script truncates an output before its replacement exists: 49 Python and 16 JavaScript files scanned; every write goes through guard.atomic_open / atomic_write / writeAtomic (none found)
 PASS  G1b every delete in a platform script is a reviewed staging / scratch / stale-marker removal (12 reviewed); unreviewed: none
 PASS  G1c full_run.sh no longer deletes the briefs before regenerating them; regen_briefs.sh builds in staging and swaps
 PASS  G2 every BOUNTY engine / snapshot step in 13 workflows runs under guard.py run <job> (32 jobs in jobs.json); every commit step asks commit-ok first; full_run wraps itself (bare [], unknown [], commits [])
@@ -885,12 +887,41 @@ PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 157 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2600 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 799 PASS / 3 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 19 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
 PASS  LN no-blanks gate: every field of all 18066 lots is populated from its source, or is a named open item with its route (2718 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
+== evaluated_live_test.py
+PASS  EL known pairs retired (681 Tremont Ave, 2443 Poplar St: dead WORKS rows behind their DOES NOT WORK corrections): 10 rows superseded of 657
+PASS  EL every superseded row has a later superseding row for the same property
+PASS  EL nothing removed: live + superseded = rows in the file: 647 + 10 = 657
+PASS  EL seeded: an unmarked repeat retires nothing; a correction dated before its predecessor retires nothing; a dated correction retires its predecessor: got {5: 6}
+== map_test.py
+PASS  search '1337 Inwood Ave' resolves  — 1337 INWOOD AVENUE BBL 2028640021
+PASS  1337 Inwood Ave panel descriptor matches MapPLUTO (district R8A, 12,696 SF)  — panel: 'R8A 12,696 SF' / 12,696 SF
+PASS  1337 Inwood Ave standard ZFA 76,430  — 76,430
+PASS  1337 Inwood Ave verdict shown
+PASS  1337 Inwood Ave pipeline sources match the CSVs  — page ['letters_log.csv', 'offmarket.csv'] vs CSV ['letters_log.csv', 'offmarket.csv']
+PASS  search '121 E 169th St' resolves  — 121 EAST 169 STREET BBL 2028390081
+PASS  121 E 169th St panel descriptor matches MapPLUTO (district R8, 4,200 SF)  — panel: 'R8 4,200 SF' / 4,200 SF
+PASS  121 E 169th St standard ZFA 30,240  — 30,240
+PASS  121 E 169th St verdict shown
+PASS  121 E 169th St pipeline sources match the CSVs  — page ['letters_log.csv', 'offmarket.csv'] vs CSV ['letters_log.csv', 'offmarket.csv']
+PASS  search '458 Southern Blvd' resolves  — 458 SOUTHERN BOULEVARD BBL 2026000030
+PASS  458 Southern Blvd panel descriptor matches MapPLUTO (district R7X, 16,746 SF)  — panel: 'R7X 8,438 SF + M1-2 8,308 SF' / 16,746 SF
+PASS  458 Southern Blvd verdict shown
+PASS  458 Southern Blvd pipeline sources match the CSVs  — page ['listings.csv', 'screen.csv', 'zoning.csv'] vs CSV ['listings.csv', 'screen.csv', 'zoning.csv']
+PASS  search '745 E 180th St' resolves  — 745 EAST 180 STREET BBL 2030960009
+PASS  745 E 180th St panel descriptor matches MapPLUTO (district R7-1, 2,713 SF)  — panel: 'R7-1 2,713 SF' / 2,713 SF
+PASS  745 E 180th St verdict shown
+PASS  745 E 180th St pipeline sources match the CSVs  — page ['listings.csv', 'screen.csv', 'zoning.csv'] vs CSV ['listings.csv', 'screen.csv', 'zoning.csv']
+PASS  E 180th assemblage renders one merged envelope  — lots ['2030960009', '2030960008', '2030960006']
+PASS  E 180th assemblage combined ZFA 31,358  — 31,358
+PASS  combined ceiling and opening offer shown
+PASS  no city-server calls (snapshot only)
+PASS  no page errors
 ```
 
 ## Aggregate
 
-TOTAL: 799 PASS / 3 FAIL (counted from the lines above; code d64750cd92, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 826 PASS / 3 FAIL (counted from the lines above; code a2a06286fb, clean committed tree for engine, envelope and rules at run start)
