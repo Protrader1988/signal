@@ -395,11 +395,14 @@ def run(slug):
                  *((["## 2. Lawful envelope (approval route)", f"- Route: {R['districts'][d]['approval_route']}; the envelope is what the zoning itself allows, not shrunk for the approval, and a cap the code sets for the route prints separately as a route cap"]) if R["districts"].get(d, {}).get("approval_route") else ["## 2. As-of-right envelope"]),   # Nikko, Dec 25, 2026: as-of-right where it applies; approval-route briefs carry the lawful envelope under their own heading with the route named
                  TS.units_line(units, bsf, e['envelope_basis'], R["districts"].get(d, {}).get("count_open"))]
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")
-        lines += [f"- {x}" for x in R.get("flags_all", []) if not (pk in R.get("parcel_districts", {}) and x.startswith("District from the assessor"))]   # a parcel whose district comes from a named list or map does not carry the assessor-field caveat
+        PG = R["districts"].get(d, {}).get("plan_governs")   # Dec 26: a redevelopment plan supersedes the town code for its area; the code's own town lines print only where the plan applies them (keep regex)
+        keep = (lambda x: bool(re.search(PG["keep"], x))) if PG else (lambda x: True)
+        lines += [f"- {x}" for x in R.get("flags_all", []) if keep(x) and not (pk in R.get("parcel_districts", {}) and x.startswith("District from the assessor"))]   # a parcel whose district comes from a named list or map does not carry the assessor-field caveat
         if sales_gap: lines.append(f"- {sales_gap}")
-        lines += [f"- {x}" for x in R.get("town_lines", [])]
+        lines += [f"- {x}" for x in R.get("town_lines", []) if keep(x)]
+        if PG: lines += [f"- {x}" for x in PG.get("lines", [])]
         lines += [f"- {x}" for x in R.get("parcel_flags", {}).get(pk, [])]   # per-parcel labeled notes from an adopted-map read (overlays shown on the adopted map; never a basis change)
-        lines += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",
+        lines += [(f"- Parking: {PG['parking']}" if PG and PG.get("parking") else f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost"),
                   "## 3. Price",
                   *TS.price_section(bsf, PF, None if askv is None else f"{'broker-confirmed ' if basis == 'BROKER-CONFIRMED' else 'listing '}{ask[1]}; {ask[2]}", (R["districts"].get(e["district"], {}).get("design_bsf_note") if isinstance(R["districts"].get(e["district"]), dict) and pk not in R.get("parcel_envelopes", {}) else None), units, TS.town_unit_basis(R["name"], e["envelope_basis"], bsf), bsf_label=("envelope BSF (flagged readings, see section 2)" if pk in R.get("parcel_envelopes", {}) else "convention-envelope BSF (PLATFORM CONVENTION height)" if isinstance(R["districts"].get(e["district"]), dict) and "CONVENTION" in R["districts"][e["district"]].get("env_label", "") else None)),   # Dec 22 ladder
                   *([f"- {ap_txt}"] if ap_txt else []),
