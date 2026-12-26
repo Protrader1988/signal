@@ -2,19 +2,27 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-26T19:42:20Z at code 29c7d7e07b. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-26T20:02:24Z at code d1f79ac7bb. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/comps.csv: 7,033 bytes, 39 rows -> 6,681 bytes, 36 rows
-- RESIZED bounty/rules/input_reasons.json: 9,888 bytes, 2 keys -> 11,905 bytes, 2 keys
+- RESIZED bounty/inbox/README-underwriting.md: 3,565 bytes -> 3,613 bytes
+- RESIZED bounty/rules/input_reasons.json: 11,905 bytes, 2 keys -> 12,088 bytes, 2 keys
+- RESIZED bounty/snapshot/bx/acris_legals.csv.gz: 258,337 bytes, 21,901 rows -> 330,370 bytes, 27,285 rows
+- RESIZED bounty/snapshot/bx/acris_master.csv.gz: 317,258 bytes, 19,264 rows -> 402,850 bytes, 24,705 rows
+- RESIZED bounty/snapshot/bx/acris_parties.csv.gz: 775,995 bytes, 50,569 rows -> 1,006,606 bytes, 65,494 rows
+- RESIZED bounty/snapshot/bx/dob_filings.csv.gz: 11,386,429 bytes, 225,318 rows -> 7,756,287 bytes, 154,075 rows
+- RESIZED bounty/snapshot/manifest.json: 19,772 bytes, 3 keys -> 20,221 bytes, 3 keys
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
+- bounty/snapshot/bx/acris_master.csv.gz: 19,264 -> 24,705 rows; named reason (Claude, restoring the snapshot cadence (Muse, relayed via Nikko), 2026-12-26): every job that reads the snapshot (tiles, full_run and the rest) last succeeded on the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 19,264 -> 24,705 documents (+28%): the ACRIS board grew from 1,072 to 1,303 BBLs through committed inbox work since Dec 16 (build log: 'acris: 1303 board BBLs, 27285 legals, 24705 documents, 65494 parties, good through 2026-11-30'); more lots watched, not a runaway fetch. Matches only 24,705 rows; once the run succeeds the guard pins this as the new baseline
+- bounty/snapshot/bx/acris_parties.csv.gz: 50,569 -> 65,494 rows; named reason (Claude, restoring the snapshot cadence (Muse, relayed via Nikko), 2026-12-26): every job that reads the snapshot (tiles, full_run and the rest) last succeeded on the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 50,569 -> 65,494 parties (+30%): same cause as acris_master, the board grew from 1,072 to 1,303 BBLs; ACRIS Open Data still good through 2026-11-30. Matches only 65,494 rows; once the run succeeds the guard pins this as the new baseline
+- bounty/snapshot/bx/dob_filings.csv.gz: 225,318 -> 154,075 rows; named reason (Claude, restoring the snapshot cadence (Muse, relayed via Nikko), 2026-12-26): every job that reads the snapshot (tiles, full_run and the rest) last succeeded on the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 225,318 -> 154,075 filings (-32%): the Dec 13 file carried 210,169 BIS board-history rows because that build ran on the wide 31,799-BBL board, which was narrowed on Dec 15 (ACRIS board 1,072); this build carries 66,320 board-history rows for the 1,303-BBL board. The other parts did not shrink: BIS NB/A1/DM 62,536 both runs, DOB NOW 96,797 -> 102,215 (BIS and DOB NOW both updated 2026-12-25). The shrink is the narrower board, not data loss. Matches only 154,075 rows; once the run succeeds the guard pins this as the new baseline
 PASS: 200 inputs within the rule
 
-Started 2026-12-26T19:58:03Z · finished 2026-12-26T19:58:57Z · code d1f79ac7bb
+Started 2026-12-26T20:21:40Z · finished 2026-12-26T20:22:42Z · code 4097132a45
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -27,12 +35,12 @@ Inputs (sha256, first 12):
 - bounty/engine/brief_config.json 12a14c1546de
 - bounty/engine/cost_params.json 4bac20284083
 - bounty/engine/subsidy_params.json 7aacd4fde004
-- bounty/snapshot/manifest.json 6111f36aa21d
+- bounty/snapshot/manifest.json 7d06686d64c7
 
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 19:58 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 20:22 UTC
 
 ```
 == brief_test.mjs
@@ -219,10 +227,10 @@ ALL ACCEPTANCE TESTS PASS (spec 1-6, plus 7: Jerome height regression)
 PASS  0. manifest: pluto  — OK · 89169 rows · release 26v3 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: lot_geom  — OK · 89169 rows · release 26v3 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: ztld  — OK · 89301 rows · release 2026-11-05 · extracted 2026-12-06T16:07:22Z
-PASS  0. manifest: dob  — OK · 225318 rows · release BIS updated 2026-12-12; DOB NOW updated 2026-12-12 · extracted 2026-12-13T13:39:25Z
-PASS  0. manifest: acris_legals  — OK · 21901 rows · release ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published) · extracted 2026-12-15T12:25:07Z
-PASS  0. manifest: acris_master  — OK · 19264 rows · release ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published) · extracted 2026-12-15T12:25:07Z
-PASS  0. manifest: acris_parties  — OK · 50569 rows · release ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published) · extracted 2026-12-15T12:25:07Z
+PASS  0. manifest: dob  — OK · 154075 rows · release BIS updated 2026-12-25; DOB NOW updated 2026-12-25 · extracted 2026-12-26T19:57:34Z
+PASS  0. manifest: acris_legals  — OK · 27285 rows · release ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published) · extracted 2026-12-26T19:57:34Z
+PASS  0. manifest: acris_master  — OK · 24705 rows · release ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published) · extracted 2026-12-26T19:57:34Z
+PASS  0. manifest: acris_parties  — OK · 65494 rows · release ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published) · extracted 2026-12-26T19:57:34Z
 PASS  0. manifest: fema_zones  — OK · 799 rows · release DFIRM 34003C, 360497, 36059C, 36119C; panels effective 2007-09-05 to 2019-08-28 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: fema_panels  — OK · 52 rows · release effective 2007-09-05 to 2019-08-28 · extracted 2026-12-06T16:07:22Z
 PASS  0. manifest: dof  — OK · 218844 rows · release roll 2027; updated 2026-09-14 · extracted 2026-12-06T16:07:22Z
@@ -283,7 +291,7 @@ big sites: 84 at >=150 lawful units (12 resurrected)
 | 1603 Unionport Road | std | 141 → 198 | 134,568 SF → **198** |  | REPRODUCES |
 | 771 East 182 Street | std | 149 → 182 | 123,984 SF → **182** |  | REPRODUCES |
 == letter_gate_test.py
-PASS  planted post-letter deed caught (2301 Grand Concourse)  — new deed 2026-06-10 (doc 2026060800646001) GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC; new DOB filing 2026-08-24: DOB NOW Alteration X01448337-I1 
+PASS  planted post-letter deed caught (2301 Grand Concourse)  — new deed 2026-06-10 (doc 2026060800646001) GRAND CONCOURSE GROUP LLC → 2301-15 GC OWNER LLC; BERLINER, ERIC; CONCOURSE HEIGHTS HOLDINGS LLC; new DOB filing 2026-09-02: DOB NOW Construction Fence X0144
 PASS  unchanged letter returns GO (742 E 214th)
 PASS  owner mismatch caught (742 E 214th to prior owner)  — owner mismatch: letter addressed to 'LETTERA, DIANA M', latest ACRIS deed shows 'ABREU, STALIN'
 PASS  unchanged letter returns GO (747 E 180th)  — owner of record COSME, GERARDO; COSME, JULIA
@@ -360,8 +368,8 @@ PASS  TB4 schema conversion released (Nikko, Dec 15): every New Rochelle, Yonker
 PASS  TB5 parking in spaces only (no dollars); inclusionary rule (or its MISSING) printed
 PASS  TB6 parcels with no computable envelope are named, not priced: new-rochelle 204, peekskill 137, port-chester 57, yonkers 1896 (form-based districts await a massing convention)
 == yimby_test.py
-PASS  YB1 every YIMBY item carries a verification state (32 items)
-PASS  YB2 every VERIFIED item shows its DOB NOW / ZAP evidence (11 verified)
+PASS  YB1 every YIMBY item carries a verification state (64 items)
+PASS  YB2 every VERIFIED item shows its DOB NOW / ZAP evidence (20 verified)
 PASS  YB3 leads stay leads: no YIMBY item appears in a brief or finder file (0 found)
 == expansion_town_test.py
 PASS  XT1 ardsley: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
@@ -798,7 +806,7 @@ PASS  UI1 every finder row is reachable from search by its print key (17909 town
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
 PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
 PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
-PASS  UI5 owner / developer index: 188,479 names, 319,152 records from 37 sources; the best-known names return records: LUMAJ 391, TINAJ 129, RROKU 432, WESTORCHARD 276
+PASS  UI5 owner / developer index: 192,412 names, 324,543 records from 38 sources; the best-known names return records: LUMAJ 391, TINAJ 129, RROKU 432, WESTORCHARD 36
 PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 731 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 PASS  UI7 address and name matching: 7 address cases ('8 First Ave' finds the roll's '8 FIRST AV ,S'; a wrong house number does not) and 4 name cases ('Marsha Jackson' finds 'JACKSON, MARSHA') give the expected result in the builder and identically in the page's JS
 == finder_helper_test.py
@@ -864,7 +872,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13015 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (162) unit-basis lines, tier lines and 795 labels: 2330 figures checked, 0 wrong
-FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 601 figures checked, 15 wrong; first: evaluated.csv 2026-12-19 5505 Palisade Ave: 24,335 SF -> 1 (want 36)
+PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 601 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 42 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 51 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 168 figures checked, 0 wrong
@@ -873,11 +881,9 @@ PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8
 PASS  UV10a engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage: 12 figures checked, 0 wrong
 PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 250 figures checked, 0 wrong
 PASS  UV11 evaluated.csv + offmarket.csv: no design-scenario or route-cap figure sits in computed_units (Dec 26 ruling): 1003 figures checked, 0 wrong
-units_test: FAILED (1 failing)
-FAIL  units_test.py exited 1:  (no silent failures)
 == legit_audit.py
 PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 3099, Peekskill 12, Port Chester 568)
-PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 44 names, 391 records (DOB filing (Bronx) 187; RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)): owner who used Gjovan Rroku's firm 46; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 46; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)): owner who used Gjovan Rroku's firm 4; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 26 names, 129 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 19; RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)): owner who used Gjovan Rroku's firm 18; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)): owner who used Gjovan Rroku's firm 2; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 432 records (RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)) 386; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)) 25; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 10; Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, Yonkers) 3; DOB filing (Bronx) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 276 records (DOB filing (Bronx) 256; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
+PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 44 names, 391 records (DOB filing (Bronx) 187; RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)): owner who used Gjovan Rroku's firm 46; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 46; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)): owner who used Gjovan Rroku's firm 4; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 26 names, 129 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 19; RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)): owner who used Gjovan Rroku's firm 18; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)): owner who used Gjovan Rroku's firm 2; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 432 records (RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)) 386; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)) 25; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 10; Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, Yonkers) 3; DOB filing (Bronx) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 36 records (DOB filing (Bronx) 16; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
 PASS  LA3 prices: all 1 town acquisitions trace to their market source, a recorded arm's-length whole-parcel sale row or a listing ask (same price and date: 0 asks), and their $/BSF recomputes
 PASS  LA4 Bronx verdicts rest only on market prices (Nikko's ruling, Dec 13): price bases {'NO': 96, 'ask': 59, 'broker-confirmed': 2}; verdicts on the lot's own ceiling 0, on an offer letter 0; 96 lots NO ACTUAL PRICE with ceiling and opening-offer math only, no band, no price
 PASS  LA5 gates: 1 READ labels each point at a logged session in live_map_reads.json; 60 NOT READ have none
@@ -895,4 +901,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 800 PASS / 2 FAIL (counted from the lines above; code d1f79ac7bb, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code 4097132a45, clean committed tree for engine, envelope and rules at run start)
