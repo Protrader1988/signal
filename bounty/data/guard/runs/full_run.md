@@ -1,12 +1,12 @@
-# Guarded run: full_run (2026-12-26T22:12:30Z)
+# Guarded run: full_run (2026-12-26T22:23:38Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-26T21:59:52Z at code d64750cd92. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-26T22:12:30Z at code a2a06286fb. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/newark-rdv-reads-2026-12-26.md (13,531 bytes)
-- RESIZED bounty/inbox/work_queue.csv: 17,517 bytes, 14 rows -> 20,256 bytes, 15 rows
+- RESIZED bounty/data/watch_flags.json: 5,719,965 bytes -> 7,578,054 bytes
+- RESIZED bounty/rules/expansion/towns/newark_rules.json: 53,206 bytes, 19 keys -> 70,837 bytes, 20 keys
 
 ## Input-size guard (full_run)
 
