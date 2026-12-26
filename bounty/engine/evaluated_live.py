@@ -9,7 +9,8 @@ correction) stop counting as live rows. Nothing is deleted from evaluated.csv; t
 Outputs: bounty/data/evaluated_live.json (live and superseded rows, status counts on live rows only)
          bounty/data/evaluated_live.md (the superseded list, by line)
 """
-import collections, csv, json, os, re
+import collections, csv, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "guard")); from guard import atomic_write  # outputs replaced atomically (Dec 15 rule)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(ROOT, "bounty", "inbox", "evaluated.csv")
@@ -52,12 +53,12 @@ def main():
            "live_status_counts": dict(collections.Counter((r.get("verdict") or "").strip() for r in live).most_common()),
            "superseded_rows": [{"line": l, "date": byline[l]["date"], "address": byline[l]["address"], "verdict": byline[l]["verdict"],
                                 "superseded_by_line": s, "by_verdict": byline[s]["verdict"]} for l, s in sorted(sup.items())]}
-    json.dump(out, open(os.path.join(ROOT, "bounty", "data", "evaluated_live.json"), "w"), indent=1)
+    atomic_write(os.path.join(ROOT, "bounty", "data", "evaluated_live.json"), json.dumps(out, indent=1))
     L = ["# evaluated.csv: live rows after supersede", "",
          f"{len(rows)} rows in the intake log; {len(live)} live; {len(sup)} superseded by a later CORRECTION / supersedes row for the same property. Nothing is deleted from evaluated.csv.", "",
          "Live status counts: " + ", ".join(f"{k} {v}" for k, v in out["live_status_counts"].items()), "", "## Superseded rows", ""]
     L += [f"- line {x['line']} ({x['date']}) {x['address']}: {x['verdict']} -> superseded by line {x['superseded_by_line']} ({x['by_verdict']})" for x in out["superseded_rows"]]
-    open(os.path.join(ROOT, "bounty", "data", "evaluated_live.md"), "w").write("\n".join(L) + "\n")
+    atomic_write(os.path.join(ROOT, "bounty", "data", "evaluated_live.md"), "\n".join(L) + "\n")
     print(f"evaluated_live: {len(rows)} rows, {len(live)} live, {len(sup)} superseded")
     return out
 
