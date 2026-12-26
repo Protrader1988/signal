@@ -206,6 +206,16 @@ def t4(rows, listing_status):
 _MORT_CONST = 12 * (0.0675 / 12) / (1 - (1 + 0.0675 / 12) ** -360)
 
 
+AFF_ML_RE = re.compile(r"\bMax land aff\b(?!\s*\(retired)[^$\n]{0,40}\$(-?[\d,]+)", re.IGNORECASE)
+
+
+def aff_max_land(notes):
+    """Labeled affordable-track max supportable land in the notes ('Max land aff $N'); None if absent.
+    Figures labeled as retired debt ('max land aff (retired 5.75% HDC debt) $N') are excluded."""
+    hits = [m for m in AFF_ML_RE.finditer(notes) if "retired" not in m.group(0).lower()]
+    return float(hits[-1].group(1).replace(",", "")) if hits else None
+
+
 def t5(rows):
     r = TestResult("T5 arithmetic identities (bank rule / 6.5% yield test)")
     for row in rows:
@@ -246,13 +256,24 @@ def t5(rows):
                     f"{ask:,.0f}")
             comb = (row.get("combined_verdict") or "").strip()
             if ml is not None:
-                clamp = min(max(ml, 0.0), ask)
+                # Dec 26, 2026: the clamp follows the better track, as the combined verdict does:
+                # better = max(conventional max land, affordable max land). The affordable figure is
+                # read from the row's labeled notes phrase "Max land aff $N" (retired-debt figures,
+                # "max land aff (retired ...)", are not a track and are never read).
+                aff_ml = aff_max_land(row.get("notes") or "")
+                better_aff = bool(re.search(r"[Bb]etter track:\s*affordable", row.get("notes") or ""))
+                if better_aff and aff_ml is None and not (abs(off - ask) <= max(1.0, TOL * ask) and comb == "PENCILS"):
+                    r.failures.append(f"{sid}: notes name the affordable track as better but carry no labeled 'Max land aff $N' figure")
+                better = ml if aff_ml is None else max(ml, aff_ml)
+                clamp = min(max(better, 0.0), ask)
                 at_ask_pencils = (abs(off - ask) <= max(1.0, TOL * ask)
                                   and comb == "PENCILS")
                 if rel_diff(off, clamp) > TOL and not at_ask_pencils:
                     r.failures.append(
-                        f"{sid}: offer_price={off:,.0f} vs conventional clamp "
-                        f"{clamp:,.0f} (and not an at-ask PENCILS row)")
+                        f"{sid}: offer_price={off:,.0f} vs better-track clamp "
+                        f"{clamp:,.0f} (conv max land {ml:,.0f}"
+                        + (f", aff max land {aff_ml:,.0f}" if aff_ml is not None else "")
+                        + "; and not an at-ask PENCILS row)")
             if cut is not None:
                 expected_cut = (ask - off) / ask * 100
                 if abs(cut - expected_cut) > 1.5:
