@@ -1,11 +1,11 @@
-# Guarded run: region_scan (2026-12-26T22:07:29Z)
+# Guarded run: region_scan (2026-12-26T22:17:31Z)
 
 ## Input changes since last run (region_scan)
 
 Last run: 2026-12-24T17:25:26Z at code cfa9c1b0. Inputs watched: 115 files under bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/town_scope_draft.json: 42,071 bytes, 8 keys -> 53,523 bytes, 8 keys
+- RESIZED bounty/rules/expansion/town_scope_draft.json: 42,071 bytes, 8 keys -> 53,646 bytes, 8 keys
 - RESIZED bounty/rules/expansion/towns/bedford_rules.json: 29,271 bytes, 19 keys -> 30,046 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/bridgeport_rules.json: 9,575 bytes, 16 keys -> 940,998 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/bronxville_rules.json: 3,582 bytes, 15 keys -> 5,774 bytes, 18 keys
@@ -21,7 +21,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/rules/expansion/towns/mount-kisco_rules.json: 4,645 bytes, 16 keys -> 6,333 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/new-canaan_rules.json: 6,071 bytes, 16 keys -> 9,445 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/new-castle_rules.json: 3,885 bytes, 16 keys -> 6,537 bytes, 18 keys
-- RESIZED bounty/rules/expansion/towns/newark_rules.json: 8,830 bytes, 16 keys -> 53,206 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/newark_rules.json: 8,830 bytes, 16 keys -> 70,837 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/north-castle_rules.json: 4,556 bytes, 17 keys -> 7,366 bytes, 21 keys
 - RESIZED bounty/rules/expansion/towns/norwalk_rules.json: 6,635 bytes, 18 keys -> 32,768 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/ossining_rules.json: 7,132 bytes, 17 keys -> 9,758 bytes, 21 keys
