@@ -391,7 +391,8 @@ def run(slug):
                  "## 1. Site",
                  f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'MISSING on the parcel layer'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
                  f"- District {d}; basis: {e['district_basis']}",
-                 "## 2. As-of-right envelope", TS.units_line(units, bsf, e['envelope_basis'], R["districts"].get(d, {}).get("count_open"))]
+                 *((["## 2. Lawful envelope (approval route)", f"- Route: {R['districts'][d]['approval_route']}; the envelope is what the zoning itself allows, not shrunk for the approval, and a cap the code sets for the route prints separately as a route cap"]) if R["districts"].get(d, {}).get("approval_route") else ["## 2. As-of-right envelope"]),   # Nikko, Dec 25, 2026: as-of-right where it applies; approval-route briefs carry the lawful envelope under their own heading with the route named
+                 TS.units_line(units, bsf, e['envelope_basis'], R["districts"].get(d, {}).get("count_open"))]
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")
         lines += [f"- {x}" for x in R.get("flags_all", []) if not (pk in R.get("parcel_districts", {}) and x.startswith("District from the assessor"))]   # a parcel whose district comes from a named list or map does not carry the assessor-field caveat
         if sales_gap: lines.append(f"- {sales_gap}")
