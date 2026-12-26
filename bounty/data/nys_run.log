@@ -31,7 +31,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/rules/expansion/towns/somers_rules.json: 2,472 bytes, 16 keys -> 5,866 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/stamford_rules.json: 13,670 bytes, 20 keys -> 103,256 bytes, 26 keys
 - RESIZED bounty/rules/expansion/towns/tarrytown_rules.json: 6,502 bytes, 17 keys -> 7,607 bytes, 18 keys
-- RESIZED bounty/rules/expansion/towns/town_release.json: 28,219 bytes, 18 keys -> 148,197 bytes, 45 keys
+- RESIZED bounty/rules/expansion/towns/town_release.json: 28,219 bytes, 18 keys -> 150,443 bytes, 46 keys
 - RESIZED bounty/rules/expansion/towns/tuckahoe_rules.json: 2,070 bytes, 16 keys -> 2,880 bytes, 17 keys
 - RESIZED bounty/rules/expansion/towns/westport_rules.json: 14,057 bytes, 16 keys -> 59,671 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/yorktown_rules.json: 3,452 bytes, 16 keys -> 7,069 bytes, 20 keys
@@ -41,5 +41,5 @@ Threshold for a resize line: more than 1% in bytes.
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
 STOPPED: the job did no work and wrote nothing.
-- bounty/rules/expansion/towns/town_release.json: 18 -> 45 keys (+150%). Likely cause: changed outside git since the last run (a fetch or a derived file)
+- bounty/rules/expansion/towns/town_release.json: 18 -> 46 keys (+156%). Likely cause: changed outside git since the last run (a fetch or a derived file)
 ::error::input-size guard stopped nys_scan; nothing written
