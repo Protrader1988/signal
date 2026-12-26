@@ -1,12 +1,11 @@
-# Guarded run: integrity (2026-12-26T21:06:10Z)
+# Guarded run: integrity (2026-12-26T21:25:15Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-26T20:56:44Z at code 6e07190c. Inputs watched: 725 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-26T21:06:10Z at code a74c2cdd. Inputs watched: 726 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/underwriting.csv (252,617 bytes, 89 rows)
-- REMOVED bounty/inbox/underwriting2.csv (was 252,562 bytes, 89 rows)
+- ADDED bounty/inbox/records/wave2-rules-applied-2026-12-26.md (7,140 bytes)
 
 ## Input-size guard (integrity)
 
