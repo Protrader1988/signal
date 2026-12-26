@@ -15,7 +15,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 - bounty/inbox/evaluated.csv: 629 -> 635 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 200 inputs within the rule
 
-Started 2026-12-26T18:04:53Z · finished 2026-12-26T18:05:56Z · code d844a2b08a
+Started 2026-12-26T18:11:28Z · finished 2026-12-26T18:12:31Z · code 9aa8f977a9
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -33,7 +33,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 18:05 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 18:12 UTC
 
 ```
 == brief_test.mjs
@@ -894,4 +894,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code d844a2b08a, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code 9aa8f977a9, clean committed tree for engine, envelope and rules at run start)
