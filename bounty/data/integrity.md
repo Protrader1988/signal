@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-26T21:58:35Z
+# BOUNTY integrity — 2026-12-26T22:05:29Z
 
-**CONFLICTS**: 78 named conflicts
+**CONFLICTS**: 75 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
 
 ## board (3)
@@ -18,15 +18,12 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **offmarket.csv** line 235 · 1240 Edward L Grant Highway · BBL 2028710002: BBL 2028710002 appears on lines 203 and 235 → merge the rows or mark one superseded
 
 ## sale-price (6)
-- **comps.csv** line 4 · 1077 Intervale Avenue · BBL 2027000048: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 4 · 1077 Intervale Avenue · BBL 2027000048: address resolves only by a fuzzy match (fuzzy to 1075 INTERVALE AVENUE); the BBL is unconfirmed, so the snapshot never pulls it and its sale cannot be checked in ACRIS → put the confirmed BBL on the comp row
 - **comps.csv** line 17 · 3022 Cruger Avenue · BBL 2045690011: no ACRIS deed within 120 days of 2026-11-18 (last deed 2026-07-17) → verify the sale or drop the comp
-- **comps.csv** line 18 · 2449 Grand Avenue · BBL 2032130040: BBL not in the ACRIS snapshot yet (added next weekly refresh)
-- **comps.csv** line 23 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 18 · 2449 Grand Avenue · BBL 2032130040: address resolves only by a fuzzy match (fuzzy to 2455 GRAND AVENUE); the BBL is unconfirmed, so the snapshot never pulls it and its sale cannot be checked in ACRIS → put the confirmed BBL on the comp row
+- **comps.csv** line 23 · 457 Willis Avenue · BBL 2023070016: address resolves only by a fuzzy match (fuzzy to 461 WILLIS AVENUE); the BBL is unconfirmed, so the snapshot never pulls it and its sale cannot be checked in ACRIS → put the confirmed BBL on the comp row
 - **comps.csv** line 29 · 3431A E. Tremont Avenue · BBL 2054190113: sale 2026-12-01 is after ACRIS Open Data good-through 2026-11-30: UNVERIFIABLE until published
 - **comps.csv** line 34 · 1814 Palisade Place · BBL 2028770552: no ACRIS deed within 120 days of 2026-11-30 (last deed 2024-08-17) → verify the sale or drop the comp
-
-## schema (1)
-- **screen.csv**: expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score → restore the columns (downstream readers use them)
 
 ## stale (60)
 - **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (35 days) → re-check listing status
@@ -90,10 +87,8 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **listings.csv** line 60 · East Tremont Bronx development site 25x145 lot R7-1 (East Tremont, Bronx): status unstated not re-checked since 2026-11-24 (32 days) → re-check listing status
 - **listings.csv** line 62 · 1331-1343 Intervale Ave: status unstated not re-checked since 2026-11-22 (34 days) → re-check listing status
 
-## status (3)
-- **evaluated.csv** line 85 · 2800 Webster Avenue · BBL 2032730109: ledger says SOLD (2026-06-11) but evaluated.csv line 85 still carries it → mark SOLD in evaluated.csv (or remove from targets)
+## status (1)
 - **status.csv** line 5 · 2917 Bruckner Boulevard · BBL 2053090050: CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted → Muse to settle at deed level
-- **evaluated.csv** line 108 · 3817 Bailey Ave · BBL 2032710079: ledger says UNDER CONTRACT (date ?) but evaluated.csv line 108 still carries it → mark UNDER CONTRACT in evaluated.csv (or remove from targets)
 
 ## accepted exceptions (4, not conflicts)
 - board_export.csv line 129: Holland Ave Lot 78: the title cloud does not exist: verdict/group row, exempt from the BBL check (Muse 2026-12-06 §6.5)

@@ -1,27 +1,17 @@
 {
- "generated_utc": "2026-12-26T21:58:35Z",
+ "generated_utc": "2026-12-26T22:05:29Z",
  "verdict": "CONFLICTS",
- "count": 78,
+ "count": 75,
  "acris_good_through": "2026-11-30",
  "by_check": {
-  "schema": 1,
   "duplicate": 1,
-  "status": 3,
+  "status": 1,
   "stale": 60,
   "sale-price": 6,
   "church": 4,
   "board": 3
  },
  "conflicts": [
-  {
-   "check": "schema",
-   "file": "screen.csv",
-   "row": null,
-   "bbl": "",
-   "address": "",
-   "detail": "expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score",
-   "fix": "restore the columns (downstream readers use them)"
-  },
   {
    "check": "duplicate",
    "file": "offmarket.csv",
@@ -33,30 +23,12 @@
   },
   {
    "check": "status",
-   "file": "evaluated.csv",
-   "row": 85,
-   "bbl": "2032730109",
-   "address": "2800 Webster Avenue",
-   "detail": "ledger says SOLD (2026-06-11) but evaluated.csv line 85 still carries it",
-   "fix": "mark SOLD in evaluated.csv (or remove from targets)"
-  },
-  {
-   "check": "status",
    "file": "status.csv",
    "row": 5,
    "bbl": "2053090050",
    "address": "2917 Bruckner Boulevard",
    "detail": "CONFLICTED: Two reads, unresolved. (1) Muse December 5 gate: sale recorded Oct 28, 2026 at $1,600,000. (2) Claude ACRIS pull: NYC Open Data ACRIS Real Property Legals / Master / Parties (8h5j-fqxa, bnx9-e6tj, 636b-3b5g), full document history for BBL 2053090050, extracted",
    "fix": "Muse to settle at deed level"
-  },
-  {
-   "check": "status",
-   "file": "evaluated.csv",
-   "row": 108,
-   "bbl": "2032710079",
-   "address": "3817 Bailey Ave",
-   "detail": "ledger says UNDER CONTRACT (date ?) but evaluated.csv line 108 still carries it",
-   "fix": "mark UNDER CONTRACT in evaluated.csv (or remove from targets)"
   },
   {
    "check": "stale",
@@ -604,8 +576,8 @@
    "row": 4,
    "bbl": "2027000048",
    "address": "1077 Intervale Avenue",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
-   "fix": ""
+   "detail": "address resolves only by a fuzzy match (fuzzy to 1075 INTERVALE AVENUE); the BBL is unconfirmed, so the snapshot never pulls it and its sale cannot be checked in ACRIS",
+   "fix": "put the confirmed BBL on the comp row"
   },
   {
    "check": "sale-price",
@@ -622,8 +594,8 @@
    "row": 18,
    "bbl": "2032130040",
    "address": "2449 Grand Avenue",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
-   "fix": ""
+   "detail": "address resolves only by a fuzzy match (fuzzy to 2455 GRAND AVENUE); the BBL is unconfirmed, so the snapshot never pulls it and its sale cannot be checked in ACRIS",
+   "fix": "put the confirmed BBL on the comp row"
   },
   {
    "check": "sale-price",
@@ -631,8 +603,8 @@
    "row": 23,
    "bbl": "2023070016",
    "address": "457 Willis Avenue",
-   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
-   "fix": ""
+   "detail": "address resolves only by a fuzzy match (fuzzy to 461 WILLIS AVENUE); the BBL is unconfirmed, so the snapshot never pulls it and its sale cannot be checked in ACRIS",
+   "fix": "put the confirmed BBL on the comp row"
   },
   {
    "check": "sale-price",
