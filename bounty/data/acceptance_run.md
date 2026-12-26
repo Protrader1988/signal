@@ -5,7 +5,7 @@
 Last run: 2026-12-26T21:24:22Z at code e119b271fc. Inputs watched: 856 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/rules/expansion/towns/town_release.json: 148,197 bytes, 45 keys -> 150,443 bytes, 46 keys
 
 ## Input-size guard (full_run)
 
@@ -13,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 201 inputs within the rule
 
-Started 2026-12-26T21:46:50Z · finished 2026-12-26T21:48:00Z · code 5b53338725
+Started 2026-12-26T21:55:04Z · finished 2026-12-26T21:56:09Z · code d64750cd92
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -31,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 21:47 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 21:55 2026-12-26 21:56 UTC
 
 ```
 == brief_test.mjs
@@ -639,7 +639,7 @@ PASS  XT3 newark: no existing apartment building (class-411 equivalent), condomi
 PASS  XT4 newark: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 0 recorded-sale context lines)
 PASS  XT5 newark: one brief file per finder row and no orphan briefs (1708 files, 1708 rows)
 PASS  XT6 newark: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
-PASS  XT7 newark: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
+FAIL  XT7 newark: release state matches town_release.json (released)
 PASS  XT8 newark: every parcel in a 6+ district is accounted for: 1708 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 288, 'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 16, 'public / institutional / exempt': 433, 'below the minimum lot area for every 6+ form': 4161} = 6606 of 6606 district parcels; 65 parcels without a district on the layer named
 PASS  XT9 newark: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-3 12329
 PASS  XT1 north-castle: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (9 briefs; districts ['CB-A', 'R-MF', 'R-MF-A', 'R-MF-SS'])
@@ -837,10 +837,11 @@ PASS  G5 seeded changes to shared inputs (a file resized 50 -> 60 rows, a file a
 PASS  G5b the acceptance record opens with the full run's input diff and size check (this run's section is in place)
 GUARD TESTS: PASS
 == scope_test.py
-PASS  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): none
+FAIL  SC1/SC3 all 53 scope entries agree with the repo (state, rules path, briefs, release; no stale 'UNBUILT'; gaps carry routes): ["Newark: state 'BUILT-HELD' != repo 'RELEASED'", "Newark: released None != repo {'by': 'Nikko (Dec 26, 2026 direction; Dec 22, 2026 rule: verified and fixed releases)', 'date': '2026-12-26'}"]
 PASS  SC2 every town with rules or briefs in the repo (53) has a scope entry; missing: none
 PASS  SC4 negative: a seeded stale entry (Montclair marked UNBUILT, as the Dec 15 watch found it) is caught
-SCOPE TESTS: PASS
+SCOPE TESTS: 1 FAILED
+FAIL  scope_test.py exited 1:  (no silent failures)
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = the ask alone, no deed amount and (Dec 17) no DOF proxy; town price_fields(bsf, ask, basis) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
@@ -892,4 +893,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code 5b53338725, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 799 PASS / 3 FAIL (counted from the lines above; code d64750cd92, clean committed tree for engine, envelope and rules at run start)
