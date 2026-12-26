@@ -2,20 +2,21 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-26T16:40:15Z at code f9f1948948. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-26T18:16:14Z at code 9aa8f977a9. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/evaluated.csv: 659,963 bytes, 629 rows -> 674,417 bytes, 635 rows
-- RESIZED bounty/inbox/work_queue.csv: 32,466 bytes, 25 rows -> 43,598 bytes, 30 rows
+- RESIZED bounty/inbox/evaluated.csv: 674,417 bytes, 635 rows -> 711,554 bytes, 658 rows
+- RESIZED bounty/inbox/listings.csv: 62,493 bytes, 96 rows -> 61,086 bytes, 94 rows
+- RESIZED bounty/inbox/work_queue.csv: 43,598 bytes, 30 rows -> 17,517 bytes, 14 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 629 -> 635 rows; append-only log (growth expected; a shrink still stops the job)
+- bounty/inbox/evaluated.csv: 635 -> 658 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 200 inputs within the rule
 
-Started 2026-12-26T18:11:28Z · finished 2026-12-26T18:12:31Z · code 9aa8f977a9
+Started 2026-12-26T18:19:46Z · finished 2026-12-26T18:20:36Z · code fa9bed1c7b
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -33,7 +34,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 18:12 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 18:20 UTC
 
 ```
 == brief_test.mjs
@@ -846,9 +847,9 @@ SCOPE TESTS: PASS
 == doctrine_test.py
 PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', 'broker-confirmed']; Bronx finder price = the ask alone, no deed amount and (Dec 17) no DOF proxy; town price_fields(bsf, ask, basis) takes no sale
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
-PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (47 resolved, 16 with an ask above the $125 ceiling) is in the finder with its ceilings ($125 max, $120 standard) and $80-$100 opening offer; all 2 town rows with an ask carry both ceilings, the opening band and a band (gaps: none)
+PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (46 resolved, 16 with an ask above the $125 ceiling) is in the finder with its ceilings ($125 max, $120 standard) and $80-$100 opening offer; all 2 town rows with an ask carry both ceilings, the opening band and a band (gaps: none)
 PASS  DR2 negative: a seeded finder that drops one over-screen listing (2049020075) is caught
-PASS  DR3 two-lines labels (Dec 18): no Bronx brief or listing carries HOLD, FAIL, PASS or OVER-ASK as its screen; bands are OFFERABLE / IN-SCREEN / OVER-SCREEN (22 briefs above $125, 43 banded listings) (bad: none)
+PASS  DR3 two-lines labels (Dec 18): no Bronx brief or listing carries HOLD, FAIL, PASS or OVER-ASK as its screen; bands are OFFERABLE / IN-SCREEN / OVER-SCREEN (22 briefs above $125, 42 banded listings) (bad: none)
 PASS  DR3 negative: a seeded OVER-ASK verdict / PASS screen is caught
 PASS  DR4 retired wording (Dec 18, as clarified): no Bronx brief, brief field or listing states the $125-approvals tier or presents $120 / $125 as an offer (162 briefs read) (bad: none)
 PASS  DR4 negative: a seeded $125-approvals figure and '$125 as an offer' text are caught
@@ -865,7 +866,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13015 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (162) unit-basis lines, tier lines and 795 labels: 2330 figures checked, 0 wrong
-PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 582 figures checked, 0 wrong
+FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 601 figures checked, 2 wrong; first: evaluated.csv 2026-12-26 2372 Hughes Ave: no §23-52 label
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 42 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 51 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 168 figures checked, 0 wrong
@@ -873,7 +874,9 @@ PASS  UV8 deal_inputs.csv modeled design counts labeled: 1 figures checked, 0 wr
 PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)
 PASS  UV10a engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage: 12 figures checked, 0 wrong
 PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 250 figures checked, 0 wrong
-PASS  UV11 evaluated.csv + offmarket.csv: no design-scenario or route-cap figure sits in computed_units (Dec 26 ruling): 980 figures checked, 0 wrong
+PASS  UV11 evaluated.csv + offmarket.csv: no design-scenario or route-cap figure sits in computed_units (Dec 26 ruling): 1003 figures checked, 0 wrong
+units_test: FAILED (1 failing)
+FAIL  units_test.py exited 1:  (no silent failures)
 == legit_audit.py
 PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 3099, Peekskill 12, Port Chester 568)
 PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 44 names, 391 records (DOB filing (Bronx) 187; RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)): owner who used Gjovan Rroku's firm 46; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 46; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)): owner who used Gjovan Rroku's firm 4; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 26 names, 129 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 19; RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)): owner who used Gjovan Rroku's firm 18; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)): owner who used Gjovan Rroku's firm 2; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 432 records (RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)) 386; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)) 25; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 10; Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, Yonkers) 3; DOB filing (Bronx) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 276 records (DOB filing (Bronx) 256; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
@@ -894,4 +897,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code 9aa8f977a9, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 800 PASS / 2 FAIL (counted from the lines above; code fa9bed1c7b, clean committed tree for engine, envelope and rules at run start)
