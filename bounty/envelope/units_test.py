@@ -67,7 +67,7 @@ T = [(os.path.basename(p), open(p).read()) for p in sorted(glob.glob(os.path.joi
 neg = [("seed", "[unit basis: 13 = standard tier, 8,122 SF / 680 per ZR §23-52 x] and 31 units @795")]
 report("UV3", f"Bronx briefs ({len(T)}) unit-basis lines, tier lines and 795 labels", *uv3(T), len(uv3(neg)[0]) == 2)
 
-EXEMPT = "§23-52 exempt (FAIL-ZONING basis)"
+EXEMPT = "§23-52 exempt (DOES NOT WORK basis)"   # Dec 26, 2026: marker renamed from "(FAIL-ZONING basis)" in Muse's evaluated text cleanup (fc01ab51f6, 20 rows); the old marker no longer exempts
 # UV4 Muse's NYC records (offmarket.csv, evaluated.csv): computed_units = lawful(computed_bsf), labeled; special density prints no cap
 def uv4(R, notecol, fname):
     bad, n = [], 0
