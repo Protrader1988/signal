@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-26T21:25:14Z
+# BOUNTY integrity — 2026-12-26T21:45:41Z
 
-**CONFLICTS**: 84 named conflicts
+**CONFLICTS**: 83 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
 
 ## board (3)
@@ -25,8 +25,7 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **comps.csv** line 29 · 3431A E. Tremont Avenue · BBL 2054190113: sale 2026-12-01 is after ACRIS Open Data good-through 2026-11-30: UNVERIFIABLE until published
 - **comps.csv** line 34 · 1814 Palisade Place · BBL 2028770552: no ACRIS deed within 120 days of 2026-11-30 (last deed 2024-08-17) → verify the sale or drop the comp
 
-## schema (7)
-- **evaluated.csv** line 623: blank line at line 623 → delete the blank line
+## schema (6)
 - **listings.csv** line 72: blank line at line 72 → delete the blank line
 - **listings.csv** line 74: blank line at line 74 → delete the blank line
 - **listings.csv** line 86: blank line at line 86 → delete the blank line
