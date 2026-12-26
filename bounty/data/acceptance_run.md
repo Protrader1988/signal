@@ -2,22 +2,26 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-25T22:01:12Z at code 7bafdbcbd3. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-25T22:13:44Z at code ce59f2b343. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/towns/larchmont_rules.json: 3,951 bytes, 19 keys -> 4,250 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/pleasantville_rules.json: 31,667 bytes, 18 keys -> 32,403 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/somers_rules.json: 5,503 bytes, 19 keys -> 5,866 bytes, 19 keys
+- RESIZED bounty/inbox/evaluated.csv: 576,318 bytes, 593 rows -> 610,364 bytes, 604 rows
+- RESIZED bounty/inbox/screen.csv: 38,686 bytes, 39 rows -> 48,653 bytes, 52 rows
+- RESIZED bounty/inbox/work_queue.csv: 12,426 bytes, 51 rows -> 10,246 bytes, 41 rows
+- RESIZED bounty/rules/expansion/towns/greenwich_rules.json: 11,201 bytes, 17 keys -> 11,659 bytes, 17 keys
+- RESIZED bounty/rules/expansion/towns/new-canaan_rules.json: 9,139 bytes, 19 keys -> 9,445 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/westport_rules.json: 57,334 bytes, 20 keys -> 59,671 bytes, 20 keys
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
+- bounty/inbox/evaluated.csv: 593 -> 604 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 200 inputs within the rule
 
-Started 2026-12-25T22:07:36Z · finished 2026-12-25T22:08:56Z · code ce59f2b343
+Started 2026-12-26T04:40:02Z · finished 2026-12-26T04:41:13Z · code ddc3c8e661
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -33,7 +37,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-25 22:08 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 04:40 2026-12-26 04:41 UTC
 
 ```
 == brief_test.mjs
@@ -865,7 +869,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13015 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (162) unit-basis lines, tier lines and 795 labels: 2330 figures checked, 0 wrong
-PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 565 figures checked, 0 wrong
+PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 566 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 42 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 51 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 168 figures checked, 0 wrong
@@ -893,4 +897,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code ce59f2b343, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 800 PASS / 0 FAIL (counted from the lines above; code ddc3c8e661, clean committed tree for engine, envelope and rules at run start)
