@@ -2492,5 +2492,19 @@
     "why": "Controlled Development designation recorded over this parcel on the 1997 Village Zoning Map (Ch. 310 Article IV, §310-47), omitted from every county source; its persistence conflicts in the public record (1997 map and 2009 plan treat it as extant; no removal instrument and the §310-47J trigger never fired; the 2020 Comprehensive Plan states CD is not presently mapped). Releases or reprices when Muse's persistence read lands"
    }
   }
- }
+ },
+  "newark": {
+   "released": true,
+   "by": "Nikko (Dec 26, 2026 direction; Dec 22, 2026 rule: verified and fixed releases)",
+   "date": "2026-12-26",
+   "verified_by": "Muse",
+   "scope": "1,708 briefs released on districts taken from the City of Newark's own parcel layer (newark_parcels_2023, FeatureServer layer 0), matched exactly by PAMS_PIN, ZONING_UPD 2023-11-17 (district pull at bounty/data/newark-district-pull-2026-12-26.csv; rebuild commit b63fff4785). Muse verification Dec 26, 2026 (newark-release-verify-2026-12-26.md): 61 briefs sampled across all ten assigned districts plus 10 of the 131 district changes against the 2021 depiction; every brief's district matches the pull, every basis line names newark_parcels_2023 / PAMS_PIN / 2023-11-17, and every envelope recomputes from the Title 41 rules record (newark_rules.json), zero defects. The 131 changes from the 2021 depiction are the pull's values.",
+   "held_parcels": {
+    "RDV-19": {
+     "by": "Nikko",
+     "date": "2026-12-26",
+     "why": "19 parcels carry the parcel layer's RDV designation and are governed by adopted redevelopment plans that supersede Title 41 (Appendix 41:A1); no brief was built for any of them at release. Plan designations and standards for 18 of the 19 were read Dec 26, 2026 from the plan documents and CPB records applying them (newark-rdv-reads-2026-12-26.md, committed at bounty/inbox/newark-rdv-reads-2026-12-26.md): Garden St & East Kinney St (0714_917_1.01 to 1.06, File 20-1410); Chestnut and Oliver (0714_919_1, 919_5, 919_15, 919_43.19, 919_43.30, File 20-1352); Jackson Street & Ferry Street (0714_1990_35, 0714_1991_24, 0714_1991_42, 0714_1991_63, File 20-1170); Ferry and Main Parcels 9.01 and 9.02 (File 19-0207, Parcel B standards incl. the 66-unit parcel cap); Vesey Street (0714_920_7.15, File 20-1092). Those 18 release when their briefs are built on the settled plan standards. One parcel stays held on a named piece: 0714_2047_18 (331-337 Ferry St), whose lettered parcel and standards table in the Ferry and Main Redevelopment Plan (Sept 2018) appear in no posted document read; resolving route is a CPB or ZBA record for that parcel reciting its plan parcel, or the plan document if the city posts it."
+    }
+   }
+  }
 }
