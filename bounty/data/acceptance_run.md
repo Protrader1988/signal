@@ -5,8 +5,8 @@
 Last run: 2026-12-26T18:16:14Z at code 9aa8f977a9. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/evaluated.csv: 674,417 bytes, 635 rows -> 711,554 bytes, 658 rows
-- RESIZED bounty/inbox/listings.csv: 62,493 bytes, 96 rows -> 61,086 bytes, 94 rows
+- RESIZED bounty/inbox/evaluated.csv: 674,417 bytes, 635 rows -> 714,446 bytes, 658 rows
+- RESIZED bounty/inbox/listings.csv: 62,493 bytes, 96 rows -> 61,380 bytes, 94 rows
 - RESIZED bounty/inbox/work_queue.csv: 43,598 bytes, 30 rows -> 17,517 bytes, 14 rows
 
 ## Input-size guard (full_run)
@@ -16,7 +16,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 - bounty/inbox/evaluated.csv: 635 -> 658 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 200 inputs within the rule
 
-Started 2026-12-26T18:19:46Z · finished 2026-12-26T18:20:36Z · code fa9bed1c7b
+Started 2026-12-26T18:25:59Z · finished 2026-12-26T18:27:00Z · code 5ea32e5b2d
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -34,7 +34,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 18:20 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 18:26 UTC
 
 ```
 == brief_test.mjs
@@ -849,7 +849,7 @@ PASS  DR1 no recorded sale is a verdict input: Bronx brief price kinds ['ask', '
 PASS  DR1 negative: a seeded recorded-sale price in the Bronx brief and a seeded deed-amount reference in the finder are both caught
 PASS  DR2 no listed site is discarded on price: every priceable resolved Bronx listing, on its full lot set (46 resolved, 16 with an ask above the $125 ceiling) is in the finder with its ceilings ($125 max, $120 standard) and $80-$100 opening offer; all 2 town rows with an ask carry both ceilings, the opening band and a band (gaps: none)
 PASS  DR2 negative: a seeded finder that drops one over-screen listing (2049020075) is caught
-PASS  DR3 two-lines labels (Dec 18): no Bronx brief or listing carries HOLD, FAIL, PASS or OVER-ASK as its screen; bands are OFFERABLE / IN-SCREEN / OVER-SCREEN (22 briefs above $125, 42 banded listings) (bad: none)
+PASS  DR3 two-lines labels (Dec 18): no Bronx brief or listing carries HOLD, FAIL, PASS or OVER-ASK as its screen; bands are OFFERABLE / IN-SCREEN / OVER-SCREEN (22 briefs above $125, 41 banded listings) (bad: none)
 PASS  DR3 negative: a seeded OVER-ASK verdict / PASS screen is caught
 PASS  DR4 retired wording (Dec 18, as clarified): no Bronx brief, brief field or listing states the $125-approvals tier or presents $120 / $125 as an offer (162 briefs read) (bad: none)
 PASS  DR4 negative: a seeded $125-approvals figure and '$125 as an offer' text are caught
@@ -866,7 +866,7 @@ APPEND TESTS: PASS
 PASS  UV1 finder_candidates.csv lawful max and design @795 per lot set: 13015 figures checked, 0 wrong
 PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0 wrong
 PASS  UV3 Bronx briefs (162) unit-basis lines, tier lines and 795 labels: 2330 figures checked, 0 wrong
-FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 601 figures checked, 2 wrong; first: evaluated.csv 2026-12-26 2372 Hughes Ave: no §23-52 label
+FAIL  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 601 figures checked, 15 wrong; first: evaluated.csv 2026-12-19 5505 Palisade Ave: 24,335 SF -> 1 (want 36)
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 42 figures checked, 0 wrong
 PASS  UV6 zoning.csv envelope notes: 51 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 168 figures checked, 0 wrong
@@ -897,4 +897,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 800 PASS / 2 FAIL (counted from the lines above; code fa9bed1c7b, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 800 PASS / 2 FAIL (counted from the lines above; code 5ea32e5b2d, clean committed tree for engine, envelope and rules at run start)
