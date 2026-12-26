@@ -1,6 +1,6 @@
 # Legitimacy audit
 
-Run on the rebuilt Finder data (TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code 4097132a4). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
+Run on the rebuilt Finder data (TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code 5f4c36726). Nikko's standing rule, Dec 13: the whole system has to be legit, not a front that looks good over hollow data.
 
 ## Checks
 
