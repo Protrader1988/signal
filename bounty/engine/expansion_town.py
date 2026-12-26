@@ -269,6 +269,7 @@ def run(slug):
             else: other_count[d] += 1
             continue
         lot = lot_of(p, R["backbone"])
+        if p["printkey"] in R.get("parcel_lots", {}): lot = float(R["parcel_lots"][p["printkey"]]["lot_sf"])   # Dec 26: a lot re-derived from county parcel geometry where the layer's figure does not match it (geometry governs); the basis prints in parcel_flags
         rule_p = dict(rule, unit_divisor_override=R.get("unit_divisor"))
         yard_note = ""
         if rule.get("yard_ft"):   # required side and rear yards measured on the parcel shape (taken on every side: conservative)
