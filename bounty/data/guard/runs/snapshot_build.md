@@ -1,22 +1,330 @@
-# Guarded run: snapshot_build (2026-12-16T19:24:59Z)
+# Guarded run: snapshot_build (2026-12-26T20:02:19Z)
 
 ## Input changes since last run (snapshot_build)
 
-Last run: 2026-12-16T04:16:00Z at code 070e54aa. Inputs watched: 620 files under bounty/inbox, bounty/data/*.csv, bounty/data/nyc_deals.json, bounty/data/onmarket_watch.json, bounty/data/letters.json, bounty/data/feasibility.json.
+Last run: 2026-12-16T19:24:59Z at code 9f461eac. Inputs watched: 814 files under bounty/inbox, bounty/data/*.csv, bounty/data/nyc_deals.json, bounty/data/onmarket_watch.json, bounty/data/letters.json, bounty/data/feasibility.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/evaluated.csv: 9,534 bytes, 39 rows -> 33,875 bytes, 102 rows
-- RESIZED bounty/inbox/listings.csv: 37,930 bytes, 76 rows -> 39,280 bytes, 79 rows
-- RESIZED bounty/inbox/offmarket.csv: 240,825 bytes, 249 rows -> 251,059 bytes, 257 rows
-- RESIZED bounty/inbox/precedents.csv: 12,346 bytes, 29 rows -> 17,462 bytes, 39 rows
-- RESIZED bounty/inbox/zoning.csv: 525,354 bytes, 105 rows -> 545,194 bytes, 108 rows
+- ADDED bounty/data/big_sites_lawful.csv (28,142 bytes, 84 rows)
+- ADDED bounty/data/clifton_envelope.csv (3,215,475 bytes, 2,533 rows)
+- ADDED bounty/data/edgewater_envelope.csv (4,125,519 bytes, 2,832 rows)
+- ADDED bounty/data/fort-lee_envelope.csv (6,445,055 bytes, 2,954 rows)
+- ADDED bounty/data/newark-district-pull-2026-12-26.csv (178,594 bytes, 1,727 rows)
+- ADDED bounty/data/town_finder_clifton.csv (1,489 bytes, 3 rows)
+- ADDED bounty/data/town_finder_edgewater.csv (10,574 bytes, 25 rows)
+- ADDED bounty/data/town_finder_fort-lee.csv (3,862 bytes, 9 rows)
+- ADDED bounty/data/town_finder_weehawken.csv (5,509 bytes, 13 rows)
+- ADDED bounty/data/weehawken_envelope.csv (326,529 bytes, 192 rows)
+- ADDED bounty/inbox/156c2311-e181-deed-check-2026-12-24.md (7,009 bytes)
+- ADDED bounty/inbox/274a79b9-e181-inputs-reconciliation-2026-12-24.md (6,470 bytes)
+- ADDED bounty/inbox/3d589638-corner-strip-expressway-lots-2026-12-24.md (6,383 bytes)
+- ADDED bounty/inbox/claude-paste-ALL-2026-12-24-evening.md (5,042 bytes)
+- ADDED bounty/inbox/claude-paste-full-verification-program-2026-12-23.md (4,002 bytes)
+- ADDED bounty/inbox/claude-paste-send-this-one-2026-12-24.md (8,982 bytes)
+- ADDED bounty/inbox/claude-paste-seven-towns-release-2026-12-24.md (4,473 bytes)
+- ADDED bounty/inbox/claude-paste-seven-towns-release-2026-12-24.pdf (36,189 bytes)
+- ADDED bounty/inbox/claude-paste-stamford-pack-2026-12-24.md (3,577 bytes)
+- ADDED bounty/inbox/clifton-zoning-map.pdf (1,057,424 bytes)
+- ADDED bounty/inbox/corner-strip-held54-2026-12-24.md (26,769 bytes)
+- ADDED bounty/inbox/corner-strip-held63-remeasure-2026-12-24.md (17,855 bytes)
+- ADDED bounty/inbox/danbury-dtod-story-analysis-2026-12-23.md (24,217 bytes)
+- ADDED bounty/inbox/danbury-list-of-properties-rezoned-mu-tod-7066.pdf (663,333 bytes)
+- ADDED bounty/inbox/danbury-map-change-petition-attachments-2026.pdf (1,209,549 bytes)
+- ADDED bounty/inbox/danbury-mu-tod-map-exhibit-petition-p20.pdf (394,874 bytes)
+- ADDED bounty/inbox/danbury-official-zoning-map-revised-july-2026.pdf (21,455,508 bytes)
+- ADDED bounty/inbox/danbury-phd-oz-map-section5-p43.pdf (511,446 bytes)
+- ADDED bounty/inbox/danbury-section2-definitions-current.pdf (325,465 bytes)
+- ADDED bounty/inbox/danbury-section5-commercial-districts-current.pdf (1,614,226 bytes)
+- ADDED bounty/inbox/danbury-transit-community-middle-housing-definition.txt (985 bytes)
+- ADDED bounty/inbox/dos-texts-retrieved-2026-12-24.md (4,518 bytes)
+- ADDED bounty/inbox/dos-texts-retrieved-2026-12-24.pdf (37,894 bytes)
+- ADDED bounty/inbox/edgewater-ord-2022-017.docx (26,543 bytes)
+- ADDED bounty/inbox/edgewater-zoning-map-4-sheets.pdf (4,774,814 bytes)
+- ADDED bounty/inbox/fort-lee-410-9-verbatim-ecode360.txt (8,182 bytes)
+- ADDED bounty/inbox/fort-lee-d3-redevelopment-area-3-adopting-article-ecode360.txt (3,505 bytes)
+- ADDED bounty/inbox/fort-lee-d5-section-410-82-ecode360.txt (1,002 bytes)
+- ADDED bounty/inbox/fort-lee-d6-redevelopment-area-6-adopting-article-ecode360.txt (1,199 bytes)
+- ADDED bounty/inbox/fort-lee-old-to-new-block-lot-distinct.csv (240,424 bytes, 8,008 rows)
+- ADDED bounty/inbox/fort-lee-old-to-new-block-lot-parcel-level.csv (391,558 bytes, 8,008 rows)
+- ADDED bounty/inbox/fort-lee-old-to-new-block-summary.csv (5,072 bytes, 348 rows)
+- ADDED bounty/inbox/fort-lee-zoning-map-ecode360-attachment5.pdf (355,694 bytes)
+- ADDED bounty/inbox/item-a-yonkers-map-g-lmx-heights.md (5,242 bytes)
+- ADDED bounty/inbox/item-b-yonkers-dmx-walking-distance-tiers.md (5,200 bytes)
+- ADDED bounty/inbox/item-c-danbury-mu-tod-80ft-height.md (4,367 bytes)
+- ADDED bounty/inbox/item-d-danbury-mu-tod-map-exhibit.md (2,927 bytes)
+- ADDED bounty/inbox/item-e-yonkers-1-485-1-walking-distance.md (4,513 bytes)
+- ADDED bounty/inbox/maps/bedford/README.md (14,061 bytes)
+- ADDED bounty/inbox/maps/bedford/bedford-consolidated-zoning-map-2023-email200.pdf (4,861,480 bytes)
+- ADDED bounty/inbox/maps/bedford/post-2023-amendments-2026-12-24.md (5,959 bytes)
+- ADDED bounty/inbox/maps/bridgeport/README.md (3,095 bytes)
+- ADDED bounty/inbox/maps/bridgeport/bridgeport-official-zoning-map-effective-2022-01-01.pdf (8,142,188 bytes)
+- ADDED bounty/inbox/maps/bronxville/README.md (20,964 bytes)
+- ADDED bounty/inbox/maps/bronxville/bronxville-ll6-2011-dos-filed-text.pdf (250,269 bytes)
+- ADDED bounty/inbox/maps/bronxville/bronxville-zoning-map-ch310-attachment1.pdf (2,886,187 bytes)
+- ADDED bounty/inbox/maps/bronxville/check-attempt-2026-12-24.md (1,951 bytes)
+- ADDED bounty/inbox/maps/claude-paste-bronxville-window-closed-2026-12-24.md (1,356 bytes)
+- ADDED bounty/inbox/maps/claude-paste-browser-lookups-2026-12-24.md (2,264 bytes)
+- ADDED bounty/inbox/maps/claude-paste-corner54-2026-12-24.md (2,880 bytes)
+- ADDED bounty/inbox/maps/claude-paste-corner63-remeasure-2026-12-24.md (3,322 bytes)
+- ADDED bounty/inbox/maps/claude-paste-county-route-wave2-2026-12-24.md (4,035 bytes)
+- ADDED bounty/inbox/maps/claude-paste-dos-checks-2026-12-24.md (2,364 bytes)
+- ADDED bounty/inbox/maps/claude-paste-dos-texts-2026-12-24.md (2,117 bytes)
+- ADDED bounty/inbox/maps/claude-paste-newark-sleepyhollow-newcastle-2026-12-24.md (4,263 bytes)
+- ADDED bounty/inbox/maps/claude-paste-scarsdale-ll7-2026-12-24.md (1,988 bytes)
+- ADDED bounty/inbox/maps/danbury/danbury-official-zoning-map-revised-july-2026.pdf (21,455,508 bytes)
+- ADDED bounty/inbox/maps/darien/pa25-1-priced-set-2026-12-24.md (296,631 bytes)
+- ADDED bounty/inbox/maps/darien/pa25-1-qualifying-2026-12-24.tsv (5,694 bytes, 93 rows)
+- ADDED bounty/inbox/maps/dobbs-ferry/Ch300 Attachment 8 Zoning Map rev 2021-07-13.pdf (159,330 bytes)
+- ADDED bounty/inbox/maps/dobbs-ferry/Ch300 Attachment 9 Zoning Geo Reference Map color 200ppi rev 2021-07-13.pdf (614,340 bytes)
+- ADDED bounty/inbox/maps/eastchester/README.md (3,981 bytes)
+- ADDED bounty/inbox/maps/eastchester/check-spec-2026-12-24.json (3,073 bytes, 10 keys)
+- ADDED bounty/inbox/maps/eastchester/eastchester-zoning-map-adopted-1955-draft-2012.pdf (346,419 bytes)
+- ADDED bounty/inbox/maps/elmsford/README.md (10,982 bytes)
+- ADDED bounty/inbox/maps/elmsford/check-spec-2026-12-24.json (5,567 bytes, 11 keys)
+- ADDED bounty/inbox/maps/elmsford/elmsford-zoning-map-documentcenter-229.pdf (8,254,744 bytes)
+- ADDED bounty/inbox/maps/greenburgh/README.md (5,855 bytes)
+- ADDED bounty/inbox/maps/greenburgh/greenburgh-zoning-map-2024-05-08-wayback.pdf (7,120,355 bytes)
+- ADDED bounty/inbox/maps/harrison/README.md (14,167 bytes)
+- ADDED bounty/inbox/maps/harrison/dos-ll4-2006.pdf (135,400 bytes)
+- ADDED bounty/inbox/maps/harrison/evidence-pack-2026-12-24.md (28,449 bytes)
+- ADDED bounty/inbox/maps/harrison/evidence-pack-2026-12-24.pdf (137,016 bytes)
+- ADDED bounty/inbox/maps/harrison/overlay-supplement-2026-12-24.md (21,884 bytes)
+- ADDED bounty/inbox/maps/harrison/overlay-supplement-2026-12-24.pdf (109,971 bytes)
+- ADDED bounty/inbox/maps/hastings-on-hudson/README.md (5,384 bytes)
+- ADDED bounty/inbox/maps/hastings-on-hudson/hastings-on-hudson-zoning-map-2004.pdf (1,179,883 bytes)
+- ADDED bounty/inbox/maps/hoboken/README.md (2,708 bytes)
+- ADDED bounty/inbox/maps/hoboken/hoboken-zoning-map-adopted-2020-02-05-block.pdf (1,799,213 bytes)
+- ADDED bounty/inbox/maps/hoboken/hoboken-zoning-map-adopted-2020-02-05-parcels.pdf (1,716,178 bytes)
+- ADDED bounty/inbox/maps/jersey-city/City of Jersey City Zoning Map as of 2025-11-19 (Ord 22-084).pdf (5,342,962 bytes)
+- ADDED bounty/inbox/maps/larchmont/README.md (4,895 bytes)
+- ADDED bounty/inbox/maps/larchmont/larchmont-map-of-village-of-larchmont-1955-rev-jan-24-2000.pdf (15,452,145 bytes)
+- ADDED bounty/inbox/maps/mamaroneck-town/README.md (19,616 bytes)
+- ADDED bounty/inbox/maps/mamaroneck-town/evidence-pack-2026-12-24.md (28,139 bytes)
+- ADDED bounty/inbox/maps/mamaroneck-town/evidence-pack-2026-12-24.pdf (129,411 bytes)
+- ADDED bounty/inbox/maps/mamaroneck-town/overlay-supplement-2026-12-24.md (21,634 bytes)
+- ADDED bounty/inbox/maps/mamaroneck-town/overlay-supplement-2026-12-24.pdf (108,533 bytes)
+- ADDED bounty/inbox/maps/mount-kisco/README.md (3,119 bytes)
+- ADDED bounty/inbox/maps/mount-kisco/mount-kisco-zoning-map-rev-2019-08-05.pdf (980,243 bytes)
+- ADDED bounty/inbox/maps/new-canaan/README.md (2,891 bytes)
+- ADDED bounty/inbox/maps/new-canaan/check-2026-12-24.md (1,495 bytes)
+- ADDED bounty/inbox/maps/new-canaan/new-canaan-zoning-map-eff-2021-08-30-upd-2023-03-01.pdf (3,105,336 bytes)
+- ADDED bounty/inbox/maps/new-castle/README.md (16,124 bytes)
+- ADDED bounty/inbox/maps/new-castle/evidence-pack-2026-12-24.md (29,861 bytes)
+- ADDED bounty/inbox/maps/new-castle/evidence-pack-2026-12-24.pdf (115,596 bytes)
+- ADDED bounty/inbox/maps/new-castle/new-castle-code-text-2026-12-24.md (8,401 bytes)
+- ADDED bounty/inbox/maps/newark/README.md (3,270 bytes)
+- ADDED bounty/inbox/maps/newark/newark-appendix-41a2-zoning-maps-adopted-2023-11-01.pdf (4,473,811 bytes)
+- ADDED bounty/inbox/maps/north-castle/README.md (16,745 bytes)
+- ADDED bounty/inbox/maps/north-castle/addendum-dl-sweep-2026-12-24.md (3,393 bytes)
+- ADDED bounty/inbox/maps/north-castle/check-spec-2026-12-24.json (3,628 bytes, 11 keys)
+- ADDED bounty/inbox/maps/north-castle/north-castle-zoning-map-june-2023-certified.pdf (8,414,336 bytes)
+- ADDED bounty/inbox/maps/norwalk/README.md (3,351 bytes)
+- ADDED bounty/inbox/maps/norwalk/norwalk-zoning-map-effective-2026-10-16-documentcenter-32441.pdf (4,159,491 bytes)
+- ADDED bounty/inbox/maps/ossining/README.md (11,506 bytes)
+- ADDED bounty/inbox/maps/ossining/ossining-ch200-attachment1-zoning-map-amendments.pdf (71,385 bytes)
+- ADDED bounty/inbox/maps/ossining/ossining-town-zoning-map-rev-2014-08-26.pdf (681,235 bytes)
+- ADDED bounty/inbox/maps/pelham/README.md (8,120 bytes)
+- ADDED bounty/inbox/maps/pelham/dos-ll5-2003.pdf (148,764 bytes)
+- ADDED bounty/inbox/maps/pelham/evidence-pack-2026-12-24.md (61,137 bytes)
+- ADDED bounty/inbox/maps/pelham/evidence-pack-2026-12-24.pdf (187,111 bytes)
+- ADDED bounty/inbox/maps/pleasantville/README.md (8,942 bytes)
+- ADDED bounty/inbox/maps/pleasantville/dos-ll13-1999.pdf (143,911 bytes)
+- ADDED bounty/inbox/maps/pleasantville/dos-ll3-1999.pdf (492,966 bytes)
+- ADDED bounty/inbox/maps/pleasantville/dos-ll5-2019.pdf (210,156 bytes)
+- ADDED bounty/inbox/maps/pleasantville/dos-ll8-2007.pdf (822,638 bytes)
+- ADDED bounty/inbox/maps/pleasantville/evidence-pack-2026-12-24.md (131,219 bytes)
+- ADDED bounty/inbox/maps/pleasantville/evidence-pack-2026-12-24.pdf (325,300 bytes)
+- ADDED bounty/inbox/maps/rye/README.md (10,699 bytes)
+- ADDED bounty/inbox/maps/rye/dos-ll9-2014.pdf (152,246 bytes)
+- ADDED bounty/inbox/maps/rye/evidence-pack-2026-12-24.md (59,799 bytes)
+- ADDED bounty/inbox/maps/rye/evidence-pack-2026-12-24.pdf (165,211 bytes)
+- ADDED bounty/inbox/maps/scarsdale/README.md (9,129 bytes)
+- ADDED bounty/inbox/maps/scarsdale/check-spec-2026-12-24.json (3,018 bytes, 10 keys)
+- ADDED bounty/inbox/maps/scarsdale/scarsdale-ll7-2013-dos-filed-text.pdf (251,935 bytes)
+- ADDED bounty/inbox/maps/scarsdale/scarsdale-official-zoning-map-effective-2019-05-01.pdf (1,675,469 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/README.md (11,250 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/correction-ll8-2026-paste-2026-12-24.md (804 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/dos-ll1-2013.pdf (6,107,779 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/dos-ll9-2009.pdf (1,448,517 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/evidence-pack-2026-12-24.md (398,647 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/evidence-pack-2026-12-24.pdf (638,161 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/ll3-2021-adopted-text.pdf (650,751 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/sleepy-hollow-ll8-2026-2026-12-24.md (5,541 bytes)
+- ADDED bounty/inbox/maps/sleepy-hollow/sleepy-hollow-ll8-2026-dos-filed-text.pdf (274,506 bytes)
+- ADDED bounty/inbox/maps/somers/README.md (12,616 bytes)
+- ADDED bounty/inbox/maps/somers/somers-ll2-2024-dos-filed-text.pdf (125,288 bytes)
+- ADDED bounty/inbox/maps/somers/somers-town-of-somers-zoning-map-1959-rev-jul-9-2015.pdf (1,375,781 bytes)
+- ADDED bounty/inbox/maps/stamford/README.md (7,948 bytes)
+- ADDED bounty/inbox/maps/stamford/README.pdf (53,256 bytes)
+- ADDED bounty/inbox/maps/stamford/reference-pdf-located-2026-12-24.md (805 bytes)
+- ADDED bounty/inbox/maps/stamford/stamford-zoning-polygons-hosted-featureserver.geojson (1,839,947 bytes)
+- ADDED bounty/inbox/maps/tarrytown/README.md (8,607 bytes)
+- ADDED bounty/inbox/maps/tarrytown/tarrytown-official-zoning-map-ll7-2001-sheet-2019.pdf (1,204,681 bytes)
+- ADDED bounty/inbox/maps/tuckahoe/README.md (13,064 bytes)
+- ADDED bounty/inbox/maps/tuckahoe/tuckahoe-zoning-map-of-the-incorporated-village-of-tuckahoe-2014-adopted-jul-14-2014.pdf (3,713,196 bytes)
+- ADDED bounty/inbox/maps/westport/README.md (3,746 bytes)
+- ADDED bounty/inbox/maps/westport/westport-zoning-layer58-snapshot.geojson (726,436 bytes)
+- ADDED bounty/inbox/maps/yorktown-current/yorktown-ch300-attachment-5-appendix-e-yorktown-heights-pdd-boundary-supp84-dec2021.pdf (955,793 bytes)
+- ADDED bounty/inbox/maps/yorktown-current/yorktown-ch300-attachment-6-appendix-f-lake-osceola-overlay-supp84-dec2021.pdf (597,530 bytes)
+- ADDED bounty/inbox/maps/yorktown/README.md (11,082 bytes)
+- ADDED bounty/inbox/maps/yorktown/check-spec-2026-12-24.json (4,713 bytes, 11 keys)
+- ADDED bounty/inbox/maps/yorktown/yorktown-official-zoning-map-rev-nov-2018-approved-mar-26-2019.pdf (7,958,404 bytes)
+- ADDED bounty/inbox/newark-ave-price-reread-2026-12-24.md (3,487 bytes)
+- ADDED bounty/inbox/pa25-1-ruling-run-2026-12-24.md (25,414 bytes)
+- ADDED bounty/inbox/pa25-1-statute-sections-16-17-18d-2026-12-24.md (2,737 bytes)
+- ADDED bounty/inbox/part-c-negative-towns-2026-12-24.md (3,801 bytes)
+- ADDED bounty/inbox/pleasantville-185-16A-17A-use-lists-2026-12-24.md (7,846 bytes)
+- ADDED bounty/inbox/polygon-2047050060.json (361 bytes, 1 keys)
+- ADDED bounty/inbox/port-chester-345-405-current-ecode360.txt (441,003 bytes)
+- ADDED bounty/inbox/port-chester-article4-building-lot-plans-standards-345-405.pdf (5,385,909 bytes)
+- ADDED bounty/inbox/port-chester-article5-development-parcel-plans-standards.pdf (1,068,341 bytes)
+- ADDED bounty/inbox/records/bronx-identity-closures-2026-12-25.md (984 bytes)
+- ADDED bounty/inbox/records/coverage-audit-2026-12-25-staged.csv (55,998 bytes, 102 rows)
+- ADDED bounty/inbox/rules-norwalk-2026-12-16.csv (39,441 bytes, 12 rows)
+- ADDED bounty/inbox/rules-stamford-2026-12-16.csv (121,915 bytes, 34 rows)
+- ADDED bounty/inbox/scarsdale-parcel-geometry-2026-12-24.md (7,846 bytes)
+- ADDED bounty/inbox/sweep-route-caps-2026-12-24.md (3,696 bytes)
+- ADDED bounty/inbox/weehawken-chapter23-opra-full.pdf (1,378,185 bytes)
+- ADDED bounty/inbox/weehawken-minutes-2025-01-22.pdf (407,565 bytes)
+- ADDED bounty/inbox/weehawken-ordinance-2-2025.txt (3,279 bytes)
+- ADDED bounty/inbox/weehawken-ra1-exhibit-a.pdf (287,214 bytes)
+- ADDED bounty/inbox/weehawken-zoning-maps-attachment2-with-ra1-exhibit-a.pdf (286,583 bytes)
+- ADDED bounty/inbox/work_queue.csv (17,517 bytes, 14 rows)
+- ADDED bounty/inbox/yonkers-map-b-height-district-map-43-att14.pdf (214,790 bytes)
+- ADDED bounty/inbox/yonkers-map-g-lmx-heights-district-map-43-att19.pdf (491,916 bytes)
+- ADDED bounty/inbox/yonkers-tmp0811-go-dmx-maps-memo.pdf (280,006 bytes)
+- ADDED bounty/inbox/yonkers-tmp0811-map-a-key-streets.pdf (72,158 bytes)
+- ADDED bounty/inbox/yonkers-tmp0811-map-b-height-district.pdf (137,359 bytes)
+- ADDED bounty/inbox/yonkers-tmp0811-map-c-sidewalk-width.pdf (75,372 bytes)
+- ADDED bounty/inbox/yonkers-tmp0811-ordinance-full-text-legistar.pdf (148,200 bytes)
+- ADDED bounty/inbox/yonkers-tmp0811-parcel-schedules-1-2.pdf (368,578 bytes)
+- ADDED bounty/inbox/yorktown-article-xxxi-read-2026-12-24.md (15,937 bytes)
+- RESIZED bounty/data/bedford_envelope.csv: 237,966 bytes, 564 rows -> 298,454 bytes, 517 rows
+- RESIZED bounty/data/briarcliff-manor_envelope.csv: 68,133 bytes, 136 rows -> 88,372 bytes, 136 rows
+- RESIZED bounty/data/bridgeport_envelope.csv: 19,101,063 bytes, 20,816 rows -> 21,793,885 bytes, 20,815 rows
+- RESIZED bounty/data/bronxville_envelope.csv: 378,384 bytes, 644 rows -> 687,312 bytes, 644 rows
+- RESIZED bounty/data/cortlandt_envelope.csv: 35,308 bytes, 56 rows -> 41,604 bytes, 56 rows
+- RESIZED bounty/data/croton-on-hudson_envelope.csv: 33,984 bytes, 105 rows -> 34,478 bytes, 105 rows
+- RESIZED bounty/data/danbury_envelope.csv: 1,163,487 bytes, 2,871 rows -> 7,611,847 bytes, 5,559 rows
+- RESIZED bounty/data/dobbs-ferry_envelope.csv: 311,423 bytes, 553 rows -> 360,291 bytes, 553 rows
+- RESIZED bounty/data/eastchester_envelope.csv: 77,331 bytes, 173 rows -> 218,254 bytes, 305 rows
+- RESIZED bounty/data/elmsford_envelope.csv: 62,313 bytes, 133 rows -> 70,273 bytes, 128 rows
+- RESIZED bounty/data/finder_candidates.csv: 3,901,090 bytes, 12,666 rows -> 7,512,087 bytes, 13,016 rows
+- RESIZED bounty/data/finder_lowdensity.csv: 7,316,924 bytes, 19,432 rows -> 15,197,297 bytes, 42,734 rows
+- RESIZED bounty/data/greenburgh_envelope.csv: 1,581,673 bytes, 2,337 rows -> 2,023,432 bytes, 2,336 rows
+- RESIZED bounty/data/greenwich_envelope.csv: 5,144,183 bytes, 12,763 rows -> 5,266,221 bytes, 12,763 rows
+- RESIZED bounty/data/harrison_envelope.csv: 114,312 bytes, 158 rows -> 152,314 bytes, 158 rows
+- RESIZED bounty/data/hastings-on-hudson_envelope.csv: 242,281 bytes, 460 rows -> 308,229 bytes, 461 rows
+- RESIZED bounty/data/hoboken_envelope.csv: 5,937,924 bytes, 12,244 rows -> 6,703,949 bytes, 12,244 rows
+- RESIZED bounty/data/irvington_envelope.csv: 40,206 bytes, 73 rows -> 41,306 bytes, 73 rows
+- RESIZED bounty/data/jersey-city_envelope.csv: 4,685,470 bytes, 7,843 rows -> 6,006,826 bytes, 7,839 rows
+- RESIZED bounty/data/larchmont_envelope.csv: 64,631 bytes, 110 rows -> 84,503 bytes, 109 rows
+- RESIZED bounty/data/letters.csv: 50,495 bytes, 320 rows -> 51,305 bytes, 326 rows
+- RESIZED bounty/data/letters.json: 139,802 bytes, 5 keys -> 141,866 bytes, 5 keys
+- RESIZED bounty/data/mamaroneck_envelope.csv: 432,770 bytes, 759 rows -> 514,441 bytes, 759 rows
+- RESIZED bounty/data/montclair_envelope.csv: 1,005,463 bytes, 1,753 rows -> 1,245,029 bytes, 1,753 rows
+- RESIZED bounty/data/mount-kisco_envelope.csv: 292,107 bytes, 727 rows -> 300,150 bytes, 726 rows
+- RESIZED bounty/data/mv_envelope.csv: 432,531 bytes, 1,779 rows -> 463,512 bytes, 1,779 rows
+- RESIZED bounty/data/new-canaan_envelope.csv: 118,439 bytes, 220 rows -> 239,776 bytes, 222 rows
+- RESIZED bounty/data/new-castle_envelope.csv: 167,001 bytes, 302 rows -> 202,026 bytes, 302 rows
+- RESIZED bounty/data/new-rochelle_envelope.csv: 934,155 bytes, 2,222 rows -> 1,100,475 bytes, 2,222 rows
+- RESIZED bounty/data/newark_envelope.csv: 3,943,378 bytes, 6,625 rows -> 4,715,577 bytes, 6,606 rows
+- RESIZED bounty/data/north-castle_envelope.csv: 188,647 bytes, 254 rows -> 269,499 bytes, 255 rows
+- RESIZED bounty/data/norwalk_envelope.csv: 2,229,660 bytes, 2,788 rows -> 2,944,905 bytes, 2,788 rows
+- RESIZED bounty/data/ossining_envelope.csv: 379,859 bytes, 743 rows -> 396,962 bytes, 745 rows
+- RESIZED bounty/data/peekskill_envelope.csv: 224,878 bytes, 592 rows -> 293,934 bytes, 592 rows
+- RESIZED bounty/data/pelham_envelope.csv: 83,963 bytes, 190 rows -> 132,128 bytes, 190 rows
+- RESIZED bounty/data/pleasantville_envelope.csv: 109,611 bytes, 290 rows -> 220,123 bytes, 290 rows
+- RESIZED bounty/data/port-chester_envelope.csv: 475,607 bytes, 1,311 rows -> 1,248,082 bytes, 1,311 rows
+- RESIZED bounty/data/rye_envelope.csv: 224,019 bytes, 507 rows -> 316,879 bytes, 507 rows
+- RESIZED bounty/data/scarsdale_envelope.csv: 46,774 bytes, 106 rows -> 57,137 bytes, 106 rows
+- RESIZED bounty/data/sleepy-hollow_envelope.csv: 337,026 bytes, 591 rows -> 428,556 bytes, 590 rows
+- RESIZED bounty/data/somers_envelope.csv: 7,690 bytes, 13 rows -> 8,171 bytes, 13 rows
+- RESIZED bounty/data/stamford_envelope.csv: 2,007,451 bytes, 4,147 rows -> 4,477,569 bytes, 4,516 rows
+- RESIZED bounty/data/tarrytown_envelope.csv: 468,464 bytes, 670 rows -> 709,301 bytes, 670 rows
+- RESIZED bounty/data/town_finder_ardsley.csv: 202 bytes, 0 rows -> 273 bytes, 0 rows
+- RESIZED bounty/data/town_finder_bedford.csv: 27,675 bytes, 129 rows -> 36,306 bytes, 87 rows
+- RESIZED bounty/data/town_finder_briarcliff-manor.csv: 202 bytes, 0 rows -> 273 bytes, 0 rows
+- RESIZED bounty/data/town_finder_bridgeport.csv: 1,815,706 bytes, 7,650 rows -> 3,419,848 bytes, 7,649 rows
+- RESIZED bounty/data/town_finder_bronxville.csv: 10,495 bytes, 45 rows -> 20,463 bytes, 45 rows
+- RESIZED bounty/data/town_finder_cortlandt.csv: 7,518 bytes, 33 rows -> 14,475 bytes, 33 rows
+- RESIZED bounty/data/town_finder_croton-on-hudson.csv: 202 bytes, 0 rows -> 273 bytes, 0 rows
+- RESIZED bounty/data/town_finder_danbury.csv: 21,280 bytes, 93 rows -> 434,817 bytes, 997 rows
+- RESIZED bounty/data/town_finder_darien.csv: 202 bytes, 0 rows -> 273 bytes, 0 rows
+- RESIZED bounty/data/town_finder_dobbs-ferry.csv: 37,201 bytes, 163 rows -> 71,398 bytes, 163 rows
+- RESIZED bounty/data/town_finder_eastchester.csv: 5,614 bytes, 23 rows -> 10,547 bytes, 23 rows
+- RESIZED bounty/data/town_finder_elmsford.csv: 7,598 bytes, 32 rows -> 12,692 bytes, 27 rows
+- RESIZED bounty/data/town_finder_fairfield.csv: 202 bytes, 0 rows -> 273 bytes, 0 rows
+- RESIZED bounty/data/town_finder_greenburgh.csv: 7,268 bytes, 30 rows -> 13,767 bytes, 29 rows
+- RESIZED bounty/data/town_finder_greenwich.csv: 67,972 bytes, 285 rows -> 126,789 bytes, 285 rows
+- RESIZED bounty/data/town_finder_harrison.csv: 7,299 bytes, 32 rows -> 13,928 bytes, 32 rows
+- RESIZED bounty/data/town_finder_hastings-on-hudson.csv: 19,510 bytes, 82 rows -> 36,135 bytes, 82 rows
+- RESIZED bounty/data/town_finder_hoboken.csv: 15,169 bytes, 76 rows -> 31,433 bytes, 76 rows
+- RESIZED bounty/data/town_finder_irvington.csv: 202 bytes, 0 rows -> 273 bytes, 0 rows
+- RESIZED bounty/data/town_finder_jersey-city.csv: 102,260 bytes, 495 rows -> 201,489 bytes, 491 rows
+- RESIZED bounty/data/town_finder_larchmont.csv: 5,652 bytes, 25 rows -> 10,470 bytes, 24 rows
+- RESIZED bounty/data/town_finder_mamaroneck.csv: 6,402 bytes, 28 rows -> 12,427 bytes, 28 rows
+- RESIZED bounty/data/town_finder_montclair.csv: 16,512 bytes, 80 rows -> 33,086 bytes, 80 rows
+- RESIZED bounty/data/town_finder_mount-kisco.csv: 4,083 bytes, 16 rows -> 7,413 bytes, 16 rows
+- RESIZED bounty/data/town_finder_mount-pleasant.csv: 202 bytes, 0 rows -> 273 bytes, 0 rows
+- RESIZED bounty/data/town_finder_mount-vernon.csv: 27,013 bytes, 121 rows -> 54,192 bytes, 121 rows
+- RESIZED bounty/data/town_finder_new-canaan.csv: 14,934 bytes, 62 rows -> 28,372 bytes, 64 rows
+- RESIZED bounty/data/town_finder_new-castle.csv: 1,105 bytes, 4 rows -> 2,001 bytes, 4 rows
+- RESIZED bounty/data/town_finder_new-rochelle.csv: 117,916 bytes, 576 rows -> 246,103 bytes, 576 rows
+- RESIZED bounty/data/town_finder_newark.csv: 347,979 bytes, 1,727 rows -> 727,831 bytes, 1,708 rows
+- RESIZED bounty/data/town_finder_north-castle.csv: 1,819 bytes, 8 rows -> 3,973 bytes, 9 rows
+- RESIZED bounty/data/town_finder_norwalk.csv: 38,823 bytes, 161 rows -> 73,188 bytes, 161 rows
+- RESIZED bounty/data/town_finder_ossining.csv: 5,265 bytes, 22 rows -> 10,015 bytes, 22 rows
+- RESIZED bounty/data/town_finder_peekskill.csv: 2,512 bytes, 12 rows -> 5,310 bytes, 12 rows
+- RESIZED bounty/data/town_finder_pelham.csv: 7,267 bytes, 32 rows -> 14,088 bytes, 32 rows
+- RESIZED bounty/data/town_finder_pleasantville.csv: 14,844 bytes, 64 rows -> 27,797 bytes, 64 rows
+- RESIZED bounty/data/town_finder_port-chester.csv: 420 bytes, 1 rows -> 248,026 bytes, 568 rows
+- RESIZED bounty/data/town_finder_ridgefield.csv: 202 bytes, 0 rows -> 273 bytes, 0 rows
+- RESIZED bounty/data/town_finder_rye.csv: 4,283 bytes, 21 rows -> 8,721 bytes, 21 rows
+- RESIZED bounty/data/town_finder_scarsdale.csv: 3,623 bytes, 17 rows -> 7,160 bytes, 17 rows
+- RESIZED bounty/data/town_finder_sleepy-hollow.csv: 21,442 bytes, 94 rows -> 39,866 bytes, 93 rows
+- RESIZED bounty/data/town_finder_somers.csv: 644 bytes, 2 rows -> 1,123 bytes, 2 rows
+- RESIZED bounty/data/town_finder_stamford.csv: 86,482 bytes, 353 rows -> 251,708 bytes, 553 rows
+- RESIZED bounty/data/town_finder_tarrytown.csv: 1,067 bytes, 4 rows -> 2,658 bytes, 4 rows
+- RESIZED bounty/data/town_finder_tuckahoe.csv: 1,059 bytes, 4 rows -> 1,945 bytes, 4 rows
+- RESIZED bounty/data/town_finder_westport.csv: 41,275 bytes, 182 rows -> 79,140 bytes, 182 rows
+- RESIZED bounty/data/town_finder_white-plains.csv: 77,066 bytes, 361 rows -> 158,474 bytes, 361 rows
+- RESIZED bounty/data/town_finder_yonkers.csv: 561,145 bytes, 2,857 rows -> 1,297,424 bytes, 3,099 rows
+- RESIZED bounty/data/town_finder_yorktown.csv: 2,546 bytes, 10 rows -> 6,907 bytes, 15 rows
+- RESIZED bounty/data/tuckahoe_envelope.csv: 312,968 bytes, 597 rows -> 431,985 bytes, 597 rows
+- RESIZED bounty/data/universe_exceptions.csv: 2,118,895 bytes, 19,966 rows -> 2,075,864 bytes, 19,622 rows
+- RESIZED bounty/data/westport_envelope.csv: 269,735 bytes, 384 rows -> 413,083 bytes, 384 rows
+- RESIZED bounty/data/wp_envelope.csv: 484,658 bytes, 4,244 rows -> 1,321,021 bytes, 4,244 rows
+- RESIZED bounty/data/yonkers_envelope.csv: 4,166,256 bytes, 11,296 rows -> 6,190,353 bytes, 11,414 rows
+- RESIZED bounty/data/yorktown_envelope.csv: 457,779 bytes, 764 rows -> 1,141,351 bytes, 769 rows
+- RESIZED bounty/inbox/comps.csv: 5,281 bytes, 30 rows -> 6,681 bytes, 36 rows
+- RESIZED bounty/inbox/deal_inputs.csv: 1,173 bytes, 5 rows -> 1,540 bytes, 6 rows
+- RESIZED bounty/inbox/evaluated.csv: 33,875 bytes, 102 rows -> 714,446 bytes, 658 rows
+- RESIZED bounty/inbox/listings.csv: 39,280 bytes, 79 rows -> 61,380 bytes, 94 rows
+- RESIZED bounty/inbox/offmarket.csv: 251,059 bytes, 257 rows -> 446,139 bytes, 347 rows
+- RESIZED bounty/inbox/pipeline.csv: 11,049 bytes, 33 rows -> 13,726 bytes, 40 rows
+- RESIZED bounty/inbox/precedents.csv: 17,462 bytes, 39 rows -> 21,326 bytes, 46 rows
+- RESIZED bounty/inbox/rules.csv: 206,100 bytes, 125 rows -> 476,503 bytes, 226 rows
+- RESIZED bounty/inbox/screen.csv: 83,457 bytes, 69 rows -> 48,653 bytes, 52 rows
+- RESIZED bounty/inbox/underwriting.csv: 233,939 bytes, 89 rows -> 242,182 bytes, 89 rows
+- RESIZED bounty/inbox/zoning.csv: 545,194 bytes, 108 rows -> 633,040 bytes, 121 rows
 
 ## Input-size guard (snapshot_build)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 39 -> 102 rows; append-only log (growth expected; a shrink still stops the job)
-PASS: 150 inputs within the rule
+- bounty/data/danbury_envelope.csv: 2,871 -> 5,559 rows; named reason (Claude, re-baselining the snapshot guard (Muse, relayed via Nikko), 2026-12-26): snapshot_build baseline re-set: the 2,871 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 5,559 rows (+94%) is committed, verified platform work, not a wipe or a runaway fetch: 5643f4eba2 (2026-12-23); 9ac80058e8 (2026-12-23); db3d86388a (2026-12-23). Matches only 5,559 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there
+- bounty/data/eastchester_envelope.csv: 173 -> 305 rows; named reason (Claude, re-baselining the snapshot guard (Muse, relayed via Nikko), 2026-12-26): snapshot_build baseline re-set: the 173 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 305 rows (+76%) is committed, verified platform work, not a wipe or a runaway fetch: ee54f61cee (2026-12-25); ecf89f4683 (2026-12-21); 1c1c851099 (2026-12-18). Matches only 305 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there
+- bounty/data/finder_lowdensity.csv: 19,432 -> 42,734 rows; named reason (Claude, re-baselining the snapshot guard (Muse, relayed via Nikko), 2026-12-26): snapshot_build baseline re-set: the 19,432 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 42,734 rows (+120%) is committed, verified platform work, not a wipe or a runaway fetch: 158ee92094 (2026-12-17); 9707781e23 (2026-12-17); 99838ac30c (2026-12-17). Matches only 42,734 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there
+- bounty/data/town_finder_bedford.csv: 129 -> 87 rows; named reason (Claude, re-baselining the snapshot guard (Muse, relayed via Nikko), 2026-12-26): snapshot_build baseline re-set: the 129 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 87 rows (-33%) is committed, verified platform work, not a wipe or a runaway fetch: 1d00b18612 (2026-12-25); df556cb5d2 (2026-12-23); d8b89e24d5 (2026-12-23). Matches only 87 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there
+- bounty/data/town_finder_danbury.csv: 93 -> 997 rows; named reason (Claude, re-baselining the snapshot guard (Muse, relayed via Nikko), 2026-12-26): snapshot_build baseline re-set: the 93 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 997 rows (+972%) is committed, verified platform work, not a wipe or a runaway fetch: 5643f4eba2 (2026-12-23); 9ac80058e8 (2026-12-23); db3d86388a (2026-12-23). Matches only 997 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there
+- bounty/data/town_finder_port-chester.csv: 1 -> 568 rows; named reason (Claude, re-baselining the snapshot guard (Muse, relayed via Nikko), 2026-12-26): snapshot_build baseline re-set: the 1 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 568 rows (+56700%) is committed, verified platform work, not a wipe or a runaway fetch: b0df3125ef (2026-12-25); d8b89e24d5 (2026-12-23); 5565f4cda1 (2026-12-22). Matches only 568 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there
+- bounty/data/town_finder_stamford.csv: 353 -> 553 rows; named reason (Claude, re-baselining the snapshot guard (Muse, relayed via Nikko), 2026-12-26): snapshot_build baseline re-set: the 353 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 553 rows (+57%) is committed, verified platform work, not a wipe or a runaway fetch: 3d113ecbd4 (2026-12-25); d8b89e24d5 (2026-12-23); 5565f4cda1 (2026-12-22). Matches only 553 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there
+- bounty/inbox: 512 -> 696 files; named reason (Claude, re-baselining the snapshot guard (Muse, relayed via Nikko), 2026-12-26): snapshot_build baseline re-set: the 512 files baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 696 files (+36%) is committed, verified platform work, not a wipe or a runaway fetch: e8a00b99c2 (2026-12-26); 697f6b0a6a (2026-12-26); 0ad6051159 (2026-12-26). Matches only 696 files; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there
+- bounty/inbox/evaluated.csv: 102 -> 658 rows; append-only log (growth expected; a shrink still stops the job)
+- bounty/inbox/offmarket.csv: 257 -> 347 rows; named reason (Claude, re-baselining the snapshot guard (Muse, relayed via Nikko), 2026-12-26): snapshot_build baseline re-set: the 257 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 347 rows (+35%) is committed, verified platform work, not a wipe or a runaway fetch: e8a00b99c2 (2026-12-26); 0ad6051159 (2026-12-26); e80ce98a7e (2026-12-26). Matches only 347 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there
+- bounty/inbox/rules.csv: 125 -> 226 rows; named reason (Claude, recording the Dec 23 consolidated paste (Muse, relayed via Nikko), 2026-12-23): rules 2026-12-23: 55 rows appended (Westport CT 28, Darien CT 27), commit 83a62b35d
+PASS: 174 inputs within the rule
 
 ## Result (snapshot_build)
 

@@ -2,49 +2,49 @@
   "about": "BOUNTY Bronx snapshot manifest. Staleness = days since extracted_utc; publisher_release is the source's own date.",
   "datasets": {
     "acris": {
-      "extracted_utc": "2026-12-15T12:25:07Z",
+      "extracted_utc": "2026-12-26T19:57:34Z",
       "note": "see acris_legals / acris_master / acris_parties",
       "status": "OK"
     },
     "acris_legals": {
-      "board_bbls": 1072,
-      "bytes": 258337,
+      "board_bbls": 1303,
+      "bytes": 330370,
       "dataset": "ACRIS Real Property Legals (board BBLs)",
-      "extracted_utc": "2026-12-15T12:25:07Z",
+      "extracted_utc": "2026-12-26T19:57:34Z",
       "file": "bounty/snapshot/bx/acris_legals.csv.gz",
       "publisher": "NYC Department of Finance (ACRIS)",
       "publisher_release": "ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published)",
       "restored": "2026-12-15: the Dec 15 pull is withdrawn (board widened to 31,805 BBLs by two analysis CSVs; Node OOM downstream). Restored the Dec 7 extraction; the next snapshot re-pulls on the fixed board.",
-      "rows": 21901,
-      "sha256": "7cc47658465821fd202dfd41dc3cd195c5c9d380423cdcfe70f703f6327eacca",
+      "rows": 27285,
+      "sha256": "8ea8b6c6a91b12e3e8820663f422b0337f7c16377498bca571f2c0764b9e6214",
       "source": "https://data.cityofnewyork.us/resource/8h5j-fqxa",
       "status": "OK"
     },
     "acris_master": {
-      "board_bbls": 1072,
-      "bytes": 317258,
+      "board_bbls": 1303,
+      "bytes": 402850,
       "dataset": "ACRIS Real Property Master (board BBLs)",
-      "extracted_utc": "2026-12-15T12:25:07Z",
+      "extracted_utc": "2026-12-26T19:57:34Z",
       "file": "bounty/snapshot/bx/acris_master.csv.gz",
       "publisher": "NYC Department of Finance (ACRIS)",
       "publisher_release": "ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published)",
       "restored": "2026-12-15: the Dec 15 pull is withdrawn (board widened to 31,805 BBLs by two analysis CSVs; Node OOM downstream). Restored the Dec 7 extraction; the next snapshot re-pulls on the fixed board.",
-      "rows": 19264,
-      "sha256": "2fb89809c365feb47d7584c903b3b8955e30f78b470ba384f5de1c8a72671ae7",
+      "rows": 24705,
+      "sha256": "3aa51ad28ecebb1f780fa920ac0ed5b5fc425212e892cf8923d9f9cbb5a9d3f4",
       "source": "https://data.cityofnewyork.us/resource/bnx9-e6tj",
       "status": "OK"
     },
     "acris_parties": {
-      "board_bbls": 1072,
-      "bytes": 775995,
+      "board_bbls": 1303,
+      "bytes": 1006606,
       "dataset": "ACRIS Real Property Parties (board BBLs)",
-      "extracted_utc": "2026-12-15T12:25:07Z",
+      "extracted_utc": "2026-12-26T19:57:34Z",
       "file": "bounty/snapshot/bx/acris_parties.csv.gz",
       "publisher": "NYC Department of Finance (ACRIS)",
       "publisher_release": "ACRIS Open Data good through 2026-11-30 (recordings after that date are not yet published)",
       "restored": "2026-12-15: the Dec 15 pull is withdrawn (board widened to 31,805 BBLs by two analysis CSVs; Node OOM downstream). Restored the Dec 7 extraction; the next snapshot re-pulls on the fixed board.",
-      "rows": 50569,
-      "sha256": "74d27931480cb3e59b011235d41055a41255bc218eca6826562b27c153833805",
+      "rows": 65494,
+      "sha256": "b5082baa2bea3a37bcc8f55ab8ab20c23a0e5bb7bf3baa18abc49ccb1f57a378",
       "source": "https://data.cityofnewyork.us/resource/636b-3b5g",
       "status": "OK"
     },
@@ -115,16 +115,16 @@
       "status": "OK"
     },
     "dob": {
-      "board_bbls": 31799,
-      "bytes": 11386429,
+      "board_bbls": 1303,
+      "bytes": 7756287,
       "dataset": "DOB job filings, Bronx (BIS NB/A1/DM all lots + full BIS history for board BBLs + all DOB NOW filings)",
-      "extracted_utc": "2026-12-13T13:39:25Z",
+      "extracted_utc": "2026-12-26T19:57:34Z",
       "file": "bounty/snapshot/bx/dob_filings.csv.gz",
-      "note": "",
+      "note": "DOB NOW job filings (w9ak-ipjd) publish no Bronx rows (boroughs present: ['Brooklyn', 'Manhattan', 'Queens']); DOB NOW approved permits (rbx6-tga4, updated 2026-12-26) used for the Bronx. The watcher is therefore PERMITS-BASED for DOB NOW (a filing shows when a permit issues, not when it is filed). The new-filings feed is re-checked for Bronx rows on every DOB refresh (weekly, so at least monthly); when Bronx rows appear it is used automatically.",
       "publisher": "NYC Department of Buildings",
-      "publisher_release": "BIS updated 2026-12-12; DOB NOW updated 2026-12-12",
-      "rows": 225318,
-      "sha256": "eea77be8b1d17ce26013a5fab17de67c7a980c085772aba2d61d63f47f0a6e37",
+      "publisher_release": "BIS updated 2026-12-25; DOB NOW updated 2026-12-25",
+      "rows": 154075,
+      "sha256": "f6f5eff3f75170e015f2c0e09bef1f69ef4a00311d3025aa27e82239138fd529",
       "source": "https://data.cityofnewyork.us/resource/ic3t-wcy2 ; https://data.cityofnewyork.us/resource/w9ak-ipjd",
       "status": "OK"
     },
@@ -322,10 +322,10 @@
     },
     "yimby": {
       "dataset": "New York YIMBY (news; leads only)",
-      "extracted_utc": "2026-12-13T18:21:10Z",
+      "extracted_utc": "2026-12-26T19:57:34Z",
       "publisher": "New York YIMBY",
-      "publisher_release": "swept 2026-12-13",
-      "rows": 32,
+      "publisher_release": "swept 2026-12-26",
+      "rows": 64,
       "source": "https://newyorkyimby.com (WordPress REST /wp-json/wp/v2/posts)",
       "status": "OK"
     },
@@ -369,5 +369,5 @@
       "status": "OK"
     }
   },
-  "updated_utc": "2026-12-15T12:25:07Z"
+  "updated_utc": "2026-12-26T19:57:34Z"
 }
