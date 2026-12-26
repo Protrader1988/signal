@@ -26,6 +26,8 @@ from lookup import Resolver, split_address   # noqa: E402
 TODAY = date.today()
 STALE_DAYS = 30
 SOLDISH = {"SOLD", "KILLED", "UNDER CONTRACT", "OFF MARKET", "WITHDRAWN"}
+# Dec 26, 2026 doctrine: no $/unit screen anywhere on the platform. These columns are retired, so the schema check never asks for them back.
+RETIRED_COLUMNS = {"price_per_potential_unit", "comp_price_per_unit_median", "discount_vs_comps_pct", "score", "max_land_per_unit"}
 BX_TOWNS = {"bronx", "the bronx", "bronx, ny"}
 conflicts = []
 
@@ -92,7 +94,7 @@ def main():
                                      address=r.get("address", ""), fix="quote any value containing a comma")
         exp = schema.get(fn)
         if exp:
-            gone = [c for c in exp if c not in header]
+            gone = [c for c in exp if c not in header and c not in RETIRED_COLUMNS]
             if gone: add("schema", fn, f"expected columns missing: {', '.join(gone)}", fix="restore the columns (downstream readers use them)")
     # record the current header set as the schema baseline the first time (additive columns are fine)
     if not schema:
@@ -106,7 +108,7 @@ def main():
         town = (r.get("town") or "").strip().lower()
         if town in BX_TOWNS and r.get("address"):
             hit = R.resolve(r["address"])
-            if hit: return hit["bbl"], hit["method"]
+            if hit: return hit["bbl"], hit["method"] + (f" to {hit['matched']}" if hit.get("method") == "fuzzy" and hit.get("matched") else "")
         return "", ""
 
     index = {}   # bbl -> [(file, line, row)]
@@ -152,6 +154,10 @@ def main():
                     if fn in ("comps.csv", "precedents.csv"): continue
                     st2 = (r2.get("status") or "").upper()
                     if st2 == st: continue
+                    # Dec 26, 2026: evaluated.csv has no status column; its convention carries a closure in the reason lead,
+                    # "Cause: offering closed (site SOLD ..." on a DOES NOT WORK row. That lead clears the flag when it names the ledger's status.
+                    lead = re.match(r"\s*Cause: offering closed \(site (UNDER CONTRACT|OFF MARKET|SOLD|KILLED|WITHDRAWN)\b", r2.get("reason") or "")
+                    if fn == "evaluated.csv" and lead and lead.group(1).strip() == st and (r2.get("verdict") or "").strip() == "DOES NOT WORK": continue
                     if fn == "board_export.csv" and (r2.get("section") or "") == "killed": continue   # board's killed section is consistent with SOLD / KILLED
                     add("status", fn, f"ledger says {st} ({sd or 'date ?'}) but {fn} line {l2} still carries it{(' as ' + st2) if st2 else ''}",
                         row=l2, bbl=b, address=r2.get("address", ""), fix=f"mark {st} in {fn} (or remove from targets)")
@@ -181,6 +187,9 @@ def main():
             ld = last_deed(b)
             near = [x for x in deeds.get(b, []) if d(x.get("document_date")) and abs((d(x["document_date"]) - sd).days) <= 120]
             if not near: add("sale-price", "comps.csv", f"no ACRIS deed within 120 days of {sd} (last deed {ld['date'] if ld else 'none'})", row=ln, bbl=b, address=r.get("address", ""), fix="verify the sale or drop the comp")
+        elif b not in acris_bbls and "fuzzy" in str(how):
+            # Dec 26, 2026: a fuzzy address match never joins the ACRIS board (build.py skips fuzzy hits), so a refresh cannot heal it
+            add("sale-price", "comps.csv", f"address resolves only by a fuzzy match ({how}); the BBL is unconfirmed, so the snapshot never pulls it and its sale cannot be checked in ACRIS", row=ln, bbl=b, address=r.get("address", ""), fix="put the confirmed BBL on the comp row")
         elif b not in acris_bbls:
             add("sale-price", "comps.csv", "BBL not in the ACRIS snapshot yet (added next weekly refresh)", row=ln, bbl=b, address=r.get("address", ""))
         elif sd and acris_good and sd > acris_good:
