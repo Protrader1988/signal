@@ -1,11 +1,11 @@
-# Guarded run: integrity (2026-12-26T21:47:47Z)
+# Guarded run: integrity (2026-12-26T21:52:50Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2026-12-26T21:45:42Z at code 2dd06c8e. Inputs watched: 726 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-26T21:47:47Z at code 37cd8a83. Inputs watched: 727 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- ADDED bounty/inbox/newark-rdv-reads-2026-12-26.md (13,531 bytes)
 
 ## Input-size guard (integrity)
 
