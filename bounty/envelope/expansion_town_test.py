@@ -48,6 +48,7 @@ for t in towns:
     bad2 = []
     for x in fin:
         lot = lot_of(snap[x["printkey"]], R["backbone"]); B0 = R["backbone"]
+        if x["printkey"] in R.get("parcel_lots", {}): lot = float(R["parcel_lots"][x["printkey"]]["lot_sf"])   # Dec 26: geometry-corrected lot, as in the build
         rr = dict(R["districts"][x["district"]], unit_divisor_override=R.get("unit_divisor"))
         if rr.get("yard_ft"):   # independent yard recompute: parcel shape in CT State Plane (ft), inset by the yard, area ratio against the coverage cap
             g = yard_shapes(t).get(x["printkey"])
