@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-25T02:09:23.211087+00:00",
+  "generated_utc": "2026-12-26T02:01:50.896048+00:00",
   "method": "Market model event study. Alpha and beta are fitted by OLS on the 250 sessions ending 21 before each announcement; abnormal return is the stock's return minus what that fitted market sensitivity predicts. Window figures are buy-and-hold abnormal returns \u2014 compounded, the way a holder experiences them \u2014 while the event-time chart shows the cumulative daily path. Day 0 is the announcement session, which is mostly gapped and therefore mostly unbuyable; every other window starts at the day-0 close, the first price a retail account could actually pay. Deals with under 60 estimation observations fall back to a plain market adjustment and are labelled.",
   "limits": "Read the sample sizes before the medians. 34 events across 8 structures, with 6 of those structures large enough to report a median at all, is a small sample: the bootstrap intervals and sign-test p-values are printed so that stays visible rather than hidden, and a median whose interval straddles zero is not evidence. Nothing here is a backtest, none of it is advice, and the forward ledger below is the only part that will ever be genuinely out of sample.",
   "coverage": {
@@ -55,7 +55,7 @@
       "basis": null,
       "structure": "$450M committed: redeemable preferred plus warrants for up to 19.9%, $200M drawn at closing, one DoW director and one observer. Separately a DLA stockpile IDIQ for tungsten with a $2B ceiling and $150M funded.",
       "source_url": "https://www.globenewswire.com/news-release/2026/09/14/3360841/0/en/department-of-war-makes-landmark-450-million-committed-investment-in-the-elmet-group-to-secure-america-s-tungsten-supply-chain.html",
-      "price": 24.77,
+      "price": 22.77,
       "car": {
         "day0": 33.2,
         "w1": -0.4,
@@ -146,8 +146,8 @@
         "beta": 1.0,
         "beta_raw": null,
         "alpha_bp": 0.0,
-        "sessions_since": 71,
-        "raw_since_pct": 15.2,
+        "sessions_since": 72,
+        "raw_since_pct": 5.9,
         "resid_vol_pct": null
       },
       "testable": true
@@ -161,7 +161,7 @@
       "basis": null,
       "structure": "The eleven-month-old LOI actually closes: $35.6M funded, the government becomes a holder.",
       "source_url": "https://www.prnewswire.com/news-releases/trilogy-metals-closes-us35-6-million-strategic-equity-investment-by-the-us-department-of-war-302876686.html",
-      "price": 1.29,
+      "price": 1.33,
       "car": {
         "day0": -2.6,
         "w1": -0.1,
@@ -252,8 +252,8 @@
         "beta": 1.63,
         "beta_raw": 1.94,
         "alpha_bp": 75.0,
-        "sessions_since": 72,
-        "raw_since_pct": -60.6,
+        "sessions_since": 73,
+        "raw_since_pct": -59.3,
         "resid_vol_pct": 15.45
       },
       "testable": true
@@ -267,7 +267,7 @@
       "basis": null,
       "structure": "The May announcement becomes a signed agreement. Tests directly whether confirmation is worth anything once the headline is old.",
       "source_url": "https://247wallst.com/investing/2026/09/08/quantum-stocks-rally-as-commerce-department-takes-equity-stakes-rigetti-surges-6-d-wave-climbs-5/",
-      "price": 10.66,
+      "price": 10.78,
       "car": {
         "day0": 5.4,
         "w1": -1.7,
@@ -358,8 +358,8 @@
         "beta": 2.5,
         "beta_raw": 3.89,
         "alpha_bp": -5.1,
-        "sessions_since": 75,
-        "raw_since_pct": -32.6,
+        "sessions_since": 76,
+        "raw_since_pct": -31.8,
         "resid_vol_pct": 6.13
       },
       "testable": true
@@ -373,7 +373,7 @@
       "basis": null,
       "structure": "Same package finalised; the stock moved roughly a fifth as much as it did on the announcement.",
       "source_url": "https://247wallst.com/investing/2026/09/08/quantum-stocks-rally-as-commerce-department-takes-equity-stakes-rigetti-surges-6-d-wave-climbs-5/",
-      "price": 8.97,
+      "price": 9.18,
       "car": {
         "day0": 7.9,
         "w1": -4.3,
@@ -464,8 +464,8 @@
         "beta": 2.5,
         "beta_raw": 4.25,
         "alpha_bp": 0.7,
-        "sessions_since": 75,
-        "raw_since_pct": -49.3,
+        "sessions_since": 76,
+        "raw_since_pct": -48.0,
         "resid_vol_pct": 6.41
       },
       "testable": true
@@ -479,7 +479,7 @@
       "basis": null,
       "structure": "~$174M of equity in the project vehicle for the Wagerup gallium refinery, with offtake attached. The stake is in the project, not the parent.",
       "source_url": "https://www.war.gov/News/Releases/Release/Article/4587183/department-of-war-announces-174-million-investment-to-secure-gallium-supply-cha/",
-      "price": 36.07,
+      "price": 35.89,
       "car": {
         "day0": -0.3,
         "w1": 3.8,
@@ -570,8 +570,8 @@
         "beta": 1.5,
         "beta_raw": 1.75,
         "alpha_bp": 9.1,
-        "sessions_since": 80,
-        "raw_since_pct": -27.6,
+        "sessions_since": 81,
+        "raw_since_pct": -28.0,
         "resid_vol_pct": 3.27
       },
       "testable": true
@@ -585,7 +585,7 @@
       "basis": null,
       "structure": "Section 232 drone tariffs \u2014 100% on large drones and critical components \u2014 signed the evening of 13 August, so day 0 is the first session that could trade it.",
       "source_url": "https://www.whitehouse.gov/fact-sheets/2026/08/fact-sheet-president-donald-j-trump-bolsters-national-security-and-strengthens-u-s-supply-chains-by-imposing-tariffs-on-drones-and-their-parts-and-components/",
-      "price": 33.9,
+      "price": 33.61,
       "car": {
         "day0": 3.2,
         "w1": -9.2,
@@ -676,8 +676,8 @@
         "beta": 1.7,
         "beta_raw": 2.04,
         "alpha_bp": -19.8,
-        "sessions_since": 91,
-        "raw_since_pct": -47.5,
+        "sessions_since": 92,
+        "raw_since_pct": -48.0,
         "resid_vol_pct": 4.25
       },
       "testable": true
@@ -691,7 +691,7 @@
       "basis": null,
       "structure": "Same proclamation; protection of domestic small-UAS production.",
       "source_url": "https://www.whitehouse.gov/fact-sheets/2026/08/fact-sheet-president-donald-j-trump-bolsters-national-security-and-strengthens-u-s-supply-chains-by-imposing-tariffs-on-drones-and-their-parts-and-components/",
-      "price": 137.47,
+      "price": 135.39,
       "car": {
         "day0": 2.1,
         "w1": -14.7,
@@ -782,8 +782,8 @@
         "beta": 1.61,
         "beta_raw": 1.91,
         "alpha_bp": -28.2,
-        "sessions_since": 91,
-        "raw_since_pct": -28.7,
+        "sessions_since": 92,
+        "raw_since_pct": -29.8,
         "resid_vol_pct": 4.53
       },
       "testable": true
@@ -797,7 +797,7 @@
       "basis": null,
       "structure": "Same proclamation; small-cap beneficiary.",
       "source_url": "https://finance.yahoo.com/economy/policy/articles/umac-rcat-onds-avav-ktos-012719145.html",
-      "price": 2.26,
+      "price": 2.44,
       "car": {
         "day0": 9.3,
         "w1": -10.2,
@@ -888,8 +888,8 @@
         "beta": 2.5,
         "beta_raw": 3.63,
         "alpha_bp": -7.5,
-        "sessions_since": 91,
-        "raw_since_pct": -79.7,
+        "sessions_since": 92,
+        "raw_since_pct": -78.1,
         "resid_vol_pct": 6.75
       },
       "testable": true
@@ -903,7 +903,7 @@
       "basis": null,
       "structure": "Same proclamation; small-cap beneficiary.",
       "source_url": "https://finance.yahoo.com/economy/policy/articles/umac-rcat-onds-avav-ktos-012719145.html",
-      "price": 4.7,
+      "price": 5.17,
       "car": {
         "day0": 4.2,
         "w1": -2.3,
@@ -994,8 +994,8 @@
         "beta": 2.5,
         "beta_raw": 3.38,
         "alpha_bp": 27.7,
-        "sessions_since": 91,
-        "raw_since_pct": -49.1,
+        "sessions_since": 92,
+        "raw_since_pct": -44.0,
         "resid_vol_pct": 7.17
       },
       "testable": true
@@ -1009,7 +1009,7 @@
       "basis": null,
       "structure": "Second letter of intent, $300M for silicon photonics, with Commerce taking a further ~1%. The stock fell about 6.6% on the day \u2014 a federal cheque is not automatically good news.",
       "source_url": "https://investors.gf.com/news-releases/news-release-details/globalfoundries-signs-letter-intent-us-department-commerce-300",
-      "price": 38.04,
+      "price": 37.66,
       "car": {
         "day0": -1.2,
         "w1": -4.9,
@@ -1100,8 +1100,8 @@
         "beta": 1.77,
         "beta_raw": 2.16,
         "alpha_bp": 21.6,
-        "sessions_since": 103,
-        "raw_since_pct": -18.7,
+        "sessions_since": 104,
+        "raw_since_pct": -19.5,
         "resid_vol_pct": 3.18
       },
       "testable": true
@@ -1115,7 +1115,7 @@
       "basis": null,
       "structure": "Two executive orders on quantum innovation and post-quantum cryptography. No money, no equity \u2014 pure policy signal.",
       "source_url": "https://www.whitehouse.gov/presidential-actions/2026/06/ushering-in-the-next-frontier-of-quantum-innovation/",
-      "price": 280.08,
+      "price": 284.53,
       "car": {
         "day0": 1.6,
         "w1": 10.7,
@@ -1206,8 +1206,8 @@
         "beta": 1.0,
         "beta_raw": 1.0,
         "alpha_bp": -16.6,
-        "sessions_since": 129,
-        "raw_since_pct": 12.6,
+        "sessions_since": 130,
+        "raw_since_pct": 14.4,
         "resid_vol_pct": 2.01
       },
       "testable": true
@@ -1221,7 +1221,7 @@
       "basis": null,
       "structure": "Same executive orders, no company-specific commitment.",
       "source_url": "https://www.whitehouse.gov/presidential-actions/2026/06/ushering-in-the-next-frontier-of-quantum-innovation/",
-      "price": 8.97,
+      "price": 9.18,
       "car": {
         "day0": -0.1,
         "w1": -1.4,
@@ -1312,8 +1312,8 @@
         "beta": 2.5,
         "beta_raw": 4.04,
         "alpha_bp": -12.5,
-        "sessions_since": 129,
-        "raw_since_pct": -63.4,
+        "sessions_since": 130,
+        "raw_since_pct": -62.5,
         "resid_vol_pct": 5.8
       },
       "testable": true
@@ -1327,7 +1327,7 @@
       "basis": null,
       "structure": "Same executive orders, no company-specific commitment.",
       "source_url": "https://www.whitehouse.gov/presidential-actions/2026/06/ushering-in-the-next-frontier-of-quantum-innovation/",
-      "price": 10.66,
+      "price": 10.78,
       "car": {
         "day0": 0.9,
         "w1": -7.8,
@@ -1418,8 +1418,8 @@
         "beta": 2.5,
         "beta_raw": 3.66,
         "alpha_bp": 0.5,
-        "sessions_since": 129,
-        "raw_since_pct": -50.1,
+        "sessions_since": 130,
+        "raw_since_pct": -49.6,
         "resid_vol_pct": 5.93
       },
       "testable": true
@@ -1433,7 +1433,7 @@
       "basis": null,
       "structure": "Rallied on the orders despite taking no federal equity in the May package.",
       "source_url": "https://www.lawfaremedia.org/article/white-house-releases-executive-orders-on-quantum-computing",
-      "price": 31.21,
+      "price": 31.02,
       "car": {
         "day0": 3.9,
         "w1": -6.4,
@@ -1524,8 +1524,8 @@
         "beta": 2.5,
         "beta_raw": 3.26,
         "alpha_bp": -7.5,
-        "sessions_since": 129,
-        "raw_since_pct": -46.5,
+        "sessions_since": 130,
+        "raw_since_pct": -46.8,
         "resid_vol_pct": 5.32
       },
       "testable": true
@@ -1539,7 +1539,7 @@
       "basis": null,
       "structure": "Also outside the equity package; moved on the policy signal alone.",
       "source_url": "https://www.lawfaremedia.org/article/white-house-releases-executive-orders-on-quantum-computing",
-      "price": 5.51,
+      "price": 5.54,
       "car": {
         "day0": -1.3,
         "w1": -4.6,
@@ -1630,8 +1630,8 @@
         "beta": 2.5,
         "beta_raw": 3.5,
         "alpha_bp": -46.7,
-        "sessions_since": 129,
-        "raw_since_pct": -47.8,
+        "sessions_since": 130,
+        "raw_since_pct": -47.4,
         "resid_vol_pct": 5.69
       },
       "testable": true
@@ -1645,7 +1645,7 @@
       "basis": null,
       "structure": "Up to $100M for a minority non-controlling stake, reported at roughly 2.3% and struck at a discount. Part of the ~$2B nine-company quantum package.",
       "source_url": "https://www.cnbc.com/2026/05/21/quantum-stocks--us-taking-equity-stakes.html",
-      "price": 10.66,
+      "price": 10.78,
       "car": {
         "day0": 30.1,
         "w1": 11.2,
@@ -1736,8 +1736,8 @@
         "beta": 2.5,
         "beta_raw": 3.39,
         "alpha_bp": 13.1,
-        "sessions_since": 149,
-        "raw_since_pct": -51.6,
+        "sessions_since": 150,
+        "raw_since_pct": -51.1,
         "resid_vol_pct": 6.2
       },
       "testable": true
@@ -1751,7 +1751,7 @@
       "basis": null,
       "structure": "$100M CHIPS award for a minority stake of roughly 1.9%, in the same quantum tranche.",
       "source_url": "https://www.cnbc.com/2026/05/21/quantum-stocks--us-taking-equity-stakes.html",
-      "price": 8.97,
+      "price": 9.18,
       "car": {
         "day0": 32.9,
         "w1": 12.4,
@@ -1842,8 +1842,8 @@
         "beta": 2.5,
         "beta_raw": 3.68,
         "alpha_bp": 0.4,
-        "sessions_since": 149,
-        "raw_since_pct": -65.2,
+        "sessions_since": 150,
+        "raw_since_pct": -64.3,
         "resid_vol_pct": 6.06
       },
       "testable": true
@@ -1857,7 +1857,7 @@
       "basis": null,
       "structure": "$1B toward a 300mm quantum wafer foundry venture for a minority non-controlling stake, reported at letter-of-intent stage.",
       "source_url": "https://www.datacenterdynamics.com/en/news/us-dept-of-commerce-awards-nine-quantum-computing-companies-2bn-in-exchange-for-non-controlling-equity-stakes/",
-      "price": 280.08,
+      "price": 284.53,
       "car": {
         "day0": 12.2,
         "w1": 15.8,
@@ -1948,8 +1948,8 @@
         "beta": 1.03,
         "beta_raw": 1.04,
         "alpha_bp": -7.4,
-        "sessions_since": 149,
-        "raw_since_pct": 12.3,
+        "sessions_since": 150,
+        "raw_since_pct": 14.1,
         "resid_vol_pct": 1.89
       },
       "testable": true
@@ -1963,7 +1963,7 @@
       "basis": null,
       "structure": "Letter of intent for a $375M quantum manufacturing award, with Commerce taking strategic equity of about 1%.",
       "source_url": "https://gf.com/news-and-events/news/globalfoundries-launches-quantum-technology-solutions-to-scale-us-quantum-manufacturing/",
-      "price": 38.04,
+      "price": 37.66,
       "car": {
         "day0": 14.6,
         "w1": -4.6,
@@ -2054,8 +2054,8 @@
         "beta": 1.55,
         "beta_raw": 1.82,
         "alpha_bp": 7.7,
-        "sessions_since": 149,
-        "raw_since_pct": -52.9,
+        "sessions_since": 150,
+        "raw_since_pct": -53.4,
         "resid_vol_pct": 2.68
       },
       "testable": true
@@ -2069,7 +2069,7 @@
       "basis": null,
       "structure": "Letter of intent for access to up to $1.6B with an equity stake plus warrants. Non-binding: the terms in the headline are not yet the terms of a contract.",
       "source_url": "https://www.nist.gov/news-events/news/2026/01/department-commerces-chips-program-announces-letter-intent-usa-rare-earth",
-      "price": 5.82,
+      "price": 6.09,
       "car": {
         "day0": 7.7,
         "w1": -17.4,
@@ -2160,8 +2160,8 @@
         "beta": 0.42,
         "beta_raw": 0.13,
         "alpha_bp": 55.6,
-        "sessions_since": 230,
-        "raw_since_pct": -78.2,
+        "sessions_since": 231,
+        "raw_since_pct": -77.2,
         "resid_vol_pct": 10.39
       },
       "testable": true
@@ -2175,7 +2175,7 @@
       "basis": null,
       "structure": "$1B convertible preferred in the Missile Solutions unit, auto-converting at its spin-off IPO, tied to multi-year solid rocket motor procurement. Conversion is subject to appropriations.",
       "source_url": "https://www.cato.org/blog/trump-administration-takes-equity-stake-defense-contractor",
-      "price": 274.41,
+      "price": 274.75,
       "car": {
         "day0": 0.3,
         "w1": 2.6,
@@ -2266,8 +2266,8 @@
         "beta": 0.59,
         "beta_raw": 0.38,
         "alpha_bp": 11.2,
-        "sessions_since": 238,
-        "raw_since_pct": -18.2,
+        "sessions_since": 239,
+        "raw_since_pct": -18.1,
         "resid_vol_pct": 1.3
       },
       "testable": true
@@ -2281,7 +2281,7 @@
       "basis": null,
       "structure": "EO 14372 lets the Secretary of War restrict buybacks, dividends and executive pay at contractors judged to be underperforming on critical programmes. HII halted buybacks.",
       "source_url": "https://www.whitehouse.gov/presidential-actions/2026/01/prioritizing-the-warfighter-in-defense-contracting/",
-      "price": 317.3,
+      "price": 322.18,
       "car": {
         "day0": -2.8,
         "w1": 16.5,
@@ -2372,8 +2372,8 @@
         "beta": 0.7,
         "beta_raw": 0.55,
         "alpha_bp": 22.9,
-        "sessions_since": 242,
-        "raw_since_pct": -9.5,
+        "sessions_since": 243,
+        "raw_since_pct": -8.1,
         "resid_vol_pct": 2.27
       },
       "testable": true
@@ -2387,7 +2387,7 @@
       "basis": null,
       "structure": "Same order; capital returns become conditional on delivery performance.",
       "source_url": "https://www.cnbc.com/2026/01/07/trump-dividends-stock-buybacks-defense-companies.html",
-      "price": 379.17,
+      "price": 381.32,
       "car": {
         "day0": -4.0,
         "w1": 5.8,
@@ -2478,8 +2478,8 @@
         "beta": 0.68,
         "beta_raw": 0.52,
         "alpha_bp": 10.3,
-        "sessions_since": 242,
-        "raw_since_pct": 11.7,
+        "sessions_since": 243,
+        "raw_since_pct": 12.3,
         "resid_vol_pct": 1.19
       },
       "testable": true
@@ -2493,7 +2493,7 @@
       "basis": null,
       "structure": "Same order. No company is named in the text; the names came from the President's remarks that day.",
       "source_url": "https://www.cnbc.com/2026/01/07/trump-dividends-stock-buybacks-defense-companies.html",
-      "price": 620.56,
+      "price": 624.79,
       "car": {
         "day0": -4.7,
         "w1": 15.2,
@@ -2584,8 +2584,8 @@
         "beta": 0.46,
         "beta_raw": 0.19,
         "alpha_bp": -0.3,
-        "sessions_since": 242,
-        "raw_since_pct": 27.9,
+        "sessions_since": 243,
+        "raw_since_pct": 28.8,
         "resid_vol_pct": 1.68
       },
       "testable": true
@@ -2599,7 +2599,7 @@
       "basis": null,
       "structure": "Same order; defence primes sold off that session.",
       "source_url": "https://news.usni.org/2026/01/08/trump-executive-order-puts-pressure-on-defense-companies-seeks-to-halt-stock-buybacks",
-      "price": 209.39,
+      "price": 211.38,
       "car": {
         "day0": -2.2,
         "w1": 7.0,
@@ -2690,8 +2690,8 @@
         "beta": 0.7,
         "beta_raw": 0.55,
         "alpha_bp": 16.1,
-        "sessions_since": 242,
-        "raw_since_pct": 14.4,
+        "sessions_since": 243,
+        "raw_since_pct": 15.5,
         "resid_vol_pct": 1.62
       },
       "testable": true
@@ -2705,7 +2705,7 @@
       "basis": null,
       "structure": "Same order.",
       "source_url": "https://news.usni.org/2026/01/08/trump-executive-order-puts-pressure-on-defense-companies-seeks-to-halt-stock-buybacks",
-      "price": 578.61,
+      "price": 582.24,
       "car": {
         "day0": -5.4,
         "w1": 13.2,
@@ -2785,7 +2785,7 @@
         "56": 19.61,
         "57": 20.15,
         "58": 22.04,
-        "59": 22.79,
+        "59": 22.8,
         "60": 21.67,
         "61": 20.89,
         "62": 19.53,
@@ -2796,8 +2796,8 @@
         "beta": 0.36,
         "beta_raw": 0.05,
         "alpha_bp": 10.5,
-        "sessions_since": 242,
-        "raw_since_pct": 1.9,
+        "sessions_since": 243,
+        "raw_since_pct": 2.6,
         "resid_vol_pct": 1.76
       },
       "testable": true
@@ -2811,7 +2811,7 @@
       "basis": null,
       "structure": "$80M Office of Strategic Capital loan to subsidiary ReElement, matched by private capital, with the Department of War taking warrants. Part of the $1.4B Vulcan Elements magnet package; the warrants sit in the subsidiary, not the listed parent.",
       "source_url": "https://www.prnewswire.com/news-releases/vulcan-elements-forges-1-4-billion-partnership-with-the-united-states-government-and-reelement-technologies-to-expand-100-vertically-integrated-domestic-magnet-supply-chain-302602878.html",
-      "price": 1.68,
+      "price": 1.79,
       "car": {
         "day0": 3.7,
         "w1": 4.0,
@@ -2902,8 +2902,8 @@
         "beta": 1.06,
         "beta_raw": 1.09,
         "alpha_bp": 83.0,
-        "sessions_since": 286,
-        "raw_since_pct": -57.3,
+        "sessions_since": 287,
+        "raw_since_pct": -54.6,
         "resid_vol_pct": 10.02
       },
       "testable": true
@@ -2917,7 +2917,7 @@
       "basis": null,
       "structure": "Read-through to the $80B Westinghouse AP1000 partnership. The government's warrants sit in Westinghouse, which is private \u2014 holders own the partner, not the instrument.",
       "source_url": "https://www.cameco.com/media/news/united-states-government-brookfield-and-cameco-announce-transformational-partnership",
-      "price": 67.7,
+      "price": 67.65,
       "car": {
         "day0": -3.0,
         "w1": 16.7,
@@ -3008,7 +3008,7 @@
         "beta": 1.09,
         "beta_raw": 1.13,
         "alpha_bp": 17.2,
-        "sessions_since": 291,
+        "sessions_since": 292,
         "raw_since_pct": -21.5,
         "resid_vol_pct": 2.68
       },
@@ -3023,7 +3023,7 @@
       "basis": 2.17,
       "structure": "Letter of intent for $35.6M \u2014 10% of common plus 7.5% in penny warrants \u2014 tied to the Ambler Road access decision. It stayed an LOI for eleven months, with the closing deadline extended more than once.",
       "source_url": "https://trilogymetals.com/news-and-media/news/trilogy-metals-provides-an-update-on-the-strategic-equity-investment-by-the-u-s-department-of-war/",
-      "price": 1.29,
+      "price": 1.33,
       "car": {
         "day0": 0.0,
         "w1": 215.5,
@@ -3114,12 +3114,12 @@
         "beta": 1.27,
         "beta_raw": 1.41,
         "alpha_bp": 72.5,
-        "sessions_since": 306,
-        "raw_since_pct": -38.3,
+        "sessions_since": 307,
+        "raw_since_pct": -36.4,
         "resid_vol_pct": 7.68
       },
       "testable": true,
-      "vs_basis_pct": -40.6
+      "vs_basis_pct": -38.7
     },
     {
       "ticker": "LAC",
@@ -3130,7 +3130,7 @@
       "basis": 3.3,
       "structure": "Penny warrants for 5% of the company plus 5% of the Thacker Pass JV, tied to restructuring the $2.23B DOE loan. No cash outlay by the government and no revenue commitment attached.",
       "source_url": "https://www.pbs.org/newshour/nation/u-s-government-taking-stake-in-company-operating-massive-lithium-mine-in-nevada",
-      "price": 1.19,
+      "price": 1.23,
       "car": {
         "day0": -0.9,
         "w1": 44.3,
@@ -3221,12 +3221,12 @@
         "beta": 1.12,
         "beta_raw": 1.18,
         "alpha_bp": 6.4,
-        "sessions_since": 310,
-        "raw_since_pct": -79.2,
+        "sessions_since": 311,
+        "raw_since_pct": -78.5,
         "resid_vol_pct": 4.17
       },
       "testable": true,
-      "vs_basis_pct": -63.9
+      "vs_basis_pct": -62.7
     },
     {
       "ticker": "INTC",
@@ -3237,7 +3237,7 @@
       "basis": 20.47,
       "structure": "9.9% of common (433M shares) at $20.47, converting $8.9B of unpaid CHIPS and Secure Enclave money. Additional 5% warrant only if Intel sells majority control of Foundry. No board seat, no stated exit.",
       "source_url": "https://www.intc.com/news-events/press-releases/detail/1748/intel-and-trump-administration-reach-historic-agreement-to",
-      "price": 58.0,
+      "price": 57.07,
       "car": {
         "day0": 3.4,
         "w1": -1.8,
@@ -3318,7 +3318,7 @@
         "57": 43.0,
         "58": 40.09,
         "59": 39.03,
-        "60": 38.04,
+        "60": 38.05,
         "61": 38.12,
         "62": 39.85,
         "63": 37.74
@@ -3328,12 +3328,12 @@
         "beta": 1.39,
         "beta_raw": 1.59,
         "alpha_bp": 0.0,
-        "sessions_since": 336,
-        "raw_since_pct": 133.9,
+        "sessions_since": 337,
+        "raw_since_pct": 130.1,
         "resid_vol_pct": 3.11
       },
       "testable": true,
-      "vs_basis_pct": 183.3
+      "vs_basis_pct": 178.8
     },
     {
       "ticker": "NVDA",
@@ -3344,7 +3344,7 @@
       "basis": null,
       "structure": "15% of China H20 revenue paid to the government for export licences, later 25% on H200. Value flows out of the company, not in.",
       "source_url": "https://www.cbsnews.com/news/nvidia-amd-chip-sales-china-15-percent-h20-mi308/",
-      "price": 140.81,
+      "price": 141.83,
       "car": {
         "day0": -0.0,
         "w1": -1.9,
@@ -3435,8 +3435,8 @@
         "beta": 1.64,
         "beta_raw": 1.96,
         "alpha_bp": 8.7,
-        "sessions_since": 345,
-        "raw_since_pct": -22.3,
+        "sessions_since": 346,
+        "raw_since_pct": -21.8,
         "resid_vol_pct": 2.34
       },
       "testable": true
@@ -3450,7 +3450,7 @@
       "basis": null,
       "structure": "15% of China MI308 revenue in exchange for export licences. Same structure as Nvidia: a levy presented as a partnership.",
       "source_url": "https://www.pbs.org/newshour/politics/under-new-unusual-agreement-u-s-will-get-a-15-cut-of-nvidia-and-amd-chip-sales-to-china",
-      "price": 487.62,
+      "price": 481.1,
       "car": {
         "day0": 0.0,
         "w1": 0.3,
@@ -3541,8 +3541,8 @@
         "beta": 1.66,
         "beta_raw": 1.98,
         "alpha_bp": -9.1,
-        "sessions_since": 345,
-        "raw_since_pct": 183.0,
+        "sessions_since": 346,
+        "raw_since_pct": 179.3,
         "resid_vol_pct": 2.14
       },
       "testable": true
@@ -3556,7 +3556,7 @@
       "basis": 30.03,
       "structure": "$400M convertible preferred at $30.03 plus warrants, ~15% as-converted. The economics that matter are contractual: a 10-year $110/kg NdPr price floor and 100% magnet offtake from the 10X facility.",
       "source_url": "https://mpmaterials.com/news/mp-materials-announces-transformational-public-private-partnership-with-the-department-of-defense-to-accelerate-u-s-rare-earth-magnet-independence/",
-      "price": 40.08,
+      "price": 41.56,
       "car": {
         "day0": 50.3,
         "w1": 32.8,
@@ -3647,12 +3647,12 @@
         "beta": 1.09,
         "beta_raw": 1.14,
         "alpha_bp": 30.5,
-        "sessions_since": 367,
-        "raw_since_pct": -11.4,
+        "sessions_since": 368,
+        "raw_since_pct": -8.1,
         "resid_vol_pct": 4.26
       },
       "testable": true,
-      "vs_basis_pct": 33.5
+      "vs_basis_pct": 38.4
     }
   ],
   "untestable": [],
@@ -5508,7 +5508,7 @@
         43.0,
         40.09,
         39.03,
-        38.04,
+        38.05,
         38.12,
         39.85,
         37.74
@@ -6085,7 +6085,7 @@
         19.61,
         20.15,
         22.04,
-        22.79,
+        22.8,
         21.97,
         20.89,
         21.11,
@@ -6103,7 +6103,7 @@
       "thesis": null,
       "recipient": "LOCKHEED MARTIN",
       "federal": {
-        "total": 41094544801.0,
+        "total": 41715641161.0,
         "count": 300,
         "last_action": "2026-12-22",
         "top_agency": "Department of Defense",
@@ -6120,7 +6120,7 @@
       "thesis": null,
       "recipient": "RTX",
       "federal": {
-        "total": 16619920338.0,
+        "total": 16627723852.0,
         "count": 300,
         "last_action": "2026-11-17",
         "top_agency": "Department of Defense",
@@ -6137,9 +6137,9 @@
       "thesis": null,
       "recipient": "GENERAL DYNAMICS",
       "federal": {
-        "total": 9633698133.0,
+        "total": 9674363125.0,
         "count": 300,
-        "last_action": "2026-12-22",
+        "last_action": "2026-12-23",
         "top_agency": "Department of Defense",
         "truncated": false,
         "basis": "aggregated by recipient",
@@ -6154,7 +6154,7 @@
       "thesis": null,
       "recipient": "HUNTINGTON INGALLS",
       "federal": {
-        "total": 8586896193.0,
+        "total": 8703438005.0,
         "count": 300,
         "last_action": "2026-12-16",
         "top_agency": "Department of Defense",
@@ -6188,9 +6188,9 @@
       "thesis": null,
       "recipient": "L3HARRIS",
       "federal": {
-        "total": 2841814414.0,
+        "total": 2845663468.0,
         "count": 300,
-        "last_action": "2026-12-22",
+        "last_action": "2026-12-23",
         "top_agency": "Department of Defense",
         "truncated": false,
         "basis": "aggregated by recipient",
@@ -6205,7 +6205,7 @@
       "thesis": null,
       "recipient": "INTERNATIONAL BUSINESS MACHINES",
       "federal": {
-        "total": 1580378016.0,
+        "total": 1582974830.0,
         "count": 300,
         "last_action": "2026-12-22",
         "top_agency": "Department of Defense",
@@ -6275,7 +6275,7 @@
       "federal": {
         "total": 143159869.0,
         "count": 300,
-        "last_action": "2026-12-21",
+        "last_action": "2026-12-23",
         "top_agency": "Department of Defense",
         "truncated": false,
         "basis": "aggregated by recipient",
@@ -6298,6 +6298,23 @@
         "basis": "aggregated by recipient",
         "pages": 1,
         "link": "https://www.usaspending.gov/search?keywords=RAMACO"
+      }
+    },
+    {
+      "ticker": "ELMT",
+      "name": "The Elmet Group",
+      "sector": null,
+      "thesis": null,
+      "recipient": "ELMET",
+      "federal": {
+        "total": 35648362.0,
+        "count": 9,
+        "last_action": "2026-11-27",
+        "top_agency": "Department of Defense",
+        "truncated": false,
+        "basis": "aggregated by recipient",
+        "pages": 1,
+        "link": "https://www.usaspending.gov/search?keywords=ELMET"
       }
     },
     {
@@ -6383,23 +6400,6 @@
         "basis": "aggregated by recipient",
         "pages": 1,
         "link": "https://www.usaspending.gov/search?keywords=AMERICAN%20RESOURCES"
-      }
-    },
-    {
-      "ticker": "ELMT",
-      "name": "The Elmet Group",
-      "sector": null,
-      "thesis": null,
-      "recipient": "ELMET",
-      "federal": {
-        "total": 185535.0,
-        "count": 8,
-        "last_action": "2026-11-27",
-        "top_agency": "Department of Defense",
-        "truncated": false,
-        "basis": "aggregated by recipient",
-        "pages": 1,
-        "link": "https://www.usaspending.gov/search?keywords=ELMET"
       }
     },
     {
@@ -6720,7 +6720,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 38251248.48
+          "amount": 20329368.75
         },
         {
           "period": "FY2025 Q2",
@@ -6748,16 +6748,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 1881420088.35
+          "amount": 1894692164.67
         },
         {
           "period": "FY2027 Q1",
           "amount": 59875181.45
         }
       ],
-      "last4": 5087366939.16,
+      "last4": 5100639015.4800005,
       "prior4": 5883250858.9,
-      "yoy_pct": -13.5,
+      "yoy_pct": -13.3,
       "link": "https://www.usaspending.gov/search?keywords=shipbuilding"
     },
     {
@@ -6770,7 +6770,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 11290030.89
+          "amount": 4587306.3
         },
         {
           "period": "FY2025 Q2",
@@ -6798,16 +6798,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 1750418640.32
+          "amount": 1760581493.22
         },
         {
           "period": "FY2027 Q1",
-          "amount": 7693262.66
+          "amount": 12163051.41
         }
       ],
-      "last4": 3581347241.0999994,
+      "last4": 3595979882.75,
       "prior4": 2200180729.7000003,
-      "yoy_pct": 62.8,
+      "yoy_pct": 63.4,
       "link": "https://www.usaspending.gov/search?keywords=unmanned%20aircraft"
     },
     {
@@ -6820,7 +6820,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 557258.95
+          "amount": 549180.84
         },
         {
           "period": "FY2025 Q2",
@@ -6852,10 +6852,10 @@
         },
         {
           "period": "FY2027 Q1",
-          "amount": 2081393.74
+          "amount": 2080780.65
         }
       ],
-      "last4": 1835610087.34,
+      "last4": 1835609474.25,
       "prior4": 2385424841.84,
       "yoy_pct": -23.0,
       "link": "https://www.usaspending.gov/search?keywords=nuclear%20reactor"
@@ -6870,7 +6870,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 20348269.67
+          "amount": 18149285.73
         },
         {
           "period": "FY2025 Q2",
@@ -6898,16 +6898,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 642810252.72
+          "amount": 652052878.84
         },
         {
           "period": "FY2027 Q1",
           "amount": 1007645.08
         }
       ],
-      "last4": 1386008452.74,
+      "last4": 1395251078.8600001,
       "prior4": 1358138058.3300002,
-      "yoy_pct": 2.1,
+      "yoy_pct": 2.7,
       "link": "https://www.usaspending.gov/search?keywords=semiconductor"
     },
     {
@@ -6922,7 +6922,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 384476.86
+          "amount": 231303.26
         },
         {
           "period": "FY2025 Q2",
@@ -6972,7 +6972,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 648209.96
+          "amount": 0.0
         },
         {
           "period": "FY2025 Q2",
@@ -7123,7 +7123,7 @@
       "stage": "letter of intent",
       "amount_usd": 1125000000.0,
       "agency": "Department of War's Office of Strategic Capital",
-      "summary": "The Department of War signed a conditional loan commitment of up to $1.125 billion with Atomic Industries, Inc.",
+      "summary": "The Department of War's Office of Strategic Capital signed a conditional loan commitment of up to $1.125 billion with Atomic Industries, Inc.",
       "quote": "Department of War's Office of Strategic Capital Signs Conditional Loan Commitment of up to $1.125 Billion With Atomic Industries, Inc.",
       "confidence": "high",
       "date": "2026-12-16",
@@ -7133,17 +7133,37 @@
       "already_tracked": false
     },
     {
+      "id": "3",
+      "companies": [
+        "Pure Lithium"
+      ],
+      "tickers": [],
+      "sector": "critical minerals",
+      "instrument": "equity",
+      "stage": "announced",
+      "amount_usd": null,
+      "agency": "US Commerce Department",
+      "summary": "The U.S. Commerce Department is reportedly pushing for a 51% equity stake in Pure Lithium.",
+      "quote": "US Commerce Department\u2019s 51% Stake Push Sparks Controversy",
+      "confidence": "medium",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNV3pvczVadDlQY1E4RXhlWVpRMHhwN09hMVg5ZU4zV1JVM1Fkb28xYml3TlVZVklzdVJpclN1S0FWWl9SRzRYaXJiWEtkSW42T0FaeVY5Yzg5X1ptWHVHQTZiYlUwd01SOXVhaVJkbWVCcVY2em5sc3RPbXZ1NXp4NHl6WQ?oc=5",
+      "source": "The Korea Daily",
+      "title": "Pure Lithium \u2014 US Commerce Department\u2019s 51% Stake Push Sparks Controversy - The Korea Daily",
+      "already_tracked": false
+    },
+    {
       "id": "12",
       "companies": [],
       "tickers": [],
-      "sector": "industrial and agricultural",
+      "sector": "agriculture",
       "instrument": "tariff",
       "stage": "announced",
       "amount_usd": null,
       "agency": "White House",
-      "summary": "The U.S. and Vietnam announced a trade agreement to eliminate tariffs on U.S. exports.",
-      "quote": "signed a joint statement announcing a substantial conclusion to an Agreement on Reciprocal, Fair, and Balanced Trade",
-      "confidence": "medium",
+      "summary": "The United States reached a trade agreement with Vietnam to eliminate tariffs on U.S. industrial and agricultural exports.",
+      "quote": "Vietnam will: Eliminate tariffs on substantially all U.S. industrial and agricultural exports to Vietnam",
+      "confidence": "low",
       "date": "2026-12-14",
       "link": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
       "source": "White House",
@@ -7154,14 +7174,14 @@
       "id": "10",
       "companies": [],
       "tickers": [],
-      "sector": null,
+      "sector": "defense industrial base",
       "instrument": "none",
       "stage": "announced",
       "amount_usd": 700000000000.0,
       "agency": "White House",
-      "summary": "President Trump secured nearly $700 billion in commercial trade deals for U.S. companies during the G20 summit.",
+      "summary": "President Trump secured nearly $700 billion in new commercial deals for American companies at G20 Miami.",
       "quote": "secured nearly $700 billion in new commercial deals",
-      "confidence": "medium",
+      "confidence": "low",
       "date": "2026-12-16",
       "link": "https://www.whitehouse.gov/fact-sheets/2026/12/president-trumps-strong-leadership-delivers-billions-in-deals-for-americans-at-g20-miami/",
       "source": "White House",
@@ -7177,9 +7197,9 @@
       "stage": "definitive",
       "amount_usd": null,
       "agency": "White House",
-      "summary": "President Trump signed a proclamation imposing ad valorem tariffs on anthracite coal imports.",
+      "summary": "President Donald J. Trump issued a proclamation imposing tariffs on imports of anthracite coal.",
       "quote": "The Proclamation imposes a 100% ad valorem tariff on imports of anthracite coal.",
-      "confidence": "medium",
+      "confidence": "low",
       "date": "2026-12-21",
       "link": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-adjusts-imports-of-anthracite-coal-into-the-united-states/",
       "source": "White House",
@@ -7194,34 +7214,14 @@
       "instrument": "tariff",
       "stage": "definitive",
       "amount_usd": null,
-      "agency": "White House",
-      "summary": "President Trump issued a proclamation placing tariffs on foreign imports to protect the domestic anthracite coal sector.",
-      "quote": "protect the United States anthracite coal sector from the economic and national security threats posed by imported anthracite coal.",
-      "confidence": "medium",
+      "agency": "Secretary of Commerce",
+      "summary": "The President took action to protect the U.S. anthracite coal sector from imported anthracite coal.",
+      "quote": "protect the United States anthracite coal sector from the economic and national security threats posed by imported anthracite coal",
+      "confidence": "low",
       "date": "2026-12-21",
       "link": "https://www.whitehouse.gov/presidential-actions/2026/12/adjusting-imports-of-anthracite-coal-into-the-united-states/",
       "source": "White House",
       "title": "Adjusting imports of anthracite coal into the united states",
-      "already_tracked": false
-    },
-    {
-      "id": "3",
-      "companies": [
-        "Pure Lithium"
-      ],
-      "tickers": [],
-      "sector": "lithium",
-      "instrument": "equity",
-      "stage": "announced",
-      "amount_usd": null,
-      "agency": "US Commerce Department",
-      "summary": "The U.S. Commerce Department is seeking a 51% stake in Pure Lithium.",
-      "quote": "Pure Lithium \u2014 US Commerce Department\u2019s 51% Stake Push Sparks Controversy",
-      "confidence": "medium",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNV3pvczVadDlQY1E4RXhlWVpRMHhwN09hMVg5ZU4zV1JVM1Fkb28xYml3TlVZVklzdVJpclN1S0FWWl9SRzRYaXJiWEtkSW42T0FaeVY5Yzg5X1ptWHVHQTZiYlUwd01SOXVhaVJkbWVCcVY2em5sc3RPbXZ1NXp4NHl6WQ?oc=5",
-      "source": "The Korea Daily",
-      "title": "Pure Lithium \u2014 US Commerce Department\u2019s 51% Stake Push Sparks Controversy - The Korea Daily",
       "already_tracked": false
     },
     {
@@ -7247,10 +7247,10 @@
     "ok": true,
     "model": "gemini-3.6-flash",
     "stats": {
-      "not_a_deal": 5
+      "not_a_deal": 6
     },
-    "note": "7 records from 12 documents \u2014 not a deal 5",
-    "generated_utc": "2026-12-25T02:01:25+00:00"
+    "note": "7 records from 13 documents \u2014 not a deal 6",
+    "generated_utc": "2026-12-26T01:57:29+00:00"
   },
   "detection": [
     {
@@ -7273,7 +7273,7 @@
       "date": "2026-12-23",
       "date_precision": "day",
       "source": "White House",
-      "kind": "news",
+      "kind": "fact sheets",
       "matched": "supply chain \u00b7 $50",
       "evidence": {
         "industry": [
@@ -7292,6 +7292,21 @@
       "form": "white house",
       "ticker": "F",
       "quality": "white house",
+      "named": [],
+      "status": "unverified"
+    },
+    {
+      "company": "HONEYWELL FEDERAL MANUFACTURING & TECHNOLOGIES, LLC",
+      "amount": 18237078982.17,
+      "date": "2026-12-23",
+      "agency": "Department of Energy",
+      "desc": "IGF::CL,CT::IGF MANAGEMENT AND OPERATION OF THE NATIONAL SECURITY CAMPUS -- CONTRACT NO. DE-NA0002839",
+      "source": "USAspending",
+      "matched": "award >= $50M",
+      "form": "award",
+      "link": "https://www.usaspending.gov/award/CONT_AWD_DENA0002839_8900_-NONE-_-NONE-",
+      "ticker": "HON",
+      "quality": "award record",
       "named": [],
       "status": "unverified"
     },
@@ -7328,21 +7343,6 @@
       "quality": "agency release",
       "named": [],
       "candidates": [],
-      "status": "unverified"
-    },
-    {
-      "company": "HONEYWELL FEDERAL MANUFACTURING & TECHNOLOGIES, LLC",
-      "amount": 18238176229.76,
-      "date": "2026-12-22",
-      "agency": "Department of Energy",
-      "desc": "IGF::CL,CT::IGF MANAGEMENT AND OPERATION OF THE NATIONAL SECURITY CAMPUS -- CONTRACT NO. DE-NA0002839",
-      "source": "USAspending",
-      "matched": "award >= $50M",
-      "form": "award",
-      "link": "https://www.usaspending.gov/award/CONT_AWD_DENA0002839_8900_-NONE-_-NONE-",
-      "ticker": "HON",
-      "quality": "award record",
-      "named": [],
       "status": "unverified"
     },
     {
@@ -7681,6 +7681,19 @@
       "status": "unverified"
     },
     {
+      "company": "Department Of War\u2019s Office Of Strategic Capital Posts Offering For National Security Fund Finance Program Targeting Critical Minerals And Ma",
+      "link": "https://news.google.com/rss/articles/CBMixgJBVV95cUxQWl9zd0k3YzlTVFdNcnYwZzRaWk1BYmlIWGpaVDJ2MVp4UGZlNmk2cURiSzNxb0xKbGpIcTNFbzhPMUJwMnVyT2s4V19NNm80VGxjZUhLRlE4ZXFmZXJqUnlubWxEbVk2MDJhVlVDM1hRNDZwN25IOFRybElGWjJqRTljSktGVm1TMUhxUzNvWUVKejNENTFMMjVDaFpSUnZoc1EzRndKeWNPSGVPeXowVmVOb21tVVFTMTMxZHFLMjZ1bFpuMnIzVU5JeGo3Y3MtM1Vyam9XRmh2VFhLREZHU0dROHVGcXZhcWpUN1YzLXdlOVUweGxOZkowV0U1bVR4VlduekQyaU5qNGZhdlBwVUZWVmR0MVQ5OGZSNGJac1NxUHJSSU9oa0lreHpuTFVqSlV6REVGZVJJWUFJTE56VGpfRVpKZw?oc=5",
+      "date": "2026-12-12",
+      "source": "Legal 500",
+      "matched": "federal investment",
+      "form": "headline",
+      "ticker": null,
+      "quality": "headline",
+      "named": [],
+      "candidates": [],
+      "status": "unverified"
+    },
+    {
       "company": "CONSOLIDATED NUCLEAR SECURITY, LLC",
       "amount": 35110839165.4,
       "date": "2026-12-10",
@@ -7744,22 +7757,6 @@
         "TEST SERVICES LLC",
         "SUPPORT AND TEST SERVICES LLC"
       ],
-      "status": "unverified"
-    },
-    {
-      "company": "PANTEXAS DETERRENCE, LLC",
-      "amount": 3894983984.3,
-      "date": "2026-12-10",
-      "agency": "Department of Energy",
-      "desc": "CONTRACT 89233224CNA000004 FOR THE MANAGEMENT AND OPERATION OF THE PANTEX PLANT",
-      "source": "USAspending",
-      "matched": "award >= $50M",
-      "form": "award",
-      "link": "https://www.usaspending.gov/award/CONT_AWD_89233224CNA000004_8900_-NONE-_-NONE-",
-      "ticker": null,
-      "quality": "award record",
-      "named": [],
-      "candidates": [],
       "status": "unverified"
     }
   ],
@@ -7845,7 +7842,7 @@
     "forward": {
       "n": 1,
       "since": "2026-09-19",
-      "median_return_pct": 7.8
+      "median_return_pct": -0.9
     },
     "entries": [
       {
@@ -7856,9 +7853,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 22.98,
         "backfilled": false,
-        "return_since_seen_pct": 7.8,
-        "last_price": 24.77,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -0.9,
+        "last_price": 22.77,
+        "last_update": "2026-12-26"
       },
       {
         "key": "TMQ:2026-09-11",
@@ -7868,9 +7865,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 3.26,
         "backfilled": true,
-        "return_since_seen_pct": -60.4,
-        "last_price": 1.29,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -59.2,
+        "last_price": 1.33,
+        "last_update": "2026-12-26"
       },
       {
         "key": "RGTI:2026-09-08",
@@ -7880,9 +7877,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 15.76,
         "backfilled": true,
-        "return_since_seen_pct": -32.4,
-        "last_price": 10.66,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -31.6,
+        "last_price": 10.78,
+        "last_update": "2026-12-26"
       },
       {
         "key": "QBTS:2026-09-08",
@@ -7892,9 +7889,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 17.11,
         "backfilled": true,
-        "return_since_seen_pct": -47.6,
-        "last_price": 8.97,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -46.3,
+        "last_price": 9.18,
+        "last_update": "2026-12-26"
       },
       {
         "key": "AA:2026-08-31",
@@ -7904,9 +7901,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 44.43,
         "backfilled": true,
-        "return_since_seen_pct": -18.8,
-        "last_price": 36.07,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -19.2,
+        "last_price": 35.89,
+        "last_update": "2026-12-26"
       },
       {
         "key": "KTOS:2026-08-14",
@@ -7916,9 +7913,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 47.46,
         "backfilled": true,
-        "return_since_seen_pct": -28.6,
-        "last_price": 33.9,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -29.2,
+        "last_price": 33.61,
+        "last_update": "2026-12-26"
       },
       {
         "key": "AVAV:2026-08-14",
@@ -7928,9 +7925,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 159.95,
         "backfilled": true,
-        "return_since_seen_pct": -14.1,
-        "last_price": 137.47,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -15.4,
+        "last_price": 135.39,
+        "last_update": "2026-12-26"
       },
       {
         "key": "RCAT:2026-08-14",
@@ -7940,9 +7937,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 6.75,
         "backfilled": true,
-        "return_since_seen_pct": -66.5,
-        "last_price": 2.26,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -63.9,
+        "last_price": 2.44,
+        "last_update": "2026-12-26"
       },
       {
         "key": "ONDS:2026-08-14",
@@ -7952,9 +7949,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 7.39,
         "backfilled": true,
-        "return_since_seen_pct": -36.4,
-        "last_price": 4.7,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -30.0,
+        "last_price": 5.17,
+        "last_update": "2026-12-26"
       },
       {
         "key": "GFS:2026-07-29",
@@ -7964,9 +7961,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 47.82,
         "backfilled": true,
-        "return_since_seen_pct": -20.5,
-        "last_price": 38.04,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -21.2,
+        "last_price": 37.66,
+        "last_update": "2026-12-26"
       },
       {
         "key": "IBM:2026-06-22",
@@ -7976,9 +7973,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 229.55,
         "backfilled": true,
-        "return_since_seen_pct": 22.0,
-        "last_price": 280.08,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": 24.0,
+        "last_price": 284.53,
+        "last_update": "2026-12-26"
       },
       {
         "key": "QBTS:2026-06-22",
@@ -7988,9 +7985,9 @@
         "first_seen": "2026-09-19",
         "price_at_first_seen": 17.11,
         "backfilled": true,
-        "return_since_seen_pct": -47.6,
-        "last_price": 8.97,
-        "last_update": "2026-12-25"
+        "return_since_seen_pct": -46.3,
+        "last_price": 9.18,
+        "last_update": "2026-12-26"
       }
     ]
   },
@@ -7998,62 +7995,62 @@
     "sector_flow": {
       "ok": true,
       "note": "8 of 8 sectors returned quarterly data",
-      "checked_utc": "2026-12-25T01:59:36+00:00"
+      "checked_utc": "2026-12-26T01:55:47+00:00"
     },
     "sec_tickers": {
       "ok": false,
       "note": "HTTP Error 403: Forbidden",
-      "checked_utc": "2026-12-25T01:59:46+00:00"
+      "checked_utc": "2026-12-26T01:55:57+00:00"
     },
     "whitehouse": {
       "ok": true,
       "note": "6 of 30 posts cleared the evidence bar (24 bodies read)",
-      "checked_utc": "2026-12-25T02:00:06+00:00"
+      "checked_utc": "2026-12-26T01:56:20+00:00"
     },
     "dow_rss": {
       "ok": true,
       "note": "14 releases",
-      "checked_utc": "2026-12-25T02:00:06+00:00"
+      "checked_utc": "2026-12-26T01:56:20+00:00"
     },
     "sec_edgar": {
       "ok": false,
       "note": "HTTP Error 403: Forbidden \u2014 detection continues on the award and news feeds",
-      "checked_utc": "2026-12-25T02:00:45+00:00"
+      "checked_utc": "2026-12-26T01:56:52+00:00"
     },
     "usaspending_recent": {
       "ok": true,
       "note": "16 of 80 awards over $50M kept (15 facility operators dropped)",
-      "checked_utc": "2026-12-25T02:00:46+00:00"
+      "checked_utc": "2026-12-26T01:56:54+00:00"
     },
     "news_detect": {
       "ok": true,
       "note": "15 headlines",
-      "checked_utc": "2026-12-25T02:00:49+00:00"
+      "checked_utc": "2026-12-26T01:56:56+00:00"
     },
     "federal_register": {
       "ok": true,
       "note": "2 documents",
-      "checked_utc": "2026-12-25T02:00:52+00:00"
+      "checked_utc": "2026-12-26T01:56:59+00:00"
     },
     "dow_contracts": {
       "ok": true,
       "note": "6 daily digests",
-      "checked_utc": "2026-12-25T02:00:52+00:00"
+      "checked_utc": "2026-12-26T01:57:00+00:00"
     },
     "reading": {
       "ok": true,
-      "note": "7 records from 12 documents \u2014 not a deal 5",
-      "checked_utc": "2026-12-25T02:01:25+00:00"
+      "note": "7 records from 13 documents \u2014 not a deal 6",
+      "checked_utc": "2026-12-26T01:57:29+00:00"
     },
     "usaspending_agg": {
       "ok": true,
       "note": "matched UNUSUAL MACHINES INC",
-      "checked_utc": "2026-12-25T02:09:23+00:00"
+      "checked_utc": "2026-12-26T02:01:50+00:00"
     },
     "usaspending": {
       "ok": true,
       "note": "queried [Action Date,Award Amount,Awarding Agency,End Date,Last Modified Date,R]",
-      "checked_utc": "2026-12-25T02:09:23+00:00"
+      "checked_utc": "2026-12-26T02:01:50+00:00"
     }
   },
   "counts": {
