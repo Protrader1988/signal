@@ -64,6 +64,78 @@
    "by": "Claude, re-baselining the integrity guard (Muse, relayed via Nikko)",
    "date": "2026-12-26",
    "reason": "integrity baseline re-set to the committed queue: the 160-row baseline is from the last successful integrity run (Dec 25, code b4aa8b59) and predates the Dec 25-26 burn-down (waves 1 and 2, document-items and NCNDA-elsewhere resolutions, Staten Island scope removals), each step committed and verified; the queue holds only unfinished work, so 14 rows is the work done, not a wipe. Matches only 14 rows; once this run succeeds the guard pins 14 as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "snapshot_build",
+   "input": "bounty/data/danbury_envelope.csv",
+   "to": 5559,
+   "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "snapshot_build baseline re-set: the 2,871 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 5,559 rows (+94%) is committed, verified platform work, not a wipe or a runaway fetch: 5643f4eba2 (2026-12-23); 9ac80058e8 (2026-12-23); db3d86388a (2026-12-23). Matches only 5,559 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "snapshot_build",
+   "input": "bounty/data/eastchester_envelope.csv",
+   "to": 305,
+   "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "snapshot_build baseline re-set: the 173 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 305 rows (+76%) is committed, verified platform work, not a wipe or a runaway fetch: ee54f61cee (2026-12-25); ecf89f4683 (2026-12-21); 1c1c851099 (2026-12-18). Matches only 305 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "snapshot_build",
+   "input": "bounty/data/finder_lowdensity.csv",
+   "to": 42734,
+   "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "snapshot_build baseline re-set: the 19,432 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 42,734 rows (+120%) is committed, verified platform work, not a wipe or a runaway fetch: 158ee92094 (2026-12-17); 9707781e23 (2026-12-17); 99838ac30c (2026-12-17). Matches only 42,734 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "snapshot_build",
+   "input": "bounty/data/town_finder_bedford.csv",
+   "to": 87,
+   "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "snapshot_build baseline re-set: the 129 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 87 rows (-33%) is committed, verified platform work, not a wipe or a runaway fetch: 1d00b18612 (2026-12-25); df556cb5d2 (2026-12-23); d8b89e24d5 (2026-12-23). Matches only 87 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "snapshot_build",
+   "input": "bounty/data/town_finder_danbury.csv",
+   "to": 997,
+   "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "snapshot_build baseline re-set: the 93 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 997 rows (+972%) is committed, verified platform work, not a wipe or a runaway fetch: 5643f4eba2 (2026-12-23); 9ac80058e8 (2026-12-23); db3d86388a (2026-12-23). Matches only 997 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "snapshot_build",
+   "input": "bounty/data/town_finder_port-chester.csv",
+   "to": 568,
+   "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "snapshot_build baseline re-set: the 1 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 568 rows (+56700%) is committed, verified platform work, not a wipe or a runaway fetch: b0df3125ef (2026-12-25); d8b89e24d5 (2026-12-23); 5565f4cda1 (2026-12-22). Matches only 568 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "snapshot_build",
+   "input": "bounty/data/town_finder_stamford.csv",
+   "to": 553,
+   "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "snapshot_build baseline re-set: the 353 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 553 rows (+57%) is committed, verified platform work, not a wipe or a runaway fetch: 3d113ecbd4 (2026-12-25); d8b89e24d5 (2026-12-23); 5565f4cda1 (2026-12-22). Matches only 553 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "snapshot_build",
+   "input": "bounty/inbox",
+   "to": 696,
+   "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "snapshot_build baseline re-set: the 512 files baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 696 files (+36%) is committed, verified platform work, not a wipe or a runaway fetch: e8a00b99c2 (2026-12-26); 697f6b0a6a (2026-12-26); 0ad6051159 (2026-12-26). Matches only 696 files; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "snapshot_build",
+   "input": "bounty/inbox/offmarket.csv",
+   "to": 347,
+   "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "snapshot_build baseline re-set: the 257 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 347 rows (+35%) is committed, verified platform work, not a wipe or a runaway fetch: e8a00b99c2 (2026-12-26); 0ad6051159 (2026-12-26); e80ce98a7e (2026-12-26). Matches only 347 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
   }
  ]
 }
