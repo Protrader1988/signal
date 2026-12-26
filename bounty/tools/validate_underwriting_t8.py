@@ -331,6 +331,16 @@ def main(argv):
     na = []            # (label, reason)
     divergences = []   # explained divergences
 
+    # Dec 26, 2026 rulings, enforced here as well as in validate_underwriting.py T3/T6:
+    # the aff_verdict value UNVERIFIED is renamed NOT DETERMINED, and max_land_per_unit is retired
+    # (no $/unit screen anywhere on the platform). The old value or the retired column fails T8c.
+    if rows and "max_land_per_unit" in rows[0]:
+        results["T8c"].append(("FAIL", "underwriting.csv", "retired column max_land_per_unit present (no $/unit screen, Dec 26, 2026)"))
+    for r in rows:
+        if (r.get("aff_verdict") or "").strip() == "UNVERIFIED":
+            results["T8c"].append(("FAIL", "%s | %s" % (r["site_id"], r["address"]),
+                                   "aff_verdict UNVERIFIED is retired; the value is NOT DETERMINED (Dec 26, 2026)"))
+
     for r in rows:
         label = "%s | %s" % (r["site_id"], r["address"])
         aff = r["aff_programs"] or ""

@@ -21,7 +21,7 @@ underwriting defects, so the failure class cannot silently recur:
       includes land at ask); offer_price <= asking_price; offer equals the
       conventional clamp min(max(max_land,0), ask) or equals the full ask
       on a combined-PENCILS row; cut_pct_needed consistent with ask/offer.
-  T6  Every UNVERIFIED row's notes must name a resolving source / missing
+  T6  Every NOT DETERMINED row's notes must name a resolving source / missing
       input (pattern match; borderline rows reported as WARN, not FAIL,
       when a weaker naming pattern is present).
   T7  Duplicate site_id check; zoning.csv coverage accounting (report-only).
@@ -41,6 +41,12 @@ TOL = 0.015  # 1.5%
 
 VOCAB_TRACK = {"PENCILS", "FAILS", "TIGHT", "UNVERIFIED", "STRETCH",
                "OFFERABLE", "CEILING-ONLY", "BENCHED"}
+# Dec 26, 2026 ruling: the aff_verdict value UNVERIFIED is renamed NOT DETERMINED platform-wide.
+# The old value now fails T3 on aff_verdict; T6 applies to NOT DETERMINED.
+AFF_UNDETERMINED = "NOT DETERMINED"
+VOCAB_AFF = (VOCAB_TRACK - {"UNVERIFIED"}) | {AFF_UNDETERMINED}
+# Dec 26, 2026 ruling: no $/unit screen anywhere on the platform; max_land_per_unit is dropped.
+RETIRED_COLUMNS = {"max_land_per_unit"}
 VOCAB_COMBINED = {"PENCILS", "FAILS", "TIGHT", "UNVERIFIED", "STRETCH",
                   "OFFERABLE", "CEILING-ONLY", "BENCHED"}
 
@@ -126,10 +132,12 @@ def t2(rows):
 
 def t3(rows):
     r = TestResult("T3 verdict vocabulary")
+    for col in sorted(RETIRED_COLUMNS & set(rows[0].keys() if rows else [])):
+        r.failures.append(f"retired column present: {col} (no $/unit screen, Dec 26, 2026)")
     for row in rows:
         sid = row.get("site_id", "?")
         for col, vocab in (("conv_verdict", VOCAB_TRACK),
-                           ("aff_verdict", VOCAB_TRACK),
+                           ("aff_verdict", VOCAB_AFF),
                            ("combined_verdict", VOCAB_COMBINED)):
             v = (row.get(col) or "").strip()
             if v and v not in vocab:
@@ -258,9 +266,9 @@ def t5(rows):
 
 
 def t6(rows):
-    r = TestResult("T6 UNVERIFIED rows name a resolving source")
+    r = TestResult("T6 NOT DETERMINED rows name a resolving source")
     for row in rows:
-        if (row.get("aff_verdict") or "").strip() != "UNVERIFIED":
+        if (row.get("aff_verdict") or "").strip() != AFF_UNDETERMINED:
             continue
         sid = row.get("site_id", "?")
         notes = (row.get("notes") or "") + " " + (row.get("aff_programs") or "")
@@ -268,11 +276,11 @@ def t6(rows):
             continue
         if T6_WEAK.search(notes):
             r.warnings.append(
-                f"{sid}: UNVERIFIED names an input only weakly (WARN) - "
+                f"{sid}: NOT DETERMINED names an input only weakly (WARN) - "
                 f"no explicit resolving-source phrase")
         else:
             r.failures.append(
-                f"{sid}: UNVERIFIED but notes name no resolving source or "
+                f"{sid}: NOT DETERMINED but notes name no resolving source or "
                 f"missing input")
     return r
 

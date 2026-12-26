@@ -47,7 +47,7 @@ ladder printed. Where no brief route exists and this file prices a mandate
 itself, the affordable track runs on the row's own chassis (the same basis
 as its conventional track) so the mandate's cost is isolated; when the
 $200/SF floor basis would change that stamp, both bases print on the row
-and the chassis stamp governs. UNVERIFIED means the determination cannot be
+and the chassis stamp governs. NOT DETERMINED (renamed from UNVERIFIED, Dec 26, 2026) means the determination cannot be
 completed from the site's own record; the row names the exact missing input
 and the source that resolves it.
 
@@ -68,7 +68,7 @@ No version of this file is committed or reported without passing both
 validators (in bounty/tools/):
 
 - validate_underwriting.py — structure, generic-basis screen, verdict
-  vocabulary and logic, arithmetic identities, UNVERIFIED rows naming a
+  vocabulary and logic, arithmetic identities, NOT DETERMINED rows naming a
   resolving source, join integrity.
 - validate_underwriting_t8.py — for every row with a brief or a priced
   review, the affordable route, tier and verdict reconcile against that
