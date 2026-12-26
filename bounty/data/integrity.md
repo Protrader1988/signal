@@ -1,7 +1,7 @@
-# BOUNTY integrity — 2026-12-26T19:36:32Z
+# BOUNTY integrity — 2026-12-26T20:20:48Z
 
-**CONFLICTS**: 86 named conflicts
-ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12:25:07Z.
+**CONFLICTS**: 84 named conflicts
+ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
 
 ## board (3)
 - **board_export.csv** line 10 · 4638 White Plains Rd · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
@@ -22,8 +22,8 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **comps.csv** line 17 · 3022 Cruger Avenue · BBL 2045690011: no ACRIS deed within 120 days of 2026-11-18 (last deed 2026-07-17) → verify the sale or drop the comp
 - **comps.csv** line 18 · 2449 Grand Avenue · BBL 2032130040: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 - **comps.csv** line 23 · 457 Willis Avenue · BBL 2023070016: BBL not in the ACRIS snapshot yet (added next weekly refresh)
-- **comps.csv** line 29 · 3431A E. Tremont Avenue · BBL 2054190113: BBL not in the ACRIS snapshot yet (added next weekly refresh)
-- **comps.csv** line 34 · 1814 Palisade Place · BBL 2028770552: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+- **comps.csv** line 29 · 3431A E. Tremont Avenue · BBL 2054190113: sale 2026-12-01 is after ACRIS Open Data good-through 2026-11-30: UNVERIFIABLE until published
+- **comps.csv** line 34 · 1814 Palisade Place · BBL 2028770552: no ACRIS deed within 120 days of 2026-11-30 (last deed 2024-08-17) → verify the sale or drop the comp
 
 ## schema (7)
 - **evaluated.csv** line 623: blank line at line 623 → delete the blank line
@@ -33,10 +33,6 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-15T12
 - **market.csv** line 42: blank line at line 42 → delete the blank line
 - **offmarket.csv** line 278: blank line at line 278 → delete the blank line
 - **screen.csv**: expected columns missing: price_per_potential_unit, comp_price_per_unit_median, discount_vs_comps_pct, score → restore the columns (downstream readers use them)
-
-## snapshot (2)
-- **manifest.json**: acris_master is 11 days old (cadence 7) → snapshot refresh is failing
-- **manifest.json**: dob is 13 days old (cadence 7) → snapshot refresh is failing
 
 ## stale (60)
 - **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (35 days) → re-check listing status
