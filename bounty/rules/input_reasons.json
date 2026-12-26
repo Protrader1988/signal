@@ -136,6 +136,30 @@
    "by": "Claude, re-baselining the snapshot guard (Muse, relayed via Nikko)",
    "date": "2026-12-26",
    "reason": "snapshot_build baseline re-set: the 257 rows baseline is from the last successful snapshot run (Dec 16) and every scheduled run since (#63-#72) stopped on it; the change to 347 rows (+35%) is committed, verified platform work, not a wipe or a runaway fetch: e8a00b99c2 (2026-12-26); 0ad6051159 (2026-12-26); e80ce98a7e (2026-12-26). Matches only 347 rows; once the run succeeds the guard pins this as the new baseline and the 25% fail-closed rule applies from there"
+  },
+  {
+   "job": "tiles",
+   "input": "bounty/snapshot/bx/acris_master.csv.gz",
+   "to": 24705,
+   "by": "Claude, restoring the snapshot cadence (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "tiles baseline is the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 19,264 -> 24,705 documents (+28%): the ACRIS board grew from 1,072 to 1,303 BBLs through committed inbox work since Dec 16 (build log: 'acris: 1303 board BBLs, 27285 legals, 24705 documents, 65494 parties, good through 2026-11-30'); more lots watched, not a runaway fetch. Matches only 24,705 rows; once the run succeeds the guard pins this as the new baseline"
+  },
+  {
+   "job": "tiles",
+   "input": "bounty/snapshot/bx/acris_parties.csv.gz",
+   "to": 65494,
+   "by": "Claude, restoring the snapshot cadence (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "tiles baseline is the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 50,569 -> 65,494 parties (+30%): same cause as acris_master, the board grew from 1,072 to 1,303 BBLs; ACRIS Open Data still good through 2026-11-30. Matches only 65,494 rows; once the run succeeds the guard pins this as the new baseline"
+  },
+  {
+   "job": "tiles",
+   "input": "bounty/snapshot/bx/dob_filings.csv.gz",
+   "to": 154075,
+   "by": "Claude, restoring the snapshot cadence (Muse, relayed via Nikko)",
+   "date": "2026-12-26",
+   "reason": "tiles baseline is the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 225,318 -> 154,075 filings (-32%): the Dec 13 file carried 210,169 BIS board-history rows because that build ran on the wide 31,799-BBL board, which was narrowed on Dec 15 (ACRIS board 1,072); this build carries 66,320 board-history rows for the 1,303-BBL board. The other parts did not shrink: BIS NB/A1/DM 62,536 both runs, DOB NOW 96,797 -> 102,215 (BIS and DOB NOW both updated 2026-12-25). The shrink is the narrower board, not data loss. Matches only 154,075 rows; once the run succeeds the guard pins this as the new baseline"
   }
  ]
 }
