@@ -178,6 +178,25 @@ def uv10(items):
 items = [(f"brief {n}", t) for n, t in T if "zoning floor area" in t] + [(f"zoning {r['id']}", r.get("envelope_note") or "") for r in Z if "governing" in (r.get("envelope_note") or "")] + \
         [(f"listing {r['address']}", r.get("intake_note") or "") for r in LI if num(r.get("bsf_governing") or "")]
 report("UV10b", "every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside", *uv10(items), len(uv10([("seed", "governing 1 SF std | upside: wide-street FAR +3052")])[0]) == 2)
+# UV11 design counts never sit in computed_units (Nikko, Dec 26, 2026): where the district states no lawful density count, computed_units is 0
+# and the design count (795 SF, 1,000 gross SF or any other divisor) lives in the reason, labeled. All towns, NYC and outside.
+UV11_DESIGN = re.compile(r"not a lawful count|design scenario only|labeled design scenario|labeled convention|design figure|labeled 795 SF design scenario", re.I)
+UV11_STRONG = re.compile(r"Units are a design scenario only", re.I)
+UV11_LAWFUL = re.compile(r"(?<!not a )(?<!the )lawful count(?! open)(?!, open)|the lawful count:|lawful max|lawful prorated|lawful units|units? per ZR §23-52|/ 680 per ZR §23-52|APPROVED count|approval-route count|approved \d+|units = lot /|lot area per (dwelling )?unit|du/ac|units per acre|per dwelling unit|DU per acre|§23-52 exempt|district use rule|SF of lot per unit|of land per unit", re.I)
+def uv11(R, fname):
+    bad = []
+    for r in R:
+        u = (r.get("computed_units") or "").strip()
+        if not u.isdigit() or int(u) == 0: continue
+        rs = r.get("reason") or r.get("notes") or ""
+        if UV11_STRONG.search(rs) or (UV11_DESIGN.search(rs) and not UV11_LAWFUL.search(rs)): bad.append(f"{fname} {r.get('date')} {r.get('address')}: computed_units {u} is a design or route figure, not a lawful count")
+    return bad
+bad11, n11 = [], 0
+for f in ("evaluated.csv", "offmarket.csv"):
+    R11 = rows(os.path.join(B, "inbox", f)); n11 += len(R11); bad11 += uv11(R11, f)
+neg11 = len(uv11([{"computed_units": "19", "reason": "units print as a labeled design scenario at 1,000 gross SF per unit (19 units)"}], "seed")) == 1 \
+        and len(uv11([{"computed_units": "7", "reason": "lawful max 7 units per ZR §23-52"}], "seed")) == 0
+report("UV11", "evaluated.csv + offmarket.csv: no design-scenario or route-cap figure sits in computed_units (Dec 26 ruling)", bad11, n11, neg11)
 print("EXCLUDED, named: expansion-town outputs (ZR §23-52 is New York City law; each town's code governs its count and rounding: held for a ruling); "
       "underwriting.csv / screen.csv / comps.csv / precedents.csv carry Muse's modeled or third-party counts with no BSF column to check against")
 print(f"units_test: {'FAILED' if fails else 'all passed'} ({fails} failing)")
