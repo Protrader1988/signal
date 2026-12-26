@@ -2,29 +2,23 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-26T20:02:24Z at code d1f79ac7bb. Inputs watched: 853 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-26T20:26:54Z at code 4097132a45. Inputs watched: 856 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/README-underwriting.md: 3,565 bytes -> 3,613 bytes
-- RESIZED bounty/rules/input_reasons.json: 11,905 bytes, 2 keys -> 12,088 bytes, 2 keys
-- RESIZED bounty/snapshot/bx/acris_legals.csv.gz: 258,337 bytes, 21,901 rows -> 330,370 bytes, 27,285 rows
-- RESIZED bounty/snapshot/bx/acris_master.csv.gz: 317,258 bytes, 19,264 rows -> 402,850 bytes, 24,705 rows
-- RESIZED bounty/snapshot/bx/acris_parties.csv.gz: 775,995 bytes, 50,569 rows -> 1,006,606 bytes, 65,494 rows
-- RESIZED bounty/snapshot/bx/dob_filings.csv.gz: 11,386,429 bytes, 225,318 rows -> 7,756,287 bytes, 154,075 rows
-- RESIZED bounty/snapshot/manifest.json: 19,772 bytes, 3 keys -> 20,221 bytes, 3 keys
+- ADDED bounty/inbox/rerun-wave2-town-rules-2026-12-26/corrections.csv (23,442 bytes, 115 rows)
+- ADDED bounty/inbox/rerun-wave2-town-rules-2026-12-26/memo.md (189,392 bytes)
+- ADDED bounty/inbox/underwriting2.csv (252,562 bytes, 89 rows)
+- RESIZED bounty/inbox/underwriting.csv: 241,502 bytes, 89 rows -> 247,075 bytes, 89 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/snapshot/bx/acris_master.csv.gz: 19,264 -> 24,705 rows; named reason (Claude, restoring the snapshot cadence (Muse, relayed via Nikko), 2026-12-26): every job that reads the snapshot (tiles, full_run and the rest) last succeeded on the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 19,264 -> 24,705 documents (+28%): the ACRIS board grew from 1,072 to 1,303 BBLs through committed inbox work since Dec 16 (build log: 'acris: 1303 board BBLs, 27285 legals, 24705 documents, 65494 parties, good through 2026-11-30'); more lots watched, not a runaway fetch. Matches only 24,705 rows; once the run succeeds the guard pins this as the new baseline
-- bounty/snapshot/bx/acris_parties.csv.gz: 50,569 -> 65,494 rows; named reason (Claude, restoring the snapshot cadence (Muse, relayed via Nikko), 2026-12-26): every job that reads the snapshot (tiles, full_run and the rest) last succeeded on the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 50,569 -> 65,494 parties (+30%): same cause as acris_master, the board grew from 1,072 to 1,303 BBLs; ACRIS Open Data still good through 2026-11-30. Matches only 65,494 rows; once the run succeeds the guard pins this as the new baseline
-- bounty/snapshot/bx/dob_filings.csv.gz: 225,318 -> 154,075 rows; named reason (Claude, restoring the snapshot cadence (Muse, relayed via Nikko), 2026-12-26): every job that reads the snapshot (tiles, full_run and the rest) last succeeded on the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 225,318 -> 154,075 filings (-32%): the Dec 13 file carried 210,169 BIS board-history rows because that build ran on the wide 31,799-BBL board, which was narrowed on Dec 15 (ACRIS board 1,072); this build carries 66,320 board-history rows for the 1,303-BBL board. The other parts did not shrink: BIS NB/A1/DM 62,536 both runs, DOB NOW 96,797 -> 102,215 (BIS and DOB NOW both updated 2026-12-25). The shrink is the narrower board, not data loss. Matches only 154,075 rows; once the run succeeds the guard pins this as the new baseline
-PASS: 200 inputs within the rule
+PASS: 202 inputs within the rule
 
-Started 2026-12-26T20:21:40Z · finished 2026-12-26T20:22:42Z · code 4097132a45
+Started 2026-12-26T20:55:12Z · finished 2026-12-26T20:56:53Z · code 5f4c36726f
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -40,7 +34,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 20:22 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-26 20:56 UTC
 
 ```
 == brief_test.mjs
@@ -893,7 +887,7 @@ PASS  LC every LIVE / HELD / READ / VERIFIED label points at its record (release
 PASS  LM-1 White Plains Envelope tab: governing rule and district basis present on 361 of 361 lots (was empty on all 361: the builder read the wrong column)
 PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a real zoning district 0 of 157 (now read from MapPLUTO per BBL, summed or joined for assemblies)
 PASS  LM-3 lots with no address or owner: 2600 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
-PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 800 PASS / 2 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
+PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 19 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
 PASS  LN no-blanks gate: every field of all 18066 lots is populated from its source, or is a named open item with its route (2718 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
@@ -901,4 +895,4 @@ PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extractio
 
 ## Aggregate
 
-TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code 4097132a45, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 801 PASS / 0 FAIL (counted from the lines above; code 5f4c36726f, clean committed tree for engine, envelope and rules at run start)
