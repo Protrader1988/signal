@@ -121,6 +121,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - memo (Westport): CTMD §39B recorded (parking only). Briefs restate; figures unchanged.
 
+- memo (Norwalk): SD-MW excluded; rules.csv rows for SD-H, SD-HI, CV, SD-MW. No brief change.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
