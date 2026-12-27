@@ -214,6 +214,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
   11 Final state: full_run and acceptance regenerated: 829 PASS / 0 FAIL at code d681c5f1d5. acceptance_run.md, integrity and evaluated_live files are committed with this entry. The first run failed map_test on zoning.csv row LIST-2026-12-27-1 (25 of 30 fields). The upstream envelope write-back (208dd063d0) completed that row, so no Claude edit to it stands.
   The 10 off-market rows are Muse's to commit, not Claude's.
 
+- Muse ruling (Dec 27, 2026), Rye B-2: APPLIED. B-2 per-family figure withdrawn (Table B prints a dash for dwelling units); Scarsdale form: FAR 2.0 envelope priced, units the 795 SF design figure, lawful count OPEN with the Table B reason. 61 B-2 parcels crossing 6 units built as briefs; districts on the county Zoning_ecode depiction alone, each with the depiction label and the verify-against-the-adopted-map line (Larchmont treatment); district-basis town line, adopted_map_check and release scope say so. 146-7-1-23 restated: 88 units design figure, lawful count OPEN (was 7 on the lodging-house row). Rye 21 -> 82 briefs; 81 Locust Ave stays held by name.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
