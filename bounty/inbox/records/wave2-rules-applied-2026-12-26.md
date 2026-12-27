@@ -194,6 +194,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - Close-out item 6, New Rochelle WR-1: PROVEN ZERO. Proposed in the 2016 Comprehensive Plan rezoning (DGEIS Jul 2016 Fig. 1-2; FGEIS accepted Oct 18, 2016, "proposed WR-1 District"), never adopted: codified Ch. 331 (eCode360, current to Sep 15, 2026, live browser) runs §331-65 WR to §331-66 PWD-3; eCode360 full search for "WR-1" across code, new laws and public documents returns 0; the official Zoning Map (DocumentCenter/View/55, revisions through Ord. 243-2016 of 11/15/2016 and later, live browser) shows WR only. Pack ledger entry rewritten; no parcel to wire.
 
+- Close-out item 7, Rye B-2: SETTLED, correction HELD. Official Table B (eCode360 197 Attachment 2, Supp 10, Sep 2025, live browser, read by column position) prints no per-family lot area for B-2 dwelling units (dash); 5,000 is the lodging-house row, 2,500 hotel. The carried 5,000 SF is withdrawn as a lawful basis in the B-2 note, which now prints on brief 146-7-1-23 that its 7-unit count is not lawful. Doctrine question surfaced, not improvised: removing the figure makes B-2 units a 795 SF design figure (88 on 146-7-1-23) and lifts 61 more B-2 parcels, on county-depiction districts not read parcel by parcel, over the 6-unit line (Rye 21 briefs to 82). Rye stays at 21 pending Muse's call.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
