@@ -77,6 +77,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 85-86 Somers: MFR-DH added (held, floating); MFR-H density recorded. No brief change.
 
+- 92 Mount Kisco: PRD excluded -> held with its special-permit route. No brief change.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)

@@ -30,9 +30,14 @@
   "GC": 35,
   "RM-29": 91
  },
- "excluded_district_parcels": 2073,
+ "excluded_district_parcels": 1896,
  "multifamily_district_parcels": 726,
- "held_district_parcels": {},
+ "held_district_parcels": {
+  "PRD": {
+   "parcels": 177,
+   "why": "Wave 2 re-read (Dec 26, 2026): no 6+ multifamily as-of-right, but a codified special-permit route (\u00a7110-27.3): multifamily dwellings by special permit on a gross lot of at least 2 acres, height up to 52 ft, 65% development coverage; held because the code read gives development coverage (impervious), not building coverage or stories, so no envelope prints"
+  }
+ },
  "unledgered_district_codes": {},
  "briefs": 16,
  "set_aside": {
