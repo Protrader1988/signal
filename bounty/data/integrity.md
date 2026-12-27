@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-27T11:44:15Z
+# BOUNTY integrity — 2026-12-27T13:17:46Z
 
-**CONFLICTS**: 76 named conflicts
+**CONFLICTS**: 77 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
 
 ## board (3)
@@ -24,6 +24,9 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **comps.csv** line 23 · 457 Willis Avenue · BBL 2023070016: address resolves only by a fuzzy match (fuzzy to 461 WILLIS AVENUE); the BBL is unconfirmed, so the snapshot never pulls it and its sale cannot be checked in ACRIS → put the confirmed BBL on the comp row
 - **comps.csv** line 29 · 3431A E. Tremont Avenue · BBL 2054190113: sale 2026-12-01 is after ACRIS Open Data good-through 2026-11-30: UNVERIFIABLE until published
 - **comps.csv** line 34 · 1814 Palisade Place · BBL 2028770552: no ACRIS deed within 120 days of 2026-11-30 (last deed 2024-08-17) → verify the sale or drop the comp
+
+## schema (1)
+- **work_queue.csv** line 27: blank line at line 27 → delete the blank line
 
 ## stale (61)
 - **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (36 days) → re-check listing status
