@@ -2,30 +2,20 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-27T05:16:11Z at code 2786d8e516. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-27T05:29:04Z at code 64bf306fdf. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 9,569 bytes -> 10,108 bytes
-- RESIZED bounty/inbox/work_queue.csv: 20,916 bytes, 16 rows -> 21,486 bytes, 17 rows
-- RESIZED bounty/rules/expansion/towns/bronxville_rules.json: 5,774 bytes, 18 keys -> 7,010 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/clifton_rules.json: 7,606 bytes, 18 keys -> 7,777 bytes, 18 keys
-- RESIZED bounty/rules/expansion/towns/harrison_rules.json: 14,300 bytes, 18 keys -> 15,167 bytes, 18 keys
-- RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 95,968 bytes, 22 keys -> 97,318 bytes, 22 keys
-- RESIZED bounty/rules/expansion/towns/larchmont_rules.json: 4,250 bytes, 19 keys -> 4,527 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/mamaroneck_rules.json: 17,690 bytes, 19 keys -> 17,915 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/new-canaan_rules.json: 9,445 bytes, 19 keys -> 12,076 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/new-rochelle_pack.json: 15,711 bytes, 10 keys -> 16,220 bytes, 10 keys
-- RESIZED bounty/rules/expansion/towns/port-chester_pack.json: 10,576 bytes, 14 keys -> 10,987 bytes, 14 keys
-- RESIZED bounty/rules/expansion/towns/ridgefield_rules.json: 1,812 bytes, 17 keys -> 4,877 bytes, 17 keys
-- RESIZED bounty/rules/expansion/towns/scarsdale_rules.json: 13,486 bytes, 21 keys -> 13,733 bytes, 21 keys
+- RESIZED bounty/inbox/evaluated.csv: 716,297 bytes, 658 rows -> 724,382 bytes, 662 rows
+- RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 97,318 bytes, 22 keys -> 98,472 bytes, 22 keys
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
+- bounty/inbox/evaluated.csv: 658 -> 662 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 201 inputs within the rule
 
-Started 2026-12-27T05:24:27Z · finished 2026-12-27T05:25:24Z · code 64bf306fdf
+Started 2026-12-27T05:37:16Z · finished 2026-12-27T05:38:16Z · code 2e7352ad96
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -43,7 +33,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 05:24 2026-12-27 05:25 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 05:37 2026-12-27 05:38 UTC
 
 ```
 == brief_test.mjs
@@ -285,7 +275,7 @@ PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites
 == input_register.mjs (Job 16)
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 472 inputs, 0 violations
 REGISTER: 51 LOCAL OBSERVED · 341 PUBLISHED TERMS · 55 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
-evaluated_live: 658 rows, 648 live, 10 superseded
+evaluated_live: 662 rows, 648 live, 14 superseded
 big sites: 84 at >=150 lawful units (12 resurrected)
 | 1240 Edward L Grant Highway | std | 566 → 662 | 450,388 SF → **662** |  | REPRODUCES |
 | 1058 Union Avenue | std | 236 → 311 | 211,514 SF → **311** |  | REPRODUCES |
@@ -884,7 +874,7 @@ PASS  UV8 deal_inputs.csv modeled design counts labeled: 1 figures checked, 0 wr
 PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)
 PASS  UV10a engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage: 12 figures checked, 0 wrong
 PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 250 figures checked, 0 wrong
-PASS  UV11 evaluated.csv + offmarket.csv: no design-scenario or route-cap figure sits in computed_units (Dec 26 ruling): 1004 figures checked, 0 wrong
+PASS  UV11 evaluated.csv + offmarket.csv: no design-scenario or route-cap figure sits in computed_units (Dec 26 ruling): 1008 figures checked, 0 wrong
 == legit_audit.py
 PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 3099, Peekskill 12, Port Chester 568)
 PASS  LA2 developers: the best-known names return their real records, sampled records re-found in the source files: LUMAJ: 44 names, 391 records (DOB filing (Bronx) 187; RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)): owner who used Gjovan Rroku's firm 46; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 46; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 40; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 39; Owner of record (NYS 2025 roll, Yonkers) 12; Owner of record (MapPLUTO, Bronx) 11; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)): owner who used Gjovan Rroku's firm 4; Sub / team extraction (Muse, DOB records, Dec 12): GC 3; Sub / team extraction (Muse, DOB records, Dec 12): other trade 2; Owner of record (NYS 2025 roll, White Plains) 1); 6 of 6 sampled records re-found in source | TINAJ: 26 names, 129 records (DOB filing (Bronx) 30; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 21; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 20; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 19; RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)): owner who used Gjovan Rroku's firm 18; Owner of record (NYS 2025 roll, Yonkers) 8; Owner of record (MapPLUTO, Bronx) 5; Sub / team extraction (Muse, DOB records, Dec 12): other trade 5; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)): owner who used Gjovan Rroku's firm 2; Owner of record (NYS 2025 roll, New Rochelle) 1); 6 of 6 sampled records re-found in source | RROKU: 7 names, 432 records (RROKU trade footprint (wave 2, DOB NOW Approved Permits (rbx6-tga4)) 386; RROKU trade footprint (wave 2, DOB Permit Issuance (ipu4-2q9a)) 25; Sub / team extraction wave 2 (DOB Permit Issuance ipu4-2q9a, Dec 18): permittee 10; Owner of record (MapPLUTO, Bronx) 5; Owner of record (NYS 2025 roll, Yonkers) 3; DOB filing (Bronx) 3); 6 of 6 sampled records re-found in source | WESTORCHARD: 1 names, 36 records (DOB filing (Bronx) 16; Sub / team extraction (Muse, DOB records, Dec 12): owner / developer 10; Sub / team extraction (Muse, DOB records, Dec 12): owner/developer 10); 6 of 6 sampled records re-found in source
@@ -902,9 +892,9 @@ PASS  LM-5 Decide says plainly: "Bronx: 0 of 19 PURSUE lots can be decided today
 PASS  LN no-blanks gate: every field of all 18131 lots is populated from its source, or is a named open item with its route (2733 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
 == evaluated_live_test.py
-PASS  EL known pairs retired (681 Tremont Ave, 2443 Poplar St: dead WORKS rows behind their DOES NOT WORK corrections): 10 rows superseded of 658
+PASS  EL known pairs retired (681 Tremont Ave, 2443 Poplar St: dead WORKS rows behind their DOES NOT WORK corrections): 14 rows superseded of 662
 PASS  EL every superseded row has a later superseding row for the same property
-PASS  EL nothing removed: live + superseded = rows in the file: 648 + 10 = 658
+PASS  EL nothing removed: live + superseded = rows in the file: 648 + 14 = 662
 PASS  EL seeded: an unmarked repeat retires nothing; a correction dated before its predecessor retires nothing; a dated correction retires its predecessor: got {5: 6}
 == map_test.py
 PASS  search '1337 Inwood Ave' resolves  — 1337 INWOOD AVENUE BBL 2028640021
@@ -934,4 +924,4 @@ PASS  no page errors
 
 ## Aggregate
 
-TOTAL: 828 PASS / 0 FAIL (counted from the lines above; code 64bf306fdf, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 828 PASS / 0 FAIL (counted from the lines above; code 2e7352ad96, clean committed tree for engine, envelope and rules at run start)
