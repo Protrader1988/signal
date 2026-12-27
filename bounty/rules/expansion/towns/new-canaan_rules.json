@@ -52,7 +52,9 @@
   "BRES": "Residence Zone: single-family only by zoning permit (§3.2.B.1; verified exclusion)",
   "APT": "Apartment Zone: multifamily by Special Permit only (§5.4.C.2; verified exclusion)",
   "WAVE": "Waveny Zone: no multifamily route (§5.1)",
-  "PRO": "Park, Recreation and Open Space Zone: no multifamily route (§5.2)"
+  "PRO": "Park, Recreation and Open Space Zone: no multifamily route (§5.2)",
+  "MFZ": "Wave 2 re-read (Dec 26, 2026, regulations as amended effective July 1, 2026): Multi-Family Zone (Sec 5.3): multiple dwellings by Special Permit only, up to 4.0 units per acre of buildable land (6.0 for a not-for-profit), minimum zone unit area 30,000 SF, building coverage 30%, 2.5 stories / 30 ft (40 ft total); no residential building may contain more than four dwelling units (Sec 5.3.C-F), so no 6+ building route; carried on the same Special Permit footing as APT",
+  "CTMD-NC": "Wave 2 re-read (Dec 26, 2026, regulations as amended effective July 1, 2026): Conservation and Traffic Mitigation District overlay zones (Sec 5.11) and the Quasi-Public Library Overlay Zone LZ (Sec 5.10): overlays with no multifamily envelope of their own"
  },
  "held_districts": {
   "900": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
@@ -63,7 +65,9 @@
   "300": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
   "850": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
   "950": "numeric assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
-  "B-RE": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map"
+  "B-RE": "assessor zone code not in the verified district ledger: resolve against the Official Zoning Map",
+  "POMZ": "Wave 2 re-read (Dec 26, 2026, regulations as amended effective July 1, 2026): Pedestrian Oriented Multi-Family Zone overlay over APT (Sec 5.8): multifamily by Special Permit on rezoning-eligible lots of at least 3.25 acres held as one parcel for at least ten years, within the Apartment Zone and within 1,000 ft of downtown and the Metro North station; 1 unit per 1,200 SF of lot; building coverage 35%; 45 ft (55 ft total), 4 stories; at most 125 units; rezoning plus Special Permit, never as-of-right",
+  "TOMZ": "Wave 2 re-read (Dec 26, 2026, regulations as amended effective July 1, 2026): Transit Oriented Multi-Family Zone (Sec 5.12, added 03/09/26): CGS 8-30g set-aside multifamily in one building by Site Plan Approval at up to 35 units per gross acre and 110 units total; rezoning-only eligibility (lot of 3.0 to under 5.0 acres fronting both Weed Street and Elm Street, partly within 2,500 ft of the Metro North station, public water and town sewer); building coverage 30%, impervious 70%, 52 ft, 4 stories; no parcel carries it until rezoned"
  },
  "flags_all": [
   "District from the assessor Zone field of the CT CAMA and Parcel Layer, read through the July 1, 2026 consolidation of Retail A/B into the Retail Zone and Business A/B/C into the Business Zone; checked against the adopted Downtown Zoning inset (July 2026). The Business Zone expansion onto part of the Park Street lot at 77 Main St is a part-lot change not separable on the parcel layer and is not priced"
