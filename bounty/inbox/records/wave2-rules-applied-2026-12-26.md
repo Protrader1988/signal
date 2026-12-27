@@ -79,6 +79,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 92 Mount Kisco: PRD excluded -> held with its special-permit route. No brief change.
 
+- 90-91 Cortlandt: MOD 10% affordable noted; AWE bonuses recorded on its held line. MOD briefs restate the note; figures unchanged.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
