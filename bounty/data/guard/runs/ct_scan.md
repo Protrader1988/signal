@@ -1,4 +1,4 @@
-# Guarded run: ct_scan (2026-12-27T06:01:10Z)
+# Guarded run: ct_scan (2026-12-27T14:36:14Z)
 
 ## Input changes since last run (ct_scan)
 
@@ -13,7 +13,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/rules/expansion/towns/cortlandt_rules.json: 5,008 bytes, 17 keys -> 5,581 bytes, 17 keys
 - RESIZED bounty/rules/expansion/towns/darien_rules.json: 1,994 bytes, 17 keys -> 2,185 bytes, 17 keys
 - RESIZED bounty/rules/expansion/towns/eastchester_rules.json: 4,617 bytes, 16 keys -> 6,616 bytes, 20 keys
-- RESIZED bounty/rules/expansion/towns/elmsford_rules.json: 2,992 bytes, 17 keys -> 9,311 bytes, 21 keys
+- RESIZED bounty/rules/expansion/towns/elmsford_rules.json: 2,992 bytes, 17 keys -> 9,354 bytes, 21 keys
 - RESIZED bounty/rules/expansion/towns/greenburgh_rules.json: 6,026 bytes, 16 keys -> 7,598 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/greenwich_rules.json: 11,201 bytes, 17 keys -> 11,659 bytes, 17 keys
 - RESIZED bounty/rules/expansion/towns/harrison_rules.json: 3,948 bytes, 16 keys -> 15,167 bytes, 18 keys
