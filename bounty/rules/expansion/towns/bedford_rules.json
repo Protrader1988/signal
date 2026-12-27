@@ -41,7 +41,7 @@
    "cite": "Attachment 2, Attachment 6; §125-29.7B",
    "cov": 0.2,
    "stories": 2,
-   "note": "no density: coverage 20% x 2 floors; no single use may occupy more than 4,000 SF of a first floor (§125-29.7B)"
+   "note": "no density: coverage 20% x 2 floors; no single use may occupy more than 4,000 SF of a first floor (§125-29.7B); 2 1/2 stories / 35 ft per Attachment 6 (Wave 2 re-read, Dec 26, 2026), counted as 2 full floors (platform convention)"
   },
   "CB": {
    "cite": "Attachment 2, Attachment 6; §125-29.7B",
@@ -56,7 +56,15 @@
    "stories": 2,
    "minlot": 217800,
    "capped": "SENIOR-RESTRICTED (housing for the elderly only); 20% middle-income units (§125-29.2B)",
-   "note": "5-acre minimum; 6,000 SF per unit"
+   "note": "5-acre minimum; 6,000 SF per unit; 2 1/2 stories per Attachment 5 (Wave 2 re-read, Dec 26, 2026), counted as 2 full floors (platform convention)"
+  },
+  "DH": {
+   "cite": "125 Attachment 5 (DH row); §125-29.2",
+   "sfdu": 3500,
+   "cov": 0.15,
+   "stories": 2,
+   "minlot": 217800,
+   "note": "Wave 2 re-read (Dec 26, 2026): the dimensional schedule (Attachment 5) carries a DH row: lot area per unit efficiency 3,500 / 1BR 4,000 / 2BR 4,750 / 3BR 7,000 / 4BR 8,500 SF on gross parcel area; units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land; 5-acre minimum (217,800 SF); building coverage 15%; 2 1/2 stories (no height in feet printed), counted as 2 full floors (platform convention); at least 20% of dwelling units middle-income meeting §125-56 (§125-29.2B); the use schedules (Attachments 2-4) carry no DH column, so the permission rests on §125-29.2 and Attachment 5"
   }
  },
  "excluded": {
@@ -76,9 +84,7 @@
   "1/2A": "one-family / conservation-development-only district (R-1/2A; verified exclusion: multifamily only P1 inside an approved conservation development)",
   "1/4A": "one-family / conservation-development-only district (R-1/4A; verified exclusion: multifamily only P1 inside an approved conservation development)"
  },
- "held_districts": {
-  "DH": "codification defect (no column in Attachments 2-4): never priced"
- },
+ "held_districts": {},
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision",
   "MORATORIUM L.L. 5-2026: all residential, commercial or mixed-use development on properties over 20 acres is frozen for six months from the DOS filing (about Feb 11, 2027, filing-contingent); exemptions §2B / §2E"
