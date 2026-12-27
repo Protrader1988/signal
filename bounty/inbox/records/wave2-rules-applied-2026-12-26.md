@@ -125,6 +125,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - memo (Danbury): PHD-OZ, MSHOZ and the CTMDs recorded as overlay entries. No brief change.
 
+- memo (Jersey City): Arts, Flood Prone, MWORKS overlays recorded. Briefs restate; figures unchanged.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
