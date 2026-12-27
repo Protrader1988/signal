@@ -20,12 +20,16 @@
   "MFR-M": 42,
   "MFR-M/I-P": 87
  },
- "excluded_district_parcels": 6272,
+ "excluded_district_parcels": 5957,
  "multifamily_district_parcels": 302,
  "held_district_parcels": {
+  "MFPD": {
+   "parcels": 315,
+   "why": "Wave 2 re-read (Dec 26, 2026): multifamily floating district with codified standards (\u00a760-410H(1)): 5-acre minimum tract; gross lot area per unit efficiency 4,400 / 1BR 6,600 / 2BR 8,800 / 3BR 11,000 / 4BR 13,200 SF; minimum unit floor areas 450 / 650 / 750 / 1,000 / 1,200 SF; floating (lands only by Town Board designation), so no mapped parcel to price"
+  },
   "B-RP": {
    "parcels": 45,
-   "why": "apartments as-of-right, but FAR is keyed to the 'designated building area' on the adopted B-RP map (map-dependent input not in hand)"
+   "why": "apartments as-of-right, but FAR is keyed to the 'designated building area' on the adopted B-RP map (map-dependent input not in hand); also carries the NG-Zero special permit (Town Board, \u00a760-430O(19)): minimum lot 33,000 SF; gross lot area per unit efficiency 375 / 1BR 500 / 2BR 750 SF; units capped at two bedrooms; AFFH at least 12% in developments of 10 or more units (Wave 2 re-read, Dec 26, 2026)"
   },
   "B-D": {
    "parcels": 5,
