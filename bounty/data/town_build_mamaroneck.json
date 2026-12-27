@@ -45,8 +45,8 @@
   "MMV:RM-SC": 1,
   "MMV:MC-2": 13
  },
- "excluded_district_parcels": 8538,
- "multifamily_district_parcels": 759,
+ "excluded_district_parcels": 7727,
+ "multifamily_district_parcels": 1570,
  "held_district_parcels": {
   "MMV:RM-1/P": {
    "parcels": 2,
@@ -62,21 +62,28 @@
   }
  },
  "unledgered_district_codes": {},
- "briefs": 28,
+ "briefs": 134,
+ "yield_only_briefs": 0,
  "set_aside": {
-  "public / institutional / exempt": 4,
-  "existing apartment buildings (class-411 equivalent)": 71,
-  "units on a shared common lot (one polygon, several parcel keys: condo / association)": 7,
+  "public / institutional / exempt": 25,
+  "existing apartment buildings (class-411 equivalent)": 99,
+  "no 6+ route on this lot (district rule)": 20,
+  "units on a shared common lot (one polygon, several parcel keys: condo / association)": 8,
+  "Village C-1 on Mamaroneck Avenue: the \u00a7342-50A carve-out (north of Nostrand Avenue) is not resolved per parcel, so these are set aside, not priced": 22,
+  "Village C-1 on Boston Post Road: residence only as an accessory use (\u00a7342-50D, 1 residential story, 25 ft), no 6+ principal route": 69,
   "below the minimum lot area for every 6+ form": 186,
-  "under 6 units as-of-right": 463
+  "Village C-2 fronting Mamaroneck Avenue: ground-floor space may not be residential (\u00a7342-50F) and C-2 states no coverage, so the residential floor area cannot be computed: set aside, not priced": 56,
+  "Village C-1 on Old White Plains Road: the \u00a7342-50A carve-out (southwest side northwest of Center Avenue) is not resolved per parcel, so these are set aside, not priced": 5,
+  "under 6 units as-of-right": 944,
+  "no parcel key on the parcel layer": 2
  },
  "screen": {
-  "OFF-MARKET: no ask; ceiling and opening-offer math only": 28
+  "OFF-MARKET: no ask; ceiling and opening-offer math only": 134
  },
  "recorded_sales_in_hand": 1,
  "sales_gap": "",
  "asks_matched": 0,
- "units_6plus": 966,
+ "units_6plus": 2506,
  "sources": {
   "parcels": null,
   "district_layer": "https://services.arcgis.com/XKEHpOulfycN9cGC/ArcGIS/rest/services/Zoning_ecode/FeatureServer/0",

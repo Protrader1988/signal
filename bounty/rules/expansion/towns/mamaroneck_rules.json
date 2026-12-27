@@ -70,6 +70,24 @@
    "stories": 4,
    "minlot": 20000,
    "capped": "SENIOR-RESTRICTED line (Notes 9-10): occupancy limited to seniors; height 75 ft maximum for the principal building (Attachment 2 RM/SC row, Wave 2 re-read Dec 26, 2026); width/depth cells unresolved (B-5)"
+  },
+  "MMV:C-1": {
+   "cite": "Village §342-30A(1)(p), §342-50A, §342-50C (eCode360 MA0954, read Dec 27, 2026)",
+   "far": 0.8,
+   "cov": 0.3,
+   "stories": 3,
+   "max_site": 40000,
+   "approval_route": "Special permit from the Planning Board under Article X for principal residence use in C-1 (§342-50A), outside Boston Post Road, the southwest side of Old White Plains Road northwest of Center Avenue, and Mamaroneck Avenue north of Nostrand Avenue",
+   "count_open": "§342-50 sets no unit count (C-2 requires at least 5 units; C-1 a 450 SF minimum habitable floor area per unit); units print as a 795 SF design figure",
+   "note": "register item certified Dec 27, 2026 (was excluded as 'no 6+ route as-of-right'; the residence route is a special permit with firm standards): site under 40,000 SF; FAR 0.80 at 5 or more units (0.60 at 4 or fewer); building coverage 30% (35% if all units affordable); 35 ft and 3 stories; lot width 50 ft, depth 100 ft; yards front 20, sides 10 / 20, rear 25; 300 SF open space per unit; affordable units per §342-50B for 5+ units: 1 unit at 5 to 10 units, 2 at 11 to 20, 10% rounded up at 21+; green building elements and green infrastructure totalling 100 points; reserved resident parking (Article VIII counts); no building within 50 ft of the mean high-water line unless water-dependent; §342-103 affordable bonuses (C-1 to FAR 1.3 with 50% fair and affordable and 10% deeply affordable units; C-2 to FAR 2.5 and up to 6 stories / 60 ft, 5 stories / 50 ft on Mamaroneck Avenue, with 100% affordable) are not priced"
+  },
+  "MMV:C-2": {
+   "cite": "Village §342-31A(1)(d), §342-50A, §342-50F (eCode360 MA0954, read Dec 27, 2026)",
+   "far": 2.0,
+   "max_site": 40000,
+   "approval_route": "Special permit from the Planning Board under Article X for principal residence use in C-2 (§342-50A)",
+   "count_open": "§342-50 sets no unit count (C-2 requires at least 5 units; C-1 a 450 SF minimum habitable floor area per unit); units print as a 795 SF design figure",
+   "note": "register item certified Dec 27, 2026 (was excluded as 'no 6+ route as-of-right'; the residence route is a special permit with firm standards): site under 40,000 SF; FAR 2.0; 40 ft; at least 5 units; no coverage or stories stated, so the envelope is the FAR; ground-floor space fronting Mamaroneck Avenue may not be residential (those parcels are set aside by name); affordable units per §342-50B for 5+ units: 1 unit at 5 to 10 units, 2 at 11 to 20, 10% rounded up at 21+; green building elements and green infrastructure totalling 100 points; reserved resident parking (Article VIII counts); no building within 50 ft of the mean high-water line unless water-dependent; §342-103 affordable bonuses (C-1 to FAR 1.3 with 50% fair and affordable and 10% deeply affordable units; C-2 to FAR 2.5 and up to 6 stories / 60 ft, 5 stories / 50 ft on Mamaroneck Avenue, with 100% affordable) are not priced"
   }
  },
  "excluded": {
@@ -97,8 +115,6 @@
   "MMV:R-2F": "no 6+ multifamily route as-of-right (verified exclusion)",
   "MMV:R-4F": "no 6+ multifamily route as-of-right (verified exclusion)",
   "MMV:O-1": "no 6+ multifamily route as-of-right (verified exclusion)",
-  "MMV:C-1": "no 6+ multifamily route as-of-right (verified exclusion)",
-  "MMV:C-2": "no 6+ multifamily route as-of-right (verified exclusion)",
   "MMV:M-1": "no 6+ multifamily route as-of-right (verified exclusion)",
   "MMV:MC-1": "no 6+ multifamily route as-of-right (verified exclusion)",
   "MMV:MC-2": "no 6+ multifamily route as-of-right (verified exclusion)",
@@ -261,5 +277,35 @@
   "method": "labeled record basis: two county compilation services read at each brief parcel, every force-of-law item applied on top, overlay status per parcel from the evidence pack",
   "date": "2026-12-24",
   "caveat": "check against the adopted sheet to follow if the municipality ever publishes it"
- }
+ },
+ "address_setaside": [
+  {
+   "re": "BOSTON POST",
+   "districts": [
+    "MMV:C-1"
+   ],
+   "why": "Village C-1 on Boston Post Road: residence only as an accessory use (§342-50D, 1 residential story, 25 ft), no 6+ principal route"
+  },
+  {
+   "re": "OLD WHITE PLAINS",
+   "districts": [
+    "MMV:C-1"
+   ],
+   "why": "Village C-1 on Old White Plains Road: the §342-50A carve-out (southwest side northwest of Center Avenue) is not resolved per parcel, so these are set aside, not priced"
+  },
+  {
+   "re": "MAMARONECK AV",
+   "districts": [
+    "MMV:C-1"
+   ],
+   "why": "Village C-1 on Mamaroneck Avenue: the §342-50A carve-out (north of Nostrand Avenue) is not resolved per parcel, so these are set aside, not priced"
+  },
+  {
+   "re": "MAMARONECK AV",
+   "districts": [
+    "MMV:C-2"
+   ],
+   "why": "Village C-2 fronting Mamaroneck Avenue: ground-floor space may not be residential (§342-50F) and C-2 states no coverage, so the residential floor area cannot be computed: set aside, not priced"
+  }
+ ]
 }

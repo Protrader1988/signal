@@ -123,6 +123,8 @@ def envelope_simple(R, lot):
     if R.get("lot_cap") and lot > R["lot_cap"]:   # a code maximum lot area: larger lots priced on the maximum (subdivision not assumed)
         T = dict(R); T.pop("lot_cap"); u, bsf, how = envelope_simple(T, R["lot_cap"])
         return u, bsf, how + f"; priced on the {R['lot_cap']:,} SF maximum lot area (lot is {int(lot):,} SF)"
+    if R.get("max_site") and lot >= R["max_site"]:   # Dec 27: a route open only to sites under a stated size (Village of Mamaroneck §342-50C, E, F)
+        return None, None, f"{R['cite']}: no 6+ route on this lot (district rule): the route admits sites under {R['max_site']:,} SF only (lot {int(lot):,} SF)"
     if R.get("missing"): return None, None, f"{R['cite']}: {R['missing']}"
     if R.get("escalating"):   # Tarrytown M districts: base lot + per-unit lot, every minimum standard raised 10% per unit beyond the first (§305-29A(4)(d), reading flagged)
         div = R.get("unit_divisor_override") or 795; E = R["escalating"]
@@ -393,7 +395,7 @@ def run(slug):
             if a2 > 0 and not (1 / 3 <= lot_of(p, B) / a2 <= 3): setaside["lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)"] += 1; continue
         if shared.get((str(p.get("lot_sf")), str(p.get("lon")), str(p.get("lat"))), 0) > 1: setaside["units on a shared common lot (one polygon, several parcel keys: condo / association)"] += 1; continue
         if re.search(B["public"], cls) or PUBLIC_OWNER.search(owner): setaside["public / institutional / exempt"] += 1; continue
-        sa = next((a for a in R.get("address_setaside", []) if re.search(a["re"], (p.get("address") or "").upper())), None)
+        sa = next((a for a in R.get("address_setaside", []) if re.search(a["re"], (p.get("address") or "").upper()) and e["district"] in a.get("districts", [e["district"]])), None)   # Dec 27: an entry may name the districts it applies in
         if sa: setaside[sa["why"]] += 1; continue   # e.g. riparian grants (land under water): named, never priced
         RY = rule_at(R["districts"].get(e["district"]), e["lot_sf"])
         if RY.get("yield_only"):   # Dec 27: the named YIELD-ONLY form (TS.YIELD_FORM): lawful count, design floor area in section 2 only, a price block that computes nothing
