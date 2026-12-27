@@ -1,4 +1,4 @@
-# Guarded run: full_run (2026-12-27T15:39:50Z)
+# Guarded run: full_run (2026-12-27T15:49:07Z)
 
 ## Input changes since last run (full_run)
 
@@ -6,6 +6,7 @@ Last run: 2026-12-27T15:25:56Z at code f7f4f00f3e. Inputs watched: 857 files und
 Threshold for a resize line: more than 1% in bytes.
 
 - RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 24,186 bytes -> 25,063 bytes
+- RESIZED bounty/inbox/zoning.csv: 632,909 bytes, 121 rows -> 641,440 bytes, 122 rows
 - RESIZED bounty/rules/expansion/towns/harrison_rules.json: 19,444 bytes, 18 keys -> 19,719 bytes, 18 keys
 - RESIZED bounty/rules/expansion/towns/new-rochelle_pack.json: 17,039 bytes, 10 keys -> 16,851 bytes, 10 keys
 - RESIZED bounty/rules/expansion/towns/rye_rules.json: 11,286 bytes, 18 keys -> 11,534 bytes, 18 keys

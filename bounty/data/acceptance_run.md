@@ -6,6 +6,7 @@ Last run: 2026-12-27T15:25:56Z at code f7f4f00f3e. Inputs watched: 857 files und
 Threshold for a resize line: more than 1% in bytes.
 
 - RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 24,186 bytes -> 25,063 bytes
+- RESIZED bounty/inbox/zoning.csv: 632,909 bytes, 121 rows -> 641,440 bytes, 122 rows
 - RESIZED bounty/rules/expansion/towns/harrison_rules.json: 19,444 bytes, 18 keys -> 19,719 bytes, 18 keys
 - RESIZED bounty/rules/expansion/towns/new-rochelle_pack.json: 17,039 bytes, 10 keys -> 16,851 bytes, 10 keys
 - RESIZED bounty/rules/expansion/towns/rye_rules.json: 11,286 bytes, 18 keys -> 11,534 bytes, 18 keys
@@ -16,7 +17,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 201 inputs within the rule
 
-Started 2026-12-27T15:34:53Z · finished 2026-12-27T15:35:52Z · code b8a5094dc8
+Started 2026-12-27T15:42:18Z · finished 2026-12-27T15:43:34Z · code 20e82afc3a
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -34,7 +35,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 33 of 33 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 163 brief files = 163 briefs.csv rows = 158 with a verdict (20 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 162 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 163 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 15:35 UTC
+Briefs generated in this run: 163 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 15:43 UTC
 
 ```
 == brief_test.mjs
@@ -870,12 +871,12 @@ PASS  UV2 finder_lowdensity.csv standard and QRS tiers: 62365 figures checked, 0
 PASS  UV3 Bronx briefs (163) unit-basis lines, tier lines and 795 labels: 2345 figures checked, 0 wrong
 PASS  UV4 offmarket.csv + evaluated.csv NYC computed_units (lawful, labeled; FAIL-ZONING exemption guarded): 608 figures checked, 0 wrong
 PASS  UV5 listings.csv intake notes (lawful max on governing BSF): 43 figures checked, 0 wrong
-PASS  UV6 zoning.csv envelope notes: 51 figures checked, 0 wrong
+PASS  UV6 zoning.csv envelope notes: 52 figures checked, 0 wrong
 PASS  UV7 big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit): 168 figures checked, 0 wrong
 PASS  UV8 deal_inputs.csv modeled design counts labeled: 1 figures checked, 0 wrong
 PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)
 PASS  UV10a engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage: 12 figures checked, 0 wrong
-PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 252 figures checked, 0 wrong
+PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 253 figures checked, 0 wrong
 PASS  UV11 evaluated.csv + offmarket.csv: no design-scenario or route-cap figure sits in computed_units (Dec 26 ruling): 1017 figures checked, 0 wrong
 == legit_audit.py
 PASS  LA1 lots: every town's Finder count equals its finder file, and every finder row has its brief (White Plains 361, Mount Vernon 121, New Rochelle 576, Yonkers 3099, Peekskill 12, Port Chester 568)
@@ -926,4 +927,4 @@ PASS  no page errors
 
 ## Aggregate
 
-TOTAL: 829 PASS / 0 FAIL (counted from the lines above; code b8a5094dc8, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 829 PASS / 0 FAIL (counted from the lines above; code 20e82afc3a, clean committed tree for engine, envelope and rules at run start)
