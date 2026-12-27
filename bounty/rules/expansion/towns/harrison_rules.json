@@ -36,7 +36,7 @@
    "cov": 0.95,
    "stories": 4,
    "minlot": 87120,
-   "note": "Wave 2 re-read (Dec 26, 2026): Transit-Oriented Development: minimum lot 2 acres; height 50 ft / 4 stories (75 ft maximum on the MTA parcels, note (h), not priced); 95% coverage for TOD developments, applied by note (f) to buildings used exclusively for multifamily residential use; the TOD FAR figure is NOT CERTIFIED (the Attachment 4 FAR row does not align unambiguously to the TOD column), so the envelope is coverage x stories, an upper bound if a FAR applies"
+   "note": "Wave 2 re-read (Dec 26, 2026): Transit-Oriented Development: minimum lot 2 acres; height 50 ft / 4 stories (75 ft maximum on the MTA parcels, note (h), not priced); 95% coverage for TOD developments, applied by note (f) to buildings used exclusively for multifamily residential use; the TOD FAR figure is NOT CERTIFIED (the Attachment 4 FAR row does not align unambiguously to the TOD column; §235-91 itself places the TOD dimensional table in Attachment 6, which no digital route returned, Dec 27, 2026), so the envelope is coverage x stories, an upper bound if a FAR applies"
   }
  },
  "excluded": {
@@ -56,7 +56,7 @@
   "SB-100": "multiple dwelling not permitted as-of-right (Attachment 3; verified exclusion)",
   "SB-0": "multifamily by special exception only (§235-17X; verified exclusion)",
   "NB": "multiple dwelling by special exception only (§235-17V; verified exclusion)",
-  "GC-RF": "Wave 2 re-read (Dec 26, 2026): General Commercial-Residential Floodplain (§235-17CC, 2023; Attachments 3 and 4): multifamily only by special exception use permit (as applied at 67 Grant Ave, 2025), no as-of-right route"
+  "GC-RF": "Wave 2 re-read (Dec 26, 2026): General Commercial-Residential Floodplain (§235-17CC, 2023; Attachments 3 and 4): multifamily only by special exception use permit (as applied at 67 Grant Ave, 2025), no as-of-right route; Dec 27, 2026: the codified text's editor's note records former §235-17CC (GC-RF multiple dwellings and townhouses) repealed 9-4-2025 by L.L. No. 5-2025, so no GC-RF multifamily special-exception route is on the code; still excluded"
  },
  "address_flags": [
   {
@@ -75,7 +75,8 @@
  "parking_source": "Harrison Ch. 235 §235-36",
  "town_lines": [
   "Inclusionary: none (no set-aside, AMI band or fee-in-lieu, verified)",
-  "District basis: Westchester County compilation depiction (YEARUPDATED 2011; two county services agree on 32 of 32), read parcel by parcel; labeled as a county compilation depiction, never as the adopted map. Force-of-law items applied on top: L.L. No. 4-2006 (filed Apr 4, 2006; Orchard St, Block 253, Lots 8 and 10-20, to R-50; no brief parcel is in Block 253); L.L. No. 4-2007 (Block 52) declared invalid; no law text names any brief parcel's district. Overlays: Halstead Avenue Commercial Corridor (§235-35E) on 24 parcels; FEMA Zone AE on 132 Halstead Ave; DRTA NOT SOURCED on all 32. Released on the labeled record basis by Nikko's decision of Dec 24, 2026; adopted sheet not published; check against it to follow if Harrison publishes it"
+  "District basis: Westchester County compilation depiction (YEARUPDATED 2011; two county services agree on 32 of 32), read parcel by parcel; labeled as a county compilation depiction, never as the adopted map. Force-of-law items applied on top: L.L. No. 4-2006 (filed Apr 4, 2006; Orchard St, Block 253, Lots 8 and 10-20, to R-50; no brief parcel is in Block 253); L.L. No. 4-2007 (Block 52) declared invalid; no law text names any brief parcel's district. Overlays: Halstead Avenue Commercial Corridor (§235-35E) on 24 parcels; FEMA Zone AE on 132 Halstead Ave; DRTA NOT SOURCED on all 32. Released on the labeled record basis by Nikko's decision of Dec 24, 2026; adopted sheet not published; check against it to follow if Harrison publishes it",
+  "MORATORIUM on Multifamily Dwellings (§235-96, added 5-22-2025 by L.L. No. 4-2025; codified text read Dec 27, 2026): no new or pending non-exempt application for a Multifamily Dwelling (3 or more units) is accepted, reviewed or approved in the Areas of Concern: Oakland Avenue, Halstead Avenue, Calvert Street, Harrison Avenue and Grant Avenue; six months, extendable by Town Board resolution; the Planning Board took a six-month extension referral on June 23, 2026 (PB25-010, official agenda) and the Town Board held hearings on amending §235-96 through Oct 22, 2026 (official agenda); the extension through May 28, 2027 is reported by citizenportal.ai (Nov 18, 2026 meeting summary; secondary, official minutes not read); the Town Board grants case-by-case waivers (e.g. 227-239 Harrison Ave, Dec 2026, secondary report). Recorded as a flag, not priced; whether briefs on these streets are held is Nikko's call (surfaced Dec 27, 2026)"
  ],
  "backbone": {
   "kind": "westchester_county",
@@ -93,15 +94,18 @@
  "parcel_flags": {
   "0192.-1": [
    "Overlays: none shown on the queried services (not in the §235-35E Halstead Avenue Commercial Corridor lot list; NFHL Zone X; no wetland or zoning overlay polygon)",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0192.-16": [
    "Overlays: none shown on the queried services (not in the §235-35E Halstead Avenue Commercial Corridor lot list; NFHL Zone X; no wetland or zoning overlay polygon)",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0091.-9": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0055.-2": [
    "Overlays: none shown on the queried services (not in the §235-35E Halstead Avenue Commercial Corridor lot list; NFHL Zone X; no wetland or zoning overlay polygon)",
@@ -113,88 +117,109 @@
   ],
   "0191.-1": [
    "Overlays: none shown on the queried services (not in the §235-35E Halstead Avenue Commercial Corridor lot list; NFHL Zone X; no wetland or zoning overlay polygon)",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0191.-8": [
    "Overlays: none shown on the queried services (not in the §235-35E Halstead Avenue Commercial Corridor lot list; NFHL Zone X; no wetland or zoning overlay polygon)",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0193.-7": [
    "Overlays: none shown on the queried services (not in the §235-35E Halstead Avenue Commercial Corridor lot list; NFHL Zone X; no wetland or zoning overlay polygon)",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0073.-27": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0073.-18": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0103.-16": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
    "Overlay: FEMA Special Flood Hazard Area, Zone AE (FEMA NFHL and county Flood Plains layer)",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0076.-8": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0074.-28": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0113.-21": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0075.-1": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0076.-10": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0103.-8": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0104.-21": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0073.-32": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0091.-44": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0103.-9": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0104.-28": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0116.-15": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0074.-26": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0074.-19": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0091.-38": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0091.-3": [
    "Overlays: none shown on the queried services (not in the §235-35E Halstead Avenue Commercial Corridor lot list; NFHL Zone X; no wetland or zoning overlay polygon)",
@@ -202,24 +227,29 @@
   ],
   "0091.-42": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0104.-19": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0091.-37": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0091.-40": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
-   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)"
+   "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ],
   "0091.-31": [
    "Overlay: Halstead Avenue Commercial Corridor, named by the code's lot list at §235-35E",
    "Downtown Revitalization Target Area: NOT SOURCED (its defining 1992 parcel map is unpublished and depicted by no queried service)",
-   "DRTA application record: the 2016 Zoning Board agenda recites the DRTA parking rate for the 47 Oak St application on this parcel"
+   "DRTA application record: the 2016 Zoning Board agenda recites the DRTA parking rate for the 47 Oak St application on this parcel",
+   "On a §235-96 Area of Concern street: under the multifamily moratorium (see the moratorium line)"
   ]
  },
  "adopted_map_check": {
