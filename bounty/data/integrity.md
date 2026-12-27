@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2026-12-27T15:38:11Z
+# BOUNTY integrity — 2026-12-27T16:35:39Z
 
-**CONFLICTS**: 78 named conflicts
+**CONFLICTS**: 77 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
 
 ## board (3)
@@ -25,9 +25,8 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **comps.csv** line 29 · 3431A E. Tremont Avenue · BBL 2054190113: sale 2026-12-01 is after ACRIS Open Data good-through 2026-11-30: UNVERIFIABLE until published
 - **comps.csv** line 34 · 1814 Palisade Place · BBL 2028770552: no ACRIS deed within 120 days of 2026-11-30 (last deed 2024-08-17) → verify the sale or drop the comp
 
-## schema (2)
-- **work_queue.csv** line 27: blank line at line 27 → delete the blank line
-- **zoning.csv** line 123 · 383 Morris Ave (assemblage incl. 375 Morris Ave & 268 E 143rd St): line 123 has 25 fields, header has 30 → quote any value containing a comma
+## schema (1)
+- **work_queue.csv** line 26: blank line at line 26 → delete the blank line
 
 ## stale (61)
 - **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (36 days) → re-check listing status
