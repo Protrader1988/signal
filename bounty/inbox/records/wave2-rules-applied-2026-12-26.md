@@ -87,6 +87,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 107-108 Tarrytown: M-1.5 cov 20% with the labeled 3-story convention. No brief change.
 
+- 109 Ossining: MF-2 minimum lot 40,000 SF. Briefs 22 -> 21 (89.19-2-17 below the minimum).
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
