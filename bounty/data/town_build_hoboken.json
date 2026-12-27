@@ -20,20 +20,12 @@
   "UD": 12,
   "W (N)": 4
  },
- "excluded_district_parcels": 3571,
- "multifamily_district_parcels": 12244,
+ "excluded_district_parcels": 3690,
+ "multifamily_district_parcels": 13534,
  "held_district_parcels": {
-  "C-3": {
-   "parcels": 1290,
-   "why": "verification memo: excluded for new residential (\u00a7196-19C); supplement verbatim \u00a7196-19E: residential and mixed-use P; HELD for Muse"
-  },
   "RPA": {
    "parcels": 1587,
    "why": "redevelopment plan area: governed by its own plan (at least 20% affordable per \u00a765A-4), never priced as a firm general district"
-  },
-  "C-1": {
-   "parcels": 119,
-   "why": "verification memo: firm; supplement verbatim \u00a7196-19E: residential buildings not allowed, mixed-use conditional; HELD for Muse"
   },
   "C-4": {
    "parcels": 1,
@@ -45,21 +37,22 @@
   }
  },
  "unledgered_district_codes": {},
- "briefs": 76,
+ "briefs": 86,
+ "yield_only_briefs": 0,
  "set_aside": {
-  "public / institutional / exempt": 90,
-  "condominium units / common elements": 525,
-  "existing apartment buildings (class-411 equivalent)": 91,
-  "under 6 units as-of-right": 1001,
+  "condominium units / common elements": 650,
+  "public / institutional / exempt": 96,
+  "existing apartment buildings (class-411 equivalent)": 103,
+  "under 6 units as-of-right": 2138,
   "below the minimum lot area for every 6+ form": 10461
  },
  "screen": {
-  "OFF-MARKET: no ask; ceiling and opening-offer math only": 76
+  "OFF-MARKET: no ask; ceiling and opening-offer math only": 86
  },
  "recorded_sales_in_hand": 0,
  "sales_gap": "",
  "asks_matched": 0,
- "units_6plus": 867,
+ "units_6plus": 1097,
  "sources": {
   "parcels": {
    "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",

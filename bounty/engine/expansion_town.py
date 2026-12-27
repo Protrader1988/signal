@@ -164,12 +164,12 @@ def envelope_simple(R, lot):
         if u2 < u: u = u2; how += f"; units = residential floor area / {R['sf_per_unit_of_floor']:,} rounded (code rule)"; lc = f"units = residential floor area / {R['sf_per_unit_of_floor']:,}, rounded ({R['cite']})"
     dc = None
     if R.get("sfdu"):
-        u2 = math.floor(lot * R.get("net", 1.0) / R["sfdu"])
+        u2 = math.floor(lot * R.get("net", 1.0) / R["sfdu"] + (0.5 if R.get("sfdu_round") == "nearest" else 0))   # sfdu_round nearest: the code rounds lot / divisor to the nearest whole number (Hoboken C-3, §196-19D(3))
         if R.get("density_sets_count") and u2 >= u:   # Dec 21 ruling 2 (Yorktown R-3): the town density rule governs the count; the 795 fit prints only as a labeled design scenario
             how += f"; design scenario @{div} SF avg gross: {u} units (not the count)"; u = u2; dc = None
             lc = f"units = {'net ' if R.get('net') else ''}lot / {R['sfdu']:,} SF of land per unit ({R['cite']}); the town density rule governs the count (Nikko's ruling, Dec 21)"
         elif u2 >= u: dc = f"{u2} units at {R['sfdu']:,} SF of {'net ' if R.get('net') else ''}land per unit ({R['cite']})"
-        if u2 < u: u = u2; lc = f"units = {'net ' if R.get('net') else ''}lot / {R['sfdu']:,} SF of land per unit ({R['cite']}); the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a), density path
+        if u2 < u: u = u2; lc = f"units = {'net ' if R.get('net') else ''}lot / {R['sfdu']:,} SF of land per unit{', rounded to the nearest whole number' if R.get('sfdu_round') == 'nearest' else ''} ({R['cite']}); the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a), density path
         how += f"; units capped at {R['sfdu']:,} SF of land per unit"
     if R.get("max_du_acre"):
         u3 = math.floor(lot / 43560 * R["max_du_acre"] + (0.5 if R.get("du_round") == "half_up" else 0))   # du_round half_up: a code footnote rounds fractions of 0.5 or more up (Jersey City §345-43.D.6)
