@@ -103,6 +103,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 100-101 Harrison: TOD added (cov 95% x 4, FAR not certified); GC-RF excluded. No brief change.
 
+- 54-55 Danbury: MURM and CRP held lines restated with their code terms. No figure change.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
