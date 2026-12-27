@@ -196,6 +196,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - Close-out item 7, Rye B-2: SETTLED, correction HELD. Official Table B (eCode360 197 Attachment 2, Supp 10, Sep 2025, live browser, read by column position) prints no per-family lot area for B-2 dwelling units (dash); 5,000 is the lodging-house row, 2,500 hotel. The carried 5,000 SF is withdrawn as a lawful basis in the B-2 note, which now prints on brief 146-7-1-23 that its 7-unit count is not lawful. Doctrine question surfaced, not improvised: removing the figure makes B-2 units a 795 SF design figure (88 on 146-7-1-23) and lifts 61 more B-2 parcels, on county-depiction districts not read parcel by parcel, over the 6-unit line (Rye 21 briefs to 82). Rye stays at 21 pending Muse's call.
 
+- Close-out item 8, Greenwich WB: SETTLED, excluded. PLPZ 2026 00190 approved by P&Z June 23, 2026, 5-0 as amended, effective July 1, 2026 (action agenda; BZR page; live browser); zoning text is adopted by the Commission under C.G.S. §8-3 and no RTM item names it. TCMH was placed in Use Group 3; §6-13(b)(1) is the Summary Review procedure for TCMH 'in a commercial zone'; WB is a business zone but §6-107(b) permits only Use Groups 7a/7b/7c and neither posted text amends §6-107, so TCMH is not a WB use. WB stays excluded; watch note to re-check §6-107(b) against the codified BZR. Greenwich briefs unchanged at 285.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
