@@ -1,11 +1,13 @@
-# Guarded run: full_run (2026-12-27T14:42:34Z)
+# Guarded run: full_run (2026-12-27T15:07:16Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-27T14:33:15Z at code 1f1ee25a33. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-27T14:42:33Z at code ea8e32af1b. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 13,240 bytes -> 17,128 bytes
+- RESIZED bounty/rules/expansion/towns/harrison_rules.json: 15,167 bytes, 18 keys -> 19,444 bytes, 18 keys
+- RESIZED bounty/rules/expansion/towns/hoboken_rules.json: 21,672 bytes, 18 keys -> 22,782 bytes, 18 keys
 
 ## Input-size guard (full_run)
 
