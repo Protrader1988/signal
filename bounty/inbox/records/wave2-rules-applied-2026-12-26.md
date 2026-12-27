@@ -83,6 +83,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 102-105 Elmsford: CBD and NB unlocked as approval routes, RCD unlocked as-of-right; inclusionary line corrected. Briefs 27 -> 34 (7 new, all NB approval route).
 
+- 106 Tuckahoe: inclusionary line added (10% workforce housing). Briefs restate it; figures unchanged.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
