@@ -1,4 +1,4 @@
-# Guarded run: nj_scan (2026-12-27T05:50:02Z)
+# Guarded run: nj_scan (2026-12-27T06:01:13Z)
 
 ## Input changes since last run (nj_scan)
 
@@ -19,7 +19,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/rules/expansion/towns/harrison_rules.json: 3,948 bytes, 16 keys -> 15,167 bytes, 18 keys
 - RESIZED bounty/rules/expansion/towns/hastings-on-hudson_rules.json: 4,127 bytes, 15 keys -> 5,654 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/hoboken_rules.json: 5,802 bytes, 16 keys -> 21,672 bytes, 18 keys
-- RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 95,968 bytes, 22 keys -> 98,472 bytes, 22 keys
+- RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 95,968 bytes, 22 keys -> 103,020 bytes, 22 keys
 - RESIZED bounty/rules/expansion/towns/larchmont_rules.json: 2,557 bytes, 16 keys -> 4,527 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/mamaroneck_rules.json: 6,770 bytes, 17 keys -> 17,915 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/mount-kisco_rules.json: 4,645 bytes, 16 keys -> 6,632 bytes, 20 keys
