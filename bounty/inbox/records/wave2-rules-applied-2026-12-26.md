@@ -218,6 +218,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - Muse ruling (Dec 27, 2026), Newark release entry: APPLIED. town_release.json newark held_parcels emptied; the RDV record moves to rdv_record: all 19 RDV parcels settled, 0714_2047_18 excluded as Ferry and Main Parcel A, 0714_920_7.15 carries the settled Vesey figure (39,773 SF) on its flag with no assemblage brief (Lot 60 public, class 15C). No RDV parcel remains held; Newark briefs unchanged at 1,716.
 
+- Muse ruling (Dec 27, 2026), Newark RDV parking: APPLIED from the plan PDFs in the CPB Drive folder CPB_HEARING_2020_08_17 (live browser), each with a bulk table matching the standards applied: Garden and E. Kinney (Aug 2020, PDF p. 25), Chestnut and Oliver (Aug 2020, p. 25), Vesey Street v2 (Aug 2020, p. 24): residential min 0.5 / max 1 per unit; Jackson and Ferry (Apr 2020, the CPB-reviewed version, p. 25): no minimum / max 1; all four: residential bicycle 1 indoor per 5 units, retail max 1 per 1,000 SF GFA. Wired into plan_governs parking for RDV-GEK, RDV-CO, RDV-VS, RDV-JF, RDV-JF-VB; prints on the 7 plan briefs (Vesey has no brief). The April 2020 GIS-link drafts are not used. Newark briefs unchanged at 1,716.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
