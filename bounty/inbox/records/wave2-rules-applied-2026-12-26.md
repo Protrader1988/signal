@@ -93,6 +93,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 111-114 Pleasantville: R-4 unlocked; R-3 cov/stories added; B-2 excluded. 64 briefs.
 
+- 93-94 Bronxville: CD and CBAT recorded as held districts. No brief change.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
