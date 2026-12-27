@@ -91,6 +91,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 110 Sleepy Hollow: SPR 20% cap removed from the held line. No brief change.
 
+- 111-114 Pleasantville: R-4 unlocked; R-3 cov/stories added; B-2 excluded. 64 briefs.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
