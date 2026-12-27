@@ -2,20 +2,19 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-27T05:29:04Z at code 64bf306fdf. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-27T05:42:33Z at code 2e7352ad96. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/evaluated.csv: 716,297 bytes, 658 rows -> 724,382 bytes, 662 rows
-- RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 97,318 bytes, 22 keys -> 98,472 bytes, 22 keys
+- RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 10,108 bytes -> 11,658 bytes
+- RESIZED bounty/rules/expansion/towns/elmsford_rules.json: 8,869 bytes, 21 keys -> 9,311 bytes, 21 keys
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 658 -> 662 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 201 inputs within the rule
 
-Started 2026-12-27T05:37:16Z · finished 2026-12-27T05:38:16Z · code 2e7352ad96
+Started 2026-12-27T05:49:14Z · finished 2026-12-27T05:50:31Z · code 063e83fd33
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -33,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 162 brief files = 162 briefs.csv rows = 157 with a verdict (19 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 161 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 05:37 2026-12-27 05:38 UTC
+Briefs generated in this run: 162 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 05:49 2026-12-27 05:50 UTC
 
 ```
 == brief_test.mjs
@@ -483,14 +482,14 @@ PASS  XT6 edgewater: no blank, None or placeholder field in any brief; every bri
 PASS  XT7 edgewater: release state matches town_release.json (released)
 PASS  XT8 edgewater: every parcel in a 6+ district is accounted for: 25 briefs + named set-asides {'public / institutional / exempt': 4, 'existing apartment buildings (class-411 equivalent)': 12, 'condominium units / common elements': 792, 'riparian grant parcel (tidelands, land under the Hudson): not a buildable site without an NJDEP tidelands instrument; not priced': 4, 'below the minimum lot area for every 6+ form': 1979, 'under 6 units as-of-right': 16} = 2832 of 2832 district parcels; 304 parcels without a district on the layer named
 PASS  XT9 edgewater: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: SRH 2, SWR 239
-PASS  XT1 elmsford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (34 briefs; districts ['B', 'CBD', 'NB', 'R-3'])
-PASS  XT2 elmsford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (34/34)
+PASS  XT1 elmsford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (28 briefs; districts ['B', 'CBD', 'R-3'])
+PASS  XT2 elmsford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (28/28)
 PASS  XT3 elmsford: no existing apartment building (class-411 equivalent), condominium or public / institutional parcel is briefed
 PASS  XT4 elmsford: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only (0 active asks, 4 recorded-sale context lines)
-PASS  XT5 elmsford: one brief file per finder row and no orphan briefs (34 files, 34 rows)
+PASS  XT5 elmsford: one brief file per finder row and no orphan briefs (28 files, 28 rows)
 PASS  XT6 elmsford: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 elmsford: release state matches town_release.json (released)
-PASS  XT8 elmsford: every parcel in a 6+ district is accounted for: 34 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 2, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 4, 'below the minimum lot area for every 6+ form': 165, 'public / institutional / exempt': 4} = 209 of 209 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 elmsford: every parcel in a 6+ district is accounted for: 28 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 2, 'NB special-permit route with a lawful yield (lot / 1,000 SF, §335-10.1B) but no floor-area envelope: no lawful BSF, so no town-stage price brief (D-21, Dec 27, 2026); the yields are recorded on the Wave 2 ledger': 6, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 4, 'below the minimum lot area for every 6+ form': 165, 'public / institutional / exempt': 4} = 209 of 209 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 elmsford: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: UNZONED 18
 PASS  XT1 fairfield: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 fairfield: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
@@ -792,16 +791,16 @@ PASS  XT9 yorktown: every district code on the parcel join is ledgered (firm, ex
 PASS  XT-TR clifton: 21307 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 PASS  XT-TR edgewater: 4291 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 PASS  XT-TR fort-lee: 8105 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
-PASS  XT10 town unit counts (Muse, Dec 18): every town brief either cites the town's lawful count rule or labels the count 'design scenario @795 SF avg gross (not an as-of-right count)' with the lawful count named open (17974 briefs; 0 bad); 3528 lot-per-unit counts recomputed from the printed lot (0 off by more than 1); a seeded bare count is refused by the schema: True
+PASS  XT10 town unit counts (Muse, Dec 18): every town brief either cites the town's lawful count rule or labels the count 'design scenario @795 SF avg gross (not an as-of-right count)' with the lawful count named open (17968 briefs; 0 bad); 3522 lot-per-unit counts recomputed from the printed lot (0 off by more than 1); a seeded bare count is refused by the schema: True
 PASS  XT-CAP unit caps cap units only: 0 cap-bound briefs carry the lawful envelope BSF
-PASS  XT-DENS density rules limit units only: 3603 density-count briefs carry the lawful envelope BSF or a labeled design figure
+PASS  XT-DENS density rules limit units only: 3597 density-count briefs carry the lawful envelope BSF or a labeled design figure
 == ui_test.py
-PASS  UI1 every finder row is reachable from search by its print key (17974 town rows + 157 Bronx briefs; print keys unique across towns)
+PASS  UI1 every finder row is reachable from search by its print key (17968 town rows + 157 Bronx briefs; print keys unique across towns)
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
 PASS  UI3 Decide excludes HELD sites and NYC lots without a live map read (rule in the page's Decide filter)
 PASS  UI4 the helper answers only from data.json and the owner / developer index files (the platform's own outputs) and says 'Not in the platform' otherwise; no outside data source
 PASS  UI5 owner / developer index: 192,412 names, 324,543 records from 38 sources; the best-known names return records: LUMAJ 391, TINAJ 129, RROKU 432, WESTORCHARD 36
-PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 734 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
+PASS  UI6 address normalization: the fixed cases pass, and the page's JS gives the same result as the builder on 733 addresses (MV ',E' style, ordinals, SO/SOUTH, AV/AVENUE)
 PASS  UI7 address and name matching: 7 address cases ('8 First Ave' finds the roll's '8 FIRST AV ,S'; a wrong house number does not) and 4 name cases ('Marsha Jackson' finds 'JACKSON, MARSHA') give the expected result in the builder and identically in the page's JS
 == finder_helper_test.py
 PASS  FH1 address search: '8 First Ave', the roll form '8 FIRST AV ,S' and '8 First Ave Mount Vernon' each open the 8 First Ave lot page (3/3); '1720 boone avenue bronx' opens the Boone lot
@@ -811,8 +810,8 @@ PASS  FH4 the not-found answer names exactly what was searched; town cards read 
 PASS  FH5 an expansion-town address (15 Olean St, Norwalk) loads the town shards on demand and opens its HELD lot page
 PASS  FH6 a town carried as a verified negative answers for every parcel: '92 Half Mile Road Darien' opens its parcel page with the town-wide answer, basis and verification (got #ans-1: '92 HALF MILE ROAD\n\nDarien · parcel 02-024-00\n\nAnswer\nTOWN-WIDE: zero as-of-right 6+ routes (verified negative)\nWhy\nevery')
 == schema_test.py
-PASS  TS1 every built finder row passes the closed town-stage schema (17974 rows, 53 towns; failing: [])
-PASS  TS2 every built brief passes the text rules: two-lines, ceiling (max) and opening-offer lines, no retired wording ($125-approvals tier; $120 / $125 as an offer), $200-250 band, named open items, no rent / tax / NOI / debt input (17974 briefs; failing: [])
+PASS  TS1 every built finder row passes the closed town-stage schema (17968 rows, 53 towns; failing: [])
+PASS  TS2 every built brief passes the text rules: two-lines, ceiling (max) and opening-offer lines, no retired wording ($125-approvals tier; $120 / $125 as an offer), $200-250 band, named open items, no rent / tax / NOI / debt input (17968 briefs; failing: [])
 PASS  TS3 rule 1: a price basis outside LIVE ASK / BROKER-CONFIRMED / NO ACTUAL PRICE is rejected (a recorded sale is not a basis) (negative test: 4/4 seeded violations rejected)
 PASS  TS4 rule 2: off-market carries no price input; a recorded sale is display-only, with no $/BSF, band or verdict; ceiling and opening offer are the two-lines math (negative test: 8/8 seeded violations rejected)
 PASS  TS5 rule 2: two lines (Dec 18, as clarified): the ceiling (max) is BSF x $125 with the standard ceiling BSF x $120 alongside and the opening offer BSF x $80-$100; the $125-approvals tier and $120 / $125 as an offer cannot be written (negative test: 10/10 seeded violations rejected)
@@ -889,7 +888,7 @@ PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a re
 PASS  LM-3 lots with no address or owner: 2615 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
 PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 828 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 19 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
-PASS  LN no-blanks gate: every field of all 18131 lots is populated from its source, or is a named open item with its route (2733 MISSING items, each with a route); blanks or placeholders: 0
+PASS  LN no-blanks gate: every field of all 18125 lots is populated from its source, or is a named open item with its route (2733 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
 == evaluated_live_test.py
 PASS  EL known pairs retired (681 Tremont Ave, 2443 Poplar St: dead WORKS rows behind their DOES NOT WORK corrections): 14 rows superseded of 662
@@ -924,4 +923,4 @@ PASS  no page errors
 
 ## Aggregate
 
-TOTAL: 828 PASS / 0 FAIL (counted from the lines above; code 2e7352ad96, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 828 PASS / 0 FAIL (counted from the lines above; code 063e83fd33, clean committed tree for engine, envelope and rules at run start)
