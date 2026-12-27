@@ -174,6 +174,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - Close-out (Dec 27, 2026) item 1, Harrison moratorium: CONFIRMED. Official minutes of Nov 18, 2026 (harrison-ny.gov uploads/tb_minutes_november_18_2026_0.pdf, scanned, read by OCR in a live browser), p. 11, Resolution 2026-533: extend the Multifamily Dwellings Moratorium six months, new expiration date May 28, 2027; moved Di Costanzo, seconded Evangelista; ayes Evangelista, Vaccaro, Brown, Di Costanzo; nay Supervisor Scappaticci. The Nov 18 agenda item D.7 states the same date. The Dec 3, 2026 agenda names the law 'Local Law No. 2 of 2026'. Town line updated; 29 parcel flags unchanged in text (they point to the line).
 
+- Close-out item 2, Rye moratorium: EXTENDED, confirmed. Unapproved minutes of the Nov 18, 2026 City Council meeting (in the Dec 2, 2026 agenda packet, ryeny.gov document 21934, p. 11, read in a live browser): RESOLVED to extend Local Law No. 3 of 2026 (CBD; adjoining B-1 and B-2; multi-family buildings of 6 or more units) until March 31, 2027; moved Ward, seconded Baldwin; ayes Anderson, Baldwin, Cunningham, Kesavan, Jensen, Ward and Mayor Nathan; nays none. Rye line updated: bar not lapsed; all 21 briefs inside item (3) through March 31, 2027; flagged, not held.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
