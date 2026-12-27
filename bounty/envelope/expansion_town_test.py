@@ -6,7 +6,7 @@ import town_schema as TS
 import csv, glob, json, math, os, re, sys
 R0 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(R0, "engine")); sys.path.insert(0, os.path.join(R0, "ui"))
-from expansion_town import envelope, lot_of
+from expansion_town import envelope, lot_of, assemblage_parcels
 REL = json.load(open(os.path.join(R0, "rules", "expansion", "towns", "town_release.json")))
 def dist_of0(R, p):
     if p.get("printkey") in R.get("parcel_districts", {}): return R["parcel_districts"][p["printkey"]]
@@ -32,6 +32,7 @@ for t in towns:
     if not os.path.exists(fp): print(f"NOT YET  XT0 {t}: rules on file, build waiting on its parcel snapshot (bounty/snapshot/{t}/parcels.csv)"); continue
     fin = list(csv.DictReader(open(fp)))
     plist = list(csv.DictReader(open(os.path.join(R0, "snapshot", t, "parcels.csv"))))
+    plist += assemblage_parcels(json.load(open(os.path.join(R0, "rules", "expansion", "towns", f"{t}_rules.json"))), plist)   # Dec 27: the same plan-area assemblage parcels the build adds
     if R.get("traced_file"):   # district traced from the adopted map, joined by printkey exactly as the build does
         TR = {r["printkey"]: r for r in csv.DictReader(open(os.path.join(R0, "snapshot", t, R["traced_file"])))}
         for p in plist: p.update({k: v for k, v in TR.get(p.get("printkey"), {}).items() if k != "printkey"})

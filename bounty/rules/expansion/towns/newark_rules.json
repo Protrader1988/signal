@@ -357,10 +357,10 @@
      "cov": 1.0,
      "stories": 5,
      "nonres": 0,
-     "minlot": 30000
+     "minlot": 30000,
+     "plan_unit_cap": 66
     }
    ],
-   "count_open": "the plan sets a fixed maximum of 66 dwelling units for Parcel B (Lots 9.01 and 9.02 together), a plan-set cap on the parcel, not a per-SF factor",
    "note": "governing zoning is the Ferry and Main Redevelopment Plan (superseding zoning, Ord. 6PSF-C); Parcel B = Block 2047 Lots 9.01 and 9.02 together; minimum lot area 30,000 SF, width 100 ft; 0 ft yards; 100% building/lot coverage; 5 stories / 65 ft; maximum residential density 66 units for the parcel; parking 1 per unit; City IZO applies (20%)",
    "plan_governs": {
     "keep": "^IZO",
@@ -2147,50 +2147,126 @@
   "0714_999_43": "MX-1",
   "0714_999_53": "MX-1",
   "0714_999_61": "MX-1",
-  "0714_999_69": "MX-1"
+  "0714_999_69": "MX-1",
+  "0714_917_ASM-GEK": "RDV-GEK",
+  "0714_919_ASM-CO": "RDV-CO",
+  "0714_2047_ASM-B": "RDV-FM-B"
  },
  "parcel_districts_basis": "City of Newark parcel zoning layer newark_parcels_2023 (FeatureServer layer 0, City of Newark GIS), ZONING field, one district per tax parcel, matched exactly by PAMS_PIN (Muse district pull, Dec 26, 2026, bounty/data/newark-district-pull-2026-12-26.csv); ZONING_UPD 2023-11-17, sixteen days after the Nov 1, 2023 adoption of the Appendix 41:A2 map (Ordinance 6PSF-E); currency proven against the adopted appendix (two parcels cross-checked by legend fill)",
  "built": "Dec 26, 2026",
  "parcel_flags": {
   "0714_917_1.01": [
-   "PLAN MINIMUM LOT: this lot (20,547 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's"
+   "PLAN MINIMUM LOT: this lot (20,547 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_917_ASM-GEK"
   ],
   "0714_917_1.02": [
-   "PLAN MINIMUM LOT: this lot (3,507 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's"
+   "PLAN MINIMUM LOT: this lot (3,507 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_917_ASM-GEK"
   ],
   "0714_917_1.03": [
-   "PLAN MINIMUM LOT: this lot (3,502 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's"
+   "PLAN MINIMUM LOT: this lot (3,502 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_917_ASM-GEK"
   ],
   "0714_917_1.04": [
-   "PLAN MINIMUM LOT: this lot (3,524 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's"
+   "PLAN MINIMUM LOT: this lot (3,524 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_917_ASM-GEK"
   ],
   "0714_917_1.05": [
-   "PLAN MINIMUM LOT: this lot (3,546 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's"
+   "PLAN MINIMUM LOT: this lot (3,546 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_917_ASM-GEK"
   ],
   "0714_917_1.06": [
-   "PLAN MINIMUM LOT: this lot (3,781 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's"
+   "PLAN MINIMUM LOT: this lot (3,781 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The six-lot plan area (Block 917 Lots 1.01 to 1.06) totals 38,407 SF; its envelope at 95% building coverage x 8 stories is 291,893 SF before the step-back, 367 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_917_ASM-GEK"
   ],
   "0714_919_5": [
-   "PLAN MINIMUM LOT: this lot (25,047 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The five-lot Chestnut and Oliver plan area (Block 919 Lots 1, 5, 15, 43.19, 43.30) totals 81,031 SF; its envelope at 95% building coverage x 8 stories is 615,835 SF before the step-back, 774 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's"
+   "PLAN MINIMUM LOT: this lot (25,047 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The five-lot Chestnut and Oliver plan area (Block 919 Lots 1, 5, 15, 43.19, 43.30) totals 81,031 SF; its envelope at 95% building coverage x 8 stories is 615,835 SF before the step-back, 774 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_919_ASM-CO"
   ],
   "0714_919_15": [
-   "PLAN MINIMUM LOT: this lot (6,578 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The five-lot Chestnut and Oliver plan area (Block 919 Lots 1, 5, 15, 43.19, 43.30) totals 81,031 SF; its envelope at 95% building coverage x 8 stories is 615,835 SF before the step-back, 774 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's",
+   "PLAN MINIMUM LOT: this lot (6,578 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The five-lot Chestnut and Oliver plan area (Block 919 Lots 1, 5, 15, 43.19, 43.30) totals 81,031 SF; its envelope at 95% building coverage x 8 stories is 615,835 SF before the step-back, 774 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_919_ASM-CO",
    "RECORD CORRECTION settled by the plan: the adopting ordinance's title calls 43-47 Oliver St 'Lot 14' and 225-231 NJRR Ave '225-227'; the plan's own parcel table (p. 5), the ordinance's investigation table and the CPB minutes of Aug 17, 2020 use Lot 15 and 225-231; the plan governs"
   ],
   "0714_919_43.19": [
-   "PLAN MINIMUM LOT: this lot (7,575 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The five-lot Chestnut and Oliver plan area (Block 919 Lots 1, 5, 15, 43.19, 43.30) totals 81,031 SF; its envelope at 95% building coverage x 8 stories is 615,835 SF before the step-back, 774 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's"
+   "PLAN MINIMUM LOT: this lot (7,575 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The five-lot Chestnut and Oliver plan area (Block 919 Lots 1, 5, 15, 43.19, 43.30) totals 81,031 SF; its envelope at 95% building coverage x 8 stories is 615,835 SF before the step-back, 774 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_919_ASM-CO"
   ],
   "0714_919_43.30": [
-   "PLAN MINIMUM LOT: this lot (11,069 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The five-lot Chestnut and Oliver plan area (Block 919 Lots 1, 5, 15, 43.19, 43.30) totals 81,031 SF; its envelope at 95% building coverage x 8 stories is 615,835 SF before the step-back, 774 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's"
+   "PLAN MINIMUM LOT: this lot (11,069 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone. The five-lot Chestnut and Oliver plan area (Block 919 Lots 1, 5, 15, 43.19, 43.30) totals 81,031 SF; its envelope at 95% building coverage x 8 stories is 615,835 SF before the step-back, 774 units as a labeled 795 SF design scenario (the plan sets no density count). An assemblage figure, not this lot's; priced in the plan-area assemblage brief 0714_919_ASM-CO"
   ],
   "0714_920_7.15": [
    "PLAN MINIMUM LOT: this lot (28,227 SF, MOD-IV) is below the plan's 30,000 SF minimum and does not develop alone; the Vesey Street plan area also covers Block 920 Lots 47 and 60, whose areas are not in this record, so no assembled figure is printed"
   ],
   "0714_2047_9.01": [
-   "PARCEL B: this lot (10,045 SF, MOD-IV) is half of Ferry and Main Parcel B and does not develop alone (30,000 SF minimum). Parcel B (Lots 9.01 and 9.02 together) is 30,444 SF on MOD-IV (the CPB20-70 staff report states 30,044 SF: a conflict named here, both above the minimum); its envelope at 100% coverage x 5 stories is 152,220 SF, and the plan caps the parcel at 66 dwelling units, the lawful count for Parcel B as a whole (City IZO 20%: 13 affordable on 66, per CPB20-70)"
+   "PARCEL B: this lot (10,045 SF, MOD-IV) is half of Ferry and Main Parcel B and does not develop alone (30,000 SF minimum). Parcel B (Lots 9.01 and 9.02 together) is 30,444 SF on MOD-IV (the CPB20-70 staff report states 30,044 SF: a conflict named here, both above the minimum); its envelope at 100% coverage x 5 stories is 152,220 SF, and the plan caps the parcel at 66 dwelling units, the lawful count for Parcel B as a whole (City IZO 20%: 13 affordable on 66, per CPB20-70); priced in the plan-area assemblage brief 0714_2047_ASM-B"
   ],
   "0714_2047_9.02": [
-   "PARCEL B: this lot (20,399 SF, MOD-IV) is half of Ferry and Main Parcel B and does not develop alone (30,000 SF minimum). Parcel B (Lots 9.01 and 9.02 together) is 30,444 SF on MOD-IV (the CPB20-70 staff report states 30,044 SF: a conflict named here, both above the minimum); its envelope at 100% coverage x 5 stories is 152,220 SF, and the plan caps the parcel at 66 dwelling units, the lawful count for Parcel B as a whole (City IZO 20%: 13 affordable on 66, per CPB20-70)"
+   "PARCEL B: this lot (20,399 SF, MOD-IV) is half of Ferry and Main Parcel B and does not develop alone (30,000 SF minimum). Parcel B (Lots 9.01 and 9.02 together) is 30,444 SF on MOD-IV (the CPB20-70 staff report states 30,044 SF: a conflict named here, both above the minimum); its envelope at 100% coverage x 5 stories is 152,220 SF, and the plan caps the parcel at 66 dwelling units, the lawful count for Parcel B as a whole (City IZO 20%: 13 affordable on 66, per CPB20-70); priced in the plan-area assemblage brief 0714_2047_ASM-B"
+  ],
+  "0714_917_ASM-GEK": [
+   "PLAN-AREA ASSEMBLAGE BRIEF, not an offering (Nikko's ruling, Dec 26, 2026): the member parcels are separately held and not marketed together; the plan's minimum lot is met only by the assembled area; lot = the sum of the members' MOD-IV calculated areas: 20,547 + 3,507 + 3,502 + 3,524 + 3,546 + 3,781 = 38,407 SF (Block 917 Lots 1.01 to 1.06)",
+   "Each member also stands in the set as itself, set aside below the plan's 30,000 SF minimum"
+  ],
+  "0714_919_ASM-CO": [
+   "PLAN-AREA ASSEMBLAGE BRIEF, not an offering (Nikko's ruling, Dec 26, 2026): the member parcels are separately held and not marketed together; the plan's minimum lot is met only by the assembled area; lot = the sum of the members' MOD-IV calculated areas: 30,762 + 25,047 + 6,578 + 7,575 + 11,069 = 81,031 SF (Block 919 Lots 1, 5, 15, 43.19, 43.30)",
+   "Lot 1 (30,762 SF) also meets the minimum alone and carries its own brief; Lots 5, 15, 43.19 and 43.30 are set aside below the minimum",
+   "Plan record correction: the adopting ordinance's title says 'Lot 14' and '225-227'; the plan's own parcel table, the investigation table and the CPB minutes use Lot 15 and 225-231; the plan governs"
+  ],
+  "0714_2047_ASM-B": [
+   "PLAN-AREA ASSEMBLAGE BRIEF, not an offering (Nikko's ruling, Dec 26, 2026): the member parcels are separately held and not marketed together; the plan's minimum lot is met only by the assembled area; lot = the sum of the members' MOD-IV calculated areas: 10,045 + 20,399 = 30,444 SF (Block 2047 Lots 9.01 and 9.02)",
+   "AREA CONFLICT, named: the CPB20-70 staff report (Jan 25, 2021) states Parcel B at 30,044 SF against 30,444 SF on MOD-IV and the tax record; both clear the plan's 30,000 SF minimum; the envelope uses the MOD-IV figure",
+   "The plan's 66-unit maximum for Parcel B is the lawful count; City IZO 20% (13 of 66 affordable, per CPB20-70)"
   ]
+ },
+ "assemblages": [
+  {
+   "key": "0714_917_ASM-GEK",
+   "district": "RDV-GEK",
+   "members": [
+    "0714_917_1.01",
+    "0714_917_1.02",
+    "0714_917_1.03",
+    "0714_917_1.04",
+    "0714_917_1.05",
+    "0714_917_1.06"
+   ],
+   "address": "GARDEN ST & E KINNEY ST PLAN AREA (Block 917 Lots 1.01 to 1.06)"
+  },
+  {
+   "key": "0714_919_ASM-CO",
+   "district": "RDV-CO",
+   "members": [
+    "0714_919_1",
+    "0714_919_5",
+    "0714_919_15",
+    "0714_919_43.19",
+    "0714_919_43.30"
+   ],
+   "address": "CHESTNUT ST & OLIVER ST PLAN AREA (Block 919 Lots 1, 5, 15, 43.19, 43.30)"
+  },
+  {
+   "key": "0714_2047_ASM-B",
+   "district": "RDV-FM-B",
+   "members": [
+    "0714_2047_9.01",
+    "0714_2047_9.02"
+   ],
+   "address": "FERRY AND MAIN PARCEL B (Block 2047 Lots 9.01 and 9.02, 20-34 MAIN ST)"
+  }
+ ],
+ "parcel_basis_override": {
+  "0714_1990_35": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Jackson and Ferry Redevelopment Plan (File 20-1170) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_1991_24": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Jackson and Ferry Redevelopment Plan (File 20-1170) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_1991_42": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Jackson and Ferry Redevelopment Plan (File 20-1170) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_1991_63": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Jackson and Ferry Redevelopment Plan (File 20-1170) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_2047_9.01": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Ferry and Main Redevelopment Plan, Parcel B (File 19-0207; CPB20-70) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_2047_9.02": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Ferry and Main Redevelopment Plan, Parcel B (File 19-0207; CPB20-70) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_917_1.01": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Garden and E. Kinney Redevelopment Plan (File 20-1410) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_917_1.02": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Garden and E. Kinney Redevelopment Plan (File 20-1410) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_917_1.03": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Garden and E. Kinney Redevelopment Plan (File 20-1410) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_917_1.04": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Garden and E. Kinney Redevelopment Plan (File 20-1410) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_917_1.05": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Garden and E. Kinney Redevelopment Plan (File 20-1410) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_917_1.06": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Garden and E. Kinney Redevelopment Plan (File 20-1410) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_919_1": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Chestnut and Oliver Street Redevelopment Plan (File 20-1352) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_919_15": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Chestnut and Oliver Street Redevelopment Plan (File 20-1352) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_919_43.19": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Chestnut and Oliver Street Redevelopment Plan (File 20-1352) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_919_43.30": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Chestnut and Oliver Street Redevelopment Plan (File 20-1352) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_919_5": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Chestnut and Oliver Street Redevelopment Plan (File 20-1352) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_920_7.15": "this parcel carries the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Vesey Street Redevelopment Plan (File 20-1092) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_917_ASM-GEK": "plan-area assemblage of the member parcels, each carrying the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Garden and E. Kinney Redevelopment Plan (File 20-1410) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_919_ASM-CO": "plan-area assemblage of the member parcels, each carrying the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Chestnut and Oliver Street Redevelopment Plan (File 20-1352) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)",
+  "0714_2047_ASM-B": "plan-area assemblage of the member parcels, each carrying the RDV designation on the City parcel layer (newark_parcels_2023, PAMS_PIN); its governing redevelopment plan and standards are read from the adopted plan document: Ferry and Main Redevelopment Plan, Parcel B (File 19-0207; CPB20-70) (newark-rdv-reads-2026-12-26.md, Muse, Dec 26, 2026)"
  }
 }

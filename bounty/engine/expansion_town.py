@@ -29,6 +29,23 @@ def lot_of(p, B):
         except ValueError: return 0.0
     return float(p.get("lot_sf") or 0)
 
+def assemblage_parcels(R, par):
+    """Dec 27 (Nikko's ruling, Dec 26): town-stage plan-area assemblage parcels, one synthetic parcel per plan area whose minimum lot only
+    the assembled area meets. Lot = the sum of the members' lot areas on the backbone; the members stay in the set as themselves.
+    The brief is labeled a plan-area assemblage, not an offering (separately held, not marketed together)."""
+    out, by = [], {p.get("printkey"): p for p in par}
+    for a in R.get("assemblages", []):
+        mem = [by[k] for k in a["members"] if k in by]
+        if len(mem) != len(a["members"]): continue   # a member missing from the backbone: no assembled figure
+        q = {k: "" for k in mem[0]}
+        q.update(printkey=a["key"], address=a["address"], owner=mem[0].get("owner", ""), **{"class": "ASM"})
+        lf = R["backbone"].get("lot_acres_field")
+        tot = sum(lot_of(m, R["backbone"]) for m in mem)
+        if lf: q[lf] = repr(tot / 43560)
+        else: q["lot_sf"] = repr(tot)
+        out.append(q)
+    return out
+
 def _ins(how, txt):
     """Insert envelope text before the count marker (LAWFUL COUNT / DENSITY ALLOWS), which must stay last."""
     for m in ("; LAWFUL COUNT: ", "; DENSITY ALLOWS: "):
@@ -72,11 +89,13 @@ def envelope(R, lot):
                 u2 = math.floor(lot / f["sfdu"])
                 if u2 < u: u = u2; lc = f"units = lot / {f['sfdu']:,} SF of lot per unit ({f['cite']}); the density rule limits units only, the floor area stays the lawful envelope (Nikko's ruling, Dec 20)"   # Dec 20 ruling (a), density path
                 else: dc = f"{u2} units at {f['sfdu']:,} SF of lot per unit ({f['cite']})"
+            if f.get("plan_unit_cap") and u > f["plan_unit_cap"]:   # Dec 27: a redevelopment plan's fixed maximum of dwelling units for its parcel is the lawful count (Newark Ferry and Main Parcel B: 66)
+                u = f["plan_unit_cap"]; lc = f"the plan's fixed maximum of {f['plan_unit_cap']} dwelling units for the parcel ({f['cite']}); the floor area stays the lawful envelope"
             rc = None
             if f.get("cap_units") and u > f["cap_units"]: rc = f"the {f['name']} form ({f['cite']}) admits at most {f['cap_units']} units per development: a cap of that route, not the lot's count (the envelope holds {u})"   # Dec 24 platform rule (Nikko): envelope first; a route or form cap is labeled as the route's cap, never the lot's units
             txt = (f"{f['name']} ({f['cite']}): {f['cov']:.0%} coverage x {res} residential floor{'s' if res != 1 else ''}"
                    + (f" above a ground story of other use" if f.get("nonres") else "") + (f", capped at FAR {f['far']}" if f.get("far") is not None else "") + (f", {f['sfdu']:,} SF of lot per unit" if f.get("sfdu") else "")
-                   + (f", route cap {f['cap_units']} units" if f.get("cap_units") else ", no unit cap") + f" = {u} units the envelope holds")
+                   + (f", route cap {f['cap_units']} units" if f.get("cap_units") else f", plan maximum {f['plan_unit_cap']} units" if f.get("plan_unit_cap") else ", no unit cap") + f" = {u} units the envelope holds")
             notes.append(txt)
             if best is None or (u, bsf) > (best[0], best[1]): best = (u, bsf, txt, lc, dc, rc)   # equal units (e.g. two forms at the cap): the larger lawful envelope
         if best is None: return None, None, f"{R['cite']}: " + "; ".join(notes)
@@ -242,6 +261,7 @@ def run(slug):
             t = TR.get(p.get("printkey"))
             if t: p.update({k: v for k, v in t.items() if k != "printkey"})
     guard.check_derived(f"town_{slug}", "parcels", len(par), "parcels")   # Dec 15 input-size guard, before any work
+    par += assemblage_parcels(R, par)   # Dec 27: plan-area assemblage parcels (rules key "assemblages"); none in most towns
     B = R["backbone"]; rel = REL.get(slug, {})
     status = f"LIVE (released {rel['date']})" if rel.get("released") else "HELD for Muse verification and Nikko's release"
     banner = (f"**LIVE: released by {rel['by']} on {rel['date']} after {rel['verified_by']}'s verification.**" if rel.get("released")
@@ -296,7 +316,7 @@ def run(slug):
         for af in R.get("address_flags", []):
             if re.search(af["re"], (p.get("address") or "").upper()): fl.append(af["flag"])
         if rule.get("capped"): fl.append("CAPPED ROUTE: " + rule["capped"])
-        env.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=d, district_basis=((R["parcel_districts_basis"].get(p["printkey"], R["district_basis"]) if isinstance(R.get("parcel_districts_basis"), dict) else R.get("parcel_districts_basis")) if p["printkey"] in R.get("parcel_districts", {}) and R.get("parcel_districts_basis") else R["district_basis"]), overlay=ov, lot_sf=int(lot),
+        env.append(dict(printkey=p["printkey"], sbl=p.get("sbl"), address=p.get("address"), district=d, district_basis=R.get("parcel_basis_override", {}).get(p["printkey"]) or ((R["parcel_districts_basis"].get(p["printkey"], R["district_basis"]) if isinstance(R.get("parcel_districts_basis"), dict) else R.get("parcel_districts_basis")) if p["printkey"] in R.get("parcel_districts", {}) and R.get("parcel_districts_basis") else R["district_basis"]), overlay=ov, lot_sf=int(lot),
                         units="" if u is None else u, bsf="" if bsf is None else int(bsf), envelope_basis=how, flags="; ".join(fl), owner=p.get("owner"), **{"class": p.get("class")}))
     AB = R.get("abutting_cap")
     if AB:   # a code rule capping density by the most restrictive ABUTTING residential district (e.g. Stamford App B fn 11): parcel geometry adjacency
