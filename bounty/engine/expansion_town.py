@@ -417,7 +417,7 @@ def run(slug):
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")
         PG = R["districts"].get(d, {}).get("plan_governs")   # Dec 26: a redevelopment plan supersedes the town code for its area; the code's own town lines print only where the plan applies them (keep regex)
         keep = (lambda x: bool(re.search(PG["keep"], x))) if PG else (lambda x: True)
-        lines += [f"- {x}" for x in R.get("flags_all", []) if keep(x) and not (pk in R.get("parcel_districts", {}) and x.startswith("District from the assessor"))]   # a parcel whose district comes from a named list or map does not carry the assessor-field caveat
+        lines += [f"- {x}" for x in R.get("flags_all", []) if keep(x) and not (pk in R.get("parcel_districts", {}) and re.match(r"District from (the assessor|the \d{4} county depiction)", x))]   # a parcel whose district comes from a named list or map does not carry the assessor-field or county-depiction caveat (Dec 27, D-23: its basis line names the adopted map)
         if sales_gap: lines.append(f"- {sales_gap}")
         lines += [f"- {x}" for x in R.get("town_lines", []) if keep(x)]
         if PG: lines += [f"- {x}" for x in PG.get("lines", [])]

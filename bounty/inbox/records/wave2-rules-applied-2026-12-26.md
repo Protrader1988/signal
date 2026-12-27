@@ -134,6 +134,13 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 - 1505 Post Rd E, Westport: basis label settled as the GBD portion (38,479 SF, FAR 0.5 under Sec. 32-12.7.2.1 = 19,239 BSF), with the whole-lot reading named as not governed on the row. The Wave 2 Westport re-read confirms the Sec. 32-12 figures (FAR 0.5, 18 DU per acre); it did not separately re-read the Sec. 24-6 / 24-8.2 split-lot measurement, so that rests on the row's own Sec. 24 citation. No change to the row.
 - 2152 Barnum Ave, Stratford: queue item added naming the unstated district (the corrected Sec. 5.1.4 table cannot be applied until the approval documents are read).
 
+## Verification fixes (Muse, Dec 27, 2026)
+
+- D-21 Elmsford NB: NB states no FAR, height or building-only coverage, so no lawful BSF exists; the town-stage schema prices only on lawful BSF ("no lawful buildable SF: no brief"), so the six NB briefs leave the set (34 -> 28) and the lawful yields are recorded here (lot / 1,000 SF, §335-10.1B, special permit from the Board of Trustees): 5.20-24-12, 3 Valley Ave, 31,102 SF, 31 units; 5.40-59-1, 25 Valley Ave, 77,439 SF, 77 units; 5.40-59-5.1, 35 Valley Ave, 76,564 SF, 76 units; 5.40-59-6, 35 Valley Ave (RMC Development), 19,640 SF, 19 units; 5.40-58-1, 59 Valley Ave, 36,639 SF, 36 units; 5.40-58-5, 55 Valley Ave, 18,077 SF, 18 units. No ceiling, ladder, opening band or hard-cost figure is computed for them anywhere.
+- D-22: the stale "NB is not priced, §335-10.1 provisional" text on the Elmsford adopted-map line is replaced.
+- D-23: the "District from the 2022 county depiction" caveat no longer prints on parcels whose district comes from the adopted-map read (parcel_districts); engine fix, applied in every town that carries both (briefs changed: Hastings-on-Hudson 46, Yorktown 5, Larchmont 1, North Castle 1, Ossining 1; Bedford, Greenburgh, Sleepy Hollow, Somers none on a brief).
+- Elmsford RCD: 23 parcels carry RCD on the depiction; 22 are below the 174,240 SF (4-acre) minimum and the one above it (5.20-23-1.1, 1-336 Ridgeview Ter, 1,022,002 SF) is an existing apartment complex (class 411, set aside). Zero RCD briefs, by the code's own minimum and the existing-building rule.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
