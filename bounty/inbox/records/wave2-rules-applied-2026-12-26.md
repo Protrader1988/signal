@@ -216,6 +216,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - Muse ruling (Dec 27, 2026), Rye B-2: APPLIED. B-2 per-family figure withdrawn (Table B prints a dash for dwelling units); Scarsdale form: FAR 2.0 envelope priced, units the 795 SF design figure, lawful count OPEN with the Table B reason. 61 B-2 parcels crossing 6 units built as briefs; districts on the county Zoning_ecode depiction alone, each with the depiction label and the verify-against-the-adopted-map line (Larchmont treatment); district-basis town line, adopted_map_check and release scope say so. 146-7-1-23 restated: 88 units design figure, lawful count OPEN (was 7 on the lodging-house row). Rye 21 -> 82 briefs; 81 Locust Ave stays held by name.
 
+- Muse ruling (Dec 27, 2026), Newark release entry: APPLIED. town_release.json newark held_parcels emptied; the RDV record moves to rdv_record: all 19 RDV parcels settled, 0714_2047_18 excluded as Ferry and Main Parcel A, 0714_920_7.15 carries the settled Vesey figure (39,773 SF) on its flag with no assemblage brief (Lot 60 public, class 15C). No RDV parcel remains held; Newark briefs unchanged at 1,716.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
