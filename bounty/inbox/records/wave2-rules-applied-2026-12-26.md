@@ -119,6 +119,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - memo (Ridgefield): district record built from the July 2026 regulations (7 approval-route districts held with terms); Sec 8.8 inclusionary line added. 0 briefs (town-wide negative confirmed).
 
+- memo (Westport): CTMD §39B recorded (parking only). Briefs restate; figures unchanged.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
