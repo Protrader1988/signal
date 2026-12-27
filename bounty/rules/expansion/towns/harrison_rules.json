@@ -32,11 +32,14 @@
    "note": "750 SF per family unit; coverage 50%; 4 stories / 50 ft; no FAR"
   },
   "TOD": {
-   "cite": "Ch. 235 Attachment 4 (Supp 17, Sep 2025), TOD column, notes (f) and (h)",
+   "cite": "Ch. 235 Attachment 4 (Supp 17, Sep 2025, as amended through L.L. No. 5-2025), TOD column, notes (f) and (h); §235-90",
    "cov": 0.95,
    "stories": 4,
    "minlot": 87120,
-   "note": "Wave 2 re-read (Dec 26, 2026): Transit-Oriented Development: minimum lot 2 acres; height 50 ft / 4 stories (75 ft maximum on the MTA parcels, note (h), not priced); 95% coverage for TOD developments, applied by note (f) to buildings used exclusively for multifamily residential use; the TOD FAR figure is NOT CERTIFIED (the Attachment 4 FAR row does not align unambiguously to the TOD column; §235-91 itself places the TOD dimensional table in Attachment 6, which no digital route returned, Dec 27, 2026), so the envelope is coverage x stories, an upper bound if a FAR applies"
+   "note": "Wave 2 re-read (Dec 26, 2026): Transit-Oriented Development: minimum lot 2 acres; height 50 ft / 4 stories (75 ft maximum on the MTA parcels, note (h), not priced); 95% coverage for TOD developments, applied by note (f) to buildings used exclusively for multifamily residential use; TOD FAR 1.25 and 1,000 SF minimum per family unit, CERTIFIED Dec 27, 2026 from the Attachment 4 TOD column read firsthand in a live browser (the chapter now carries Attachments 1 to 4 only; the Attachment 6 that §235-91 names was folded into Attachment 4); the FAR governs the envelope (1.25 x lot, under 95% x 4 stories); §235-93 bonus (up to 10 studio or one-bedroom units and a fifth story) not priced",
+   "far": 1.25,
+   "sfdu": 1000,
+   "approval_route": "Special Exception Use approval by the Planning Board, subject to confirmation by the Town Board (§235-90), for a TOD Development"
   }
  },
  "excluded": {
