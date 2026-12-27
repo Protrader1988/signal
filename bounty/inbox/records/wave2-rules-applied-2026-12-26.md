@@ -107,6 +107,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 56 New Canaan: inclusionary Sec 7.6.C / 7.6.A corrected on the town line and business-zone notes. Briefs restate; figures unchanged.
 
+- 60-63 Jersey City: AHO applicability and tiered set-aside on R-3 and WPD notes. Route still unpriced (named question). Briefs restate; figures unchanged.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
