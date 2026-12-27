@@ -69,6 +69,13 @@ def _yard_geom(town):
         _YG[town] = out
     return _YG[town]
 
+def rule_at(rule, lot):
+    """The rule that governs this lot: a lot-size tier's own keys (approval_route, count_open, ...) override the district's (Dec 27: Jersey City AHO tiers)."""
+    if isinstance(rule, dict) and rule.get("tiers"):
+        for t in rule["tiers"]:
+            if lot < t.get("max_lot", float("inf")): return {**{k: v for k, v in rule.items() if k != "tiers"}, **t}
+    return rule if isinstance(rule, dict) else {}
+
 def envelope(R, lot):
     """Form-based districts (no FAR, no density): the platform's massing convention (as for Mount Vernon MVW) per permitted as-of-right
     building form: BSF = coverage x lot x residential floors; units = BSF / divisor, capped by the form's unit cap; the best form prints."""
@@ -408,12 +415,13 @@ def run(slug):
         FB = rel.get("form_based", {})   # Dec 23: a released town can hold its form-based districts as a group (as Yonkers and Port Chester do), named in town_release.json
         if pk not in HP and FB.get("held") and e["district"] in FB.get("districts", []):
             st_p, bn_p = "HELD for Muse verification (form-based massing)", f"**HELD: not live until Muse verifies ({e["district"]}: form-based massing convention of {FB['date']}; the town itself is released).**"
+        RT = rule_at(R["districts"].get(d), e["lot_sf"])   # Dec 27: route and count text from the lot's tier where the tier sets them
         lines = [f"# {addr} ({pk}), {R['name']}", "", bn_p, "",
                  "## 1. Site",
                  f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'MISSING on the parcel layer'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
                  f"- District {d}; basis: {e['district_basis']}",
-                 *((["## 2. Lawful envelope (approval route)", f"- Route: {R['districts'][d]['approval_route']}; the envelope is what the zoning itself allows, not shrunk for the approval, and a cap the code sets for the route prints separately as a route cap"]) if R["districts"].get(d, {}).get("approval_route") else ["## 2. As-of-right envelope"]),   # Nikko, Dec 25, 2026: as-of-right where it applies; approval-route briefs carry the lawful envelope under their own heading with the route named
-                 TS.units_line(units, bsf, e['envelope_basis'], R["districts"].get(d, {}).get("count_open"))]
+                 *((["## 2. Lawful envelope (approval route)", f"- Route: {RT['approval_route']}; the envelope is what the zoning itself allows, not shrunk for the approval, and a cap the code sets for the route prints separately as a route cap"]) if RT.get("approval_route") else ["## 2. As-of-right envelope"]),   # Nikko, Dec 25, 2026: as-of-right where it applies; approval-route briefs carry the lawful envelope under their own heading with the route named
+                 TS.units_line(units, bsf, e['envelope_basis'], RT.get("count_open"))]
         if e["flags"]: lines.append(f"- Flags (not priced): {e['flags']}")
         PG = R["districts"].get(d, {}).get("plan_governs")   # Dec 26: a redevelopment plan supersedes the town code for its area; the code's own town lines print only where the plan applies them (keep regex)
         keep = (lambda x: bool(re.search(PG["keep"], x))) if PG else (lambda x: True)

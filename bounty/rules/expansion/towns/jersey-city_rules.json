@@ -14,15 +14,33 @@
    "stories": 4,
    "minlot": 1800,
    "lot_cap": 12500,
-   "note": "55 du/ac; maximum lot area 12,500 SF (\u00a7345-42.E.6): larger lots priced on 12,500 SF (practical ceiling about 15 units)"
+   "note": "55 du/ac; maximum lot area 12,500 SF (\u00a7345-42.E.6): larger lots priced on 12,500 SF (practical ceiling about 15 units)",
+   "tiers": [
+    {
+     "max_lot": 4752,
+     "label": "lot under 4,752 SF, where 55 du/ac yields under 6 units: the density cap lifted on the AHO route (Nikko's ruling, Dec 27, 2026)",
+     "sfdu": null,
+     "approval_route": "AHO overlay (\u00a7345-59.7), approval route before the Planning Board (\u00a7345-59.7D), tiered set-aside applies (\u00a7345-59.7H.2: Tier 1 10%, Tier 2 15%, 15% with abatement / PILOT, 20% with LIHTC or state support); this district already permits multifamily, so the overlay lifts the unit cap (\u00a7345-59.7E.2) rather than adding a use",
+     "count_open": "the Affordable Housing Overlay defines density by the district's own building envelope in place of the unit cap (\u00a7345-59.7E.2) and sets no unit count, so lawful units are 0; the figure shown is a 795 SF design figure, not a lawful count (Nikko's ruling, Dec 27, 2026)",
+     "cov_kind": "lot coverage",
+     "note": "\u00a7345-42 bulk: 80% maximum lot coverage, 4 stories / 40 ft, 1,800 SF minimum lot; lot coverage is broader than building coverage, so the envelope is an upper bound; the overlay grants no added height, FAR, coverage or stories and the underlying lot and bulk requirements still apply (\u00a7345-59.7F)"
+    },
+    {}
+   ]
   },
   "R-3": {
    "cite": "\u00a7345-43 (R-3 bulk: \u00a7345-43.D.6 density table, 22,000 SF maximum lot)",
    "tiers": [
     {
      "max_lot": 6000,
-     "label": "lot under 6,000 SF: 4 units regardless of lot size",
-     "missing": "lots under 6,000 SF are capped at 4 units (\u00a7345-43.D.6): no 6+ route"
+     "label": "lot under 6,000 SF: the \u00a7345-43.D.6 four-unit cap lifted on the AHO route (Nikko's ruling, Dec 27, 2026)",
+     "minlot": 2000,
+     "cov": 0.8,
+     "cov_kind": "lot coverage",
+     "stories": 4,
+     "approval_route": "AHO overlay (\u00a7345-59.7), approval route before the Planning Board (\u00a7345-59.7D), tiered set-aside applies (\u00a7345-59.7H.2: Tier 1 10%, Tier 2 15%, 15% with abatement / PILOT, 20% with LIHTC or state support); this district already permits multifamily, so the overlay lifts the unit cap (\u00a7345-59.7E.2) rather than adding a use",
+     "count_open": "the Affordable Housing Overlay defines density by the district's own building envelope in place of the unit cap (\u00a7345-59.7E.2) and sets no unit count, so lawful units are 0; the figure shown is a 795 SF design figure, not a lawful count (Nikko's ruling, Dec 27, 2026)",
+     "note": "\u00a7345-43 bulk for lots under 6,000 SF: 80% maximum lot coverage, 4 stories / 42 ft, 2,000 SF minimum lot; lot coverage is broader than building coverage, so the envelope is an upper bound; the overlay grants no added height, FAR, coverage or stories and the underlying lot and bulk requirements still apply (\u00a7345-59.7F)"
     },
     {
      "max_lot": 7000,
@@ -168,15 +186,21 @@
      "lot_cap": 22000
     }
    ],
-   "note": "80% coverage applied (100% only with a parking garage); 8 stories / 85 ft (\u00a7345-43.D.7, D.11); units follow the \u00a7345-43.D.6 density table (City of Jersey City Chapter 345 LDO, interim user document through Ords. 22-084, 23-003, 23-103, 24-011, pp. 108-109; read by Muse 2026-12-22); interim lot sizes rounded per the table footnote: fractions under 0.5 down, 0.5 or greater up; the band caps units only, the floor area stays the lawful coverage x stories envelope (Nikko's ruling, Dec 20). \u00a7345-43.F: a lot formerly zoned R-1 and 8,422 SF or more when Ord. 21-077 was adopted (Dec 15, 2021) owes a Chapter 187 affordable set-aside at 15 or more units; the lot's pre-2021 zoning was not read, so the set-aside is NOT applied and is named here. \u00a7345-59.7 Affordable Housing Overlay (Wave 2 re-read, Dec 26, 2026): applies in all zones, districts and redevelopment plans where residential / multi-family is a permitted principal use, with density defined by the building envelope (FAR, height, coverage, stepback, setback) instead of units per acre (\u00a7345-59.7C, E.2); set-aside tiered by \u00a7345-59.7H.2: Tier 1 10%; Tier 2 (tracts at or above 120% AMI) 15%; Tier 1 with tax abatement / PILOT 15%; LIHTC, NJHMFA bond, EDA Aspire or similar state support 20%; Canal Crossing plan area 15%; the overlay route is not priced here (pricing the envelope-defined density route platform-wide is an open question for Nikko)"
+   "note": "80% coverage applied (100% only with a parking garage); 8 stories / 85 ft (\u00a7345-43.D.7, D.11); units follow the \u00a7345-43.D.6 density table (City of Jersey City Chapter 345 LDO, interim user document through Ords. 22-084, 23-003, 23-103, 24-011, pp. 108-109; read by Muse 2026-12-22); interim lot sizes rounded per the table footnote: fractions under 0.5 down, 0.5 or greater up; the band caps units only, the floor area stays the lawful coverage x stories envelope (Nikko's ruling, Dec 20). \u00a7345-43.F: a lot formerly zoned R-1 and 8,422 SF or more when Ord. 21-077 was adopted (Dec 15, 2021) owes a Chapter 187 affordable set-aside at 15 or more units; the lot's pre-2021 zoning was not read, so the set-aside is NOT applied and is named here. \u00a7345-59.7 Affordable Housing Overlay (Wave 2 re-read, Dec 26, 2026): applies in all zones, districts and redevelopment plans where residential / multi-family is a permitted principal use, with density defined by the building envelope (FAR, height, coverage, stepback, setback) instead of units per acre (\u00a7345-59.7C, E.2); set-aside tiered by \u00a7345-59.7H.2: Tier 1 10%; Tier 2 (tracts at or above 120% AMI) 15%; Tier 1 with tax abatement / PILOT 15%; LIHTC, NJHMFA bond, EDA Aspire or similar state support 20%; Canal Crossing plan area 15%; lots under 6,000 SF take the overlay route on the unchanged base envelope (Nikko's ruling, Dec 27, 2026); lots of 6,000 SF and more stay on the density table"
   },
   "WPD": {
    "cite": "\u00a7345-55.D.4 (multi-family routes to R-3 bulk and parking standards)",
    "tiers": [
     {
      "max_lot": 6000,
-     "label": "lot under 6,000 SF: 4 units regardless of lot size",
-     "missing": "lots under 6,000 SF are capped at 4 units (\u00a7345-43.D.6): no 6+ route"
+     "label": "lot under 6,000 SF: the \u00a7345-43.D.6 four-unit cap lifted on the AHO route (Nikko's ruling, Dec 27, 2026)",
+     "minlot": 2000,
+     "cov": 0.8,
+     "cov_kind": "lot coverage",
+     "stories": 4,
+     "approval_route": "AHO overlay (\u00a7345-59.7), approval route before the Planning Board (\u00a7345-59.7D), tiered set-aside applies (\u00a7345-59.7H.2: Tier 1 10%, Tier 2 15%, 15% with abatement / PILOT, 20% with LIHTC or state support); this district already permits multifamily, so the overlay lifts the unit cap (\u00a7345-59.7E.2) rather than adding a use",
+     "count_open": "the Affordable Housing Overlay defines density by the district's own building envelope in place of the unit cap (\u00a7345-59.7E.2) and sets no unit count, so lawful units are 0; the figure shown is a 795 SF design figure, not a lawful count (Nikko's ruling, Dec 27, 2026)",
+     "note": "\u00a7345-43 bulk for lots under 6,000 SF: 80% maximum lot coverage, 4 stories / 42 ft, 2,000 SF minimum lot (WPD multifamily routes to R-3 bulk, \u00a7345-55.D.4); lot coverage is broader than building coverage, so the envelope is an upper bound; the overlay grants no added height, FAR, coverage or stories and the underlying lot and bulk requirements still apply (\u00a7345-59.7F)"
     },
     {
      "max_lot": 7000,
@@ -322,7 +346,7 @@
      "lot_cap": 22000
     }
    ],
-   "note": "80% coverage applied (100% only with a parking garage); 8 stories / 85 ft (\u00a7345-43.D.7, D.11); units follow the \u00a7345-43.D.6 density table (City of Jersey City Chapter 345 LDO, interim user document through Ords. 22-084, 23-003, 23-103, 24-011, pp. 108-109; read by Muse 2026-12-22); interim lot sizes rounded per the table footnote: fractions under 0.5 down, 0.5 or greater up; the band caps units only, the floor area stays the lawful coverage x stories envelope (Nikko's ruling, Dec 20). \u00a7345-43.F: a lot formerly zoned R-1 and 8,422 SF or more when Ord. 21-077 was adopted (Dec 15, 2021) owes a Chapter 187 affordable set-aside at 15 or more units; the lot's pre-2021 zoning was not read, so the set-aside is NOT applied and is named here. \u00a7345-59.7 Affordable Housing Overlay (Wave 2 re-read, Dec 26, 2026): applies in all zones, districts and redevelopment plans where residential / multi-family is a permitted principal use, with density defined by the building envelope (FAR, height, coverage, stepback, setback) instead of units per acre (\u00a7345-59.7C, E.2); set-aside tiered by \u00a7345-59.7H.2: Tier 1 10%; Tier 2 (tracts at or above 120% AMI) 15%; Tier 1 with tax abatement / PILOT 15%; LIHTC, NJHMFA bond, EDA Aspire or similar state support 20%; Canal Crossing plan area 15%; the overlay route is not priced here (pricing the envelope-defined density route platform-wide is an open question for Nikko)"
+   "note": "80% coverage applied (100% only with a parking garage); 8 stories / 85 ft (\u00a7345-43.D.7, D.11); units follow the \u00a7345-43.D.6 density table (City of Jersey City Chapter 345 LDO, interim user document through Ords. 22-084, 23-003, 23-103, 24-011, pp. 108-109; read by Muse 2026-12-22); interim lot sizes rounded per the table footnote: fractions under 0.5 down, 0.5 or greater up; the band caps units only, the floor area stays the lawful coverage x stories envelope (Nikko's ruling, Dec 20). \u00a7345-43.F: a lot formerly zoned R-1 and 8,422 SF or more when Ord. 21-077 was adopted (Dec 15, 2021) owes a Chapter 187 affordable set-aside at 15 or more units; the lot's pre-2021 zoning was not read, so the set-aside is NOT applied and is named here. \u00a7345-59.7 Affordable Housing Overlay (Wave 2 re-read, Dec 26, 2026): applies in all zones, districts and redevelopment plans where residential / multi-family is a permitted principal use, with density defined by the building envelope (FAR, height, coverage, stepback, setback) instead of units per acre (\u00a7345-59.7C, E.2); set-aside tiered by \u00a7345-59.7H.2: Tier 1 10%; Tier 2 (tracts at or above 120% AMI) 15%; Tier 1 with tax abatement / PILOT 15%; LIHTC, NJHMFA bond, EDA Aspire or similar state support 20%; Canal Crossing plan area 15%; lots under 6,000 SF take the overlay route on the unchanged base envelope (Nikko's ruling, Dec 27, 2026); lots of 6,000 SF and more stay on the density table"
   },
   "R-4": {
    "cite": "\u00a7345-44 (high-rise apartments)",
@@ -407,9 +431,9 @@
   }
  },
  "excluded": {
-  "RH-1": "no 6+ multifamily route as-of-right (verified exclusion)",
-  "RH-2": "no 6+ multifamily route as-of-right (verified exclusion)",
-  "R-1": "no 6+ multifamily route as-of-right (verified exclusion)",
+  "RH-1": "no 6+ multifamily route as-of-right (verified exclusion); the AHO route (\u00a7345-59.7, conditional use) is applied at filing only, when a lot arrives as a listing, off-market candidate or broker item (Nikko's ruling, Dec 27, 2026): a decision, not a gap",
+  "RH-2": "no 6+ multifamily route as-of-right (verified exclusion); the AHO route (\u00a7345-59.7, conditional use) stays set aside because RH-2 building coverage is unread (Nikko's ruling, Dec 27, 2026)",
+  "R-1": "no 6+ multifamily route as-of-right (verified exclusion); the AHO route (\u00a7345-59.7, conditional use) is applied at filing only, when a lot arrives as a listing, off-market candidate or broker item (Nikko's ruling, Dec 27, 2026): a decision, not a gap",
   "HC": "no 6+ multifamily route as-of-right (verified exclusion)",
   "C/A": "no 6+ multifamily route as-of-right (verified exclusion)",
   "C": "no 6+ multifamily route as-of-right (verified exclusion)",
@@ -435,7 +459,8 @@
   "Inclusionary Ch. 187 attaches only through the codified compliance provisions, AHO developments or discretionary gain; not to a strictly as-of-right permitted-use build",
   "District checked against the adopted City of Jersey City Zoning Map, as of Nov 19, 2025 (Ord. 22-084, \u00a7345-35; amendments through Ord. 25-115): the parcel's district on the adopted map matches the district used here (Dec 22 adopted-map check)",
   "Wave 2 re-read (Dec 26, 2026): overlays recorded, not priced: \u00a7345-59.2 Arts Overlay District; \u00a7345-59.3 Flood Prone District overlay; \u00a7345-59.4 MWORKS Marion Works Office/Residential Overlay District (own bulk standards, \u00a7345-59.4D; townhouses follow R-2 standards); parcel membership not read",
-  "Affordable Housing Overlay \u00a7345-59.7 (a rule, nothing priced from it; Muse's grading call, Dec 27, 2026): applies wherever residential is a permitted principal use (\u00a7345-59.7C); a developer meeting the set-aside qualifies for multi-unit residential where it is not listed (E.1) and for density defined by the district's own building envelope (FAR, height, coverage, stepback, setback) in place of units per acre or per block (E.2); no added height, FAR, coverage or stories, and the underlying zone's lot and bulk requirements still apply (F); set-aside tiered by H.2: Tier 1 10%, Tier 2 (upper-income tracts) 15%, Tier 1 with abatement / PILOT 15%, LIHTC, NJHMFA bond, EDA Aspire or similar state support 20%, Canal Crossing 15%; removal of the minimum parking standard is Planning staff practice (Case P22-210), not codified text; conditional route (Planning Board, \u00a7345-59.7D; RH-1, RH-2 and R-1 list it as a conditional use). Source caveat: E.1, E.2, F.2, C, D and H are read from captured official text; the A, B, F.1, G and I summaries come from a third-party mirror and carry no part of this line, pending Municode publication"
+  "Affordable Housing Overlay \u00a7345-59.7 (the overlay adds no floor area, so nothing is priced from it; Muse's grading call and Nikko's town-stage ruling, Dec 27, 2026: R-3 and WPD lots under 6,000 SF and R-2 lots where 55 du/ac yields under 6 units carry approval-route briefs on the unchanged base envelope): applies wherever residential is a permitted principal use (\u00a7345-59.7C); a developer meeting the set-aside qualifies for multi-unit residential where it is not listed (E.1) and for density defined by the district's own building envelope (FAR, height, coverage, stepback, setback) in place of units per acre or per block (E.2); no added height, FAR, coverage or stories, and the underlying zone's lot and bulk requirements still apply (F); set-aside tiered by H.2: Tier 1 10%, Tier 2 (upper-income tracts) 15%, Tier 1 with abatement / PILOT 15%, LIHTC, NJHMFA bond, EDA Aspire or similar state support 20%, Canal Crossing 15%; removal of the minimum parking standard is Planning staff practice (Case P22-210), not codified text; conditional route (Planning Board, \u00a7345-59.7D; RH-1, RH-2 and R-1 list it as a conditional use). Source caveat: E.1, E.2, F.2, C, D and H are read from captured official text; the A, B, F.1, G and I summaries come from a third-party mirror and carry no part of this line, pending Municode publication",
+  "AHO standing treatment (Nikko's ruling, Dec 27, 2026): R-1 and RH-1 stay out of the town stage; the AHO route applies in those districts at filing only, when a lot arrives as a listing, off-market candidate or broker item (as on the four filed rows of Dec 27). RH-2 stays set aside: its building coverage is unread"
  ],
  "backbone": {
   "kind": "nj_modiv",
