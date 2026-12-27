@@ -45,13 +45,9 @@
   "MMV:RM-SC": 1,
   "MMV:MC-2": 13
  },
- "excluded_district_parcels": 8530,
+ "excluded_district_parcels": 8538,
  "multifamily_district_parcels": 759,
  "held_district_parcels": {
-  "MMV:PB": {
-   "parcels": 8,
-   "why": "county label 'PB' is not in the verified district ledger; resolve against the adopted map"
-  },
   "MMV:RM-1/P": {
    "parcels": 2,
    "why": "county composite label (RM-1 with a '/P' suffix): resolve against the adopted map before pricing"
@@ -62,7 +58,7 @@
   },
   "MMV:RM-SC": {
    "parcels": 1,
-   "why": "RM/SC senior-restricted (counted separately; height in feet and width/depth cells unresolved)"
+   "why": "RM/SC senior-restricted (counted separately; height 75 ft (Attachment 2 RM/SC row, Wave 2 re-read Dec 26, 2026); width/depth cells unresolved)"
   }
  },
  "unledgered_district_codes": {},
