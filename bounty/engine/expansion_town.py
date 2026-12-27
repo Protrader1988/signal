@@ -491,15 +491,12 @@ def run(slug):
     with atomic_open(os.path.join(ROOT, "data", f"town_finder_{slug}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(finder)
     ydir = os.path.join(ROOT, "data", "town_yield_briefs", slug); yfp = os.path.join(ROOT, "data", f"town_yield_{slug}.csv")
-    if os.path.isdir(ydir):
-        for f_ in os.listdir(ydir):
-            if f_ not in ybriefs: os.remove(os.path.join(ydir, f_))
-    if yfinder:
-        os.makedirs(ydir, exist_ok=True)
-        for f_, tx in ybriefs.items(): atomic_write(os.path.join(ydir, f_), tx)
+    if yfinder or os.path.isdir(ydir):   # staged and swapped in like the priced briefs (no deletes here); a town that loses all its yield rows fails closed at the guard
+        ystg = guard.stage_dir(ydir)
+        for f_, tx in ybriefs.items(): atomic_write(os.path.join(ystg, f_), tx)
+        guard.commit_dir(ydir, f"town_{slug}", "yield-only briefs")
         with atomic_open(yfp, "w", newline="") as fh:
             w = csv.DictWriter(fh, TS.YIELD_FIELDS); w.writeheader(); w.writerows(sorted(yfinder, key=lambda x: -x["lawful_units"]))
-    elif os.path.exists(yfp): os.remove(yfp)
     summary = {"town": R["name"], "built": "2026-12-14", "status": status, "parcels": len(par), "parcels_without_district": missing_dist,
                "parcels_by_district": dict(dist_count), "excluded_district_parcels": sum(excl_count.values()),
                "multifamily_district_parcels": len(env),
