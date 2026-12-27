@@ -32,20 +32,47 @@
    "cov": 0.4,
    "stories": 15,
    "note": "site plan by the Board of Trustees (procedural); height up to 150 ft under §335-14B conditions (lot width at least 100 ft): read as 15 stories, density governs"
+  },
+  "CBD": {
+   "cite": "§335-9.1A(5), §335-9.1B; special permit §335-23",
+   "approval_route": "Special Permit from the Village Board of Trustees (§335-23) for mixed-use buildings with multifamily dwellings over nonresidential uses (§335-9.1A(5))",
+   "forms": [
+    {
+     "name": "Mixed-use building, dwellings over a nonresidential ground story (special permit)",
+     "cite": "§335-9.1B",
+     "cov": 0.8,
+     "stories": 4,
+     "nonres": 1,
+     "minlot": 40000,
+     "sfdu": 1200
+    }
+   ],
+   "note": "Wave 2 re-read (Dec 26, 2026): minimum lot 40,000 SF; land coverage not over 80%; at least 1,200 SF of land area per dwelling unit (2,000 SF per unit on lots under 40,000 SF); minimum dwelling unit 1,000 SF; height not over four stories or 49 ft; the ground story is nonresidential (dwellings over nonresidential uses), so three residential floors are priced"
+  },
+  "RCD": {
+   "cite": "§335-8C(1)(a), (c)-(g)",
+   "far": 0.35,
+   "sfdu": 2500,
+   "minlot": 174240,
+   "note": "Wave 2 re-read (Dec 26, 2026): dwelling units in detached, semidetached, attached and/or multistory structures are permitted principal uses; at least 2,500 SF of gross site area per dwelling unit; maximum residential FAR 0.35; maximum building coverage 20%; minimum site area four acres (174,240 SF); at least 20% of units affordable (§335-8C(1)(g))"
+  },
+  "NB": {
+   "cite": "§335-10.1B",
+   "approval_route": "Special Permit from the Board of Trustees for a mixed-use building (§335-10.1B)",
+   "sfdu": 1000,
+   "density_only": true,
+   "note": "Wave 2 re-read (Dec 26, 2026): mixed-use building by special permit: at least 1,000 SF of lot area per dwelling unit; buildings and impervious surfaces together not over 85% of the lot; no height or FAR carried in the re-read, so floor area prints as units x 795 (design figure)"
   }
  },
  "excluded": {
   "R-O": "no 6+ multifamily as-of-right (verified exclusion)",
   "R-1": "no 6+ multifamily as-of-right (verified exclusion)",
   "R-2": "no 6+ multifamily as-of-right (verified exclusion)",
-  "RCD": "no 6+ multifamily as-of-right (verified exclusion)",
-  "CBD": "no 6+ multifamily as-of-right (verified exclusion)",
   "LI": "no 6+ multifamily as-of-right (verified exclusion)",
   "PO": "no 6+ multifamily as-of-right (verified exclusion)",
   "LO": "Limited Office: residential capped at two families (§335-12B(1)(a); verified exclusion)"
  },
  "held_districts": {
-  "NB": "PROVISIONAL (§335-10.1): not priced",
   "UNZONED": "county depiction marks these parcels unzoned: no district to price"
  },
  "flags_all": [
@@ -54,7 +81,7 @@
  "parking": "R-3 2 spaces per family (§335-4F(5)); Business at least 2 per unit plus 10% visitor/service (§335-9D)",
  "parking_source": "Elmsford Ch. 335 §§335-4F, 335-9D",
  "town_lines": [
-  "Inclusionary: no village-wide mandate; only special-permit routes carry set-asides (verified)",
+  "Wave 2 re-read (Dec 26, 2026): Inclusionary: no village-wide mandate; the RCD district carries a set-aside as a district standard: at least 20% of the proposed residential units in an RCD shall be affordable dwelling units (§335-8C(1)(g)); special-permit routes carry their own set-asides",
   "Adopted-map check Dec 24, 2026: Village of Elmsford Zoning Map adopted Jan 21, 2014 (Mayor's signature on the sheet; §335-5A); 23 briefs match, 5 corrected B to NB (the sheet's NB district along Valley Ave; NB is not priced, §335-10.1 provisional), 4 held by name on district lines"
  ],
  "backbone": {

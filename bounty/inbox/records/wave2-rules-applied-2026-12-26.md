@@ -81,6 +81,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 90-91 Cortlandt: MOD 10% affordable noted; AWE bonuses recorded on its held line. MOD briefs restate the note; figures unchanged.
 
+- 102-105 Elmsford: CBD and NB unlocked as approval routes, RCD unlocked as-of-right; inclusionary line corrected. Briefs 27 -> 34 (7 new, all NB approval route).
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
