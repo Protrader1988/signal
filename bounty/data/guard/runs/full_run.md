@@ -1,13 +1,15 @@
-# Guarded run: full_run (2026-12-27T15:07:16Z)
+# Guarded run: full_run (2026-12-27T15:25:56Z)
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-27T14:42:33Z at code ea8e32af1b. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-27T15:07:16Z at code 24e5661b77. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 13,240 bytes -> 17,128 bytes
-- RESIZED bounty/rules/expansion/towns/harrison_rules.json: 15,167 bytes, 18 keys -> 19,444 bytes, 18 keys
-- RESIZED bounty/rules/expansion/towns/hoboken_rules.json: 21,672 bytes, 18 keys -> 22,782 bytes, 18 keys
+- RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 17,128 bytes -> 24,186 bytes
+- RESIZED bounty/inbox/work_queue.csv: 26,495 bytes, 26 rows -> 27,018 bytes, 26 rows
+- RESIZED bounty/rules/expansion/towns/mamaroneck_rules.json: 17,915 bytes, 19 keys -> 21,704 bytes, 20 keys
+- RESIZED bounty/rules/expansion/towns/new-rochelle_pack.json: 16,220 bytes, 10 keys -> 17,039 bytes, 10 keys
+- RESIZED bounty/rules/expansion/towns/rye_rules.json: 9,949 bytes, 18 keys -> 11,286 bytes, 18 keys
 
 ## Input-size guard (full_run)
 
