@@ -192,6 +192,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - Close-out item 5, Barnum Apartment Zone / 2152 Barnum Ave: SETTLED. §3.3.6 read in full in a live browser (eCode360 Stratford Section 3, Added 9-24-2025): one building, garage plus three residential floors, maximum 34 units; 10,000 SF minimum lot, 100 ft frontage; 60 ft, four stories max (garage not a floor); 100% building coverage; zero setbacks; 23 spaces on site plus 3 off-site; §8-30g set-aside, at least 30% for 40 years at 80% AMI or less, 24 affordable units minimum; final site plan by the Zoning Commission before any permit. CORRECTION row appended to evaluated.csv: 11,888 SF x 100% x 3 floors = 35,664 BSF, lawful count 34, $599,900 ask = $16.82/BSF, WORKS WITH APPROVAL (final site plan route); assessor lot 11,326 SF named alongside. The work_queue row is closed (removed).
 
+- Close-out item 6, New Rochelle WR-1: PROVEN ZERO. Proposed in the 2016 Comprehensive Plan rezoning (DGEIS Jul 2016 Fig. 1-2; FGEIS accepted Oct 18, 2016, "proposed WR-1 District"), never adopted: codified Ch. 331 (eCode360, current to Sep 15, 2026, live browser) runs §331-65 WR to §331-66 PWD-3; eCode360 full search for "WR-1" across code, new laws and public documents returns 0; the official Zoning Map (DocumentCenter/View/55, revisions through Ord. 243-2016 of 11/15/2016 and later, live browser) shows WR only. Pack ledger entry rewritten; no parcel to wire.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
