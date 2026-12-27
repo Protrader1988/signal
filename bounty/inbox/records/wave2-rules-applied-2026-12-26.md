@@ -55,6 +55,16 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 - 57: Port Chester SD-PMU · density_rule / minimum nonresidential FAR (rules.csv) · Table 345.405.A-11(C)(1), as amended by L.L. No. 21-2026 (adopted 10-5-2026)
 - 58: Port Chester SD-PMU · bonuses / maximum FAR with community-benefit bonus (rules.csv) · Table 345.405.A-11(E)
 
+## Applied, tranche 2 (Dec 27, 2026, 11 rows)
+
+- 41-46: Darien (rules.csv): DB §766 Note e cap 6/7 units; moratorium exemptions per §1136(b)-(c) in every Darien row and the town line; NH 2 stories / 30 ft base, 3 / 45 ft by Commission; OB row removed (no OB zone); DOMF row removed and folded into DOMR (Sec. 460, Amendment 81); MU is the Municipal Use Overlay (Sec. 420), no dwelling route. The Darien PA 25-1 set (93 lots) already prices DB on the adopted note e cap 6/7 and carries no MU lot: no brief re-derivation needed.
+- 40: Norwalk CD-4W impervious coverage 0.9.
+- 64: Hoboken R-3 minimum lot 2,500 SF.
+- 65: Weehawken R/B-2 minimum lot 5,000 SF (2 briefs leave the set: 0911_30_17, 0911_63_1, below the minimum).
+- 66: Fort Lee PCR-1 planned group minimum five acres (217,800 SF).
+- 67: Fort Lee C-1B FAR 1.5 caps the envelope (not nonresidential-only).
+- 69: Montclair OR-4 coverage 40%.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
