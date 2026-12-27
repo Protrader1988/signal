@@ -2,14 +2,13 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-27T15:07:16Z at code 24e5661b77. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-27T15:25:56Z at code f7f4f00f3e. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 17,128 bytes -> 24,186 bytes
-- RESIZED bounty/inbox/work_queue.csv: 26,495 bytes, 26 rows -> 27,018 bytes, 26 rows
-- RESIZED bounty/rules/expansion/towns/mamaroneck_rules.json: 17,915 bytes, 19 keys -> 21,704 bytes, 20 keys
-- RESIZED bounty/rules/expansion/towns/new-rochelle_pack.json: 16,220 bytes, 10 keys -> 17,039 bytes, 10 keys
-- RESIZED bounty/rules/expansion/towns/rye_rules.json: 9,949 bytes, 18 keys -> 11,286 bytes, 18 keys
+- RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 24,186 bytes -> 25,063 bytes
+- RESIZED bounty/rules/expansion/towns/harrison_rules.json: 19,444 bytes, 18 keys -> 19,719 bytes, 18 keys
+- RESIZED bounty/rules/expansion/towns/new-rochelle_pack.json: 17,039 bytes, 10 keys -> 16,851 bytes, 10 keys
+- RESIZED bounty/rules/expansion/towns/rye_rules.json: 11,286 bytes, 18 keys -> 11,534 bytes, 18 keys
 
 ## Input-size guard (full_run)
 
@@ -17,7 +16,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 201 inputs within the rule
 
-Started 2026-12-27T15:21:29Z · finished 2026-12-27T15:22:19Z · code f7f4f00f3e
+Started 2026-12-27T15:34:53Z · finished 2026-12-27T15:35:52Z · code b8a5094dc8
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -35,7 +34,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 33 of 33 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 163 brief files = 163 briefs.csv rows = 158 with a verdict (20 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 162 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 163 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 15:21 2026-12-27 15:22 UTC
+Briefs generated in this run: 163 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 15:35 UTC
 
 ```
 == brief_test.mjs
@@ -927,4 +926,4 @@ PASS  no page errors
 
 ## Aggregate
 
-TOTAL: 829 PASS / 0 FAIL (counted from the lines above; code f7f4f00f3e, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 829 PASS / 0 FAIL (counted from the lines above; code b8a5094dc8, clean committed tree for engine, envelope and rules at run start)
