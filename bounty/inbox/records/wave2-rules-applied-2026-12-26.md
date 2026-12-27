@@ -69,6 +69,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 73-79 Bedford: DH unlocked (sfdu 3,500, cov 15%, minlot 217,800, 2 1/2 stories, 20% middle-income); EL/NB 2 1/2 stories noted. No brief change (DH parcels are one shared polygon).
 
+- 87-89 Yorktown: R-2A unlocked (sfdu 7,260 density-only, cov 20% noted); RSP-1 figures recorded on its held line. No brief change.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
