@@ -97,6 +97,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 95 Scarsdale: VCO-0.8 unlocked (FAR 0.8). Briefs 17 -> 26.
 
+- 96 Larchmont: RC unlocked (sfdu 1,000, cov 80%, 2 stories). Briefs 24 -> 68.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
