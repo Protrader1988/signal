@@ -117,6 +117,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - memo (New Canaan MISSING FROM FILE): MFZ excluded, POMZ and TOMZ held with terms, CTMD/LZ overlays recorded. No brief change.
 
+- memo (Ridgefield): district record built from the July 2026 regulations (7 approval-route districts held with terms); Sec 8.8 inclusionary line added. 0 briefs (town-wide negative confirmed).
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
