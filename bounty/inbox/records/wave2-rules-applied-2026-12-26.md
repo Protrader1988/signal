@@ -95,6 +95,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 93-94 Bronxville: CD and CBAT recorded as held districts. No brief change.
 
+- 95 Scarsdale: VCO-0.8 unlocked (FAR 0.8). Briefs 17 -> 26.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
