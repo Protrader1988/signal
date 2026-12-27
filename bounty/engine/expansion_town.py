@@ -40,7 +40,7 @@ def assemblage_parcels(R, par):
         q = {k: "" for k in mem[0]}
         q.update(printkey=a["key"], address=a["address"], owner=mem[0].get("owner", ""), **{"class": "ASM"})
         lf = R["backbone"].get("lot_acres_field")
-        tot = sum(lot_of(m, R["backbone"]) for m in mem)
+        tot = sum(round(lot_of(m, R["backbone"])) for m in mem)   # each member to the whole SF, so the lot is the member-lot sum the brief prints (Muse, Dec 26: Garden 38,407 x 95% x 8 = 291,893)
         if lf: q[lf] = repr(tot / 43560)
         else: q["lot_sf"] = repr(tot)
         out.append(q)
