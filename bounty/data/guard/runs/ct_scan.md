@@ -1,11 +1,11 @@
-# Guarded run: ct_scan (2026-12-27T15:01:27Z)
+# Guarded run: ct_scan (2026-12-27T15:22:55Z)
 
 ## Input changes since last run (ct_scan)
 
 Last run: 2026-12-24T17:25:24Z at code cfa9c1b0. Inputs watched: 116 files under bounty/data/history.json, bounty/rules/expansion.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/rules/expansion/town_scope_draft.json: 42,071 bytes, 8 keys -> 53,646 bytes, 8 keys
+- RESIZED bounty/rules/expansion/town_scope_draft.json: 42,071 bytes, 8 keys -> 53,647 bytes, 8 keys
 - RESIZED bounty/rules/expansion/towns/bedford_rules.json: 29,271 bytes, 19 keys -> 31,003 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/bridgeport_rules.json: 9,575 bytes, 16 keys -> 940,998 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/bronxville_rules.json: 3,582 bytes, 15 keys -> 7,010 bytes, 19 keys
@@ -21,11 +21,11 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/rules/expansion/towns/hoboken_rules.json: 5,802 bytes, 16 keys -> 22,782 bytes, 18 keys
 - RESIZED bounty/rules/expansion/towns/jersey-city_rules.json: 95,968 bytes, 22 keys -> 103,763 bytes, 22 keys
 - RESIZED bounty/rules/expansion/towns/larchmont_rules.json: 2,557 bytes, 16 keys -> 4,527 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/mamaroneck_rules.json: 6,770 bytes, 17 keys -> 17,915 bytes, 19 keys
+- RESIZED bounty/rules/expansion/towns/mamaroneck_rules.json: 6,770 bytes, 17 keys -> 21,704 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/mount-kisco_rules.json: 4,645 bytes, 16 keys -> 6,632 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/new-canaan_rules.json: 6,071 bytes, 16 keys -> 12,076 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/new-castle_rules.json: 3,885 bytes, 16 keys -> 7,149 bytes, 18 keys
-- RESIZED bounty/rules/expansion/towns/new-rochelle_pack.json: 15,711 bytes, 10 keys -> 16,220 bytes, 10 keys
+- RESIZED bounty/rules/expansion/towns/new-rochelle_pack.json: 15,711 bytes, 10 keys -> 17,039 bytes, 10 keys
 - RESIZED bounty/rules/expansion/towns/newark_rules.json: 8,830 bytes, 16 keys -> 81,025 bytes, 22 keys
 - RESIZED bounty/rules/expansion/towns/north-castle_rules.json: 4,556 bytes, 17 keys -> 7,717 bytes, 21 keys
 - RESIZED bounty/rules/expansion/towns/norwalk_rules.json: 6,635 bytes, 18 keys -> 33,083 bytes, 20 keys
@@ -34,7 +34,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/rules/expansion/towns/pleasantville_rules.json: 3,934 bytes, 16 keys -> 32,967 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/port-chester_pack.json: 10,576 bytes, 14 keys -> 10,987 bytes, 14 keys
 - RESIZED bounty/rules/expansion/towns/ridgefield_rules.json: 1,812 bytes, 17 keys -> 4,877 bytes, 17 keys
-- RESIZED bounty/rules/expansion/towns/rye_rules.json: 3,717 bytes, 16 keys -> 9,949 bytes, 18 keys
+- RESIZED bounty/rules/expansion/towns/rye_rules.json: 3,717 bytes, 16 keys -> 11,286 bytes, 18 keys
 - RESIZED bounty/rules/expansion/towns/scarsdale_rules.json: 11,533 bytes, 20 keys -> 13,733 bytes, 21 keys
 - RESIZED bounty/rules/expansion/towns/sleepy-hollow_rules.json: 3,505 bytes, 16 keys -> 35,214 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/somers_rules.json: 2,472 bytes, 16 keys -> 6,620 bytes, 19 keys
