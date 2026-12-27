@@ -200,6 +200,20 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - Close-out item 10, Newark RDV remainders, all from the City parcel layer newark_parcels_2023 and its plan links, live browser: (a) 0714_2047_18 SETTLED to Ferry and Main Parcel A from the adopted Sept 2018 plan itself (p. 4 Lots 18 and 9.02 front Ferry St; p. 11 northerly Parcel A retail pharmacy, southerly Parcel B multi-family; CPB20-70 recites Parcel B as Lots 9.01 and 9.02): Parcel A permits only a retail pharmacy, so the lot is excluded (RDV-FM-A); no RDV parcel remains held. (b) Vesey: Lot 60 = 11,545 SF (LOT_DESC), class 15C public property, tagged Vesey Street; Lot 47 = 3,676 SF, zoned MX-1 on the layer and absent from the ordinance recitals. Assembled Lots 7.15 + 60 = 39,773 SF (meets 30,000 SF); 95% x 8 stories = 302,275 SF before the Vesey step-back; printed on the 7.15 flag; no assemblage brief because Lot 60 is publicly owned. (c) Parking in the four 2020 plans: NOT applied. The layer's plan links serve the April 2020 drafts (residential min 0.5 / max 1 per unit; Jackson & Ferry no minimum, max 1), whose bulk tables differ from the Aug 2020 adopted text the platform applies (Vesey draft 38,000 SF / 80% vs adopted 30,000 SF / 95%); parking for the adopted text stays UNREAD, route the Aug 2020 PDFs in the CPB Drive folder CPB_HEARING_2020_08_17. Newark briefs unchanged at 1,716.
 
+- CLOSE-OUT (Dec 27, 2026, Muse's 11-item paste), one line per item, pushed hashes:
+  1 Harrison moratorium extension: CONFIRMED (Res. 2026-533, Nov 18, 2026, to May 28, 2027, 4-1, OCR of the official minutes); 29 flags updated (114582bbf3).
+  2 Rye moratorium extension: CONFIRMED to March 31, 2027 (Council Nov 18, 2026, 7-0); 21 flags updated (370122cff7).
+  3 Hoboken C-3: read against the adopted Feb 5, 2020 §196-8 sheet: 6 clearly inside, 4 line-adjacent placed by §196-19A(3); basis relabeled; town line refreshed (ab532cef35, image 2f60a32e76).
+  4 Register sources, live browser: Sleepy Hollow R-5/R-6 certified (dc1bfab484); Harrison TOD FAR 1.25 certified and wired (1a78d2a9ed); Fort Lee R-5 to R-11 certified, R-11 rewired (1f75610856); Clifton certified (bf0c304428); JC §345-59.9 certified (99ad5aa46d).
+  5 Barnum Apartment Zone: §3.3.6 read in full; 2152 Barnum Ave settled: 35,664 BSF, 34 lawful units, WORKS WITH APPROVAL; queue row closed (ec3f0fdc12).
+  6 New Rochelle WR-1: PROVEN ZERO (0ece8626db).
+  7 Rye B-2: SETTLED: no per-family figure for dwelling units. Correction HELD as a doctrine question, because 61 parcels would cross the brief line (3d55a88faf).
+  8 Greenwich WB: PLPZ 2026 00190 is law, but TCMH is not a WB use; WB stays excluded, with a watch note (51504174bd).
+  9 AHO §345-59.7: complete codified text A to I; mirror caveat replaced (604c3ba37a).
+  10 Newark RDV: Lot 18 = Parcel A, excluded; Vesey assembled 39,773 SF figure printed; 2020-plan parking NOT applied: version conflict named, UNREAD for the adopted text (d681c5f1d5).
+  11 Final state: full_run and acceptance regenerated: 829 PASS / 0 FAIL at code d681c5f1d5. acceptance_run.md, integrity and evaluated_live files are committed with this entry. The first run failed map_test on zoning.csv row LIST-2026-12-27-1 (25 of 30 fields). The upstream envelope write-back (208dd063d0) completed that row, so no Claude edit to it stands.
+  The 10 off-market rows are Muse's to commit, not Claude's.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).

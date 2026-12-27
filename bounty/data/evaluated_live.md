@@ -1,6 +1,6 @@
 # evaluated.csv: live rows after supersede
 
-671 rows in the intake log; 657 live; 14 superseded by a later CORRECTION / supersedes row for the same property. Nothing is deleted from evaluated.csv.
+672 rows in the intake log; 657 live; 15 superseded by a later CORRECTION / supersedes row for the same property. Nothing is deleted from evaluated.csv.
 
 Live status counts: DOES NOT WORK 278, WATCH 166, WORKS AS-OF-RIGHT 132, WORKS WITH APPROVAL 57, WORKS AT CEILING 24
 
@@ -13,6 +13,7 @@ Live status counts: DOES NOT WORK 278, WATCH 166, WORKS AS-OF-RIGHT 132, WORKS W
 - line 105 (2026-12-19) 700 Gerard Ave: WORKS AS-OF-RIGHT -> superseded by line 185 (WORKS AS-OF-RIGHT)
 - line 152 (2026-12-19) 2443 Poplar St: WORKS AS-OF-RIGHT -> superseded by line 164 (DOES NOT WORK)
 - line 192 (2026-12-21) 1976 & 1982 Cruger Ave: WORKS AS-OF-RIGHT -> superseded by line 286 (WORKS AT CEILING)
+- line 227 (2026-12-22) 2152 Barnum Avenue, Stratford, CT: WORKS WITH APPROVAL -> superseded by line 673 (WORKS WITH APPROVAL)
 - line 283 (2026-12-25) 467 Tunxis Hill Rd & 80 Soundview Ave: WORKS WITH APPROVAL -> superseded by line 290 (WORKS WITH APPROVAL)
 - line 285 (2026-12-25) 275 East Avenue: DOES NOT WORK -> superseded by line 295 (DOES NOT WORK)
 - line 328 (2026-12-25) 2200 Grand Concourse: WATCH -> superseded by line 645 (WORKS AT CEILING)
