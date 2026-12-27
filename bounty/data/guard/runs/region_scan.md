@@ -1,4 +1,4 @@
-# Guarded run: region_scan (2026-12-26T22:17:31Z)
+# Guarded run: region_scan (2026-12-27T04:40:51Z)
 
 ## Input changes since last run (region_scan)
 
@@ -9,21 +9,22 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/rules/expansion/towns/bedford_rules.json: 29,271 bytes, 19 keys -> 30,046 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/bridgeport_rules.json: 9,575 bytes, 16 keys -> 940,998 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/bronxville_rules.json: 3,582 bytes, 15 keys -> 5,774 bytes, 18 keys
+- RESIZED bounty/rules/expansion/towns/darien_rules.json: 1,994 bytes, 17 keys -> 2,185 bytes, 17 keys
 - RESIZED bounty/rules/expansion/towns/eastchester_rules.json: 4,617 bytes, 16 keys -> 6,616 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/elmsford_rules.json: 2,992 bytes, 17 keys -> 7,014 bytes, 21 keys
 - RESIZED bounty/rules/expansion/towns/greenburgh_rules.json: 6,026 bytes, 16 keys -> 7,598 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/greenwich_rules.json: 11,201 bytes, 17 keys -> 11,659 bytes, 17 keys
 - RESIZED bounty/rules/expansion/towns/harrison_rules.json: 3,948 bytes, 16 keys -> 14,300 bytes, 18 keys
 - RESIZED bounty/rules/expansion/towns/hastings-on-hudson_rules.json: 4,127 bytes, 15 keys -> 5,654 bytes, 19 keys
-- RESIZED bounty/rules/expansion/towns/hoboken_rules.json: 5,802 bytes, 16 keys -> 21,602 bytes, 18 keys
+- RESIZED bounty/rules/expansion/towns/hoboken_rules.json: 5,802 bytes, 16 keys -> 21,672 bytes, 18 keys
 - RESIZED bounty/rules/expansion/towns/larchmont_rules.json: 2,557 bytes, 16 keys -> 4,250 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/mamaroneck_rules.json: 6,770 bytes, 17 keys -> 17,690 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/mount-kisco_rules.json: 4,645 bytes, 16 keys -> 6,333 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/new-canaan_rules.json: 6,071 bytes, 16 keys -> 9,445 bytes, 19 keys
 - RESIZED bounty/rules/expansion/towns/new-castle_rules.json: 3,885 bytes, 16 keys -> 6,537 bytes, 18 keys
-- RESIZED bounty/rules/expansion/towns/newark_rules.json: 8,830 bytes, 16 keys -> 70,837 bytes, 20 keys
+- RESIZED bounty/rules/expansion/towns/newark_rules.json: 8,830 bytes, 16 keys -> 81,025 bytes, 22 keys
 - RESIZED bounty/rules/expansion/towns/north-castle_rules.json: 4,556 bytes, 17 keys -> 7,366 bytes, 21 keys
-- RESIZED bounty/rules/expansion/towns/norwalk_rules.json: 6,635 bytes, 18 keys -> 32,768 bytes, 20 keys
+- RESIZED bounty/rules/expansion/towns/norwalk_rules.json: 6,635 bytes, 18 keys -> 32,851 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/ossining_rules.json: 7,132 bytes, 17 keys -> 9,758 bytes, 21 keys
 - RESIZED bounty/rules/expansion/towns/pelham_rules.json: 3,546 bytes, 16 keys -> 11,098 bytes, 18 keys
 - RESIZED bounty/rules/expansion/towns/pleasantville_rules.json: 3,934 bytes, 16 keys -> 32,403 bytes, 19 keys
@@ -35,6 +36,7 @@ Threshold for a resize line: more than 1% in bytes.
 - RESIZED bounty/rules/expansion/towns/tarrytown_rules.json: 6,502 bytes, 17 keys -> 7,607 bytes, 18 keys
 - RESIZED bounty/rules/expansion/towns/town_release.json: 28,219 bytes, 18 keys -> 150,443 bytes, 46 keys
 - RESIZED bounty/rules/expansion/towns/tuckahoe_rules.json: 2,070 bytes, 16 keys -> 2,880 bytes, 17 keys
+- RESIZED bounty/rules/expansion/towns/weehawken_rules.json: 8,026 bytes, 22 keys -> 8,112 bytes, 22 keys
 - RESIZED bounty/rules/expansion/towns/westport_rules.json: 14,057 bytes, 16 keys -> 59,671 bytes, 20 keys
 - RESIZED bounty/rules/expansion/towns/yorktown_rules.json: 3,452 bytes, 16 keys -> 7,069 bytes, 20 keys
 
