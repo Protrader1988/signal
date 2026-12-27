@@ -127,72 +127,13 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - memo (Jersey City): Arts, Flood Prone, MWORKS overlays recorded. Briefs restate; figures unchanged.
 
-## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
+## Part 2 (Dec 27, 2026)
 
-- 35: Stamford R-HD · sf_per_du (rules file)
-- 40: Norwalk CD-4W · lot_coverage impervious (rules file)
-- 41: Darien DB · density_rule (rules.csv)
-- 42: Darien Town-wide · moratorium exemptions (rules.csv and rules file)
-- 43: Darien NH · max_height_ft / max_stories (rules.csv)
-- 44: Darien OB · district list (rules.csv)
-- 45: Darien DOMF · district name (rules.csv)
-- 46: Darien MU · district meaning (rules.csv)
-- 54: Danbury MURM · multifamily route characterization (danbury_rules.json held_districts)
-- 55: Danbury CRP · multifamily route characterization (danbury_rules.json held_districts)
-- 56: New Canaan Town-wide (town_lines and BUSA/BUSB/BUSC notes) · affordable / inclusionary section and terms
-- 59: Port Chester Town-wide (port-chester_pack.json status_block) · Fair Share Mitigation Payments status
-- 60: Jersey City R-3 · affordable set-aside (AHO)
-- 61: Jersey City WPD · affordable set-aside (AHO)
-- 62: Jersey City R-3 · AHO applicability
-- 63: Jersey City WPD · AHO applicability
-- 64: Hoboken R-3 · minlot
-- 65: Weehawken R/B-2 · minlot
-- 66: Fort Lee PCR-1 · minlot
-- 67: Fort Lee C-1B · far
-- 68: Clifton (town) · flags_all ordinance status
-- 69: Montclair OR-4 · cov
-- 70: New Rochelle WR · special_permit_far
-- 71: New Rochelle WR-1 · district_list
-- 72: New Rochelle ALL · inclusionary_summary_read_so_far
-- 73: Bedford DH · sfdu
-- 74: Bedford DH · cov
-- 75: Bedford DH · minlot
-- 76: Bedford DH · stories
-- 77: Bedford DH · affordable
-- 78: Bedford EL · stories
-- 79: Bedford NB · stories
-- 80: North Castle R-MF-SCH · classification
-- 81: New Castle MFPD · classification
-- 82: New Castle MFPD · sfdu
-- 83: New Castle MFR-M · note_density_table
-- 84: New Castle B-RP · route
-- 85: Somers MFR-DH · district_presence
-- 86: Somers MFR-H · density
-- 87: Yorktown R-2A · sfdu
-- 88: Yorktown R-2A · cov
-- 89: Yorktown RSP-1 · density
-- 90: Cortlandt MOD · affordable
-- 91: Cortlandt AWE · bonus_density
-- 92: Mount Kisco PRD · route
-- 93: Bronxville CD · district_presence
-- 94: Bronxville CBAT · district_presence
-- 95: Scarsdale VCO-0.8 · district_presence
-- 96: Larchmont RC · district_presence
-- 97: Mamaroneck MMT:R-A · cov
-- 98: Mamaroneck MMV:RM/SC · height_feet
-- 99: Mamaroneck MMV:PB · held_status
-- 100: Harrison TOD · district_presence
-- 101: Harrison GC-RF · district_presence
-- 102: Elmsford CBD · status
-- 103: Elmsford RCD · status
-- 104: Elmsford NB · sfdu and coverage
-- 105: Elmsford town_lines · inclusionary
-- 106: Tuckahoe town_lines · inclusionary
-- 107: Tarrytown M-1.5 · cov
-- 108: Tarrytown M-1.5 · stories
-- 109: Ossining OSV:MF-2 · minlot
-- 110: Sleepy Hollow SPR · incentive_cap
-- 111: Pleasantville R-4 · density_bulk
-- 112: Pleasantville R-3 · cov
-- 113: Pleasantville R-3 · stories
-- 114: Pleasantville B-2 · district_status
+- Danbury Summary Review restatements: no brief to restate. The six reclassified districts (CG-20, CA-80, LCI-40, CL-10, CN-5, CN-20) carry no town brief (all held as capped); the only filed rows in them (110 Mill Plain Rd, WORKS WITH APPROVAL, CA-80; 92 North St listing, CG-20 capped at 9; 66 Lake Ave Ext, CG-20 PA 25-1 only) already read on the Summary Review / approval route.
+- Unlocked and newly wired districts: briefs built where parcels price (Elmsford +7, Scarsdale +9, Larchmont +44); the others price no brief (shared polygons, existing apartments, floating or held zones), per the town lines above.
+- 1505 Post Rd E, Westport: basis label settled as the GBD portion (38,479 SF, FAR 0.5 under Sec. 32-12.7.2.1 = 19,239 BSF), with the whole-lot reading named as not governed on the row. The Wave 2 Westport re-read confirms the Sec. 32-12 figures (FAR 0.5, 18 DU per acre); it did not separately re-read the Sec. 24-6 / 24-8.2 split-lot measurement, so that rests on the row's own Sec. 24 citation. No change to the row.
+- 2152 Barnum Ave, Stratford: queue item added naming the unstated district (the corrected Sec. 5.1.4 table cannot be applied until the approval documents are read).
+
+## Not yet applied
+
+None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
