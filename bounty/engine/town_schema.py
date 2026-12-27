@@ -198,3 +198,33 @@ def yard_envelope(lot, PE):
     def plate(s): return max(0.0, W - 2 * s["side"]) * max(0.0, D - s["front"] - s["rear"]) * k
     g, r = plate(PE["ground"]), PE["res_plates"] * plate(PE["res"])
     return round(g + r), round(g), round(r)
+
+
+# ---------- YIELD-ONLY form (named exception to "no lawful buildable SF: no brief"; Muse's ruling D-21, answered Dec 27, 2026)
+# A district that states a unit count but no floor-area envelope (Mahopac and Broadbridge precedent; Elmsford NB) prints the lawful
+# unit count, the design floor area in section 2 only, labeled (design figure), and a price block that computes nothing. These rows
+# never enter town_finder_<town>.csv: they carry no ceiling, ladder, opening band or hard-cost figure, so the priced checks stay strict.
+YIELD_FORM = "YIELD-ONLY (no lawful BSF; Muse's ruling D-21, Dec 27, 2026)"
+YIELD_FIELDS = ("town", "printkey", "address", "district", "lawful_units", "unit_rule", "lot_sf", "design_floor_area", "price_form", "price_basis", "ask", "ask_basis", "route", "owner", "class", "status")
+YIELD_FORBIDDEN = re.compile(r"Ceiling \(max\):|Opening offer:|Ladder \u00b7|Hard cost:|Two lines:|\$[\d,]+(\.\d+)?/BSF|SF buildable|lawful BSF x|rung \$", re.I)
+
+def check_yield_row(r):
+    pk = r.get("printkey", "?")
+    def bad(m): raise SchemaError(f"{r.get('town', '?')} {pk} (yield-only): {m}")
+    if tuple(r.keys()) != YIELD_FIELDS: bad("schema is closed: yield-only fields differ")
+    if r["price_form"] != YIELD_FORM: bad("price form is not the named yield-only form")
+    if r["price_basis"] != "LAWFUL UNIT COUNT": bad("price basis must be the lawful unit count")
+    if int(r["lawful_units"]) < 6: bad("under 6 lawful units")
+    if int(r["design_floor_area"]) != int(r["lawful_units"]) * 795: bad("design floor area is not lawful units x 795")
+    if not str(r["unit_rule"]).strip() or not str(r["route"]).strip(): bad("unit rule or route blank")
+
+def check_yield_brief(town, pk, text):
+    def bad(m): raise SchemaError(f"{town} {pk} (yield-only brief): {m}")
+    m = YIELD_FORBIDDEN.search(text)
+    if m: bad(f"price math on a yield-only brief: {m.group(0)!r}")
+    s2, s3 = text.split("## 2. ", 1)[-1].split("## 3. Price", 1) if "## 3. Price" in text else ("", "")
+    if not s3: bad("no price section")
+    if "(design figure)" not in s2 or "(design figure)" in s3 or "design floor area" in s3.lower(): bad("design floor area must print in section 2 only, labeled (design figure)")
+    if f"- Price form: {YIELD_FORM}" not in s3 or "no lawful BSF exists" not in s3 or "price basis is the lawful unit count" not in s3: bad("price block lacks the yield-only statement")
+    if not re.search(r"^- \d+ units, the lawful count under the town rule: \S", text, re.M): bad("no lawful unit count line")
+    if FORBIDDEN_TEXT.search(text): bad(f"forbidden decision-stage text: {FORBIDDEN_TEXT.search(text).group(0)!r}")

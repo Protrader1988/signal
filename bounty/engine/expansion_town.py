@@ -79,6 +79,10 @@ def rule_at(rule, lot):
 def envelope(R, lot):
     """Form-based districts (no FAR, no density): the platform's massing convention (as for Mount Vernon MVW) per permitted as-of-right
     building form: BSF = coverage x lot x residential floors; units = BSF / divisor, capped by the form's unit cap; the best form prints."""
+    if R.get("yield_only"):   # Dec 27 (D-21 answer): a unit count but no floor-area envelope: lawful units, no lawful BSF (bsf 0, never priced)
+        Y = R["yield_only"]; u = math.floor(lot / Y["sfdu"])
+        return u, 0, (f"{R['cite']}: {Y['rule']}; NO LAWFUL BSF: the district states no floor-area envelope; design floor area {u * 795:,} SF (design figure: {u} units x 795 SF; never priced)"
+                      f"; LAWFUL COUNT: units = lot / {Y['sfdu']:,} SF of lot area per dwelling unit ({R['cite']})")
     if R.get("missing"): return None, None, f"{R['cite']}: {R['missing']}"
     if R.get("forms"):
         div = R.get("unit_divisor_override") or 795
@@ -366,6 +370,7 @@ def run(slug):
     final_dir = os.path.join(ROOT, "data", "town_briefs", slug)
     out_dir = guard.stage_dir(final_dir)     # Dec 15: built beside the live folder and swapped in only after every brief passes
     finder, setaside, seen = [], Counter(), set()
+    ybriefs, yfinder = {}, []   # Dec 27: yield-only briefs and rows, kept apart from the priced finder
     shared = Counter((str(p.get("lot_sf")), str(p.get("lon")), str(p.get("lat"))) for p in par if p.get("lon") not in (None, ""))   # one polygon carried by several parcel keys = units on a common lot (condo / townhouse association)
     for e in sorted(env, key=lambda x: -x["lot_sf"]):
         pk = (e["printkey"] or "").strip()
@@ -390,6 +395,36 @@ def run(slug):
         if re.search(B["public"], cls) or PUBLIC_OWNER.search(owner): setaside["public / institutional / exempt"] += 1; continue
         sa = next((a for a in R.get("address_setaside", []) if re.search(a["re"], (p.get("address") or "").upper())), None)
         if sa: setaside[sa["why"]] += 1; continue   # e.g. riparian grants (land under water): named, never priced
+        RY = rule_at(R["districts"].get(e["district"]), e["lot_sf"])
+        if RY.get("yield_only"):   # Dec 27: the named YIELD-ONLY form (TS.YIELD_FORM): lawful count, design floor area in section 2 only, a price block that computes nothing
+            Y = RY["yield_only"]; u = e["units"]; ask = ASKS.get(pk); HP = rel.get("held_parcels", {})
+            st_y, bn_y = (status, banner) if pk not in HP else (f"HELD by name: {HP[pk]['why']}", f"**HELD by name ({HP[pk]['by']}, {HP[pk]['date']}): {HP[pk]['why']}. Not live until the hold is closed.**")
+            av = p.get("Assessed_Total") or p.get("assessed_total") or ""
+            rule_txt = f"units = lot / {Y['sfdu']:,} SF of lot area per dwelling unit ({RY['cite']})"
+            addr = e["address"] or f"Parcel {pk} (no street address on the parcel layer)"
+            L = [f"# {addr} ({pk}), {R['name']}", "", bn_y, "", "## 1. Site",
+                 f"- Parcel {pk}; lot {e['lot_sf']:,} SF ({B.get('lot_basis', 'parcel layer')}); land use {cls or 'MISSING on the parcel layer'}; owner of record {owner or B.get('owner_missing', 'MISSING on the parcel layer')} ({vintage})",
+                 f"- District {e['district']}; basis: {e['district_basis']}",
+                 "## 2. Lawful envelope (approval route)" if RY.get("approval_route") else "## 2. Lawful yield",
+                 *([f"- Route: {RY['approval_route']}"] if RY.get("approval_route") else []),
+                 f"- {u} units, the lawful count under the town rule: {rule_txt}; {Y['rule']}",
+                 f"- Floor area: {u * 795:,} SF (design figure): {u} units x 795 SF avg gross; not lawful BSF, because the district states no FAR, height or building-only coverage; never priced"]
+            if e["flags"]: L.append(f"- Flags (not priced): {e['flags']}")
+            L += [f"- {x}" for x in R.get("flags_all", []) if not (pk in R.get("parcel_districts", {}) and re.match(r"District from (the assessor|the \d{4} county depiction)", x))]
+            L += [f"- {x}" for x in R.get("town_lines", [])] + [f"- {x}" for x in R.get("parcel_flags", {}).get(pk, [])]
+            L += [f"- Parking: {R['parking']}, in spaces ({R['parking_source']}); bedroom mix not set, so the count prints as a rule; no parking cost",
+                  "## 3. Price", f"- Price form: {TS.YIELD_FORM}", f"- {Y['price_block']} ({Y['ruling']})",
+                  (f"- Active ask: ${float(ask[0]):,.0f} ({ask[1]}; {ask[2]}); no $/BSF at ask can be computed without lawful BSF" if ask else "- No active ask: off-market, no price input"),
+                  "- Assessed value: " + (f"assessed total ${float(av):,.0f} on the {B['basis'].split(' (')[0]} (reference only; not a price; no verdict rests on it)" if str(av).strip() not in ("", "None", "0", "0.0") else "assessed value not on the parcel layer"),
+                  "", "---", "- Complete and cited: site, district, lawful unit count, route, parking rule, yield-only price statement",
+                  f"- UNREAD or MISSING: bedroom mix (parking count){'' if ask else '; active ask (none on an active listing or broker figure)'}",
+                  "- Acceptance: see bounty/data/acceptance_run.md"]
+            text = "\n".join(L) + "\n"
+            yrow = {"town": slug, "printkey": pk, "address": e["address"], "district": e["district"], "lawful_units": u, "unit_rule": rule_txt, "lot_sf": e["lot_sf"], "design_floor_area": u * 795,
+                    "price_form": TS.YIELD_FORM, "price_basis": "LAWFUL UNIT COUNT", "ask": "" if ask is None else round(float(ask[0])), "ask_basis": "" if ask is None else f"active ask {ask[1]}",
+                    "route": RY.get("approval_route") or "as-of-right", "owner": owner, "class": cls, "status": st_y}
+            TS.check_yield_row(yrow); TS.check_yield_brief(slug, pk, text)
+            ybriefs[re.sub(r"[^A-Za-z0-9._-]+", "_", pk) + ".md"] = text; yfinder.append(yrow); continue
         d, units, bsf = e["district"], e["units"], float(e["bsf"])
         k = norm_addr(e["address"] or "")
         ask = ASKS.get(pk)                                                   # active listing asks only (an ask that is no longer active is not in ASKS)
@@ -455,16 +490,26 @@ def run(slug):
     guard.commit_dir(final_dir, f"town_{slug}", "briefs")   # swap the rebuilt briefs in only now (fails closed on an empty or collapsed build)
     with atomic_open(os.path.join(ROOT, "data", f"town_finder_{slug}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(finder)
+    ydir = os.path.join(ROOT, "data", "town_yield_briefs", slug); yfp = os.path.join(ROOT, "data", f"town_yield_{slug}.csv")
+    if os.path.isdir(ydir):
+        for f_ in os.listdir(ydir):
+            if f_ not in ybriefs: os.remove(os.path.join(ydir, f_))
+    if yfinder:
+        os.makedirs(ydir, exist_ok=True)
+        for f_, tx in ybriefs.items(): atomic_write(os.path.join(ydir, f_), tx)
+        with atomic_open(yfp, "w", newline="") as fh:
+            w = csv.DictWriter(fh, TS.YIELD_FIELDS); w.writeheader(); w.writerows(sorted(yfinder, key=lambda x: -x["lawful_units"]))
+    elif os.path.exists(yfp): os.remove(yfp)
     summary = {"town": R["name"], "built": "2026-12-14", "status": status, "parcels": len(par), "parcels_without_district": missing_dist,
                "parcels_by_district": dict(dist_count), "excluded_district_parcels": sum(excl_count.values()),
                "multifamily_district_parcels": len(env),
                "held_district_parcels": {d: {"parcels": n, "why": R["held_districts"][d]} for d, n in held_count.items()},
-               "unledgered_district_codes": dict(other_count), "briefs": len(finder), "set_aside": dict(setaside),
+               "unledgered_district_codes": dict(other_count), "briefs": len(finder), "yield_only_briefs": len(yfinder), "set_aside": dict(setaside),
                "screen": dict(Counter(x["screen"] for x in finder)), "recorded_sales_in_hand": len(SALES), "sales_gap": sales_gap, "asks_matched": len(ASKS),
                "units_6plus": sum(x["units"] for x in finder), "sources": {"parcels": meta.get("parcel_backbone"), "district_layer": meta.get("layers", {}).get(R["district_field"], {}).get("url"),
                "district_layer_last_edit": meta.get("layers", {}).get(R["district_field"], {}).get("last_edit"), "sales": meta.get("sales")}}
     atomic_write(os.path.join(ROOT, "data", f"town_build_{slug}.json"), json.dumps(summary, indent=1))
-    print(f"{slug}: {len(par)} parcels ({missing_dist} without a district); {len(env)} in multifamily districts; {len(finder)} briefs at 6+ units; set aside {dict(setaside)}; screen {summary['screen']}; sales {len(SALES)}, asks {len(ASKS)}")
+    print(f"{slug}: {len(par)} parcels ({missing_dist} without a district); {len(env)} in multifamily districts; {len(finder)} briefs at 6+ units{f" + {len(yfinder)} yield-only" if yfinder else ""}; set aside {dict(setaside)}; screen {summary['screen']}; sales {len(SALES)}, asks {len(ASKS)}")
 
 if __name__ == "__main__":
     for s in sys.argv[1:]: run(s)

@@ -34,6 +34,16 @@ for t, name in TOWNS.items():
                      "c125": num(r["ceiling_125"]), "c120": num(r["ceiling_120"]), "olo": num(r["opening_low"]), "ohi": num(r["opening_high"]), "r110": num(r.get("rung_110")), "r90": num(r.get("rung_90")), "band": r["ask_band"], "mkt": r["market"], "pkind": "live" if r["ask"] else "off-market", "rctx": r["recorded_sale_context"], "pref": "", "screen": r["screen"], "status": r["status"], "owner": r["owner"], "cls": r["class"],
                      "env": e.get("envelope_basis") or e.get("basis") or "", "flags": e.get("flags", ""), "brief": GH + f"data/town_briefs/{t}/{r['printkey'].replace('/', '_')}.md",
                      "ub": "lawful" if "; LAWFUL COUNT: " in (e.get("envelope_basis") or e.get("basis") or "") else "design"})   # Dec 18: a count no town rule sets shows as a design scenario @795, never as the count
+for t, name in TOWNS.items():   # Dec 27 (D-21 answer): yield-only lots (a unit count, no floor-area envelope) are on the platform with their lawful count and no price math
+    if not os.path.exists(os.path.join(R, f"data/town_yield_{t}.csv")): continue
+    env = {e["printkey"]: e for e in rd("data/" + ENV.get(t, f"{t}_envelope.csv"))}
+    for r in rd(f"data/town_yield_{t}.csv"):
+        e = env.get(r["printkey"], {}); addr = r["address"].strip()
+        lots.append({"id": f"{t}:{r['printkey']}", "town": name, "tk": t, "key": r["printkey"], "addr": addr or f"Print key {r['printkey']} (no street address on record)", "dist": r["district"], "basis": e.get("district_basis", ""),
+                     "nosearch": "", "units": int(r["lawful_units"]), "bsf": 0, "lot": int(float(r["lot_sf"] or 0)), "acq": num(r["ask"]), "acqb": r.get("ask_basis", ""), "psf": None,
+                     "c125": None, "c120": None, "olo": None, "ohi": None, "r110": None, "r90": None, "band": "", "mkt": "", "pkind": "", "rctx": "", "pref": "", "screen": r["price_form"], "status": r["status"], "owner": r["owner"], "cls": r["class"],
+                     "env": e.get("envelope_basis", ""), "flags": e.get("flags", ""), "brief": GH + f"data/town_yield_briefs/{t}/{r['printkey'].replace('/', '_')}.md", "ub": "lawful",
+                     "yo": 1, "dfa": int(r["design_floor_area"]), "route": r["route"], "pform": r["price_form"]})
 idx = json.load(open(os.path.join(R, "data/briefs/index.json")))
 LOTFIX = {str(c["lot"]["bbl"]): float(c["lot"]["lot_sf"]) for c in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules", "standing_corrections.json"))).get("corrections", []) if c.get("lot")}
 PL = {str(x["BBL"]).split(".")[0]: x for x in csv.DictReader(gzip.open(os.path.join(R, "snapshot", "bx", "pluto.csv.gz"), "rt"))}

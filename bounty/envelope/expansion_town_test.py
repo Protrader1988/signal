@@ -105,9 +105,9 @@ for t in towns:
     dkeys = {p["printkey"] for p in plist if dist_of0(R, p) in R['districts'] and (p["printkey"] or "").strip()}
     pk_par = len(dkeys)
     summ = json.load(open(os.path.join(R0, "data", f"town_build_{t}.json")))
-    accounted = summ["briefs"] + sum(v for k, v in summ["set_aside"].items() if k != "no parcel key on the parcel layer")
+    accounted = summ["briefs"] + summ.get("yield_only_briefs", 0) + sum(v for k, v in summ["set_aside"].items() if k != "no parcel key on the parcel layer")   # Dec 27: yield-only briefs are accounted, not set aside
     ok(accounted == pk_par,
-       f"XT8 {t}: every parcel in a 6+ district is accounted for: {summ['briefs']} briefs + named set-asides {summ['set_aside']} = {accounted} of {pk_par} district parcels; {summ['parcels_without_district']} parcels without a district on the layer named")
+       f"XT8 {t}: every parcel in a 6+ district is accounted for: {summ['briefs']} briefs + {summ.get('yield_only_briefs', 0)} yield-only + named set-asides {summ['set_aside']} = {accounted} of {pk_par} district parcels; {summ['parcels_without_district']} parcels without a district on the layer named")
     un = summ.get("unledgered_district_codes", {})
     ok(not un, f"XT9 {t}: every district code on the parcel join is ledgered (firm, excluded or held with a reason){'' if not un else ': unledgered ' + str(un)}; held: " + (", ".join(f"{d} {v['parcels']}" for d, v in summ.get('held_district_parcels', {}).items()) or "none"))
 
@@ -178,3 +178,24 @@ _densn = sum(1 for _, s in _T if DENS_RX.search(s) and "the cap limits units onl
 _dneg = [("seed", "- 6 units, the lawful count under the town rule: units = lot / 3,500 SF of land per unit (X); 4,770 SF buildable\n- Ceiling (max): $596,250 (4,770 lawful BSF x $125)")]
 _dbad = _dens_defects(_T)
 ok(not _dbad and len(_dens_defects(_dneg)) == 1, f"XT-DENS density rules limit units only: {_densn} density-count briefs carry the lawful envelope BSF or a labeled design figure{'' if not _dbad else ': ' + '; '.join(_dbad[:3])}")
+
+# XT-Y (Dec 27, Muse's D-21 answer): the named YIELD-ONLY form. Every yield-only row recomputes its lawful count from the district's own
+# lot-area-per-unit rule and the parcel's lot, has exactly one brief, passes the form's own check (no ceiling, ladder, opening band or
+# hard-cost figure; design floor area in section 2 only, labeled), and never appears in the priced finder. Seeded negative: a yield brief
+# carrying a ceiling line is refused.
+import town_schema as _TSY
+_ybad, _yn = [], 0
+for _yf in sorted(glob.glob(os.path.join(R0, "data", "town_yield_*.csv"))):
+    _t = os.path.basename(_yf)[11:-4]; _R = json.load(open(os.path.join(R0, "rules", "expansion", "towns", f"{_t}_rules.json")))
+    _fin = {x["printkey"] for x in csv.DictReader(open(os.path.join(R0, "data", f"town_finder_{_t}.csv")))}
+    _rows = list(csv.DictReader(open(_yf))); _files = set(os.listdir(os.path.join(R0, "data", "town_yield_briefs", _t)))
+    if _files != {re.sub(r"[^A-Za-z0-9._-]+", "_", x["printkey"]) + ".md" for x in _rows}: _ybad.append(f"{_t}: brief files do not match rows")
+    for x in _rows:
+        _yn += 1; Y = _R["districts"][x["district"]].get("yield_only")
+        try:
+            _TSY.check_yield_row(x); _TSY.check_yield_brief(_t, x["printkey"], open(os.path.join(R0, "data", "town_yield_briefs", _t, re.sub(r"[^A-Za-z0-9._-]+", "_", x["printkey"]) + ".md")).read())
+        except Exception as ex: _ybad.append(str(ex)); continue
+        if not Y or int(x["lawful_units"]) != math.floor(float(x["lot_sf"]) / Y["sfdu"]) or x["printkey"] in _fin: _ybad.append(f"{_t} {x['printkey']}: count does not recompute, district not yield-only, or row also priced")
+try: _TSY.check_yield_brief("seed", "X", "## 2. Lawful yield\n- 9 units, the lawful count under the town rule: x\n- Floor area: 7,155 SF (design figure)\n## 3. Price\n- Price form: " + _TSY.YIELD_FORM + "\n- no lawful BSF exists; price basis is the lawful unit count\n- Ceiling (max): $894,375\n"); _yneg = False
+except Exception: _yneg = True
+ok(not _ybad and _yneg, f"XT-Y yield-only form: {_yn} yield-only briefs recompute their lawful count, carry no price math and stay out of the priced finder; seeded ceiling line refused{'' if not _ybad else ': ' + '; '.join(_ybad[:3])}")
