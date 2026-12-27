@@ -4,7 +4,7 @@
  "name": "City of Hoboken, NJ",
  "verified": "Muse verification 2026-12-12 (hoboken-verification-2026-12-12.md) plus Claude's Dec 12 supplements 1-3 (live eCode360 reads, awaiting Muse verification). Built only where the verified memo and the supplements agree, or where the supplement's verbatim read withdraws a pack-derived figure.",
  "district_field": "city_zoning",
- "district_basis": "City of Hoboken Hoboken_Zoning_Districts feature service (City org, services8 LDmC4ZVHdfKcEzxl), spatial join at each parcel's representative point; not yet verified against the §196-8 map attachment (O-5) and the map amendment chain through Ord. J-94 (Dec 2, 2026) is not applied",
+ "district_basis": "City of Hoboken Hoboken_Zoning_Districts feature service (City org, services8 LDmC4ZVHdfKcEzxl), spatial join at each parcel's representative point; checked brief by brief against the adopted Feb 5, 2020 sheet (§196-8 attachment) on Dec 24 and Dec 27, 2026 (see the adopted-map line) and the map amendment chain through Ord. J-94 (Dec 2, 2026) is not applied",
  "unit_divisor": 795,
  "districts": {
   "R-1": {
@@ -87,7 +87,7 @@
  "parking": "none for the first 5 units, then 1 space per unit (§196-44); R-1: none permitted or required for residential use (§196-14G(1)(a)); no parking fee-in-lieu",
  "parking_source": "Hoboken Ch. 196 Article XI §196-44 and §196-14G",
  "town_lines": [
-  "Adopted-map check Dec 24, 2026: Hoboken Zoning Map adopted Feb 5, 2020 (Ch. 196 attachment); 74 briefs match (C-2 50, R-2 11, R-3 7, R-1 6); 2 Willow Court lots held for Ordinance J-94 (R-WT); no overlay or redevelopment area at any brief point"
+  "Adopted-map check Dec 24 and Dec 27, 2026: Hoboken Zoning Map adopted Feb 5, 2020 (Ch. 196 attachment, §196-8); 84 briefs match (C-2 50, R-2 11, C-3 10, R-3 7, R-1 6); of the 10 C-3 briefs (read Dec 27), 6 lie clearly inside the sheet's C-3 strips and 4 lie within registration tolerance of a strip's inner line and are placed by their street frontage under §196-19A(3); 2 Willow Court lots held for Ordinance J-94 (R-WT); no overlay or redevelopment area at any brief point"
  ],
  "backbone": {
   "kind": "nj_modiv",
@@ -346,5 +346,29 @@
   "method": "the City zoning layer registered on the sheet's red district lines (similarity fit at 30 dpi, 93% within 3 px); each brief's point read in its sheet district, the district labels read on the sheet (R-1, R-2, R-3, C-2), line distances measured; sheet fill sampled at each point for overlay and redevelopment areas",
   "date": "2026-12-24",
   "caveat": "Ordinance J-94 (Dec 2, 2026, R-WT Willow Terrace) is not on the sheet; its parcel list is not in hand"
+ },
+ "parcel_districts": {
+  "0905_116_1.02": "C-3",
+  "0905_47_1": "C-3",
+  "0905_15_12": "C-3",
+  "0905_117_5": "C-3",
+  "0905_117_7": "C-3",
+  "0905_209_25": "C-3",
+  "0905_126_1": "C-3",
+  "0905_269_10": "C-3",
+  "0905_269_5": "C-3",
+  "0905_22_5.01": "C-3"
+ },
+ "parcel_districts_basis": {
+  "0905_116_1.02": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt): 1330 Willow Ave (north part of Block 116, inside the 14th Street C-3 strip, §196-19A(3)(e)) lies inside the sheet's C-3 strip",
+  "0905_47_1": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt): 301-311 Jackson St (inside the Jackson Street C-3 strip, §196-19A(3)(f)) lies inside the sheet's C-3 strip",
+  "0905_15_12": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt): 609 First St (inside the First Street C-3 strip, §196-19A(3)(b)) lies inside the sheet's C-3 strip",
+  "0905_117_5": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt): 257 14th St (north part of Block 117, inside the 14th Street C-3 strip, §196-19A(3)(e)) lies inside the sheet's C-3 strip",
+  "0905_117_7": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt): 251 14th St (north part of Block 117, inside the 14th Street C-3 strip, §196-19A(3)(e)) lies inside the sheet's C-3 strip",
+  "0905_209_25": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt): 1018 Washington St (Washington Street frontage of Block 209, inside the C-3 strip on the west side of Washington Street between Seventh and Fourteenth, §196-19A(3)(a)) lies inside the sheet's C-3 strip",
+  "0905_126_1": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt) and the §196-19A(3) district description: 200 Fourteenth St (14th Street frontage, §196-19A(3)(e)); the point lies within registration tolerance of the strip's inner line, so the frontage named in §196-19A(3) places it; a lot deeper than the strip may be split (not measured)",
+  "0905_269_10": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt) and the §196-19A(3) district description: 1401 Washington St / 60 14th St (14th Street frontage, §196-19A(3)(e)); the point lies within registration tolerance of the strip's inner line, so the frontage named in §196-19A(3) places it; a lot deeper than the strip may be split (not measured)",
+  "0905_269_5": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt) and the §196-19A(3) district description: 1400 Washington St (14th Street frontage, §196-19A(3)(e)); the point lies within registration tolerance of the strip's inner line, so the frontage named in §196-19A(3) places it; a lot deeper than the strip may be split (not measured)",
+  "0905_22_5.01": "C-3 by the adopted Hoboken Zoning Map (sheet dated 11/22/19, adopted Feb 5, 2020, §196-8 attachment; bounty/inbox/maps/hoboken/), read Dec 27, 2026 by registering the parcel points on the sheet's block numbers (238 block labels, median residual about 7.6 pt) and the §196-19A(3) district description: 259 First St (First Street frontage, §196-19A(3)(b)); the point lies within registration tolerance of the strip's inner line, so the frontage named in §196-19A(3) places it; a lot deeper than the strip may be split (not measured)"
  }
 }
