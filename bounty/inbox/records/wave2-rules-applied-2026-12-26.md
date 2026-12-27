@@ -105,6 +105,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 54-55 Danbury: MURM and CRP held lines restated with their code terms. No figure change.
 
+- 56 New Canaan: inclusionary Sec 7.6.C / 7.6.A corrected on the town line and business-zone notes. Briefs restate; figures unchanged.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
