@@ -111,6 +111,10 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 68 Clifton: ordinance status corrected (8130-26 and 8131-26 adopted). Briefs restate; figures unchanged.
 
+- 59 Port Chester (pack): Fair Share Mitigation Payments recorded as codified law in the status block.
+- 70-72 New Rochelle (pack): WR special-permit FAR 0.40; WR-1 listed (standards not read); inclusionary summary replaced with the §331-152 credit system.
+- 35 Stamford R-HD: already carried as 1,000 SF market / 800 SF affordable and senior (rules file tiers and rules.csv); the correction's 'old' 1,600 SF was not in the record; no change.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
