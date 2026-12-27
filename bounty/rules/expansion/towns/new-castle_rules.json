@@ -21,7 +21,7 @@
    "cov": 0.2,
    "stories": 3,
    "minlot": 43560,
-   "note": "efficiency 3,300 / 1BR 4,950 / 2BR 6,600 SF; units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land"
+   "note": "efficiency 3,300 / 1BR 4,950 / 2BR 6,600 / 3BR 8,250 / 4BR 9,900 SF (§60-410H(3), table completed in the Wave 2 re-read, Dec 26, 2026); units printed at the efficiency figure (the most permissive per-unit lot area), an upper bound; larger units need more land"
   },
   "B-R": {
    "cite": "§60-410H(6); Schedule B (§60-410B, Attachment 5)",
@@ -38,14 +38,14 @@
   "B-RO-20": "no 6+ multifamily as-of-right (verified exclusion)",
   "B-RO-4": "no 6+ multifamily as-of-right (verified exclusion)",
   "I-G": "verified exclusion (§60-300C)",
-  "I-P": "verified exclusion (§60-300C)",
-  "MFPD": "floating district by Town Board rezoning; designated-land standards unread (verified exclusion as-of-right)"
+  "I-P": "verified exclusion (§60-300C)"
  },
  "held_districts": {
-  "B-RP": "apartments as-of-right, but FAR is keyed to the 'designated building area' on the adopted B-RP map (map-dependent input not in hand)",
+  "B-RP": "apartments as-of-right, but FAR is keyed to the 'designated building area' on the adopted B-RP map (map-dependent input not in hand); also carries the NG-Zero special permit (Town Board, §60-430O(19)): minimum lot 33,000 SF; gross lot area per unit efficiency 375 / 1BR 500 / 2BR 750 SF; units capped at two bedrooms; AFFH at least 12% in developments of 10 or more units (Wave 2 re-read, Dec 26, 2026)",
   "B-PO": "UNRESOLVED (only a stale abstract supports multifamily)",
   "B-D": "UNRESOLVED (only a stale abstract supports multifamily)",
-  "MFR-M/I-P": "county split label (MFR-M and I-P on one polygon): resolve against the adopted map before pricing"
+  "MFR-M/I-P": "county split label (MFR-M and I-P on one polygon): resolve against the adopted map before pricing",
+  "MFPD": "Wave 2 re-read (Dec 26, 2026): multifamily floating district with codified standards (§60-410H(1)): 5-acre minimum tract; gross lot area per unit efficiency 4,400 / 1BR 6,600 / 2BR 8,800 / 3BR 11,000 / 4BR 13,200 SF; minimum unit floor areas 450 / 650 / 750 / 1,000 / 1,200 SF; floating (lands only by Town Board designation), so no mapped parcel to price"
  },
  "flags_all": [
   "District from the 2022 county depiction: verify against the adopted map before any decision"
