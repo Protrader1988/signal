@@ -1,12 +1,13 @@
-# Guarded run: portfolio (2026-12-23T05:13:00Z)
+# Guarded run: portfolio (2026-12-27T17:06:37Z)
 
 ## Input changes since last run (portfolio)
 
-Last run: 2026-12-22T14:14:02Z at code 4313773d. Inputs watched: 502 files under bounty/data/briefs/briefs.csv, bounty/data/offmarket/index.csv, bounty/data/offmarket/top.
+Last run: 2026-12-23T05:13:00Z at code 683314af. Inputs watched: 502 files under bounty/data/briefs/briefs.csv, bounty/data/offmarket/index.csv, bounty/data/offmarket/top.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/data/briefs/briefs.csv: 173,703 bytes, 161 rows -> 176,260 bytes, 161 rows
-- RESIZED bounty/data/offmarket/index.csv: 6,528,564 bytes, 12,852 rows -> 6,720,834 bytes, 12,852 rows
+- ADDED bounty/data/offmarket/top/2037710040.md (36,411 bytes)
+- REMOVED bounty/data/offmarket/top/2047330011.md (was 34,791 bytes)
+- RESIZED bounty/data/offmarket/top/2032710069.md: 36,452 bytes -> 36,860 bytes
 
 ## Input-size guard (portfolio)
 
