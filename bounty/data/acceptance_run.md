@@ -2,22 +2,21 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2026-12-27T06:05:28Z at code 026771212d. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2026-12-27T11:50:51Z at code 4e32feb79f. Inputs watched: 857 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/evaluated.csv: 724,382 bytes, 662 rows -> 736,244 bytes, 671 rows
-- RESIZED bounty/inbox/listings.csv: 61,919 bytes, 91 rows -> 63,497 bytes, 92 rows
+- RESIZED bounty/inbox/records/wave2-rules-applied-2026-12-26.md: 12,587 bytes -> 13,240 bytes
+- RESIZED bounty/inbox/work_queue.csv: 21,486 bytes, 17 rows -> 26,495 bytes, 26 rows
 
 ## Input-size guard (full_run)
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 662 -> 671 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 201 inputs within the rule
 
-Started 2026-12-27T11:44:22Z · finished 2026-12-27T11:45:46Z · code 4e32feb79f
+Started 2026-12-27T14:23:52Z · finished 2026-12-27T14:25:58Z · code 1f1ee25a33
 
-coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
+coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/claude/signal/bounty/data/program_coverage.md
 
 Inputs (sha256, first 12):
 - bounty/inbox/rent_schedule.csv 833b1d68599b
@@ -33,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,016 candidate lot sets): 33 of 33 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 163 brief files = 163 briefs.csv rows = 158 with a verdict (20 PURSUE, 7 IN-SCREEN, 15 OVER-SCREEN, 17 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 162 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 163 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 11:45 UTC
+Briefs generated in this run: 163 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2026-12-27 14:25 UTC
 
 ```
 == brief_test.mjs
@@ -373,7 +372,7 @@ PASS  XT4 ardsley: two lines on every row (ceiling (max) = lawful BSF x $125 wit
 PASS  XT5 ardsley: one brief file per finder row and no orphan briefs (0 files, 0 rows)
 PASS  XT6 ardsley: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 ardsley: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 ardsley: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {} = 0 of 0 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 ardsley: every parcel in a 6+ district is accounted for: 0 briefs + 0 yield-only + named set-asides {} = 0 of 0 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 ardsley: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-4 23, RO 6
 PASS  XT1 bedford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (87 briefs; districts ['CB', 'NB', 'PB-O', 'PB-R', 'VA'])
 PASS  XT2 bedford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (87/87)
@@ -382,7 +381,7 @@ PASS  XT4 bedford: two lines on every row (ceiling (max) = lawful BSF x $125 wit
 PASS  XT5 bedford: one brief file per finder row and no orphan briefs (87 files, 87 rows)
 PASS  XT6 bedford: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 bedford: release state matches town_release.json (released)
-PASS  XT8 bedford: every parcel in a 6+ district is accounted for: 87 briefs + named set-asides {'public / institutional / exempt': 16, 'existing apartment buildings (class-411 equivalent)': 13, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 371, 'below the minimum lot area for every 6+ form': 13, 'under 6 units as-of-right': 88} = 588 of 588 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 bedford: every parcel in a 6+ district is accounted for: 87 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 16, 'existing apartment buildings (class-411 equivalent)': 13, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 371, 'below the minimum lot area for every 6+ form': 13, 'under 6 units as-of-right': 88} = 588 of 588 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 bedford: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 briarcliff-manor: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 briarcliff-manor: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
@@ -391,7 +390,7 @@ PASS  XT4 briarcliff-manor: two lines on every row (ceiling (max) = lawful BSF x
 PASS  XT5 briarcliff-manor: one brief file per finder row and no orphan briefs (0 files, 0 rows)
 PASS  XT6 briarcliff-manor: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 briarcliff-manor: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 briarcliff-manor: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 5, 'under 6 units as-of-right': 131} = 136 of 136 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 briarcliff-manor: every parcel in a 6+ district is accounted for: 0 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 5, 'under 6 units as-of-right': 131} = 136 of 136 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 briarcliff-manor: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: B 5, RT4B 196, BT 1, EC 1, B1A 23
 PASS  XT1 bridgeport: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (7649 briefs; districts ['DX1', 'DX2', 'MX1', 'MX2', 'MXN', 'NX2', 'NX3', 'NX4', 'RX1', 'RX2'])
 PASS  XT2 bridgeport: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (7649/7649)
@@ -400,7 +399,7 @@ PASS  XT4 bridgeport: two lines on every row (ceiling (max) = lawful BSF x $125 
 PASS  XT5 bridgeport: one brief file per finder row and no orphan briefs (7649 files, 7649 rows)
 PASS  XT6 bridgeport: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 bridgeport: release state matches town_release.json (released)
-PASS  XT8 bridgeport: every parcel in a 6+ district is accounted for: 7649 briefs + named set-asides {'public / institutional / exempt': 567, 'condominium units / common elements': 166, 'existing apartment buildings (class-411 equivalent)': 685, 'NX1 Row route: street frontage not measured (units MISSING)': 5339, 'no parcel key on the parcel layer': 30, 'under 6 units as-of-right': 316} = 14722 of 14722 district parcels; 13 parcels without a district on the layer named
+PASS  XT8 bridgeport: every parcel in a 6+ district is accounted for: 7649 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 567, 'condominium units / common elements': 166, 'existing apartment buildings (class-411 equivalent)': 685, 'NX1 Row route: street frontage not measured (units MISSING)': 5339, 'no parcel key on the parcel layer': 30, 'under 6 units as-of-right': 316} = 14722 of 14722 district parcels; 13 parcels without a district on the layer named
 PASS  XT9 bridgeport: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 bronxville: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (45 briefs; districts ['Business A', 'Business B', 'Residence B', 'Residence C', 'Residence D'])
 PASS  XT2 bronxville: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (45/45)
@@ -409,7 +408,7 @@ PASS  XT4 bronxville: two lines on every row (ceiling (max) = lawful BSF x $125 
 PASS  XT5 bronxville: one brief file per finder row and no orphan briefs (45 files, 45 rows)
 PASS  XT6 bronxville: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 bronxville: release state matches town_release.json (released)
-PASS  XT8 bronxville: every parcel in a 6+ district is accounted for: 45 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 170, 'public / institutional / exempt': 21, 'under 6 units as-of-right': 32, 'below the minimum lot area for every 6+ form': 370, 'no parcel key on the parcel layer': 2} = 638 of 638 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 bronxville: every parcel in a 6+ district is accounted for: 45 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 170, 'public / institutional / exempt': 21, 'under 6 units as-of-right': 32, 'below the minimum lot area for every 6+ form': 370, 'no parcel key on the parcel layer': 2} = 638 of 638 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 bronxville: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 clifton: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (3 briefs; districts ['R-B2', 'R-B3'])
 PASS  XT2 clifton: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (3/3)
@@ -418,7 +417,7 @@ PASS  XT4 clifton: two lines on every row (ceiling (max) = lawful BSF x $125 wit
 PASS  XT5 clifton: one brief file per finder row and no orphan briefs (3 files, 3 rows)
 PASS  XT6 clifton: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 clifton: release state matches town_release.json (released)
-PASS  XT8 clifton: every parcel in a 6+ district is accounted for: 3 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 9, 'public / institutional / exempt': 4, 'below the minimum lot area for every 6+ form': 2511, 'under 6 units as-of-right': 6} = 2533 of 2533 district parcels; 2295 parcels without a district on the layer named
+PASS  XT8 clifton: every parcel in a 6+ district is accounted for: 3 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 9, 'public / institutional / exempt': 4, 'below the minimum lot area for every 6+ form': 2511, 'under 6 units as-of-right': 6} = 2533 of 2533 district parcels; 2295 parcels without a district on the layer named
 PASS  XT9 clifton: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: PD-3 168, B-A1 330, PRC 428, PSRC 47, PD-2 55, ASCH 8, PCRD 132
 PASS  XT1 cortlandt: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (33 briefs; districts ['DNO', 'MOD'])
 PASS  XT2 cortlandt: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (33/33)
@@ -427,7 +426,7 @@ PASS  XT4 cortlandt: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 cortlandt: one brief file per finder row and no orphan briefs (33 files, 33 rows)
 PASS  XT6 cortlandt: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 cortlandt: release state matches town_release.json (released)
-PASS  XT8 cortlandt: every parcel in a 6+ district is accounted for: 33 briefs + named set-asides {'public / institutional / exempt': 3, 'below the minimum lot area for every 6+ form': 20} = 56 of 56 district parcels; 8 parcels without a district on the layer named
+PASS  XT8 cortlandt: every parcel in a 6+ district is accounted for: 33 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 3, 'below the minimum lot area for every 6+ form': 20} = 56 of 56 district parcels; 8 parcels without a district on the layer named
 PASS  XT9 cortlandt: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: PVD 59, COND M-1 1
 PASS  XT1 croton-on-hudson: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 croton-on-hudson: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
@@ -436,7 +435,7 @@ PASS  XT4 croton-on-hudson: two lines on every row (ceiling (max) = lawful BSF x
 PASS  XT5 croton-on-hudson: one brief file per finder row and no orphan briefs (0 files, 0 rows)
 PASS  XT6 croton-on-hudson: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 croton-on-hudson: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 croton-on-hudson: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {'public / institutional / exempt': 1, 'existing apartment buildings (class-411 equivalent)': 1, 'below the minimum lot area for every 6+ form': 101, 'no parcel key on the parcel layer': 2} = 103 of 103 district parcels; 1 parcels without a district on the layer named
+PASS  XT8 croton-on-hudson: every parcel in a 6+ district is accounted for: 0 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 1, 'existing apartment buildings (class-411 equivalent)': 1, 'below the minimum lot area for every 6+ form': 101, 'no parcel key on the parcel layer': 2} = 103 of 103 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 croton-on-hudson: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: WDD 455
 PASS  XT1 danbury: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (997 briefs; districts ['D-TOD', 'MU-TOD', 'RH-3', 'RH3', 'RMF-10', 'RMF-4', 'RMF-6', 'RMF4', 'RR10'])
 PASS  XT2 danbury: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (997/997)
@@ -445,7 +444,7 @@ PASS  XT4 danbury: two lines on every row (ceiling (max) = lawful BSF x $125 wit
 PASS  XT5 danbury: one brief file per finder row and no orphan briefs (997 files, 997 rows)
 PASS  XT6 danbury: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 danbury: release state matches town_release.json (released)
-PASS  XT8 danbury: every parcel in a 6+ district is accounted for: 997 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 61, 'public / institutional / exempt': 113, 'under 6 units as-of-right': 4374, 'condominium units / common elements': 14} = 5559 of 5559 district parcels; 424 parcels without a district on the layer named
+PASS  XT8 danbury: every parcel in a 6+ district is accounted for: 997 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 61, 'public / institutional / exempt': 113, 'under 6 units as-of-right': 4374, 'condominium units / common elements': 14} = 5559 of 5559 district parcels; 424 parcels without a district on the layer named
 PASS  XT9 danbury: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: LCI4 4, LCI-40 36, CG20 340, MURM 5, RA2 1, RMF46 14, CG-20 38, RM12 161, CA80 89, CA-80 42, CN5 45, CL10 76, RMF1 440, RMF-1 30, CN-5 2, CRP 1, RM8 60, CL-10 2, CN20 20
 PASS  XT1 darien: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 darien: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
@@ -454,7 +453,7 @@ PASS  XT4 darien: two lines on every row (ceiling (max) = lawful BSF x $125 with
 PASS  XT5 darien: one brief file per finder row and no orphan briefs (0 files, 0 rows)
 PASS  XT6 darien: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 darien: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 darien: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {} = 0 of 0 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 darien: every parcel in a 6+ district is accounted for: 0 briefs + 0 yield-only + named set-asides {} = 0 of 0 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 darien: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 dobbs-ferry: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (163 briefs; districts ['B', 'CP', 'DB', 'DG', 'DT', 'MDR-H', 'MF-1', 'MF-2'])
 PASS  XT2 dobbs-ferry: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (163/163)
@@ -463,7 +462,7 @@ PASS  XT4 dobbs-ferry: two lines on every row (ceiling (max) = lawful BSF x $125
 PASS  XT5 dobbs-ferry: one brief file per finder row and no orphan briefs (163 files, 163 rows)
 PASS  XT6 dobbs-ferry: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 dobbs-ferry: release state matches town_release.json (released)
-PASS  XT8 dobbs-ferry: every parcel in a 6+ district is accounted for: 163 briefs + named set-asides {'public / institutional / exempt': 23, 'existing apartment buildings (class-411 equivalent)': 185, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 26, 'below the minimum lot area for every 6+ form': 128, 'under 6 units as-of-right': 28} = 553 of 553 district parcels; 1 parcels without a district on the layer named
+PASS  XT8 dobbs-ferry: every parcel in a 6+ district is accounted for: 163 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 23, 'existing apartment buildings (class-411 equivalent)': 185, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 26, 'below the minimum lot area for every 6+ form': 128, 'under 6 units as-of-right': 28} = 553 of 553 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 dobbs-ferry: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 eastchester: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (23 briefs; districts ['M1500', 'M350', 'M700', 'ORB', 'RTD'])
 PASS  XT2 eastchester: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (23/23)
@@ -472,7 +471,7 @@ PASS  XT4 eastchester: two lines on every row (ceiling (max) = lawful BSF x $125
 PASS  XT5 eastchester: one brief file per finder row and no orphan briefs (23 files, 23 rows)
 PASS  XT6 eastchester: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 eastchester: release state matches town_release.json (released)
-PASS  XT8 eastchester: every parcel in a 6+ district is accounted for: 23 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 248, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 31} = 305 of 305 district parcels; 12 parcels without a district on the layer named
+PASS  XT8 eastchester: every parcel in a 6+ district is accounted for: 23 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 248, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 31} = 305 of 305 district parcels; 12 parcels without a district on the layer named
 PASS  XT9 eastchester: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 edgewater: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (25 briefs; districts ['B-2', 'CBD', 'MXD-1', 'MXD-2', 'MXD-3', 'R-3', 'R-4', 'R-5'])
 PASS  XT2 edgewater: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (25/25)
@@ -481,7 +480,7 @@ PASS  XT4 edgewater: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 edgewater: one brief file per finder row and no orphan briefs (25 files, 25 rows)
 PASS  XT6 edgewater: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 edgewater: release state matches town_release.json (released)
-PASS  XT8 edgewater: every parcel in a 6+ district is accounted for: 25 briefs + named set-asides {'public / institutional / exempt': 4, 'existing apartment buildings (class-411 equivalent)': 12, 'condominium units / common elements': 792, 'riparian grant parcel (tidelands, land under the Hudson): not a buildable site without an NJDEP tidelands instrument; not priced': 4, 'below the minimum lot area for every 6+ form': 1979, 'under 6 units as-of-right': 16} = 2832 of 2832 district parcels; 304 parcels without a district on the layer named
+PASS  XT8 edgewater: every parcel in a 6+ district is accounted for: 25 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 4, 'existing apartment buildings (class-411 equivalent)': 12, 'condominium units / common elements': 792, 'riparian grant parcel (tidelands, land under the Hudson): not a buildable site without an NJDEP tidelands instrument; not priced': 4, 'below the minimum lot area for every 6+ form': 1979, 'under 6 units as-of-right': 16} = 2832 of 2832 district parcels; 304 parcels without a district on the layer named
 PASS  XT9 edgewater: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: SRH 2, SWR 239
 PASS  XT1 elmsford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (28 briefs; districts ['B', 'CBD', 'R-3'])
 PASS  XT2 elmsford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (28/28)
@@ -490,7 +489,7 @@ PASS  XT4 elmsford: two lines on every row (ceiling (max) = lawful BSF x $125 wi
 PASS  XT5 elmsford: one brief file per finder row and no orphan briefs (28 files, 28 rows)
 PASS  XT6 elmsford: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 elmsford: release state matches town_release.json (released)
-PASS  XT8 elmsford: every parcel in a 6+ district is accounted for: 28 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 2, 'NB special-permit route with a lawful yield (lot / 1,000 SF, §335-10.1B) but no floor-area envelope: no lawful BSF, so no town-stage price brief (D-21, Dec 27, 2026); the yields are recorded on the Wave 2 ledger': 6, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 4, 'below the minimum lot area for every 6+ form': 165, 'public / institutional / exempt': 4} = 209 of 209 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 elmsford: every parcel in a 6+ district is accounted for: 28 briefs + 6 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 2, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 4, 'below the minimum lot area for every 6+ form': 165, 'public / institutional / exempt': 4} = 209 of 209 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 elmsford: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: UNZONED 18
 PASS  XT1 fairfield: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 fairfield: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
@@ -499,7 +498,7 @@ PASS  XT4 fairfield: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 fairfield: one brief file per finder row and no orphan briefs (0 files, 0 rows)
 PASS  XT6 fairfield: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 fairfield: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 fairfield: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {"CAPPED §6.3.2 conversion: residential by conversion of an existing commercial building that was vacant or under 50% occupied for the prior year; yield is capped by the existing building's floor area, which is not in the parcel record: not printable": 421} = 421 of 421 district parcels; 54 parcels without a district on the layer named
+PASS  XT8 fairfield: every parcel in a 6+ district is accounted for: 0 briefs + 0 yield-only + named set-asides {"CAPPED §6.3.2 conversion: residential by conversion of an existing commercial building that was vacant or under 50% occupied for the prior year; yield is capped by the existing building's floor area, which is not in the parcel record: not printable": 421} = 421 of 421 district parcels; 54 parcels without a district on the layer named
 PASS  XT9 fairfield: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: CDBD/A 1, DCD/C 1, C/DCD 1
 PASS  XT1 fort-lee: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (9 briefs; districts ['C-1B', 'R-5A', 'R-6'])
 PASS  XT2 fort-lee: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (9/9)
@@ -508,7 +507,7 @@ PASS  XT4 fort-lee: two lines on every row (ceiling (max) = lawful BSF x $125 wi
 PASS  XT5 fort-lee: one brief file per finder row and no orphan briefs (9 files, 9 rows)
 PASS  XT6 fort-lee: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 fort-lee: release state matches town_release.json (released)
-PASS  XT8 fort-lee: every parcel in a 6+ district is accounted for: 9 briefs + named set-asides {'condominium units / common elements': 2453, 'existing apartment buildings (class-411 equivalent)': 18, 'public / institutional / exempt': 2, 'below the minimum lot area for every 6+ form': 472} = 2954 of 2954 district parcels; 1581 parcels without a district on the layer named
+PASS  XT8 fort-lee: every parcel in a 6+ district is accounted for: 9 briefs + 0 yield-only + named set-asides {'condominium units / common elements': 2453, 'existing apartment buildings (class-411 equivalent)': 18, 'public / institutional / exempt': 2, 'below the minimum lot area for every 6+ form': 472} = 2954 of 2954 district parcels; 1581 parcels without a district on the layer named
 PASS  XT9 fort-lee: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: CHAIN-AREA HOLD 51, R-7A 24, D-5 10, D-3 7, C-3 65, R-12 439, C-3/D-1 157, R-7B 7, R-8 3, C-1A 12
 PASS  XT1 greenburgh: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (29 briefs; districts ['CA', 'M-14', 'M-174', 'M-6'])
 PASS  XT2 greenburgh: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (29/29)
@@ -517,7 +516,7 @@ PASS  XT4 greenburgh: two lines on every row (ceiling (max) = lawful BSF x $125 
 PASS  XT5 greenburgh: one brief file per finder row and no orphan briefs (29 files, 29 rows)
 PASS  XT6 greenburgh: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 greenburgh: release state matches town_release.json (released)
-PASS  XT8 greenburgh: every parcel in a 6+ district is accounted for: 29 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 2091, 'public / institutional / exempt': 12, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 7, 'below the minimum lot area for every 6+ form': 191, 'under 6 units as-of-right': 6} = 2336 of 2336 district parcels; 12 parcels without a district on the layer named
+PASS  XT8 greenburgh: every parcel in a 6+ district is accounted for: 29 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 2091, 'public / institutional / exempt': 12, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 7, 'below the minimum lot area for every 6+ form': 191, 'under 6 units as-of-right': 6} = 2336 of 2336 district parcels; 12 parcels without a district on the layer named
 PASS  XT9 greenburgh: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 greenwich: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (285 briefs; districts ['CGB', 'CGBR', 'GB', 'GBO', 'LB', 'LBR-2'])
 PASS  XT2 greenwich: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (285/285)
@@ -526,7 +525,7 @@ PASS  XT4 greenwich: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 greenwich: one brief file per finder row and no orphan briefs (285 files, 285 rows)
 PASS  XT6 greenwich: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 greenwich: release state matches town_release.json (released)
-PASS  XT8 greenwich: every parcel in a 6+ district is accounted for: 285 briefs + named set-asides {'nursing-home conversion route only: an existing, vacant nursing home converted by Summary Review; no new-construction yield; site-specific (no nursing home identified on this parcel record)': 11876, 'condominium units / common elements': 6, 'public / institutional / exempt': 30, 'under 6 units as-of-right': 559} = 12756 of 12756 district parcels; 22 parcels without a district on the layer named
+PASS  XT8 greenwich: every parcel in a 6+ district is accounted for: 285 briefs + 0 yield-only + named set-asides {'nursing-home conversion route only: an existing, vacant nursing home converted by Summary Review; no new-construction yield; site-specific (no nursing home identified on this parcel record)': 11876, 'condominium units / common elements': 6, 'public / institutional / exempt': 30, 'under 6 units as-of-right': 559} = 12756 of 12756 district parcels; 22 parcels without a district on the layer named
 PASS  XT9 greenwich: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-PHD-E 9, RA-C4 147, R-C12 6, RA-C2 71, BEX-50 1, RA-CC4 1, RA-CC4-HO 33, RA-C1 26, R-C7 11, R-PHD-SU 8, zz 3, RC-12-HO 3, P 6, RC-7-HO 2, GB-IND-RE 2, R-PR 17, H-1 2, H-2 2, R-C20 6, LBR 1, W 1, RC-20-HO 1
 PASS  XT1 harrison: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['GA', 'MF', 'MFR'])
 PASS  XT2 harrison: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
@@ -535,7 +534,7 @@ PASS  XT4 harrison: two lines on every row (ceiling (max) = lawful BSF x $125 wi
 PASS  XT5 harrison: one brief file per finder row and no orphan briefs (32 files, 32 rows)
 PASS  XT6 harrison: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 harrison: release state matches town_release.json (released)
-PASS  XT8 harrison: every parcel in a 6+ district is accounted for: 32 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 105, 'public / institutional / exempt': 3, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'under 6 units as-of-right': 4, 'below the minimum lot area for every 6+ form': 13} = 158 of 158 district parcels; 2 parcels without a district on the layer named
+PASS  XT8 harrison: every parcel in a 6+ district is accounted for: 32 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 105, 'public / institutional / exempt': 3, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'under 6 units as-of-right': 4, 'below the minimum lot area for every 6+ form': 13} = 158 of 158 district parcels; 2 parcels without a district on the layer named
 PASS  XT9 harrison: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 hastings-on-hudson: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (82 briefs; districts ['CC', 'MR-1.5', 'MR-2.5', 'MR-C', 'MR-O'])
 PASS  XT2 hastings-on-hudson: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (82/82)
@@ -544,7 +543,7 @@ PASS  XT4 hastings-on-hudson: two lines on every row (ceiling (max) = lawful BSF
 PASS  XT5 hastings-on-hudson: one brief file per finder row and no orphan briefs (82 files, 82 rows)
 PASS  XT6 hastings-on-hudson: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 hastings-on-hudson: release state matches town_release.json (released)
-PASS  XT8 hastings-on-hudson: every parcel in a 6+ district is accounted for: 82 briefs + named set-asides {'public / institutional / exempt': 15, 'existing apartment buildings (class-411 equivalent)': 223, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 12, 'under 6 units as-of-right': 60, 'below the minimum lot area for every 6+ form': 69} = 461 of 461 district parcels; 3 parcels without a district on the layer named
+PASS  XT8 hastings-on-hudson: every parcel in a 6+ district is accounted for: 82 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 15, 'existing apartment buildings (class-411 equivalent)': 223, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 12, 'under 6 units as-of-right': 60, 'below the minimum lot area for every 6+ form': 69} = 461 of 461 district parcels; 3 parcels without a district on the layer named
 PASS  XT9 hastings-on-hudson: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 hoboken: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (76 briefs; districts ['C-2', 'R-1', 'R-2', 'R-3'])
 PASS  XT2 hoboken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (76/76)
@@ -553,7 +552,7 @@ PASS  XT4 hoboken: two lines on every row (ceiling (max) = lawful BSF x $125 wit
 PASS  XT5 hoboken: one brief file per finder row and no orphan briefs (76 files, 76 rows)
 PASS  XT6 hoboken: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 hoboken: release state matches town_release.json (released)
-PASS  XT8 hoboken: every parcel in a 6+ district is accounted for: 76 briefs + named set-asides {'public / institutional / exempt': 90, 'condominium units / common elements': 525, 'existing apartment buildings (class-411 equivalent)': 91, 'under 6 units as-of-right': 1001, 'below the minimum lot area for every 6+ form': 10461} = 12244 of 12244 district parcels; 85 parcels without a district on the layer named
+PASS  XT8 hoboken: every parcel in a 6+ district is accounted for: 76 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 90, 'condominium units / common elements': 525, 'existing apartment buildings (class-411 equivalent)': 91, 'under 6 units as-of-right': 1001, 'below the minimum lot area for every 6+ form': 10461} = 12244 of 12244 district parcels; 85 parcels without a district on the layer named
 PASS  XT9 hoboken: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: C-3 1290, RPA 1587, C-1 119, C-4 1, UD 12
 PASS  XT1 irvington: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 irvington: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
@@ -562,7 +561,7 @@ PASS  XT4 irvington: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 irvington: one brief file per finder row and no orphan briefs (0 files, 0 rows)
 PASS  XT6 irvington: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 irvington: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 irvington: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 4, 'below the minimum lot area for every 6+ form': 69} = 73 of 73 district parcels; 1 parcels without a district on the layer named
+PASS  XT8 irvington: every parcel in a 6+ district is accounted for: 0 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 4, 'below the minimum lot area for every 6+ form': 69} = 73 of 73 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 irvington: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: B 110, I 8
 PASS  XT1 jersey-city: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (874 briefs; districts ['NC-1', 'NC-2', 'R-2', 'R-3', 'RC-1', 'RC-2', 'RC-3', 'WPD'])
 PASS  XT2 jersey-city: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (874/874)
@@ -571,7 +570,7 @@ PASS  XT4 jersey-city: two lines on every row (ceiling (max) = lawful BSF x $125
 PASS  XT5 jersey-city: one brief file per finder row and no orphan briefs (874 files, 874 rows)
 PASS  XT6 jersey-city: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 jersey-city: release state matches town_release.json (released)
-PASS  XT8 jersey-city: every parcel in a 6+ district is accounted for: 874 briefs + named set-asides {'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 4, 'existing apartment buildings (class-411 equivalent)': 288, 'public / institutional / exempt': 143, 'condominium units / common elements': 1680, 'below the minimum lot area for every 6+ form': 3550, 'under 6 units as-of-right': 1300} = 7839 of 7839 district parcels; 66 parcels without a district on the layer named
+PASS  XT8 jersey-city: every parcel in a 6+ district is accounted for: 874 briefs + 0 yield-only + named set-asides {'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 4, 'existing apartment buildings (class-411 equivalent)': 288, 'public / institutional / exempt': 143, 'condominium units / common elements': 1680, 'below the minimum lot area for every 6+ form': 3550, 'under 6 units as-of-right': 1300} = 7839 of 7839 district parcels; 66 parcels without a district on the layer named
 PASS  XT9 jersey-city: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: N.J.S.E.A. 252, Summit Avenue 48, Tonnele Avenue Light Industrial 1, Cambridge North 29, Central Avenue Block 2901 24, 325 Palisade 59, Scatter Site RDP 4, Beacon Avenue 17, Hopkins and Central 3, Hoboken Avenue 6, Jersey Avenue Park 53, Jersey Avenue Light Rail 427, Journal Square 2060 1368, St. John's 843, Jersey Avenue Tenth Street 90, Enos Jones 156, Holland Tunnel 10, Newport 1413, Hackensack River Edge RDP 26, Ninth Street II 62, Ninth Street 132, Hamilton Square 131, Betz Brewery 2, Fayette-Broadway 10, Sixth Street Embankment 13, Grove Street N.D.P. 137, Luis Munoz Marin 16, Block 10102 2, Sip Avenue Gateway 61, Merseles Street 56, Village 209, School #2 32, 8 Erie 32, Henderson Street South 7, 174 Newark Avenue 1, Newark Ave RDP 42, 244 Bay Street 1, Powerhouse 1392, Morgan Grove Marin 25, Laurel Saddlewood 39, Paulus Hook 2, Exchange Place 7, Exchange Place North 477, Harsimus Cove Station 1110, Block 11606 1, Montgomery Street 167, Montgomery Gateway 128, Dixon Crucible 503, Wayne Street 7, Grove and Mercer 29, Majestic Theater 54, Grove Street Station 1, Columbus Corner 5, Block 239 Lot 47 1, Grove Street II 70, Gregory Park 6, Block 13102 3, McGinley Square 42, Armory 1, The Beacon 340, Bates Street 50, Bright and Varick 1, Bright Street RDP 72, Liberty Harbor North 1100, Grand Jersey 45, Majestic Theater II 4, Grand Street 26, Tidewater 413, Colgate 1507, 1 Exchange Place 1, Boland Street RDP 45, Jackson Hill 595, Summit and Fairmount 3, Morris Canal 1394, Lafayette Park 148, Liberty Harbor 110, Marine Industrial 3, Boyd McGuiness Park 7, 23-25 Duncan RDP 25, Western Gateway 5, Communipaw West Community Center 2, Jackson Avenue 87, Green Villa 134, 826 Ocean 1, Canal Crossing 109, Water Street 206, Route 440 - Culver 50, West Side Ave 102, NJCU West Campus 22, Bayfront I 18, Ocean/Bayview 203, Garfield Ave 17, Caven Point 921, Claremont Industrial 21, Turnkey 191, Droyers Point 1420, Chapel Avenue Industrial Park 11, Greenville Industrial 66, Ocean Avenue South 103, Republic Container 118
 PASS  XT1 larchmont: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (68 briefs; districts ['MF', 'RB', 'RC'])
 PASS  XT2 larchmont: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (68/68)
@@ -580,7 +579,7 @@ PASS  XT4 larchmont: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 larchmont: one brief file per finder row and no orphan briefs (68 files, 68 rows)
 PASS  XT6 larchmont: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 larchmont: release state matches town_release.json (released)
-PASS  XT8 larchmont: every parcel in a 6+ district is accounted for: 68 briefs + named set-asides {'public / institutional / exempt': 11, 'existing apartment buildings (class-411 equivalent)': 6, 'under 6 units as-of-right': 128} = 213 of 213 district parcels; 5 parcels without a district on the layer named
+PASS  XT8 larchmont: every parcel in a 6+ district is accounted for: 68 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 11, 'existing apartment buildings (class-411 equivalent)': 6, 'under 6 units as-of-right': 128} = 213 of 213 district parcels; 5 parcels without a district on the layer named
 PASS  XT9 larchmont: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 mamaroneck: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (28 briefs; districts ['MMT:B-R', 'MMT:R-TA', 'MMV:RM-2', 'MMV:RM-3'])
 PASS  XT2 mamaroneck: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (28/28)
@@ -589,7 +588,7 @@ PASS  XT4 mamaroneck: two lines on every row (ceiling (max) = lawful BSF x $125 
 PASS  XT5 mamaroneck: one brief file per finder row and no orphan briefs (28 files, 28 rows)
 PASS  XT6 mamaroneck: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 mamaroneck: release state matches town_release.json (released)
-PASS  XT8 mamaroneck: every parcel in a 6+ district is accounted for: 28 briefs + named set-asides {'public / institutional / exempt': 4, 'existing apartment buildings (class-411 equivalent)': 71, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 7, 'below the minimum lot area for every 6+ form': 186, 'under 6 units as-of-right': 463} = 759 of 759 district parcels; 18 parcels without a district on the layer named
+PASS  XT8 mamaroneck: every parcel in a 6+ district is accounted for: 28 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 4, 'existing apartment buildings (class-411 equivalent)': 71, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 7, 'below the minimum lot area for every 6+ form': 186, 'under 6 units as-of-right': 463} = 759 of 759 district parcels; 18 parcels without a district on the layer named
 PASS  XT9 mamaroneck: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: MMV:RM-1/P 2, MMV:R-4F/P 12, MMV:RM-SC 1
 PASS  XT1 montclair: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (80 briefs; districts ['C-1', 'C-3', 'N-C', 'OR-3', 'OR-4', 'R-3'])
 PASS  XT2 montclair: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (80/80)
@@ -598,7 +597,7 @@ PASS  XT4 montclair: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 montclair: one brief file per finder row and no orphan briefs (80 files, 80 rows)
 PASS  XT6 montclair: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 montclair: release state matches town_release.json (released)
-PASS  XT8 montclair: every parcel in a 6+ district is accounted for: 80 briefs + named set-asides {'condominium units / common elements': 625, 'existing apartment buildings (class-411 equivalent)': 27, 'public / institutional / exempt': 35, 'under 6 units as-of-right': 42, 'below the minimum lot area for every 6+ form': 944} = 1753 of 1753 district parcels; 11 parcels without a district on the layer named
+PASS  XT8 montclair: every parcel in a 6+ district is accounted for: 80 briefs + 0 yield-only + named set-asides {'condominium units / common elements': 625, 'existing apartment buildings (class-411 equivalent)': 27, 'public / institutional / exempt': 35, 'under 6 units as-of-right': 42, 'below the minimum lot area for every 6+ form': 944} = 1753 of 1753 district parcels; 11 parcels without a district on the layer named
 PASS  XT9 montclair: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-A 174, C-2 78
 PASS  XT1 mount-kisco: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (16 briefs; districts ['CN', 'RM-10', 'RM-12', 'RM-29'])
 PASS  XT2 mount-kisco: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (16/16)
@@ -607,7 +606,7 @@ PASS  XT4 mount-kisco: two lines on every row (ceiling (max) = lawful BSF x $125
 PASS  XT5 mount-kisco: one brief file per finder row and no orphan briefs (16 files, 16 rows)
 PASS  XT6 mount-kisco: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 mount-kisco: release state matches town_release.json (released)
-PASS  XT8 mount-kisco: every parcel in a 6+ district is accounted for: 16 briefs + named set-asides {'no parcel key on the parcel layer': 9, 'existing apartment buildings (class-411 equivalent)': 16, 'public / institutional / exempt': 1, 'below the minimum lot area for every 6+ form': 676, 'under 6 units as-of-right': 8} = 717 of 717 district parcels; 4 parcels without a district on the layer named
+PASS  XT8 mount-kisco: every parcel in a 6+ district is accounted for: 16 briefs + 0 yield-only + named set-asides {'no parcel key on the parcel layer': 9, 'existing apartment buildings (class-411 equivalent)': 16, 'public / institutional / exempt': 1, 'below the minimum lot area for every 6+ form': 676, 'under 6 units as-of-right': 8} = 717 of 717 district parcels; 4 parcels without a district on the layer named
 PASS  XT9 mount-kisco: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: PRD 177
 PASS  XT1 mount-pleasant: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 mount-pleasant: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
@@ -616,7 +615,7 @@ PASS  XT4 mount-pleasant: two lines on every row (ceiling (max) = lawful BSF x $
 PASS  XT5 mount-pleasant: one brief file per finder row and no orphan briefs (0 files, 0 rows)
 PASS  XT6 mount-pleasant: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 mount-pleasant: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 mount-pleasant: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {'no parcel key on the parcel layer': 1, 'below the minimum lot area for every 6+ form': 190} = 190 of 190 district parcels; 2 parcels without a district on the layer named
+PASS  XT8 mount-pleasant: every parcel in a 6+ district is accounted for: 0 briefs + 0 yield-only + named set-asides {'no parcel key on the parcel layer': 1, 'below the minimum lot area for every 6+ form': 190} = 190 of 190 district parcels; 2 parcels without a district on the layer named
 PASS  XT9 mount-pleasant: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: C-GC 60, PRDH-T1 57
 PASS  XT1 new-canaan: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (64 briefs; districts ['BUSA', 'BUSB', 'BUSC'])
 PASS  XT2 new-canaan: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (64/64)
@@ -625,7 +624,7 @@ PASS  XT4 new-canaan: two lines on every row (ceiling (max) = lawful BSF x $125 
 PASS  XT5 new-canaan: one brief file per finder row and no orphan briefs (64 files, 64 rows)
 PASS  XT6 new-canaan: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 new-canaan: release state matches town_release.json (released)
-PASS  XT8 new-canaan: every parcel in a 6+ district is accounted for: 64 briefs + named set-asides {'Retail Zone (Village District), regulations as amended effective July 1, 2026: mixed-use dwelling units by Summary Review (§4.2.C.13), no unit on the first floor, and the code states no FAR (§4.4.A: None), no density and no coverage for the Retail Zone; transit community middle housing is capped at 9 units per property with coverage set by the §3.5.D residence table (§4.2.C.14; §4.4.A), not modeled: no lawful envelope is printable': 91, 'public / institutional / exempt': 6, 'under 6 units as-of-right': 26, 'below the minimum lot area for every 6+ form': 28} = 215 of 215 district parcels; 112 parcels without a district on the layer named
+PASS  XT8 new-canaan: every parcel in a 6+ district is accounted for: 64 briefs + 0 yield-only + named set-asides {'Retail Zone (Village District), regulations as amended effective July 1, 2026: mixed-use dwelling units by Summary Review (§4.2.C.13), no unit on the first floor, and the code states no FAR (§4.4.A: None), no density and no coverage for the Retail Zone; transit community middle housing is capped at 9 units per property with coverage set by the §3.5.D residence table (§4.2.C.14; §4.4.A), not modeled: no lawful envelope is printable': 91, 'public / institutional / exempt': 6, 'under 6 units as-of-right': 26, 'below the minimum lot area for every 6+ form': 28} = 215 of 215 district parcels; 112 parcels without a district on the layer named
 PASS  XT9 new-canaan: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: 600 412, 900 432, 730 48, 500 9, 700 23, 300 8, B-RE 1, 950 2, 850 8
 PASS  XT1 new-castle: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (4 briefs; districts ['MFR-M'])
 PASS  XT2 new-castle: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (4/4)
@@ -634,7 +633,7 @@ PASS  XT4 new-castle: two lines on every row (ceiling (max) = lawful BSF x $125 
 PASS  XT5 new-castle: one brief file per finder row and no orphan briefs (4 files, 4 rows)
 PASS  XT6 new-castle: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 new-castle: release state matches town_release.json (released)
-PASS  XT8 new-castle: every parcel in a 6+ district is accounted for: 4 briefs + named set-asides {'B-R apartments only in buildings also used for nonresidential purposes, each unit 300 to 1,000 SF and no more than 30% of the building (H(6)(b)); no per-unit density and no coverage cap in the code, so yield turns on yards and parking not modeled here: not printable': 116, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 144, 'below the minimum lot area for every 6+ form': 38} = 302 of 302 district parcels; 2 parcels without a district on the layer named
+PASS  XT8 new-castle: every parcel in a 6+ district is accounted for: 4 briefs + 0 yield-only + named set-asides {'B-R apartments only in buildings also used for nonresidential purposes, each unit 300 to 1,000 SF and no more than 30% of the building (H(6)(b)); no per-unit density and no coverage cap in the code, so yield turns on yards and parking not modeled here: not printable': 116, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 144, 'below the minimum lot area for every 6+ form': 38} = 302 of 302 district parcels; 2 parcels without a district on the layer named
 PASS  XT9 new-castle: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: MFPD 315, B-RP 45, B-D 5, MFR-M/I-P 87
 PASS  XT1 newark: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (1716 briefs; districts ['C-1', 'C-2', 'C-3', 'INST', 'MX-1', 'MX-2', 'MX-3', 'R-4', 'R-5', 'R-6', 'RDV-CO', 'RDV-FM-B', 'RDV-GEK', 'RDV-JF', 'RDV-JF-VB'])
 PASS  XT2 newark: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (1716/1716)
@@ -643,7 +642,7 @@ PASS  XT4 newark: two lines on every row (ceiling (max) = lawful BSF x $125 with
 PASS  XT5 newark: one brief file per finder row and no orphan briefs (1716 files, 1716 rows)
 PASS  XT6 newark: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 newark: release state matches town_release.json (released)
-PASS  XT8 newark: every parcel in a 6+ district is accounted for: 1716 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 288, 'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 16, 'public / institutional / exempt': 433, 'below the minimum lot area for every 6+ form': 4174} = 6627 of 6627 district parcels; 65 parcels without a district on the layer named
+PASS  XT8 newark: every parcel in a 6+ district is accounted for: 1716 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 288, 'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 16, 'public / institutional / exempt': 433, 'below the minimum lot area for every 6+ form': 4174} = 6627 of 6627 district parcels; 65 parcels without a district on the layer named
 PASS  XT9 newark: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-3 12329
 PASS  XT1 north-castle: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (9 briefs; districts ['CB-A', 'R-MF', 'R-MF-A', 'R-MF-SS'])
 PASS  XT2 north-castle: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (9/9)
@@ -652,7 +651,7 @@ PASS  XT4 north-castle: two lines on every row (ceiling (max) = lawful BSF x $12
 PASS  XT5 north-castle: one brief file per finder row and no orphan briefs (9 files, 9 rows)
 PASS  XT6 north-castle: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 north-castle: release state matches town_release.json (released)
-PASS  XT8 north-castle: every parcel in a 6+ district is accounted for: 9 briefs + named set-asides {'public / institutional / exempt': 2, 'no parcel key on the parcel layer': 1, 'under 6 units as-of-right': 233, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 10} = 254 of 254 district parcels; 9 parcels without a district on the layer named
+PASS  XT8 north-castle: every parcel in a 6+ district is accounted for: 9 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 2, 'no parcel key on the parcel layer': 1, 'under 6 units as-of-right': 233, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 10} = 254 of 254 district parcels; 9 parcels without a district on the layer named
 PASS  XT9 north-castle: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-MF-SCH 16
 PASS  XT1 norwalk: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (161 briefs; districts ['CD-3', 'CD-3C', 'CD-3W', 'CD-4', 'CD-4W'])
 PASS  XT2 norwalk: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (161/161)
@@ -661,7 +660,7 @@ PASS  XT4 norwalk: two lines on every row (ceiling (max) = lawful BSF x $125 wit
 PASS  XT5 norwalk: one brief file per finder row and no orphan briefs (161 files, 161 rows)
 PASS  XT6 norwalk: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 norwalk: release state matches town_release.json (released)
-PASS  XT8 norwalk: every parcel in a 6+ district is accounted for: 161 briefs + named set-asides {'public / institutional / exempt': 35, 'no parcel key on the parcel layer': 2378, 'condominium units / common elements': 43, 'existing apartment buildings (class-411 equivalent)': 60, 'under 6 units as-of-right': 103} = 402 of 402 district parcels; 93 parcels without a district on the layer named
+PASS  XT8 norwalk: every parcel in a 6+ district is accounted for: 161 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 35, 'no parcel key on the parcel layer': 2378, 'condominium units / common elements': 43, 'existing apartment buildings (class-411 equivalent)': 60, 'under 6 units as-of-right': 103} = 402 of 402 district parcels; 93 parcels without a district on the layer named
 PASS  XT9 norwalk: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 ossining: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (21 briefs; districts ['OST:GB', 'OST:MF', 'OST:NC'])
 PASS  XT2 ossining: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (21/21)
@@ -670,7 +669,7 @@ PASS  XT4 ossining: two lines on every row (ceiling (max) = lawful BSF x $125 wi
 PASS  XT5 ossining: one brief file per finder row and no orphan briefs (21 files, 21 rows)
 PASS  XT6 ossining: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 ossining: release state matches town_release.json (released)
-PASS  XT8 ossining: every parcel in a 6+ district is accounted for: 21 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 23, 'public / institutional / exempt': 3, 'below the minimum lot area for every 6+ form': 686, 'under 6 units as-of-right': 12} = 745 of 745 district parcels; 2 parcels without a district on the layer named
+PASS  XT8 ossining: every parcel in a 6+ district is accounted for: 21 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 23, 'public / institutional / exempt': 3, 'below the minimum lot area for every 6+ form': 686, 'under 6 units as-of-right': 12} = 745 of 745 district parcels; 2 parcels without a district on the layer named
 PASS  XT9 ossining: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: OSV:NC-2 95, OSV:NC-1 48, OSV:CDD 26, OSV:PW-a 7, OSV:PW-b 45, OSV:VC 234, OSV:SP-n 33, OSV:PW-c 30, OSV:IR 9, OSV:P-O 60, OST:O-RM 7
 PASS  XT1 pelham: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (32 briefs; districts ['Bus-1', 'Bus-2', 'Res M', 'Res M-1'])
 PASS  XT2 pelham: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (32/32)
@@ -679,7 +678,7 @@ PASS  XT4 pelham: two lines on every row (ceiling (max) = lawful BSF x $125 with
 PASS  XT5 pelham: one brief file per finder row and no orphan briefs (32 files, 32 rows)
 PASS  XT6 pelham: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 pelham: release state matches town_release.json (released)
-PASS  XT8 pelham: every parcel in a 6+ district is accounted for: 32 briefs + named set-asides {'public / institutional / exempt': 6, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 70, 'existing apartment buildings (class-411 equivalent)': 7, 'under 6 units as-of-right': 15, 'below the minimum lot area for every 6+ form': 60} = 190 of 190 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 pelham: every parcel in a 6+ district is accounted for: 32 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 6, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 70, 'existing apartment buildings (class-411 equivalent)': 7, 'under 6 units as-of-right': 15, 'below the minimum lot area for every 6+ form': 60} = 190 of 190 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 pelham: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 pleasantville: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (64 briefs; districts ['A-1'])
 PASS  XT2 pleasantville: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (64/64)
@@ -688,7 +687,7 @@ PASS  XT4 pleasantville: two lines on every row (ceiling (max) = lawful BSF x $1
 PASS  XT5 pleasantville: one brief file per finder row and no orphan briefs (64 files, 64 rows)
 PASS  XT6 pleasantville: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 pleasantville: release state matches town_release.json (released)
-PASS  XT8 pleasantville: every parcel in a 6+ district is accounted for: 64 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 10, 'no parcel key on the parcel layer': 4, 'public / institutional / exempt': 16, 'below the minimum lot area for every 6+ form': 170, 'under 6 units as-of-right': 26} = 286 of 286 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 pleasantville: every parcel in a 6+ district is accounted for: 64 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 10, 'no parcel key on the parcel layer': 4, 'public / institutional / exempt': 16, 'below the minimum lot area for every 6+ form': 170, 'under 6 units as-of-right': 26} = 286 of 286 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 pleasantville: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: C-O 74, R-PO 23, RO-2 32
 PASS  XT1 ridgefield: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (0 briefs; districts [])
 PASS  XT2 ridgefield: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (0/0)
@@ -697,7 +696,7 @@ PASS  XT4 ridgefield: two lines on every row (ceiling (max) = lawful BSF x $125 
 PASS  XT5 ridgefield: one brief file per finder row and no orphan briefs (0 files, 0 rows)
 PASS  XT6 ridgefield: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 ridgefield: release state matches town_release.json (HELD: not live until Muse verifies and Nikko releases)
-PASS  XT8 ridgefield: every parcel in a 6+ district is accounted for: 0 briefs + named set-asides {} = 0 of 0 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 ridgefield: every parcel in a 6+ district is accounted for: 0 briefs + 0 yield-only + named set-asides {} = 0 of 0 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 ridgefield: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: none
 PASS  XT1 rye: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (21 briefs; districts ['B-2', 'RA-1', 'RA-2', 'RA-3', 'RA-4'])
 PASS  XT2 rye: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (21/21)
@@ -706,7 +705,7 @@ PASS  XT4 rye: two lines on every row (ceiling (max) = lawful BSF x $125 with th
 PASS  XT5 rye: one brief file per finder row and no orphan briefs (21 files, 21 rows)
 PASS  XT6 rye: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 rye: release state matches town_release.json (released)
-PASS  XT8 rye: every parcel in a 6+ district is accounted for: 21 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 55, 'public / institutional / exempt': 6, 'under 6 units as-of-right': 425} = 507 of 507 district parcels; 12 parcels without a district on the layer named
+PASS  XT8 rye: every parcel in a 6+ district is accounted for: 21 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 55, 'public / institutional / exempt': 6, 'under 6 units as-of-right': 425} = 507 of 507 district parcels; 12 parcels without a district on the layer named
 PASS  XT9 rye: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: B-1 164, RA-5 2, RFWP 23
 PASS  XT1 scarsdale: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (26 briefs; districts ['Business A', 'PUD-1.0', 'VCO-0.8', 'VCO-2.0', 'VCR-2.0'])
 PASS  XT2 scarsdale: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (26/26)
@@ -715,7 +714,7 @@ PASS  XT4 scarsdale: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 scarsdale: one brief file per finder row and no orphan briefs (26 files, 26 rows)
 PASS  XT6 scarsdale: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 scarsdale: release state matches town_release.json (released)
-PASS  XT8 scarsdale: every parcel in a 6+ district is accounted for: 26 briefs + named set-asides {'public / institutional / exempt': 7, 'under 6 units as-of-right': 85} = 118 of 118 district parcels; 25 parcels without a district on the layer named
+PASS  XT8 scarsdale: every parcel in a 6+ district is accounted for: 26 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 7, 'under 6 units as-of-right': 85} = 118 of 118 district parcels; 25 parcels without a district on the layer named
 PASS  XT9 scarsdale: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: B-P 2, Bus C 1, Residence C 2
 PASS  XT1 sleepy-hollow: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (93 briefs; districts ['C-2', 'R-5'])
 PASS  XT2 sleepy-hollow: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (93/93)
@@ -724,7 +723,7 @@ PASS  XT4 sleepy-hollow: two lines on every row (ceiling (max) = lawful BSF x $1
 PASS  XT5 sleepy-hollow: one brief file per finder row and no orphan briefs (93 files, 93 rows)
 PASS  XT6 sleepy-hollow: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 sleepy-hollow: release state matches town_release.json (released)
-PASS  XT8 sleepy-hollow: every parcel in a 6+ district is accounted for: 93 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 38, 'public / institutional / exempt': 14, 'no parcel key on the parcel layer': 3, 'under 6 units as-of-right': 440, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 2} = 587 of 587 district parcels; 2 parcels without a district on the layer named
+PASS  XT8 sleepy-hollow: every parcel in a 6+ district is accounted for: 93 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 38, 'public / institutional / exempt': 14, 'no parcel key on the parcel layer': 3, 'under 6 units as-of-right': 440, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 2} = 587 of 587 district parcels; 2 parcels without a district on the layer named
 PASS  XT9 sleepy-hollow: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: C-1 50, UNZONED 7, W 1, SPR 1
 PASS  XT1 somers: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (2 briefs; districts ['PH'])
 PASS  XT2 somers: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (2/2)
@@ -733,7 +732,7 @@ PASS  XT4 somers: two lines on every row (ceiling (max) = lawful BSF x $125 with
 PASS  XT5 somers: one brief file per finder row and no orphan briefs (2 files, 2 rows)
 PASS  XT6 somers: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 somers: release state matches town_release.json (released)
-PASS  XT8 somers: every parcel in a 6+ district is accounted for: 2 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 4, 'public / institutional / exempt': 1, 'under 6 units as-of-right': 6} = 13 of 13 district parcels; 4 parcels without a district on the layer named
+PASS  XT8 somers: every parcel in a 6+ district is accounted for: 2 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 4, 'public / institutional / exempt': 1, 'under 6 units as-of-right': 6} = 13 of 13 district parcels; 4 parcels without a district on the layer named
 PASS  XT9 somers: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: MFR-BP 6, NS 68, BC 10, CS 10, MFR-H 122
 PASS  XT1 stamford: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (553 briefs; districts ['C-B', 'C-C', 'C-G1', 'C-G2', 'C-I', 'C-L', 'C-N', 'NX-D', 'R-5', 'R-H', 'R-HD', 'R-MF', 'RM-1', 'TCD-D', 'V-C1', 'V-C2'])
 PASS  XT2 stamford: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (553/553)
@@ -742,7 +741,7 @@ PASS  XT4 stamford: two lines on every row (ceiling (max) = lawful BSF x $125 wi
 PASS  XT5 stamford: one brief file per finder row and no orphan briefs (553 files, 553 rows)
 PASS  XT6 stamford: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 stamford: release state matches town_release.json (released)
-PASS  XT8 stamford: every parcel in a 6+ district is accounted for: 553 briefs + named set-asides {'public / institutional / exempt': 105, 'condominium units / common elements': 164, 'existing apartment buildings (class-411 equivalent)': 127, 'under 6 units as-of-right': 1377, 'below the minimum lot area for every 6+ form': 2168} = 4494 of 4494 district parcels; 24 parcels without a district on the layer named
+PASS  XT8 stamford: every parcel in a 6+ district is accounted for: 553 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 105, 'condominium units / common elements': 164, 'existing apartment buildings (class-411 equivalent)': 127, 'under 6 units as-of-right': 1377, 'below the minimum lot area for every 6+ form': 2168} = 4494 of 4494 district parcels; 24 parcels without a district on the layer named
 PASS  XT9 stamford: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: NO-RECORD 64, CMC 15, M-L 130, HT-D 11, MX-D 29, P-D 6, MRD-D 8, HCD-D 6, M-D 5, C-WD 15, SRD-N 1, SRD-S 13, DW-D 5
 PASS  XT1 tarrytown: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (4 briefs; districts ['M-1', 'M-2'])
 PASS  XT2 tarrytown: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (4/4)
@@ -751,7 +750,7 @@ PASS  XT4 tarrytown: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 tarrytown: one brief file per finder row and no orphan briefs (4 files, 4 rows)
 PASS  XT6 tarrytown: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 tarrytown: release state matches town_release.json (released)
-PASS  XT8 tarrytown: every parcel in a 6+ district is accounted for: 4 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 368, 'public / institutional / exempt': 4, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'under 6 units as-of-right': 293} = 670 of 670 district parcels; 14 parcels without a district on the layer named
+PASS  XT8 tarrytown: every parcel in a 6+ district is accounted for: 4 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 368, 'public / institutional / exempt': 4, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'under 6 units as-of-right': 293} = 670 of 670 district parcels; 14 parcels without a district on the layer named
 PASS  XT9 tarrytown: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: RR 159, GB 55, WGBD 246, ID 15
 PASS  XT1 tuckahoe: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (4 briefs; districts ['AP 3'])
 PASS  XT2 tuckahoe: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (4/4)
@@ -760,7 +759,7 @@ PASS  XT4 tuckahoe: two lines on every row (ceiling (max) = lawful BSF x $125 wi
 PASS  XT5 tuckahoe: one brief file per finder row and no orphan briefs (4 files, 4 rows)
 PASS  XT6 tuckahoe: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 tuckahoe: release state matches town_release.json (released)
-PASS  XT8 tuckahoe: every parcel in a 6+ district is accounted for: 4 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 506, 'public / institutional / exempt': 3, 'below the minimum lot area for every 6+ form': 84} = 597 of 597 district parcels; 0 parcels without a district on the layer named
+PASS  XT8 tuckahoe: every parcel in a 6+ district is accounted for: 4 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 506, 'public / institutional / exempt': 3, 'below the minimum lot area for every 6+ form': 84} = 597 of 597 district parcels; 0 parcels without a district on the layer named
 PASS  XT9 tuckahoe: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: UNZONED 8
 PASS  XT1 weehawken: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (11 briefs; districts ['R/B-1', 'R/B-2'])
 PASS  XT2 weehawken: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (11/11)
@@ -769,7 +768,7 @@ PASS  XT4 weehawken: two lines on every row (ceiling (max) = lawful BSF x $125 w
 PASS  XT5 weehawken: one brief file per finder row and no orphan briefs (11 files, 11 rows)
 PASS  XT6 weehawken: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 weehawken: release state matches town_release.json (released)
-PASS  XT8 weehawken: every parcel in a 6+ district is accounted for: 11 briefs + named set-asides {'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 11, 'existing apartment buildings (class-411 equivalent)': 18, 'public / institutional / exempt': 7, 'under 6 units as-of-right': 19, 'below the minimum lot area for every 6+ form': 126} = 192 of 192 district parcels; 1603 parcels without a district on the layer named
+PASS  XT8 weehawken: every parcel in a 6+ district is accounted for: 11 briefs + 0 yield-only + named set-asides {'lot area conflict: MOD-IV calculated acreage disagrees with the assessor land description (route: municipal tax map)': 11, 'existing apartment buildings (class-411 equivalent)': 18, 'public / institutional / exempt': 7, 'under 6 units as-of-right': 19, 'below the minimum lot area for every 6+ form': 126} = 192 of 192 district parcels; 1603 parcels without a district on the layer named
 PASS  XT9 weehawken: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: R-5 19
 PASS  XT1 westport: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (182 briefs; districts ['BCD', 'BCD/H', 'BPD', 'CPD', 'DDD2', 'DDD3', 'DDD4', 'GBD', 'GBD/S', 'HSD', 'RBD', 'RORD1', 'RORD2', 'RORD3', 'RPOD'])
 PASS  XT2 westport: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (182/182)
@@ -778,7 +777,7 @@ PASS  XT4 westport: two lines on every row (ceiling (max) = lawful BSF x $125 wi
 PASS  XT5 westport: one brief file per finder row and no orphan briefs (182 files, 182 rows)
 PASS  XT6 westport: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 westport: release state matches town_release.json (released)
-PASS  XT8 westport: every parcel in a 6+ district is accounted for: 182 briefs + named set-asides {'public / institutional / exempt': 11, 'condominium units / common elements': 9, 'existing apartment buildings (class-411 equivalent)': 6, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 4, 'under 6 units as-of-right': 165} = 377 of 377 district parcels; 553 parcels without a district on the layer named
+PASS  XT8 westport: every parcel in a 6+ district is accounted for: 182 briefs + 0 yield-only + named set-asides {'public / institutional / exempt': 11, 'condominium units / common elements': 9, 'existing apartment buildings (class-411 equivalent)': 6, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 4, 'under 6 units as-of-right': 165} = 377 of 377 district parcels; 553 parcels without a district on the layer named
 PASS  XT9 westport: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: AAA_A 20, AA_A 74, GBD/A 51, BPD/A 11, B_A 3, PRD_AAA 1, B_AA 5, RORD2_A 3, AGBDIHZ 1, AAA_AA 8, RBD_A 4, A/GBDIHZ 2, GBD_AA 2, DDD2_A 1, GBD_RBD 2, GBD_A_B 1, HSD_A 1, CPD_AA 1
 PASS  XT1 yorktown: every brief sits in a verified 6+ district of the town's own code and matches the parcel's district on the snapshot (15 briefs; districts ['R-3'])
 PASS  XT2 yorktown: units and BSF recompute from the verified figures and the parcel's lot area, every brief at 6+ units, unit ceilings applied (15/15)
@@ -787,7 +786,7 @@ PASS  XT4 yorktown: two lines on every row (ceiling (max) = lawful BSF x $125 wi
 PASS  XT5 yorktown: one brief file per finder row and no orphan briefs (15 files, 15 rows)
 PASS  XT6 yorktown: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input (0 defective)
 PASS  XT7 yorktown: release state matches town_release.json (released)
-PASS  XT8 yorktown: every parcel in a 6+ district is accounted for: 15 briefs + named set-asides {'existing apartment buildings (class-411 equivalent)': 695, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 55} = 769 of 769 district parcels; 1 parcels without a district on the layer named
+PASS  XT8 yorktown: every parcel in a 6+ district is accounted for: 15 briefs + 0 yield-only + named set-asides {'existing apartment buildings (class-411 equivalent)': 695, 'units on a shared common lot (one polygon, several parcel keys: condo / association)': 1, 'public / institutional / exempt': 3, 'under 6 units as-of-right': 55} = 769 of 769 district parcels; 1 parcels without a district on the layer named
 PASS  XT9 yorktown: every district code on the parcel join is ledgered (firm, excluded or held with a reason); held: T 2, CR 5, RSP-1 1013, C-2R 87
 PASS  XT-TR clifton: 21307 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
 PASS  XT-TR edgewater: 4291 traced districts, none under the 80% share rule (0 found), every code classified (unknown: []), basis labeled; a seeded 61% assignment is caught
@@ -795,6 +794,7 @@ PASS  XT-TR fort-lee: 8105 traced districts, none under the 80% share rule (0 fo
 PASS  XT10 town unit counts (Muse, Dec 18): every town brief either cites the town's lawful count rule or labels the count 'design scenario @795 SF avg gross (not an as-of-right count)' with the lawful count named open (18351 briefs; 0 bad); 3522 lot-per-unit counts recomputed from the printed lot (0 off by more than 1); a seeded bare count is refused by the schema: True
 PASS  XT-CAP unit caps cap units only: 0 cap-bound briefs carry the lawful envelope BSF
 PASS  XT-DENS density rules limit units only: 3597 density-count briefs carry the lawful envelope BSF or a labeled design figure
+PASS  XT-Y yield-only form: 6 yield-only briefs recompute their lawful count, carry no price math and stay out of the priced finder; seeded ceiling line refused
 == ui_test.py
 PASS  UI1 every finder row is reachable from search by its print key (18351 town rows + 158 Bronx briefs; print keys unique across towns)
 PASS  UI2 every lot page carries its finder row's units, BSF and status unchanged
@@ -889,7 +889,7 @@ PASS  LM-2 Bronx records: lot size missing 0, class missing 0, district not a re
 PASS  LM-3 lots with no address or owner: 2998 flagged 'searchable by print key only' with the reason (Bridgeport, Bronxville, Clifton, Edgewater, Fort Lee, Greenwich, Hoboken, Jersey City, Larchmont, Mamaroneck, Montclair, Mount Kisco, Mount Vernon, Newark, North Castle, Norwalk, Ossining, Rye, Scarsdale, Stamford, Weehawken, Yorktown); Peekskill's 6 were condominium common elements ('-COMMON') and are now set aside as existing buildings, as is one Mount Vernon condominium base parcel; none unflagged
 PASS  LM-4 build stamp reads the committed acceptance aggregate: "TOTAL: 828 PASS / 0 FAIL (counted from the lines above; code" (was '== ui_test.py': it read the last line of a file still being written)
 PASS  LM-5 Decide says plainly: "Bronx: 0 of 20 PURSUE lots can be decided today. All of them still need a live map read. The only lot read live so far (1720 BOONE AVENUE) is PASS."
-PASS  LN no-blanks gate: every field of all 18509 lots is populated from its source, or is a named open item with its route (3116 MISSING items, each with a route); blanks or placeholders: 0
+PASS  LN no-blanks gate: every field of all 18515 lots is populated from its source, or is a named open item with its route (3116 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
 == evaluated_live_test.py
 PASS  EL known pairs retired (681 Tremont Ave, 2443 Poplar St: dead WORKS rows behind their DOES NOT WORK corrections): 14 rows superseded of 671
@@ -924,4 +924,4 @@ PASS  no page errors
 
 ## Aggregate
 
-TOTAL: 828 PASS / 0 FAIL (counted from the lines above; code 4e32feb79f, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 829 PASS / 0 FAIL (counted from the lines above; code 1f1ee25a33, clean committed tree for engine, envelope and rules at run start)

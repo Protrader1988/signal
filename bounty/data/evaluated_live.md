@@ -1,8 +1,8 @@
 # evaluated.csv: live rows after supersede
 
-658 rows in the intake log; 648 live; 10 superseded by a later CORRECTION / supersedes row for the same property. Nothing is deleted from evaluated.csv.
+671 rows in the intake log; 657 live; 14 superseded by a later CORRECTION / supersedes row for the same property. Nothing is deleted from evaluated.csv.
 
-Live status counts: DOES NOT WORK 281, WATCH 160, WORKS AS-OF-RIGHT 131, WORKS WITH APPROVAL 53, WORKS AT CEILING 23
+Live status counts: DOES NOT WORK 278, WATCH 166, WORKS AS-OF-RIGHT 132, WORKS WITH APPROVAL 57, WORKS AT CEILING 24
 
 ## Superseded rows
 
@@ -16,3 +16,7 @@ Live status counts: DOES NOT WORK 281, WATCH 160, WORKS AS-OF-RIGHT 131, WORKS W
 - line 283 (2026-12-25) 467 Tunxis Hill Rd & 80 Soundview Ave: WORKS WITH APPROVAL -> superseded by line 290 (WORKS WITH APPROVAL)
 - line 285 (2026-12-25) 275 East Avenue: DOES NOT WORK -> superseded by line 295 (DOES NOT WORK)
 - line 328 (2026-12-25) 2200 Grand Concourse: WATCH -> superseded by line 645 (WORKS AT CEILING)
+- line 543 (2026-12-25) 30 De Kalb Ave: DOES NOT WORK -> superseded by line 660 (WORKS WITH APPROVAL)
+- line 544 (2026-12-25) 41-43 Storms Ave: DOES NOT WORK -> superseded by line 661 (WORKS WITH APPROVAL)
+- line 545 (2026-12-25) 17-19 Berkley Pl: DOES NOT WORK -> superseded by line 662 (WORKS WITH APPROVAL)
+- line 574 (2026-12-25) 155 Leonard St: DOES NOT WORK -> superseded by line 663 (WORKS WITH APPROVAL)

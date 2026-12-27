@@ -1,14 +1,14 @@
 {
  "source": "bounty/inbox/evaluated.csv",
- "rows": 658,
- "live": 648,
- "superseded": 10,
+ "rows": 671,
+ "live": 657,
+ "superseded": 14,
  "live_status_counts": {
-  "DOES NOT WORK": 281,
-  "WATCH": 160,
-  "WORKS AS-OF-RIGHT": 131,
-  "WORKS WITH APPROVAL": 53,
-  "WORKS AT CEILING": 23
+  "DOES NOT WORK": 278,
+  "WATCH": 166,
+  "WORKS AS-OF-RIGHT": 132,
+  "WORKS WITH APPROVAL": 57,
+  "WORKS AT CEILING": 24
  },
  "superseded_rows": [
   {
@@ -90,6 +90,38 @@
    "verdict": "WATCH",
    "superseded_by_line": 645,
    "by_verdict": "WORKS AT CEILING"
+  },
+  {
+   "line": 543,
+   "date": "2026-12-25",
+   "address": "30 De Kalb Ave",
+   "verdict": "DOES NOT WORK",
+   "superseded_by_line": 660,
+   "by_verdict": "WORKS WITH APPROVAL"
+  },
+  {
+   "line": 544,
+   "date": "2026-12-25",
+   "address": "41-43 Storms Ave",
+   "verdict": "DOES NOT WORK",
+   "superseded_by_line": 661,
+   "by_verdict": "WORKS WITH APPROVAL"
+  },
+  {
+   "line": 545,
+   "date": "2026-12-25",
+   "address": "17-19 Berkley Pl",
+   "verdict": "DOES NOT WORK",
+   "superseded_by_line": 662,
+   "by_verdict": "WORKS WITH APPROVAL"
+  },
+  {
+   "line": 574,
+   "date": "2026-12-25",
+   "address": "155 Leonard St",
+   "verdict": "DOES NOT WORK",
+   "superseded_by_line": 663,
+   "by_verdict": "WORKS WITH APPROVAL"
   }
  ]
 }
