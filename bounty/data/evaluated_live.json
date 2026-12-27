@@ -1,0 +1,95 @@
+{
+ "source": "bounty/inbox/evaluated.csv",
+ "rows": 658,
+ "live": 648,
+ "superseded": 10,
+ "live_status_counts": {
+  "DOES NOT WORK": 281,
+  "WATCH": 160,
+  "WORKS AS-OF-RIGHT": 131,
+  "WORKS WITH APPROVAL": 53,
+  "WORKS AT CEILING": 23
+ },
+ "superseded_rows": [
+  {
+   "line": 5,
+   "date": "2026-12-15",
+   "address": "101-109-113 Blake Ave",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 189,
+   "by_verdict": "WORKS AS-OF-RIGHT"
+  },
+  {
+   "line": 60,
+   "date": "2026-12-16",
+   "address": "4057 White Plains Road",
+   "verdict": "WATCH",
+   "superseded_by_line": 261,
+   "by_verdict": "DOES NOT WORK"
+  },
+  {
+   "line": 81,
+   "date": "2026-12-18",
+   "address": "24 Scholes Street",
+   "verdict": "WATCH",
+   "superseded_by_line": 297,
+   "by_verdict": "WATCH"
+  },
+  {
+   "line": 90,
+   "date": "2026-12-19",
+   "address": "681 Tremont Ave",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 163,
+   "by_verdict": "DOES NOT WORK"
+  },
+  {
+   "line": 105,
+   "date": "2026-12-19",
+   "address": "700 Gerard Ave",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 185,
+   "by_verdict": "WORKS AS-OF-RIGHT"
+  },
+  {
+   "line": 152,
+   "date": "2026-12-19",
+   "address": "2443 Poplar St",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 164,
+   "by_verdict": "DOES NOT WORK"
+  },
+  {
+   "line": 192,
+   "date": "2026-12-21",
+   "address": "1976 & 1982 Cruger Ave",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 286,
+   "by_verdict": "WORKS AT CEILING"
+  },
+  {
+   "line": 283,
+   "date": "2026-12-25",
+   "address": "467 Tunxis Hill Rd & 80 Soundview Ave",
+   "verdict": "WORKS WITH APPROVAL",
+   "superseded_by_line": 290,
+   "by_verdict": "WORKS WITH APPROVAL"
+  },
+  {
+   "line": 285,
+   "date": "2026-12-25",
+   "address": "275 East Avenue",
+   "verdict": "DOES NOT WORK",
+   "superseded_by_line": 295,
+   "by_verdict": "DOES NOT WORK"
+  },
+  {
+   "line": 328,
+   "date": "2026-12-25",
+   "address": "2200 Grand Concourse",
+   "verdict": "WATCH",
+   "superseded_by_line": 645,
+   "by_verdict": "WORKS AT CEILING"
+  }
+ ]
+}
