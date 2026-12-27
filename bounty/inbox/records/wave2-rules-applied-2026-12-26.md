@@ -109,6 +109,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - 60-63 Jersey City: AHO applicability and tiered set-aside on R-3 and WPD notes. Route still unpriced (named question). Briefs restate; figures unchanged.
 
+- 68 Clifton: ordinance status corrected (8130-26 and 8131-26 adopted). Briefs restate; figures unchanged.
+
 ## Not yet applied (67 rows): rules-file (JSON / city pack) corrections, district wiring and unlocks, queued for the next tranches
 
 - 35: Stamford R-HD · sf_per_du (rules file)
