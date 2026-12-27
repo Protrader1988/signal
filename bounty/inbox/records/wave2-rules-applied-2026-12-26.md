@@ -180,6 +180,8 @@ Each correction replaced only its target cell; every edit was re-parsed and chec
 
 - Close-out item 4, Sleepy Hollow R-5 / R-6: CERTIFIED. Ch. 450 Attachment 1, Schedule of Regulations, p. 3 (Supp 15, Nov 2022; eCode360 attachment 340072/SL0084-450a, read firsthand in a live browser): R-5 maximum lot coverage, multiple dwelling 30% (planned residence development 20%, other uses 35%), lot area 5,000 SF for the first 3 units plus 1,500 SF each additional; R-6 multiple dwelling on a single lot 25%, 10,000 SF for the first 15 units plus 500 SF each additional; heights 45 ft / 100 ft. Every carried value matches; no brief change.
 
+- Close-out item 4, Harrison TOD FAR: CERTIFIED. Ch. 235 Attachment 4, Business Districts Table of Dimensional Regulations (Supp 17, Sep 2025, amended through L.L. No. 5-2025; eCode360 attachment 339577/HA0224-235d, read firsthand in a live browser): TOD minimum 2 ac, 1,000 SF minimum per family unit, 95% building coverage, 50 ft / 4 stories, FAR 1.25 (GC 0.50, SB-35 0.30, MFR and the rest no requirement). The chapter now carries Attachments 1 to 4 only, so the Attachment 6 named in §235-91 has been folded into Attachment 4. Wired: TOD far 1.25, 1,000 SF per unit, approval route Special Exception Use by the Planning Board with Town Board confirmation (§235-90). No TOD parcel reaches a brief, so the count is unchanged.
+
 ## Not yet applied
 
 None: all 115 rows of corrections.csv are applied or recorded as already carried (row 35). The memo's MISSING FROM FILE items are recorded per town above. The memo's not-certified register stays open as named (not certified from this wave).
