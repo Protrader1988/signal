@@ -1,11 +1,11 @@
-# Guarded run: feasibility (2026-12-28T00:48:54Z)
+# Guarded run: feasibility (2026-12-28T11:45:28Z)
 
 ## Input changes since last run (feasibility)
 
-Last run: 2026-12-27T19:01:01Z at code 9b17b06c. Inputs watched: 2 files under bounty/data/feasibility_sites.json, bounty/data/hunter_config.json.
+Last run: 2026-12-28T00:48:54Z at code c58cdddb. Inputs watched: 2 files under bounty/data/feasibility_sites.json, bounty/data/hunter_config.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/data/feasibility_sites.json: 83,745 bytes, 2 keys -> 88,496 bytes, 2 keys
 
 ## Input-size guard (feasibility)
 
