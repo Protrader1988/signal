@@ -1,4 +1,4 @@
-# Guarded run: hidden_potential (2026-12-28T21:00:25Z)
+# Guarded run: hidden_potential (2026-12-29T18:13:57Z)
 
 ## Input changes since last run (hidden_potential)
 
