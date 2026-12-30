@@ -1,6 +1,6 @@
 {
   "as_of_equity": "2026-12-28",
-  "as_of_crypto": "2026-12-29",
+  "as_of_crypto": "2026-12-30",
   "conditions": {
     "available": true,
     "as_of": "2026-12-28",
@@ -48,7 +48,7 @@
     {
       "ticker": "PSX",
       "rank": 1,
-      "score": 2.24,
+      "score": 2.25,
       "entry_ref": 253.96,
       "mom_6m_pct": 37.1,
       "mom_12m_pct": 88.7,
@@ -59,7 +59,7 @@
     {
       "ticker": "VLO",
       "rank": 2,
-      "score": 2.04,
+      "score": 2.05,
       "entry_ref": 366.07,
       "mom_6m_pct": 22.2,
       "mom_12m_pct": 100.0,
@@ -70,7 +70,7 @@
     {
       "ticker": "TGT",
       "rank": 3,
-      "score": 1.99,
+      "score": 2.0,
       "entry_ref": 162.17,
       "mom_6m_pct": 30.5,
       "mom_12m_pct": 84.6,
@@ -92,7 +92,7 @@
     {
       "ticker": "COP",
       "rank": 5,
-      "score": 1.43,
+      "score": 1.44,
       "entry_ref": 137.63,
       "mom_6m_pct": 31.3,
       "mom_12m_pct": 51.3,
@@ -114,7 +114,7 @@
     {
       "ticker": "CVX",
       "rank": 7,
-      "score": 1.22,
+      "score": 1.23,
       "entry_ref": 213.21,
       "mom_6m_pct": 27.4,
       "mom_12m_pct": 45.3,
@@ -200,16 +200,16 @@
     "btc_trend": {
       "available": true,
       "on": false,
-      "price": 49126.4,
-      "sma_150": 69872.06,
-      "gap_pct": -29.7,
+      "price": 48174.69,
+      "sma_150": 69773.73,
+      "gap_pct": -31.0,
       "since": "2026-11-12",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-30",
       "rule": "Hold Bitcoin while its price is above its 150-day average; otherwise hold cash.",
       "evidence": "2015 to 2026 backtest: 76% a year vs 66% for holding, worst drop -62% vs -83%. Since mid-2022 (data it was not fitted to): 35% a year vs 40%, worst drop -28% vs -53%."
     },
     "label": "RISK-MANAGED BETA \u2014 not a signal edge. High risk (historical drawdowns ~-59% even vol-targeted).",
-    "as_of": "2026-12-29"
+    "as_of": "2026-12-30"
   },
   "disclaimer": "Educational signals from a validated momentum model. Not investment advice. Execute in your own brokerage at your discretion."
 }

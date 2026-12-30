@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-29T04:19:02.716180+00:00",
+  "generated_utc": "2026-12-30T02:29:44.773854+00:00",
   "method": "Market model event study. Alpha and beta are fitted by OLS on the 250 sessions ending 21 before each announcement; abnormal return is the stock's return minus what that fitted market sensitivity predicts. Window figures are buy-and-hold abnormal returns \u2014 compounded, the way a holder experiences them \u2014 while the event-time chart shows the cumulative daily path. Day 0 is the announcement session, which is mostly gapped and therefore mostly unbuyable; every other window starts at the day-0 close, the first price a retail account could actually pay. Deals with under 60 estimation observations fall back to a plain market adjustment and are labelled.",
   "limits": "Read the sample sizes before the medians. 34 events across 8 structures, with 6 of those structures large enough to report a median at all, is a small sample: the bootstrap intervals and sign-test p-values are printed so that stays visible rather than hidden, and a median whose interval straddles zero is not evidence. Nothing here is a backtest, none of it is advice, and the forward ledger below is the only part that will ever be genuinely out of sample.",
   "coverage": {
@@ -400,7 +400,7 @@
         "3": 0.89,
         "4": 2.18,
         "5": 0.84,
-        "6": 1.09,
+        "6": 1.08,
         "7": 6.98,
         "8": 3.38,
         "9": 2.95,
@@ -1680,7 +1680,7 @@
         "11": 26.86,
         "12": 18.06,
         "13": 20.76,
-        "14": 22.6,
+        "14": 22.61,
         "15": 22.95,
         "16": 26.74,
         "17": 19.15,
@@ -3480,7 +3480,7 @@
         "6": -7.07,
         "7": -7.44,
         "8": -7.68,
-        "9": -7.74,
+        "9": -7.75,
         "10": -9.64,
         "11": -8.34,
         "12": -8.41,
@@ -4587,7 +4587,7 @@
         0.34,
         1.55,
         0.86,
-        0.55,
+        0.54,
         6.13,
         3.45,
         3.74,
@@ -5462,7 +5462,7 @@
         28.12,
         19.91,
         22.7,
-        22.6,
+        22.61,
         22.95,
         26.74,
         19.15,
@@ -6103,7 +6103,7 @@
       "thesis": null,
       "recipient": "LOCKHEED MARTIN",
       "federal": {
-        "total": 41750830903.0,
+        "total": 42001771696.0,
         "count": 300,
         "last_action": "2026-12-22",
         "top_agency": "Department of Defense",
@@ -6120,9 +6120,9 @@
       "thesis": null,
       "recipient": "RTX",
       "federal": {
-        "total": 16730915796.0,
+        "total": 16734004330.0,
         "count": 300,
-        "last_action": "2026-11-17",
+        "last_action": "2026-11-13",
         "top_agency": "Department of Defense",
         "truncated": false,
         "basis": "aggregated by recipient",
@@ -6137,7 +6137,7 @@
       "thesis": null,
       "recipient": "GENERAL DYNAMICS",
       "federal": {
-        "total": 9644096977.0,
+        "total": 9656035235.0,
         "count": 300,
         "last_action": "2026-12-23",
         "top_agency": "Department of Defense",
@@ -6154,7 +6154,7 @@
       "thesis": null,
       "recipient": "HUNTINGTON INGALLS",
       "federal": {
-        "total": 8704697396.0,
+        "total": 8708136264.0,
         "count": 300,
         "last_action": "2026-12-16",
         "top_agency": "Department of Defense",
@@ -6182,13 +6182,30 @@
       }
     },
     {
+      "ticker": "LHX",
+      "name": "L3Harris",
+      "sector": null,
+      "thesis": null,
+      "recipient": "L3HARRIS",
+      "federal": {
+        "total": 2893099910.0,
+        "count": 300,
+        "last_action": "2026-12-23",
+        "top_agency": "Department of Defense",
+        "truncated": false,
+        "basis": "aggregated by recipient",
+        "pages": 4,
+        "link": "https://www.usaspending.gov/search?keywords=L3HARRIS"
+      }
+    },
+    {
       "ticker": "IBM",
       "name": "IBM",
       "sector": null,
       "thesis": null,
       "recipient": "INTERNATIONAL BUSINESS MACHINES",
       "federal": {
-        "total": 1575436165.0,
+        "total": 1575353827.0,
         "count": 300,
         "last_action": "2026-12-22",
         "top_agency": "Department of Defense",
@@ -6205,7 +6222,7 @@
       "thesis": null,
       "recipient": "AEROVIRONMENT",
       "federal": {
-        "total": 1417241777.0,
+        "total": 1418264748.0,
         "count": 120,
         "last_action": "2026-12-17",
         "top_agency": "Department of Defense",
@@ -6223,7 +6240,7 @@
       "recipient": "KRATOS",
       "federal": {
         "total": 220859092.0,
-        "count": 172,
+        "count": 173,
         "last_action": "2026-12-18",
         "top_agency": "Department of Defense",
         "truncated": false,
@@ -6281,6 +6298,23 @@
         "basis": "aggregated by recipient",
         "pages": 1,
         "link": "https://www.usaspending.gov/search?keywords=RAMACO"
+      }
+    },
+    {
+      "ticker": "ELMT",
+      "name": "The Elmet Group",
+      "sector": null,
+      "thesis": null,
+      "recipient": "ELMET",
+      "federal": {
+        "total": 35648362.0,
+        "count": 9,
+        "last_action": "2026-11-27",
+        "top_agency": "Department of Defense",
+        "truncated": false,
+        "basis": "aggregated by recipient",
+        "pages": 1,
+        "link": "https://www.usaspending.gov/search?keywords=ELMET"
       }
     },
     {
@@ -6369,6 +6403,23 @@
       }
     },
     {
+      "ticker": "AA",
+      "name": "Alcoa",
+      "sector": null,
+      "thesis": null,
+      "recipient": "ALCOA",
+      "federal": {
+        "total": 100800.0,
+        "count": 5,
+        "last_action": "2026-07-30",
+        "top_agency": "Department of Defense",
+        "truncated": false,
+        "basis": "aggregated by recipient",
+        "pages": 1,
+        "link": "https://www.usaspending.gov/search?keywords=ALCOA"
+      }
+    },
+    {
       "ticker": "USAR",
       "name": "USA Rare Earth",
       "sector": null,
@@ -6452,38 +6503,6 @@
         "pages": 1,
         "link": "https://www.usaspending.gov/search?keywords=IONQ"
       }
-    },
-    {
-      "ticker": "MP",
-      "name": "MP Materials",
-      "sector": null,
-      "thesis": null,
-      "recipient": "MP MATERIALS",
-      "federal": null
-    },
-    {
-      "ticker": "LHX",
-      "name": "L3Harris",
-      "sector": null,
-      "thesis": null,
-      "recipient": "L3HARRIS",
-      "federal": null
-    },
-    {
-      "ticker": "AA",
-      "name": "Alcoa",
-      "sector": null,
-      "thesis": null,
-      "recipient": "ALCOA",
-      "federal": null
-    },
-    {
-      "ticker": "ELMT",
-      "name": "The Elmet Group",
-      "sector": null,
-      "thesis": null,
-      "recipient": "ELMET",
-      "federal": null
     },
     {
       "ticker": "LAC",
@@ -6671,6 +6690,23 @@
         "pages": 1,
         "link": "https://www.usaspending.gov/search?keywords=CENTRUS"
       }
+    },
+    {
+      "ticker": "MP",
+      "name": "MP Materials",
+      "sector": null,
+      "thesis": null,
+      "recipient": "MP MATERIALS",
+      "federal": {
+        "total": -817782.0,
+        "count": 2,
+        "last_action": "2026-10-01",
+        "top_agency": "Department of Defense",
+        "truncated": false,
+        "basis": "aggregated by recipient",
+        "pages": 1,
+        "link": "https://www.usaspending.gov/search?keywords=MP%20MATERIALS"
+      }
     }
   ],
   "flow": [
@@ -6684,7 +6720,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 20277749.96
+          "amount": 1610248.55
         },
         {
           "period": "FY2025 Q2",
@@ -6712,16 +6748,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 1896628051.89
+          "amount": 1910095527.98
         },
         {
           "period": "FY2027 Q1",
           "amount": 59875181.45
         }
       ],
-      "last4": 5102574902.7,
+      "last4": 5116042378.79,
       "prior4": 5883250858.9,
-      "yoy_pct": -13.3,
+      "yoy_pct": -13.0,
       "link": "https://www.usaspending.gov/search?keywords=shipbuilding"
     },
     {
@@ -6762,16 +6798,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 1798619829.69
+          "amount": 1941468741.65
         },
         {
           "period": "FY2027 Q1",
           "amount": 12163051.41
         }
       ],
-      "last4": 3634018219.22,
+      "last4": 3776867131.18,
       "prior4": 2200180729.7000003,
-      "yoy_pct": 65.2,
+      "yoy_pct": 71.7,
       "link": "https://www.usaspending.gov/search?keywords=unmanned%20aircraft"
     },
     {
@@ -6812,14 +6848,14 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 217152741.78
+          "amount": 217916019.78
         },
         {
           "period": "FY2027 Q1",
           "amount": 2080780.65
         }
       ],
-      "last4": 1835609474.25,
+      "last4": 1836372752.25,
       "prior4": 2385424841.84,
       "yoy_pct": -23.0,
       "link": "https://www.usaspending.gov/search?keywords=nuclear%20reactor"
@@ -6834,7 +6870,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 16972757.2
+          "amount": 13256099.47
         },
         {
           "period": "FY2025 Q2",
@@ -6862,16 +6898,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 688255361.0
+          "amount": 693515857.5
         },
         {
           "period": "FY2027 Q1",
           "amount": 1007645.08
         }
       ],
-      "last4": 1431453561.02,
+      "last4": 1436714057.52,
       "prior4": 1358138058.3300002,
-      "yoy_pct": 5.4,
+      "yoy_pct": 5.8,
       "link": "https://www.usaspending.gov/search?keywords=semiconductor"
     },
     {
@@ -6886,7 +6922,7 @@
       "series": [
         {
           "period": "FY2025 Q1",
-          "amount": 226059.31
+          "amount": 209292.57
         },
         {
           "period": "FY2025 Q2",
@@ -6914,16 +6950,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 151380000.94
+          "amount": 201175133.86
         },
         {
           "period": "FY2027 Q1",
           "amount": 3037441.19
         }
       ],
-      "last4": 342588756.04,
+      "last4": 392383888.96,
       "prior4": 114247990.63,
-      "yoy_pct": 199.9,
+      "yoy_pct": 243.4,
       "link": "https://www.usaspending.gov/search?keywords=rare%20earth"
     },
     {
@@ -6964,16 +7000,16 @@
         },
         {
           "period": "FY2026 Q4",
-          "amount": 88596442.2
+          "amount": 89091500.28
         },
         {
           "period": "FY2027 Q1",
           "amount": 0.0
         }
       ],
-      "last4": 100739440.89,
+      "last4": 101234498.97,
       "prior4": 14924392.23,
-      "yoy_pct": 575.0,
+      "yoy_pct": 578.3,
       "link": "https://www.usaspending.gov/search?keywords=solid%20rocket%20motor"
     },
     {
@@ -7075,12 +7111,118 @@
       "link": "https://www.usaspending.gov/search?keywords=active%20pharmaceutical%20ingredient"
     }
   ],
-  "pipeline": [],
+  "pipeline": [
+    {
+      "id": "11",
+      "companies": [
+        "Atomic Industries, Inc."
+      ],
+      "tickers": [],
+      "sector": null,
+      "instrument": "loan",
+      "stage": "letter of intent",
+      "amount_usd": 1125000000.0,
+      "agency": "Department of War's Office of Strategic Capital",
+      "summary": "The Office of Strategic Capital signed a conditional loan commitment of up to $1.125 billion with Atomic Industries, Inc.",
+      "quote": "Department of War's Office of Strategic Capital Signs Conditional Loan Commitment of up to $1.125 Billion With Atomic Industries, Inc.",
+      "confidence": "high",
+      "date": "2026-12-16",
+      "link": "https://www.war.gov/News/Releases/Release/Article/4679701/department-of-wars-office-of-strategic-capital-signs-conditional-loan-commitmen/",
+      "source": "Dept. of War",
+      "title": "Department of War's Office of Strategic Capital Signs Conditional Loan Commitment of up to $1.125 Billion With Atomic Industries, Inc.",
+      "already_tracked": false
+    },
+    {
+      "id": "1",
+      "companies": [
+        "Forge Nano"
+      ],
+      "tickers": [],
+      "sector": "battery manufacturing",
+      "instrument": "loan",
+      "stage": "letter of intent",
+      "amount_usd": 250000000.0,
+      "agency": "Office of Strategic Capital",
+      "summary": "The Office of Strategic Capital signed a $250 million conditional loan commitment with Forge Nano to support battery manufacturing.",
+      "quote": "The Office of Strategic Capital Signs $250 Million Conditional Loan Commitment With Forge Nano to Strengthen American Battery Manufacturing",
+      "confidence": "high",
+      "date": "2026-12-29",
+      "link": "https://www.war.gov/News/Releases/Release/Article/4687280/the-office-of-strategic-capital-signs-250-million-conditional-loan-commitment-w/",
+      "source": "Dept. of War",
+      "title": "The Office of Strategic Capital Signs $250 Million Conditional Loan Commitment With Forge Nano to Strengthen American Battery Manufacturing",
+      "already_tracked": false
+    },
+    {
+      "id": "6",
+      "companies": [],
+      "tickers": [],
+      "sector": "anthracite coal",
+      "instrument": "tariff",
+      "stage": "definitive",
+      "amount_usd": null,
+      "agency": "White House",
+      "summary": "President Trump signed a proclamation imposing tariffs on imports of anthracite coal.",
+      "quote": "The Proclamation imposes a 100% ad valorem tariff on imports of anthracite coal.",
+      "confidence": "medium",
+      "date": "2026-12-21",
+      "link": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-adjusts-imports-of-anthracite-coal-into-the-united-states/",
+      "source": "White House",
+      "title": "Fact sheet president donald j trump adjusts imports of anthracite coal into the united states",
+      "already_tracked": false
+    },
+    {
+      "id": "7",
+      "companies": [],
+      "tickers": [],
+      "sector": "anthracite coal",
+      "instrument": "tariff",
+      "stage": "definitive",
+      "amount_usd": null,
+      "agency": "White House",
+      "summary": "The President issued a proclamation setting tariffs to protect the U.S. anthracite coal industry from foreign imports.",
+      "quote": "protect the United States anthracite coal sector from the economic and national security threats posed by imported anthracite coal.",
+      "confidence": "medium",
+      "date": "2026-12-21",
+      "link": "https://www.whitehouse.gov/presidential-actions/2026/12/adjusting-imports-of-anthracite-coal-into-the-united-states/",
+      "source": "White House",
+      "title": "Adjusting imports of anthracite coal into the united states",
+      "already_tracked": false
+    }
+  ],
   "reading": {
-    "ok": false,
-    "note": "extraction failed: gemini-2.5-flash: HTTP 404 {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash "
+    "ok": true,
+    "model": "gemini-3.6-flash",
+    "stats": {
+      "not_a_deal": 7
+    },
+    "note": "4 records from 11 documents \u2014 not a deal 7",
+    "generated_utc": "2026-12-30T02:23:47+00:00"
   },
   "detection": [
+    {
+      "company": "The Office of Strategic Capital Signs $250 Million Conditional Loan Commitment With Forge Nano to Strengthen American Battery Manufacturing",
+      "title": "The Office of Strategic Capital Signs $250 Million Conditional Loan Commitment With Forge Nano to Strengthen American Battery Manufacturing",
+      "link": "https://www.war.gov/News/Releases/Release/Article/4687280/the-office-of-strategic-capital-signs-250-million-conditional-loan-commitment-w/",
+      "date": "2026-12-29",
+      "source": "Dept. of War",
+      "evidence": {
+        "industry": [],
+        "instrument": [
+          "strategic capital"
+        ],
+        "money": [
+          "$250 Million"
+        ],
+        "tickers": [],
+        "score": 3
+      },
+      "matched": "strategic capital \u00b7 $250 Million",
+      "ticker": null,
+      "quality": "agency release",
+      "named": [],
+      "candidates": [],
+      "status": "unverified"
+    },
     {
       "title": "Fact sheet president trump takes decisive action to eliminate cubas drone and missile threat to the american homeland",
       "company": "Fact sheet president trump takes decisive action to eliminate cubas drone and missile threat to the american homeland",
@@ -7181,19 +7323,6 @@
       "ticker": "HON",
       "quality": "award record",
       "named": [],
-      "status": "unverified"
-    },
-    {
-      "company": "Pure Lithium \u2014 US Commerce Department\u2019s 51% Stake Push Sparks Controversy - The Korea Daily",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNV3pvczVadDlQY1E4RXhlWVpRMHhwN09hMVg5ZU4zV1JVM1Fkb28xYml3TlVZVklzdVJpclN1S0FWWl9SRzRYaXJiWEtkSW42T0FaeVY5Yzg5X1ptWHVHQTZiYlUwd01SOXVhaVJkbWVCcVY2em5sc3RPbXZ1NXp4NHl6WQ?oc=5",
-      "date": "2026-12-23",
-      "source": "The Korea Daily",
-      "matched": "equity stake",
-      "form": "headline",
-      "ticker": null,
-      "quality": "headline",
-      "named": [],
-      "candidates": [],
       "status": "unverified"
     },
     {
@@ -7484,19 +7613,6 @@
       "status": "unverified"
     },
     {
-      "company": "Department Of War\u2019s Office Of Strategic Capital Posts Offering For National Security Fund Finance Program Targeting Critical Minerals And Ma",
-      "link": "https://news.google.com/rss/articles/CBMixgJBVV95cUxQWl9zd0k3YzlTVFdNcnYwZzRaWk1BYmlIWGpaVDJ2MVp4UGZlNmk2cURiSzNxb0xKbGpIcTNFbzhPMUJwMnVyT2s4V19NNm80VGxjZUhLRlE4ZXFmZXJqUnlubWxEbVk2MDJhVlVDM1hRNDZwN25IOFRybElGWjJqRTljSktGVm1TMUhxUzNvWUVKejNENTFMMjVDaFpSUnZoc1EzRndKeWNPSGVPeXowVmVOb21tVVFTMTMxZHFLMjZ1bFpuMnIzVU5JeGo3Y3MtM1Vyam9XRmh2VFhLREZHU0dROHVGcXZhcWpUN1YzLXdlOVUweGxOZkowV0U1bVR4VlduekQyaU5qNGZhdlBwVUZWVmR0MVQ5OGZSNGJac1NxUHJSSU9oa0lreHpuTFVqSlV6REVGZVJJWUFJTE56VGpfRVpKZw?oc=5",
-      "date": "2026-12-12",
-      "source": "Legal 500",
-      "matched": "federal investment",
-      "form": "headline",
-      "ticker": null,
-      "quality": "headline",
-      "named": [],
-      "candidates": [],
-      "status": "unverified"
-    },
-    {
       "company": "CONSOLIDATED NUCLEAR SECURITY, LLC",
       "amount": 35110839165.4,
       "date": "2026-12-10",
@@ -7577,9 +7693,34 @@
       "named": [],
       "candidates": [],
       "status": "unverified"
+    },
+    {
+      "company": "HANFORD TANK WASTE OPERATIONS & CLOSURE, LLC",
+      "amount": 1981320767.1,
+      "date": "2026-12-10",
+      "agency": "Department of Energy",
+      "desc": "THE AWARD CONTINUES PERFORMANCE OF INTEGRATED TANK DISPOSITION CONTRACT VIA THE IMPLEMENTATION TASK ORDER, TO-02.",
+      "source": "USAspending",
+      "matched": "award >= $50M",
+      "form": "award",
+      "link": "https://www.usaspending.gov/award/CONT_AWD_89303925FEM400064_8900_89303324DEM000096_8900",
+      "ticker": "F",
+      "quality": "award record",
+      "named": [],
+      "status": "unverified"
     }
   ],
   "documents": [
+    {
+      "title": "Contracts for Dec. 29, 2026",
+      "company": "Contracts for Dec. 29, 2026",
+      "link": "https://www.war.gov/News/Contracts/Contract/Article/4687007/contracts-for-dec-29-2026/",
+      "date": "2026-12-29",
+      "source": "DoW contracts",
+      "kind": "contracts digest",
+      "matched": "daily contracts",
+      "form": "contract"
+    },
     {
       "title": "Northern States Power Company; Prairie Island Nuclear Generating Plant, Units 1 and 2; Subsequent License Renewal Application",
       "link": "https://www.federalregister.gov/documents/2026/12/28/2026-26350/northern-states-power-company-prairie-island-nuclear-generating-plant-units-1-and-2-subsequent",
@@ -7645,16 +7786,6 @@
       "kind": "contracts digest",
       "matched": "daily contracts",
       "form": "contract"
-    },
-    {
-      "title": "Contracts for Dec. 17, 2026",
-      "company": "Contracts for Dec. 17, 2026",
-      "link": "https://www.war.gov/News/Contracts/Contract/Article/4680880/contracts-for-dec-17-2026/",
-      "date": "2026-12-17",
-      "source": "DoW contracts",
-      "kind": "contracts digest",
-      "matched": "daily contracts",
-      "form": "contract"
     }
   ],
   "ledger": {
@@ -7674,7 +7805,7 @@
         "backfilled": false,
         "return_since_seen_pct": -1.9,
         "last_price": 22.55,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "TMQ:2026-09-11",
@@ -7686,7 +7817,7 @@
         "backfilled": true,
         "return_since_seen_pct": -59.8,
         "last_price": 1.31,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "RGTI:2026-09-08",
@@ -7698,7 +7829,7 @@
         "backfilled": true,
         "return_since_seen_pct": -35.1,
         "last_price": 10.23,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "QBTS:2026-09-08",
@@ -7710,7 +7841,7 @@
         "backfilled": true,
         "return_since_seen_pct": -49.0,
         "last_price": 8.72,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "AA:2026-08-31",
@@ -7722,7 +7853,7 @@
         "backfilled": true,
         "return_since_seen_pct": -17.9,
         "last_price": 36.48,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "KTOS:2026-08-14",
@@ -7734,7 +7865,7 @@
         "backfilled": true,
         "return_since_seen_pct": -30.7,
         "last_price": 32.87,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "AVAV:2026-08-14",
@@ -7746,7 +7877,7 @@
         "backfilled": true,
         "return_since_seen_pct": -18.3,
         "last_price": 130.62,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "RCAT:2026-08-14",
@@ -7758,7 +7889,7 @@
         "backfilled": true,
         "return_since_seen_pct": -63.6,
         "last_price": 2.46,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "ONDS:2026-08-14",
@@ -7770,7 +7901,7 @@
         "backfilled": true,
         "return_since_seen_pct": -33.2,
         "last_price": 4.94,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "GFS:2026-07-29",
@@ -7782,7 +7913,7 @@
         "backfilled": true,
         "return_since_seen_pct": -18.4,
         "last_price": 39.03,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "IBM:2026-06-22",
@@ -7794,7 +7925,7 @@
         "backfilled": true,
         "return_since_seen_pct": 22.8,
         "last_price": 281.79,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       },
       {
         "key": "QBTS:2026-06-22",
@@ -7806,7 +7937,7 @@
         "backfilled": true,
         "return_since_seen_pct": -49.0,
         "last_price": 8.72,
-        "last_update": "2026-12-29"
+        "last_update": "2026-12-30"
       }
     ]
   },
@@ -7814,62 +7945,62 @@
     "sector_flow": {
       "ok": true,
       "note": "8 of 8 sectors returned quarterly data",
-      "checked_utc": "2026-12-29T04:05:28+00:00"
+      "checked_utc": "2026-12-30T02:22:02+00:00"
     },
     "sec_tickers": {
       "ok": false,
       "note": "HTTP Error 403: Forbidden",
-      "checked_utc": "2026-12-29T04:05:37+00:00"
+      "checked_utc": "2026-12-30T02:22:11+00:00"
     },
     "whitehouse": {
       "ok": true,
       "note": "6 of 30 posts cleared the evidence bar (24 bodies read)",
-      "checked_utc": "2026-12-29T04:05:56+00:00"
+      "checked_utc": "2026-12-30T02:22:28+00:00"
     },
     "dow_rss": {
       "ok": true,
       "note": "14 releases",
-      "checked_utc": "2026-12-29T04:05:56+00:00"
+      "checked_utc": "2026-12-30T02:22:28+00:00"
     },
     "sec_edgar": {
       "ok": false,
       "note": "HTTP Error 403: Forbidden \u2014 detection continues on the award and news feeds",
-      "checked_utc": "2026-12-29T04:06:28+00:00"
+      "checked_utc": "2026-12-30T02:23:00+00:00"
     },
     "usaspending_recent": {
       "ok": true,
       "note": "16 of 80 awards over $50M kept (15 facility operators dropped)",
-      "checked_utc": "2026-12-29T04:06:32+00:00"
+      "checked_utc": "2026-12-30T02:23:03+00:00"
     },
     "news_detect": {
-      "ok": true,
-      "note": "15 headlines",
-      "checked_utc": "2026-12-29T04:06:34+00:00"
+      "ok": false,
+      "note": "HTTP Error 503: Service Unavailable",
+      "checked_utc": "2026-12-30T02:23:12+00:00"
     },
     "federal_register": {
       "ok": true,
       "note": "2 documents",
-      "checked_utc": "2026-12-29T04:06:36+00:00"
+      "checked_utc": "2026-12-30T02:23:14+00:00"
     },
     "dow_contracts": {
       "ok": true,
       "note": "6 daily digests",
-      "checked_utc": "2026-12-29T04:06:37+00:00"
+      "checked_utc": "2026-12-30T02:23:14+00:00"
     },
     "reading": {
-      "ok": false,
-      "note": "extraction failed: gemini-2.5-flash: HTTP 404 {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash ",
-      "checked_utc": "2026-12-29T04:08:19+00:00"
-    },
-    "usaspending": {
       "ok": true,
-      "note": "queried [Action Date,Award Amount,Awarding Agency,End Date,Last Modified Date,R]",
-      "checked_utc": "2026-12-29T04:19:02+00:00"
+      "note": "4 records from 11 documents \u2014 not a deal 7",
+      "checked_utc": "2026-12-30T02:23:47+00:00"
     },
     "usaspending_agg": {
       "ok": true,
       "note": "matched UNUSUAL MACHINES INC",
-      "checked_utc": "2026-12-29T04:19:02+00:00"
+      "checked_utc": "2026-12-30T02:29:44+00:00"
+    },
+    "usaspending": {
+      "ok": true,
+      "note": "queried [Action Date,Award Amount,Awarding Agency,End Date,Last Modified Date,R]",
+      "checked_utc": "2026-12-30T02:29:44+00:00"
     }
   },
   "counts": {
@@ -7878,7 +8009,7 @@
     "radar": 9,
     "detection": 24,
     "documents": 8,
-    "pipeline": 0,
+    "pipeline": 4,
     "flow": 8
   }
 }
