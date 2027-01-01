@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2027-01-01T15:46:07Z
+# BOUNTY integrity — 2027-01-01T16:29:01Z
 
-**CONFLICTS**: 77 named conflicts
+**CONFLICTS**: 78 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
 
 ## board (3)
@@ -20,8 +20,9 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **comps.csv** line 40 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 41 · 894 East 169th Street · BBL 2026940054: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
-## schema (2)
+## schema (3)
 - **evaluated.csv** line 778: blank line at line 778 → delete the blank line
+- **evaluated.csv** line 784: blank line at line 784 → delete the blank line
 - **work_queue.csv** line 225: blank line at line 225 → delete the blank line
 
 ## stale (61)
