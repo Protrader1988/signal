@@ -1,10 +1,10 @@
 {
- "generated_utc": "2027-01-01T01:29:53.303009+00:00",
+ "generated_utc": "2027-01-01T01:31:36.420477+00:00",
  "total": 0,
  "status": "HELD",
  "candidates": 326,
  "reason": "Held: 326 candidate sites, none verified by Muse yet. Nothing from the build feeds a letter until Muse verifies it (bounty/inbox/letters_verified.csv).",
  "by_region": {},
- "method": "BOUNTY letter list: off-market sites with the biggest zoning upside, one list across all regions,\nwith owner name and mailing address, ready for letters or door knocks.\n\nSources (all produced by the other engines from official data):\n  Yonkers        hidden_potential.json  (verified Yonkers code)\n  Westchester    westchester_all.json   (county zoning layer)\n  Fairfield CT   ct_fairfield.json      (state assessor data, 8-30g status)\n  North NJ       nj_north.json          (redevelopment areas, rail)\n  NYC            nyc_rezone.json        (MapPLUTO) + owner mailing address from the latest ACRIS deed\n\nUpside score (0-100) favours: more buildable units, vacant/parking/industrial land, transit,\nrezoned industrial, redevelopment areas, 8-30g towns; it penalises owners that look institutional.\nOutputs bounty/data/letters.json and bounty/data/letters.csv (mail-merge ready).",
+ "method": "BOUNTY letter list: off-market sites with the biggest zoning upside, one list across all regions,\nwith owner name and mailing address, ready for letters or door knocks.\n\nSources: the NYC rezone scan (nyc_rezone.json, MapPLUTO) is the only live source. The Yonkers, Westchester,\nFairfield CT and North NJ scans were disabled under the per-town zoning rule (Dec 8, 2026) and contribute no rows.\nCandidate unit counts come from district FAR on the lot (an estimate, not a lawful-envelope read), which is why\nnothing publishes until Muse verifies the site.\n\nUpside score (0-100) favours: more buildable units, vacant/parking/industrial land, transit,\nrezoned industrial, redevelopment areas, 8-30g towns; it penalises owners that look institutional.\nOutputs bounty/data/letters.json and bounty/data/letters.csv (mail-merge ready).",
  "rows": []
 }
