@@ -1,36 +1,15 @@
 {
- "generated_utc": "2026-12-27T16:39:40Z",
+ "generated_utc": "2027-01-01T01:31:38Z",
  "verdict": "CONFLICTS",
- "count": 77,
+ "count": 75,
  "acris_good_through": "2026-11-30",
  "by_check": {
-  "schema": 1,
-  "duplicate": 1,
   "status": 1,
   "stale": 61,
-  "sale-price": 6,
-  "church": 4,
+  "sale-price": 10,
   "board": 3
  },
  "conflicts": [
-  {
-   "check": "schema",
-   "file": "work_queue.csv",
-   "row": 26,
-   "bbl": "",
-   "address": "",
-   "detail": "blank line at line 26",
-   "fix": "delete the blank line"
-  },
-  {
-   "check": "duplicate",
-   "file": "offmarket.csv",
-   "row": 235,
-   "bbl": "2028710002",
-   "address": "1240 Edward L Grant Highway",
-   "detail": "BBL 2028710002 appears on lines 203 and 235",
-   "fix": "merge the rows or mark one superseded"
-  },
   {
    "check": "status",
    "file": "status.csv",
@@ -46,7 +25,7 @@
    "row": 2,
    "bbl": "",
    "address": "1815 Schieffelin Ave",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -55,7 +34,7 @@
    "row": 3,
    "bbl": "",
    "address": "1716 Barnes Ave",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -64,7 +43,7 @@
    "row": 4,
    "bbl": "",
    "address": "1831 Paulding Avenue",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -73,7 +52,7 @@
    "row": 5,
    "bbl": "",
    "address": "2468 St Raymonds Avenue",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -82,7 +61,7 @@
    "row": 6,
    "bbl": "",
    "address": "129 E 233rd Street",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -91,7 +70,7 @@
    "row": 7,
    "bbl": "",
    "address": "524 N Terrace Avenue",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -100,7 +79,7 @@
    "row": 8,
    "bbl": "",
    "address": "652-654 Noble Ave",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -109,7 +88,7 @@
    "row": 9,
    "bbl": "",
    "address": "111 Calhoun Pl",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -118,7 +97,7 @@
    "row": 10,
    "bbl": "",
    "address": "203-205 Lenox Ave",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -127,7 +106,7 @@
    "row": 11,
    "bbl": "",
    "address": "556 Westside Ave",
-   "detail": "status unstated not re-checked since 2026-11-21 (36 days)",
+   "detail": "status unstated not re-checked since 2026-11-21 (41 days)",
    "fix": "re-check listing status"
   },
   {
@@ -136,7 +115,7 @@
    "row": 12,
    "bbl": "",
    "address": "145 Beverly Rd",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -145,7 +124,7 @@
    "row": 13,
    "bbl": "",
    "address": "89 Neptune Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -154,7 +133,7 @@
    "row": 14,
    "bbl": "",
    "address": "753 Den Rd",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -163,7 +142,7 @@
    "row": 15,
    "bbl": "",
    "address": "3729 Paulding Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -172,7 +151,7 @@
    "row": 16,
    "bbl": "",
    "address": "182-184 Lincoln Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -181,7 +160,7 @@
    "row": 17,
    "bbl": "",
    "address": "1001 Summit Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -190,7 +169,7 @@
    "row": 18,
    "bbl": "",
    "address": "1730 Hunt Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -199,7 +178,7 @@
    "row": 19,
    "bbl": "",
    "address": "1074 University Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -208,7 +187,7 @@
    "row": 20,
    "bbl": "",
    "address": "4165 Laconia Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -217,7 +196,7 @@
    "row": 21,
    "bbl": "",
    "address": "1148 E 211th St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -226,7 +205,7 @@
    "row": 22,
    "bbl": "",
    "address": "113 Old Bay St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -235,7 +214,7 @@
    "row": 23,
    "bbl": "",
    "address": "120 Smith St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -244,7 +223,7 @@
    "row": 24,
    "bbl": "",
    "address": "931 2nd St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -253,7 +232,7 @@
    "row": 25,
    "bbl": "",
    "address": "298 Bleloch Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -262,7 +241,7 @@
    "row": 26,
    "bbl": "",
    "address": "806 Bay St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -271,7 +250,7 @@
    "row": 27,
    "bbl": "",
    "address": "527 Union Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -280,7 +259,7 @@
    "row": 28,
    "bbl": "",
    "address": "26 Pratt St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -289,7 +268,7 @@
    "row": 29,
    "bbl": "",
    "address": "83 Horton Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -298,7 +277,7 @@
    "row": 30,
    "bbl": "",
    "address": "1 Bayview Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -307,7 +286,7 @@
    "row": 31,
    "bbl": "",
    "address": "17 3rd St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -316,7 +295,7 @@
    "row": 32,
    "bbl": "",
    "address": "59 Crescent Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -325,7 +304,7 @@
    "row": 33,
    "bbl": "",
    "address": "1 Lemke Pl",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -334,7 +313,7 @@
    "row": 34,
    "bbl": "",
    "address": "292 5th Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -343,7 +322,7 @@
    "row": 35,
    "bbl": "",
    "address": "27 High St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -352,7 +331,7 @@
    "row": 36,
    "bbl": "",
    "address": "73 Melrose Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -361,7 +340,7 @@
    "row": 37,
    "bbl": "",
    "address": "6029 Huxley Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -370,7 +349,7 @@
    "row": 38,
    "bbl": "",
    "address": "2808 Palisade Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -379,7 +358,7 @@
    "row": 39,
    "bbl": "",
    "address": "528 Undercliff Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -388,7 +367,7 @@
    "row": 40,
    "bbl": "",
    "address": "107 Old Palisade Rd",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -397,7 +376,7 @@
    "row": 41,
    "bbl": "",
    "address": "408 E 154th St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -406,7 +385,7 @@
    "row": 42,
    "bbl": "",
    "address": "757 Warburton Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -415,7 +394,7 @@
    "row": 43,
    "bbl": "",
    "address": "143 Oliver Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -424,7 +403,7 @@
    "row": 44,
    "bbl": "",
    "address": "127 Downing St",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -433,7 +412,7 @@
    "row": 45,
    "bbl": "",
    "address": "2889 Zulette Ave",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -442,7 +421,7 @@
    "row": 46,
    "bbl": "",
    "address": "1865 Barnes Ave",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -451,7 +430,7 @@
    "row": 47,
    "bbl": "",
    "address": "2819 Roebling Ave",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -460,7 +439,7 @@
    "row": 48,
    "bbl": "",
    "address": "127 Park Ave",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -469,7 +448,7 @@
    "row": 49,
    "bbl": "",
    "address": "526 N Terrace Ave",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -478,7 +457,7 @@
    "row": 50,
    "bbl": "",
    "address": "32 Terrace Ave",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -487,7 +466,7 @@
    "row": 51,
    "bbl": "",
    "address": "187 Old Mamaroneck Rd",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -496,7 +475,7 @@
    "row": 52,
    "bbl": "",
    "address": "1347-1351 Intervale Ave (3-lot package: 1347, 1349, 1351)",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -505,7 +484,7 @@
    "row": 53,
    "bbl": "",
    "address": "1720 Boone Ave",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -514,7 +493,7 @@
    "row": 54,
    "bbl": "",
    "address": "458 Southern Boulevard",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -523,7 +502,7 @@
    "row": 55,
    "bbl": "",
    "address": "1767 Topping Avenue",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -532,7 +511,7 @@
    "row": 56,
    "bbl": "",
    "address": "4638 White Plains Rd",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -541,7 +520,7 @@
    "row": 57,
    "bbl": "",
    "address": "675 East 223rd Street",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -550,7 +529,7 @@
    "row": 58,
    "bbl": "",
    "address": "2769 Reservoir Ave",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -559,7 +538,7 @@
    "row": 59,
    "bbl": "",
    "address": "742 East 214th Street",
-   "detail": "status unstated not re-checked since 2026-11-23 (34 days)",
+   "detail": "status unstated not re-checked since 2026-11-23 (39 days)",
    "fix": "re-check listing status"
   },
   {
@@ -568,7 +547,7 @@
    "row": 60,
    "bbl": "",
    "address": "East Tremont Bronx development site 25x145 lot R7-1 (East Tremont, Bronx)",
-   "detail": "status unstated not re-checked since 2026-11-24 (33 days)",
+   "detail": "status unstated not re-checked since 2026-11-24 (38 days)",
    "fix": "re-check listing status"
   },
   {
@@ -577,7 +556,7 @@
    "row": 61,
    "bbl": "",
    "address": "4352 Wilder Avenue",
-   "detail": "status unstated not re-checked since 2026-11-26 (31 days)",
+   "detail": "status unstated not re-checked since 2026-11-26 (36 days)",
    "fix": "re-check listing status"
   },
   {
@@ -586,7 +565,7 @@
    "row": 62,
    "bbl": "",
    "address": "1331-1343 Intervale Ave",
-   "detail": "status unstated not re-checked since 2026-11-22 (35 days)",
+   "detail": "status unstated not re-checked since 2026-11-22 (40 days)",
    "fix": "re-check listing status"
   },
   {
@@ -644,40 +623,40 @@
    "fix": "verify the sale or drop the comp"
   },
   {
-   "check": "church",
-   "file": "listings.csv",
-   "row": 75,
-   "bbl": "2026400024",
-   "address": "690 & 698 E 166th St",
-   "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD",
-   "fix": "hold out of targets unless buildability AND availability are verified in church_cleared.csv"
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 38,
+   "bbl": "2032180022",
+   "address": "2302, 2308, 2310 & 2312 Andrews Avenue North",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
   },
   {
-   "check": "church",
-   "file": "screen.csv",
-   "row": 34,
-   "bbl": "2026400024",
-   "address": "690 & 698 E 166th St",
-   "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD",
-   "fix": "hold out of targets unless buildability AND availability are verified in church_cleared.csv"
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 39,
+   "bbl": "2033180049",
+   "address": "2795, 2797 & 2801 Morris Avenue",
+   "detail": "no ACRIS deed within 120 days of 2026-11-17 (last deed 2006-07-21)",
+   "fix": "verify the sale or drop the comp"
   },
   {
-   "check": "church",
-   "file": "underwriting.csv",
-   "row": 57,
-   "bbl": "2026400024",
-   "address": "690-698 E 166th St",
-   "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD",
-   "fix": "hold out of targets unless buildability AND availability are verified in church_cleared.csv"
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 40,
+   "bbl": "2033180051",
+   "address": "2789 Morris Avenue",
+   "detail": "no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27)",
+   "fix": "verify the sale or drop the comp"
   },
   {
-   "check": "church",
-   "file": "zoning.csv",
-   "row": 44,
-   "bbl": "2026400024",
-   "address": "690-698 E 166th St",
-   "detail": "church-owned or religious-use lot (owner THE BOARD OF MANAGERS OF THE DIOCESAN MI SSIONARY A, class M1) filed as a target: CHURCH-HELD",
-   "fix": "hold out of targets unless buildability AND availability are verified in church_cleared.csv"
+   "check": "sale-price",
+   "file": "comps.csv",
+   "row": 41,
+   "bbl": "2026940054",
+   "address": "894 East 169th Street",
+   "detail": "BBL not in the ACRIS snapshot yet (added next weekly refresh)",
+   "fix": ""
   },
   {
    "check": "board",
