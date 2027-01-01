@@ -1,12 +1,10 @@
 """BOUNTY letter list: off-market sites with the biggest zoning upside, one list across all regions,
 with owner name and mailing address, ready for letters or door knocks.
 
-Sources (all produced by the other engines from official data):
-  Yonkers        hidden_potential.json  (verified Yonkers code)
-  Westchester    westchester_all.json   (county zoning layer)
-  Fairfield CT   ct_fairfield.json      (state assessor data, 8-30g status)
-  North NJ       nj_north.json          (redevelopment areas, rail)
-  NYC            nyc_rezone.json        (MapPLUTO) + owner mailing address from the latest ACRIS deed
+Sources: the NYC rezone scan (nyc_rezone.json, MapPLUTO) is the only live source. The Yonkers, Westchester,
+Fairfield CT and North NJ scans were disabled under the per-town zoning rule (Dec 8, 2026) and contribute no rows.
+Candidate unit counts come from district FAR on the lot (an estimate, not a lawful-envelope read), which is why
+nothing publishes until Muse verifies the site.
 
 Upside score (0-100) favours: more buildable units, vacant/parking/industrial land, transit,
 rezoned industrial, redevelopment areas, 8-30g towns; it penalises owners that look institutional.
@@ -126,6 +124,26 @@ def main():
             if len(keep) >= PER_REGION:
                 break
         out += keep
+    # Dec 31, 2026 gate (Nikko's standing rule): nothing from the build feeds a letter until Muse verifies it.
+    # Only rows named in bounty/inbox/letters_verified.csv (parcel or address+town, verified_by, verified_date) pass.
+    # Owner names and mailing addresses stay out of the published files while the site is public (PUBLISH_OWNER_DATA unset).
+    vpath = os.path.join(ROOT, "inbox", "letters_verified.csv")
+    ver = list(csv.DictReader(open(vpath, encoding="utf-8"))) if os.path.exists(vpath) else []
+    vk = {str(v.get("parcel") or "").strip() for v in ver if (v.get("verified_by") or "").strip() and (v.get("verified_date") or "").strip()} - {""}
+    va = {((v.get("address") or "").strip().upper(), (v.get("town") or "").strip().upper()) for v in ver
+          if (v.get("verified_by") or "").strip() and (v.get("verified_date") or "").strip()}
+    candidates = len(out)
+    out = [r for r in out if str(r.get("parcel") or "") in vk or (str(r["address"]).upper(), str(r["town"]).upper()) in va]
+    publish_owners = os.environ.get("PUBLISH_OWNER_DATA") == "1"
+    if not out:
+        atomic_write(os.path.join(DATA, "letters.json"), json.dumps({"generated_utc": datetime.now(timezone.utc).isoformat(), "total": 0,
+                   "status": "HELD", "candidates": candidates,
+                   "reason": f"Held: {candidates} candidate sites, none verified by Muse yet. Nothing from the build feeds a letter until Muse verifies it (bounty/inbox/letters_verified.csv).",
+                   "by_region": {}, "method": __doc__.strip(), "rows": []}, indent=1))
+        with atomic_open(os.path.join(DATA, "letters.csv"), "w", newline="") as fh:
+            csv.writer(fh).writerow(["score", "region", "town", "address", "parcel", "zone", "current_use", "upside", "tags", "owner", "mailing_address"])
+        print("letters: HELD,", candidates, "candidates, 0 verified")
+        return
     # NYC mailing addresses from ACRIS for the top NYC targets
     nyc_rows = sorted([r for r in out if r["region"].startswith("NYC")], key=lambda r: -r["score"])[:NYC_MAILING_LOOKUPS]
     prev = {(r["address"], r["town"]): r for r in (load("letters.json").get("rows") or [])}
@@ -138,6 +156,10 @@ def main():
         if m:
             r["mailing"], r["deed_owner"], r["deed_date"] = m["mailing"], m["owner"], m["deed_date"]
     out.sort(key=lambda r: -r["score"])
+    if not publish_owners:
+        for r in out:
+            for k in ("owner", "mailing", "deed_owner"):
+                r[k] = ""
     atomic_write(os.path.join(DATA, "letters.json"), json.dumps({"generated_utc": datetime.now(timezone.utc).isoformat(), "total": len(out),
                "by_region": {reg: sum(1 for r in out if r["region"] == reg) for reg in sorted({r["region"] for r in out})},
                "method": __doc__.strip(), "rows": out}, indent=1))

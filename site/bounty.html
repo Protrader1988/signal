@@ -315,7 +315,7 @@
   <section id="letters">
     <div class="eyebrow"><span class="no">02++</span><h2>Letter List</h2>
       <span class="hint">off-market owners with the biggest zoning upside, all regions, with mailing addresses</span></div>
-    <div class="subnote"><span class="badge b-prog">Off market</span> Ranked by an upside score (buildable units, vacant or parking land, transit, rezoned industrial, redevelopment areas, 8-30g towns; institutional owners pushed down). NYC mailing addresses come from the latest deed in ACRIS. <a href="../bounty/data/letters.csv" download>Download the mail-merge CSV</a>.</div>
+    <div class="subnote"><span class="badge b-prog">Off market</span> Sites appear here only after Muse verifies them. Owner names and mailing addresses stay off this page until the site is behind a login.</div>
     <div class="card">
       <div class="card-head"><span class="code">MAIL</span><span class="t">Owners to contact</span><span class="expo" id="lettersMeta"></span><input class="searchbox" style="min-width:170px" placeholder="⌕ search (town, region, owner)" oninput="__bq('lettersTbl',this.value)"></div>
       <div id="lettersTbl"><div class="loading">loading…</div></div>
@@ -1024,7 +1024,7 @@ function onePager(i){
         </div></details>`;}).join('');
     } else box.innerHTML='<div class="empty">Memos appear after the next memo run.</div>'; }catch(e){console.warn('memos',e)}
     // letter list
-    try{ if(letters&&letters.rows){ const rows=letters.rows; window.__D.letters=rows;
+    try{ if(letters&&letters.status==='HELD'){ $('lettersMeta').innerHTML='<span class="mono">HELD</span>'; $('lettersTbl').innerHTML=`<div class="empty">${letters.reason}</div>`; } else if(letters&&letters.rows&&letters.rows.length){ const rows=letters.rows; window.__D.letters=rows;
       $('lettersMeta').innerHTML=`<span class="mono">${letters.total} owners · ${Object.entries(letters.by_region||{}).map(([k,v])=>k+' '+v).join(' · ')}</span>`;
       buildBoard('lettersTbl',rows,[
         {key:'score',label:'Score',num:1,sort:x=>x.score,get:x=>x.score,html:x=>`<span class="em">${x.score}</span>`},
@@ -1169,7 +1169,8 @@ function onePager(i){
       ], {q:'',key:'score',dir:-1,region:'nj'})();
     } else { $('njTbl').innerHTML='<div class="empty">New Jersey board appears after the next engine run.</div>'; }
     // playbook
-    if(pb&&pb.ladder){
+    if(pb&&pb.disabled){ $('playbookBox').innerHTML=`<div class="empty">${pb.reason}</div>`; }
+    else if(pb&&pb.ladder){
       const li=x=>`<div class="tgt" style="margin-top:10px"><div class="row">${x}</div></div>`;
       $('playbookBox').innerHTML=`
         <div class="brief"><div class="lead">${pb.intro}</div></div>
@@ -1210,7 +1211,7 @@ function onePager(i){
       renderProgs();
     } else { $('progGrid').innerHTML='<div class="empty">Program library loads after the next data publish.</div>'; }
     window.LISTINGS=listings||{};
-    {const m=(listings||{})._meta; const ln=$('listingNote'); if(ln){ if(!m||m.error||!m.checked_today&&!m.listed_now){ln.innerHTML=`<div class="banner" style="margin-bottom:12px"><b>On-market check not running.</b> ${m&&m.error?'Gemini Google-Search grounding returned <code>'+m.error.replace(/</g,'&lt;').slice(0,80)+'</code>. ':''}The free Gemini tier has no search-grounding quota; enabling pay-as-you-go on the key (≈$35 per 1,000 grounded prompts, ~12 a day here) turns on the listed / asking-price badges. Until then every row is off-market by construction: check StreetEasy, LoopNet and Crexi for the few you are about to mail.</div>`;} else {ln.innerHTML=`<div class="subnote" style="margin:0 0 10px"><b class="em">On-market check</b> · ${m.generated} · ${m.listed_now} of ${m.targets} top sites currently listed (AI + Google Search; a miss means nothing found, not unavailable).</div>`;} } }
+    {const m=(listings||{})._meta; const ln=$('listingNote'); if(ln){ if(!m||m.error||!m.checked_today&&!m.listed_now){ln.innerHTML=`<div class="banner" style="margin-bottom:12px"><b>On-market check not running.</b> ${m&&m.error?'Gemini Google-Search grounding returned <code>'+m.error.replace(/</g,'&lt;').slice(0,80)+'</code>. ':''}Listing status comes from Muse's listing checks; a row with no recent check is treated as unconfirmed, not as on or off market.</div>`;} else {ln.innerHTML=`<div class="subnote" style="margin:0 0 10px"><b class="em">On-market check</b> · ${m.generated} · ${m.listed_now} of ${m.targets} top sites currently listed (AI + Google Search; a miss means nothing found, not unavailable).</div>`;} } }
     const attachListing=(arr,keyOf)=>arr.forEach(x=>{const L=window.LISTINGS[keyOf(x)];if(L&&L.listed!==undefined)x.listing=L;});
     attachListing(deals.deals||[],x=>x.bbl);
     if(subs&&subs.deals)attachListing(subs.deals,x=>'nys|'+x.muni+'|'+x.address);

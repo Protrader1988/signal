@@ -1,5 +1,5 @@
 {
- "_note": "Every BOUNTY job that runs on a schedule or in CI, with the shared inputs it reads and the outputs it replaces. bounty/guard/guard.py run <job> enforces the three Dec 15 guards from this file; guard_test.py fails if a workflow step or a guarded script is missing from it. {arg} is the part after @ in a job name (town_parcels@yonkers). append_only: intake logs that grow every day (Muse's evaluated.csv, Dec 15); growth is printed, never a stop; a shrink still stops the job.",
+ "_note": "Every BOUNTY job that runs on a schedule or in CI, with the shared inputs it reads and the outputs it replaces. bounty/guard/guard.py run <job> enforces the three Dec 15 guards from this file; guard_test.py fails if a workflow step or a guarded script is missing from it. {arg} is the part after @ in a job name (town_parcels@yonkers). append_only: intake logs that grow every day (Muse's evaluated.csv, Dec 15; rules.csv and precedents.csv, Dec 31); growth is printed, never a stop; a shrink still stops the job.",
  "zoning_radar": {
   "workflow": "bounty.yml",
   "inputs": [],
@@ -163,7 +163,9 @@
    "bounty/data/integrity.md"
   ],
   "append_only": [
-   "bounty/inbox/evaluated.csv"
+   "bounty/inbox/evaluated.csv",
+   "bounty/inbox/rules.csv",
+   "bounty/inbox/precedents.csv"
   ]
  },
  "letter_gate": {
@@ -267,7 +269,9 @@
   ],
   "commit_blocking": true,
   "append_only": [
-   "bounty/inbox/evaluated.csv"
+   "bounty/inbox/evaluated.csv",
+   "bounty/inbox/rules.csv",
+   "bounty/inbox/precedents.csv"
   ]
  },
  "diligence": {
@@ -315,7 +319,9 @@
   ],
   "commit_blocking": true,
   "append_only": [
-   "bounty/inbox/evaluated.csv"
+   "bounty/inbox/evaluated.csv",
+   "bounty/inbox/rules.csv",
+   "bounty/inbox/precedents.csv"
   ]
  },
  "yonkers_zoning": {

@@ -160,6 +160,38 @@
    "by": "Claude, restoring the snapshot cadence (Muse, relayed via Nikko)",
    "date": "2026-12-26",
    "reason": "every job that reads the snapshot (tiles, full_run and the rest) last succeeded on the Dec 16 snapshot; the Dec 26 refresh (run #73) rebuilt it. 225,318 -> 154,075 filings (-32%): the Dec 13 file carried 210,169 BIS board-history rows because that build ran on the wide 31,799-BBL board, which was narrowed on Dec 15 (ACRIS board 1,072); this build carries 66,320 board-history rows for the 1,303-BBL board. The other parts did not shrink: BIS NB/A1/DM 62,536 both runs, DOB NOW 96,797 -> 102,215 (BIS and DOB NOW both updated 2026-12-25). The shrink is the narrower board, not data loss. Matches only 154,075 rows; once the run succeeds the guard pins this as the new baseline"
+  },
+  {
+   "job": "*",
+   "input": "bounty/inbox/work_queue.csv",
+   "to": 227,
+   "by": "Claude, recording Nikko's Dec 31 audit fixes",
+   "date": "2026-12-31",
+   "reason": "work queue 2026-12-30/31: Muse's recheck, broker-sweep, audit and supervisor waves (commits 2d5e1923, bc04c4bd, caaa54a2, fc784c48, b381e5ce) took the queue from 25 to 159 rows, then the Dec 31 audit filed 68 re-check items from the integrity report (stale listings, unverified Bronx comps, the 4638 White Plains Rd alias BBL); open work added on purpose, not a runaway fetch. Matches only 227 rows; once a run succeeds the guard pins this as the new baseline"
+  },
+  {
+   "job": "*",
+   "input": "bounty/inbox/rules.csv",
+   "to": 1089,
+   "by": "Claude, recording Nikko's Dec 31 audit fixes",
+   "date": "2026-12-31",
+   "reason": "rules 2026-12-30: rows appended by Nikko's uploads (commits a81943af, 81008aac, 20859d37); no duplicate rows in the file (checked Dec 31). From this run the file is declared append-only in bounty/guard/jobs.json, so growth passes and a shrink still stops the job. Matches only 1089 rows"
+  },
+  {
+   "job": "*",
+   "input": "bounty/inbox/precedents.csv",
+   "to": 222,
+   "by": "Claude, recording Nikko's Dec 31 audit fixes",
+   "date": "2026-12-31",
+   "reason": "precedents 2026-12-30: rows appended by Nikko's uploads (commits 1dbb399b, c40a619d, 792ee5bc); no duplicate rows in the file (checked Dec 31). From this run the file is declared append-only in bounty/guard/jobs.json, so growth passes and a shrink still stops the job. Matches only 222 rows"
+  },
+  {
+   "job": "*",
+   "input": "bounty/data/letters.csv",
+   "to": 0,
+   "by": "Claude, recording Nikko's Dec 31 audit fixes",
+   "date": "2026-12-31",
+   "reason": "letter list gated on Muse verification (Dec 31 audit): 326 candidate rows, none verified yet, so the published list is empty by design and carries no owner names or mailing addresses; not a wipe. Matches only 0 rows"
   }
  ]
 }
