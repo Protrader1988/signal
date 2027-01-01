@@ -1,6 +1,6 @@
-# BOUNTY integrity — 2027-01-01T01:31:38Z
+# BOUNTY integrity — 2027-01-01T11:41:29Z
 
-**CONFLICTS**: 75 named conflicts
+**CONFLICTS**: 76 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
 
 ## board (3)
@@ -19,6 +19,9 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **comps.csv** line 39 · 2795, 2797 & 2801 Morris Avenue · BBL 2033180049: no ACRIS deed within 120 days of 2026-11-17 (last deed 2006-07-21) → verify the sale or drop the comp
 - **comps.csv** line 40 · 2789 Morris Avenue · BBL 2033180051: no ACRIS deed within 120 days of 2026-11-17 (last deed 2016-09-27) → verify the sale or drop the comp
 - **comps.csv** line 41 · 894 East 169th Street · BBL 2026940054: BBL not in the ACRIS snapshot yet (added next weekly refresh)
+
+## schema (1)
+- **evaluated.csv** line 778: blank line at line 778 → delete the blank line
 
 ## stale (61)
 - **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (41 days) → re-check listing status
