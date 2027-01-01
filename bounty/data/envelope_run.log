@@ -1,9 +1,9 @@
 ## Input changes since last run (envelope_batch)
 
-Last run: 2026-12-27T15:41:12Z at code 20e82afc3a. Inputs watched: 29 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2026-12-27T17:21:54Z at code dcde8c38f6. Inputs watched: 29 files under bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/zoning.csv: 641,440 bytes, 122 rows -> 672,276 bytes, 130 rows
 
 ## Input-size guard (envelope_batch)
 
@@ -33,7 +33,6 @@ $ node bounty/engine/envelope_batch.mjs
 ✓ hunt-1730-hunt-ave-bronx 2040340039 → FITS fittable  ratio 
 ✓ LIST-2026-11-23-UNI 2025260048 → FITS fittable 12277 ratio 1.512
 ✓ LIST-2026-11-23-SOU 2026000030 → FITS fittable 94950 ratio 2.251
-✓ LIST-2026-11-23-E166 2026400024+2026400027 → FITS fittable 96883 ratio 2.343
 ✓ hunt-4165-laconia-ave-bronx 2048780082 → FITS fittable  ratio 
 ✓ hunt-1148-e-211th-st-bronx 2047050060 → FITS fittable  ratio 
 ✓ hunt-1720-boone-ave-bronx 2030150019 → FITS fittable 102966 ratio 1.949
@@ -53,7 +52,6 @@ $ node bounty/engine/envelope_batch.mjs
 ✓ hunt-1611-mahan-ave-bronx 2041720023 → FITS fittable 11875 ratio 1.381
 ✓ LIST-2026-12-06-1 2028530032 → FITS fittable 59625 ratio 1.321
 ✓ LIST-2026-12-09-1 2032830097 → FITS fittable 39647 ratio 2.194
-✓ LIST-2026-12-10-1 2028120006 → FITS fittable 15375 ratio 1.202
 ✓ LIST-2026-12-10-2 2025320011 → FITS fittable 27250 ratio 1.584
 ✗ LIST-2026-12-16-1 4096260055: not a Bronx BBL (4096260055): outside the Bronx-only scope
 ✗ LIST-2026-12-16-2 5004910029: not a Bronx BBL (5004910029): outside the Bronx-only scope
@@ -71,6 +69,12 @@ $ node bounty/engine/envelope_batch.mjs
 ✓ LIST-2026-12-22-3 2042580016+2042580018 → FITS fittable  ratio 
 ✓ LIST-2026-12-22-2 2030960006 → FITS fittable 14856 ratio 1.538
 ✓ LIST-2026-12-24-1 2031490153 → FITS fittable 45752 ratio 1.696
-✓ LIST-2026-12-27-1 2023340062 → FITS fittable 34733 ratio 1.909
-envelope: 52 NYC rows written, 6 failed, 64 skipped (non-NYC or no BBL)
-::warning::envelope write-back: 6 NYC rows could not be computed (named above)
+✓ LIST-2026-12-27-1 2023340062 → FITS fittable 36240 ratio 1.912
+✓ LIST-2026-12-28-1 2028120006 → FITS fittable 15375 ratio 1.202
+✓ LIST-2026-12-29-1 2046950064 → FITS fittable  ratio 
+✗ LIST-2026-12-29-2 3051300016: not a Bronx BBL (3051300016): outside the Bronx-only scope
+✗ LIST-2026-12-29-3 3040170014: not a Bronx BBL (3040170014): outside the Bronx-only scope
+✓ LIST-2026-12-29-4 2033980011 → FITS fittable  ratio 
+✗ LIST-2026-12-29-5 3041530082: not a Bronx BBL (3041530082): outside the Bronx-only scope
+envelope: 53 NYC rows written, 9 failed, 68 skipped (non-NYC or no BBL)
+::warning::envelope write-back: 9 NYC rows could not be computed (named above)

@@ -1,9 +1,10 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2026-12-27T15:41:15Z at code 20e82afc3a. Inputs watched: 30 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2026-12-27T17:21:58Z at code dcde8c38f6. Inputs watched: 30 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/listings.csv: 63,497 bytes, 92 rows -> 65,229 bytes, 93 rows
+- RESIZED bounty/inbox/zoning.csv: 641,440 bytes, 122 rows -> 673,433 bytes, 130 rows
 
 ## Input-size guard (listing_intake)
 
@@ -45,9 +46,7 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 1611 Mahan Ave 2041720023 OFFERABLE $92.73
 ✓ 1937 Walton Avenue 2028530032 OFFERABLE $105.20
 ✓ 365 E 197th Street 2032830097 IN-SCREEN $130.04
-✓ 1328 University Ave 2025320011 OFFERABLE $104.65
 ✓ 215 E 179th St 2028120006 OFFERABLE $78.09
-✓ 690 & 698 E 166th St 2026400024+2026400027 OFFERABLE $78.59
 ✓ 2241 Walton Ave 2031860079 OFFERABLE $98.07
 ✓ 700 Gerard Ave 2024730008 OFFERABLE $119.67
 ✓ 4636 3rd Ave 2030550056 OFFERABLE $119.56
@@ -57,5 +56,5 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 749 E 180th St 2030960006 OFFERABLE $103.54
 ✓ 1976 & 1982 Cruger Ave 2042580016+2042580018 IN-SCREEN $142.25
 ✓ 265 E 181st St 2031490153 OFFERABLE $72.30
-✓ 383 Morris Ave (assemblage incl. 375 Morris Ave & 268 E 143rd St) 2023340062 OFFERABLE $123.68
-intake: 44 Bronx listings evaluated, 0 unresolved (named above)
+✓ 3581 Laconia Ave 2046950064 OFFERABLE $108.17
+intake: 42 Bronx listings evaluated, 0 unresolved (named above)
