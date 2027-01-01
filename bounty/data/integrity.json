@@ -1,10 +1,10 @@
 {
- "generated_utc": "2027-01-01T11:41:29Z",
+ "generated_utc": "2027-01-01T11:43:52Z",
  "verdict": "CONFLICTS",
- "count": 76,
+ "count": 77,
  "acris_good_through": "2026-11-30",
  "by_check": {
-  "schema": 1,
+  "schema": 2,
   "status": 1,
   "stale": 61,
   "sale-price": 10,
@@ -18,6 +18,15 @@
    "bbl": "",
    "address": "",
    "detail": "blank line at line 778",
+   "fix": "delete the blank line"
+  },
+  {
+   "check": "schema",
+   "file": "work_queue.csv",
+   "row": 225,
+   "bbl": "",
+   "address": "",
+   "detail": "blank line at line 225",
    "fix": "delete the blank line"
   },
   {
