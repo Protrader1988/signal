@@ -1,11 +1,11 @@
-# Guarded run: integrity (2027-01-01T14:36:15Z)
+# Guarded run: integrity (2027-01-01T15:43:48Z)
 
 ## Input changes since last run (integrity)
 
-Last run: 2027-01-01T13:31:55Z at code 4f658047. Inputs watched: 729 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
+Last run: 2027-01-01T14:36:15Z at code 677d2ca6. Inputs watched: 729 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json.
 Threshold for a resize line: more than 1% in bytes.
 
-- RESIZED bounty/inbox/offmarket.csv: 517,672 bytes, 389 rows -> 537,987 bytes, 400 rows
+- RESIZED bounty/inbox/screen.csv: 48,047 bytes, 51 rows -> 51,673 bytes, 55 rows
 
 ## Input-size guard (integrity)
 
