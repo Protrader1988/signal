@@ -1,9 +1,9 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2027-01-01T01:31:53Z at code 75378d1464. Inputs watched: 30 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2027-01-01T16:40:38Z at code a7dca02900. Inputs watched: 30 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/listings.csv: 65,600 bytes, 93 rows -> 66,525 bytes, 94 rows
 
 ## Input-size guard (listing_intake)
 
@@ -56,4 +56,5 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 1976 & 1982 Cruger Ave 2042580016+2042580018 IN-SCREEN $142.25
 ✓ 265 E 181st St 2031490153 OFFERABLE $72.30
 ✓ 3581 Laconia Ave 2046950064 OFFERABLE $108.17
-intake: 42 Bronx listings evaluated, 0 unresolved (named above)
+✓ 4210 Edson Ave 2050190042 OFFERABLE $96.14
+intake: 43 Bronx listings evaluated, 0 unresolved (named above)
