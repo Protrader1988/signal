@@ -1,4 +1,4 @@
-# BOUNTY integrity — 2027-01-02T11:39:36Z
+# BOUNTY integrity — 2027-01-02T11:42:29Z
 
 **CONFLICTS**: 85 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
@@ -23,8 +23,8 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 ## schema (4)
 - **evaluated.csv** line 778: blank line at line 778 → delete the blank line
 - **evaluated.csv** line 784: blank line at line 784 → delete the blank line
-- **work_queue.csv** line 225: blank line at line 225 → delete the blank line
-- **work_queue.csv** line 277: blank line at line 277 → delete the blank line
+- **work_queue.csv** line 219: blank line at line 219 → delete the blank line
+- **work_queue.csv** line 269: blank line at line 269 → delete the blank line
 
 ## stale (67)
 - **listings.csv** line 2 · 1815 Schieffelin Ave: status unstated not re-checked since 2026-11-21 (42 days) → re-check listing status
