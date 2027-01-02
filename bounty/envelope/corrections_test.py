@@ -21,8 +21,8 @@ for c in C:
     if c.get("verdict"):
         for r in rows:
             want = c["verdict"]
-            if want in ("OVER-ASK", "PASS") and r.get("price_per_bsf"):   # a pre-Dec-18 verdict on the retired $120 line: the band now follows the $/BSF at ask (two lines)
-                q = float(r["price_per_bsf"]); want = "OFFERABLE" if q <= 125 else "IN-SCREEN" if q <= 150 else "OVER-SCREEN"
+            if want in ("OVER-ASK", "PASS") and r.get("price_per_bsf"):   # a pre-Dec-18 verdict: the band now follows the $/BSF at ask against the offer range and screen (Jan 2, 2027)
+                q = float(r["price_per_bsf"]); want = "OFFERABLE" if q <= 120 else "IN-SCREEN" if q <= 150 else "OVER-SCREEN"
             if r.get("screen") and not r["screen"].startswith(want):
                 bad += 1; print(f"FAIL  SC1 {c['id']}: listings.csv screen={r['screen']} (correction verdict {c['verdict']})")
     if not bad: print(f"PASS  SC1 {c['id']}: {len(rows)} listings row(s), {len(sites)} site record(s) carry the correction")

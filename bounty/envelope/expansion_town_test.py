@@ -80,20 +80,20 @@ for t in towns:
     for x in fin:
         try: TS.check_row({k: x[k] for k in TS.FIELDS})
         except (TS.SchemaError, KeyError): bad4.append(x["printkey"]); continue
-        b_ = float(x["bsf"])   # independent recompute of the two lines (Dec 18, as clarified): ceilings $125 max / $120 standard, opening offer $80-$100, band of the ask at $125 / $150
-        if any(abs(float(x[f_]) - b_ * r_) > 1 for f_, r_ in (("ceiling_125", 125), ("ceiling_120", 120), ("opening_low", 80), ("opening_high", 100))): bad4.append(x["printkey"])
+        b_ = float(x["bsf"])   # independent recompute of the offer ladder (Jan 2, 2027): BSF x $80 ... $150 in $10 steps; band of the ask at $120 / $150
+        if any(abs(float(x[f"at_{k}"]) - b_ * k) > 1 for k in (80, 90, 100, 110, 120, 130, 140, 150)): bad4.append(x["printkey"])
         if x["ask"]:
             q = float(x["ask"]) / b_
-            if x["ask_band"] != ("OFFERABLE" if q <= 125 else "IN-SCREEN" if q <= 150 else "OVER-SCREEN"): bad4.append(x["printkey"])
-    ok(not bad4, f"XT4 {t}: two lines on every row (ceiling (max) = lawful BSF x $125 with the standard ceiling BSF x $120 alongside, opening offer BSF x $80-$100, recomputed); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $125, IN-SCREEN $125-150, OVER-SCREEN > $150); recorded sales display-only ({sum(1 for x in fin if x['ask'])} active asks, {sum(1 for x in fin if x['recorded_sale_context'])} recorded-sale context lines)")
+            if x["ask_band"] != ("OFFERABLE" if q <= 120 else "IN-SCREEN" if q <= 150 else "OVER-SCREEN"): bad4.append(x["printkey"])
+    ok(not bad4, f"XT4 {t}: the offer ladder on every row (lawful BSF x each offer from $80 to $150/BSF, recomputed; no ceiling); active asks only, each with its $/BSF at ask and band (OFFERABLE <= $120, IN-SCREEN $120-150, OVER-SCREEN > $150); recorded sales display-only ({sum(1 for x in fin if x['ask'])} active asks, {sum(1 for x in fin if x['recorded_sale_context'])} recorded-sale context lines)")
     files = {os.path.basename(f)[:-3] for f in glob.glob(os.path.join(bdir, "*.md"))}
     want = {re.sub(r"[^A-Za-z0-9._-]+", "_", x["printkey"]) for x in fin}
     ok(files == want, f"XT5 {t}: one brief file per finder row and no orphan briefs ({len(files)} files, {len(want)} rows)")
     blanks = []
     for f in glob.glob(os.path.join(bdir, "*.md")):
         s = open(f).read()
-        if re.search(r"owner of record ,|district ;|\bNone\b|\bnan\b|: \n|\(\)\s*,", s) or "Hard cost: $" not in s or "- Two lines: " not in s or "- Ceiling (max): " not in s or "- Opening offer: " not in s or TS.RETIRED.search(s) or re.search(r"\bTDC\b|\bNOI\b|tax rate", s): blanks.append(os.path.basename(f))
-    ok(not blanks, f"XT6 {t}: no blank, None or placeholder field in any brief; every brief carries the two lines, the ceiling (max), the opening offer and the hard-cost band, none of the retired wording ($125-approvals tier; $120 / $125 as an offer), and no rent, tax or NOI input ({len(blanks)} defective)")
+        if re.search(r"owner of record ,|district ;|\bNone\b|\bnan\b|: \n|\(\)\s*,", s) or "Hard cost: $" not in s or "- Price lines: " not in s or "- Offer range: " not in s or "- Ladder · $150/BSF" not in s or TS.RETIRED.search(s) or re.search(r"\bTDC\b|\bNOI\b|tax rate", s): blanks.append(os.path.basename(f))
+    ok(not blanks, f"XT6 {t}: no blank, None or placeholder field in any brief; every brief carries the price lines, the offer range, the offer ladder and the hard-cost band, none of the retired wording ($120 / $125 ceilings, opening band, $125-approvals tier), and no rent, tax or NOI input ({len(blanks)} defective)")
     rel = REL.get(t, {})
     HP = rel.get("held_parcels", {})   # Dec 20: a parcel held by name stays HELD inside a released town, and only a parcel listed there may
     FB = rel.get("form_based", {}); FBD = set(FB.get("districts", [])) if FB.get("held") else set()   # Dec 23: a released town may hold its form-based districts as a group (as Yonkers and Port Chester do); only listed districts may

@@ -130,14 +130,14 @@ def uv7(R):
     bad, n = [], 0
     for r in R:
         n += 1; b = float(r["bsf_std"])
-        if int(r["lawful_units_std"]) != U.lawful_units(b) or int(r["land_per_unit_125"]) != round(int(r["ceiling_125"]) / U.lawful_units(b)) or int(r["ceiling_125"]) != round(b * 125) or int(r["ceiling_120"]) != round(b * 120) or int(r["opening_low"]) != round(b * 80) or int(r["opening_high"]) != round(b * 100): bad.append(r["address"])
+        if int(r["lawful_units_std"]) != U.lawful_units(b) or int(r["land_per_unit_120"]) != round(int(r["at_120"]) / U.lawful_units(b)) or any(int(r[f"at_{k}"]) != round(b * k) for k in (80, 90, 100, 110, 120, 130, 140, 150)): bad.append(r["address"])
         if r["bsf_aff"]:
             n += 1
             if int(r["lawful_units_aff"]) != U.lawful_units(float(r["bsf_aff"])): bad.append(r["address"] + " (aff)")
         if "§23-52" not in r["cite"]: bad.append(r["address"] + " (no cite)")
     return bad, n
 G = rows(os.path.join(B, "data", "big_sites_lawful.csv"))
-report("UV7", "big_sites_lawful.csv (standard and affordable tiers, ceiling, land $/unit)", *uv7(G), bool(uv7([dict(G[0], lawful_units_std=str(int(G[0]["lawful_units_std"]) - 1))])[0]))
+report("UV7", "big_sites_lawful.csv (standard and affordable tiers, offer ladder, land $/unit at $120)", *uv7(G), bool(uv7([dict(G[0], lawful_units_std=str(int(G[0]["lawful_units_std"]) - 1))])[0]))
 
 # UV8 modeled counts: a deal_inputs row carrying a design-model count is labeled a design assumption, never the as-of-right count
 def uv8(R):

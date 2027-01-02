@@ -284,14 +284,10 @@ export function analyze(lots, opts = {}) {
   // --- price ---
   if (opts.price > 0) {
     result.price = { ask: opts.price, perBSF: round(opts.price / Math.max(1, s.zfa), 2),
-                     perFittable: round(opts.price / Math.max(1, s.governing), 2), ceilingStandard: 120, ceilingMax: 125, openingLow: 80, openingHigh: 100, screenTrack: 150 };   // two lines (Nikko, Dec 18): ceilings are the most payable, not offers
-    result.price.pass = result.price.perFittable <= 125 ? "OFFERABLE" : result.price.perFittable <= 150 ? "IN-SCREEN" : "OVER-SCREEN";
-    result.price.ceiling125 = Math.round(125 * s.governing); result.price.ceiling120 = Math.round(120 * s.governing);
-    result.price.openingLow = Math.round(80 * s.governing); result.price.openingHigh = Math.round(100 * s.governing);
-    // THE LADDER (Nikko, Dec 22): rungs in $10 steps at $110, $100, $90 and $80/BSF, each with the % below the ask (headroom where the ask is already under it)
+                     perFittable: round(opts.price / Math.max(1, s.governing), 2), offerLow: 80, offerHigh: 120, screenTrack: 150 };   // the offer ladder (Nikko, Jan 2, 2027): no ceiling; offer range $80-$120/BSF
+    result.price.pass = result.price.perFittable <= 120 ? "OFFERABLE" : result.price.perFittable <= 150 ? "IN-SCREEN" : "OVER-SCREEN";
     const vs = (v) => v < opts.price ? `${((opts.price - v) / opts.price * 100).toFixed(1)}% below ask` : `$${Math.round(v - opts.price).toLocaleString("en-US")} headroom above ask`;
-    for (const k of [110, 100, 90, 80]) { result.price[`rung${k}`] = Math.round(k * s.governing); result.price[`rung${k}VsAsk`] = vs(result.price[`rung${k}`]); }
-    result.price.ceiling125VsAsk = vs(result.price.ceiling125); result.price.ceiling120VsAsk = vs(result.price.ceiling120);
+    result.price.steps = [80, 90, 100, 110, 120, 130, 140, 150].map((k) => ({ psf: k, value: Math.round(k * s.governing), vsAsk: vs(Math.round(k * s.governing)) }));
   }
 
   // --- parking (constraint line) ---

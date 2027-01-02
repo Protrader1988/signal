@@ -58,14 +58,12 @@
   },
   "screen": {
     "config": "bounty/engine/brief_config.json",
-    "ceiling_standard_psf": 120,
-    "ceiling_max_psf": 125,
-    "opening_offer_low_psf": 80,
-    "opening_offer_high_psf": 100,
     "screen_track_psf": 150,
     "build_floor_psf": 200,
     "unit_divisor_sf": 680,
-    "planning_divisor_sf": 795
+    "planning_divisor_sf": 795,
+    "offer_range_low_psf": 80,
+    "offer_range_high_psf": 120
   },
   "flood": {
     "source": "FEMA NFHL (snapshot fema_zones.json.gz, fema_panels.json.gz)"

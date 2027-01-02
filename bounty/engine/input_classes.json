@@ -88,28 +88,64 @@
       "date": "2026-02-23"
     },
     {
-      "path": "brief_config.ceiling_standard_psf",
+      "path": "brief_config.offer_range_low_psf",
       "class": "NIKKO CONVENTION",
-      "source": "Nikko, two lines: standard ceiling $120/BSF (most payable, not an offer)",
-      "date": "2026-12-18"
+      "source": "Nikko, offer ladder: the offer range starts at $80/BSF; no ceiling",
+      "date": "2027-01-02"
     },
     {
-      "path": "brief_config.ceiling_max_psf",
+      "path": "brief_config.offer_range_high_psf",
       "class": "NIKKO CONVENTION",
-      "source": "Nikko, two lines: ceiling (max) $125/BSF, never above (most payable, not an offer)",
-      "date": "2026-12-18"
+      "source": "Nikko, offer ladder: the offer range tops out at $120/BSF; no ceiling",
+      "date": "2027-01-02"
     },
     {
-      "path": "brief_config.opening_offer_low_psf",
+      "path": "brief_config.offer_steps_psf[0]",
       "class": "NIKKO CONVENTION",
-      "source": "Nikko: opening offers start at $80-$100/BSF and negotiate up toward the ceiling",
-      "date": "2026-12-18"
+      "source": "Nikko, offer ladder: every brief prints each offer from $80 to $150/BSF in $10 steps",
+      "date": "2027-01-02"
     },
     {
-      "path": "brief_config.opening_offer_high_psf",
+      "path": "brief_config.offer_steps_psf[1]",
       "class": "NIKKO CONVENTION",
-      "source": "Nikko: opening offers start at $80-$100/BSF and negotiate up toward the ceiling",
-      "date": "2026-12-18"
+      "source": "Nikko, offer ladder: every brief prints each offer from $80 to $150/BSF in $10 steps",
+      "date": "2027-01-02"
+    },
+    {
+      "path": "brief_config.offer_steps_psf[2]",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko, offer ladder: every brief prints each offer from $80 to $150/BSF in $10 steps",
+      "date": "2027-01-02"
+    },
+    {
+      "path": "brief_config.offer_steps_psf[3]",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko, offer ladder: every brief prints each offer from $80 to $150/BSF in $10 steps",
+      "date": "2027-01-02"
+    },
+    {
+      "path": "brief_config.offer_steps_psf[4]",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko, offer ladder: every brief prints each offer from $80 to $150/BSF in $10 steps",
+      "date": "2027-01-02"
+    },
+    {
+      "path": "brief_config.offer_steps_psf[5]",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko, offer ladder: every brief prints each offer from $80 to $150/BSF in $10 steps",
+      "date": "2027-01-02"
+    },
+    {
+      "path": "brief_config.offer_steps_psf[6]",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko, offer ladder: every brief prints each offer from $80 to $150/BSF in $10 steps",
+      "date": "2027-01-02"
+    },
+    {
+      "path": "brief_config.offer_steps_psf[7]",
+      "class": "NIKKO CONVENTION",
+      "source": "Nikko, offer ladder: every brief prints each offer from $80 to $150/BSF in $10 steps",
+      "date": "2027-01-02"
     },
     {
       "path": "brief_config.screen_track_psf",

@@ -2,7 +2,7 @@
 """Big-site list, re-issued under Nikko's Dec 17 unit rule (ZR §23-52: lawful max = BSF / 680, a fraction of 0.75 or more
 rounding up). Built only from verified BSF in the repo: the standard tier from each open NYC row of inbox/offmarket.csv (its
 computed_bsf, latest filing per address), the affordable tier from the finder's envelope for the same lot (bsf_aff) where
-the finder holds that exact lot set. Two lines (Dec 18): ceiling (max) = standard BSF x $125 with the $120 standard ceiling alongside (the most payable, not offers); opening offer BSF x $80-$100; land $/unit = the $125 ceiling / lawful units.
+the finder holds that exact lot set. Offer ladder (Nikko, Jan 2, 2027; no ceiling): each offer from $80 to $150/BSF on the standard BSF in dollars; offer range $80-$120/BSF; land $/unit at the $120 top of the offer range on lawful units.
 A site enters at 150 or more lawful units on either tier. Muse's reference points are checked against these figures; any
 that does not reproduce is printed as a named discrepancy with the BSF that would produce it, never silently picked.
 Writes data/big_sites_lawful.csv and data/big_sites_lawful.md."""
@@ -34,11 +34,11 @@ for r in latest.values():
     law, law_a = U.lawful_units(bsf), (U.lawful_units(aff) if aff else None)
     old = int(float(bsf) // 795)
     if max(law, law_a or 0) < 150: continue
-    o125, o120 = round(bsf * 125), round(bsf * 120)   # two lines (Dec 18): ceiling (max) $125 with the $120 standard ceiling alongside; most payable, not offers
+    top = round(bsf * 120)   # the top of the offer range (Nikko, Jan 2, 2027; no ceiling)
     out.append({"address": r["address"], "bbl": bbl, "zoning": r["zoning"], "filed": r["date"], "owner": r.get("owner_name", ""),
                 "bsf_std": int(round(bsf)), "lawful_units_std": law, "bsf_aff": int(round(aff)) if aff else "",
                 "lawful_units_aff": law_a if law_a is not None else "", "aff_source": "finder envelope (bsf_aff), same lot" if aff else "no finder row for this exact lot set: affordable tier not computed",
-                "ceiling_125": o125, "ceiling_120": o120, "rung_110": round(bsf * 110), "rung_100": round(bsf * 100), "rung_90": round(bsf * 90), "rung_80": round(bsf * 80), "opening_low": round(bsf * 80), "opening_high": round(bsf * 100), "land_per_unit_125": round(o125 / law), "prior_units_795": old, "prior_land_per_unit_125_795": round(o125 / old) if old else "",
+                **{f"at_{k}": round(bsf * k) for k in (80, 90, 100, 110, 120, 130, 140, 150)}, "land_per_unit_120": round(top / law), "prior_units_795": old, "prior_land_per_unit_120_795": round(top / old) if old else "",
                 "resurrected": "Y" if old < 150 <= law else "",
                 "geometry_check": (f"verified tax-map geometry on file ({GEOM[bbl]['lot']['lot_sf']:,} SF)" if bbl in GEOM else "no verified geometry on file: MapPLUTO lot"),
                 "far_row": (lambda m: m.group(0) if m else "")(re.search(r"FAR row: [^=;]*", r.get("notes", ""))),
@@ -74,14 +74,14 @@ for addr, tier, was, now in REF:
     lines.append(f"| {addr} | {tier} | {was} → {now} | {bsf:,.0f} SF → **{ours}** | {'' if ok else f'{lo:,.0f}-{hi:,.0f} SF'} | {'REPRODUCES' if ok else f'DISCREPANCY: the repo BSF gives {ours}; {now} needs {lo:,.0f}-{hi:,.0f} SF'} |")
 md = ["# Big-site list, re-issued under the Dec 17 unit rule", "",
       f"Rule: lawful max units = BSF / 680, a fraction of 0.75 or more rounding up ({U.CITE}); the 795 SF divisor is retired as an as-of-right count. "
-      "Ceilings on the two lines (standard BSF x $125 max, BSF x $120 standard: the most payable, not offers); opening offer BSF x $80-$100; land $/unit at the $125 ceiling on lawful units. Built from the repo's verified BSF only "
+      "Offer ladder (no ceiling): standard BSF x each offer from $80 to $150/BSF; offer range $80-$120/BSF; land $/unit at the $120/BSF top of the offer range on lawful units. Built from the repo's verified BSF only "
       "(inbox/offmarket.csv computed_bsf, latest open filing per address; affordable tier from the finder envelope for the same lot). "
       f"{len(out)} open NYC sites at 150 or more lawful units; {sum(1 for x in out if x['resurrected'])} of them were under 150 on the retired 795 count.", "",
       "## Reference points (Muse's audit + corrected sheet, Dec 17)", "",
       "| site | tier | Muse | repo BSF → lawful units | BSF that Muse's figure needs | result |", "|---|---|---|---|---|---|", *lines, "",
-      "## Sites", "", "| # | address | zoning | BSF std | lawful units std | BSF aff | lawful units aff | ask | ceiling @$125 absolute / @$120 std | rung @$110 / @$100 / @$90 / @$80 (no ask, no discount figure) | land $/unit @$125 | was @795 | resurrected |",
+      "## Sites", "", "| # | address | zoning | BSF std | lawful units std | BSF aff | lawful units aff | ask | offer range @$80 / @$100 / @$120 | @$150 screen | land $/unit @$120 | was @795 | resurrected |",
       "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
-      *[f"| {i} | {x['address']} | {x['zoning']} | {x['bsf_std']:,} | {x['lawful_units_std']} | {x['bsf_aff'] and f'{x[chr(98)+chr(115)+chr(102)+chr(95)+chr(97)+chr(102)+chr(102)]:,}' or '—'} | {x['lawful_units_aff'] or '—'} | none (off-market) | ${x['ceiling_125']:,} / ${x['ceiling_120']:,} | ${x['rung_110']:,} / ${x['rung_100']:,} / ${x['rung_90']:,} / ${x['rung_80']:,} | ${x['land_per_unit_125']:,} | {x['prior_units_795']} (${x['prior_land_per_unit_125_795']:,}/unit) | {x['resurrected'] or ''} |" for i, x in enumerate(out, 1)],
+      *[f"| {i} | {x['address']} | {x['zoning']} | {x['bsf_std']:,} | {x['lawful_units_std']} | {x['bsf_aff'] and f'{x[chr(98)+chr(115)+chr(102)+chr(95)+chr(97)+chr(102)+chr(102)]:,}' or '—'} | {x['lawful_units_aff'] or '—'} | none (off-market) | ${x['at_80']:,} / ${x['at_100']:,} / ${x['at_120']:,} | ${x['at_150']:,} | ${x['land_per_unit_120']:,} | {x['prior_units_795']} (${x['prior_land_per_unit_120_795']:,}/unit) | {x['resurrected'] or ''} |" for i, x in enumerate(out, 1)],
       "", "625 Atlantic Ave (Brooklyn): Special Downtown Brooklyn District, a §12-10 special density area, so no §23-52 cap applies and it carries no divisor count. It is not an open filing in the repo, so it has no row here."]
 atomic_write(os.path.join(R, "data", "big_sites_lawful.md"), "\n".join(md) + "\n")
 print(f"big sites: {len(out)} at >=150 lawful units ({sum(1 for x in out if x['resurrected'])} resurrected)")

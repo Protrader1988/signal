@@ -18,12 +18,16 @@ incited = lambda t, d: d in CITED[t] or any(re.search(rf"\({re.escape(d)}\)$", k
 ok(all(B[t] for t in T) and all(incited(t, dist(x)) for t, x in allb), "TB1 every brief sits in a district the town's verified ledger reads and cites (" + ", ".join(f"{t} {len(B[t])}" for t in T) + ")")
 ok(all(re.search(r"(§\s?\d|Table 3?4?5?\.?\d|Table 43-|331 Att\.)", x.split("## 2.")[1].split("## 3.")[0]) for t, x in allb), "TB2 every envelope line is section-cited to the town's own code")
 def _acc(x):
-    c = re.search(r"- Ceiling \(max\): \$([\d,]+) \(([\d,]+) lawful BSF x \$125\), with the standard ceiling \$([\d,]+) ", x); o = re.search(r"- Opening offer: \$([\d,]+)\u2013\$([\d,]+) \(lawful BSF \u00d7 \$80\u2013\$100\)", x)
-    if not (c and o): return False
-    b = float(c.group(2).replace(",", "")); v = lambda g: float(g.replace(",", ""))
-    ok_o = abs(v(c.group(1)) - 125 * b) <= 1 and abs(v(c.group(3)) - 120 * b) <= 1 and abs(v(o.group(1)) - 80 * b) <= 1 and abs(v(o.group(2)) - 100 * b) <= 1
-    return ok_o and "- Two lines: " in x and not re.search(r"screen: (PASS|FAIL)|^- TDC|^- All-in|Acquisition|approvals (not )?in hand|- Offer: |standard offer|offers? at \$12[05]", x, re.M) and ("- Active ask: $" in x or "- No active ask: off-market, no price input" in x)
-ok(all(_acc(x) for t, x in allb) and not any(re.search("equaliz", x, re.I) for t, x in allb) and all("$200 is a floor" in x for t, x in allb), f"TB3 Nikko's two lines (Dec 18, as clarified): ceiling (max) $125 with the standard ceiling $120 and the opening offer $80-$100 on every brief, recomputed; active asks only ({sum('- Active ask: $' in x for t, x in allb)}), recorded sales display-only ({sum('- Recorded sale ' in x for t, x in allb)}); no PASS/FAIL, TDC or all-in; no equalization")
+    """The offer ladder (Nikko, Jan 2, 2027; no ceiling): offer range $80-$120 and every step $80-$150/BSF recomputed from the printed BSF."""
+    c = re.search(r"- Offer range: \$([\d,]+)\u2013\$([\d,]+) \(([\d,]+) lawful BSF \u00d7 \$80\u2013\$120\)", x)
+    if not c or "- Price lines: " not in x: return False
+    b = float(c.group(3).replace(",", "")); v = lambda g: float(g.replace(",", ""))
+    if abs(v(c.group(1)) - 80 * b) > 1 or abs(v(c.group(2)) - 120 * b) > 1: return False
+    for k in (80, 90, 100, 110, 120, 130, 140, 150):
+        s_ = re.search(rf"- Ladder · \${k}/BSF[^:]*: \$([\d,]+)", x)
+        if not s_ or abs(v(s_.group(1)) - k * b) > 1: return False
+    return not re.search(r"screen: (PASS|FAIL)|^- TDC|^- All-in|Acquisition|approvals (not )?in hand|- Offer: |standard offer|offers? at \$12[05]|Ceiling \(max\)|Opening offer", x, re.M) and ("- Active ask: $" in x or "- No active ask: off-market, no price input" in x)
+ok(all(_acc(x) for t, x in allb) and not any(re.search("equaliz", x, re.I) for t, x in allb) and all("$200 is a floor" in x for t, x in allb), f"TB3 Nikko's offer ladder (Jan 2, 2027; no ceiling): offer range $80-$120 and every step $80-$150/BSF on every brief, recomputed; active asks only ({sum('- Active ask: $' in x for t, x in allb)}), recorded sales display-only ({sum('- Recorded sale ' in x for t, x in allb)}); no PASS/FAIL, TDC or all-in; no equalization")
 X = json.load(open(os.path.join(R, "data", "town_exclusions.json")))
 ok(all(not re.search(r"property class 411;", x) for t, x in allb) and all(t in X and "existing_apartment_buildings_411" in X[t] for t in T + ("white-plains", "mount-vernon")), "TB7 existing apartment buildings (class 411) excluded from every town universe (Nikko, Dec 13); excluded count per town: " + ", ".join(f"{t} {X[t]['existing_apartment_buildings_411']}" for t in ("white-plains", "mount-vernon") + T if t in X))
 REL = json.load(open(os.path.join(R, "rules", "expansion", "towns", "town_release.json")))
