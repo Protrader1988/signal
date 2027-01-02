@@ -75,6 +75,8 @@ def ask_gemini(key, prompt):
             last = RuntimeError(f"gemini HTTP {e.code}: {err[:160]}")
             if e.code == 429:
                 raise QuotaStop(f"free quota or rate limit reached ({m}): search stopped for today")
+            if e.code == 404:
+                raise QuotaStop(f"free search model {m} is not available to this key: search stopped (no paid model is tried)")
         except Exception as e:
             print(f"  gemini {m}: {e}")
             last = e
