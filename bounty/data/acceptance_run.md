@@ -2,12 +2,10 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2027-01-02T15:18:49Z at code b126a92d5e. Inputs watched: 860 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2027-01-02T15:36:21Z at code c403e4bd71. Inputs watched: 860 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
-- ADDED bounty/inbox/records/offer-ladder-2027-01-02.md (2,025 bytes)
-- RESIZED bounty/inbox/offmarket.csv: 537,987 bytes, 400 rows -> 550,830 bytes, 407 rows
-- RESIZED bounty/inbox/zoning.csv: 672,075 bytes, 130 rows -> 687,091 bytes, 133 rows
+- RESIZED bounty/inbox/work_queue.csv: 147,447 bytes, 291 rows -> 155,029 bytes, 314 rows
 
 ## Input-size guard (full_run)
 
@@ -15,7 +13,7 @@ Rule: an input that grows or shrinks by more than 25% against the last successfu
 
 PASS: 202 inputs within the rule
 
-Started 2027-01-02T15:31:14Z · finished 2027-01-02T15:32:20Z · code c403e4bd71
+Started 2027-01-02T18:58:26Z · finished 2027-01-02T18:59:49Z · code 23fbc95566
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -33,7 +31,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,017 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 165 brief files = 165 briefs.csv rows = 160 with a verdict (19 PURSUE, 9 IN-SCREEN, 14 OVER-SCREEN, 16 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 164 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 165 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2027-01-02 15:31 2027-01-02 15:32 UTC
+Briefs generated in this run: 165 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2027-01-02 18:59 UTC
 
 ```
 == brief_test.mjs
@@ -181,10 +179,8 @@ PASS  C5. parking shortfall and (E)-designation qualifiers appear in the verdict
 PASS  C6. no stale template language ('not modeled yet', 'read not done' where a read exists, 'not pulled' for a pulled item); superseded figures only inside superseded notes
 PASS  C7. every brief prints a data-as-of line
 PASS  C8. the DOF market-value proxy never prints as a price basis (finder filter only)
-FAIL  C9. off-market index: every row has a verdict and its offer ladder ($80-$150/BSF), and open <= settle <= walk <= the $120/BSF top of the offer range where a ladder exists — 12852 brief(s): 2030770034 offer ladder incomplete | 2030770031+2030770034+2030770037 offer ladder incomplete | 2030770031+2030770056 offer ladder incomplete | 2030770031 offer ladder incomplete | 2030770054+2030770055 offer ladder incomplete | 2053060008 offer ladder incomplete
-FAIL  C10. committed off-market briefs run at the $120/BSF top of the offer range as a max-payable test (no seller price) or on an ask on record, print the offer range and data-as-of, never the DOF proxy — 500 brief(s): 2022610049_2022610050.md | 2022780022.md | 2022780036.md | 2022780037.md | 2022780038.md | 2022780040.md
-JOB 13: 2 FAILED (8 passed, 165 briefs)
-FAIL  job13_test.mjs exited 1:  (no silent failures)
+PASS  C9. off-market index: every row has a verdict and its offer ladder ($80-$150/BSF), and open <= settle <= walk <= the $120/BSF top of the offer range where a ladder exists
+PASS  C10. committed off-market briefs run at the $120/BSF top of the offer range as a max-payable test (no seller price) or on an ask on record, print the offer range and data-as-of, never the DOF proxy
 == job14_test.mjs
 PASS  K1. NCF Table 2 confirmed in the text layer (caveat closed); 4% column >= 120 units, 9% column < 120
 PASS  K2. every NCF route line prints the sponsor-equity field (0.25% of TDC per point over 60% AMI; land discount up to 50%) — 320 lines
@@ -929,4 +925,4 @@ PASS  no page errors
 
 ## Aggregate
 
-TOTAL: 826 PASS / 5 FAIL (counted from the lines above; code c403e4bd71, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 828 PASS / 2 FAIL (counted from the lines above; code 23fbc95566, clean committed tree for engine, envelope and rules at run start)
