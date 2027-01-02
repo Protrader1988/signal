@@ -2,7 +2,7 @@
 
 ## Input changes since last run (full_run)
 
-Last run: 2027-01-01T18:10:08Z at code 721f5e4030. Inputs watched: 859 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
+Last run: 2027-01-01T20:57:34Z at code 2f41dc3232. Inputs watched: 859 files under bounty/inbox, bounty/snapshot/bx, bounty/snapshot/manifest.json, bounty/data/finder_candidates.csv, bounty/data/offmarket/promote.txt, bounty/data/offmarket/index.csv, bounty/data/watch_flags.json, bounty/rules.
 Threshold for a resize line: more than 1% in bytes.
 
 - No input file added, removed or resized.
@@ -11,10 +11,10 @@ Threshold for a resize line: more than 1% in bytes.
 
 Rule: an input that grows or shrinks by more than 25% against the last successful run (and by at least 20 units) stops the job unless bounty/rules/input_reasons.json names a reason.
 
-- bounty/inbox/evaluated.csv: 786 -> 789 rows; append-only log (growth expected; a shrink still stops the job)
+- bounty/inbox/evaluated.csv: 789 -> 793 rows; append-only log (growth expected; a shrink still stops the job)
 PASS: 202 inputs within the rule
 
-Started 2027-01-01T20:53:07Z · finished 2027-01-01T20:54:01Z · code 2f41dc3232
+Started 2027-01-02T13:04:13Z · finished 2027-01-02T13:05:37Z · code 3065e0131c
 
 coverage table: 58 programs (10 PRICED, 19 STRUCTURE-ONLY, 25 FLAGGED, 4 MISSING) -> /home/runner/work/signal/signal/bounty/data/program_coverage.md
 
@@ -32,7 +32,7 @@ Inputs (sha256, first 12):
 Briefs coverage (finder, 13,017 candidate lot sets): 32 of 32 lot sets with a real price inside the $150 screen / track line carry a live brief. 0 lot sets pass on the DOF proxy: 0 carry a live brief + 0 an off-market brief = 0 (0 without). The off-market index holds 12,852 rows (12852 not in the current finder).
 Brief count reconciliation: 165 brief files = 165 briefs.csv rows = 160 with a verdict (19 PURSUE, 7 IN-SCREEN, 14 OVER-SCREEN, 18 PASS) + 5 without (KILLED, CHURCH-HELD, SOLD, CHURCH-HELD, CHURCH-HELD). The portfolio lists 164 live briefs: all but the 1 KILLED.
 
-Briefs generated in this run: 165 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2027-01-01 20:53 2027-01-01 20:54 UTC
+Briefs generated in this run: 165 (finder top 20 + every brief key on record + the Job 9 acceptance cases), all at 2027-01-02 13:04 2027-01-02 13:05 UTC
 
 ```
 == brief_test.mjs
@@ -274,7 +274,7 @@ PASS  X1. expansion zoning rule: every town counted 6+ or 20+ unit capable cites
 == input_register.mjs (Job 16)
 PASS  R16. input register: every numeric input carries a class, a source and a date; MISSING carries no number; national figures current; LIHTC equity is NYC observed or MISSING — 472 inputs, 0 violations
 REGISTER: 51 LOCAL OBSERVED · 341 PUBLISHED TERMS · 55 NIKKO CONVENTION · 25 NATIONAL VERIFIED · 0 MISSING
-evaluated_live: 787 rows, 759 live, 28 superseded
+evaluated_live: 791 rows, 763 live, 28 superseded
 big sites: 84 at >=150 lawful units (12 resurrected)
 | 1240 Edward L Grant Highway | std | 566 → 662 | 450,388 SF → **662** |  | REPRODUCES |
 | 1058 Union Avenue | std | 236 → 311 | 211,514 SF → **311** |  | REPRODUCES |
@@ -874,7 +874,7 @@ PASS  UV8 deal_inputs.csv modeled design counts labeled: 1 figures checked, 0 wr
 PASS  UV9 §12-10 special density areas print 'no §23-52 cap' (Manhattan CD 1-8, Special Downtown Brooklyn District; a Bronx lot is not one)
 PASS  UV10a engine seeds: wide strips on every verified-wide frontage (front, corner cross street, through-lot rear), overlap once, no strip for an unverified width; every tier names each frontage: 12 figures checked, 0 wrong
 PASS  UV10b every Bronx brief, zoning.csv envelope note and Bronx intake note names the FAR row that governed; no wide-street FAR as upside: 255 figures checked, 0 wrong
-PASS  UV11 evaluated.csv + offmarket.csv: no design-scenario or route-cap figure sits in computed_units (Dec 26 ruling): 1187 figures checked, 0 wrong
+PASS  UV11 evaluated.csv + offmarket.csv: no design-scenario or route-cap figure sits in computed_units (Dec 26 ruling): 1191 figures checked, 0 wrong
 units_test: FAILED (1 failing)
 FAIL  units_test.py exited 1:  (no silent failures)
 == legit_audit.py
@@ -894,9 +894,9 @@ PASS  LM-5 Decide says plainly: "Bronx: 0 of 19 PURSUE lots can be decided today
 PASS  LN no-blanks gate: every field of all 18694 lots is populated from its source, or is a named open item with its route (3128 MISSING items, each with a route); blanks or placeholders: 0
 PASS  LD developer extraction wired into the index: 2 files (inbox/sub-extraction-2026-12-12/team.csv, inbox/sub-extraction-2026-12-12/projects.csv); 2,850 index records from it; 313 of 313 named firms / persons in the team file searchable
 == evaluated_live_test.py
-PASS  EL known pairs retired (681 Tremont Ave, 2443 Poplar St: dead WORKS rows behind their DOES NOT WORK corrections): 28 rows superseded of 787
+PASS  EL known pairs retired (681 Tremont Ave, 2443 Poplar St: dead WORKS rows behind their DOES NOT WORK corrections): 28 rows superseded of 791
 PASS  EL every superseded row has a later superseding row for the same property
-PASS  EL nothing removed: live + superseded = rows in the file: 759 + 28 = 787
+PASS  EL nothing removed: live + superseded = rows in the file: 763 + 28 = 791
 PASS  EL seeded: an unmarked repeat retires nothing; a correction dated before its predecessor retires nothing; a dated correction retires its predecessor: got {5: 6}
 == map_test.py
 PASS  search '1337 Inwood Ave' resolves  — 1337 INWOOD AVENUE BBL 2028640021
@@ -926,4 +926,4 @@ PASS  no page errors
 
 ## Aggregate
 
-TOTAL: 828 PASS / 2 FAIL (counted from the lines above; code 2f41dc3232, clean committed tree for engine, envelope and rules at run start)
+TOTAL: 828 PASS / 2 FAIL (counted from the lines above; code 3065e0131c, clean committed tree for engine, envelope and rules at run start)
