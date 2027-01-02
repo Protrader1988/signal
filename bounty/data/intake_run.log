@@ -1,9 +1,9 @@
 ## Input changes since last run (listing_intake)
 
-Last run: 2027-01-01T20:52:30Z at code 2f41dc3232. Inputs watched: 30 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
+Last run: 2027-01-02T13:03:17Z at code 3065e0131c. Inputs watched: 30 files under bounty/inbox/listings.csv, bounty/inbox/zoning.csv, bounty/inbox/church_cleared.csv, bounty/rules/standing_corrections.json, bounty/snapshot/bx.
 Threshold for a resize line: more than 1% in bytes.
 
-- No input file added, removed or resized.
+- RESIZED bounty/inbox/zoning.csv: 672,075 bytes, 130 rows -> 687,091 bytes, 133 rows
 
 ## Input-size guard (listing_intake)
 
@@ -22,7 +22,7 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 3729 Paulding Ave 2046880072 OVER-SCREEN $294.26
 ✓ 1001 Summit Ave 2025230257 OFFERABLE $105.91
 ✓ 1730 Hunt Ave 2040340039 OVER-SCREEN $191.37
-✓ 1074 University Ave 2025260048 OFFERABLE $123.00
+✓ 1074 University Ave 2025260048 IN-SCREEN $123.00
 ✓ 4165 Laconia Ave 2048780082 OVER-SCREEN $211.15
 ✓ 1148 E 211th St 2047050060 OVER-SCREEN $538.00
 ✓ 6029 Huxley Ave 2058750892 NO RESIDENTIAL 
@@ -49,7 +49,7 @@ $ node bounty/engine/listing_intake.mjs
 ✓ 2241 Walton Ave 2031860079 OFFERABLE $98.07
 ✓ 700 Gerard Ave 2024730008 OFFERABLE $119.67
 ✓ 4636 3rd Ave 2030550056 OFFERABLE $119.56
-✓ 3061 3rd Ave 2023780061 OFFERABLE $121.10
+✓ 3061 3rd Ave 2023780061 IN-SCREEN $121.10
 ✓ 3537 Holland Ave 2046570077 OFFERABLE $98.06
 ✓ 745 E 180th St 2030960009 OFFERABLE $80.86
 ✓ 749 E 180th St 2030960006 OFFERABLE $103.54
