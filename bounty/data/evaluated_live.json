@@ -1,14 +1,14 @@
 {
  "source": "bounty/inbox/evaluated.csv",
- "rows": 672,
- "live": 657,
- "superseded": 15,
+ "rows": 793,
+ "live": 765,
+ "superseded": 28,
  "live_status_counts": {
-  "DOES NOT WORK": 278,
-  "WATCH": 166,
-  "WORKS AS-OF-RIGHT": 132,
+  "DOES NOT WORK": 324,
+  "WATCH": 213,
+  "WORKS AS-OF-RIGHT": 142,
   "WORKS WITH APPROVAL": 57,
-  "WORKS AT CEILING": 24
+  "WORKS AT CEILING": 29
  },
  "superseded_rows": [
   {
@@ -18,6 +18,14 @@
    "verdict": "WORKS AS-OF-RIGHT",
    "superseded_by_line": 189,
    "by_verdict": "WORKS AS-OF-RIGHT"
+  },
+  {
+   "line": 10,
+   "date": "2026-12-15",
+   "address": "819 Bergen St",
+   "verdict": "WATCH",
+   "superseded_by_line": 728,
+   "by_verdict": "WATCH"
   },
   {
    "line": 60,
@@ -60,6 +68,14 @@
    "by_verdict": "DOES NOT WORK"
   },
   {
+   "line": 169,
+   "date": "2026-12-20",
+   "address": "2961-2963 Webster Ave",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 784,
+   "by_verdict": "DOES NOT WORK"
+  },
+  {
    "line": 192,
    "date": "2026-12-21",
    "address": "1976 & 1982 Cruger Ave",
@@ -74,6 +90,30 @@
    "verdict": "WORKS WITH APPROVAL",
    "superseded_by_line": 673,
    "by_verdict": "WORKS WITH APPROVAL"
+  },
+  {
+   "line": 244,
+   "date": "2026-12-23",
+   "address": "142-16 180th St",
+   "verdict": "DOES NOT WORK",
+   "superseded_by_line": 786,
+   "by_verdict": "DOES NOT WORK"
+  },
+  {
+   "line": 245,
+   "date": "2026-12-23",
+   "address": "86-02 Santiago St",
+   "verdict": "DOES NOT WORK",
+   "superseded_by_line": 787,
+   "by_verdict": "DOES NOT WORK"
+  },
+  {
+   "line": 246,
+   "date": "2026-12-23",
+   "address": "138-39 Centreville St",
+   "verdict": "DOES NOT WORK",
+   "superseded_by_line": 788,
+   "by_verdict": "DOES NOT WORK"
   },
   {
    "line": 283,
@@ -130,6 +170,70 @@
    "verdict": "DOES NOT WORK",
    "superseded_by_line": 663,
    "by_verdict": "WORKS WITH APPROVAL"
+  },
+  {
+   "line": 666,
+   "date": "2026-12-27",
+   "address": "383 Morris Ave",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 776,
+   "by_verdict": "DOES NOT WORK"
+  },
+  {
+   "line": 673,
+   "date": "2026-12-27",
+   "address": "2152 Barnum Avenue, Stratford, CT",
+   "verdict": "WORKS WITH APPROVAL",
+   "superseded_by_line": 674,
+   "by_verdict": "WORKS WITH APPROVAL"
+  },
+  {
+   "line": 677,
+   "date": "2026-12-28",
+   "address": "675 E 223rd St",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 758,
+   "by_verdict": "WORKS AS-OF-RIGHT"
+  },
+  {
+   "line": 679,
+   "date": "2026-12-28",
+   "address": "3581 Laconia Ave",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 722,
+   "by_verdict": "WORKS AS-OF-RIGHT"
+  },
+  {
+   "line": 680,
+   "date": "2026-12-28",
+   "address": "4306 Vireo Ave",
+   "verdict": "WORKS AS-OF-RIGHT",
+   "superseded_by_line": 723,
+   "by_verdict": "DOES NOT WORK"
+  },
+  {
+   "line": 687,
+   "date": "2026-12-28",
+   "address": "959 Anderson Ave & 65 Buchanan Pl",
+   "verdict": "WATCH",
+   "superseded_by_line": 729,
+   "by_verdict": "WATCH"
+  },
+  {
+   "line": 689,
+   "date": "2026-12-28",
+   "address": "4210 Edson Ave",
+   "verdict": "WORKS AT CEILING",
+   "superseded_by_line": 785,
+   "by_verdict": "WORKS AS-OF-RIGHT"
+  },
+  {
+   "line": 719,
+   "date": "2026-12-29",
+   "address": "584 Van Nest Ave",
+   "verdict": "DOES NOT WORK",
+   "superseded_by_line": 721,
+   "by_verdict": "DOES NOT WORK"
   }
  ]
 }
