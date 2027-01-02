@@ -1,4 +1,4 @@
-# BOUNTY integrity — 2027-01-02T17:34:17Z
+# BOUNTY integrity — 2027-01-02T19:08:42Z
 
 **CONFLICTS**: 86 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
@@ -24,8 +24,8 @@ ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19
 - **comps.csv** line 41 · 894 East 169th Street · BBL 2026940054: BBL not in the ACRIS snapshot yet (added next weekly refresh)
 
 ## schema (4)
+- **evaluated.csv** line 772: blank line at line 772 → delete the blank line
 - **evaluated.csv** line 778: blank line at line 778 → delete the blank line
-- **evaluated.csv** line 784: blank line at line 784 → delete the blank line
 - **work_queue.csv** line 219: blank line at line 219 → delete the blank line
 - **work_queue.csv** line 269: blank line at line 269 → delete the blank line
 
