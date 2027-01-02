@@ -1,12 +1,15 @@
-# BOUNTY integrity — 2027-01-02T14:35:36Z
+# BOUNTY integrity — 2027-01-02T15:29:43Z
 
-**CONFLICTS**: 85 named conflicts
+**CONFLICTS**: 86 named conflicts
 ACRIS Open Data good through 2026-11-30. Snapshot manifest updated 2026-12-26T19:57:34Z.
 
 ## board (3)
 - **board_export.csv** line 10 · 4638 White Plains Rd · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
 - **board_export.csv** line 11 · 4638 White Plains Rd (Rank 2, Bronx B1) · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
 - **board_export.csv** line 130 · 4638 White Plains Rd: both file gaps closed in the deal's favor · BBL 2050870055: matched by alias only (geometry: the 4,388 SF lot, R7D + C2-4, MIH area (Options 1 and 2), on the 4626-4640 White Plains Rd blockface (block 5087); PLUTO addresses it 4636 White Plains Road); BBL not confirmed → confirm the BBL on the next verification pass
+
+## duplicate (1)
+- **zoning.csv** line 133 · 458 Southern Boulevard · BBL 2026000030: BBL 2026000030 appears on lines 43 and 133 → merge the rows or mark one superseded
 
 ## sale-price (10)
 - **comps.csv** line 4 · 1077 Intervale Avenue · BBL 2027000048: address resolves only by a fuzzy match (fuzzy to 1075 INTERVALE AVENUE); the BBL is unconfirmed, so the snapshot never pulls it and its sale cannot be checked in ACRIS → put the confirmed BBL on the comp row
