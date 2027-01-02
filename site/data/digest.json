@@ -1,4 +1,34 @@
 {
-  "available": false,
-  "note": "AI digest temporarily unavailable (RuntimeError). The real headlines below are unaffected."
+  "available": true,
+  "generated_utc": "2027-01-02T02:29:49.995087+00:00",
+  "model": "gemini-3.6-flash",
+  "market": {
+    "lean": "leaning bearish",
+    "confidence": "medium",
+    "summary": "Markets closed out the year on a four-day losing streak as rising Treasury yields and active Fed rate hikes weigh on equities. While energy stocks are rallying and the broader economy enters 2027 on solid footing, persistent inflation anxiety and rate-hike prospects create an uphill battle for general market upside.",
+    "bull": "The broader US economy retains solid footing, supported by strong energy sector gains in titles like Chevron and ConocoPhillips, plus resilient corporate results such as Target's 61% year.",
+    "bear": "The Fed is actively raising rates with additional or jumbo hikes on the table for 2027, driving up Treasury yields and dragging down tech stocks and major indexes.",
+    "watch": "Upcoming Fed Minutes for clues on a possible January rate hike, alongside geopolitical tensions in Iran and potential US diesel export ban decisions."
+  },
+  "takes": [
+    {
+      "topic": "Energy Sector (CVX, COP, VLO, PSX)",
+      "lean": "bullish",
+      "confidence": "high",
+      "note": "Chevron delivered its highest revenue in four years, ConocoPhillips extended a 9-day win streak, and refining stocks are surging on strong outlooks and potential diesel export ban talk."
+    },
+    {
+      "topic": "Federal Reserve & Interest Rates",
+      "lean": "bearish",
+      "confidence": "high",
+      "note": "The Fed raised interest rates again with expectations for further hikes\u2014including potential jumbo hikes in 2027\u2014putting direct upward pressure on Treasury yields and downward pressure on stock futures."
+    },
+    {
+      "topic": "US Consumer Sentiment & Retail",
+      "lean": "neutral",
+      "confidence": "medium",
+      "note": "Consumer confidence has slumped post-election due to persistent job and inflation anxieties, creating a mixed backdrop even as Target achieved a 61% year."
+    }
+  ],
+  "disclaimer": "AI interpretation of real public headlines. Not a forecast, not investment advice \u2014 markets can move against any read. Confidence levels reflect genuine uncertainty."
 }
