@@ -10,10 +10,14 @@ Free inputs (always read first):
   Google Sheet "BOUNTY Listings", published as CSV (URLs in bounty/data/hunter_config.json):
     tab "muse"   - clean rows added by the owner's Muse agent from its daily listing search
     tab "alerts" - raw rows from saved-search alert emails (Gmail -> Apps Script, bounty/tools/gmail_to_sheet.gs)
-Free search (Nikko, Dec 31 2026: free versions only, never a paid engine):
-  Gemini 2.5 Flash-Lite with Google Search grounding on the free API tier (GEMINI_API_KEY), up to 500
-  grounded requests a day free per Google's pricing page; this job sends at most HUNTER_MAX_PROMPTS (default 10).
-  The first quota / rate-limit answer (HTTP 429) stops the search for the day: no retry, no other model, no paid engine.
+Free search (Nikko, Dec 31 2026 / Jan 1 2027: free versions only, never a paid engine):
+  1. Search: Exa (EXA_API_KEY, free monthly credit, no card) first, Tavily (TAVILY_API_KEY, 1,000 free credits a
+     month, no card) as the backup. Free accounts have no card on file, so they cannot bill; when the free credit
+     runs out the API refuses and the job stops for the day.
+  2. Reading: Gemini free tier with NO search tool (GEMINI_API_KEY, gemini-3.5-flash-lite) turns the search results
+     into listing rows. It may only report a listing whose URL is in the results it was given; anything else is dropped.
+  Google's free search-grounding model (gemini-2.5-flash-lite) was closed to new keys on 2027-01-02, so grounding is
+  not used. The first refusal (401/402/403/404/429) from an engine stops that engine for the day: no retry, no paid fallback.
 
 Budget: one prompt per area per day (10 areas) and up to 15 results each.
 """
@@ -25,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 SITES = os.path.join(DATA, "feasibility_sites.json")
 SEEN = os.path.join(DATA, "hunter_seen.json")
-GEM_MODELS = ["gemini-2.5-flash-lite"]   # the only model with free-tier Google Search grounding (Google pricing page, read 2027-01-02)
+GEM_MODELS = ["gemini-3.5-flash-lite"]   # free tier, text only (no search tool); the model Google names as the replacement
 GEM_API = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
 
 AREAS = [
@@ -61,26 +65,60 @@ class QuotaStop(Exception):
     pass
 
 
-def ask_gemini(key, prompt):
-    body = {"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
-            "generationConfig": {"temperature": 0.1}}
-    last = None
+EXA_API = "https://api.exa.ai/search"
+TAVILY_API = "https://api.tavily.com/search"
+STOP_CODES = (401, 402, 403, 404, 429, 432, 433)
+QUERY = "{area} development site OR vacant land OR lot for sale multifamily zoned"
+
+
+def search_exa(key, query):
+    body = {"query": query, "numResults": 15, "type": "auto", "contents": {"text": {"maxCharacters": 1200}}}
+    try:
+        j = http_json(EXA_API, body, {"Content-Type": "application/json", "x-api-key": key}, timeout=60)
+    except urllib.error.HTTPError as e:
+        err = e.read().decode(errors="ignore")[:200]
+        if e.code in STOP_CODES:
+            raise QuotaStop(f"exa HTTP {e.code} (free credit used up or key refused): exa stopped for today. {err}")
+        raise RuntimeError(f"exa HTTP {e.code}: {err}")
+    return [{"title": r.get("title") or "", "url": r.get("url") or "", "text": (r.get("text") or "")[:1200]} for r in j.get("results", [])]
+
+
+def search_tavily(key, query):
+    body = {"query": query, "max_results": 15, "search_depth": "basic"}
+    try:
+        j = http_json(TAVILY_API, body, {"Content-Type": "application/json", "Authorization": f"Bearer {key}"}, timeout=60)
+    except urllib.error.HTTPError as e:
+        err = e.read().decode(errors="ignore")[:200]
+        if e.code in STOP_CODES:
+            raise QuotaStop(f"tavily HTTP {e.code} (free credit used up or key refused): tavily stopped for today. {err}")
+        raise RuntimeError(f"tavily HTTP {e.code}: {err}")
+    return [{"title": r.get("title") or "", "url": r.get("url") or "", "text": (r.get("content") or "")[:1200]} for r in j.get("results", [])]
+
+
+READ_PROMPT = """Below are web search results for development property listings in {area}.
+Report ONLY properties that a result shows as currently FOR SALE and that a developer would buy to build multifamily
+housing (development land, vacant lots, teardowns or underbuilt lots zoned for more units, sites with approvals).
+Use ONLY what the result text states; never guess an address, price, size or approval; use null for anything not stated.
+Each item's "url" MUST be exactly one of the result URLs below.
+Return ONLY a JSON array (max 15 items) of objects:
+{{"address":"street address","town":"city","state":"NY|NJ|CT","price":number or null,"lot_sf":number or null,
+"zoning":"as stated or null","approved_units":number or null,"buildable_sf":number or null,
+"headline":"listing title, <= 90 chars","url":"https://...","source":"site name","updated":"date shown or null"}}
+RESULTS:
+{results}"""
+
+
+def ask_gemini_text(key, prompt):
+    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.1}}
     for m in GEM_MODELS:
         try:
             j = http_json(GEM_API.format(m=m) + f"?key={key}", body, {"Content-Type": "application/json"})
             return "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"]), "gemini:" + m
         except urllib.error.HTTPError as e:
-            err = e.read().decode(errors="ignore")[:400]
-            print(f"  gemini {m}: HTTP {e.code} {err}")
-            last = RuntimeError(f"gemini HTTP {e.code}: {err[:160]}")
-            if e.code == 429:
-                raise QuotaStop(f"free quota or rate limit reached ({m}): search stopped for today")
-            if e.code == 404:
-                raise QuotaStop(f"free search model {m} is not available to this key: search stopped (no paid model is tried)")
-        except Exception as e:
-            print(f"  gemini {m}: {e}")
-            last = e
-    raise last
+            err = e.read().decode(errors="ignore")[:200]
+            if e.code in STOP_CODES:
+                raise QuotaStop(f"gemini {m} HTTP {e.code} (free quota used up or model not available): reading stopped for today. {err}")
+            raise RuntimeError(f"gemini {m} HTTP {e.code}: {err}")
 
 
 def parse(text):
@@ -208,28 +246,42 @@ def main():
     print("sheet:", status["sheet"])
     search_on = os.environ.get("HUNTER_SEARCH", "0") == "1"
     cap = int(os.environ.get("HUNTER_MAX_PROMPTS", "10"))
-    sent = 0
-    for area, juris, boro in (AREAS if search_on and gkey else []):
+    engines = [(n, k, f) for n, k, f in (("exa", os.environ.get("EXA_API_KEY", ""), search_exa),
+                                         ("tavily", os.environ.get("TAVILY_API_KEY", ""), search_tavily)) if k]
+    sent, reader_ok = 0, bool(gkey)
+    for area, juris, boro in (AREAS if search_on and engines and reader_ok else []):
         if sent >= cap:
-            status["areas"][area] = f"skipped: daily cap of {cap} free prompts reached"
+            status["areas"][area] = f"skipped: daily cap of {cap} free searches reached"
             continue
-        text, engine = None, None
+        results, used = None, None
+        while engines and results is None:
+            name, k, fn = engines[0]
+            try:
+                sent += 1
+                results, used = fn(k, QUERY.format(area=area)), name
+            except QuotaStop as e:
+                status["errors"].append(str(e)); engines.pop(0)
+            except Exception as e:
+                status["errors"].append(f"{area} ({name}): {e}"); break
+        if not results:
+            status["areas"][area] = "no free search engine available" if not engines else "no results"
+            if not engines:
+                break
+            continue
+        urls = {r["url"] for r in results if r["url"]}
+        block = "\n\n".join(f"[{i+1}] {r['title']}\n{r['url']}\n{r['text']}" for i, r in enumerate(results))
         try:
-            sent += 1
-            text, engine = ask_gemini(gkey, PROMPT.format(area=area))
+            text, reader = ask_gemini_text(gkey, READ_PROMPT.format(area=area, results=block))
         except QuotaStop as e:
-            status["errors"].append(str(e)); status["areas"][area] = str(e)
-            break
+            status["errors"].append(str(e)); status["areas"][area] = str(e); break
         except Exception as e:
-            status["errors"].append(f"{area}: {e}")
-        if text is None:
-            status["areas"][area] = "no engine available"
-            continue
+            status["errors"].append(f"{area}: {e}"); status["areas"][area] = "reader error"; continue
+        engine = f"{used} + {reader}"
         status["engine"] = engine
-        hits = [h for h in parse(text) if h.get("address") and str(h.get("url", "")).startswith("http")]
+        hits = [h for h in parse(text) if h.get("address") and h.get("url") in urls]
         new = sum(add(h, engine, juris, boro) for h in hits)
         added += new
-        status["areas"][area] = f"{len(hits)} found, {new} new"
+        status["areas"][area] = f"{len(hits)} found, {new} new ({used})"
         print(area, status["areas"][area])
         time.sleep(3)
     atomic_write(SITES, json.dumps(sites, indent=1))
