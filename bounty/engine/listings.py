@@ -14,7 +14,7 @@ import sys as _gsys, os as _gos; _gsys.path.insert(0, _gos.path.join(_gos.path.d
 import json, os, re, time, urllib.request, urllib.error, traceback
 from datetime import date
 
-MODELS = ["gemini-3.6-flash", "gemini-flash-latest"]
+MODELS = ["gemini-2.5-flash-lite"]   # free-tier Google Search grounding only (Nikko, Dec 31 2026: free versions only)
 API = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
 OUT = "bounty/data/listings.json"
 
@@ -45,7 +45,7 @@ def gemini(key, prompt):
                 try: err = e.read().decode()[:300]
                 except Exception: err = ""
                 print(f"{m} attempt {attempt}: HTTP {e.code} {err}"); last = e
-                if e.code == 429 and attempt < 3: time.sleep(70 * attempt); continue
+                if e.code == 429: raise RuntimeError(f"free quota or rate limit reached ({m}): stopped, no retry")
                 break
             except Exception as e:
                 print(f"{m} attempt {attempt}: {e}"); last = e

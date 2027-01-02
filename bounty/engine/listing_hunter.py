@@ -10,9 +10,10 @@ Free inputs (always read first):
   Google Sheet "BOUNTY Listings", published as CSV (URLs in bounty/data/hunter_config.json):
     tab "muse"   - clean rows added by the owner's Muse agent from its daily listing search
     tab "alerts" - raw rows from saved-search alert emails (Gmail -> Apps Script, bounty/tools/gmail_to_sheet.gs)
-Paid search engines (only if HUNTER_SEARCH=1, first that works is used):
-  Gemini with Google Search grounding   (GEMINI_API_KEY; grounding is billed per prompt on paid keys)
-  Claude with the web search tool        (ANTHROPIC_API_KEY, optional)
+Free search (Nikko, Dec 31 2026: free versions only, never a paid engine):
+  Gemini 2.5 Flash-Lite with Google Search grounding on the free API tier (GEMINI_API_KEY), up to 500
+  grounded requests a day free per Google's pricing page; this job sends at most HUNTER_MAX_PROMPTS (default 10).
+  The first quota / rate-limit answer (HTTP 429) stops the search for the day: no retry, no other model, no paid engine.
 
 Budget: one prompt per area per day (10 areas) and up to 15 results each.
 """
@@ -24,9 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 SITES = os.path.join(DATA, "feasibility_sites.json")
 SEEN = os.path.join(DATA, "hunter_seen.json")
-GEM_MODELS = ["gemini-3.6-flash", "gemini-flash-latest"]
+GEM_MODELS = ["gemini-2.5-flash-lite"]   # the only model with free-tier Google Search grounding (Google pricing page, read 2027-01-02)
 GEM_API = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
-CLAUDE_MODEL = os.environ.get("HUNTER_CLAUDE_MODEL", "claude-haiku-5-5")
 
 AREAS = [
     ("Bronx, NY", "NYC", "BX"), ("Astoria and Long Island City, Queens, NY", "NYC", "QN"),
@@ -57,6 +57,10 @@ def http_json(url, body, headers, timeout=180):
     return json.loads(urllib.request.urlopen(r, timeout=timeout).read())
 
 
+class QuotaStop(Exception):
+    pass
+
+
 def ask_gemini(key, prompt):
     body = {"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
             "generationConfig": {"temperature": 0.1}}
@@ -69,24 +73,12 @@ def ask_gemini(key, prompt):
             err = e.read().decode(errors="ignore")[:400]
             print(f"  gemini {m}: HTTP {e.code} {err}")
             last = RuntimeError(f"gemini HTTP {e.code}: {err[:160]}")
+            if e.code == 429:
+                raise QuotaStop(f"free quota or rate limit reached ({m}): search stopped for today")
         except Exception as e:
             print(f"  gemini {m}: {e}")
             last = e
     raise last
-
-
-def ask_claude(key, prompt):
-    body = {"model": CLAUDE_MODEL, "max_tokens": 4000,
-            "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 5}],
-            "messages": [{"role": "user", "content": prompt}]}
-    try:
-        j = http_json("https://api.anthropic.com/v1/messages", body,
-                      {"Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"})
-    except urllib.error.HTTPError as e:
-        err = e.read().decode(errors="ignore")[:400]
-        print(f"  claude: HTTP {e.code} {err}")
-        raise RuntimeError(f"claude HTTP {e.code}: {err[:160]}")
-    return "".join(b.get("text", "") for b in j.get("content", []) if b.get("type") == "text"), "claude:" + CLAUDE_MODEL
 
 
 def parse(text):
@@ -168,7 +160,7 @@ def sheet_hits():
 
 
 def main():
-    gkey, ckey = os.environ.get("GEMINI_API_KEY", ""), os.environ.get("ANTHROPIC_API_KEY", "")
+    gkey = os.environ.get("GEMINI_API_KEY", "")
     sites = json.load(open(SITES))
     seen = json.load(open(SEEN)) if os.path.exists(SEEN) else {}
     known = {norm(s["address"], s.get("muni", "")) for s in sites["sites"]} | set(seen)
@@ -213,16 +205,21 @@ def main():
     status["engine"] = "BOUNTY inbox (Muse + alert emails)" if has_cfg else None
     print("sheet:", status["sheet"])
     search_on = os.environ.get("HUNTER_SEARCH", "0") == "1"
-    for area, juris, boro in (AREAS if search_on else []):
+    cap = int(os.environ.get("HUNTER_MAX_PROMPTS", "10"))
+    sent = 0
+    for area, juris, boro in (AREAS if search_on and gkey else []):
+        if sent >= cap:
+            status["areas"][area] = f"skipped: daily cap of {cap} free prompts reached"
+            continue
         text, engine = None, None
-        for name, k, fn in (("gemini", gkey, ask_gemini), ("claude", ckey, ask_claude)):
-            if not k:
-                continue
-            try:
-                text, engine = fn(k, PROMPT.format(area=area))
-                break
-            except Exception as e:
-                status["errors"].append(f"{area}: {e}")
+        try:
+            sent += 1
+            text, engine = ask_gemini(gkey, PROMPT.format(area=area))
+        except QuotaStop as e:
+            status["errors"].append(str(e)); status["areas"][area] = str(e)
+            break
+        except Exception as e:
+            status["errors"].append(f"{area}: {e}")
         if text is None:
             status["areas"][area] = "no engine available"
             continue

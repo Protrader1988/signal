@@ -38,7 +38,8 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          HUNTER_SEARCH: "1"        # free Gemini 2.5 Flash-Lite search only; stops at the first quota answer
+          HUNTER_MAX_PROMPTS: "10"
         run: python3 bounty/guard/guard.py run listing_hunter -- python bounty/engine/listing_hunter.py 2>&1 | tee bounty/data/hunter_run.log
       - name: Feasibility memos
         continue-on-error: true
